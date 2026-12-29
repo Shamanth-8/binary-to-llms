@@ -56,6 +56,61 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Add one variance-reduction method to a path tracer and show how much noise it removes for the same time.
 
+## Learn it, level by level
+
+**1. Beginner.** Computer graphics makes pictures with code. A 3D scene is made of **triangles**; a **camera** looks at them; the computer works out which pixel each triangle covers and what colour it should be.
+
+**2. Confident.** Learn coordinates and vectors, transforms (move, rotate, scale), projection onto the screen, and simple lighting: a surface is brighter when it faces the light. OpenGL, WebGL or a game engine let you try this quickly.
+
+**3. Advanced.** Advanced topics: shaders on the GPU, texture mapping, shadows, physically based rendering, and **ray tracing**, which follows light rays through the scene.
+
+**4. Master's level.** Master's level: global illumination, real-time ray tracing, neural rendering and geometry processing (see T13).
+
+## See it in code
+
+```python
+# A tiny ray tracer: one sphere, one light, drawn with text characters.
+import math
+W, H, shades = 40, 20, " .:-=+*#%@"
+light = (-0.6, 0.6, -0.5)
+L = math.sqrt(sum(c * c for c in light)); light = tuple(c / L for c in light)
+for j in range(H):
+    row = ""
+    for i in range(W):
+        x, y = (i - W / 2) / (W / 2), (H / 2 - j) / (H / 2)
+        d = 1 - x * x - y * y                       # does the ray from this pixel hit the sphere?
+        if d < 0:
+            row += " "
+        else:
+            z = -math.sqrt(d)                       # the point on the front of the sphere
+            bright = max(0, x * light[0] + y * light[1] + z * light[2])   # surface facing the light
+            row += shades[int(bright * (len(shades) - 1))]
+    print(row)
+```
+
+**What you should see:** A shaded ball, bright at the top left where it faces the light and dark at the bottom right. Real ray tracers do this for millions of pixels and many bounces.
+
+```text
+                    +                   
+            #%%#####***+++==-           
+         %%%%%%%%####***+++==--:        
+      %%%%%%%%%%%####***+++==--::.      
+     %%%%%%%%%%%####****+++==--::..     
+   %%%%%%%%%%%%####****+++===--::..     
+  #%%%%%%%%%%#####****+++===--:::..     
+ #%%%%%%%%%######****+++===---::..      
+ ###%%%%#######****++++===--:::..       
+ ###########*****++++===---:::..        
++**#####*******++++===----::...         
+ **********++++++===----:::...          
+ +++++++++++++====----:::...            
+ -==+++++======----::::...              
+  -========-----::::....                
+   :--------:::::....                   
+     ::::::::.....                      
+       ......
+```
+
 ## Tools you will meet
 
 - Three.js

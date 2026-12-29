@@ -87,6 +87,30 @@
 <li>Hearing and how to test it</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Model a plucked string and run a listening test against a recording.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Audio programming creates and shapes sound with code: music apps, game sound, voice calls, effects pedals. Sound is a wave, stored as numbers (samples), usually 44,100 or 48,000 per second.</p>
+<p><strong>2. Confident.</strong> Learn to generate tones, mix signals, change volume (in decibels), and apply simple <strong>filters</strong> and effects such as echo. Python with NumPy is fine for learning; real-time audio is usually C++ (JUCE).</p>
+<p><strong>3. Advanced.</strong> Advanced work: real-time constraints (a late buffer is a click you can hear), FFTs and spectral effects, synthesis methods, spatial audio, and plugin formats.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: digital signal processing theory, audio machine learning (source separation, generation) and psychoacoustics.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> math, struct, wave, os, tempfile
+
+rate, seconds = <span class="hljs-number">22050</span>, <span class="hljs-number">1.5</span>
+notes = [(<span class="hljs-number">261.63</span>, <span class="hljs-number">0.5</span>), (<span class="hljs-number">329.63</span>, <span class="hljs-number">0.5</span>), (<span class="hljs-number">392.00</span>, <span class="hljs-number">0.5</span>)]     <span class="hljs-comment"># C, E, G: a C major arpeggio</span>
+samples = []
+<span class="hljs-keyword">for</span> freq, dur <span class="hljs-keyword">in</span> notes:
+    n = <span class="hljs-built_in">int</span>(rate * dur)
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        envelope = <span class="hljs-built_in">min</span>(<span class="hljs-number">1</span>, i / <span class="hljs-number">500</span>, (n - i) / <span class="hljs-number">500</span>)          <span class="hljs-comment"># fade in and out to avoid clicks</span>
+        samples.append(<span class="hljs-number">0.4</span> * envelope * math.sin(<span class="hljs-number">2</span> * math.pi * freq * i / rate))
+
+path = os.path.join(tempfile.gettempdir(), <span class="hljs-string">&quot;arpeggio.wav&quot;</span>)
+<span class="hljs-keyword">with</span> wave.<span class="hljs-built_in">open</span>(path, <span class="hljs-string">&quot;w&quot;</span>) <span class="hljs-keyword">as</span> w:
+    w.setnchannels(<span class="hljs-number">1</span>); w.setsampwidth(<span class="hljs-number">2</span>); w.setframerate(rate)
+    w.writeframes(<span class="hljs-string">b&quot;&quot;</span>.join(struct.pack(<span class="hljs-string">&quot;&lt;h&quot;</span>, <span class="hljs-built_in">int</span>(s * <span class="hljs-number">32767</span>)) <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> samples))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;wrote <span class="hljs-subst">{<span class="hljs-built_in">len</span>(samples):,}</span> samples (<span class="hljs-subst">{<span class="hljs-built_in">len</span>(samples) / rate:<span class="hljs-number">.1</span>f}</span> s) to <span class="hljs-subst">{os.path.basename(path)}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> A WAV file with three notes is written to your temp folder; open it in any music player. The short fade on each note is what stops the clicks you would otherwise hear.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">wrote 33,075 samples (1.5 s) to arpeggio.wav</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>JUCE</li>

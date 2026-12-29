@@ -55,6 +55,43 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Take a slow public page, rebuild it, and measure the difference on a cheap phone with real people.
 
+## Learn it, level by level
+
+**1. Beginner.** The front end is everything you see and touch in a website or web app. Three languages build it: **HTML** for structure (headings, buttons, forms), **CSS** for looks (colour, layout), and **JavaScript** for behaviour (what happens on a click).
+
+**2. Confident.** Learn the **DOM** (the page as a tree your code can change), **events**, forms, and responsive layout with Flexbox and Grid so pages work on phones. Then a framework such as React, which rebuilds the page from data whenever the data changes.
+
+**3. Advanced.** Advanced work: state management, routing, performance (loading less, rendering faster), accessibility, testing, and security in the browser (never put user input into the page as raw HTML).
+
+**4. Master's level.** Master's level: rendering engines and frameworks' internals, web performance research, and design systems used by large teams.
+
+## See it in code
+
+```python
+import html
+
+# Build a product list from data, the way a front-end framework renders a page.
+products = [{"name": "Masala chai", "price": 40},
+            {"name": "Filter coffee", "price": 35},
+            {"name": "<script>alert('hi')</script>", "price": 1}]   # hostile input from a user
+
+def render(items):
+    rows = "\n".join(f'  <li>{html.escape(p["name"])} - Rs {p["price"]}</li>' for p in items)
+    return f'<ul class="menu">\n{rows}\n</ul>'
+
+print(render(products))
+```
+
+**What you should see:** An HTML list built from data. The hostile name is escaped into harmless text instead of running as a script: frameworks like React do this escaping for you.
+
+```text
+<ul class="menu">
+  <li>Masala chai - Rs 40</li>
+  <li>Filter coffee - Rs 35</li>
+  <li>&lt;script&gt;alert(&#x27;hi&#x27;)&lt;/script&gt; - Rs 1</li>
+</ul>
+```
+
 ## Tools you will meet
 
 - VS Code

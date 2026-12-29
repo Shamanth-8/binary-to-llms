@@ -87,6 +87,48 @@
 <li>Geometry processing</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Add one variance-reduction method to a path tracer and show how much noise it removes for the same time.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Computer graphics makes pictures with code. A 3D scene is made of <strong>triangles</strong>; a <strong>camera</strong> looks at them; the computer works out which pixel each triangle covers and what colour it should be.</p>
+<p><strong>2. Confident.</strong> Learn coordinates and vectors, transforms (move, rotate, scale), projection onto the screen, and simple lighting: a surface is brighter when it faces the light. OpenGL, WebGL or a game engine let you try this quickly.</p>
+<p><strong>3. Advanced.</strong> Advanced topics: shaders on the GPU, texture mapping, shadows, physically based rendering, and <strong>ray tracing</strong>, which follows light rays through the scene.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: global illumination, real-time ray tracing, neural rendering and geometry processing (see T13).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A tiny ray tracer: one sphere, one light, drawn with text characters.</span>
+<span class="hljs-keyword">import</span> math
+W, H, shades = <span class="hljs-number">40</span>, <span class="hljs-number">20</span>, <span class="hljs-string">&quot; .:-=+*#%@&quot;</span>
+light = (-<span class="hljs-number">0.6</span>, <span class="hljs-number">0.6</span>, -<span class="hljs-number">0.5</span>)
+L = math.sqrt(<span class="hljs-built_in">sum</span>(c * c <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> light)); light = <span class="hljs-built_in">tuple</span>(c / L <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> light)
+<span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(H):
+    row = <span class="hljs-string">&quot;&quot;</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(W):
+        x, y = (i - W / <span class="hljs-number">2</span>) / (W / <span class="hljs-number">2</span>), (H / <span class="hljs-number">2</span> - j) / (H / <span class="hljs-number">2</span>)
+        d = <span class="hljs-number">1</span> - x * x - y * y                       <span class="hljs-comment"># does the ray from this pixel hit the sphere?</span>
+        <span class="hljs-keyword">if</span> d &lt; <span class="hljs-number">0</span>:
+            row += <span class="hljs-string">&quot; &quot;</span>
+        <span class="hljs-keyword">else</span>:
+            z = -math.sqrt(d)                       <span class="hljs-comment"># the point on the front of the sphere</span>
+            bright = <span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, x * light[<span class="hljs-number">0</span>] + y * light[<span class="hljs-number">1</span>] + z * light[<span class="hljs-number">2</span>])   <span class="hljs-comment"># surface facing the light</span>
+            row += shades[<span class="hljs-built_in">int</span>(bright * (<span class="hljs-built_in">len</span>(shades) - <span class="hljs-number">1</span>))]
+    <span class="hljs-built_in">print</span>(row)</code></pre></div>
+<p><strong>What you should see:</strong> A shaded ball, bright at the top left where it faces the light and dark at the bottom right. Real ray tracers do this for millions of pixels and many bounces.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">                    +                   
+            #%%#####***+++==-           
+         %%%%%%%%####***+++==--:        
+      %%%%%%%%%%%####***+++==--::.      
+     %%%%%%%%%%%####****+++==--::..     
+   %%%%%%%%%%%%####****+++===--::..     
+  #%%%%%%%%%%#####****+++===--:::..     
+ #%%%%%%%%%######****+++===---::..      
+ ###%%%%#######****++++===--:::..       
+ ###########*****++++===---:::..        
++**#####*******++++===----::...         
+ **********++++++===----:::...          
+ +++++++++++++====----:::...            
+ -==+++++======----::::...              
+  -========-----::::....                
+   :--------:::::....                   
+     ::::::::.....                      
+       ......</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Three.js</li>

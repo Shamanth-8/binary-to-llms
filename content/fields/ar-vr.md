@@ -54,6 +54,36 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Compare two ways of moving around a VR room and measure comfort with a standard questionnaire.
 
+## Learn it, level by level
+
+**1. Beginner.** Virtual reality (VR) puts you inside a computer-made world; augmented reality (AR) adds digital things to the real world through a phone or glasses. Both must track where your head is and redraw very quickly, or people feel sick.
+
+**2. Confident.** Learn 3D basics (coordinates, rotations), a game engine with XR support (Unity or Unreal), and the rules of comfort: keep frame rates high, avoid moving the camera without the user moving, keep text readable.
+
+**3. Advanced.** Advanced work: tracking and SLAM, hand and eye input, spatial audio, placing objects on real surfaces, multi-user shared spaces, and performance on headsets.
+
+**4. Master's level.** Master's level: perception research, rendering optimisations such as foveated rendering, and human factors in mixed reality.
+
+## See it in code
+
+```python
+# Why VR needs high frame rates: how far the world "lags" when you turn your head.
+head_speed_deg_per_s = 200                          # a quick head turn
+for fps in (30, 60, 90, 120):
+    frame_ms = 1000 / fps
+    lag_deg = head_speed_deg_per_s * frame_ms / 1000
+    print(f"{fps:3} fps: {frame_ms:5.1f} ms per frame, the world trails by {lag_deg:4.1f} degrees")
+```
+
+**What you should see:** At 30 fps the view trails a fast head turn by several degrees, which causes discomfort; at 90 to 120 fps the lag shrinks a lot. That is why headsets target 90 Hz or more.
+
+```text
+ 30 fps:  33.3 ms per frame, the world trails by  6.7 degrees
+ 60 fps:  16.7 ms per frame, the world trails by  3.3 degrees
+ 90 fps:  11.1 ms per frame, the world trails by  2.2 degrees
+120 fps:   8.3 ms per frame, the world trails by  1.7 degrees
+```
+
 ## Tools you will meet
 
 - Unity

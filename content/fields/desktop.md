@@ -54,6 +54,41 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Write a text buffer that stays fast on a file of one gigabyte and compare two data structures for it.
 
+## Learn it, level by level
+
+**1. Beginner.** Desktop applications are programs installed on a computer, with windows, menus and files: editors, design tools, accounting software. They can use the full power of the machine and work offline.
+
+**2. Confident.** Pick a toolkit: Python with Tkinter or Qt, C# with .NET, Java with JavaFX, or web technologies inside Electron or Tauri. Learn windows, widgets, layouts, menus, file dialogs and the **event loop**, which waits for clicks and keys.
+
+**3. Advanced.** Advanced work: background threads so the window never freezes, saving settings, packaging installers for Windows, macOS and Linux, auto-updates, and accessibility.
+
+**4. Master's level.** Master's level: GUI framework internals, native performance, and cross-platform design trade-offs.
+
+## See it in code
+
+```python
+# The event loop at the heart of every desktop app, without opening a window.
+from collections import deque
+
+events = deque([("click", "Open"), ("key", "Ctrl+S"), ("click", "Close")])
+handlers = {
+    ("click", "Open"): lambda: "show the file dialog",
+    ("key", "Ctrl+S"): lambda: "save the document",
+    ("click", "Close"): lambda: "ask to save, then quit",
+}
+while events:                                   # a real app waits here for the next event
+    event = events.popleft()
+    print(f"{event[0]:5} {event[1]:7} -> {handlers[event]()}")
+```
+
+**What you should see:** Each event is matched to its handler in turn. Tkinter's `mainloop()` and every other GUI toolkit run this loop for you. If one handler takes too long, the whole window freezes, which is why slow work goes to a thread.
+
+```text
+click Open    -> show the file dialog
+key   Ctrl+S  -> save the document
+click Close   -> ask to save, then quit
+```
+
 ## Tools you will meet
 
 - Qt

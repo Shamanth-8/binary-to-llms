@@ -55,6 +55,62 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Build a system with simple rules and show, with pictures and numbers, how one rule changes the whole result.
 
+## Learn it, level by level
+
+**1. Beginner.** Creative coding uses programming to make art: drawings, animations, music, installations. The goal is expression, not a business problem, so experimenting is the whole point.
+
+**2. Confident.** Start with Processing or p5.js, or Python with turtle. Learn loops to repeat shapes, randomness for variety, and simple maths (sine waves, polar coordinates) for patterns. Small rule changes make big visual changes.
+
+**3. Advanced.** Advanced work: generative systems (L-systems, noise fields, particles), shaders, interaction with sound and cameras, and physical work with Arduino and projection.
+
+**4. Master's level.** Master's level: computational aesthetics, procedural generation research and AI as a creative partner.
+
+## See it in code
+
+```python
+import math
+
+# A rose curve r = cos(k * theta), drawn in text. Change k and watch the petals change.
+k, size = 4, 12
+grid = [[" "] * (4 * size + 1) for _ in range(2 * size + 1)]
+for step in range(2000):
+    theta = step / 2000 * 2 * math.pi
+    r = math.cos(k * theta)
+    x, y = r * math.cos(theta), r * math.sin(theta)
+    grid[int(size - y * size)][int(2 * size + 2 * x * size)] = "*"
+print("\n".join("".join(row) for row in grid))
+```
+
+**What you should see:** A flower with eight petals made from one line of maths. Try k = 3 (three petals) or k = 2.5 and see how a tiny change transforms the picture.
+
+```text
+                     ******                      
+                     *    *                      
+                    **    **                     
+      *******       *      *       *******       
+      *     ***     *      *     ***     *       
+      **      ***   *      *   ***      **       
+       ***      *** **    ** ***      ***        
+         ***      ** *    * **      ***          
+           ***     ***    ***     ***            
+             ****    **  **    ****              
+ *******************  ****  *******************  
+**                ************                ** 
+**                ************                ***
+ *******************  ****  *******************  
+             ****    **  **    ****              
+           ***     ***    ***     ***            
+         ***      ** *    * **      ***          
+       ***      *** **    ** ***      ***        
+      **      ***   *      *   ***      **       
+      *     ***     *      *     ***     *       
+      *******       *      *       *******       
+                    **    **                     
+                     *    *                      
+                     ******                      
+                       *
+```
+
 ## Tools you will meet
 
 - p5.js

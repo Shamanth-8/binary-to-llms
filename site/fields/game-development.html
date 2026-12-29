@@ -87,6 +87,31 @@
 <li>Research on players and motivation</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Write a level generator and test whether players can tell its levels from hand-made ones.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Game development combines code, art, sound and design into something fun. Every game runs a <strong>game loop</strong>: read input, update the world, draw the frame, many times a second.</p>
+<p><strong>2. Confident.</strong> Start small: Pong, a platformer, a puzzle. Learn an engine (Godot, Unity or Unreal), sprites and scenes, collisions, simple physics, and how to make controls feel good. Finishing small games teaches more than starting a big one.</p>
+<p><strong>3. Advanced.</strong> Advanced work: game AI (path-finding, state machines), animation systems, level design, saving games, multiplayer networking, and performance on target devices.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: procedural generation, game AI research, player modelling and the design of large systems (see T4).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># The game loop: input, update, draw. A ball bounces in a box.</span>
+x, y, vx, vy = <span class="hljs-number">2.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">1.5</span>, <span class="hljs-number">1.0</span>
+W, H, dt = <span class="hljs-number">20</span>, <span class="hljs-number">6</span>, <span class="hljs-number">1.0</span>
+<span class="hljs-keyword">for</span> frame <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">8</span>):
+    x, y = x + vx * dt, y + vy * dt                 <span class="hljs-comment"># update</span>
+    <span class="hljs-keyword">if</span> x &lt;= <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> x &gt;= W - <span class="hljs-number">1</span>: vx = -vx; x = <span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">min</span>(x, W - <span class="hljs-number">1</span>))   <span class="hljs-comment"># bounce off walls</span>
+    <span class="hljs-keyword">if</span> y &lt;= <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> y &gt;= H - <span class="hljs-number">1</span>: vy = -vy; y = <span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">min</span>(y, H - <span class="hljs-number">1</span>))
+    grid = [[<span class="hljs-string">&quot;.&quot;</span> <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(W)] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(H)]
+    grid[<span class="hljs-built_in">int</span>(y)][<span class="hljs-built_in">int</span>(x)] = <span class="hljs-string">&quot;O&quot;</span>                      <span class="hljs-comment"># draw</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;frame <span class="hljs-subst">{frame}</span>: &quot;</span> + <span class="hljs-string">&quot;&quot;</span>.join(grid[<span class="hljs-built_in">int</span>(y)]))</code></pre></div>
+<p><strong>What you should see:</strong> The ball moves each frame and reverses when it reaches an edge. Engines run this loop 60 or more times a second and hide most of it from you.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">frame 0: ...O................
+frame 1: .....O..............
+frame 2: ......O.............
+frame 3: ........O...........
+frame 4: .........O..........
+frame 5: ...........O........
+frame 6: ............O.......
+frame 7: ..............O.....</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Godot</li>

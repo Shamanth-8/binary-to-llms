@@ -86,6 +86,31 @@
 <li>Deterministic networking</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Implement two ways to cull unseen objects and measure them on three very different scenes.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> A game engine is the toolkit underneath many games: rendering, physics, sound, input, scenes and an editor. Unity, Unreal and Godot are the best known.</p>
+<p><strong>2. Confident.</strong> Engines organise games as <strong>scenes</strong> full of <strong>objects</strong>, each with <strong>components</strong> (a sprite, a collider, a script). Understanding the update order and how physics steps are timed helps you fix most odd bugs.</p>
+<p><strong>3. Advanced.</strong> Advanced topics: entity-component-system (ECS) design for speed, asset pipelines, scripting systems, editor tools, and profiling.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: writing your own engine, data-oriented design, and engine architecture for large worlds.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A tiny entity-component system: entities are ids, components are plain data.</span>
+positions = {<span class="hljs-number">1</span>: [<span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>], <span class="hljs-number">2</span>: [<span class="hljs-number">5.0</span>, <span class="hljs-number">0.0</span>], <span class="hljs-number">3</span>: [<span class="hljs-number">0.0</span>, <span class="hljs-number">9.0</span>]}
+velocities = {<span class="hljs-number">1</span>: [<span class="hljs-number">1.0</span>, <span class="hljs-number">0.5</span>], <span class="hljs-number">2</span>: [-<span class="hljs-number">0.5</span>, <span class="hljs-number">0.0</span>]}         <span class="hljs-comment"># entity 3 does not move</span>
+gravity = {<span class="hljs-number">1</span>}                                       <span class="hljs-comment"># only entity 1 falls</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">movement_system</span>(<span class="hljs-params">dt</span>):
+    <span class="hljs-keyword">for</span> e, v <span class="hljs-keyword">in</span> velocities.items():
+        positions[e][<span class="hljs-number">0</span>] += v[<span class="hljs-number">0</span>] * dt
+        positions[e][<span class="hljs-number">1</span>] += v[<span class="hljs-number">1</span>] * dt
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">gravity_system</span>(<span class="hljs-params">dt</span>):
+    <span class="hljs-keyword">for</span> e <span class="hljs-keyword">in</span> gravity:
+        velocities[e][<span class="hljs-number">1</span>] -= <span class="hljs-number">9.8</span> * dt
+
+<span class="hljs-keyword">for</span> tick <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>):
+    gravity_system(<span class="hljs-number">0.1</span>); movement_system(<span class="hljs-number">0.1</span>)
+<span class="hljs-built_in">print</span>({e: [<span class="hljs-built_in">round</span>(c, <span class="hljs-number">2</span>) <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> p] <span class="hljs-keyword">for</span> e, p <span class="hljs-keyword">in</span> positions.items()})</code></pre></div>
+<p><strong>What you should see:</strong> Each system only touches the entities that have its components: entity 1 moves and falls, entity 2 slides, entity 3 stays still. Engines such as Unity&#39;s DOTS and Bevy are built this way.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">{1: [0.3, -0.44], 2: [4.85, 0.0], 3: [0.0, 9.0]}</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>C++</li>

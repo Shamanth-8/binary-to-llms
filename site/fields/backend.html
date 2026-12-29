@@ -87,6 +87,39 @@
 <li>Capacity planning with queueing theory</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Build one service in two designs, one program and several services, then compare speed, failures and effort.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> The back end is the hidden half of an app: it stores data, applies the rules (can this user see this order?) and answers requests from the front end, usually over <strong>HTTP</strong> with <strong>JSON</strong>.</p>
+<p><strong>2. Confident.</strong> Learn one server language and framework (Python with FastAPI or Django, Java with Spring, Node with Express), <strong>REST</strong> APIs with clear URLs and status codes, a SQL database, and authentication.</p>
+<p><strong>3. Advanced.</strong> Advanced work: caching, background jobs and queues, rate limiting, API versioning, testing, observability and designing for many servers at once.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: distributed data, event-driven architecture, consistency trade-offs and large-scale system design (see T2).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> json, threading, urllib.request
+<span class="hljs-keyword">from</span> http.server <span class="hljs-keyword">import</span> BaseHTTPRequestHandler, HTTPServer
+
+ORDERS = {<span class="hljs-string">&quot;101&quot;</span>: {<span class="hljs-string">&quot;item&quot;</span>: <span class="hljs-string">&quot;masala dosa&quot;</span>, <span class="hljs-string">&quot;status&quot;</span>: <span class="hljs-string">&quot;cooking&quot;</span>}}
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Api</span>(<span class="hljs-title class_ inherited__">BaseHTTPRequestHandler</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">do_GET</span>(<span class="hljs-params">self</span>):
+        order = ORDERS.get(<span class="hljs-variable language_">self</span>.path.rsplit(<span class="hljs-string">&quot;/&quot;</span>, <span class="hljs-number">1</span>)[-<span class="hljs-number">1</span>])
+        <span class="hljs-variable language_">self</span>.send_response(<span class="hljs-number">200</span> <span class="hljs-keyword">if</span> order <span class="hljs-keyword">else</span> <span class="hljs-number">404</span>)
+        <span class="hljs-variable language_">self</span>.send_header(<span class="hljs-string">&quot;Content-Type&quot;</span>, <span class="hljs-string">&quot;application/json&quot;</span>)
+        <span class="hljs-variable language_">self</span>.end_headers()
+        <span class="hljs-variable language_">self</span>.wfile.write(json.dumps(order <span class="hljs-keyword">or</span> {<span class="hljs-string">&quot;error&quot;</span>: <span class="hljs-string">&quot;not found&quot;</span>}).encode())
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">log_message</span>(<span class="hljs-params">self, *args</span>):
+        <span class="hljs-keyword">pass</span>
+
+server = HTTPServer((<span class="hljs-string">&quot;127.0.0.1&quot;</span>, <span class="hljs-number">0</span>), Api)
+threading.Thread(target=server.serve_forever, daemon=<span class="hljs-literal">True</span>).start()
+base = <span class="hljs-string">f&quot;http://127.0.0.1:<span class="hljs-subst">{server.server_address[<span class="hljs-number">1</span>]}</span>&quot;</span>
+<span class="hljs-built_in">print</span>(urllib.request.urlopen(base + <span class="hljs-string">&quot;/orders/101&quot;</span>).read().decode())
+<span class="hljs-keyword">try</span>:
+    urllib.request.urlopen(base + <span class="hljs-string">&quot;/orders/999&quot;</span>)
+<span class="hljs-keyword">except</span> urllib.error.HTTPError <span class="hljs-keyword">as</span> e:
+    <span class="hljs-built_in">print</span>(e.code, e.read().decode())
+server.shutdown()</code></pre></div>
+<p><strong>What you should see:</strong> A real HTTP API on your machine: order 101 comes back as JSON, and a missing order returns status 404 with an error message.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">{&quot;item&quot;: &quot;masala dosa&quot;, &quot;status&quot;: &quot;cooking&quot;}
+404 {&quot;error&quot;: &quot;not found&quot;}</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>FastAPI, Express or Spring</li>
