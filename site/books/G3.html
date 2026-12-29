@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G3: JavaScript and TypeScript · Binary to LLMs</title>
+<meta name="description" content="JavaScript and TypeScript. How a language written in 10 days in 1995 ended up running on billions of devices; JavaScript syntax from zero: values, types, let and const, functions and arrow functions; Objects, arrays and the big three array methods: map, filter, reduce; Closures, prototypes and…">
+<meta property="og:title" content="G3: JavaScript and TypeScript · Binary to LLMs">
+<meta property="og:description" content="JavaScript and TypeScript. How a language written in 10 days in 1995 ended up running on billions of devices; JavaScript syntax from zero: values, types, let and const, functions and arrow functions; Objects, arrays and the big three array methods: map, filter, reduce; Closures, prototypes and…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-G" data-book="G3" data-next="books/G4.html" data-prev="books/G2.html" data-up="floors/1996.html" data-down="floors/1994.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-running-javascript">2. Running JavaScript</a></li><li class="toc-2"><a href="#3-values-types-let-and-const">3. Values, types, let and const</a></li><li class="toc-2"><a href="#4-functions-and-arrow-functions">4. Functions and arrow functions</a></li><li class="toc-2"><a href="#5-objects-arrays-and-map-filter-reduce">5. Objects, arrays, and map, filter, reduce</a></li><li class="toc-2"><a href="#6-closures-prototypes-and-classes">6. Closures, prototypes and classes</a></li><li class="toc-2"><a href="#7-the-event-loop">7. The event loop</a></li><li class="toc-2"><a href="#8-callbacks-promises-and-asyncawait">8. Callbacks, promises and async/await</a></li><li class="toc-2"><a href="#9-modules">9. Modules</a></li><li class="toc-2"><a href="#10-the-dom-javascript-in-the-browser">10. The DOM: JavaScript in the browser</a></li><li class="toc-2"><a href="#11-nodejs-basics-files-and-http">11. Node.js basics: files and HTTP</a></li><li class="toc-2"><a href="#12-typescript">12. TypeScript</a></li><li class="toc-2"><a href="#13-how-ai-is-changing-it">13. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-G" data-book-page="G3">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1995.html">Floor 1995</a></li><li><span aria-current="page">G3: JavaScript and TypeScript</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-G">G</span> Language guides</p>
+  <h1><span class="book-head-id">G3</span> JavaScript and TypeScript</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who knows some Python and wants the language of every web browser, plus the typed version most teams now use · <strong>Before this:</strong> <a href="../books/M10.html">Lesson 10: The internet and the web</a>, <a href="../books/M12.html">Lesson 12: Choosing a language</a>, and <a href="../books/M5.html">Lesson 5: C from scratch</a> for what &quot;compiled&quot; and &quot;memory&quot; mean · <strong>Time to read:</strong> about 70 minutes, plus an evening of building</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="G3" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/languages/G03-javascript-and-typescript.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>How a language written in 10 days in 1995 ended up running on billions of devices</li><li>JavaScript syntax from zero: values, types, <code>let</code> and <code>const</code>, functions and arrow functions</li><li>Objects, arrays and the big three array methods: <code>map</code>, <code>filter</code>, <code>reduce</code></li><li>Closures, prototypes and classes, and how they connect</li><li><strong>The event loop</strong>, explained with diagrams, and why JavaScript never blocks</li><li>Callbacks, promises and <code>async</code>/<code>await</code></li><li>Modules, the DOM in the browser, and Node.js on the server (<code>fs</code>, <code>http</code>)</li><li>TypeScript: types, interfaces, generics, narrowing and <code>tsconfig.json</code></li><li>Build along: a Node command-line tool and a typed TypeScript module, both with tests</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M10.html" data-book="M10" title="The internet and the web"><span class="chip-id">M10</span><span class="chip-title">The internet and the web</span></a><a class="chip part-M" href="../books/M12.html" data-book="M12" title="Choosing a language: why Python here, Java there"><span class="chip-id">M12</span><span class="chip-title">Choosing a language: why Python here, Java there</span></a><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1995.html"><span class="chip-id">1995</span><span class="chip-title">Floor 1995</span></a><a class="chip chip-floor" href="../floors/2008.html"><span class="chip-id">2008</span><span class="chip-title">Floor 2008</span></a><a class="chip chip-floor" href="../floors/2012.html"><span class="chip-id">2012</span><span class="chip-title">Floor 2012</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/languages/G03-js-ts"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/languages/G03-js-ts</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>In <strong>May 1995</strong>, <strong>Brendan Eich</strong> at <strong>Netscape</strong> was asked for a scripting language so web pages could react to clicks without asking the server. He wrote the first version in about <strong>10 days</strong>. Called Mocha, then LiveScript, it was renamed <strong>JavaScript</strong> in a marketing deal with Sun, whose Java was the hot new thing; the two languages are otherwise unrelated.</p>
+<p>Microsoft copied it as <strong>JScript</strong> for Internet Explorer 3 in 1996. Two slightly different languages was a mess, so Netscape gave it to the standards body <strong>Ecma International</strong>. The standard is called <strong>ECMAScript</strong>; &quot;JavaScript&quot; is the everyday name.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+<th>Why it mattered</th>
+</tr></thead>
+<tbody><tr><td>1995</td>
+<td>JavaScript ships in Netscape Navigator 2</td>
+<td>Web pages can run code</td>
+</tr>
+<tr><td>1996 to early 2000s</td>
+<td><strong>The browser wars</strong>: Netscape vs Internet Explorer</td>
+<td>Each browser added its own features; code often worked in only one. IE won, then development stalled for years</td>
+</tr>
+<tr><td>1997, 1999</td>
+<td>ECMAScript 1, then ES3; Microsoft adds <code>XMLHttpRequest</code> to IE5</td>
+<td>One written standard, and pages can fetch data in the background</td>
+</tr>
+<tr><td>2004 to 2005</td>
+<td>Gmail and Google Maps; the term <strong>AJAX</strong> (&quot;Asynchronous JavaScript and XML&quot;) is coined in 2005</td>
+<td>Web pages start feeling like desktop apps</td>
+</tr>
+<tr><td>2008</td>
+<td>Google Chrome ships with the <strong>V8</strong> engine</td>
+<td>V8 compiles JavaScript to machine code just in time (JIT). JavaScript got many times faster, and the other browsers raced to catch up</td>
+</tr>
+<tr><td>2009</td>
+<td>ES5 (strict mode, built-in JSON); <strong>Node.js</strong> by Ryan Dahl</td>
+<td>Node took V8 out of the browser and added an event loop for files and networks. JavaScript on servers</td>
+</tr>
+<tr><td>2010</td>
+<td><strong>npm</strong>, the Node package manager</td>
+<td>Sharing code became one command. Today it is the largest package registry in the world</td>
+</tr>
+<tr><td>2012</td>
+<td><strong>TypeScript</strong> from Microsoft, led by Anders Hejlsberg (who also designed C#)</td>
+<td>JavaScript with optional static types, compiled down to plain JavaScript</td>
+</tr>
+<tr><td>2015</td>
+<td><strong>ES2015 (ES6)</strong>, the biggest update ever: <code>let</code>/<code>const</code>, arrow functions, classes, modules, promises, template strings</td>
+<td>Modern JavaScript. Since then a new edition comes out every year (ES2016, ES2017 ...)</td>
+</tr>
+</tbody></table></div>
+<p>Today JavaScript is the only programming language every browser runs from source (the other option, WebAssembly, is a compact binary format that C, C++, Rust and Go can compile to). With Node.js it also runs servers, command-line tools, desktop apps (VS Code is built on Electron, which is Chrome plus Node) and phone apps (React Native).</p>
+<h2 id="2-running-javascript">2. Running JavaScript<a class="h-anchor" href="#2-running-javascript" aria-label="Link to this section">#</a></h2>
+<p>Two places to run it:</p>
+<ul>
+<li><strong>The browser</strong>: press F12, open the Console tab, type <code>2 + 3</code>. Every browser has a JavaScript engine (V8 in Chrome and Edge, SpiderMonkey in Firefox, JavaScriptCore in Safari).</li>
+<li><strong>Node.js</strong> on your laptop: install it, then <code>node file.js</code>, or just <code>node</code> for an interactive prompt like Python&#39;s.</li>
+</ul>
+<p>V8 first turns your code into bytecode and interprets it; functions that run many times (&quot;hot&quot; code) are then compiled to machine code by an optimising JIT compiler, the same idea as Java&#39;s JVM (Lesson 7).</p>
+<h2 id="3-values-types-let-and-const">3. Values, types, <code>let</code> and <code>const</code><a class="h-anchor" href="#3-values-types-let-and-const" aria-label="Link to this section">#</a></h2>
+<p>JavaScript is <strong>dynamically typed</strong> like Python: variables do not have types, values do. There are seven <strong>primitive</strong> types and then objects. From <code>01_basics.js</code>:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> examples = [<span class="hljs-number">42</span>, <span class="hljs-number">3.14</span>, <span class="hljs-string">&quot;Bangalore&quot;</span>, <span class="hljs-literal">true</span>, <span class="hljs-literal">undefined</span>, <span class="hljs-literal">null</span>, <span class="hljs-number">10n</span>, <span class="hljs-title class_">Symbol</span>(<span class="hljs-string">&quot;id&quot;</span>), {}, [], <span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) {}];
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> v <span class="hljs-keyword">of</span> examples) <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">String</span>(v).<span class="hljs-title function_">padEnd</span>(<span class="hljs-number">12</span>), <span class="hljs-keyword">typeof</span> v);</code></pre></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Value</th>
+<th><code>typeof</code></th>
+<th>Notes</th>
+</tr></thead>
+<tbody><tr><td><code>42</code>, <code>3.14</code></td>
+<td><code>number</code></td>
+<td>Every number is a 64-bit float (Lesson 1), so <code>0.1 + 0.2</code> is <code>0.30000000000000004</code></td>
+</tr>
+<tr><td><code>&quot;Bangalore&quot;</code>, <code>true</code></td>
+<td><code>string</code>, <code>boolean</code></td>
+<td>Strings take single, double or backtick quotes</td>
+</tr>
+<tr><td><code>undefined</code></td>
+<td><code>undefined</code></td>
+<td>&quot;No value was ever given&quot;</td>
+</tr>
+<tr><td><code>null</code></td>
+<td><code>object</code></td>
+<td>&quot;Deliberately empty&quot;. The <code>object</code> answer is a 1995 bug kept so old pages don&#39;t break</td>
+</tr>
+<tr><td><code>10n</code>, <code>Symbol(&quot;id&quot;)</code></td>
+<td><code>bigint</code>, <code>symbol</code></td>
+<td>Whole numbers of any size; unique keys</td>
+</tr>
+<tr><td><code>{}</code>, <code>[]</code>, <code>function () {}</code></td>
+<td><code>object</code>, <code>object</code>, <code>function</code></td>
+<td>Arrays and functions are objects too</td>
+</tr>
+</tbody></table></div>
+<p>Declare variables with <code>const</code> (cannot be reassigned) or <code>let</code> (can be). Both live only inside the <code>{ }</code> block where they are declared. You will see the old <code>var</code> in older code: avoid it, its scoping rules are confusing.</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">let</span> count = <span class="hljs-number">1</span>;
+count = count + <span class="hljs-number">1</span>;          <span class="hljs-comment">// fine</span>
+<span class="hljs-keyword">const</span> city = <span class="hljs-string">&quot;Bangalore&quot;</span>;
+<span class="hljs-comment">// city = &quot;Mysuru&quot;;         // TypeError: Assignment to constant variable.</span></code></pre></div>
+<p>Use <code>const</code> by default. It stops reassignment, not change: a <code>const</code> array can still be pushed to.</p>
+<p>Three traps for Python people:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;5 == &quot;5&quot; -&gt;&#x27;</span>, <span class="hljs-number">5</span> == <span class="hljs-string">&quot;5&quot;</span>);    <span class="hljs-comment">// true: == converts types first</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;5 === &quot;5&quot; -&gt;&#x27;</span>, <span class="hljs-number">5</span> === <span class="hljs-string">&quot;5&quot;</span>);  <span class="hljs-comment">// false: === compares type and value</span>
+<span class="hljs-keyword">const</span> marks = <span class="hljs-number">0</span>;
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(marks || <span class="hljs-number">50</span>, marks ?? <span class="hljs-number">50</span>);   <span class="hljs-comment">// 50 0</span></code></pre></div>
+<ul>
+<li><strong>Always use <code>===</code> and <code>!==</code>.</strong> The loose <code>==</code> has surprising conversion rules.</li>
+<li><strong>Falsy values</strong>: <code>0</code>, <code>&quot;&quot;</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code> and <code>false</code>. Everything else, including <code>[]</code> and <code>{}</code>, is truthy (unlike Python, where an empty list is falsy).</li>
+<li><code>a || b</code> falls back for any falsy <code>a</code>, so a mark of 0 becomes 50. <code>a ?? b</code> falls back only for <code>null</code> or <code>undefined</code>, which is usually what you meant.</li>
+</ul>
+<p>Strings with backticks are <strong>template literals</strong>, like Python f-strings: <code>`Hello, ${name}! 2 + 3 = ${2 + 3}`</code>.</p>
+<h2 id="4-functions-and-arrow-functions">4. Functions and arrow functions<a class="h-anchor" href="#4-functions-and-arrow-functions" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">a, b</span>) { <span class="hljs-keyword">return</span> a + b; }           <span class="hljs-comment">// declaration</span>
+<span class="hljs-keyword">const</span> multiply = <span class="hljs-keyword">function</span> (<span class="hljs-params">a, b</span>) { <span class="hljs-keyword">return</span> a * b; };  <span class="hljs-comment">// expression</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">square</span> = (<span class="hljs-params">x</span>) =&gt; x * x;                   <span class="hljs-comment">// arrow function, implicit return</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">greet</span>(<span class="hljs-params">person = <span class="hljs-string">&quot;friend&quot;</span>, ...extras</span>) { <span class="hljs-comment">// default and rest parameters</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`Hi <span class="hljs-subst">${person}</span>`</span> + (extras.<span class="hljs-property">length</span> ? <span class="hljs-string">` and <span class="hljs-subst">${extras.join(<span class="hljs-string">&quot;, &quot;</span>)}</span>`</span> : <span class="hljs-string">&quot;&quot;</span>);
+}
+<span class="hljs-title function_">greet</span>(<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-string">&quot;Meera&quot;</span>);  <span class="hljs-comment">// &quot;Hi Asha and Ravi, Meera&quot;</span></code></pre></div>
+<p>Functions are <strong>first-class values</strong>: store them, pass them, return them. Arrow functions are the normal choice for small callbacks; unlike other functions they do not get their own <code>this</code>, they use the surrounding one.</p>
+<h2 id="5-objects-arrays-and-map-filter-reduce">5. Objects, arrays, and <code>map</code>, <code>filter</code>, <code>reduce</code><a class="h-anchor" href="#5-objects-arrays-and-map-filter-reduce" aria-label="Link to this section">#</a></h2>
+<p>An <strong>object</strong> is a bag of key-value pairs, like a Python dict, written with almost the same syntax. From <code>02_objects_arrays.js</code>:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> student = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-attr">marks</span>: <span class="hljs-number">88</span>, <span class="hljs-attr">skills</span>: [<span class="hljs-string">&quot;Python&quot;</span>, <span class="hljs-string">&quot;SQL&quot;</span>] };
+student.<span class="hljs-property">city</span> = <span class="hljs-string">&quot;Bangalore&quot;</span>;        <span class="hljs-comment">// add a property</span>
+<span class="hljs-keyword">delete</span> student.<span class="hljs-property">skills</span>;             <span class="hljs-comment">// remove one</span>
+<span class="hljs-keyword">const</span> { name, marks } = student;   <span class="hljs-comment">// destructuring: pull fields into variables</span>
+<span class="hljs-keyword">const</span> updated = { ...student, <span class="hljs-attr">marks</span>: <span class="hljs-number">91</span> };  <span class="hljs-comment">// spread: copy with one change</span></code></pre></div>
+<p>Arrays have methods that take functions. Learn these three and you can replace most loops:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> students = [
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-attr">marks</span>: <span class="hljs-number">88</span> }, { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-attr">marks</span>: <span class="hljs-number">74</span> },
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Meera&quot;</span>, <span class="hljs-attr">marks</span>: <span class="hljs-number">95</span> }, { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Kiran&quot;</span>, <span class="hljs-attr">marks</span>: <span class="hljs-number">58</span> },
+];
+<span class="hljs-keyword">const</span> names  = students.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">s</span>) =&gt;</span> s.<span class="hljs-property">name</span>);              <span class="hljs-comment">// transform each item</span>
+<span class="hljs-keyword">const</span> passed = students.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">s</span>) =&gt;</span> s.<span class="hljs-property">marks</span> &gt;= <span class="hljs-number">60</span>);    <span class="hljs-comment">// keep some items</span>
+<span class="hljs-keyword">const</span> total  = students.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, s</span>) =&gt;</span> sum + s.<span class="hljs-property">marks</span>, <span class="hljs-number">0</span>);  <span class="hljs-comment">// fold into one value</span>
+<span class="hljs-keyword">const</span> ranked = [...students].<span class="hljs-title function_">sort</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> b.<span class="hljs-property">marks</span> - a.<span class="hljs-property">marks</span>);</code></pre></div>
+<div class="code-block"><pre><code class="hljs">names: [ &#39;Asha&#39;, &#39;Ravi&#39;, &#39;Meera&#39;, &#39;Kiran&#39; ]
+passed: [ &#39;Asha&#39;, &#39;Ravi&#39;, &#39;Meera&#39; ]
+average: 78.75
+ranked: Meera(95) Asha(88) Ravi(74) Kiran(58)</code></pre></div>
+<p>How <code>reduce</code> walks the array, with the running total called the <strong>accumulator</strong>:</p>
+<div class="code-block"><pre><code class="hljs">start: sum = 0
+Asha  88 -&gt; sum = 0 + 88   = 88
+Ravi  74 -&gt; sum = 88 + 74  = 162
+Meera 95 -&gt; sum = 162 + 95 = 257
+Kiran 58 -&gt; sum = 257 + 58 = 315   &lt;- the result</code></pre></div>
+<p>Two warnings. <code>sort</code> changes the array in place, so copy it first with <code>[...arr]</code>. And without a compare function, <code>sort</code> compares items as strings, so <code>[10, 9, 1].sort()</code> gives <code>[1, 10, 9]</code>. Always pass <code>(a, b) =&gt; a - b</code> for numbers.</p>
+<p>Objects are passed <strong>by reference</strong>, like Python lists: <code>const b = a; b.x = 99;</code> changes <code>a.x</code> too. <code>JSON.stringify</code> and <code>JSON.parse</code> convert objects to and from JSON text.</p>
+<h2 id="6-closures-prototypes-and-classes">6. Closures, prototypes and classes<a class="h-anchor" href="#6-closures-prototypes-and-classes" aria-label="Link to this section">#</a></h2>
+<p>A <strong>closure</strong> is a function that remembers the variables of the place where it was created, even after that place has finished running. From <code>03_closures_classes.js</code>:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">makeCounter</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> count = <span class="hljs-number">0</span>;             <span class="hljs-comment">// private: nothing outside can reach it</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> { count += <span class="hljs-number">1</span>; <span class="hljs-keyword">return</span> count; };
+}
+<span class="hljs-keyword">const</span> c1 = <span class="hljs-title function_">makeCounter</span>();
+<span class="hljs-keyword">const</span> c2 = <span class="hljs-title function_">makeCounter</span>();
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">c1</span>(), <span class="hljs-title function_">c1</span>(), <span class="hljs-title function_">c1</span>(), <span class="hljs-string">&quot;| c2:&quot;</span>, <span class="hljs-title function_">c2</span>());   <span class="hljs-comment">// 1 2 3 | c2: 1</span></code></pre></div>
+<div class="code-block"><pre><code class="hljs">makeCounter() call #1           makeCounter() call #2
++-----------------+             +-----------------+
+| count: 3        | &lt;- c1       | count: 1        | &lt;- c2
++-----------------+             +-----------------+
+each returned arrow function keeps its own box alive</code></pre></div>
+<p>Closures are everywhere in JavaScript: every event handler and callback that uses an outside variable is one.</p>
+<p><strong>Prototypes.</strong> JavaScript did not start with classes. Instead every object has a hidden link to another object, its <strong>prototype</strong>. When you read a property that the object does not have, JavaScript follows the link and looks there, then that object&#39;s prototype, and so on (the <strong>prototype chain</strong>).</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> animal = { <span class="hljs-title function_">speak</span>(<span class="hljs-params"></span>) { <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.name}</span> makes a sound`</span>; } };
+<span class="hljs-keyword">const</span> dog = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">create</span>(animal);   <span class="hljs-comment">// dog&#x27;s prototype is animal</span>
+dog.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;Bruno&quot;</span>;
+dog.<span class="hljs-title function_">speak</span>();                          <span class="hljs-comment">// &quot;Bruno makes a sound&quot;, found on animal</span></code></pre></div>
+<div class="code-block"><pre><code class="hljs">dog { name: &quot;Bruno&quot; } --prototype--&gt; animal { speak() } --prototype--&gt; Object.prototype --&gt; null</code></pre></div>
+<p><strong>Classes</strong> arrived in ES2015 as nicer syntax over exactly this system:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Account</span> {
+  #balance = <span class="hljs-number">0</span>;                          <span class="hljs-comment">// # makes a truly private field</span>
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">owner</span>) { <span class="hljs-variable language_">this</span>.<span class="hljs-property">owner</span> = owner; }
+  <span class="hljs-title function_">deposit</span>(<span class="hljs-params">amount</span>) {
+    <span class="hljs-keyword">if</span> (amount &lt;= <span class="hljs-number">0</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;amount must be positive&quot;</span>);
+    <span class="hljs-variable language_">this</span>.#balance += amount;
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>;                         <span class="hljs-comment">// return this so calls can be chained</span>
+  }
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">balance</span>() { <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#balance; }
+}
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">SavingsAccount</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Account</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">owner, rate</span>) { <span class="hljs-variable language_">super</span>(owner); <span class="hljs-variable language_">this</span>.<span class="hljs-property">rate</span> = rate; }
+  <span class="hljs-title function_">addInterest</span>(<span class="hljs-params"></span>) { <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">deposit</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">balance</span> * <span class="hljs-variable language_">this</span>.<span class="hljs-property">rate</span>); }
+}
+<span class="hljs-keyword">const</span> acc = <span class="hljs-keyword">new</span> <span class="hljs-title class_">SavingsAccount</span>(<span class="hljs-string">&quot;Sham&quot;</span>, <span class="hljs-number">0.05</span>);
+acc.<span class="hljs-title function_">deposit</span>(<span class="hljs-number">1000</span>).<span class="hljs-title function_">addInterest</span>();         <span class="hljs-comment">// Sham: Rs 1050</span></code></pre></div>
+<p><code>typeof Account</code> is <code>&quot;function&quot;</code>, and the methods live on <code>SavingsAccount.prototype</code>. Classes are prototypes wearing a suit.</p>
+<h2 id="7-the-event-loop">7. The event loop<a class="h-anchor" href="#7-the-event-loop" aria-label="Link to this section">#</a></h2>
+<p>This is the single most important idea in JavaScript. JavaScript runs your code on <strong>one thread</strong>. Yet a web page can wait for a network reply, a timer and a click all at once without freezing. How?</p>
+<p>The answer: JavaScript never waits. Slow work (timers, network, disk) is handed to the browser or to Node&#39;s C library (libuv), which do it in the background. When the work finishes, a <strong>callback</strong> is put in a queue. The <strong>event loop</strong> takes callbacks from the queues and runs them, one at a time, whenever the call stack is empty.</p>
+<div class="code-block"><pre><code class="hljs">   +---------------------+       hands off slow work      +---------------------------+
+   |     CALL STACK      | -----------------------------&gt; | Browser / libuv (C code)  |
+   | (your code, 1 at a  |   setTimeout, fetch, fs.read   | timers, network, disk     |
+   |  time, to the end)  |                                +-------------+-------------+
+   +----------^----------+                                              | done: queue callback
+              |                                                         v
+              |            +---------------------------------------------------------+
+              |            | MICROTASK QUEUE: promise .then, await continuations      |  run ALL first
+              +--EVENT-----+---------------------------------------------------------+
+                 LOOP      | TASK (MACROTASK) QUEUE: timers, I/O callbacks, events    |  then ONE of these
+                           +---------------------------------------------------------+</code></pre></div>
+<p>The rule the loop follows:</p>
+<ol>
+<li>Run the current script to the end. Nothing interrupts it.</li>
+<li>Run <strong>every</strong> microtask (promise callbacks), including any new ones they add.</li>
+<li>Take <strong>one</strong> task (a timer, an I/O callback, a click) and run it.</li>
+<li>Back to step 2. In a browser, the screen is repainted between tasks.</li>
+</ol>
+<p>Predict the output of <code>04_event_loop.js</code> before running it:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;1 sync: start&quot;</span>);
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;6 macrotask: setTimeout 0&quot;</span>), <span class="hljs-number">0</span>);
+<span class="hljs-title function_">setImmediate</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;7 macrotask: setImmediate (Node only)&quot;</span>));
+<span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>().<span class="hljs-title function_">then</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;4 microtask: promise.then&quot;</span>));
+<span class="hljs-title function_">queueMicrotask</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;5 microtask: queueMicrotask&quot;</span>));
+process.<span class="hljs-title function_">nextTick</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;3 nextTick (Node runs these before promises)&quot;</span>));
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;2 sync: end&quot;</span>);</code></pre></div>
+<div class="code-block"><pre><code class="hljs">1 sync: start
+2 sync: end
+3 nextTick (Node runs these before promises)
+4 microtask: promise.then
+5 microtask: queueMicrotask
+6 macrotask: setTimeout 0
+7 macrotask: setImmediate (Node only)
+8 busy for 200 ms...
+9 a 10 ms timer actually fired after 200 ms</code></pre></div>
+<p>Even a 0 ms timer waits for the script and all microtasks. (Lines 6 and 7 can swap between runs; a Node detail.) In part two, a <code>while</code> loop spins for 200 ms, so a 10 ms timer set just before it fires after 200 ms. <strong>Never block the event loop</strong>: a long calculation freezes the whole web page, or makes a Node server stop answering every user at once. Heavy work goes to a Worker thread or another service.</p>
+<h2 id="8-callbacks-promises-and-asyncawait">8. Callbacks, promises and <code>async</code>/<code>await</code><a class="h-anchor" href="#8-callbacks-promises-and-asyncawait" aria-label="Link to this section">#</a></h2>
+<p>Three generations of the same idea: &quot;do this, and when it finishes, run that&quot;. From <code>05_async.js</code>:</p>
+<p><strong>Callbacks</strong> (Node&#39;s original style). The function takes another function to call later, error first:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript">fs.<span class="hljs-title function_">readFile</span>(fileA, <span class="hljs-string">&quot;utf8&quot;</span>, <span class="hljs-function">(<span class="hljs-params">err, data</span>) =&gt;</span> {
+  <span class="hljs-keyword">if</span> (err) <span class="hljs-keyword">return</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(err);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;callback:&quot;</span>, data);
+});</code></pre></div>
+<p>Fine for one step, but several steps in a row nest deeper and deeper, the famous <strong>callback hell</strong>.</p>
+<p><strong>Promises</strong> (ES2015). A promise is an object standing for a value that is not ready yet. It is <strong>pending</strong>, then either <strong>fulfilled</strong> with a value or <strong>rejected</strong> with an error. You attach steps with <code>.then</code> and one error handler with <code>.catch</code>:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript">fsp.<span class="hljs-title function_">readFile</span>(fileB, <span class="hljs-string">&quot;utf8&quot;</span>)
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function">(<span class="hljs-params">text</span>) =&gt;</span> { <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;promise:&quot;</span>, text); <span class="hljs-keyword">return</span> fsp.<span class="hljs-title function_">readFile</span>(<span class="hljs-string">&quot;missing.txt&quot;</span>, <span class="hljs-string">&quot;utf8&quot;</span>); })
+  .<span class="hljs-title function_">catch</span>(<span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;promise caught:&quot;</span>, e.<span class="hljs-property">code</span>));   <span class="hljs-comment">// ENOENT</span></code></pre></div>
+<p>You can make your own promise by wrapping a callback API:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sleep</span>(<span class="hljs-params">ms, value</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">resolve</span>) =&gt;</span> <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">resolve</span>(value), ms));
+}</code></pre></div>
+<p><strong><code>async</code>/<code>await</code></strong> (ES2017). Mark a function <code>async</code> and you may write <code>await</code> before a promise. The function pauses there without blocking anything else (the rest of it becomes a microtask), and errors become normal exceptions you catch with <code>try</code>/<code>catch</code>:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">main</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> text = <span class="hljs-keyword">await</span> fsp.<span class="hljs-title function_">readFile</span>(fileA, <span class="hljs-string">&quot;utf8&quot;</span>);
+  <span class="hljs-keyword">try</span> { <span class="hljs-keyword">await</span> fsp.<span class="hljs-title function_">readFile</span>(<span class="hljs-string">&quot;nope.txt&quot;</span>); } <span class="hljs-keyword">catch</span> (e) { <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;caught:&quot;</span>, e.<span class="hljs-property">code</span>); }
+
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">sleep</span>(<span class="hljs-number">150</span>); <span class="hljs-keyword">await</span> <span class="hljs-title function_">sleep</span>(<span class="hljs-number">150</span>);                           <span class="hljs-comment">// one after another: ~300 ms</span>
+  <span class="hljs-keyword">const</span> both = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">all</span>([<span class="hljs-title function_">sleep</span>(<span class="hljs-number">150</span>, <span class="hljs-string">&quot;x&quot;</span>), <span class="hljs-title function_">sleep</span>(<span class="hljs-number">150</span>, <span class="hljs-string">&quot;y&quot;</span>)]);  <span class="hljs-comment">// together: ~150 ms</span>
+}</code></pre></div>
+<div class="code-block"><pre><code class="hljs">sequential took ~300 ms
+parallel took ~150 ms [ &#39;x&#39;, &#39;y&#39; ]</code></pre></div>
+<p><code>Promise.all</code> is the habit to learn: when steps do not depend on each other, start them all and await them together.</p>
+<h2 id="9-modules">9. Modules<a class="h-anchor" href="#9-modules" aria-label="Link to this section">#</a></h2>
+<p>For years JavaScript had no module system, so Node invented <strong>CommonJS</strong> (<code>require</code> and <code>module.exports</code>, used in the <code>cli/</code> project). ES2015 added the official <strong>ES modules</strong> (<code>import</code> and <code>export</code>), which browsers and Node both support. Files ending in <code>.mjs</code>, or any <code>.js</code> in a folder whose <code>package.json</code> says <code>&quot;type&quot;: &quot;module&quot;</code>, are ES modules. From <code>06_modules/</code>:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-comment">// grades.mjs</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">PASS_MARK</span> = <span class="hljs-number">40</span>;
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">grade</span>(<span class="hljs-params">marks</span>) { <span class="hljs-comment">/* ... */</span> }
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">average</span>(<span class="hljs-params">list</span>) { <span class="hljs-comment">/* ... */</span> }
+
+<span class="hljs-comment">// main.mjs</span>
+<span class="hljs-keyword">import</span> average, { grade, <span class="hljs-variable constant_">PASS_MARK</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./grades.mjs&quot;</span>;</code></pre></div>
+<p>Anything not exported stays private to the file. <strong>npm</strong> is how you get other people&#39;s modules: <code>npm install express</code> downloads a package into <code>node_modules/</code> and records it in <code>package.json</code>. Never commit <code>node_modules/</code>.</p>
+<h2 id="10-the-dom-javascript-in-the-browser">10. The DOM: JavaScript in the browser<a class="h-anchor" href="#10-the-dom-javascript-in-the-browser" aria-label="Link to this section">#</a></h2>
+<p>When the browser loads HTML, it builds a tree of objects, the <strong>Document Object Model</strong> (DOM). JavaScript can find, change, add and remove nodes in that tree, and listen for events.</p>
+<div class="code-block"><pre><code class="hljs">document
+ └─ html
+     └─ body
+         ├─ h1#title     &quot;To-do&quot;
+         ├─ form#form
+         │   ├─ input#task
+         │   └─ button   &quot;Add&quot;
+         ├─ ul#list      &lt;- we add &lt;li&gt; nodes here
+         └─ p#count      &quot;0 tasks&quot;</code></pre></div>
+<p>From <code>08_dom/app.js</code> (open <code>08_dom/index.html</code> in any browser):</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> form = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#form&quot;</span>);
+<span class="hljs-keyword">const</span> list = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#list&quot;</span>);
+form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;submit&quot;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+  event.<span class="hljs-title function_">preventDefault</span>();                 <span class="hljs-comment">// stop the page reloading</span>
+  <span class="hljs-keyword">const</span> li = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;li&quot;</span>);
+  li.<span class="hljs-property">textContent</span> = input.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>();    <span class="hljs-comment">// textContent, never innerHTML, for user input</span>
+  li.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> li.<span class="hljs-title function_">remove</span>());
+  list.<span class="hljs-title function_">append</span>(li);
+});</code></pre></div>
+<p>Using <code>innerHTML</code> with text a user typed lets them inject their own HTML and scripts, an attack called <strong>cross-site scripting (XSS)</strong>. <code>textContent</code> treats it as plain text. Frameworks like React do this DOM work for you, but underneath it is exactly this.</p>
+<h2 id="11-nodejs-basics-files-and-http">11. Node.js basics: files and HTTP<a class="h-anchor" href="#11-nodejs-basics-files-and-http" aria-label="Link to this section">#</a></h2>
+<p>Node gives JavaScript what a browser deliberately hides: files, processes and raw network sockets. Its built-in modules start with <code>node:</code>. A complete web server from <code>07_http_server.js</code>:</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> http = <span class="hljs-built_in">require</span>(<span class="hljs-string">&quot;node:http&quot;</span>);
+<span class="hljs-keyword">const</span> server = http.<span class="hljs-title function_">createServer</span>(<span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+  <span class="hljs-keyword">if</span> (req.<span class="hljs-property">method</span> === <span class="hljs-string">&quot;GET&quot;</span> &amp;&amp; req.<span class="hljs-property">url</span> === <span class="hljs-string">&quot;/&quot;</span>) {
+    res.<span class="hljs-title function_">writeHead</span>(<span class="hljs-number">200</span>, { <span class="hljs-string">&quot;Content-Type&quot;</span>: <span class="hljs-string">&quot;text/plain&quot;</span> });
+    res.<span class="hljs-title function_">end</span>(<span class="hljs-string">&quot;Hello from Node\n&quot;</span>);
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (req.<span class="hljs-property">method</span> === <span class="hljs-string">&quot;GET&quot;</span> &amp;&amp; req.<span class="hljs-property">url</span> === <span class="hljs-string">&quot;/api/time&quot;</span>) {
+    res.<span class="hljs-title function_">writeHead</span>(<span class="hljs-number">200</span>, { <span class="hljs-string">&quot;Content-Type&quot;</span>: <span class="hljs-string">&quot;application/json&quot;</span> });
+    res.<span class="hljs-title function_">end</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({ <span class="hljs-attr">now</span>: <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>().<span class="hljs-title function_">toISOString</span>() }));
+  } <span class="hljs-keyword">else</span> {
+    res.<span class="hljs-title function_">writeHead</span>(<span class="hljs-number">404</span>); res.<span class="hljs-title function_">end</span>(<span class="hljs-string">&quot;Not found\n&quot;</span>);
+  }
+});</code></pre></div>
+<p>The demo listens on 127.0.0.1 on a free port, calls itself with the built-in <code>fetch</code>, prints, and stops:</p>
+<div class="code-block"><pre><code class="hljs">200 / Hello from Node
+200 /api/time {&quot;now&quot;:&quot;2026-12-27T08:04:02.294Z&quot;}
+404 /nope Not found</code></pre></div>
+<p>One thread serves many users because each handler finishes quickly and all waiting happens through the event loop. Express (Track 2) adds routing and middleware on top of this same module.</p>
+<h2 id="12-typescript">12. TypeScript<a class="h-anchor" href="#12-typescript" aria-label="Link to this section">#</a></h2>
+<p>JavaScript&#39;s flexibility hurts in big codebases: you rename a field and find out at run time, in production, that some file still uses the old name. <strong>TypeScript</strong> adds static types that are checked by the compiler <code>tsc</code> and then <strong>erased</strong>: the output is plain JavaScript. Every JavaScript file is already valid TypeScript, so teams can add types gradually.</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">Student</span> { <span class="hljs-attr">id</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">marks</span>: <span class="hljs-built_in">number</span> }
+<span class="hljs-keyword">const</span> <span class="hljs-attr">s</span>: <span class="hljs-title class_">Student</span> = { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-attr">marks</span>: <span class="hljs-string">&quot;88&quot;</span> };
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">shout</span>(<span class="hljs-params"><span class="hljs-attr">x</span>: <span class="hljs-built_in">string</span> | <span class="hljs-built_in">number</span></span>) { <span class="hljs-keyword">return</span> x.<span class="hljs-title function_">toUpperCase</span>(); }</code></pre></div>
+<div class="code-block"><pre><code class="hljs">a.ts(2,43): error TS2322: Type &#39;string&#39; is not assignable to type &#39;number&#39;.
+a.ts(4,12): error TS2339: Property &#39;toUpperCase&#39; does not exist on type &#39;string | number&#39;.
+  Property &#39;toUpperCase&#39; does not exist on type &#39;number&#39;.</code></pre></div>
+<p>Both bugs are caught before the code ever runs. The main tools, all in <code>ts/src/gradebook.ts</code>:</p>
+<p><strong>Basic and union types.</strong> <code>number</code>, <code>string</code>, <code>boolean</code>, arrays <code>number[]</code>, and unions with <code>|</code>. A union of string literals works like an enum:</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">Grade</span> = <span class="hljs-string">&quot;O&quot;</span> | <span class="hljs-string">&quot;A&quot;</span> | <span class="hljs-string">&quot;B&quot;</span> | <span class="hljs-string">&quot;C&quot;</span> | <span class="hljs-string">&quot;D&quot;</span> | <span class="hljs-string">&quot;F&quot;</span>;</code></pre></div>
+<p><strong>Interfaces</strong> describe object shapes. <code>?</code> marks an optional property and <code>readonly</code> stops changes:</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Student</span> {
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">id</span>: <span class="hljs-built_in">number</span>;
+  <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">marks</span>: <span class="hljs-built_in">number</span>;
+  <span class="hljs-attr">email</span>?: <span class="hljs-built_in">string</span>;
+}</code></pre></div>
+<p><strong>Narrowing.</strong> A value of type <code>unknown</code> (for example parsed JSON from the internet) cannot be used until you check it. Each <code>typeof</code> check narrows the type, and TypeScript follows your <code>if</code>s:</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">parseStudent</span>(<span class="hljs-params"><span class="hljs-attr">input</span>: <span class="hljs-built_in">unknown</span></span>): <span class="hljs-title class_">Result</span>&lt;<span class="hljs-title class_">Student</span>&gt; {
+  <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> input !== <span class="hljs-string">&quot;object&quot;</span> || input === <span class="hljs-literal">null</span>) <span class="hljs-keyword">return</span> { <span class="hljs-attr">ok</span>: <span class="hljs-literal">false</span>, <span class="hljs-attr">error</span>: <span class="hljs-string">&quot;not an object&quot;</span> };
+  <span class="hljs-keyword">const</span> { id, name, marks } = input <span class="hljs-keyword">as</span> <span class="hljs-title class_">Record</span>&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">unknown</span>&gt;;
+  <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> id !== <span class="hljs-string">&quot;number&quot;</span> || !<span class="hljs-title class_">Number</span>.<span class="hljs-title function_">isInteger</span>(id)) <span class="hljs-keyword">return</span> { <span class="hljs-attr">ok</span>: <span class="hljs-literal">false</span>, <span class="hljs-attr">error</span>: <span class="hljs-string">&quot;id must be an integer&quot;</span> };
+  <span class="hljs-comment">// ... same for name and marks; after the checks TypeScript knows id is a number</span>
+}</code></pre></div>
+<p><strong>Discriminated unions</strong> make &quot;success or failure&quot; explicit. Check the <code>ok</code> field and TypeScript knows which half you have:</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">Result</span>&lt;T&gt; = { <span class="hljs-attr">ok</span>: <span class="hljs-literal">true</span>; <span class="hljs-attr">value</span>: T } | { <span class="hljs-attr">ok</span>: <span class="hljs-literal">false</span>; <span class="hljs-attr">error</span>: <span class="hljs-built_in">string</span> };
+<span class="hljs-keyword">const</span> r = <span class="hljs-title function_">parseStudent</span>(data);
+<span class="hljs-keyword">if</span> (r.<span class="hljs-property">ok</span>) <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(r.<span class="hljs-property">value</span>.<span class="hljs-property">name</span>);   <span class="hljs-comment">// value exists only here</span>
+<span class="hljs-keyword">else</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(r.<span class="hljs-property">error</span>);             <span class="hljs-comment">// error exists only here</span></code></pre></div>
+<p><strong>Generics</strong> let one function or class work for many types while keeping them checked. <code>T</code> is a type parameter, filled in at each use:</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> groupBy&lt;T, K <span class="hljs-keyword">extends</span> <span class="hljs-built_in">string</span>&gt;(<span class="hljs-attr">items</span>: <span class="hljs-keyword">readonly</span> T[], <span class="hljs-attr">keyOf</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">item</span>: T</span>) =&gt;</span> K): <span class="hljs-title class_">Partial</span>&lt;<span class="hljs-title class_">Record</span>&lt;K, T[]&gt;&gt; {
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">groups</span>: <span class="hljs-title class_">Partial</span>&lt;<span class="hljs-title class_">Record</span>&lt;K, T[]&gt;&gt; = {};
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> item <span class="hljs-keyword">of</span> items) (groups[<span class="hljs-title function_">keyOf</span>(item)] ??= []).<span class="hljs-title function_">push</span>(item);
+  <span class="hljs-keyword">return</span> groups;
+}
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Registry</span>&lt;T <span class="hljs-keyword">extends</span> { <span class="hljs-keyword">readonly</span> <span class="hljs-attr">id</span>: <span class="hljs-built_in">number</span> }&gt; { <span class="hljs-comment">/* add, get, all */</span> }</code></pre></div>
+<p><code>extends</code> adds a <strong>constraint</strong>: <code>Registry&lt;Student&gt;</code> works because <code>Student</code> has an <code>id</code>; <code>Registry&lt;string&gt;</code> is a compile error.</p>
+<p><strong><code>tsconfig.json</code></strong> tells <code>tsc</code> what to do. The important settings in <code>ts/tsconfig.json</code>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Setting</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody><tr><td><code>&quot;strict&quot;: true</code></td>
+<td>All the safety checks, such as no silent <code>any</code> and <code>null</code> not allowed everywhere. Always on for new code</td>
+</tr>
+<tr><td><code>&quot;noUncheckedIndexedAccess&quot;: true</code></td>
+<td><code>arr[5]</code> has type <code>T | undefined</code>, because the item might not exist</td>
+</tr>
+<tr><td><code>&quot;target&quot;: &quot;ES2022&quot;</code>, <code>&quot;module&quot;: &quot;NodeNext&quot;</code></td>
+<td>Which JavaScript to output, and Node&#39;s module rules (imports end in <code>.js</code>)</td>
+</tr>
+<tr><td><code>&quot;rootDir&quot;: &quot;src&quot;</code>, <code>&quot;outDir&quot;: &quot;dist&quot;</code></td>
+<td>Read TypeScript from here, write JavaScript there</td>
+</tr>
+</tbody></table></div>
+<p>Remember that types are erased: TypeScript checks your code, not your data. Data from outside (a request body, a file) still needs run-time checks like <code>parseStudent</code>.</p>
+<h2 id="13-how-ai-is-changing-it">13. How AI is changing it<a class="h-anchor" href="#13-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>AI tools write a lot of JavaScript and TypeScript.</strong> Web apps are what people most often ask coding assistants for, usually as React with TypeScript (Lesson 22). Your job shifts to reading, testing and fixing that code, so the event loop and closures matter more, not less.</li>
+<li><strong>Types help the AI and you.</strong> <code>tsc</code> is a fast, cheap check on generated code, and types give an assistant precise context about your project.</li>
+<li><strong>Faster tools.</strong> Much JavaScript tooling is being rewritten in faster languages: esbuild is written in Go, several bundlers and linters in Rust, and in 2025 Microsoft announced it is porting the TypeScript compiler itself to Go for much faster builds. You will meet both languages in the next two lessons.</li>
+<li><strong>Supply-chain risk.</strong> An assistant can suggest an npm package that does not exist, and attackers register such names with malicious code. Check every package name and its download history before <code>npm install</code>.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All code is in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/languages/G03-js-ts" class="ext code-link" rel="noopener"><code>code/languages/G03-js-ts/</code></a>. Its README lists every file, how to run it and what was tested. Work through <code>01_basics.js</code> to <code>07_http_server.js</code> in order, then open <code>08_dom/index.html</code> in a browser.</p>
+<p><strong>Project 1: <code>cli/textstats.js</code>, a command-line tool.</strong> It counts lines, words and characters like Unix <code>wc</code>, and shows the most common words with a bar chart. It reads a file or standard input, takes <code>--top N</code>, <code>--skip-common</code> and <code>--json</code>, and exits with code 2 on bad options. The logic lives in <code>textstats-lib.js</code> so it can be tested without running the CLI.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">node cli/textstats.js cli/sample.txt --top 4 --skip-common</code></pre></div>
+<div class="code-block"><pre><code class="hljs">lines: 3  words: 27  chars: 124
+top 4 words:
+  dog                3 ###
+  fox                3 ###
+  lazy               2 ##
+  quick              2 ##</code></pre></div>
+<p>Tests use Node&#39;s built-in runner <code>node:test</code> with <code>assert.deepEqual(topWords(&quot;b a b c a b&quot;, 2), [[&quot;b&quot;, 3], [&quot;a&quot;, 2]])</code> style checks, so nothing needs installing: <code>node --test cli/textstats.test.js</code> runs 8 tests, two of which start the real CLI as a child process.</p>
+<p>A real bug the tests caught: the first word pattern <code>/[\p{L}\p{N}&#39;]+/gu</code> cut &quot;ನಮಸ್ಕಾರ&quot; into pieces, because Kannada vowel signs are Unicode <strong>combining marks</strong>, not letters. Adding <code>\p{M}</code> fixed it. Test with your own language.</p>
+<p><strong>Project 2: <code>ts/</code>, a typed grade book module.</strong> <code>src/gradebook.ts</code> has the <code>Grade</code> union, the <code>Student</code> interface, the <code>Result&lt;T&gt;</code> union, <code>parseStudent</code> with narrowing, a generic <code>groupBy</code> and a generic <code>Registry&lt;T&gt;</code> class, and a <code>summarise</code> function. <code>src/gradebook.test.ts</code> tests all of it.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> ts
+tsc                          <span class="hljs-comment"># strict compile: src/*.ts -&gt; dist/*.js</span>
+node --<span class="hljs-built_in">test</span> dist/*.test.js   <span class="hljs-comment"># 6 tests, all pass</span></code></pre></div>
+<p>The test file imports <code>node:test</code>, which needs type information, normally from <code>npm install --save-dev @types/node</code>. To stay download-free, <code>ts/types/node-test.d.ts</code> is a small hand-written <strong>declaration file</strong>: types only, no code, which is how TypeScript learns about JavaScript libraries.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>ECMAScript</strong>, <strong>V8</strong>, <strong>JIT compilation</strong>, <strong>Node.js</strong>, <strong>npm</strong></li>
+<li><strong>Primitive type</strong>, <strong><code>typeof</code></strong>, <strong><code>===</code> vs <code>==</code></strong>, <strong>truthy / falsy</strong>, <strong><code>??</code></strong></li>
+<li><strong>Arrow function</strong>, <strong>first-class function</strong>, <strong>destructuring</strong>, <strong>spread (<code>...</code>)</strong></li>
+<li><strong><code>map</code> / <code>filter</code> / <code>reduce</code></strong>, <strong>accumulator</strong></li>
+<li><strong>Closure</strong>, <strong>prototype</strong>, <strong>prototype chain</strong>, <strong>class</strong>, <strong>private field (<code>#</code>)</strong></li>
+<li><strong>Event loop</strong>, <strong>call stack</strong>, <strong>task (macrotask) queue</strong>, <strong>microtask queue</strong>, <strong>blocking</strong></li>
+<li><strong>Callback</strong>, <strong>promise</strong> (pending, fulfilled, rejected), <strong><code>async</code> / <code>await</code></strong>, <strong><code>Promise.all</code></strong></li>
+<li><strong>CommonJS vs ES modules</strong>, <strong>DOM</strong>, <strong>XSS</strong></li>
+<li><strong>TypeScript</strong>, <strong>type erasure</strong>, <strong>interface</strong>, <strong>union type</strong>, <strong>narrowing</strong>, <strong>discriminated union</strong>, <strong>generic</strong>, <strong>constraint</strong>, <strong>declaration file (<code>.d.ts</code>)</strong>, <strong><code>tsconfig.json</code></strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why does <code>[10, 9, 1].sort()</code> return <code>[1, 10, 9]</code>, and how do you fix it?</li>
+<li>A page runs <code>setTimeout(f, 0)</code> and then <code>Promise.resolve().then(g)</code>. Which runs first, <code>f</code> or <code>g</code>, and why?</li>
+<li>In <code>makeCounter</code>, where does <code>count</code> live after <code>makeCounter</code> has returned, and why do <code>c1</code> and <code>c2</code> not share it?</li>
+<li>TypeScript types are erased when compiled. What does that mean for data that arrives from an HTTP request, and what should your code do about it?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Add a <code>--min-len N</code> option</strong> to <code>textstats.js</code> that ignores words shorter than N characters. Add it to <code>parseArgs</code>, use it in <code>topWords</code>, and write two new tests before you write the code.</li>
+<li><strong>Make the HTTP server fetch-friendly.</strong> Add <code>POST /api/echo</code> to <code>07_http_server.js</code> that reads the JSON body and sends it back with a <code>received_at</code> field. Collect the body chunks with <code>req.on(&quot;data&quot;)</code> and <code>req.on(&quot;end&quot;)</code>, and return 400 for invalid JSON.</li>
+<li><strong>Type the CLI.</strong> Convert <code>textstats-lib.js</code> to TypeScript in the <code>ts/</code> folder: give <code>counts</code> a return type <code>{ lines: number; words: number; chars: number }</code>, type <code>topWords</code> as returning <code>[string, number][]</code>, and see which mistakes <code>strict</code> mode finds.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><em>JavaScript: The Definitive Guide</em> by David Flanagan: the complete reference to the language and its platform, at a level that answers &quot;why&quot; questions.</li>
+<li>The ECMAScript Language Specification (ECMA-262) from Ecma International: the official definition of the language, including the exact job-queue rules behind the event loop.</li>
+<li><em>Programming TypeScript</em> by Boris Cherny: types, generics and the type system&#39;s theory, aimed at engineers building large codebases.</li>
+<li>&quot;JavaScript: The First 20 Years&quot; by Allen Wirfs-Brock and Brendan Eich (HOPL IV, 2020): the detailed history of the language written by two people who shaped it.</li>
+</ul>
+<p><strong>Next:</strong> <a href="../books/G4.html">Guide G4: Rust from scratch</a></p>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="G3" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-G" href="../books/G2.html" rel="prev" data-book="G2"><small>← Previous on the Language guides wing</small><strong>G2: Python in depth</strong></a><a class="pn pn-next part-G" href="../books/G4.html" rel="next" data-book="G4"><small>Next → on the Language guides wing</small><strong>G4: Rust from scratch</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

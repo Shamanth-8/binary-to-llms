@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T2: Backend development and APIs · Binary to LLMs</title>
+<meta name="description" content="Backend development and APIs. A REST API for notes in Python with FastAPI and SQLite, with automatic docs and a pytest test suite; The same API in Node.js with Express, so you can see what a framework does for you and what it doesn&#39;t; Sign-up, log-in and a protected route with properly salted and…">
+<meta property="og:title" content="T2: Backend development and APIs · Binary to LLMs">
+<meta property="og:description" content="Backend development and APIs. A REST API for notes in Python with FastAPI and SQLite, with automatic docs and a pytest test suite; The same API in Node.js with Express, so you can see what a framework does for you and what it doesn&#39;t; Sign-up, log-in and a protected route with properly salted and…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-T" data-book="T2" data-next="books/T3.html" data-prev="books/T1.html" data-up="floors/1998.html" data-down="floors/1996.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-how-ai-changed-it">2. How AI changed it</a></li><li class="toc-2"><a href="#3-the-stack-today">3. The stack today</a></li><li class="toc-2"><a href="#4-roadmap">4. Roadmap</a></li><li class="toc-2"><a href="#5-build-along-a-a-notes-rest-api-with-fastapi-and-sqlite">5. Build along (a): a notes REST API with FastAPI and SQLite</a></li><li class="toc-2"><a href="#6-build-along-b-the-same-api-in-express">6. Build along (b): the same API in Express</a></li><li class="toc-2"><a href="#7-build-along-c-auth-basics-with-hashed-passwords">7. Build along (c): auth basics with hashed passwords</a></li><li class="toc-2"><a href="#8-working-with-ai-tools-in-this-field">8. Working with AI tools in this field</a></li><li class="toc-2"><a href="#9-jobs-and-next-steps">9. Jobs and next steps</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-T" data-book-page="T2">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1997.html">Floor 1997</a></li><li><span aria-current="page">T2: Backend development and APIs</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-T">T</span> Build-along tracks · Build-along tracks by field</p>
+  <h1><span class="book-head-id">T2</span> Backend development and APIs</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who knows some Python or JavaScript and SQL and wants to build the server side of apps: APIs, databases, sign-in and tests · <strong>Before this:</strong> <a href="../books/M10.html">Lesson 10</a>, <a href="../books/M11.html">Lesson 11</a>, <a href="../books/M13.html">Lesson 13</a>, and <a href="../books/M22.html">Lesson 22</a> for working with AI tools · <strong>Time:</strong> about 8 to 10 weeks at 1 to 2 hours a day to reach &quot;can build, test and deploy a real API&quot;</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="T2" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/tracks/T02-backend-and-apis.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll be able to build</h2><ul><li>A REST API for notes in Python with FastAPI and SQLite, with automatic docs and a pytest test suite</li><li>The same API in Node.js with Express, so you can see what a framework does for you and what it doesn&#39;t</li><li>Sign-up, log-in and a protected route with properly salted and hashed passwords</li><li>An API that the web app in <a href="../books/T1.html">Track 1</a> and the phone apps in <a href="../books/T3.html">Track 3</a> can call</li><li>A habit of testing and security-reviewing server code, especially code an AI tool wrote</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M10.html" data-book="M10" title="The internet and the web"><span class="chip-id">M10</span><span class="chip-title">The internet and the web</span></a><a class="chip part-M" href="../books/M11.html" data-book="M11" title="Data, databases and SQL"><span class="chip-id">M11</span><span class="chip-title">Data, databases and SQL</span></a><a class="chip part-M" href="../books/M13.html" data-book="M13" title="How modern software is built and run"><span class="chip-id">M13</span><span class="chip-title">How modern software is built and run</span></a><a class="chip part-M" href="../books/M22.html" data-book="M22" title="Coding agents and vibe coding"><span class="chip-id">M22</span><span class="chip-title">Coding agents and vibe coding</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1997.html"><span class="chip-id">1997</span><span class="chip-title">Floor 1997</span></a><a class="chip chip-floor" href="../floors/2004.html"><span class="chip-id">2004</span><span class="chip-title">Floor 2004</span></a><a class="chip chip-floor" href="../floors/2009.html"><span class="chip-id">2009</span><span class="chip-title">Floor 2009</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>The back end is everything the user doesn&#39;t see: receiving requests, checking who&#39;s asking, applying business rules, and reading and writing data.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>What happened</th>
+<th>Why it mattered</th>
+</tr></thead>
+<tbody><tr><td>1993</td>
+<td><strong>CGI</strong>: a web server can run a program (often Perl or C) for each request</td>
+<td>The first dynamic websites. Slow, because each request started a new process</td>
+</tr>
+<tr><td>1995</td>
+<td>PHP</td>
+<td>Code mixed straight into HTML pages. Easy to start, easy to make a mess</td>
+</tr>
+<tr><td>Late 1990s</td>
+<td><strong>LAMP</strong> (Linux, Apache, MySQL, PHP) and Java servlets; J2EE (1999)</td>
+<td>Cheap open-source hosting for small sites; heavy, structured Java for banks and big companies</td>
+</tr>
+<tr><td>2000</td>
+<td>Roy Fielding&#39;s PhD thesis describes <strong>REST</strong></td>
+<td>The design style behind most web APIs today: URLs for things, HTTP verbs for actions</td>
+</tr>
+<tr><td>2004</td>
+<td><strong>Ruby on Rails</strong></td>
+<td>&quot;Convention over configuration&quot;: a working app with a database in minutes. Hugely influential</td>
+</tr>
+<tr><td>2005</td>
+<td><strong>Django</strong> (Python)</td>
+<td>Rails-style productivity for Python, with a built-in admin panel</td>
+</tr>
+<tr><td>2006</td>
+<td>Amazon Web Services launches S3 and EC2</td>
+<td>Rent servers by the hour instead of buying them. The start of the cloud</td>
+</tr>
+<tr><td>2009 to 2010</td>
+<td><strong>Node.js</strong> (2009), Express (2010), Flask (2010)</td>
+<td>Light, fast servers; JavaScript on the back end</td>
+</tr>
+<tr><td>Early 2010s</td>
+<td>JSON replaces XML for most APIs; mobile apps need APIs</td>
+<td>The back end became an API server first, a page server second</td>
+</tr>
+<tr><td>2013 to 2014</td>
+<td>Docker (2013), Kubernetes and AWS Lambda (2014), Spring Boot (2014)</td>
+<td>Containers, orchestration and &quot;serverless&quot; functions; the word <strong>microservices</strong> spreads</td>
+</tr>
+<tr><td>2015</td>
+<td><strong>GraphQL</strong> open-sourced by Facebook; gRPC open-sourced by Google</td>
+<td>Alternatives to REST for flexible queries and fast service-to-service calls</td>
+</tr>
+<tr><td>2018</td>
+<td><strong>FastAPI</strong> (Python)</td>
+<td>Type hints become validation and automatic API docs. Popular for ML-backed services</td>
+</tr>
+</tbody></table></div>
+<p>Two ideas run through this history. First, frameworks keep removing boilerplate (Rails and Django did it for pages, FastAPI did it for APIs). Second, the unit of deployment keeps shrinking: one big server, then many containers, then single functions.</p>
+<p><strong>Monolith or microservices?</strong> A <strong>monolith</strong> is one app with one codebase and one deploy. <strong>Microservices</strong> split it into many small services that talk over the network. Microservices help big teams work independently, but add network failures, harder debugging and more infrastructure. Start with a monolith. Most successful products did.</p>
+<h2 id="2-how-ai-changed-it">2. How AI changed it<a class="h-anchor" href="#2-how-ai-changed-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Boilerplate is nearly free.</strong> Copilots and agents write CRUD endpoints, data models, migrations and test skeletons in seconds.</li>
+<li><strong>Agents run the loop.</strong> A coding agent can write an endpoint, run <code>pytest</code>, read the failure and fix it (<a href="../books/M22.html">Lesson 22</a>).</li>
+<li><strong>AI inside the back end.</strong> Many new APIs exist to wrap an LLM: they hold the API key, build the prompt, call tools, stream the answer and log costs. RAG pipelines (<a href="../books/M19.html">Lesson 19</a>) and agents (<a href="../books/M20.html">Lesson 20</a>) are back-end work.</li>
+<li><strong>Docs and debugging.</strong> Pasting a stack trace or a slow SQL query into a chat model is now the first step for many developers.</li>
+</ul>
+<p>What still needs a human, and matters more than ever on the server:</p>
+<ul>
+<li><strong>Security.</strong> The back end is where money, passwords and personal data live. Generated code commonly builds SQL with string formatting, skips permission checks (&quot;is this note yours?&quot;), logs secrets, or stores passwords badly.</li>
+<li><strong>Data design.</strong> Tables, indexes, what happens on delete, how to migrate without downtime. Mistakes here are expensive to fix later.</li>
+<li><strong>Failure thinking.</strong> What if the database is slow, the payment service times out, or the same request arrives twice?</li>
+<li><strong>Knowing it&#39;s correct.</strong> Tests you understand are how you prove generated code works.</li>
+</ul>
+<h2 id="3-the-stack-today">3. The stack today<a class="h-anchor" href="#3-the-stack-today" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Layer</th>
+<th>Popular choices</th>
+<th>What a fresher should pick first</th>
+</tr></thead>
+<tbody><tr><td>Language and framework</td>
+<td>Python (FastAPI, Django, Flask), JavaScript or TypeScript (Express, NestJS), Java (Spring Boot), Go, C# (.NET)</td>
+<td><strong>Python with FastAPI</strong>, since you know Python. Add <strong>Java with Spring Boot</strong> if you target large Indian service and enterprise companies</td>
+</tr>
+<tr><td>Database</td>
+<td>PostgreSQL, MySQL, SQLite, MongoDB</td>
+<td><strong>PostgreSQL</strong>. Use SQLite while learning</td>
+</tr>
+<tr><td>Talking to the database</td>
+<td>Raw SQL, SQLAlchemy, Prisma, Django ORM</td>
+<td>Raw SQL first (it&#39;s what you know), then <strong>SQLAlchemy</strong></td>
+</tr>
+<tr><td>API style</td>
+<td>REST, GraphQL, gRPC, WebSockets</td>
+<td><strong>REST with JSON</strong>. Learn the others when a job needs them</td>
+</tr>
+<tr><td>Auth</td>
+<td>Sessions, JWT, OAuth 2.0 / &quot;Sign in with Google&quot;, auth services</td>
+<td>Understand sessions and hashing (project 3), then use a trusted library or service</td>
+</tr>
+<tr><td>Caching and queues</td>
+<td>Redis, RabbitMQ, Kafka, Celery</td>
+<td><strong>Redis</strong> first</td>
+</tr>
+<tr><td>Testing</td>
+<td>pytest, Jest, Vitest, JUnit</td>
+<td><strong>pytest</strong></td>
+</tr>
+<tr><td>Packaging and deploy</td>
+<td>Docker, Render, Railway, AWS, GCP, Azure</td>
+<td><strong>Docker</strong>, then deploy one app to a cloud platform</td>
+</tr>
+</tbody></table></div>
+<p><strong>Our direct recommendation:</strong> FastAPI plus PostgreSQL plus pytest plus Docker. It builds on your Python and SQL, it&#39;s the most common way to serve ML models and LLM features, and the concepts transfer directly to Express or Spring Boot.</p>
+<h2 id="4-roadmap">4. Roadmap<a class="h-anchor" href="#4-roadmap" aria-label="Link to this section">#</a></h2>
+<p><strong>Stage 1: HTTP for real (1 week).</strong> Methods, status codes, headers, JSON, query strings vs path parameters. Use <code>curl</code> and your browser&#39;s Network tab. Re-read <a href="../books/M10.html">Lesson 10</a>.</p>
+<p><strong>Stage 2: Your first API (2 weeks).</strong> FastAPI routes, request and response models with Pydantic, SQLite with parameterised queries, automatic docs at <code>/docs</code>, tests with pytest. Build project 1.</p>
+<p><strong>Stage 3: A second framework (1 week).</strong> Express routes, middleware, manual validation, Node&#39;s built-in test runner. Build project 2 and compare.</p>
+<p><strong>Stage 4: Users and security (2 weeks).</strong> Password hashing, sessions vs tokens (JWT), authorisation (&quot;can this user touch this note?&quot;), input validation, rate limiting, the OWASP Top 10, secrets in environment variables. Build project 3.</p>
+<p><strong>Stage 5: Real databases (2 weeks).</strong> PostgreSQL, SQLAlchemy, migrations with Alembic, indexes, transactions, avoiding N+1 queries.</p>
+<p><strong>Stage 6: Production (2 weeks).</strong> Docker and docker-compose, logging, configuration, background jobs, caching with Redis, CI that runs tests on every push, deploying to a cloud platform.</p>
+<p><strong>Stage 7: Beyond (ongoing).</strong> Pagination, file uploads, WebSockets, GraphQL, message queues, system design basics (load balancers, replicas, caching layers).</p>
+<hr>
+<h2 id="5-build-along-a-a-notes-rest-api-with-fastapi-and-sqlite">5. Build along (a): a notes REST API with FastAPI and SQLite<a class="h-anchor" href="#5-build-along-a-a-notes-rest-api-with-fastapi-and-sqlite" aria-label="Link to this section">#</a></h2>
+<p><strong>Files:</strong> <code>code/tracks/T02-backend/01-fastapi-notes/</code>. Setup:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> code/tracks/T02-backend/01-fastapi-notes
+python3 -m venv .venv &amp;&amp; <span class="hljs-built_in">source</span> .venv/bin/activate
+pip install -r requirements.txt
+pytest -q                       <span class="hljs-comment"># 5 tests should pass</span>
+uvicorn main:app --reload       <span class="hljs-comment"># then open http://127.0.0.1:8000/docs</span></code></pre></div>
+<p>The API follows REST: one URL for the collection, one per item, and the HTTP verb says what to do.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Method and path</th>
+<th>Does</th>
+<th>Success code</th>
+</tr></thead>
+<tbody><tr><td><code>GET /notes</code></td>
+<td>List all notes</td>
+<td>200</td>
+</tr>
+<tr><td><code>GET /notes/{id}</code></td>
+<td>Get one note</td>
+<td>200 (or 404)</td>
+</tr>
+<tr><td><code>POST /notes</code></td>
+<td>Create a note</td>
+<td>201</td>
+</tr>
+<tr><td><code>PUT /notes/{id}</code></td>
+<td>Replace a note&#39;s title and body</td>
+<td>200 (or 404)</td>
+</tr>
+<tr><td><code>DELETE /notes/{id}</code></td>
+<td>Delete a note</td>
+<td>204 (or 404)</td>
+</tr>
+</tbody></table></div>
+<p><code>01-fastapi-notes/main.py</code></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-string">&quot;&quot;&quot;A small notes REST API with FastAPI and SQLite.
+
+Run:   uvicorn main:app --reload
+Docs:  http://127.0.0.1:8000/docs
+&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> os
+<span class="hljs-keyword">import</span> sqlite3
+<span class="hljs-keyword">from</span> datetime <span class="hljs-keyword">import</span> datetime, timezone
+
+<span class="hljs-keyword">from</span> fastapi <span class="hljs-keyword">import</span> Depends, FastAPI, HTTPException, Response
+<span class="hljs-keyword">from</span> fastapi.middleware.cors <span class="hljs-keyword">import</span> CORSMiddleware
+<span class="hljs-keyword">from</span> pydantic <span class="hljs-keyword">import</span> BaseModel, Field
+
+DB_PATH = os.environ.get(<span class="hljs-string">&quot;NOTES_DB&quot;</span>, <span class="hljs-string">&quot;notes.db&quot;</span>)
+
+app = FastAPI(title=<span class="hljs-string">&quot;Notes API&quot;</span>, version=<span class="hljs-string">&quot;1.0&quot;</span>)
+
+<span class="hljs-comment"># Let a web page on another port (or a phone app) call this API while you learn.</span>
+<span class="hljs-comment"># In production, list your real front-end address instead of &quot;*&quot;.</span>
+app.add_middleware(
+    CORSMiddleware, allow_origins=[<span class="hljs-string">&quot;*&quot;</span>], allow_methods=[<span class="hljs-string">&quot;*&quot;</span>], allow_headers=[<span class="hljs-string">&quot;*&quot;</span>]
+)
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">NoteIn</span>(<span class="hljs-title class_ inherited__">BaseModel</span>):
+    title: <span class="hljs-built_in">str</span> = Field(min_length=<span class="hljs-number">1</span>, max_length=<span class="hljs-number">100</span>)
+    body: <span class="hljs-built_in">str</span> = Field(default=<span class="hljs-string">&quot;&quot;</span>, max_length=<span class="hljs-number">5000</span>)
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Note</span>(<span class="hljs-title class_ inherited__">NoteIn</span>):
+    <span class="hljs-built_in">id</span>: <span class="hljs-built_in">int</span>
+    created_at: <span class="hljs-built_in">str</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_db</span>():
+    <span class="hljs-string">&quot;&quot;&quot;Open one database connection per request and always close it.&quot;&quot;&quot;</span>
+    conn = sqlite3.connect(DB_PATH, check_same_thread=<span class="hljs-literal">False</span>)
+    conn.row_factory = sqlite3.Row
+    conn.execute(
+        <span class="hljs-string">&quot;&quot;&quot;CREATE TABLE IF NOT EXISTS notes (
+               id INTEGER PRIMARY KEY AUTOINCREMENT,
+               title TEXT NOT NULL,
+               body TEXT NOT NULL DEFAULT &#x27;&#x27;,
+               created_at TEXT NOT NULL
+           )&quot;&quot;&quot;</span>
+    )
+    <span class="hljs-keyword">try</span>:
+        <span class="hljs-keyword">yield</span> conn
+    <span class="hljs-keyword">finally</span>:
+        conn.close()
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">find_note</span>(<span class="hljs-params">db: sqlite3.Connection, note_id: <span class="hljs-built_in">int</span></span>) -&gt; Note:
+    row = db.execute(<span class="hljs-string">&quot;SELECT * FROM notes WHERE id = ?&quot;</span>, (note_id,)).fetchone()
+    <span class="hljs-keyword">if</span> row <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">raise</span> HTTPException(status_code=<span class="hljs-number">404</span>, detail=<span class="hljs-string">&quot;Note not found&quot;</span>)
+    <span class="hljs-keyword">return</span> Note(**<span class="hljs-built_in">dict</span>(row))
+
+
+<span class="hljs-meta">@app.get(<span class="hljs-params"><span class="hljs-string">&quot;/health&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">health</span>():
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;status&quot;</span>: <span class="hljs-string">&quot;ok&quot;</span>}
+
+
+<span class="hljs-meta">@app.get(<span class="hljs-params"><span class="hljs-string">&quot;/notes&quot;</span>, response_model=<span class="hljs-built_in">list</span>[Note]</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">list_notes</span>(<span class="hljs-params">db: sqlite3.Connection = Depends(<span class="hljs-params">get_db</span>)</span>):
+    rows = db.execute(<span class="hljs-string">&quot;SELECT * FROM notes ORDER BY id DESC&quot;</span>).fetchall()
+    <span class="hljs-keyword">return</span> [Note(**<span class="hljs-built_in">dict</span>(r)) <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> rows]
+
+
+<span class="hljs-meta">@app.get(<span class="hljs-params"><span class="hljs-string">&quot;/notes/{note_id}&quot;</span>, response_model=Note</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_note</span>(<span class="hljs-params">note_id: <span class="hljs-built_in">int</span>, db: sqlite3.Connection = Depends(<span class="hljs-params">get_db</span>)</span>):
+    <span class="hljs-keyword">return</span> find_note(db, note_id)
+
+
+<span class="hljs-meta">@app.post(<span class="hljs-params"><span class="hljs-string">&quot;/notes&quot;</span>, response_model=Note, status_code=<span class="hljs-number">201</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">create_note</span>(<span class="hljs-params">note: NoteIn, db: sqlite3.Connection = Depends(<span class="hljs-params">get_db</span>)</span>):
+    created = datetime.now(timezone.utc).isoformat(timespec=<span class="hljs-string">&quot;seconds&quot;</span>)
+    <span class="hljs-comment"># The ? placeholders stop SQL injection: never build SQL with f-strings.</span>
+    cur = db.execute(
+        <span class="hljs-string">&quot;INSERT INTO notes (title, body, created_at) VALUES (?, ?, ?)&quot;</span>,
+        (note.title, note.body, created),
+    )
+    db.commit()
+    <span class="hljs-keyword">return</span> find_note(db, cur.lastrowid)
+
+
+<span class="hljs-meta">@app.put(<span class="hljs-params"><span class="hljs-string">&quot;/notes/{note_id}&quot;</span>, response_model=Note</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">update_note</span>(<span class="hljs-params">note_id: <span class="hljs-built_in">int</span>, note: NoteIn, db: sqlite3.Connection = Depends(<span class="hljs-params">get_db</span>)</span>):
+    find_note(db, note_id)  <span class="hljs-comment"># 404 if it does not exist</span>
+    db.execute(
+        <span class="hljs-string">&quot;UPDATE notes SET title = ?, body = ? WHERE id = ?&quot;</span>,
+        (note.title, note.body, note_id),
+    )
+    db.commit()
+    <span class="hljs-keyword">return</span> find_note(db, note_id)
+
+
+<span class="hljs-meta">@app.delete(<span class="hljs-params"><span class="hljs-string">&quot;/notes/{note_id}&quot;</span>, status_code=<span class="hljs-number">204</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">delete_note</span>(<span class="hljs-params">note_id: <span class="hljs-built_in">int</span>, db: sqlite3.Connection = Depends(<span class="hljs-params">get_db</span>)</span>):
+    find_note(db, note_id)
+    db.execute(<span class="hljs-string">&quot;DELETE FROM notes WHERE id = ?&quot;</span>, (note_id,))
+    db.commit()
+    <span class="hljs-keyword">return</span> Response(status_code=<span class="hljs-number">204</span>)</code></pre></div>
+<p><code>01-fastapi-notes/test_main.py</code></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-string">&quot;&quot;&quot;Tests for the notes API. Run with:  pytest -q&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> pytest
+<span class="hljs-keyword">from</span> fastapi.testclient <span class="hljs-keyword">import</span> TestClient
+
+<span class="hljs-keyword">import</span> main
+
+
+<span class="hljs-meta">@pytest.fixture</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">client</span>(<span class="hljs-params">tmp_path</span>):
+    main.DB_PATH = <span class="hljs-built_in">str</span>(tmp_path / <span class="hljs-string">&quot;test.db&quot;</span>)  <span class="hljs-comment"># a fresh, empty database per test</span>
+    <span class="hljs-keyword">return</span> TestClient(main.app)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_health</span>(<span class="hljs-params">client</span>):
+    <span class="hljs-keyword">assert</span> client.get(<span class="hljs-string">&quot;/health&quot;</span>).json() == {<span class="hljs-string">&quot;status&quot;</span>: <span class="hljs-string">&quot;ok&quot;</span>}
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_create_and_list</span>(<span class="hljs-params">client</span>):
+    r = client.post(<span class="hljs-string">&quot;/notes&quot;</span>, json={<span class="hljs-string">&quot;title&quot;</span>: <span class="hljs-string">&quot;Buy milk&quot;</span>, <span class="hljs-string">&quot;body&quot;</span>: <span class="hljs-string">&quot;2 litres&quot;</span>})
+    <span class="hljs-keyword">assert</span> r.status_code == <span class="hljs-number">201</span>
+    note = r.json()
+    <span class="hljs-keyword">assert</span> note[<span class="hljs-string">&quot;id&quot;</span>] == <span class="hljs-number">1</span> <span class="hljs-keyword">and</span> note[<span class="hljs-string">&quot;title&quot;</span>] == <span class="hljs-string">&quot;Buy milk&quot;</span>
+
+    notes = client.get(<span class="hljs-string">&quot;/notes&quot;</span>).json()
+    <span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(notes) == <span class="hljs-number">1</span> <span class="hljs-keyword">and</span> notes[<span class="hljs-number">0</span>][<span class="hljs-string">&quot;body&quot;</span>] == <span class="hljs-string">&quot;2 litres&quot;</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_validation_rejects_empty_title</span>(<span class="hljs-params">client</span>):
+    r = client.post(<span class="hljs-string">&quot;/notes&quot;</span>, json={<span class="hljs-string">&quot;title&quot;</span>: <span class="hljs-string">&quot;&quot;</span>})
+    <span class="hljs-keyword">assert</span> r.status_code == <span class="hljs-number">422</span>  <span class="hljs-comment"># FastAPI checks the input for us</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_update_and_delete</span>(<span class="hljs-params">client</span>):
+    note_id = client.post(<span class="hljs-string">&quot;/notes&quot;</span>, json={<span class="hljs-string">&quot;title&quot;</span>: <span class="hljs-string">&quot;Draft&quot;</span>}).json()[<span class="hljs-string">&quot;id&quot;</span>]
+
+    r = client.put(<span class="hljs-string">f&quot;/notes/<span class="hljs-subst">{note_id}</span>&quot;</span>, json={<span class="hljs-string">&quot;title&quot;</span>: <span class="hljs-string">&quot;Final&quot;</span>, <span class="hljs-string">&quot;body&quot;</span>: <span class="hljs-string">&quot;done&quot;</span>})
+    <span class="hljs-keyword">assert</span> r.status_code == <span class="hljs-number">200</span> <span class="hljs-keyword">and</span> r.json()[<span class="hljs-string">&quot;title&quot;</span>] == <span class="hljs-string">&quot;Final&quot;</span>
+
+    <span class="hljs-keyword">assert</span> client.delete(<span class="hljs-string">f&quot;/notes/<span class="hljs-subst">{note_id}</span>&quot;</span>).status_code == <span class="hljs-number">204</span>
+    <span class="hljs-keyword">assert</span> client.get(<span class="hljs-string">f&quot;/notes/<span class="hljs-subst">{note_id}</span>&quot;</span>).status_code == <span class="hljs-number">404</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_missing_note_is_404</span>(<span class="hljs-params">client</span>):
+    <span class="hljs-keyword">assert</span> client.get(<span class="hljs-string">&quot;/notes/999&quot;</span>).status_code == <span class="hljs-number">404</span>
+    <span class="hljs-keyword">assert</span> client.put(<span class="hljs-string">&quot;/notes/999&quot;</span>, json={<span class="hljs-string">&quot;title&quot;</span>: <span class="hljs-string">&quot;x&quot;</span>}).status_code == <span class="hljs-number">404</span></code></pre></div>
+<p><strong>What to notice:</strong></p>
+<ul>
+<li><strong>Pydantic models are your contract.</strong> <code>NoteIn</code> says a title must be 1 to 100 characters. FastAPI rejects anything else with <code>422</code> before your code runs, and the same models build the interactive docs at <code>/docs</code>.</li>
+<li><strong><code>Depends(get_db)</code></strong> is dependency injection: FastAPI opens a connection for each request and the <code>finally</code> block always closes it, even when an error is raised.</li>
+<li><strong><code>?</code> placeholders.</strong> The values are sent to SQLite separately from the SQL text, so a title like <code>&#39;); DROP TABLE notes; --</code> is stored as harmless text. Building SQL with f-strings is the classic <strong>SQL injection</strong> bug.</li>
+<li><strong>The right status codes.</strong> 201 for created, 204 for deleted with no body, 404 for missing, 422 for bad input. Clients (and interviewers) rely on these.</li>
+<li><strong>Each test gets a fresh database</strong> through the <code>tmp_path</code> fixture, so tests never depend on each other or on your real data.</li>
+</ul>
+<p><strong>Try it with curl:</strong></p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">curl -X POST localhost:8000/notes -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> -d <span class="hljs-string">&#x27;{&quot;title&quot;:&quot;Buy milk&quot;}&#x27;</span>
+curl localhost:8000/notes</code></pre></div>
+<h2 id="6-build-along-b-the-same-api-in-express">6. Build along (b): the same API in Express<a class="h-anchor" href="#6-build-along-b-the-same-api-in-express" aria-label="Link to this section">#</a></h2>
+<p>Writing the same API twice is the fastest way to see what is &quot;backend&quot; and what is &quot;framework&quot;.</p>
+<p><strong>Files:</strong> <code>code/tracks/T02-backend/02-express-notes/</code>. Run <code>npm install</code>, then <code>npm test</code> and <code>npm start</code>. The tests in <code>server.test.js</code> start the app on a random free port and call it with <code>fetch</code>, using Node&#39;s built-in <code>node:test</code> runner, so no extra test library is needed.</p>
+<p><code>02-express-notes/package.json</code></p>
+<div class="code-block" data-lang="JSON"><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;express-notes&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;private&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;main&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;server.js&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;scripts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;start&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;node server.js&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;test&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;node --test&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;dependencies&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;express&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;^5.1.0&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p><code>02-express-notes/server.js</code></p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-comment">// The same notes API as the FastAPI version, written with Node.js and Express.</span>
+<span class="hljs-comment">// Data is kept in a JSON file so there is nothing native to compile.</span>
+<span class="hljs-comment">// Run:  npm install  then  npm start   (http://localhost:3000/notes)</span>
+<span class="hljs-keyword">const</span> express = <span class="hljs-built_in">require</span>(<span class="hljs-string">&quot;express&quot;</span>);
+<span class="hljs-keyword">const</span> fs = <span class="hljs-built_in">require</span>(<span class="hljs-string">&quot;fs&quot;</span>);
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">DB_FILE</span> = process.<span class="hljs-property">env</span>.<span class="hljs-property">NOTES_FILE</span> || <span class="hljs-string">&quot;notes.json&quot;</span>;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">load</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (!fs.<span class="hljs-title function_">existsSync</span>(<span class="hljs-variable constant_">DB_FILE</span>)) <span class="hljs-keyword">return</span> { <span class="hljs-attr">nextId</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">notes</span>: [] };
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(fs.<span class="hljs-title function_">readFileSync</span>(<span class="hljs-variable constant_">DB_FILE</span>, <span class="hljs-string">&quot;utf8&quot;</span>));
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">save</span>(<span class="hljs-params">data</span>) {
+  fs.<span class="hljs-title function_">writeFileSync</span>(<span class="hljs-variable constant_">DB_FILE</span>, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(data, <span class="hljs-literal">null</span>, <span class="hljs-number">2</span>));
+}
+
+<span class="hljs-comment">// Express does not validate input for you, so we do it by hand.</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">validate</span>(<span class="hljs-params">body</span>) {
+  <span class="hljs-keyword">const</span> { title, <span class="hljs-attr">body</span>: text = <span class="hljs-string">&quot;&quot;</span> } = body || {};
+  <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> title !== <span class="hljs-string">&quot;string&quot;</span> || title.<span class="hljs-title function_">trim</span>().<span class="hljs-property">length</span> &lt; <span class="hljs-number">1</span> || title.<span class="hljs-property">length</span> &gt; <span class="hljs-number">100</span>) {
+    <span class="hljs-keyword">return</span> { <span class="hljs-attr">error</span>: <span class="hljs-string">&quot;title must be 1 to 100 characters&quot;</span> };
+  }
+  <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> text !== <span class="hljs-string">&quot;string&quot;</span> || text.<span class="hljs-property">length</span> &gt; <span class="hljs-number">5000</span>) {
+    <span class="hljs-keyword">return</span> { <span class="hljs-attr">error</span>: <span class="hljs-string">&quot;body must be a string up to 5000 characters&quot;</span> };
+  }
+  <span class="hljs-keyword">return</span> { <span class="hljs-attr">title</span>: title.<span class="hljs-title function_">trim</span>(), <span class="hljs-attr">body</span>: text };
+}
+
+<span class="hljs-keyword">const</span> app = <span class="hljs-title function_">express</span>();
+app.<span class="hljs-title function_">use</span>(express.<span class="hljs-title function_">json</span>());
+
+app.<span class="hljs-title function_">get</span>(<span class="hljs-string">&quot;/health&quot;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> res.<span class="hljs-title function_">json</span>({ <span class="hljs-attr">status</span>: <span class="hljs-string">&quot;ok&quot;</span> }));
+
+app.<span class="hljs-title function_">get</span>(<span class="hljs-string">&quot;/notes&quot;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> { notes } = <span class="hljs-title function_">load</span>();
+  res.<span class="hljs-title function_">json</span>([...notes].<span class="hljs-title function_">reverse</span>()); <span class="hljs-comment">// newest first, like the FastAPI version</span>
+});
+
+app.<span class="hljs-title function_">get</span>(<span class="hljs-string">&quot;/notes/:id&quot;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> note = <span class="hljs-title function_">load</span>().<span class="hljs-property">notes</span>.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">n</span>) =&gt;</span> n.<span class="hljs-property">id</span> === <span class="hljs-title class_">Number</span>(req.<span class="hljs-property">params</span>.<span class="hljs-property">id</span>));
+  <span class="hljs-keyword">if</span> (!note) <span class="hljs-keyword">return</span> res.<span class="hljs-title function_">status</span>(<span class="hljs-number">404</span>).<span class="hljs-title function_">json</span>({ <span class="hljs-attr">detail</span>: <span class="hljs-string">&quot;Note not found&quot;</span> });
+  res.<span class="hljs-title function_">json</span>(note);
+});
+
+app.<span class="hljs-title function_">post</span>(<span class="hljs-string">&quot;/notes&quot;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> input = <span class="hljs-title function_">validate</span>(req.<span class="hljs-property">body</span>);
+  <span class="hljs-keyword">if</span> (input.<span class="hljs-property">error</span>) <span class="hljs-keyword">return</span> res.<span class="hljs-title function_">status</span>(<span class="hljs-number">422</span>).<span class="hljs-title function_">json</span>({ <span class="hljs-attr">detail</span>: input.<span class="hljs-property">error</span> });
+  <span class="hljs-keyword">const</span> data = <span class="hljs-title function_">load</span>();
+  <span class="hljs-keyword">const</span> note = {
+    <span class="hljs-attr">id</span>: data.<span class="hljs-property">nextId</span>++,
+    <span class="hljs-attr">title</span>: input.<span class="hljs-property">title</span>,
+    <span class="hljs-attr">body</span>: input.<span class="hljs-property">body</span>,
+    <span class="hljs-attr">created_at</span>: <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>().<span class="hljs-title function_">toISOString</span>(),
+  };
+  data.<span class="hljs-property">notes</span>.<span class="hljs-title function_">push</span>(note);
+  <span class="hljs-title function_">save</span>(data);
+  res.<span class="hljs-title function_">status</span>(<span class="hljs-number">201</span>).<span class="hljs-title function_">json</span>(note);
+});
+
+app.<span class="hljs-title function_">put</span>(<span class="hljs-string">&quot;/notes/:id&quot;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> input = <span class="hljs-title function_">validate</span>(req.<span class="hljs-property">body</span>);
+  <span class="hljs-keyword">if</span> (input.<span class="hljs-property">error</span>) <span class="hljs-keyword">return</span> res.<span class="hljs-title function_">status</span>(<span class="hljs-number">422</span>).<span class="hljs-title function_">json</span>({ <span class="hljs-attr">detail</span>: input.<span class="hljs-property">error</span> });
+  <span class="hljs-keyword">const</span> data = <span class="hljs-title function_">load</span>();
+  <span class="hljs-keyword">const</span> note = data.<span class="hljs-property">notes</span>.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">n</span>) =&gt;</span> n.<span class="hljs-property">id</span> === <span class="hljs-title class_">Number</span>(req.<span class="hljs-property">params</span>.<span class="hljs-property">id</span>));
+  <span class="hljs-keyword">if</span> (!note) <span class="hljs-keyword">return</span> res.<span class="hljs-title function_">status</span>(<span class="hljs-number">404</span>).<span class="hljs-title function_">json</span>({ <span class="hljs-attr">detail</span>: <span class="hljs-string">&quot;Note not found&quot;</span> });
+  note.<span class="hljs-property">title</span> = input.<span class="hljs-property">title</span>;
+  note.<span class="hljs-property">body</span> = input.<span class="hljs-property">body</span>;
+  <span class="hljs-title function_">save</span>(data);
+  res.<span class="hljs-title function_">json</span>(note);
+});
+
+app.<span class="hljs-title function_">delete</span>(<span class="hljs-string">&quot;/notes/:id&quot;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> data = <span class="hljs-title function_">load</span>();
+  <span class="hljs-keyword">const</span> before = data.<span class="hljs-property">notes</span>.<span class="hljs-property">length</span>;
+  data.<span class="hljs-property">notes</span> = data.<span class="hljs-property">notes</span>.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">n</span>) =&gt;</span> n.<span class="hljs-property">id</span> !== <span class="hljs-title class_">Number</span>(req.<span class="hljs-property">params</span>.<span class="hljs-property">id</span>));
+  <span class="hljs-keyword">if</span> (data.<span class="hljs-property">notes</span>.<span class="hljs-property">length</span> === before) {
+    <span class="hljs-keyword">return</span> res.<span class="hljs-title function_">status</span>(<span class="hljs-number">404</span>).<span class="hljs-title function_">json</span>({ <span class="hljs-attr">detail</span>: <span class="hljs-string">&quot;Note not found&quot;</span> });
+  }
+  <span class="hljs-title function_">save</span>(data);
+  res.<span class="hljs-title function_">status</span>(<span class="hljs-number">204</span>).<span class="hljs-title function_">end</span>();
+});
+
+<span class="hljs-variable language_">module</span>.<span class="hljs-property">exports</span> = app;
+
+<span class="hljs-comment">// Only start listening when run directly (not when the tests import it).</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-built_in">require</span>.<span class="hljs-property">main</span> === <span class="hljs-variable language_">module</span>) {
+  <span class="hljs-keyword">const</span> port = process.<span class="hljs-property">env</span>.<span class="hljs-property">PORT</span> || <span class="hljs-number">3000</span>;
+  app.<span class="hljs-title function_">listen</span>(port, <span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Notes API on http://localhost:<span class="hljs-subst">${port}</span>`</span>));
+}</code></pre></div>
+<p><strong>What to notice:</strong></p>
+<ul>
+<li><strong>Express gives you less.</strong> There&#39;s no built-in validation and no automatic docs, so <code>validate()</code> is written by hand. (Libraries like Zod fill this gap in real projects.)</li>
+<li><strong>Middleware.</strong> <code>app.use(express.json())</code> runs on every request before your routes and turns the JSON body into <code>req.body</code>. Logging, auth and CORS are all middleware too.</li>
+<li><strong>Same contract, different language.</strong> Same URLs, same status codes, same JSON shape. A front end can switch between the two servers without noticing. That is the point of an API.</li>
+<li><strong><code>module.exports = app</code></strong> with <code>require.main === module</code> lets tests import the app without starting a real server on port 3000.</li>
+<li><strong>The JSON file is a stand-in.</strong> It has no protection against two writes at once. In a real project use PostgreSQL through a library like <code>pg</code> or Prisma.</li>
+</ul>
+<h2 id="7-build-along-c-auth-basics-with-hashed-passwords">7. Build along (c): auth basics with hashed passwords<a class="h-anchor" href="#7-build-along-c-auth-basics-with-hashed-passwords" aria-label="Link to this section">#</a></h2>
+<p>Almost every app needs accounts, and this is where beginners (and AI tools) most often get it dangerously wrong. This project shows the core ideas with only the standard library, so nothing is hidden.</p>
+<p><strong>Files:</strong> <code>code/tracks/T02-backend/03-auth-basics/</code>. Run <code>pytest -q</code> (4 tests) and <code>uvicorn auth_app:app --reload</code>.</p>
+<p><code>03-auth-basics/auth_app.py</code></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-string">&quot;&quot;&quot;Auth basics: sign up, log in, and a protected route.
+
+Teaching version using only the Python standard library for hashing.
+Run:   uvicorn auth_app:app --reload
+&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> hashlib
+<span class="hljs-keyword">import</span> hmac
+<span class="hljs-keyword">import</span> os
+<span class="hljs-keyword">import</span> secrets
+<span class="hljs-keyword">import</span> sqlite3
+
+<span class="hljs-keyword">from</span> fastapi <span class="hljs-keyword">import</span> Depends, FastAPI, Header, HTTPException
+<span class="hljs-keyword">from</span> pydantic <span class="hljs-keyword">import</span> BaseModel, Field
+
+DB_PATH = os.environ.get(<span class="hljs-string">&quot;AUTH_DB&quot;</span>, <span class="hljs-string">&quot;auth.db&quot;</span>)
+ITERATIONS = <span class="hljs-number">600_000</span>  <span class="hljs-comment"># slow on purpose: makes guessing passwords expensive</span>
+
+app = FastAPI(title=<span class="hljs-string">&quot;Auth basics&quot;</span>)
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Credentials</span>(<span class="hljs-title class_ inherited__">BaseModel</span>):
+    username: <span class="hljs-built_in">str</span> = Field(min_length=<span class="hljs-number">3</span>, max_length=<span class="hljs-number">30</span>, pattern=<span class="hljs-string">r&quot;^[a-zA-Z0-9_]+$&quot;</span>)
+    password: <span class="hljs-built_in">str</span> = Field(min_length=<span class="hljs-number">8</span>, max_length=<span class="hljs-number">128</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">hash_password</span>(<span class="hljs-params">password: <span class="hljs-built_in">str</span>, salt: <span class="hljs-built_in">bytes</span> | <span class="hljs-literal">None</span> = <span class="hljs-literal">None</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Return &#x27;salt$hash&#x27; in hex. A new random salt for every user.&quot;&quot;&quot;</span>
+    salt = salt <span class="hljs-keyword">or</span> secrets.token_bytes(<span class="hljs-number">16</span>)
+    digest = hashlib.pbkdf2_hmac(<span class="hljs-string">&quot;sha256&quot;</span>, password.encode(), salt, ITERATIONS)
+    <span class="hljs-keyword">return</span> salt.<span class="hljs-built_in">hex</span>() + <span class="hljs-string">&quot;$&quot;</span> + digest.<span class="hljs-built_in">hex</span>()
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">verify_password</span>(<span class="hljs-params">password: <span class="hljs-built_in">str</span>, stored: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    salt_hex, _ = stored.split(<span class="hljs-string">&quot;$&quot;</span>)
+    candidate = hash_password(password, <span class="hljs-built_in">bytes</span>.fromhex(salt_hex))
+    <span class="hljs-keyword">return</span> hmac.compare_digest(candidate, stored)  <span class="hljs-comment"># constant-time compare</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_db</span>():
+    conn = sqlite3.connect(DB_PATH, check_same_thread=<span class="hljs-literal">False</span>)
+    conn.row_factory = sqlite3.Row
+    conn.executescript(
+        <span class="hljs-string">&quot;&quot;&quot;CREATE TABLE IF NOT EXISTS users (
+               id INTEGER PRIMARY KEY AUTOINCREMENT,
+               username TEXT UNIQUE NOT NULL,
+               password_hash TEXT NOT NULL);
+           CREATE TABLE IF NOT EXISTS sessions (
+               token TEXT PRIMARY KEY,
+               user_id INTEGER NOT NULL REFERENCES users(id));&quot;&quot;&quot;</span>
+    )
+    <span class="hljs-keyword">try</span>:
+        <span class="hljs-keyword">yield</span> conn
+    <span class="hljs-keyword">finally</span>:
+        conn.close()
+
+
+<span class="hljs-meta">@app.post(<span class="hljs-params"><span class="hljs-string">&quot;/signup&quot;</span>, status_code=<span class="hljs-number">201</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">signup</span>(<span class="hljs-params">creds: Credentials, db: sqlite3.Connection = Depends(<span class="hljs-params">get_db</span>)</span>):
+    <span class="hljs-keyword">try</span>:
+        db.execute(
+            <span class="hljs-string">&quot;INSERT INTO users (username, password_hash) VALUES (?, ?)&quot;</span>,
+            (creds.username, hash_password(creds.password)),
+        )
+        db.commit()
+    <span class="hljs-keyword">except</span> sqlite3.IntegrityError:
+        <span class="hljs-keyword">raise</span> HTTPException(status_code=<span class="hljs-number">409</span>, detail=<span class="hljs-string">&quot;Username already taken&quot;</span>)
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;username&quot;</span>: creds.username}
+
+
+<span class="hljs-meta">@app.post(<span class="hljs-params"><span class="hljs-string">&quot;/login&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">login</span>(<span class="hljs-params">creds: Credentials, db: sqlite3.Connection = Depends(<span class="hljs-params">get_db</span>)</span>):
+    user = db.execute(
+        <span class="hljs-string">&quot;SELECT * FROM users WHERE username = ?&quot;</span>, (creds.username,)
+    ).fetchone()
+    <span class="hljs-comment"># Same message for &quot;no such user&quot; and &quot;wrong password&quot;: don&#x27;t help attackers.</span>
+    <span class="hljs-keyword">if</span> user <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> verify_password(creds.password, user[<span class="hljs-string">&quot;password_hash&quot;</span>]):
+        <span class="hljs-keyword">raise</span> HTTPException(status_code=<span class="hljs-number">401</span>, detail=<span class="hljs-string">&quot;Wrong username or password&quot;</span>)
+    token = secrets.token_urlsafe(<span class="hljs-number">32</span>)
+    db.execute(<span class="hljs-string">&quot;INSERT INTO sessions (token, user_id) VALUES (?, ?)&quot;</span>, (token, user[<span class="hljs-string">&quot;id&quot;</span>]))
+    db.commit()
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;token&quot;</span>: token, <span class="hljs-string">&quot;token_type&quot;</span>: <span class="hljs-string">&quot;bearer&quot;</span>}
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">current_user</span>(<span class="hljs-params">
+    authorization: <span class="hljs-built_in">str</span> = Header(<span class="hljs-params">default=<span class="hljs-string">&quot;&quot;</span></span>), db: sqlite3.Connection = Depends(<span class="hljs-params">get_db</span>)
+</span>):
+    scheme, _, token = authorization.partition(<span class="hljs-string">&quot; &quot;</span>)
+    <span class="hljs-keyword">if</span> scheme.lower() != <span class="hljs-string">&quot;bearer&quot;</span> <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> token:
+        <span class="hljs-keyword">raise</span> HTTPException(status_code=<span class="hljs-number">401</span>, detail=<span class="hljs-string">&quot;Missing token&quot;</span>)
+    row = db.execute(
+        <span class="hljs-string">&quot;&quot;&quot;SELECT users.id, users.username FROM sessions
+           JOIN users ON users.id = sessions.user_id WHERE sessions.token = ?&quot;&quot;&quot;</span>,
+        (token,),
+    ).fetchone()
+    <span class="hljs-keyword">if</span> row <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">raise</span> HTTPException(status_code=<span class="hljs-number">401</span>, detail=<span class="hljs-string">&quot;Invalid token&quot;</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">dict</span>(row)
+
+
+<span class="hljs-meta">@app.get(<span class="hljs-params"><span class="hljs-string">&quot;/me&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">me</span>(<span class="hljs-params">user: <span class="hljs-built_in">dict</span> = Depends(<span class="hljs-params">current_user</span>)</span>):
+    <span class="hljs-keyword">return</span> user
+
+
+<span class="hljs-meta">@app.post(<span class="hljs-params"><span class="hljs-string">&quot;/logout&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">logout</span>(<span class="hljs-params">
+    authorization: <span class="hljs-built_in">str</span> = Header(<span class="hljs-params">default=<span class="hljs-string">&quot;&quot;</span></span>),
+    user: <span class="hljs-built_in">dict</span> = Depends(<span class="hljs-params">current_user</span>),
+    db: sqlite3.Connection = Depends(<span class="hljs-params">get_db</span>),
+</span>):
+    token = authorization.partition(<span class="hljs-string">&quot; &quot;</span>)[<span class="hljs-number">2</span>]
+    db.execute(<span class="hljs-string">&quot;DELETE FROM sessions WHERE token = ?&quot;</span>, (token,))
+    db.commit()
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;logged_out&quot;</span>: user[<span class="hljs-string">&quot;username&quot;</span>]}</code></pre></div>
+<p><code>03-auth-basics/test_auth_app.py</code></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-string">&quot;&quot;&quot;Tests for auth basics. Run with:  pytest -q&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> sqlite3
+
+<span class="hljs-keyword">import</span> pytest
+<span class="hljs-keyword">from</span> fastapi.testclient <span class="hljs-keyword">import</span> TestClient
+
+<span class="hljs-keyword">import</span> auth_app
+
+USER = {<span class="hljs-string">&quot;username&quot;</span>: <span class="hljs-string">&quot;sham&quot;</span>, <span class="hljs-string">&quot;password&quot;</span>: <span class="hljs-string">&quot;correct-horse-42&quot;</span>}
+
+
+<span class="hljs-meta">@pytest.fixture</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">client</span>(<span class="hljs-params">tmp_path</span>):
+    auth_app.DB_PATH = <span class="hljs-built_in">str</span>(tmp_path / <span class="hljs-string">&quot;auth.db&quot;</span>)
+    auth_app.ITERATIONS = <span class="hljs-number">1_000</span>  <span class="hljs-comment"># keep tests fast; production stays slow</span>
+    <span class="hljs-keyword">return</span> TestClient(auth_app.app)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_signup_then_duplicate</span>(<span class="hljs-params">client</span>):
+    <span class="hljs-keyword">assert</span> client.post(<span class="hljs-string">&quot;/signup&quot;</span>, json=USER).status_code == <span class="hljs-number">201</span>
+    <span class="hljs-keyword">assert</span> client.post(<span class="hljs-string">&quot;/signup&quot;</span>, json=USER).status_code == <span class="hljs-number">409</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_password_is_not_stored_in_plain_text</span>(<span class="hljs-params">client</span>):
+    client.post(<span class="hljs-string">&quot;/signup&quot;</span>, json=USER)
+    conn = sqlite3.connect(auth_app.DB_PATH)
+    stored = conn.execute(<span class="hljs-string">&quot;SELECT password_hash FROM users&quot;</span>).fetchone()[<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">assert</span> USER[<span class="hljs-string">&quot;password&quot;</span>] <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> stored <span class="hljs-keyword">and</span> <span class="hljs-string">&quot;$&quot;</span> <span class="hljs-keyword">in</span> stored
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_short_password_rejected</span>(<span class="hljs-params">client</span>):
+    r = client.post(<span class="hljs-string">&quot;/signup&quot;</span>, json={<span class="hljs-string">&quot;username&quot;</span>: <span class="hljs-string">&quot;sham&quot;</span>, <span class="hljs-string">&quot;password&quot;</span>: <span class="hljs-string">&quot;123&quot;</span>})
+    <span class="hljs-keyword">assert</span> r.status_code == <span class="hljs-number">422</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_login_and_protected_route</span>(<span class="hljs-params">client</span>):
+    client.post(<span class="hljs-string">&quot;/signup&quot;</span>, json=USER)
+    <span class="hljs-keyword">assert</span> client.post(<span class="hljs-string">&quot;/login&quot;</span>, json={**USER, <span class="hljs-string">&quot;password&quot;</span>: <span class="hljs-string">&quot;wrong-pass-1&quot;</span>}).status_code == <span class="hljs-number">401</span>
+
+    token = client.post(<span class="hljs-string">&quot;/login&quot;</span>, json=USER).json()[<span class="hljs-string">&quot;token&quot;</span>]
+    headers = {<span class="hljs-string">&quot;Authorization&quot;</span>: <span class="hljs-string">f&quot;Bearer <span class="hljs-subst">{token}</span>&quot;</span>}
+    <span class="hljs-keyword">assert</span> client.get(<span class="hljs-string">&quot;/me&quot;</span>, headers=headers).json()[<span class="hljs-string">&quot;username&quot;</span>] == <span class="hljs-string">&quot;sham&quot;</span>
+    <span class="hljs-keyword">assert</span> client.get(<span class="hljs-string">&quot;/me&quot;</span>).status_code == <span class="hljs-number">401</span>
+
+    <span class="hljs-keyword">assert</span> client.post(<span class="hljs-string">&quot;/logout&quot;</span>, headers=headers).status_code == <span class="hljs-number">200</span>
+    <span class="hljs-keyword">assert</span> client.get(<span class="hljs-string">&quot;/me&quot;</span>, headers=headers).status_code == <span class="hljs-number">401</span></code></pre></div>
+<p><strong>What to notice:</strong></p>
+<ul>
+<li><strong>Never store passwords, store hashes.</strong> A hash is one-way: you can check a password against it, but not turn it back into the password. If your database leaks, attackers get hashes, not passwords.</li>
+<li><strong>Salt.</strong> A fresh random salt per user means two people with the same password get different hashes, and precomputed &quot;rainbow tables&quot; are useless.</li>
+<li><strong>Slow on purpose.</strong> PBKDF2 with 600,000 rounds takes a noticeable fraction of a second. Unnoticeable for one login, crushing for an attacker trying billions of guesses. A plain fast hash like a single SHA-256 is the wrong tool for passwords. In real projects, use a maintained library with <strong>Argon2</strong> or <strong>bcrypt</strong> (for example <code>argon2-cffi</code> or <code>pwdlib</code> in Python, <code>bcrypt</code> in Node).</li>
+<li><strong><code>hmac.compare_digest</code></strong> compares in constant time, so response timing doesn&#39;t leak how many characters matched.</li>
+<li><strong>Same error for wrong user and wrong password</strong>, so attackers can&#39;t use your login form to discover which usernames exist.</li>
+<li><strong>Sessions vs JWT.</strong> Here, login creates a random token stored in a <code>sessions</code> table, and logout deletes it. A <strong>JWT</strong> is a signed token the server can check without a database lookup, which scales well but is harder to revoke. Learn both; use a well-known library for either.</li>
+<li><strong>Authentication vs authorisation.</strong> This project answers &quot;who are you?&quot; (authentication). The next step is &quot;may you do this?&quot; (authorisation): add a <code>user_id</code> column to notes and make every query include <code>WHERE user_id = ?</code>. Forgetting that check is one of the most common real-world API bugs.</li>
+</ul>
+<hr>
+<h2 id="8-working-with-ai-tools-in-this-field">8. Working with AI tools in this field<a class="h-anchor" href="#8-working-with-ai-tools-in-this-field" aria-label="Link to this section">#</a></h2>
+<p><strong>Prompts that get good back-end code:</strong></p>
+<ul>
+<li>State the stack, versions and rules: &quot;FastAPI, SQLite with parameterised queries only, Pydantic v2 models, return proper status codes, include pytest tests using a temporary database.&quot;</li>
+<li>Ask for the contract first: &quot;List the endpoints, request bodies, responses and status codes as a table. Don&#39;t write code yet.&quot; Review it, then ask for the code.</li>
+<li>Ask for the edge cases: &quot;What happens with an empty body, a missing ID, a duplicate username, a very long string? Add a test for each.&quot;</li>
+<li>Paste the full error and the relevant code, not just &quot;it doesn&#39;t work&quot;.</li>
+</ul>
+<p><strong>Reviewing generated server code: a checklist</strong></p>
+<ul>
+<li>Is every SQL query parameterised? Search for f-strings, <code>+</code> or <code>%</code> near <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>.</li>
+<li>Does every endpoint that touches a user&#39;s data check that it belongs to that user?</li>
+<li>Are passwords hashed with a slow, salted algorithm? Are tokens random enough (<code>secrets</code>, not <code>random</code>)?</li>
+<li>Are secrets read from environment variables, not written in code, logs or error messages?</li>
+<li>Is input validated on the server, with limits on size?</li>
+<li>Do error responses hide stack traces and internal details from users?</li>
+<li>Run the tests yourself, and add one the AI didn&#39;t think of.</li>
+</ul>
+<p><strong>Security pitfalls to watch for:</strong> SQL injection, missing authorisation checks, passwords in plain text or with fast hashes, hard-coded API keys, <code>CORS allow_origins=[&quot;*&quot;]</code> left in production, no rate limit on login, verbose errors, and outdated dependencies (<code>pip-audit</code>, <code>npm audit</code>). <a href="../books/T8.html">Track 8</a> shows these bugs from the attacker&#39;s side.</p>
+<h2 id="9-jobs-and-next-steps">9. Jobs and next steps<a class="h-anchor" href="#9-jobs-and-next-steps" aria-label="Link to this section">#</a></h2>
+<p><strong>Role names freshers apply for in India:</strong> Backend Developer, Python Developer, Node.js Developer, Java Developer (usually Spring Boot), Software Engineer or SDE-1 (backend), Associate Software Engineer, API Developer, and backend internships. AI startups increasingly post &quot;AI Engineer&quot; or &quot;Backend Engineer (LLM)&quot; roles that are mostly API and data work around a model.</p>
+<p><strong>What your portfolio should show:</strong></p>
+<ul>
+<li>One deployed API with real users or realistic data, a PostgreSQL database and a public <code>/docs</code> page.</li>
+<li>Tests that run in CI on every push (a green badge in the README).</li>
+<li>Proper auth with authorisation checks, and a short note in the README on how you handled passwords and secrets.</li>
+<li>A Dockerfile so anyone can run it with one command.</li>
+<li>One back end that wraps an AI feature: an endpoint that calls an LLM, with the key on the server, a timeout, and a cost or rate limit.</li>
+<li>A README section on design choices: why this database, how the tables relate, what you&#39;d change at 100 times the traffic.</li>
+</ul>
+<p><strong>Next steps:</strong> move project 1 to PostgreSQL with SQLAlchemy, add per-user notes using project 3&#39;s auth, write a Dockerfile, and deploy. Then connect it to the front end from <a href="../books/T1.html">Track 1</a> and the phone app from <a href="../books/T3.html">Track 3</a>.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>API / REST / endpoint</strong>: a program&#39;s interface over HTTP; a style using URLs and verbs; one URL plus method</li>
+<li><strong>CRUD</strong>: create, read, update, delete, the four basic data operations</li>
+<li><strong>Status code</strong>: the number in a response that says what happened (200, 201, 204, 401, 404, 422, 500)</li>
+<li><strong>Validation</strong>: checking input shape and limits before using it</li>
+<li><strong>SQL injection</strong>: user input changing the meaning of an SQL query; prevented with parameterised queries</li>
+<li><strong>Hashing and salting</strong>: storing a one-way, per-user-randomised fingerprint of a password instead of the password</li>
+<li><strong>Authentication vs authorisation</strong>: proving who you are vs checking what you may do</li>
+<li><strong>Session token / JWT</strong>: a random ID the server looks up vs a signed token the server can verify by itself</li>
+<li><strong>Middleware</strong>: code that runs on every request before or after your route handlers</li>
+<li><strong>Monolith / microservices</strong>: one deployable app vs many small services talking over a network</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why does <code>POST /notes</code> return 201 and <code>DELETE /notes/1</code> return 204? What would a client do differently with each?</li>
+<li>Show how <code>f&quot;SELECT * FROM users WHERE username = &#39;{name}&#39;&quot;</code> can be abused, and rewrite it safely.</li>
+<li>Why is a single SHA-256 of the password a bad way to store it, even with a salt? What should you use instead?</li>
+<li>After adding login to the notes API, user A can read user B&#39;s note by guessing its ID. Which kind of check is missing, and how would you fix the SQL?</li>
+</ol>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="T2" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-T" href="../books/T1.html" rel="prev" data-book="T1"><small>← Previous on the Build-along tracks wing</small><strong>T1: Web development (front end to full stack)</strong></a><a class="pn pn-next part-T" href="../books/T3.html" rel="next" data-book="T3"><small>Next → on the Build-along tracks wing</small><strong>T3: Mobile app development</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

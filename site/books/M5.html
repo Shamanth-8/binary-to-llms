@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5: C from scratch: the language under everything · Binary to LLMs</title>
+<meta name="description" content="C from scratch: the language under everything. Where C came from and why it still runs most of the world&#39;s software; What really happens when you compile: preprocess, compile, assemble, link; Types and their sizes, printf and scanf, control flow and functions; Arrays, and why a C string is just an…">
+<meta property="og:title" content="M5: C from scratch: the language under everything · Binary to LLMs">
+<meta property="og:description" content="C from scratch: the language under everything. Where C came from and why it still runs most of the world&#39;s software; What really happens when you compile: preprocess, compile, assemble, link; Types and their sizes, printf and scanf, control flow and functions; Arrays, and why a C string is just an…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M5" data-next="books/M6.html" data-prev="books/M4.html" data-up="floors/1973.html" data-down="floors/1971.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-a-short-history">1. A short history</a></li><li class="toc-2"><a href="#2-your-first-program-and-the-compile-pipeline">2. Your first program, and the compile pipeline</a></li><li class="toc-2"><a href="#3-variables-types-and-sizes">3. Variables, types and sizes</a></li><li class="toc-2"><a href="#4-printing-and-reading-printf-and-scanf">4. Printing and reading: printf and scanf</a></li><li class="toc-2"><a href="#5-control-flow">5. Control flow</a></li><li class="toc-2"><a href="#6-functions">6. Functions</a></li><li class="toc-2"><a href="#7-arrays-and-strings">7. Arrays and strings</a></li><li class="toc-2"><a href="#8-pointers-slowly">8. Pointers, slowly</a></li><li class="toc-2"><a href="#9-memory-you-ask-for-malloc-and-free">9. Memory you ask for: malloc and free</a></li><li class="toc-2"><a href="#10-structs-grouping-data">10. Structs: grouping data</a></li><li class="toc-2"><a href="#11-reading-and-writing-files">11. Reading and writing files</a></li><li class="toc-2"><a href="#12-header-files-multi-file-projects-and-makefiles">12. Header files, multi-file projects and Makefiles</a></li><li class="toc-2"><a href="#13-common-bugs-and-the-tools-that-catch-them">13. Common bugs, and the tools that catch them</a></li><li class="toc-2"><a href="#14-c-next-to-python">14. C next to Python</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M5">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1972.html">Floor 1972</a></li><li><span aria-current="page">M5: C from scratch: the language under everything</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M5</span> C from scratch: the language under everything</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 1972 to today · <strong>Time to read:</strong> about 60 minutes, plus a couple of hours of building</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M5" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/05-c-from-scratch.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Where C came from and why it still runs most of the world&#39;s software</li><li>What really happens when you compile: preprocess, compile, assemble, link</li><li>Types and their sizes, <code>printf</code> and <code>scanf</code>, control flow and functions</li><li>Arrays, and why a C string is just an array of characters</li><li><strong>Pointers</strong>, explained slowly with memory pictures</li><li>Asking for memory with <code>malloc</code> and giving it back with <code>free</code></li><li>Structs, file I/O, header files, multi-file projects and Makefiles</li><li>The classic C bugs, and the tools that catch them</li><li>Build along: a command-line grade book that saves to a file</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1972.html"><span class="chip-id">1972</span><span class="chip-title">Floor 1972</span></a><a class="chip chip-floor" href="../floors/1978.html"><span class="chip-id">1978</span><span class="chip-title">Floor 1978</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/05-c"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/05-c</span></a><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/05-c/grades"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/05-c/grades</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-a-short-history">1. A short history<a class="h-anchor" href="#1-a-short-history" aria-label="Link to this section">#</a></h2>
+<p>In 1969 Ken Thompson and Dennis Ritchie at <strong>Bell Labs</strong> started writing an operating system called <strong>Unix</strong>, first in assembly. Assembly ties you to one machine (Lesson 4), so Thompson made a small language called <strong>B</strong>, based on an older one called BCPL. Ritchie added types and other features to B, and around <strong>1972</strong> called the result <strong>C</strong>.</p>
+<p>In <strong>1973</strong> they rewrote most of the Unix kernel in C, a bold move when operating systems were &quot;supposed&quot; to be assembly. Now Unix could move to a new computer by rewriting a small part and recompiling the rest, which is how it spread to universities everywhere.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1972</td>
+<td>C created by Dennis Ritchie at Bell Labs</td>
+</tr>
+<tr><td>1973</td>
+<td>Unix kernel rewritten in C</td>
+</tr>
+<tr><td>1978</td>
+<td><em>The C Programming Language</em> by Brian Kernighan and Dennis Ritchie (&quot;K&amp;R&quot;), the book everyone learned from</td>
+</tr>
+<tr><td>1989</td>
+<td><strong>ANSI C</strong> (C89), the first official standard; ISO adopted it in 1990 (C90)</td>
+</tr>
+<tr><td>1999</td>
+<td>C99: <code>//</code> comments, <code>bool</code>, <code>int32_t</code>, declare variables anywhere</td>
+</tr>
+<tr><td>2011, 2018</td>
+<td>C11 and C17: threads, small fixes</td>
+</tr>
+<tr><td>2024</td>
+<td>C23: <code>true</code>/<code>false</code> and <code>nullptr</code> as keywords, <code>#embed</code>, and more</td>
+</tr>
+</tbody></table></div>
+<p>Today C runs the <strong>Linux kernel</strong> (and so Android and most servers), <strong>CPython</strong> (the Python you use is a C program), <strong>SQLite</strong>, Git, Redis, most embedded devices from washing machines to car brakes, and the low-level parts of NumPy and PyTorch. When people say &quot;C is the language under everything&quot;, they mean it literally.</p>
+<h2 id="2-your-first-program-and-the-compile-pipeline">2. Your first program, and the compile pipeline<a class="h-anchor" href="#2-your-first-program-and-the-compile-pipeline" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-comment">/* 01_hello.c */</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>      <span class="hljs-comment">/* gives us printf */</span></span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {        <span class="hljs-comment">/* every C program starts in main */</span>
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Hello, world!\n&quot;</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;           <span class="hljs-comment">/* 0 tells the operating system &quot;all good&quot; */</span>
+}</code></pre></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">gcc -Wall -Wextra 01_hello.c -o 01_hello
+./01_hello</code></pre></div>
+<p>That one <code>gcc</code> command actually runs four steps. You can stop after each one and look:</p>
+<div class="code-block"><pre><code class="hljs">01_hello.c  --preprocess--&gt;  expanded C  --compile--&gt;  01_hello.s  --assemble--&gt;  01_hello.o  --link--&gt;  01_hello
+            (gcc -E)                     (gcc -S)       assembly     (gcc -c)      machine code             program</code></pre></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Step</th>
+<th>Command to stop there</th>
+<th>What it does</th>
+</tr></thead>
+<tbody><tr><td><strong>Preprocess</strong></td>
+<td><code>gcc -E 01_hello.c</code></td>
+<td>Handles lines starting with <code>#</code>. <code>#include &lt;stdio.h&gt;</code> pastes in the whole header file. Our 7-line file becomes about 820 lines</td>
+</tr>
+<tr><td><strong>Compile</strong></td>
+<td><code>gcc -S 01_hello.c</code></td>
+<td>Turns C into assembly (<code>01_hello.s</code>), exactly like Lesson 4, section 11</td>
+</tr>
+<tr><td><strong>Assemble</strong></td>
+<td><code>gcc -c 01_hello.c</code></td>
+<td>Turns assembly into an object file of machine code (<code>01_hello.o</code>)</td>
+</tr>
+<tr><td><strong>Link</strong></td>
+<td><code>gcc 01_hello.o -o 01_hello</code></td>
+<td>Joins object files with the C library so <code>printf</code> actually exists</td>
+</tr>
+</tbody></table></div>
+<p>A fun discovery: run <code>nm 01_hello.o</code> and you&#39;ll see the object file needs <code>puts</code>, not <code>printf</code>. The compiler noticed you were printing a plain string ending in a newline and swapped in the simpler function. Compilers do clever things behind your back all the time.</p>
+<p><strong>Always compile with <code>-Wall -Wextra</code>.</strong> These switch on warnings. A warning is the compiler saying &quot;this is legal C, but it&#39;s probably a bug&quot;. Treat every warning as an error until you know better.</p>
+<h2 id="3-variables-types-and-sizes">3. Variables, types and sizes<a class="h-anchor" href="#3-variables-types-and-sizes" aria-label="Link to this section">#</a></h2>
+<p>Python works out types for you at run time. C wants you to say the type of every variable up front (<strong>static typing</strong>, Lesson 7), because it needs to know how many bytes to reserve.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">char</span>   letter = <span class="hljs-string">&#x27;A&#x27;</span>;
+<span class="hljs-type">int</span>    age = <span class="hljs-number">21</span>;
+<span class="hljs-type">long</span>   big = <span class="hljs-number">8000000000L</span>;
+<span class="hljs-type">float</span>  cgpa = <span class="hljs-number">7.6f</span>;
+<span class="hljs-type">double</span> pi = <span class="hljs-number">3.141592653589793</span>;
+<span class="hljs-type">bool</span>   graduating = <span class="hljs-literal">true</span>;        <span class="hljs-comment">/* needs #include &lt;stdbool.h&gt; before C23 */</span>
+<span class="hljs-type">int32_t</span> exactly_32_bits = <span class="hljs-number">-5</span>;    <span class="hljs-comment">/* needs #include &lt;stdint.h&gt; */</span></code></pre></div>
+<p><code>sizeof</code> tells you how many bytes a type uses. Output of <code>02_sizes.c</code> on a 64-bit Linux machine:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Type</th>
+<th>Bytes</th>
+<th>Holds</th>
+<th><code>printf</code> code</th>
+</tr></thead>
+<tbody><tr><td><code>char</code></td>
+<td>1</td>
+<td>one character (really a small number: <code>&#39;A&#39;</code> is 65)</td>
+<td><code>%c</code> (or <code>%d</code> for the number)</td>
+</tr>
+<tr><td><code>int</code></td>
+<td>4</td>
+<td>whole numbers, about ±2.1 billion</td>
+<td><code>%d</code></td>
+</tr>
+<tr><td><code>long</code></td>
+<td>8</td>
+<td>bigger whole numbers</td>
+<td><code>%ld</code></td>
+</tr>
+<tr><td><code>float</code></td>
+<td>4</td>
+<td>decimals, about 7 digits of accuracy</td>
+<td><code>%f</code></td>
+</tr>
+<tr><td><code>double</code></td>
+<td>8</td>
+<td>decimals, about 15 digits of accuracy</td>
+<td><code>%f</code> (<code>%.2f</code> for 2 places)</td>
+</tr>
+<tr><td><code>bool</code></td>
+<td>1</td>
+<td><code>true</code> (1) or <code>false</code> (0)</td>
+<td><code>%d</code></td>
+</tr>
+<tr><td><code>int32_t</code></td>
+<td>4</td>
+<td>exactly 32 bits on every machine</td>
+<td><code>%d</code></td>
+</tr>
+<tr><td>any pointer (<code>int *</code>)</td>
+<td>8</td>
+<td>a memory address</td>
+<td><code>%p</code></td>
+</tr>
+<tr><td>result of <code>sizeof</code></td>
+<td>8</td>
+<td>a size (<code>size_t</code>)</td>
+<td><code>%zu</code></td>
+</tr>
+</tbody></table></div>
+<p>The sizes of <code>int</code> and <code>long</code> are <em>not</em> fixed by the C standard. On 64-bit Windows, <code>long</code> is 4 bytes, not 8. When the exact size matters (file formats, network protocols, hardware), use <code>int32_t</code>, <code>uint8_t</code> and friends from <code>&lt;stdint.h&gt;</code>.</p>
+<p>Unlike Python, C numbers can <strong>overflow</strong>. A Python int grows forever; a C <code>int</code> that goes past about 2.1 billion wraps around or does something undefined. Remember this when you count things like bytes or users.</p>
+<h2 id="4-printing-and-reading-printf-and-scanf">4. Printing and reading: printf and scanf<a class="h-anchor" href="#4-printing-and-reading-printf-and-scanf" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">int</span> a, b;
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Enter two whole numbers: &quot;</span>);
+<span class="hljs-keyword">if</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>, &amp;a, &amp;b) != <span class="hljs-number">2</span>) {           <span class="hljs-comment">/* scanf returns how many it read */</span>
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;That was not two numbers.\n&quot;</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+}
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d / %d = %d (whole-number division)\n&quot;</span>, a, b, a / b);
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d / %d = %.2f (as decimals)\n&quot;</span>, a, b, (<span class="hljs-type">double</span>)a / b);</code></pre></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;17 5&quot;</span> | ./03_input</code></pre></div>
+<div class="code-block"><pre><code class="hljs">Enter two whole numbers: 17 + 5 = 22
+17 / 5 = 3 (whole-number division)
+17 / 5 = 3.40 (as decimals)</code></pre></div>
+<p>Two things to notice:</p>
+<ul>
+<li><strong><code>17 / 5</code> is <code>3</code></strong>, like Python&#39;s <code>17 // 5</code>. Dividing two <code>int</code>s throws away the remainder. Convert one side to <code>double</code> with a <strong>cast</strong> <code>(double)a</code> to get decimals.</li>
+<li><strong>The <code>&amp;</code> before <code>a</code> and <code>b</code>.</strong> <code>scanf</code> needs to <em>write into</em> your variables, so you hand it their addresses. That&#39;s a pointer, and section 8 explains it properly.</li>
+</ul>
+<h2 id="5-control-flow">5. Control flow<a class="h-anchor" href="#5-control-flow" aria-label="Link to this section">#</a></h2>
+<p>This part feels familiar. The differences from Python: conditions go in brackets, blocks use <code>{ }</code> instead of indentation, and every statement ends in <code>;</code>.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-keyword">if</span> (marks &gt;= <span class="hljs-number">90</span>) {
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Grade: O\n&quot;</span>);
+} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (marks &gt;= <span class="hljs-number">70</span>) {
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Grade: A\n&quot;</span>);
+} <span class="hljs-keyword">else</span> {
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Grade: B or below\n&quot;</span>);
+}
+
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">5</span>; i++) {      <span class="hljs-comment">/* start; keep going while; step */</span>
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d &quot;</span>, i);
+}
+
+<span class="hljs-type">int</span> n = <span class="hljs-number">10</span>;
+<span class="hljs-keyword">while</span> (n &gt; <span class="hljs-number">0</span>) {
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d &quot;</span>, n);
+    n -= <span class="hljs-number">3</span>;
+}
+
+<span class="hljs-keyword">switch</span> (day) {
+    <span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:  <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Monday\n&quot;</span>);    <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">3</span>:  <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Wednesday\n&quot;</span>); <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">default</span>: <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Some other day\n&quot;</span>);
+}</code></pre></div>
+<p>C has no <code>True</code>/<code>False</code> in the Python sense: <code>0</code> means false and anything else means true. Forgetting <code>break</code> in a <code>switch</code> makes the code &quot;fall through&quot; into the next case, a classic bug. The full program is <code>04_control.c</code>.</p>
+<h2 id="6-functions">6. Functions<a class="h-anchor" href="#6-functions" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">int</span> <span class="hljs-title function_">add</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span>;              <span class="hljs-comment">/* prototype: &quot;this function exists&quot; */</span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;add(2, 3) = %d\n&quot;</span>, add(<span class="hljs-number">2</span>, <span class="hljs-number">3</span>));
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">add</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> {             <span class="hljs-comment">/* definition: the actual code */</span>
+    <span class="hljs-keyword">return</span> a + b;
+}</code></pre></div>
+<p>C reads files top to bottom, so a function must be declared before it is used. The <strong>prototype</strong> line does that, and later in this lesson prototypes move into header files.</p>
+<p>C always <strong>passes a copy</strong> of each argument. In <code>05_functions.c</code>, <code>try_to_change(value)</code> sets its own <code>x</code> to 999, but <code>value</code> back in <code>main</code> is still 5. To let a function change your variable, you pass its address. That brings us to arrays, strings, and then pointers.</p>
+<h2 id="7-arrays-and-strings">7. Arrays and strings<a class="h-anchor" href="#7-arrays-and-strings" aria-label="Link to this section">#</a></h2>
+<p>An <strong>array</strong> is a fixed number of values of one type, stored side by side in memory:</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">int</span> marks[<span class="hljs-number">5</span>] = {<span class="hljs-number">88</span>, <span class="hljs-number">92</span>, <span class="hljs-number">75</span>, <span class="hljs-number">64</span>, <span class="hljs-number">99</span>};
+<span class="hljs-type">int</span> count = <span class="hljs-keyword">sizeof</span>(marks) / <span class="hljs-keyword">sizeof</span>(marks[<span class="hljs-number">0</span>]);   <span class="hljs-comment">/* 20 bytes / 4 bytes = 5 */</span></code></pre></div>
+<p>Valid indexes are <code>0</code> to <code>4</code>. C does <strong>not</strong> check. <code>marks[5]</code> or <code>marks[1000]</code> compiles happily and reads or writes whatever memory happens to be there. Python would raise <code>IndexError</code>; C just carries on. Keep that in mind for section 13.</p>
+<p>C has no string type. A <strong>string is an array of <code>char</code> that ends with a zero byte</strong>, written <code>&#39;\0&#39;</code> (the &quot;null terminator&quot;):</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">char</span> name[] = <span class="hljs-string">&quot;Sham&quot;</span>;</code></pre></div>
+<div class="code-block"><pre><code class="hljs"> index:    0     1     2     3     4
+        +-----+-----+-----+-----+-----+
+ name:  | &#39;S&#39; | &#39;h&#39; | &#39;a&#39; | &#39;m&#39; | &#39;\0&#39;|
+        +-----+-----+-----+-----+-----+
+          83   104    97   109    0     &lt;- the actual bytes (ASCII)</code></pre></div>
+<p>So <code>strlen(name)</code> is 4 (characters before the <code>\0</code>) but <code>sizeof(name)</code> is 5 (bytes of storage). Every string function walks along until it hits that <code>\0</code>. If it&#39;s missing, it keeps walking into whatever comes next in memory.</p>
+<p>Useful functions from <code>&lt;string.h&gt;</code>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Function</th>
+<th>Does</th>
+<th>Python equivalent</th>
+</tr></thead>
+<tbody><tr><td><code>strlen(s)</code></td>
+<td>length</td>
+<td><code>len(s)</code></td>
+</tr>
+<tr><td><code>strcpy(dst, src)</code></td>
+<td>copy (no size check!)</td>
+<td><code>dst = src</code></td>
+</tr>
+<tr><td><code>strncat(dst, src, n)</code></td>
+<td>append at most <code>n</code> chars</td>
+<td><code>dst += src</code></td>
+</tr>
+<tr><td><code>strcmp(a, b)</code></td>
+<td>0 if equal</td>
+<td><code>a == b</code></td>
+</tr>
+<tr><td><code>snprintf(buf, size, ...)</code></td>
+<td>safe formatted write</td>
+<td>f-string</td>
+</tr>
+</tbody></table></div>
+<p>Never compare strings with <code>==</code>. That compares two <em>addresses</em>, not the text. Use <code>strcmp(a, b) == 0</code>.</p>
+<h2 id="8-pointers-slowly">8. Pointers, slowly<a class="h-anchor" href="#8-pointers-slowly" aria-label="Link to this section">#</a></h2>
+<p>This is the part people find hard, so let&#39;s go one step at a time.</p>
+<p><strong>Step 1: every variable lives at an address.</strong> Memory is a long row of numbered bytes. When you write <code>int x = 10;</code> the compiler picks 4 bytes somewhere and remembers where.</p>
+<div class="code-block"><pre><code class="hljs"> address:  ...  1000  1001  1002  1003  ...
+                +-----------------------+
+ x:             |          10           |      (4 bytes, starting at 1000)
+                +-----------------------+</code></pre></div>
+<p>(Real addresses are big numbers like <code>0x7ffdbeaf0c14</code>; 1000 is just easier to read.)</p>
+<p><strong>Step 2: <code>&amp;x</code> means &quot;the address of x&quot;.</strong> So <code>&amp;x</code> is 1000.</p>
+<p><strong>Step 3: a pointer is a variable that holds an address.</strong></p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">int</span> x = <span class="hljs-number">10</span>;
+<span class="hljs-type">int</span> *p = &amp;x;     <span class="hljs-comment">/* p is a &quot;pointer to int&quot;, holding the address of x */</span></code></pre></div>
+<div class="code-block"><pre><code class="hljs">        +----------+                 +----------+
+   p:   |   1000   |  -------------&gt; |    10    |   x  (at address 1000)
+        +----------+                 +----------+
+   (p lives at its own address,
+    say 2000, and is 8 bytes)</code></pre></div>
+<p><strong>Step 4: <code>*p</code> means &quot;follow the pointer&quot;.</strong> <code>*p</code> is the <code>int</code> stored at address 1000, which is <code>x</code> itself. Reading <code>*p</code> gives 10. Writing <code>*p = 25;</code> changes <code>x</code> to 25.</p>
+<p>Two uses of <code>*</code> that confuse everyone: in a declaration (<code>int *p</code>) it means &quot;p is a pointer&quot;; in an expression (<code>*p = 25</code>) it means &quot;the thing p points to&quot;.</p>
+<p>Output of <code>07_pointers.c</code>:</p>
+<div class="code-block"><pre><code class="hljs">x        = 10
+&amp;x       = 0x7ffdbeaf0c14  (where x lives)
+p        = 0x7ffdbeaf0c14  (same address)
+*p       = 10  (follow the pointer)
+after *p = 25, x = 25</code></pre></div>
+<p><strong>Step 5: why bother? So functions can change your variables.</strong></p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">void</span> <span class="hljs-title function_">swap</span><span class="hljs-params">(<span class="hljs-type">int</span> *a, <span class="hljs-type">int</span> *b)</span> {
+    <span class="hljs-type">int</span> temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+<span class="hljs-type">int</span> a = <span class="hljs-number">1</span>, b = <span class="hljs-number">2</span>;
+swap(&amp;a, &amp;b);          <span class="hljs-comment">/* hand over the addresses */</span>
+<span class="hljs-comment">/* now a = 2, b = 1 */</span></code></pre></div>
+<p>The function still gets copies, but copies of <em>addresses</em>. Following a copied address still leads to the original variable. This is also why <code>scanf</code> needs <code>&amp;a</code>.</p>
+<p><strong>Step 6: pointers and arrays.</strong> An array&#39;s name acts like a pointer to its first element, and adding 1 to a pointer moves it forward by one <em>element</em>, not one byte:</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">int</span> nums[<span class="hljs-number">3</span>] = {<span class="hljs-number">100</span>, <span class="hljs-number">200</span>, <span class="hljs-number">300</span>};
+<span class="hljs-type">int</span> *q = nums;                     <span class="hljs-comment">/* same as &amp;nums[0] */</span>
+<span class="hljs-comment">/* nums[1] and *(q + 1) are the same thing: 200 */</span></code></pre></div>
+<div class="code-block"><pre><code class="hljs">        q          q+1        q+2
+        |          |          |
+        v          v          v
+     +------+   +------+   +------+
+     | 100  |   | 200  |   | 300  |      each int is 4 bytes, so
+     +------+   +------+   +------+      q+1 is 4 bytes after q</code></pre></div>
+<p>In fact <code>nums[i]</code> is defined as <code>*(nums + i)</code>. That&#39;s all array indexing is.</p>
+<p><strong>Step 7: NULL.</strong> A pointer that points nowhere is set to <code>NULL</code>. Following a NULL pointer (<code>*p</code> when <code>p</code> is <code>NULL</code>) crashes with &quot;Segmentation fault&quot;. Always check pointers that might be NULL before using them.</p>
+<p>Python has pointers too (every variable is a reference to an object); it just never lets you see or do maths on the address, which removes a whole family of bugs (section 13).</p>
+<h2 id="9-memory-you-ask-for-malloc-and-free">9. Memory you ask for: malloc and free<a class="h-anchor" href="#9-memory-you-ask-for-malloc-and-free" aria-label="Link to this section">#</a></h2>
+<p>So far every variable lived on the <strong>stack</strong> (Lesson 4): created when a function starts, gone when it returns, and the size must be known in advance. When you need memory whose size you only know at run time, or that must outlive a function, you ask the <strong>heap</strong> for it.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">int</span> n = <span class="hljs-number">5</span>;
+<span class="hljs-type">int</span> *squares = <span class="hljs-built_in">malloc</span>(n * <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>));     <span class="hljs-comment">/* room for 5 ints */</span>
+<span class="hljs-keyword">if</span> (squares == <span class="hljs-literal">NULL</span>) {                      <span class="hljs-comment">/* malloc can fail */</span>
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;out of memory\n&quot;</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+}
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) squares[i] = (i + <span class="hljs-number">1</span>) * (i + <span class="hljs-number">1</span>);
+
+<span class="hljs-type">int</span> *bigger = <span class="hljs-built_in">realloc</span>(squares, <span class="hljs-number">2</span> * n * <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>));   <span class="hljs-comment">/* grow it */</span>
+<span class="hljs-keyword">if</span> (bigger == <span class="hljs-literal">NULL</span>) { <span class="hljs-built_in">free</span>(squares); <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>; }
+squares = bigger;
+<span class="hljs-comment">/* ... use all 10 slots ... */</span>
+
+<span class="hljs-built_in">free</span>(squares);       <span class="hljs-comment">/* give it back: every malloc needs exactly one free */</span>
+squares = <span class="hljs-literal">NULL</span>;      <span class="hljs-comment">/* so we can&#x27;t accidentally use it again */</span></code></pre></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th>Stack</th>
+<th>Heap</th>
+</tr></thead>
+<tbody><tr><td>How you get it</td>
+<td>declare a variable</td>
+<td><code>malloc</code></td>
+</tr>
+<tr><td>How it goes away</td>
+<td>automatically when the function returns</td>
+<td>only when you call <code>free</code></td>
+</tr>
+<tr><td>Size</td>
+<td>fixed when you write the code</td>
+<td>chosen at run time</td>
+</tr>
+<tr><td>Speed</td>
+<td>very fast</td>
+<td>slower</td>
+</tr>
+<tr><td>Typical bug</td>
+<td>returning the address of a local variable</td>
+<td>forgetting <code>free</code> (leak), or using memory after <code>free</code></td>
+</tr>
+</tbody></table></div>
+<p>This is what Python&#39;s garbage collector does for you, and what C++ smart pointers (Lesson 6) and Rust&#39;s ownership rules automate.</p>
+<h2 id="10-structs-grouping-data">10. Structs: grouping data<a class="h-anchor" href="#10-structs-grouping-data" aria-label="Link to this section">#</a></h2>
+<p>A <strong>struct</strong> bundles related values into one type, like a Python class with only attributes:</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> {</span>
+    <span class="hljs-type">char</span> name[<span class="hljs-number">32</span>];
+    <span class="hljs-type">int</span>  roll;
+    <span class="hljs-type">float</span> cgpa;
+} Student;
+
+<span class="hljs-type">void</span> <span class="hljs-title function_">bump_cgpa</span><span class="hljs-params">(Student *s, <span class="hljs-type">float</span> amount)</span> {
+    s-&gt;cgpa += amount;           <span class="hljs-comment">/* s-&gt;cgpa is short for (*s).cgpa */</span>
+}
+
+Student a = {<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">8.2f</span>};
+bump_cgpa(&amp;a, <span class="hljs-number">0.3f</span>);
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%s %.1f\n&quot;</span>, a.name, a.cgpa);   <span class="hljs-comment">/* use . on a struct, -&gt; on a pointer to one */</span></code></pre></div>
+<p>Passing <code>&amp;a</code> instead of <code>a</code> avoids copying the whole struct and lets the function change it. <code>09_structs.c</code> reports <code>sizeof(Student) = 40</code>: 32 + 4 + 4 bytes.</p>
+<h2 id="11-reading-and-writing-files">11. Reading and writing files<a class="h-anchor" href="#11-reading-and-writing-files" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c">FILE *f = fopen(<span class="hljs-string">&quot;notes.txt&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>);     <span class="hljs-comment">/* &quot;w&quot; write, &quot;r&quot; read, &quot;a&quot; append */</span>
+<span class="hljs-keyword">if</span> (f == <span class="hljs-literal">NULL</span>) { perror(<span class="hljs-string">&quot;fopen&quot;</span>); <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>; }
+<span class="hljs-built_in">fprintf</span>(f, <span class="hljs-string">&quot;Asha 88\n&quot;</span>);
+fclose(f);
+
+f = fopen(<span class="hljs-string">&quot;notes.txt&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>);
+<span class="hljs-type">char</span> name[<span class="hljs-number">32</span>];
+<span class="hljs-type">int</span> marks;
+<span class="hljs-keyword">while</span> (<span class="hljs-built_in">fscanf</span>(f, <span class="hljs-string">&quot;%31s %d&quot;</span>, name, &amp;marks) == <span class="hljs-number">2</span>) {   <span class="hljs-comment">/* %31s: never more than 31 chars */</span>
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;read: %s has %d\n&quot;</span>, name, marks);
+}
+fclose(f);</code></pre></div>
+<p><code>perror</code> prints the reason a call failed (&quot;No such file or directory&quot;). The <code>31</code> in <code>%31s</code> stops a long word from overflowing <code>name</code>. Leaving it out is a real security hole. Python&#39;s <code>with open(...)</code> closes files for you; in C, closing is your job.</p>
+<h2 id="12-header-files-multi-file-projects-and-makefiles">12. Header files, multi-file projects and Makefiles<a class="h-anchor" href="#12-header-files-multi-file-projects-and-makefiles" aria-label="Link to this section">#</a></h2>
+<p>Real C programs are split across many files. The pattern:</p>
+<ul>
+<li><strong><code>grades.h</code></strong> (header): types and function prototypes. The &quot;menu&quot;.</li>
+<li><strong><code>grades.c</code></strong>: the actual code for those functions. The &quot;kitchen&quot;.</li>
+<li><strong><code>main.c</code></strong>: uses them, after <code>#include &quot;grades.h&quot;</code>.</li>
+</ul>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-comment">/* grades.h */</span>
+<span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> GRADES_H          <span class="hljs-comment">/* include guard: only paste this file in once */</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> GRADES_H</span>
+
+<span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> {</span> <span class="hljs-type">char</span> name[<span class="hljs-number">32</span>]; <span class="hljs-type">int</span> marks; } Student;
+<span class="hljs-type">int</span>  <span class="hljs-title function_">gb_add</span><span class="hljs-params">(GradeBook *gb, <span class="hljs-type">const</span> <span class="hljs-type">char</span> *name, <span class="hljs-type">int</span> marks)</span>;
+<span class="hljs-type">void</span> <span class="hljs-title function_">gb_print</span><span class="hljs-params">(<span class="hljs-type">const</span> GradeBook *gb)</span>;
+<span class="hljs-comment">/* ... */</span>
+<span class="hljs-meta">#<span class="hljs-keyword">endif</span></span></code></pre></div>
+<p>Each <code>.c</code> file compiles separately into its own <code>.o</code>, then the linker joins them:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">gcc -Wall -Wextra -c main.c        <span class="hljs-comment"># -&gt; main.o</span>
+gcc -Wall -Wextra -c grades.c      <span class="hljs-comment"># -&gt; grades.o</span>
+gcc main.o grades.o -o grades      <span class="hljs-comment"># link</span></code></pre></div>
+<p>Typing that every time gets old, and for a project with 500 files you only want to recompile what changed. <strong><code>make</code></strong> does both. A <strong>Makefile</strong> lists each target, what it depends on, and the command to build it:</p>
+<div class="code-block" data-lang="Makefile"><pre><code class="hljs language-makefile">CC = gcc
+CFLAGS = -std=c17 -Wall -Wextra -g
+OBJS = main.o grades.o
+
+<span class="hljs-section">grades: <span class="hljs-variable">$(OBJS)</span></span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CFLAGS)</span> <span class="hljs-variable">$(OBJS)</span> -o grades
+
+<span class="hljs-section">main.o: main.c grades.h</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CFLAGS)</span> -c main.c
+
+<span class="hljs-section">grades.o: grades.c grades.h</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CFLAGS)</span> -c grades.c
+
+<span class="hljs-section">clean:</span>
+	rm -f <span class="hljs-variable">$(OBJS)</span> grades</code></pre></div>
+<p>Command lines must start with a <strong>Tab</strong>, not spaces (make&#39;s most famous trap). Edit only <code>grades.c</code> and <code>make</code> rebuilds just <code>grades.o</code> and relinks; edit <code>grades.h</code> and both rebuild. Bigger projects generate Makefiles with CMake or Meson, but the idea is the same.</p>
+<h2 id="13-common-bugs-and-the-tools-that-catch-them">13. Common bugs, and the tools that catch them<a class="h-anchor" href="#13-common-bugs-and-the-tools-that-catch-them" aria-label="Link to this section">#</a></h2>
+<p>C trusts you completely. These are the bugs that trust costs:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Bug</th>
+<th>What happens</th>
+<th>Example</th>
+</tr></thead>
+<tbody><tr><td><strong>Buffer overflow</strong></td>
+<td>writing past the end of an array, over other data</td>
+<td><code>strcpy</code> of 20 chars into an 8-byte buffer</td>
+</tr>
+<tr><td><strong>Off-by-one</strong></td>
+<td>loop runs one step too far</td>
+<td><code>for (i = 0; i &lt;= 5; i++)</code> on a 5-element array</td>
+</tr>
+<tr><td><strong>Use-after-free</strong></td>
+<td>using heap memory after <code>free</code></td>
+<td><code>free(p); printf(&quot;%d&quot;, *p);</code></td>
+</tr>
+<tr><td><strong>Memory leak</strong></td>
+<td><code>malloc</code> without <code>free</code>; memory use grows forever</td>
+<td>forgetting <code>free</code> in a loop</td>
+</tr>
+<tr><td><strong>Uninitialised variable</strong></td>
+<td>reading a variable before setting it gives junk</td>
+<td><code>int total; total += 5;</code></td>
+</tr>
+<tr><td><strong>NULL dereference</strong></td>
+<td>following a NULL pointer crashes</td>
+<td>not checking what <code>malloc</code> or <code>fopen</code> returned</td>
+</tr>
+</tbody></table></div>
+<p>The scary part: these bugs often <strong>don&#39;t crash</strong>. The program seems to work, then fails a week later, or lets an attacker take over. Buffer overflows powered the 1988 Morris worm, one of the first internet worms. Heartbleed (2014), a missing length check in OpenSSL, leaked passwords from a large share of the web&#39;s servers. Microsoft and Google have each reported that about 70% of their serious security bugs are memory-safety bugs like these. That is the main reason Rust exists, and why governments now encourage memory-safe languages.</p>
+<p><code>11_bugs.c</code> contains three of these bugs on purpose. Your tools:</p>
+<p><strong>1. Compiler warnings.</strong> <code>-Wall -Wextra</code> catches many mistakes before you run anything. GCC 12 and newer even spot simple use-after-free cases. (<code>11_bugs.c</code> hides its use-after-free behind a helper function so you can see the runtime tool catch it.)</p>
+<p><strong>2. AddressSanitizer (ASan).</strong> Add <code>-fsanitize=address</code> and the compiler adds checks around every memory access:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">gcc -Wall -Wextra -g -fsanitize=address 11_bugs.c -o bugs
+./bugs offbyone</code></pre></div>
+<div class="code-block"><pre><code class="hljs">==3818==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000000054
+WRITE of size 4 at 0x503000000054 thread T0
+    #0 0x561a75d6c3a6 in off_by_one /tmp/build-c/11_bugs.c:26
+    #1 0x561a75d6c5bc in main /tmp/build-c/11_bugs.c:52
+0x503000000054 is located 0 bytes after 20-byte region [0x503000000040,0x503000000054)</code></pre></div>
+<p>Read it slowly: a 4-byte write, just past the end of a 20-byte block (5 ints), in <code>off_by_one</code> at line 26. That points straight at the <code>&lt;=</code>. Try <code>./bugs overflow</code> and <code>./bugs uaf</code> too. Build with ASan whenever you test C code.</p>
+<p><strong>3. Valgrind.</strong> Runs your normal program inside a checker. Slower than ASan, but needs no recompiling, and it&#39;s great at finding leaks:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">valgrind --leak-check=full ./grades stats</code></pre></div>
+<p>Use one or the other on a given program: an ASan build won&#39;t run under Valgrind.</p>
+<h2 id="14-c-next-to-python">14. C next to Python<a class="h-anchor" href="#14-c-next-to-python" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Idea</th>
+<th>C</th>
+<th>Python</th>
+</tr></thead>
+<tbody><tr><td>Run it</td>
+<td>compile, then run the program</td>
+<td>run the source directly</td>
+</tr>
+<tr><td>Types</td>
+<td>declared, fixed (<code>int x</code>)</td>
+<td>worked out at run time</td>
+</tr>
+<tr><td>Integer size</td>
+<td>fixed, can overflow</td>
+<td>grows as needed</td>
+</tr>
+<tr><td>Strings</td>
+<td><code>char</code> array ending in <code>&#39;\0&#39;</code></td>
+<td><code>str</code> object</td>
+</tr>
+<tr><td>Lists</td>
+<td>fixed arrays, or <code>malloc</code> and <code>realloc</code></td>
+<td><code>list</code> grows itself</td>
+</tr>
+<tr><td>Memory</td>
+<td><code>malloc</code> and <code>free</code> by hand</td>
+<td>garbage collector</td>
+</tr>
+<tr><td>Out-of-bounds index</td>
+<td>no check, undefined behaviour</td>
+<td><code>IndexError</code></td>
+</tr>
+<tr><td>Errors</td>
+<td>return codes (<code>-1</code>, <code>NULL</code>)</td>
+<td>exceptions</td>
+</tr>
+<tr><td>Speed</td>
+<td>very fast, close to the machine</td>
+<td>slower, but its fast libraries are written in C</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All code is in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/05-c" class="ext code-link" rel="noopener"><code>code/05-c/</code></a>. Its README lists every file with the command to run it and the output you should see. Work through <code>01_hello.c</code> to <code>10_fileio.c</code> in order, then break things with <code>11_bugs.c</code> and ASan.</p>
+<p>Then build the project in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/05-c/grades" class="ext code-link" rel="noopener"><code>code/05-c/grades/</code></a>: a command-line grade book split into <code>main.c</code>, <code>grades.c</code> and <code>grades.h</code>, built with a Makefile, and saved to <code>grades.txt</code>. It uses almost everything in this lesson: structs, a heap array that doubles with <code>realloc</code>, pointers to structs, string handling, <code>strtol</code> for safe number parsing, and file I/O.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> code/05-c/grades
+make
+./grades add Asha 88
+./grades add Ravi 74
+./grades add Meera 95
+./grades add Kiran 58
+./grades list
+./grades stats
+./grades remove Ravi
+<span class="hljs-built_in">cat</span> grades.txt</code></pre></div>
+<div class="code-block"><pre><code class="hljs">#   Name            Marks Grade
+1   Asha               88     A
+2   Ravi               74     B
+3   Meera              95     O
+4   Kiran              58     D
+Students: 4
+Average:  78.75
+Highest:  Meera (95)
+Lowest:   Kiran (58)</code></pre></div>
+<p>Read <code>gb_add</code> in <code>grades.c</code> closely: it&#39;s a hand-made Python <code>list.append</code>, growing capacity 4, 8, 16 ... as needed.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Preprocessor / compiler / assembler / linker</strong>, <strong>object file (<code>.o</code>)</strong></li>
+<li><strong>Static typing</strong>, <strong><code>sizeof</code></strong>, <strong>cast</strong>, <strong>integer overflow</strong></li>
+<li><strong>Format specifier</strong> (<code>%d</code>, <code>%f</code>, <code>%s</code>, <code>%p</code>, <code>%zu</code>)</li>
+<li><strong>Prototype</strong>, <strong>pass by value</strong></li>
+<li><strong>Array</strong>, <strong>null terminator (<code>&#39;\0&#39;</code>)</strong></li>
+<li><strong>Pointer</strong>, <strong>address-of (<code>&amp;</code>)</strong>, <strong>dereference (<code>*</code>)</strong>, <strong>pointer arithmetic</strong>, <strong>NULL</strong></li>
+<li><strong>Stack vs heap</strong>, <strong><code>malloc</code> / <code>realloc</code> / <code>free</code></strong>, <strong>memory leak</strong></li>
+<li><strong>Struct</strong>, <strong><code>-&gt;</code></strong></li>
+<li><strong>Header file</strong>, <strong>include guard</strong>, <strong>Makefile</strong></li>
+<li><strong>Buffer overflow</strong>, <strong>off-by-one</strong>, <strong>use-after-free</strong>, <strong>undefined behaviour</strong></li>
+<li><strong>AddressSanitizer</strong>, <strong>Valgrind</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Name the four steps <code>gcc</code> runs to turn <code>hello.c</code> into a program, and the flag that stops after each of the first three.</li>
+<li>Why does <code>char name[] = &quot;Sham&quot;;</code> have a <code>sizeof</code> of 5 but a <code>strlen</code> of 4?</li>
+<li>If <code>int x = 10; int *p = &amp;x;</code>, what are <code>p</code>, <code>*p</code> and <code>&amp;p</code>? What does <code>*p = 3;</code> do?</li>
+<li>Why is a buffer overflow more dangerous in C than an out-of-range index in Python, and which compiler flag helps you catch it while testing?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Reverse a string in place.</strong> Write <code>void reverse(char *s)</code> using two pointers, one at the start and one just before the <code>&#39;\0&#39;</code>, swapping as they move towards each other. Test it on <code>&quot;Bangalore&quot;</code>.</li>
+<li><strong>Add an <code>edit</code> command</strong> to the grade book: <code>./grades edit Asha 91</code> changes Asha&#39;s marks and saves. Add the prototype to <code>grades.h</code>, the code to <code>grades.c</code>, and the command to <code>main.c</code>, then run <code>make</code> and watch which files rebuild.</li>
+<li><strong>Find the leak.</strong> Delete the <code>gb_free(&amp;gb);</code> line in <code>grades/main.c</code>, rebuild, and run <code>valgrind --leak-check=full ./grades list</code>. Read the &quot;definitely lost&quot; line, then put the fix back.</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M4.html">Lesson 4</a> · <strong>Next:</strong> <a href="../books/M6.html">Lesson 6: C++ from scratch: C with superpowers</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M5" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M4.html" rel="prev" data-book="M4"><small>← Previous on the Start-here path</small><strong>M4: Hands-on assembly: your first x86-64 programs</strong></a><a class="pn pn-next part-M" href="../books/M6.html" rel="next" data-book="M6"><small>Next → on the Start-here path</small><strong>M6: C++ from scratch: C with superpowers</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

@@ -112,6 +112,46 @@ A Python-from-zero guide is next on the [topic list](TOPICS.md).
 - **Games and 3D:** M5, M6 → C11 → T4, T13
 - **Placements (DSA rounds):** C1, C2, C3 every day, plus one language guide
 
+## Visit the library
+
+The same manual is also a website: a library building with one **floor** for every year from 1936 to today
+(older ideas live in the basement), one **book** for every lesson, a lift to move between years, search,
+"mark as read", and light and dark modes. The Markdown files here stay the source; `npm run build` turns them
+into plain HTML pages in [site/](site/), which is committed so the pages are in the repository too.
+[library/README.md](library/README.md) explains how it is built.
+
+To open it on your own computer (needs [Node.js](https://nodejs.org/) 20 or newer, and Python 3 if you change lessons):
+
+```bash
+npm install          # once: installs the two build tools into node_modules/
+npm run build        # Markdown -> site/
+npx serve site       # then open the address it prints
+# or, without serve:  python3 -m http.server 8000 -d site   and open http://localhost:8000
+```
+
+## Deploy
+
+The site is plain files, so any static host works. Both options below rebuild by themselves on every push to `main`,
+so the daily update goes live without any extra step. No keys or secrets are needed.
+
+**Vercel** (settings come from [vercel.json](vercel.json)):
+
+1. Sign in at vercel.com with GitHub and choose **Add New → Project**.
+2. Pick the `binary-to-llms` repository and press **Import**. If asked, allow Vercel to see that repository.
+3. Leave **Framework Preset** as **Other**. Build command, output folder (`site`) and clean addresses are read from vercel.json.
+4. Press **Deploy**. The address appears when the build finishes (about a minute).
+
+**AWS Amplify Hosting** (settings come from [amplify.yml](amplify.yml)):
+
+1. In the AWS console open **AWS Amplify** and choose **Create new app**.
+2. Choose **GitHub**, allow Amplify to read the repository, then pick `binary-to-llms` and the `main` branch.
+3. Amplify finds amplify.yml by itself; check that the build settings show `npm run build` and the folder `site`, then press **Save and deploy**.
+4. For the "page not found" page: in the app, open **Hosting → Rewrites and redirects → Manage redirects** and add
+   source `/<*>`, target `/404.html`, type **404 (Rewrite)**.
+
+Optional: once you know the final address, put it in `package.json` under `"library": { "siteUrl": ... }` so the committed
+`site/sitemap.xml` uses it too (Vercel and Amplify builds fill it in by themselves).
+
 ## Also in this folder
 
 | File | What it is |

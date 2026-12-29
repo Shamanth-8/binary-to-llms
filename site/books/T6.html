@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T6: Machine learning engineering · Binary to LLMs</title>
+<meta name="description" content="Machine learning engineering. An end-to-end churn model with an honest train/test split and a scikit-learn pipeline; An evaluation that goes beyond accuracy: baseline, cross-validation, ROC AUC, precision and recall; A saved model file that serving code loads without retraining; A web API that…">
+<meta property="og:title" content="T6: Machine learning engineering · Binary to LLMs">
+<meta property="og:description" content="Machine learning engineering. An end-to-end churn model with an honest train/test split and a scikit-learn pipeline; An evaluation that goes beyond accuracy: baseline, cross-validation, ROC AUC, precision and recall; A saved model file that serving code loads without retraining; A web API that…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-T" data-book="T6" data-next="books/T7.html" data-prev="books/T5.html" data-up="floors/2011.html" data-down="floors/2009.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-how-ai-changed-it">2. How AI changed it</a></li><li class="toc-2"><a href="#3-the-stack-today">3. The stack today</a></li><li class="toc-2"><a href="#4-roadmap">4. Roadmap</a></li><li class="toc-2"><a href="#5-build-along-1-an-end-to-end-churn-model">5. Build along (1): an end-to-end churn model</a></li><li class="toc-3"><a href="#experiment-tracking">Experiment tracking</a></li><li class="toc-2"><a href="#6-build-along-2-serve-the-model-with-fastapi">6. Build along (2): serve the model with FastAPI</a></li><li class="toc-3"><a href="#package-it-with-docker">Package it with Docker</a></li><li class="toc-3"><a href="#what-production-adds-talk-about-this-in-interviews">What production adds (talk about this in interviews)</a></li><li class="toc-2"><a href="#7-working-with-ai-tools-in-this-field">7. Working with AI tools in this field</a></li><li class="toc-2"><a href="#8-jobs-and-next-steps">8. Jobs and next steps</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-T" data-book-page="T6">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/2010.html">Floor 2010</a></li><li><span aria-current="page">T6: Machine learning engineering</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-T">T</span> Build-along tracks · Build-along tracks by field</p>
+  <h1><span class="book-head-id">T6</span> Machine learning engineering</h1>
+  <p class="book-meta-line"><strong>For:</strong> students who can train a model in a notebook and want to ship one that other software can use; aiming at data scientist, ML engineer or MLOps roles · <strong>Before this:</strong> <a href="../books/M14.html">Lesson 14</a>, <a href="../books/M15.html">Lesson 15</a>, <a href="../books/M13.html">Lesson 13</a>, and ideally <a href="../books/T5.html">Track 5</a> · <strong>Time:</strong> 6 to 8 weeks at a few hours a day</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="T6" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/tracks/T06-machine-learning-engineering.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll be able to build</h2><ul><li>An end-to-end churn model with an honest train/test split and a scikit-learn pipeline</li><li>An evaluation that goes beyond accuracy: baseline, cross-validation, ROC AUC, precision and recall</li><li>A saved model file that serving code loads without retraining</li><li>A web API that returns predictions, with input validation and tests</li><li>A simple experiment log, and the path to MLflow and Docker</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M14.html" data-book="M14" title="Teaching machines to learn: classic AI and machine learning"><span class="chip-id">M14</span><span class="chip-title">Teaching machines to learn: classic AI and machine learning</span></a><a class="chip part-M" href="../books/M15.html" data-book="M15" title="Deep learning: neural networks wake up"><span class="chip-id">M15</span><span class="chip-title">Deep learning: neural networks wake up</span></a><a class="chip part-M" href="../books/M13.html" data-book="M13" title="How modern software is built and run"><span class="chip-id">M13</span><span class="chip-title">How modern software is built and run</span></a><a class="chip part-T" href="../books/T5.html" data-book="T5" title="Data analysis and business intelligence"><span class="chip-id">T5</span><span class="chip-title">Data analysis and business intelligence</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/2010.html"><span class="chip-id">2010</span><span class="chip-title">Floor 2010</span></a><a class="chip chip-floor" href="../floors/2016.html"><span class="chip-id">2016</span><span class="chip-title">Floor 2016</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/tracks/T06-ml"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/tracks/T06-ml</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p><a href="../books/M14.html">Lesson 14</a> told the research story. This is the engineering story: how &quot;a model in a paper&quot; became &quot;a model in production&quot;.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+<th>Why it mattered</th>
+</tr></thead>
+<tbody><tr><td>1990s to 2000s</td>
+<td>Statistical ML (SVMs, decision trees, random forests in 2001) powers spam filters, credit scoring, recommendations</td>
+<td>ML became a business tool, mostly inside big companies</td>
+</tr>
+<tr><td>2006 to 2009</td>
+<td>The <strong>Netflix Prize</strong>: $1 million for beating Netflix&#39;s recommender by 10%</td>
+<td>Showed the world that ensembles and careful evaluation win; the winning blend was too complex to deploy fully</td>
+</tr>
+<tr><td>2007</td>
+<td><strong>scikit-learn</strong> starts as a Google Summer of Code project (first public release 2010)</td>
+<td>One consistent <code>fit</code> / <code>predict</code> API for dozens of algorithms</td>
+</tr>
+<tr><td>2010</td>
+<td><strong>Kaggle</strong> launches</td>
+<td>Competitions taught a generation about validation and leakage</td>
+</tr>
+<tr><td>2013 to 2014</td>
+<td><strong>Docker</strong> (2013) and <strong>Kubernetes</strong> (2014)</td>
+<td>Package code and its dependencies once, run it anywhere</td>
+</tr>
+<tr><td>2014</td>
+<td><strong>XGBoost</strong></td>
+<td>Gradient-boosted trees that still win on tabular data</td>
+</tr>
+<tr><td>2015 to 2016</td>
+<td><strong>TensorFlow</strong> (2015) and <strong>PyTorch</strong> (2016)</td>
+<td>Deep learning frameworks for everyone (<a href="../books/M15.html">Lesson 15</a>)</td>
+</tr>
+<tr><td>2015</td>
+<td>Google&#39;s paper <strong>&quot;Hidden Technical Debt in Machine Learning Systems&quot;</strong></td>
+<td>Pointed out that the model is a small box in a big system of data pipelines, config and monitoring</td>
+</tr>
+<tr><td>2017</td>
+<td>Uber describes <strong>Michelangelo</strong>, its internal ML platform</td>
+<td>Companies start building &quot;ML platforms&quot; for training, serving and monitoring</td>
+</tr>
+<tr><td>2017 to 2018</td>
+<td><strong>Kubeflow</strong> (Google, announced late 2017), <strong>MLflow</strong> (Databricks, 2018), <strong>FastAPI</strong> (2018)</td>
+<td>Open tools for experiment tracking, pipelines and serving</td>
+</tr>
+<tr><td>late 2010s</td>
+<td><strong>MLOps</strong> becomes a job and a discipline</td>
+<td>DevOps ideas (automation, testing, monitoring) applied to models</td>
+</tr>
+</tbody></table></div>
+<p>The lesson the industry learned the hard way: <strong>most ML projects fail not because of the algorithm but because of everything around it.</strong> Data that leaks the answer into training, a model nobody can reproduce, features computed differently in training and in production, and no monitoring when the world changes. ML engineering is the discipline of avoiding those failures.</p>
+<h2 id="2-how-ai-changed-it">2. How AI changed it<a class="h-anchor" href="#2-how-ai-changed-it" aria-label="Link to this section">#</a></h2>
+<p>Large language models changed this field in three ways.</p>
+<ol>
+<li><strong>Copilots write the boilerplate.</strong> Pipelines, FastAPI endpoints, Dockerfiles and test files are now drafted in seconds by coding assistants (<a href="../books/M22.html">Lesson 22</a>). The scarce skill moved from typing code to knowing whether the code is right.</li>
+<li><strong>&quot;Train or call?&quot; is a new first question.</strong> For text tasks like classifying support tickets, you might skip training and prompt an LLM, or use embeddings (<a href="../books/M19.html">Lesson 19</a>) as features for a small classifier. For tabular data like churn, fraud or demand, classic ML (gradient-boosted trees, logistic regression) is still usually cheaper, faster, easier to explain and more accurate.</li>
+<li><strong>LLMs became features inside ML systems.</strong> An LLM may extract fields from documents that then feed a scikit-learn model, or label training data that humans then spot-check.</li>
+</ol>
+<p>What still needs a human:</p>
+<ul>
+<li><strong>Framing:</strong> what exactly are we predicting, for whom, and what will someone do with the prediction? A churn score is useless if nobody calls the at-risk customers.</li>
+<li><strong>Leakage hunting:</strong> a feature like &quot;days since cancellation request&quot; predicts churn perfectly because it <em>is</em> churn. AI assistants rarely catch this.</li>
+<li><strong>Choosing the metric and threshold:</strong> missing a churner and wrongly flagging a loyal customer have different costs. That&#39;s a business decision.</li>
+<li><strong>Monitoring and responsibility:</strong> noticing when the model drifts, and checking whether it treats groups of people unfairly.</li>
+</ul>
+<h2 id="3-the-stack-today">3. The stack today<a class="h-anchor" href="#3-the-stack-today" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Job</th>
+<th>Common tools</th>
+<th>Pick first</th>
+</tr></thead>
+<tbody><tr><td>Data handling</td>
+<td>pandas, Polars, SQL</td>
+<td><strong>pandas</strong> and SQL</td>
+</tr>
+<tr><td>Classic ML (tabular)</td>
+<td>scikit-learn, XGBoost, LightGBM, CatBoost</td>
+<td><strong>scikit-learn</strong>, then <strong>XGBoost</strong> or LightGBM</td>
+</tr>
+<tr><td>Deep learning</td>
+<td>PyTorch, TensorFlow/Keras, JAX</td>
+<td><strong>PyTorch</strong> (most research and most new jobs)</td>
+</tr>
+<tr><td>Experiment tracking</td>
+<td>MLflow, Weights &amp; Biases</td>
+<td><strong>MLflow</strong> (open source, runs locally)</td>
+</tr>
+<tr><td>Serving</td>
+<td>FastAPI, BentoML, cloud endpoints</td>
+<td><strong>FastAPI</strong></td>
+</tr>
+<tr><td>Packaging</td>
+<td>Docker</td>
+<td><strong>Docker</strong></td>
+</tr>
+<tr><td>Pipelines and scheduling</td>
+<td>Airflow, Prefect, Kubeflow</td>
+<td>Learn later; cron and a script first</td>
+</tr>
+<tr><td>Cloud ML platforms</td>
+<td>AWS SageMaker, Google Vertex AI, Azure ML</td>
+<td>Learn one when a job needs it</td>
+</tr>
+<tr><td>Monitoring</td>
+<td>Evidently, custom dashboards</td>
+<td>Log predictions first; tools later</td>
+</tr>
+</tbody></table></div>
+<p>My direct recommendation for a fresher: <strong>scikit-learn + XGBoost, FastAPI, MLflow and Docker, on top of solid pandas and SQL.</strong> Add PyTorch next. That set lets you show a model that is trained properly, tracked, served and packaged, which is exactly what most &quot;ML engineer&quot; interviews probe.</p>
+<h2 id="4-roadmap">4. Roadmap<a class="h-anchor" href="#4-roadmap" aria-label="Link to this section">#</a></h2>
+<p><strong>Stage 1: ML fundamentals (week 1 to 2)</strong></p>
+<ul>
+<li>Supervised learning: regression vs classification; train, validation and test sets</li>
+<li>Overfitting, bias and variance, regularisation, cross-validation</li>
+<li>Metrics: accuracy and why it misleads, precision, recall, F1, ROC AUC, confusion matrix, MAE/RMSE for regression</li>
+</ul>
+<p><strong>Stage 2: doing it properly (week 2 to 4)</strong></p>
+<ul>
+<li>scikit-learn <code>Pipeline</code> and <code>ColumnTransformer</code>; imputation, scaling, one-hot encoding</li>
+<li>Data leakage and how pipelines prevent it</li>
+<li>Tree models: random forest, gradient boosting (XGBoost/LightGBM), feature importance</li>
+<li><strong>Project 1 below</strong></li>
+</ul>
+<p><strong>Stage 3: shipping (week 4 to 6)</strong></p>
+<ul>
+<li>Saving models (joblib), versioning them, reproducible environments (<code>requirements.txt</code>, fixed random seeds)</li>
+<li>FastAPI, Pydantic validation, tests with pytest</li>
+<li>Docker basics; deploying to a free tier (Render, Hugging Face Spaces, a cloud VM)</li>
+<li><strong>Project 2 below</strong></li>
+</ul>
+<p><strong>Stage 4: MLOps and beyond (week 6 to 8)</strong></p>
+<ul>
+<li>Experiment tracking with MLflow; model registry idea</li>
+<li>Monitoring: data drift, prediction drift, retraining triggers</li>
+<li>Deep learning with PyTorch on images or text; fine-tuning a small pretrained model</li>
+<li>When to use an LLM or embeddings instead of training (<a href="../books/T7.html">Track 7</a>)</li>
+</ul>
+<hr>
+<h2 id="5-build-along-1-an-end-to-end-churn-model">5. Build along (1): an end-to-end churn model<a class="h-anchor" href="#5-build-along-1-an-end-to-end-churn-model" aria-label="Link to this section">#</a></h2>
+<p>Set up once:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> code/tracks/T06-ml
+python -m venv .venv &amp;&amp; <span class="hljs-built_in">source</span> .venv/bin/activate     <span class="hljs-comment"># Windows: .venv\Scripts\activate</span>
+pip install -r requirements.txt
+python make_data.py        <span class="hljs-comment"># writes data/churn.csv (synthetic, 800 rows; a copy is included)</span></code></pre></div>
+<p>The data has one row per customer: tenure, plan, contract type, payment method, autopay, support tickets in the last 90 days, data usage, monthly charge, and whether they churned. A few values are blank on purpose.</p>
+<p>The training script, step by step. Read the numbered comments; each one is a habit interviewers look for.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-string">&quot;&quot;&quot;Train, evaluate and save a churn model, and log the run.
+Run:  python train.py                 (logistic regression)
+      python train.py --model forest  (random forest)
+&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> argparse
+<span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">import</span> time
+<span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+
+<span class="hljs-keyword">import</span> joblib
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sklearn.compose <span class="hljs-keyword">import</span> ColumnTransformer
+<span class="hljs-keyword">from</span> sklearn.dummy <span class="hljs-keyword">import</span> DummyClassifier
+<span class="hljs-keyword">from</span> sklearn.ensemble <span class="hljs-keyword">import</span> RandomForestClassifier
+<span class="hljs-keyword">from</span> sklearn.impute <span class="hljs-keyword">import</span> SimpleImputer
+<span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LogisticRegression
+<span class="hljs-keyword">from</span> sklearn.metrics <span class="hljs-keyword">import</span> (classification_report, confusion_matrix, f1_score,
+                             roc_auc_score)
+<span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> cross_val_score, train_test_split
+<span class="hljs-keyword">from</span> sklearn.pipeline <span class="hljs-keyword">import</span> Pipeline
+<span class="hljs-keyword">from</span> sklearn.preprocessing <span class="hljs-keyword">import</span> OneHotEncoder, StandardScaler
+
+HERE = Path(__file__).parent
+NUMERIC = [<span class="hljs-string">&quot;tenure_months&quot;</span>, <span class="hljs-string">&quot;monthly_charge&quot;</span>, <span class="hljs-string">&quot;support_tickets_90d&quot;</span>, <span class="hljs-string">&quot;avg_daily_data_gb&quot;</span>, <span class="hljs-string">&quot;autopay&quot;</span>]
+CATEGORICAL = [<span class="hljs-string">&quot;plan&quot;</span>, <span class="hljs-string">&quot;contract&quot;</span>, <span class="hljs-string">&quot;payment_method&quot;</span>]
+
+parser = argparse.ArgumentParser()
+parser.add_argument(<span class="hljs-string">&quot;--model&quot;</span>, choices=[<span class="hljs-string">&quot;logreg&quot;</span>, <span class="hljs-string">&quot;forest&quot;</span>], default=<span class="hljs-string">&quot;logreg&quot;</span>)
+args = parser.parse_args()
+
+df = pd.read_csv(HERE / <span class="hljs-string">&quot;data&quot;</span> / <span class="hljs-string">&quot;churn.csv&quot;</span>)
+X, y = df[NUMERIC + CATEGORICAL], df[<span class="hljs-string">&quot;churned&quot;</span>]   <span class="hljs-comment"># customer_id is an ID, not a feature</span>
+
+<span class="hljs-comment"># 1. Split FIRST, so the test set never influences any choice we make</span>
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=<span class="hljs-number">0.2</span>, stratify=y, random_state=<span class="hljs-number">42</span>)
+
+<span class="hljs-comment"># 2. Preprocessing lives inside the pipeline, so it is learned from training data only</span>
+preprocess = ColumnTransformer([
+    (<span class="hljs-string">&quot;num&quot;</span>, Pipeline([(<span class="hljs-string">&quot;impute&quot;</span>, SimpleImputer(strategy=<span class="hljs-string">&quot;median&quot;</span>)),
+                      (<span class="hljs-string">&quot;scale&quot;</span>, StandardScaler())]), NUMERIC),
+    (<span class="hljs-string">&quot;cat&quot;</span>, Pipeline([(<span class="hljs-string">&quot;impute&quot;</span>, SimpleImputer(strategy=<span class="hljs-string">&quot;most_frequent&quot;</span>)),
+                      (<span class="hljs-string">&quot;onehot&quot;</span>, OneHotEncoder(handle_unknown=<span class="hljs-string">&quot;ignore&quot;</span>))]), CATEGORICAL),
+])
+models = {
+    <span class="hljs-string">&quot;logreg&quot;</span>: LogisticRegression(max_iter=<span class="hljs-number">1000</span>, class_weight=<span class="hljs-string">&quot;balanced&quot;</span>),
+    <span class="hljs-string">&quot;forest&quot;</span>: RandomForestClassifier(n_estimators=<span class="hljs-number">300</span>, min_samples_leaf=<span class="hljs-number">5</span>,
+                                     class_weight=<span class="hljs-string">&quot;balanced&quot;</span>, random_state=<span class="hljs-number">42</span>),
+}
+pipe = Pipeline([(<span class="hljs-string">&quot;prep&quot;</span>, preprocess), (<span class="hljs-string">&quot;model&quot;</span>, models[args.model])])
+
+<span class="hljs-comment"># 3. A baseline tells you whether the model learned anything at all</span>
+base = DummyClassifier(strategy=<span class="hljs-string">&quot;most_frequent&quot;</span>).fit(X_train, y_train)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Baseline accuracy (always predict the majority class): <span class="hljs-subst">{base.score(X_test, y_test):<span class="hljs-number">.3</span>f}</span>&quot;</span>)
+
+<span class="hljs-comment"># 4. Cross-validation on the training set to compare options fairly</span>
+cv_auc = cross_val_score(pipe, X_train, y_train, cv=<span class="hljs-number">5</span>, scoring=<span class="hljs-string">&quot;roc_auc&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;5-fold CV ROC AUC: <span class="hljs-subst">{cv_auc.mean():<span class="hljs-number">.3</span>f}</span> ± <span class="hljs-subst">{cv_auc.std():<span class="hljs-number">.3</span>f}</span>&quot;</span>)
+
+<span class="hljs-comment"># 5. Fit on all training data, then touch the test set exactly once</span>
+pipe.fit(X_train, y_train)
+proba = pipe.predict_proba(X_test)[:, <span class="hljs-number">1</span>]
+pred = (proba &gt;= <span class="hljs-number">0.5</span>).astype(<span class="hljs-built_in">int</span>)
+<span class="hljs-built_in">print</span>(classification_report(y_test, pred, target_names=[<span class="hljs-string">&quot;stayed&quot;</span>, <span class="hljs-string">&quot;churned&quot;</span>]))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Confusion matrix [[TN FP] [FN TP]]:\n&quot;</span>, confusion_matrix(y_test, pred))
+
+metrics = {<span class="hljs-string">&quot;model&quot;</span>: args.model, <span class="hljs-string">&quot;cv_auc&quot;</span>: <span class="hljs-built_in">round</span>(<span class="hljs-built_in">float</span>(cv_auc.mean()), <span class="hljs-number">4</span>),
+           <span class="hljs-string">&quot;test_auc&quot;</span>: <span class="hljs-built_in">round</span>(<span class="hljs-built_in">float</span>(roc_auc_score(y_test, proba)), <span class="hljs-number">4</span>),
+           <span class="hljs-string">&quot;test_f1_churn&quot;</span>: <span class="hljs-built_in">round</span>(<span class="hljs-built_in">float</span>(f1_score(y_test, pred)), <span class="hljs-number">4</span>)}
+<span class="hljs-built_in">print</span>(metrics)
+
+<span class="hljs-comment"># 6. Save the WHOLE pipeline (preprocessing + model) so serving uses identical steps</span>
+(HERE / <span class="hljs-string">&quot;models&quot;</span>).mkdir(exist_ok=<span class="hljs-literal">True</span>)
+joblib.dump({<span class="hljs-string">&quot;pipeline&quot;</span>: pipe, <span class="hljs-string">&quot;features&quot;</span>: NUMERIC + CATEGORICAL, <span class="hljs-string">&quot;metrics&quot;</span>: metrics},
+            HERE / <span class="hljs-string">&quot;models&quot;</span> / <span class="hljs-string">&quot;churn_model.joblib&quot;</span>)
+
+<span class="hljs-comment"># 7. Tiny experiment log: one line per run (MLflow does this properly, see the track)</span>
+log = HERE / <span class="hljs-string">&quot;models&quot;</span> / <span class="hljs-string">&quot;runs.csv&quot;</span>
+row = pd.DataFrame([{<span class="hljs-string">&quot;time&quot;</span>: time.strftime(<span class="hljs-string">&quot;%Y-%m-%d %H:%M&quot;</span>), **metrics}])
+row.to_csv(log, mode=<span class="hljs-string">&quot;a&quot;</span>, header=<span class="hljs-keyword">not</span> log.exists(), index=<span class="hljs-literal">False</span>)
+(HERE / <span class="hljs-string">&quot;models&quot;</span> / <span class="hljs-string">&quot;metrics.json&quot;</span>).write_text(json.dumps(metrics, indent=<span class="hljs-number">2</span>))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Saved models/churn_model.joblib and logged the run to models/runs.csv&quot;</span>)</code></pre></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">python train.py
+python train.py --model forest</code></pre></div>
+<p>What you should see (numbers from a test run on this synthetic data):</p>
+<div class="code-block"><pre><code class="hljs">Baseline accuracy (always predict the majority class): 0.569
+5-fold CV ROC AUC: 0.784 ± 0.037
+...
+{&#39;model&#39;: &#39;logreg&#39;, &#39;cv_auc&#39;: 0.7838, &#39;test_auc&#39;: 0.7875, &#39;test_f1_churn&#39;: 0.6667}</code></pre></div>
+<p>How to read it:</p>
+<ul>
+<li><strong>Baseline 0.57</strong> means a &quot;model&quot; that always says &quot;stays&quot; is right 57% of the time. Any accuracy claim must beat that.</li>
+<li><strong>ROC AUC about 0.79</strong> means that if you pick one churner and one non-churner at random, the model ranks the churner higher about 79% of the time.</li>
+<li><strong>Logistic regression beat the random forest here</strong> (0.78 vs 0.75 in cross-validation). That&#39;s common when the true pattern is simple, and a good reminder to always try a simple model first.</li>
+<li><strong>The confusion matrix</strong> shows the trade-off: with <code>class_weight=&quot;balanced&quot;</code> the model catches more churners (recall 0.72) at the cost of more false alarms. Moving the 0.5 threshold changes that balance; pick it with the business, based on what a missed churner costs versus a wasted retention call.</li>
+</ul>
+<p>Why the pipeline matters: if you scaled or imputed the <em>whole</em> dataset before splitting, the test set&#39;s statistics would leak into training and your scores would look better than reality. Inside a <code>Pipeline</code>, every step is fitted on training folds only, and the saved file carries the exact same preprocessing to production.</p>
+<h3 id="experiment-tracking">Experiment tracking<a class="h-anchor" href="#experiment-tracking" aria-label="Link to this section">#</a></h3>
+<p><code>train.py</code> appends one line per run to <code>models/runs.csv</code>. That&#39;s the idea of experiment tracking in its simplest form: never lose track of which settings produced which score. The real tool is <strong>MLflow</strong>:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># pip install mlflow   (then run `mlflow ui` and open http://127.0.0.1:5000)</span>
+<span class="hljs-comment"># MLflow&#x27;s API evolves; check the current MLflow docs if a call has changed.</span>
+<span class="hljs-keyword">import</span> mlflow
+
+mlflow.set_experiment(<span class="hljs-string">&quot;churn&quot;</span>)
+<span class="hljs-keyword">with</span> mlflow.start_run():
+    mlflow.log_param(<span class="hljs-string">&quot;model&quot;</span>, args.model)
+    mlflow.log_metrics({k: v <span class="hljs-keyword">for</span> k, v <span class="hljs-keyword">in</span> metrics.items() <span class="hljs-keyword">if</span> k != <span class="hljs-string">&quot;model&quot;</span>})
+    mlflow.log_artifact(<span class="hljs-string">&quot;models/churn_model.joblib&quot;</span>)</code></pre></div>
+<p>Add those lines at the end of <code>train.py</code>, run both models, and compare them side by side in the MLflow UI.</p>
+<h2 id="6-build-along-2-serve-the-model-with-fastapi">6. Build along (2): serve the model with FastAPI<a class="h-anchor" href="#6-build-along-2-serve-the-model-with-fastapi" aria-label="Link to this section">#</a></h2>
+<p>A model is only useful when other software can ask it questions. FastAPI turns a Python function into a web API, and Pydantic rejects bad input before it reaches the model.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-string">&quot;&quot;&quot;Serve the saved churn model as a web API with FastAPI.
+Run:  uvicorn serve:app --reload      then open http://127.0.0.1:8000/docs
+&quot;&quot;&quot;</span>
+<span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">Literal</span>, <span class="hljs-type">Optional</span>
+
+<span class="hljs-keyword">import</span> joblib
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> fastapi <span class="hljs-keyword">import</span> FastAPI
+<span class="hljs-keyword">from</span> pydantic <span class="hljs-keyword">import</span> BaseModel, Field
+
+bundle = joblib.load(Path(__file__).parent / <span class="hljs-string">&quot;models&quot;</span> / <span class="hljs-string">&quot;churn_model.joblib&quot;</span>)
+pipe, FEATURES = bundle[<span class="hljs-string">&quot;pipeline&quot;</span>], bundle[<span class="hljs-string">&quot;features&quot;</span>]
+
+app = FastAPI(title=<span class="hljs-string">&quot;Churn model (synthetic data demo)&quot;</span>)
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Customer</span>(<span class="hljs-title class_ inherited__">BaseModel</span>):
+    <span class="hljs-comment"># Validation: FastAPI rejects bad input with a clear 422 error before it reaches the model</span>
+    tenure_months: <span class="hljs-built_in">int</span> = Field(ge=<span class="hljs-number">0</span>, le=<span class="hljs-number">600</span>)
+    monthly_charge: <span class="hljs-built_in">float</span> = Field(gt=<span class="hljs-number">0</span>)
+    support_tickets_90d: <span class="hljs-built_in">int</span> = Field(ge=<span class="hljs-number">0</span>)
+    avg_daily_data_gb: <span class="hljs-type">Optional</span>[<span class="hljs-built_in">float</span>] = <span class="hljs-literal">None</span>      <span class="hljs-comment"># missing is allowed; the pipeline imputes it</span>
+    autopay: <span class="hljs-type">Literal</span>[<span class="hljs-number">0</span>, <span class="hljs-number">1</span>]
+    plan: <span class="hljs-type">Literal</span>[<span class="hljs-string">&quot;Basic&quot;</span>, <span class="hljs-string">&quot;Standard&quot;</span>, <span class="hljs-string">&quot;Premium&quot;</span>]
+    contract: <span class="hljs-type">Literal</span>[<span class="hljs-string">&quot;Monthly&quot;</span>, <span class="hljs-string">&quot;Annual&quot;</span>]
+    payment_method: <span class="hljs-type">Optional</span>[<span class="hljs-built_in">str</span>] = <span class="hljs-literal">None</span>
+
+
+<span class="hljs-meta">@app.get(<span class="hljs-params"><span class="hljs-string">&quot;/health&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">health</span>():
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;status&quot;</span>: <span class="hljs-string">&quot;ok&quot;</span>, <span class="hljs-string">&quot;model_metrics&quot;</span>: bundle[<span class="hljs-string">&quot;metrics&quot;</span>]}
+
+
+<span class="hljs-meta">@app.post(<span class="hljs-params"><span class="hljs-string">&quot;/predict&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">predict</span>(<span class="hljs-params">c: Customer</span>):
+    row = pd.DataFrame([c.model_dump()])[FEATURES]
+    p = <span class="hljs-built_in">float</span>(pipe.predict_proba(row)[<span class="hljs-number">0</span>, <span class="hljs-number">1</span>])
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;churn_probability&quot;</span>: <span class="hljs-built_in">round</span>(p, <span class="hljs-number">3</span>), <span class="hljs-string">&quot;will_churn&quot;</span>: p &gt;= <span class="hljs-number">0.5</span>}</code></pre></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">uvicorn serve:app --reload
+<span class="hljs-comment"># open http://127.0.0.1:8000/docs for an interactive page, or:</span>
+curl -X POST http://127.0.0.1:8000/predict -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  -d <span class="hljs-string">&#x27;{&quot;tenure_months&quot;:3,&quot;monthly_charge&quot;:420,&quot;support_tickets_90d&quot;:3,&quot;autopay&quot;:0,&quot;plan&quot;:&quot;Standard&quot;,&quot;contract&quot;:&quot;Monthly&quot;}&#x27;</span>
+<span class="hljs-comment"># -&gt; {&quot;churn_probability&quot;:0.877,&quot;will_churn&quot;:true}</span></code></pre></div>
+<p>Tests make sure the API keeps working when you retrain or refactor. These don&#39;t check exact numbers (those change with every retrain); they check behaviour that should always hold:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-string">&quot;&quot;&quot;Quick tests for the API. Run:  python -m pytest -q test_api.py   (or just: python test_api.py)&quot;&quot;&quot;</span>
+<span class="hljs-keyword">from</span> fastapi.testclient <span class="hljs-keyword">import</span> TestClient
+
+<span class="hljs-keyword">from</span> serve <span class="hljs-keyword">import</span> app
+
+client = TestClient(app)
+RISKY = {<span class="hljs-string">&quot;tenure_months&quot;</span>: <span class="hljs-number">2</span>, <span class="hljs-string">&quot;monthly_charge&quot;</span>: <span class="hljs-number">450</span>, <span class="hljs-string">&quot;support_tickets_90d&quot;</span>: <span class="hljs-number">4</span>,
+         <span class="hljs-string">&quot;avg_daily_data_gb&quot;</span>: <span class="hljs-number">0.5</span>, <span class="hljs-string">&quot;autopay&quot;</span>: <span class="hljs-number">0</span>, <span class="hljs-string">&quot;plan&quot;</span>: <span class="hljs-string">&quot;Standard&quot;</span>,
+         <span class="hljs-string">&quot;contract&quot;</span>: <span class="hljs-string">&quot;Monthly&quot;</span>, <span class="hljs-string">&quot;payment_method&quot;</span>: <span class="hljs-string">&quot;UPI&quot;</span>}
+LOYAL = {**RISKY, <span class="hljs-string">&quot;tenure_months&quot;</span>: <span class="hljs-number">55</span>, <span class="hljs-string">&quot;support_tickets_90d&quot;</span>: <span class="hljs-number">0</span>, <span class="hljs-string">&quot;autopay&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;contract&quot;</span>: <span class="hljs-string">&quot;Annual&quot;</span>}
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_health</span>():
+    <span class="hljs-keyword">assert</span> client.get(<span class="hljs-string">&quot;/health&quot;</span>).json()[<span class="hljs-string">&quot;status&quot;</span>] == <span class="hljs-string">&quot;ok&quot;</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_risky_customer_scores_higher_than_loyal</span>():
+    risky = client.post(<span class="hljs-string">&quot;/predict&quot;</span>, json=RISKY).json()[<span class="hljs-string">&quot;churn_probability&quot;</span>]
+    loyal = client.post(<span class="hljs-string">&quot;/predict&quot;</span>, json=LOYAL).json()[<span class="hljs-string">&quot;churn_probability&quot;</span>]
+    <span class="hljs-keyword">assert</span> risky &gt; loyal
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_bad_input_is_rejected</span>():
+    <span class="hljs-keyword">assert</span> client.post(<span class="hljs-string">&quot;/predict&quot;</span>, json={**RISKY, <span class="hljs-string">&quot;plan&quot;</span>: <span class="hljs-string">&quot;Gold&quot;</span>}).status_code == <span class="hljs-number">422</span>
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    test_health()
+    test_risky_customer_scores_higher_than_loyal()
+    test_bad_input_is_rejected()
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;All 3 API tests passed&quot;</span>)</code></pre></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">python test_api.py      <span class="hljs-comment"># or: pytest -q</span></code></pre></div>
+<h3 id="package-it-with-docker">Package it with Docker<a class="h-anchor" href="#package-it-with-docker" aria-label="Link to this section">#</a></h3>
+<p>The code folder includes this Dockerfile. Train first, so the model file exists.</p>
+<div class="code-block" data-lang="Dockerfile"><pre><code class="hljs language-dockerfile"><span class="hljs-comment"># Package the churn API as a container (train first so models/churn_model.joblib exists).</span>
+<span class="hljs-comment">#   docker build -t churn-api .</span>
+<span class="hljs-comment">#   docker run -p 8000:8000 churn-api</span>
+<span class="hljs-keyword">FROM</span> python:<span class="hljs-number">3.12</span>-slim
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> /app</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> requirements.txt .</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> pip install --no-cache-dir -r requirements.txt</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> serve.py .</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> models/churn_model.joblib models/churn_model.joblib</span>
+<span class="hljs-keyword">EXPOSE</span> <span class="hljs-number">8000</span>
+<span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">&quot;uvicorn&quot;</span>, <span class="hljs-string">&quot;serve:app&quot;</span>, <span class="hljs-string">&quot;--host&quot;</span>, <span class="hljs-string">&quot;0.0.0.0&quot;</span>, <span class="hljs-string">&quot;--port&quot;</span>, <span class="hljs-string">&quot;8000&quot;</span>]</span></code></pre></div>
+<p>Now anyone with Docker can run your model with two commands, on a laptop or a cloud server. Free hosting options change often; Render, Railway, Hugging Face Spaces and cloud free tiers have all offered ways to run a small container.</p>
+<h3 id="what-production-adds-talk-about-this-in-interviews">What production adds (talk about this in interviews)<a class="h-anchor" href="#what-production-adds-talk-about-this-in-interviews" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Logging every prediction</strong> (inputs, output, model version, time) so you can debug and audit</li>
+<li><strong>Monitoring drift:</strong> if new customers look different from training data (say, a new plan launches), performance silently drops. Tools like Evidently compare distributions.</li>
+<li><strong>Retraining on a schedule or on a trigger</strong>, with the new model compared against the old one on the same test data before it replaces it</li>
+<li><strong>A model registry:</strong> a record of which model version is live and how it was made</li>
+</ul>
+<hr>
+<h2 id="7-working-with-ai-tools-in-this-field">7. Working with AI tools in this field<a class="h-anchor" href="#7-working-with-ai-tools-in-this-field" aria-label="Link to this section">#</a></h2>
+<p>Good uses:</p>
+<ul>
+<li>&quot;Write a scikit-learn pipeline for these columns: ...&quot; then read every line, especially what happens before the split.</li>
+<li>&quot;What could leak the target in this feature list?&quot; A useful second opinion, not a guarantee.</li>
+<li>Drafting FastAPI endpoints, Pydantic models, Dockerfiles and pytest files.</li>
+<li>Explaining an error message or a confusing metric.</li>
+</ul>
+<p>Watch out for:</p>
+<ol>
+<li><strong>Preprocessing before the split</strong> (<code>scaler.fit(X)</code> on everything). The classic leakage bug, and AI-written code does it often.</li>
+<li><strong>Reporting test scores you tuned on.</strong> If you tried 50 settings and picked the best test score, that score is optimistic. Tune with cross-validation; touch the test set once.</li>
+<li><strong>Plausible but wrong APIs.</strong> Library versions change (scikit-learn renamed and removed arguments over the years). Run the code; read the error; check the docs.</li>
+<li><strong>Private data.</strong> Don&#39;t paste real customer records into public tools.</li>
+</ol>
+<h2 id="8-jobs-and-next-steps">8. Jobs and next steps<a class="h-anchor" href="#8-jobs-and-next-steps" aria-label="Link to this section">#</a></h2>
+<p>Role names freshers apply for in India: <strong>Junior / Associate Data Scientist</strong>, <strong>Machine Learning Engineer</strong> (often &quot;ML Engineer I&quot; or &quot;Associate ML Engineer&quot;), <strong>AI/ML Engineer</strong>, <strong>MLOps Engineer</strong> (more often a second role after some backend or data experience), <strong>Data Scientist Intern</strong>, <strong>Applied Scientist Intern</strong>, and <strong>Analytics Engineer</strong> at data-heavy startups. Many service companies hire for &quot;AI/ML&quot; under a general Graduate Engineer Trainee title and assign teams later.</p>
+<p>Portfolio ideas:</p>
+<ul>
+<li><strong>This churn project, deployed:</strong> a public <code>/docs</code> page, a README with metrics and a short &quot;what I&#39;d do next&quot; section</li>
+<li><strong>A tabular problem from Indian data:</strong> crop yield, house prices from a public dataset, or rural credit risk, with an honest baseline and a deployed API</li>
+<li><strong>One deep learning project:</strong> fine-tune a small pretrained image or text model with PyTorch and serve it the same way</li>
+<li><strong>A monitoring demo:</strong> simulate drift in the synthetic data (change the plan mix) and show your monitor catching it</li>
+</ul>
+<p>Next: <a href="../books/T7.html">Track 7: AI engineering</a>, where the model is an LLM and the engineering is around it.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Train / validation / test split</strong>: data to learn from, to tune on, and to report on once</li>
+<li><strong>Cross-validation</strong>: rotating which part of the training data is used for validation</li>
+<li><strong>Pipeline</strong>: preprocessing and model chained so they&#39;re fitted and saved together</li>
+<li><strong>Data leakage</strong>: information from the answer or the test set sneaking into training</li>
+<li><strong>Baseline</strong>: the simplest possible predictor, which your model must beat</li>
+<li><strong>ROC AUC / precision / recall</strong>: ranking quality / how many flagged are real / how many real were caught</li>
+<li><strong>Serialisation (joblib)</strong>: saving a trained model to a file</li>
+<li><strong>Serving</strong>: running a model behind an API so other software can use it</li>
+<li><strong>Experiment tracking</strong>: recording settings, metrics and artifacts for every run</li>
+<li><strong>Drift</strong>: when live data or outcomes move away from what the model was trained on</li>
+<li><strong>MLOps</strong>: practices for building, deploying and monitoring ML reliably</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why does <code>train.py</code> split the data <em>before</em> doing any preprocessing, and how does the <code>Pipeline</code> help?</li>
+<li>The baseline accuracy is 0.57 and your model&#39;s accuracy is 0.69. Why is ROC AUC a better headline metric here?</li>
+<li>Why does the saved file contain the whole pipeline instead of just the logistic regression model?</li>
+<li>Three months after launch, a new &quot;Student&quot; plan appears that wasn&#39;t in training data. What could go wrong, and how would you notice?</li>
+</ol>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="T6" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-T" href="../books/T5.html" rel="prev" data-book="T5"><small>← Previous on the Build-along tracks wing</small><strong>T5: Data analysis and business intelligence</strong></a><a class="pn pn-next part-T" href="../books/T7.html" rel="next" data-book="T7"><small>Next → on the Build-along tracks wing</small><strong>T7: AI engineering: building LLM apps and agents</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

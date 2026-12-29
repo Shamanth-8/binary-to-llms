@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M13: How modern software is built and run · Binary to LLMs</title>
+<meta name="description" content="How modern software is built and run. Common &quot;stacks&quot; (LAMP, MERN and friends) and what the letters mean; Version control with Git and GitHub; Open source and package managers; Cloud computing, containers and Kubernetes; DevOps, CI/CD, testing, and monoliths vs microservices; Mobile apps and the…">
+<meta property="og:title" content="M13: How modern software is built and run · Binary to LLMs">
+<meta property="og:description" content="How modern software is built and run. Common &quot;stacks&quot; (LAMP, MERN and friends) and what the letters mean; Version control with Git and GitHub; Open source and package managers; Cloud computing, containers and Kubernetes; DevOps, CI/CD, testing, and monoliths vs microservices; Mobile apps and the…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M13" data-next="books/M14.html" data-prev="books/M12.html" data-up="floors/2006.html" data-down="floors/2004.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-what-a-stack-is">1. What a &quot;stack&quot; is</a></li><li class="toc-2"><a href="#2-version-control-git-and-github">2. Version control: Git and GitHub</a></li><li class="toc-2"><a href="#3-open-source-and-package-managers">3. Open source and package managers</a></li><li class="toc-2"><a href="#4-cloud-computing">4. Cloud computing</a></li><li class="toc-2"><a href="#5-containers-and-kubernetes">5. Containers and Kubernetes</a></li><li class="toc-2"><a href="#6-monolith-vs-microservices">6. Monolith vs microservices</a></li><li class="toc-2"><a href="#7-devops-cicd-and-testing">7. DevOps, CI/CD and testing</a></li><li class="toc-2"><a href="#8-mobile-and-the-app-economy">8. Mobile and the app economy</a></li><li class="toc-2"><a href="#9-where-we-are-by-2022">9. Where we are by 2022</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M13">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/2005.html">Floor 2005</a></li><li><span aria-current="page">M13: How modern software is built and run</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M13</span> How modern software is built and run</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 2000s to 2022 · <strong>Time to read:</strong> about 30 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M13" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/13-how-modern-software-is-built.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Common &quot;stacks&quot; (LAMP, MERN and friends) and what the letters mean</li><li>Version control with Git and GitHub</li><li>Open source and package managers</li><li>Cloud computing, containers and Kubernetes</li><li>DevOps, CI/CD, testing, and monoliths vs microservices</li><li>Mobile apps and the app economy</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/2005.html"><span class="chip-id">2005</span><span class="chip-title">Floor 2005</span></a><a class="chip chip-floor" href="../floors/2006.html"><span class="chip-id">2006</span><span class="chip-title">Floor 2006</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-what-a-stack-is">1. What a &quot;stack&quot; is<a class="h-anchor" href="#1-what-a-stack-is" aria-label="Link to this section">#</a></h2>
+<p>A <strong>stack</strong> is the set of technologies that together make an app work, from database to screen. Famous named stacks:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Stack</th>
+<th>Parts</th>
+<th>Typical use</th>
+</tr></thead>
+<tbody><tr><td><strong>LAMP</strong> (late 1990s)</td>
+<td>Linux, Apache (web server), MySQL, PHP</td>
+<td>Classic websites, WordPress</td>
+</tr>
+<tr><td><strong>MEAN / MERN</strong> (2010s)</td>
+<td>MongoDB, Express, Angular or React, Node.js</td>
+<td>JavaScript everywhere</td>
+</tr>
+<tr><td><strong>Django / Flask / FastAPI + PostgreSQL</strong></td>
+<td>Python backend, SQL database, any frontend</td>
+<td>Data-heavy apps, ML-backed products</td>
+</tr>
+<tr><td><strong>Spring Boot + PostgreSQL/Oracle</strong></td>
+<td>Java backend</td>
+<td>Enterprise systems</td>
+</tr>
+<tr><td><strong>JAMstack / Next.js + serverless</strong></td>
+<td>JavaScript, APIs, pre-built pages on a CDN</td>
+<td>Fast modern websites</td>
+</tr>
+</tbody></table></div>
+<p>You don&#39;t need to memorise these. The pattern is always the same: <strong>frontend</strong> (what users see) → <strong>backend/API</strong> (logic) → <strong>database</strong> (memory), running on <strong>servers</strong> somewhere.</p>
+<h2 id="2-version-control-git-and-github">2. Version control: Git and GitHub<a class="h-anchor" href="#2-version-control-git-and-github" aria-label="Link to this section">#</a></h2>
+<p>When several people edit the same code, you need a history of every change and a way to merge work safely.</p>
+<ul>
+<li><strong>Git</strong> (2005) was written by Linus Torvalds to manage the Linux kernel. Every developer has a full copy of the history.</li>
+<li>Core ideas: a <strong>commit</strong> is a saved snapshot with a message; a <strong>branch</strong> is a separate line of work; a <strong>merge</strong> combines branches; a <strong>pull request (PR)</strong> asks teammates to review and merge your branch.</li>
+<li><strong>GitHub</strong> (2008) hosts Git repositories online and added pull requests, issues and social features. Microsoft bought it in 2018. GitLab and Bitbucket are alternatives.</li>
+</ul>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">git <span class="hljs-built_in">clone</span> https://github.com/someone/project.git
+git checkout -b fix-login
+<span class="hljs-comment"># ...edit files...</span>
+git add .
+git commit -m <span class="hljs-string">&quot;Fix login redirect&quot;</span>
+git push origin fix-login    <span class="hljs-comment"># then open a pull request</span></code></pre></div>
+<p>For a fresher, a clean GitHub profile with real projects often matters as much as a CV.</p>
+<h2 id="3-open-source-and-package-managers">3. Open source and package managers<a class="h-anchor" href="#3-open-source-and-package-managers" aria-label="Link to this section">#</a></h2>
+<p><strong>Open source</strong> software has public source code anyone can read, use and improve, under a licence (MIT, Apache 2.0, GPL…). Linux, Python, PostgreSQL, React, PyTorch, Kubernetes and countless libraries are open source. Most modern apps are mostly open-source code glued together with a smaller amount of custom code.</p>
+<p><strong>Package managers</strong> download libraries for you:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Language</th>
+<th>Package manager / registry</th>
+</tr></thead>
+<tbody><tr><td>Python</td>
+<td>pip + PyPI (and newer tools like uv, conda)</td>
+</tr>
+<tr><td>JavaScript</td>
+<td>npm (also yarn, pnpm)</td>
+</tr>
+<tr><td>Java</td>
+<td>Maven, Gradle</td>
+</tr>
+<tr><td>Rust</td>
+<td>Cargo</td>
+</tr>
+<tr><td>Go</td>
+<td>Go modules</td>
+</tr>
+</tbody></table></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">pip install pandas scikit-learn
+npm install react</code></pre></div>
+<p>A word of caution: installing a package runs someone else&#39;s code. Check names carefully; fake look-alike packages are a known attack.</p>
+<h2 id="4-cloud-computing">4. Cloud computing<a class="h-anchor" href="#4-cloud-computing" aria-label="Link to this section">#</a></h2>
+<p>Before the cloud, a company bought physical servers, put them in a room, and guessed how many they&#39;d need. The <strong>cloud</strong> lets you rent computing over the internet and pay for what you use.</p>
+<ul>
+<li><strong>Amazon Web Services (AWS)</strong> launched S3 (storage) and EC2 (virtual servers) in <strong>2006</strong>. Microsoft <strong>Azure</strong> (2010) and <strong>Google Cloud</strong> followed.</li>
+<li>Service levels:<ul>
+<li><strong>IaaS</strong> (Infrastructure as a Service): rent virtual machines. You manage the OS.</li>
+<li><strong>PaaS</strong> (Platform as a Service): push your code; the platform runs it (Heroku, Google App Engine, Render).</li>
+<li><strong>SaaS</strong> (Software as a Service): just use the finished app in a browser (Gmail, Salesforce, Notion).</li>
+<li><strong>Serverless / Functions</strong>: upload a small function that runs only when called (AWS Lambda, 2014). You never think about servers.</li>
+</ul>
+</li>
+<li><strong>CDNs</strong> (content delivery networks) copy your files to servers worldwide so pages load fast everywhere.</li>
+<li>Free/cheap hosting for small projects: Vercel and Netlify (frontends), Render, Railway, Fly.io, cloud free tiers.</li>
+</ul>
+<p>For AI, the cloud matters enormously: training big models requires thousands of GPUs that only a few companies and clouds own.</p>
+<h2 id="5-containers-and-kubernetes">5. Containers and Kubernetes<a class="h-anchor" href="#5-containers-and-kubernetes" aria-label="Link to this section">#</a></h2>
+<p>The classic developer complaint: &quot;It works on my machine!&quot; A different Python version or missing library on the server breaks everything.</p>
+<ul>
+<li>A <strong>container</strong> packages an app with everything it needs (libraries, settings, runtime) into one portable unit that runs the same everywhere. Containers share the host&#39;s OS kernel, so they&#39;re much lighter than full virtual machines.</li>
+<li><strong>Docker</strong> (2013) made containers easy:</li>
+</ul>
+<div class="code-block" data-lang="Dockerfile"><pre><code class="hljs language-dockerfile"><span class="hljs-keyword">FROM</span> python:<span class="hljs-number">3.12</span>-slim
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> /app</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> requirements.txt .</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> pip install -r requirements.txt</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> . .</span>
+<span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">&quot;uvicorn&quot;</span>, <span class="hljs-string">&quot;main:app&quot;</span>, <span class="hljs-string">&quot;--host&quot;</span>, <span class="hljs-string">&quot;0.0.0.0&quot;</span>, <span class="hljs-string">&quot;--port&quot;</span>, <span class="hljs-string">&quot;8000&quot;</span>]</span></code></pre></div>
+<ul>
+<li><strong>Kubernetes</strong> (open-sourced by Google, 2014) runs and manages many containers across many machines: restarts crashed ones, adds copies when traffic spikes, rolls out new versions gradually. It&#39;s the standard way large companies run services, including many ML model servers.</li>
+</ul>
+<h2 id="6-monolith-vs-microservices">6. Monolith vs microservices<a class="h-anchor" href="#6-monolith-vs-microservices" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Monolith</strong>: one big application containing everything. Simple to start, deploy and debug. Most products should start here.</li>
+<li><strong>Microservices</strong>: split into many small services (orders, payments, users) talking over APIs. Teams can work and deploy independently and scale parts separately, but you pay in complexity: network failures, monitoring, data spread across services.</li>
+</ul>
+<p>Netflix and Amazon popularised microservices in the 2010s. Many teams later learned that microservices are a tool for big organisations, not a default.</p>
+<h2 id="7-devops-cicd-and-testing">7. DevOps, CI/CD and testing<a class="h-anchor" href="#7-devops-cicd-and-testing" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>DevOps</strong>: developers and operations working together so software is shipped and run smoothly, with lots of automation.</li>
+<li><strong>CI (Continuous Integration)</strong>: every time someone pushes code, automated tests run (GitHub Actions, GitLab CI, Jenkins).</li>
+<li><strong>CD (Continuous Delivery/Deployment)</strong>: code that passes tests is automatically released.</li>
+<li><strong>Testing levels</strong>: <strong>unit tests</strong> (one function), <strong>integration tests</strong> (pieces together), <strong>end-to-end tests</strong> (like a real user clicking through).</li>
+</ul>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">a, b</span>):
+    <span class="hljs-keyword">return</span> a + b
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_add</span>():          <span class="hljs-comment"># run with: pytest</span>
+    <span class="hljs-keyword">assert</span> add(<span class="hljs-number">2</span>, <span class="hljs-number">3</span>) == <span class="hljs-number">5</span></code></pre></div>
+<ul>
+<li><strong>Monitoring and logging</strong>: dashboards and alerts that tell you when something breaks in production.</li>
+<li><strong>Infrastructure as Code</strong>: describe servers in files (Terraform, 2014) so environments can be rebuilt exactly.</li>
+<li><strong>MLOps</strong>: the same ideas applied to ML: versioning data and models, retraining pipelines, monitoring model accuracy over time (MLflow, Weights &amp; Biases, Kubeflow).</li>
+</ul>
+<h2 id="8-mobile-and-the-app-economy">8. Mobile and the app economy<a class="h-anchor" href="#8-mobile-and-the-app-economy" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>2007</strong>: Apple&#39;s iPhone; <strong>2008</strong>: the App Store and the first Android phone.</li>
+<li><strong>Native</strong> apps: Swift for iOS, Kotlin (or Java) for Android. Best performance and access to phone features.</li>
+<li><strong>Cross-platform</strong>: one codebase for both, e.g. <strong>React Native</strong> (2015, JavaScript) or <strong>Flutter</strong> (Google, 1.0 in 2018, Dart language).</li>
+<li>Phones changed software design: &quot;mobile first&quot;, push notifications, location, cameras, and a constant need for backend APIs.</li>
+</ul>
+<h2 id="9-where-we-are-by-2022">9. Where we are by 2022<a class="h-anchor" href="#9-where-we-are-by-2022" aria-label="Link to this section">#</a></h2>
+<p>By 2022, a typical tech company:</p>
+<ul>
+<li>Writes code in a few languages, stored in <strong>Git</strong> on <strong>GitHub</strong>.</li>
+<li>Uses <strong>open-source</strong> libraries via package managers.</li>
+<li>Runs services in <strong>containers</strong> on a <strong>cloud</strong> provider, often with <strong>Kubernetes</strong>.</li>
+<li>Ships many times a day through <strong>CI/CD</strong>.</li>
+<li>Collects huge amounts of <strong>data</strong> into warehouses and uses <strong>ML</strong> models for recommendations, fraud detection, search and ads.</li>
+</ul>
+<p>That last point is where the second half of this guide begins: how machines learned to learn.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Stack</strong>: the set of technologies behind an app</li>
+<li><strong>Git / commit / branch / pull request / GitHub</strong></li>
+<li><strong>Open source / package manager</strong></li>
+<li><strong>Cloud / IaaS / PaaS / SaaS / serverless</strong></li>
+<li><strong>Container / Docker / Kubernetes</strong></li>
+<li><strong>Monolith vs microservices</strong></li>
+<li><strong>CI/CD / DevOps / MLOps</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>What problem does Docker solve?</li>
+<li>What&#39;s the difference between IaaS and SaaS? Give an example of each.</li>
+<li>Why do experts often advise starting with a monolith?</li>
+<li>What happens in CI when you push a commit?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M12.html">Lesson 12</a> · <strong>Next:</strong> <a href="../books/M14.html">Lesson 14: Teaching machines to learn: classic AI and machine learning</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M13" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M12.html" rel="prev" data-book="M12"><small>← Previous on the Start-here path</small><strong>M12: Choosing a language: why Python here, Java there</strong></a><a class="pn pn-next part-M" href="../books/M14.html" rel="next" data-book="M14"><small>Next → on the Start-here path</small><strong>M14: Teaching machines to learn: classic AI and machine learning</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

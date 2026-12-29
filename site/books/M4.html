@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M4: Hands-on assembly: your first x86-64 programs · Binary to LLMs</title>
+<meta name="description" content="Hands-on assembly: your first x86-64 programs. The three things every assembly program works with: registers, memory and the stack; How a program asks Linux to do things for it (system calls); How to write, assemble, link and run real x86-64 programs with NASM; How loops, if/else and functions look…">
+<meta property="og:title" content="M4: Hands-on assembly: your first x86-64 programs · Binary to LLMs">
+<meta property="og:description" content="Hands-on assembly: your first x86-64 programs. The three things every assembly program works with: registers, memory and the stack; How a program asks Linux to do things for it (system calls); How to write, assemble, link and run real x86-64 programs with NASM; How loops, if/else and functions look…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M4" data-next="books/M5.html" data-prev="books/M7.html" data-up="floors/1948.html" data-down="floors/1946.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-before-you-start">1. Before you start</a></li><li class="toc-2"><a href="#2-registers-memory-and-the-stack">2. Registers, memory and the stack</a></li><li class="toc-3"><a href="#registers-the-cpus-own-tiny-variables">Registers: the CPU&#39;s own tiny variables</a></li><li class="toc-3"><a href="#memory-the-big-slower-storage">Memory: the big, slower storage</a></li><li class="toc-3"><a href="#the-stack-memory-for-function-calls">The stack: memory for function calls</a></li><li class="toc-2"><a href="#3-asking-linux-for-help-system-calls">3. Asking Linux for help: system calls</a></li><li class="toc-2"><a href="#4-program-1-hello-world">4. Program 1: hello, world</a></li><li class="toc-2"><a href="#5-program-2-adding-two-numbers">5. Program 2: adding two numbers</a></li><li class="toc-2"><a href="#6-program-3-a-loop-that-counts">6. Program 3: a loop that counts</a></li><li class="toc-2"><a href="#7-program-4-ifelse-with-compare-and-jump">7. Program 4: if/else with compare and jump</a></li><li class="toc-2"><a href="#8-program-5-calling-a-function">8. Program 5: calling a function</a></li><li class="toc-2"><a href="#9-calling-assembly-from-c">9. Calling assembly from C</a></li><li class="toc-2"><a href="#10-looking-inside-with-gdb">10. Looking inside with gdb</a></li><li class="toc-2"><a href="#11-what-does-c-turn-into">11. What does C turn into?</a></li><li class="toc-2"><a href="#12-assembly-ideas-mapped-to-c-and-python">12. Assembly ideas mapped to C and Python</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M4">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1947.html">Floor 1947</a></li><li><span aria-current="page">M4: Hands-on assembly: your first x86-64 programs</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M4</span> Hands-on assembly: your first x86-64 programs</h1>
+  <p class="book-meta-line"><strong>Era:</strong> x86 since 1978, x86-64 since 2003, still running your laptop today · <strong>Time to read:</strong> about 45 minutes, plus an hour of building</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M4" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/04-hands-on-assembly.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>The three things every assembly program works with: registers, memory and the stack</li><li>How a program asks Linux to do things for it (system calls)</li><li>How to write, assemble, link and run real x86-64 programs with NASM</li><li>How loops, if/else and functions look when there is no <code>for</code>, <code>if</code> or <code>def</code></li><li>How to call your own assembly function from C</li><li>How to step through a program one instruction at a time with gdb</li><li>How to see the assembly that C turns into, with <code>gcc -S</code> and <code>objdump -d</code></li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1947.html"><span class="chip-id">1947</span><span class="chip-title">Floor 1947</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/04-assembly"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/04-assembly</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-before-you-start">1. Before you start<a class="h-anchor" href="#1-before-you-start" aria-label="Link to this section">#</a></h2>
+<p>Lesson 3 showed what assembly <em>is</em>. This lesson is where you actually write it. Everything here targets <strong>x86-64 Linux</strong> (Intel or AMD chip, running Linux). If you are on Windows, use WSL (Windows Subsystem for Linux). If you are on an Apple Silicon Mac, these exact programs will not run, because the chip speaks ARM, not x86 (Lesson 3, section 2); use a Linux cloud machine or a VM instead.</p>
+<p>You need four tools. On Ubuntu:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> apt install nasm build-essential gdb</code></pre></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Tool</th>
+<th>What it does</th>
+</tr></thead>
+<tbody><tr><td><code>nasm</code></td>
+<td>The <strong>assembler</strong>: turns your <code>.asm</code> text into an object file (<code>.o</code>) of machine code</td>
+</tr>
+<tr><td><code>ld</code></td>
+<td>The <strong>linker</strong>: turns one or more <code>.o</code> files into a program you can run</td>
+</tr>
+<tr><td><code>gcc</code></td>
+<td>The C compiler. We use it to mix C and assembly, and to peek at what C becomes</td>
+</tr>
+<tr><td><code>gdb</code></td>
+<td>The <strong>debugger</strong>: pause a program and look inside the CPU</td>
+</tr>
+</tbody></table></div>
+<p>All code for this lesson is in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/04-assembly" class="ext code-link" rel="noopener"><code>code/04-assembly/</code></a>. Type the programs in yourself first. You learn far more from your own typos than from copying.</p>
+<h2 id="2-registers-memory-and-the-stack">2. Registers, memory and the stack<a class="h-anchor" href="#2-registers-memory-and-the-stack" aria-label="Link to this section">#</a></h2>
+<p>An assembly program juggles three kinds of storage.</p>
+<h3 id="registers-the-cpus-own-tiny-variables">Registers: the CPU&#39;s own tiny variables<a class="h-anchor" href="#registers-the-cpus-own-tiny-variables" aria-label="Link to this section">#</a></h3>
+<p>A <strong>register</strong> is a storage slot inside the CPU itself. It is the fastest storage there is, and there are only a handful. On x86-64 each general-purpose register holds 64 bits (8 bytes).</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Register</th>
+<th>Common job in this lesson</th>
+</tr></thead>
+<tbody><tr><td><code>rax</code></td>
+<td>Syscall number going in, return value coming out</td>
+</tr>
+<tr><td><code>rdi</code></td>
+<td>1st argument (to a syscall or a function)</td>
+</tr>
+<tr><td><code>rsi</code></td>
+<td>2nd argument</td>
+</tr>
+<tr><td><code>rdx</code></td>
+<td>3rd argument</td>
+</tr>
+<tr><td><code>rbx</code></td>
+<td>A safe place to keep a value across syscalls</td>
+</tr>
+<tr><td><code>rcx</code>, <code>r11</code></td>
+<td>Wiped by the <code>syscall</code> instruction, so don&#39;t keep anything there</td>
+</tr>
+<tr><td><code>r8</code> to <code>r15</code></td>
+<td>Eight extra registers, added when x86 grew to 64 bits</td>
+</tr>
+<tr><td><code>rsp</code></td>
+<td><strong>Stack pointer</strong>: always points at the top of the stack</td>
+</tr>
+<tr><td><code>rbp</code></td>
+<td><strong>Base pointer</strong>: marks the start of the current function&#39;s stack area</td>
+</tr>
+<tr><td><code>rip</code></td>
+<td><strong>Instruction pointer</strong>: address of the next instruction. You never write to it directly</td>
+</tr>
+</tbody></table></div>
+<p>You can also use the smaller pieces of a register. <code>eax</code> is the low 32 bits of <code>rax</code>, <code>ax</code> the low 16, and <code>al</code> the lowest 8 bits. You&#39;ll see <code>al</code> used when we store a single character.</p>
+<h3 id="memory-the-big-slower-storage">Memory: the big, slower storage<a class="h-anchor" href="#memory-the-big-slower-storage" aria-label="Link to this section">#</a></h3>
+<p>Memory (RAM) is a long row of numbered bytes. Each number is an <strong>address</strong>. In NASM, square brackets mean &quot;the memory at this address&quot;:</p>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm"><span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, msg        <span class="hljs-comment">; rax = the ADDRESS of msg</span>
+<span class="hljs-keyword">mov</span>  <span class="hljs-built_in">al</span>, [msg]       <span class="hljs-comment">; al  = the BYTE stored at that address</span></code></pre></div>
+<p>That difference, &quot;the address&quot; versus &quot;what&#39;s stored there&quot;, is the whole idea of pointers. You&#39;ll meet it again in C (Lesson 5).</p>
+<h3 id="the-stack-memory-for-function-calls">The stack: memory for function calls<a class="h-anchor" href="#the-stack-memory-for-function-calls" aria-label="Link to this section">#</a></h3>
+<p>The <strong>stack</strong> is a region of memory used like a pile of plates: last in, first out. <code>push</code> puts a value on top, <code>pop</code> takes the top value off. On x86 the stack grows <em>downward</em>, toward smaller addresses, so <code>push</code> makes <code>rsp</code> smaller by 8.</p>
+<div class="code-block"><pre><code class="hljs">higher addresses
+  |   ...          |
+  |   older value  |
+  |   newest value | &lt;- rsp points here (top of the stack)
+  |                |    push: rsp goes down 8, value stored
+lower addresses         pop:  value read, rsp goes up 8</code></pre></div>
+<h2 id="3-asking-linux-for-help-system-calls">3. Asking Linux for help: system calls<a class="h-anchor" href="#3-asking-linux-for-help-system-calls" aria-label="Link to this section">#</a></h2>
+<p>Your program can&#39;t draw on the screen or touch files by itself. Only the operating system kernel (Lesson 8) may talk to hardware. So a program asks the kernel with a <strong>system call</strong> (syscall).</p>
+<p>On x86-64 Linux, the recipe is always the same:</p>
+<ol>
+<li>Put the syscall&#39;s number in <code>rax</code>.</li>
+<li>Put its arguments in <code>rdi</code>, <code>rsi</code>, <code>rdx</code> (then <code>r10</code>, <code>r8</code>, <code>r9</code> if needed).</li>
+<li>Run the <code>syscall</code> instruction.</li>
+<li>The result comes back in <code>rax</code>.</li>
+</ol>
+<p>The two syscalls we need:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Number in <code>rax</code></th>
+<th>Name</th>
+<th>Arguments</th>
+<th>C equivalent</th>
+</tr></thead>
+<tbody><tr><td>1</td>
+<td><code>write</code></td>
+<td><code>rdi</code> = file descriptor, <code>rsi</code> = address of bytes, <code>rdx</code> = how many bytes</td>
+<td><code>write(1, msg, 14);</code></td>
+</tr>
+<tr><td>60</td>
+<td><code>exit</code></td>
+<td><code>rdi</code> = exit code</td>
+<td><code>exit(0);</code></td>
+</tr>
+</tbody></table></div>
+<p>File descriptor 1 is <strong>standard output</strong> (your terminal). 0 is standard input and 2 is standard error.</p>
+<h2 id="4-program-1-hello-world">4. Program 1: hello, world<a class="h-anchor" href="#4-program-1-hello-world" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm"><span class="hljs-comment">; hello.asm - print &quot;Hello, world!&quot; and exit (Linux x86-64, NASM)</span>
+
+<span class="hljs-meta">section</span> .data
+    msg     <span class="hljs-built_in">db</span>  <span class="hljs-string">&quot;Hello, world!&quot;</span>, <span class="hljs-number">10</span>   <span class="hljs-comment">; the text, then 10 = newline</span>
+    msg_len <span class="hljs-built_in">equ</span> $ - msg               <span class="hljs-comment">; length = here minus start of msg (14)</span>
+
+<span class="hljs-meta">section</span> .text
+    <span class="hljs-meta">global</span> _start                     <span class="hljs-comment">; tell the linker where the program starts</span>
+<span class="hljs-symbol">
+_start:</span>
+    <span class="hljs-comment">; write(1, msg, msg_len)</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-number">1</span>          <span class="hljs-comment">; syscall number 1 = write</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rdi</span>, <span class="hljs-number">1</span>          <span class="hljs-comment">; arg 1: file descriptor 1 = standard output</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rsi</span>, msg        <span class="hljs-comment">; arg 2: address of the text</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rdx</span>, msg_len    <span class="hljs-comment">; arg 3: how many bytes</span>
+    <span class="hljs-keyword">syscall</span>              <span class="hljs-comment">; ask the Linux kernel to do it</span>
+
+    <span class="hljs-comment">; exit(0)</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-number">60</span>         <span class="hljs-comment">; syscall number 60 = exit</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rdi</span>, <span class="hljs-number">0</span>          <span class="hljs-comment">; exit code 0 = success</span>
+    <span class="hljs-keyword">syscall</span></code></pre></div>
+<p>Reading it piece by piece:</p>
+<ul>
+<li><code>section .data</code> holds data that exists when the program starts. <code>db</code> means &quot;define bytes&quot;.</li>
+<li><code>equ $ - msg</code> is a calculation done by the assembler: <code>$</code> means &quot;the current address&quot;, so the difference is the length of the string. No counting by hand.</li>
+<li><code>section .text</code> holds the instructions.</li>
+<li><code>_start</code> is a <strong>label</strong>, a name for an address. The linker looks for <code>_start</code> as the first instruction to run.</li>
+<li><code>mov rax, 1</code> copies the number 1 into <code>rax</code>. Note the order: destination first, then source.</li>
+</ul>
+<p>Build and run it:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">nasm -f elf64 hello.asm -o hello.o    <span class="hljs-comment"># assemble: text -&gt; machine code object file</span>
+ld hello.o -o hello                   <span class="hljs-comment"># link: object file -&gt; runnable program</span>
+./hello</code></pre></div>
+<div class="code-block"><pre><code class="hljs">Hello, world!</code></pre></div>
+<p><code>-f elf64</code> tells NASM to produce <strong>ELF</strong>, the 64-bit file format Linux uses for programs. Check the size with <code>ls -l hello</code>: under 9 KB, and most of that is padding. A C hello world is about 16 KB and also loads the C library when it runs. You just talked to the kernel with nothing in between.</p>
+<p>What happens if you delete the <code>exit</code> syscall? The CPU keeps running whatever bytes come after your code, and the program crashes with a &quot;Segmentation fault&quot;. In assembly nothing stops automatically. You must leave on purpose.</p>
+<h2 id="5-program-2-adding-two-numbers">5. Program 2: adding two numbers<a class="h-anchor" href="#5-program-2-adding-two-numbers" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm"><span class="hljs-comment">; add.asm - add two numbers and return the answer as the exit code</span>
+<span class="hljs-meta">section</span> .text
+    <span class="hljs-meta">global</span> _start
+<span class="hljs-symbol">
+_start:</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-number">30</span>         <span class="hljs-comment">; rax = 30</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rbx</span>, <span class="hljs-number">12</span>         <span class="hljs-comment">; rbx = 12</span>
+    <span class="hljs-keyword">add</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-built_in">rbx</span>        <span class="hljs-comment">; rax = rax + rbx = 42</span>
+
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rdi</span>, <span class="hljs-built_in">rax</span>        <span class="hljs-comment">; exit code = our answer</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-number">60</span>         <span class="hljs-comment">; syscall 60 = exit</span>
+    <span class="hljs-keyword">syscall</span></code></pre></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">nasm -f elf64 add.asm -o add.o &amp;&amp; ld add.o -o add
+./add ; <span class="hljs-built_in">echo</span> $?</code></pre></div>
+<div class="code-block"><pre><code class="hljs">42</code></pre></div>
+<p><code>echo $?</code> prints the exit code of the last program. That&#39;s a sneaky way to see a result without printing, but it only works for numbers 0 to 255.</p>
+<p>Printing a number is harder than you&#39;d think. The terminal shows <strong>characters</strong>, and the character <code>&#39;7&#39;</code> is not the number 7. In ASCII (Lesson 1), <code>&#39;0&#39;</code> is 48, <code>&#39;1&#39;</code> is 49, and so on. So to print a single digit, add 48:</p>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm">    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-number">3</span>
+    <span class="hljs-keyword">add</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-number">4</span>              <span class="hljs-comment">; rax = 7 (a number, not a character)</span>
+    <span class="hljs-keyword">add</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-string">&#x27;0&#x27;</span>            <span class="hljs-comment">; &#x27;0&#x27; is 48 in ASCII, so 7 + 48 = 55 = &#x27;7&#x27;</span>
+    <span class="hljs-keyword">mov</span>  [digit], <span class="hljs-built_in">al</span>         <span class="hljs-comment">; store the low byte of rax into memory</span></code></pre></div>
+<p>The full program is <code>add_print.asm</code> and prints <code>3 + 4 = 7</code>. It stores the digit in a <code>.bss</code> section, which reserves empty memory (<code>resb 2</code> means &quot;reserve 2 bytes&quot;). Printing numbers with more than one digit needs a loop that divides by 10 repeatedly. That is the first exercise at the end.</p>
+<h2 id="6-program-3-a-loop-that-counts">6. Program 3: a loop that counts<a class="h-anchor" href="#6-program-3-a-loop-that-counts" aria-label="Link to this section">#</a></h2>
+<p>Assembly has no <code>for</code> or <code>while</code>. You build loops from three things: a <strong>label</strong>, a <strong>compare</strong>, and a <strong>jump</strong>.</p>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm"><span class="hljs-comment">; count.asm - print 0 to 9, one per line</span>
+<span class="hljs-meta">section</span> .bss
+    buf  <span class="hljs-built_in">resb</span> <span class="hljs-number">2</span>                <span class="hljs-comment">; one digit + newline</span>
+
+<span class="hljs-meta">section</span> .text
+    <span class="hljs-meta">global</span> _start
+<span class="hljs-symbol">
+_start:</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rbx</span>, <span class="hljs-number">0</span>                <span class="hljs-comment">; rbx is our counter i = 0</span>
+<span class="hljs-symbol">.loop:</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-built_in">rbx</span>
+    <span class="hljs-keyword">add</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-string">&#x27;0&#x27;</span>              <span class="hljs-comment">; turn the number into its character</span>
+    <span class="hljs-keyword">mov</span>  [buf], <span class="hljs-built_in">al</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">byte</span> [buf+<span class="hljs-number">1</span>], <span class="hljs-number">10</span>      <span class="hljs-comment">; newline</span>
+
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-number">1</span>                <span class="hljs-comment">; write(1, buf, 2)</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rdi</span>, <span class="hljs-number">1</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rsi</span>, buf
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rdx</span>, <span class="hljs-number">2</span>
+    <span class="hljs-keyword">syscall</span>
+
+    <span class="hljs-keyword">inc</span>  <span class="hljs-built_in">rbx</span>                   <span class="hljs-comment">; i = i + 1</span>
+    <span class="hljs-keyword">cmp</span>  <span class="hljs-built_in">rbx</span>, <span class="hljs-number">10</span>               <span class="hljs-comment">; compare i with 10</span>
+    <span class="hljs-keyword">jl</span>   .loop                 <span class="hljs-comment">; jump back if i &lt; 10</span>
+
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-number">60</span>               <span class="hljs-comment">; exit(0)</span>
+    <span class="hljs-keyword">xor</span>  <span class="hljs-built_in">rdi</span>, <span class="hljs-built_in">rdi</span>              <span class="hljs-comment">; xor a register with itself = 0</span>
+    <span class="hljs-keyword">syscall</span></code></pre></div>
+<p>The same thing in Python:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">10</span>):
+    <span class="hljs-built_in">print</span>(i)</code></pre></div>
+<p>Two details worth noticing:</p>
+<ul>
+<li><strong>Why <code>rbx</code> and not <code>rcx</code>?</strong> The <code>syscall</code> instruction overwrites <code>rcx</code> and <code>r11</code>. If you kept your counter in <code>rcx</code>, it would be destroyed on every print and the loop would never end. This kind of rule is exactly what higher-level languages hide from you.</li>
+<li><code>byte [buf+1]</code> tells NASM to write just 1 byte. Without <code>byte</code>, it wouldn&#39;t know whether you mean 1, 2, 4 or 8 bytes.</li>
+</ul>
+<h2 id="7-program-4-ifelse-with-compare-and-jump">7. Program 4: if/else with compare and jump<a class="h-anchor" href="#7-program-4-ifelse-with-compare-and-jump" aria-label="Link to this section">#</a></h2>
+<p><code>cmp a, b</code> works out <code>a - b</code>, throws the answer away, and keeps only some <strong>flags</strong>: was it zero? was it negative? Then a <strong>conditional jump</strong> reads those flags.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Instruction</th>
+<th>Jumps if</th>
+<th>Python idea</th>
+</tr></thead>
+<tbody><tr><td><code>je</code></td>
+<td>equal</td>
+<td><code>==</code></td>
+</tr>
+<tr><td><code>jne</code></td>
+<td>not equal</td>
+<td><code>!=</code></td>
+</tr>
+<tr><td><code>jg</code></td>
+<td>greater (signed)</td>
+<td><code>&gt;</code></td>
+</tr>
+<tr><td><code>jge</code></td>
+<td>greater or equal</td>
+<td><code>&gt;=</code></td>
+</tr>
+<tr><td><code>jl</code></td>
+<td>less (signed)</td>
+<td><code>&lt;</code></td>
+</tr>
+<tr><td><code>jle</code></td>
+<td>less or equal</td>
+<td><code>&lt;=</code></td>
+</tr>
+<tr><td><code>jmp</code></td>
+<td>always</td>
+<td>(no condition)</td>
+</tr>
+</tbody></table></div>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm"><span class="hljs-comment">; ifelse.asm - compare two numbers and print which is bigger</span>
+<span class="hljs-symbol">_start:</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-number">17</span>               <span class="hljs-comment">; a</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rbx</span>, <span class="hljs-number">25</span>               <span class="hljs-comment">; b</span>
+
+    <span class="hljs-keyword">cmp</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-built_in">rbx</span>              <span class="hljs-comment">; compare a with b (sets the flags)</span>
+    <span class="hljs-keyword">jg</span>   .a_bigger             <span class="hljs-comment">; jump if a &gt; b</span>
+<span class="hljs-symbol">
+.b_bigger:</span>                     <span class="hljs-comment">; the &quot;else&quot; branch</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rsi</span>, msg_b
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rdx</span>, msg_b_len
+    <span class="hljs-keyword">jmp</span>  .print                <span class="hljs-comment">; skip over the &quot;if&quot; branch</span>
+<span class="hljs-symbol">
+.a_bigger:</span>                     <span class="hljs-comment">; the &quot;if&quot; branch</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rsi</span>, msg_a
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rdx</span>, msg_a_len
+<span class="hljs-symbol">
+.print:</span>                        <span class="hljs-comment">; both branches meet here</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-number">1</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rdi</span>, <span class="hljs-number">1</span>
+    <span class="hljs-keyword">syscall</span></code></pre></div>
+<p>It prints <code>b is bigger (or equal)</code>. Change <code>17</code> to <code>40</code>, rebuild, and it prints <code>a is bigger</code>. Notice the shape: the &quot;else&quot; code comes first, falls through to a <code>jmp</code> that skips the &quot;if&quot; code, and both paths meet at <code>.print</code>. Every <code>if</code> you have ever written turns into this pattern.</p>
+<h2 id="8-program-5-calling-a-function">8. Program 5: calling a function<a class="h-anchor" href="#8-program-5-calling-a-function" aria-label="Link to this section">#</a></h2>
+<p>A function in assembly is just a label you jump to with <code>call</code>, and leave with <code>ret</code>.</p>
+<ul>
+<li><code>call print</code> pushes the <strong>return address</strong> (the address of the next instruction) onto the stack, then jumps to <code>print</code>.</li>
+<li><code>ret</code> pops that address off the stack and jumps back to it.</li>
+</ul>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm"><span class="hljs-comment">; print(rsi = address, rdx = length)</span>
+<span class="hljs-symbol">print:</span>
+    <span class="hljs-keyword">push</span> <span class="hljs-built_in">rbp</span>                   <span class="hljs-comment">; save the caller&#x27;s base pointer</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rbp</span>, <span class="hljs-built_in">rsp</span>              <span class="hljs-comment">; set up our own stack frame</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-number">1</span>                <span class="hljs-comment">; write(1, rsi, rdx)</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rdi</span>, <span class="hljs-number">1</span>
+    <span class="hljs-keyword">syscall</span>
+    <span class="hljs-keyword">pop</span>  <span class="hljs-built_in">rbp</span>                   <span class="hljs-comment">; restore the caller&#x27;s base pointer</span>
+    <span class="hljs-keyword">ret</span>                        <span class="hljs-comment">; jump back to the instruction after &quot;call&quot;</span>
+<span class="hljs-symbol">
+_start:</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rsi</span>, line1
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rdx</span>, line1_len
+    <span class="hljs-keyword">call</span> print
+
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rsi</span>, line2
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rdx</span>, line2_len
+    <span class="hljs-keyword">call</span> print</code></pre></div>
+<p>Here is the stack while <code>print</code> is running:</p>
+<div class="code-block"><pre><code class="hljs">higher addresses
+  |  ...              |
+  |  return address   |  &lt;- pushed by &quot;call print&quot;
+  |  caller&#39;s rbp     |  &lt;- pushed by &quot;push rbp&quot;;  rsp and rbp point here
+lower addresses</code></pre></div>
+<p>The <code>push rbp</code> / <code>mov rbp, rsp</code> / <code>pop rbp</code> lines are the function&#39;s <strong>prologue</strong> and <strong>epilogue</strong>. This tiny function doesn&#39;t need them, but compilers add them so every function has a tidy <strong>stack frame</strong> that debuggers can walk back through. A &quot;stack overflow&quot; from endless recursion means this pile of return addresses ran out of room.</p>
+<h2 id="9-calling-assembly-from-c">9. Calling assembly from C<a class="h-anchor" href="#9-calling-assembly-from-c" aria-label="Link to this section">#</a></h2>
+<p>Real projects almost never write whole programs in assembly. Instead they write one small hot function in assembly and call it from C. For that to work, both sides must agree on where arguments go. This agreement is the <strong>calling convention</strong>. Linux on x86-64 uses the <strong>System V ABI</strong>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>What</th>
+<th>Where</th>
+</tr></thead>
+<tbody><tr><td>Arguments 1 to 6 (whole numbers and pointers)</td>
+<td><code>rdi</code>, <code>rsi</code>, <code>rdx</code>, <code>rcx</code>, <code>r8</code>, <code>r9</code></td>
+</tr>
+<tr><td>Return value</td>
+<td><code>rax</code></td>
+</tr>
+<tr><td>Must be kept unchanged for the caller</td>
+<td><code>rbx</code>, <code>rbp</code>, <code>r12</code> to <code>r15</code></td>
+</tr>
+<tr><td>Free to overwrite</td>
+<td><code>rax</code>, <code>rcx</code>, <code>rdx</code>, <code>rsi</code>, <code>rdi</code>, <code>r8</code> to <code>r11</code></td>
+</tr>
+</tbody></table></div>
+<p>So a C function <code>long add_numbers(long a, long b)</code> receives <code>a</code> in <code>rdi</code> and <code>b</code> in <code>rsi</code>, and must leave the answer in <code>rax</code>:</p>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm"><span class="hljs-comment">; add_numbers.asm</span>
+<span class="hljs-meta">section</span> .text
+    <span class="hljs-meta">global</span> add_numbers         <span class="hljs-comment">; make the label visible to C</span>
+<span class="hljs-symbol">
+add_numbers:</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-built_in">rdi</span>        <span class="hljs-comment">; rax = a</span>
+    <span class="hljs-keyword">add</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-built_in">rsi</span>        <span class="hljs-comment">; rax = a + b</span>
+    <span class="hljs-keyword">ret</span>                  <span class="hljs-comment">; C reads the answer from rax</span>
+
+<span class="hljs-meta">section</span> .note<span class="hljs-number">.</span>GNU-stack noalloc noexec nowrite progbits</code></pre></div>
+<p>The last line just tells the linker this code doesn&#39;t need an executable stack. Without it, newer linkers print a warning.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-comment">/* main.c */</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+
+<span class="hljs-type">long</span> <span class="hljs-title function_">add_numbers</span><span class="hljs-params">(<span class="hljs-type">long</span> a, <span class="hljs-type">long</span> b)</span>;   <span class="hljs-comment">/* declared here, defined in assembly */</span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;add_numbers(40, 2) = %ld\n&quot;</span>, add_numbers(<span class="hljs-number">40</span>, <span class="hljs-number">2</span>));
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;add_numbers(-7, 10) = %ld\n&quot;</span>, add_numbers(<span class="hljs-number">-7</span>, <span class="hljs-number">10</span>));
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">nasm -f elf64 add_numbers.asm -o add_numbers.o
+gcc -Wall -Wextra main.c add_numbers.o -o call_from_c
+./call_from_c</code></pre></div>
+<div class="code-block"><pre><code class="hljs">add_numbers(40, 2) = 42
+add_numbers(-7, 10) = 3</code></pre></div>
+<p>This time we link with <code>gcc</code>, not <code>ld</code>, because the C side needs the C library (<code>printf</code>) and its own start-up code, which calls <code>main</code> for you. This is exactly how libraries like OpenBLAS, FFmpeg and the fast matrix kernels inside llama.cpp work: mostly C or C++, with hand-written assembly for the few loops where every nanosecond counts.</p>
+<h2 id="10-looking-inside-with-gdb">10. Looking inside with gdb<a class="h-anchor" href="#10-looking-inside-with-gdb" aria-label="Link to this section">#</a></h2>
+<p>A debugger lets you freeze a program and look at the CPU. Assemble with debug info so gdb can show your source lines (the Makefile in the code folder does this for you):</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">nasm -f elf64 -g -F dwarf add.asm -o add.o &amp;&amp; ld add.o -o add
+gdb ./add</code></pre></div>
+<p>A real session:</p>
+<div class="code-block"><pre><code class="hljs">(gdb) break _start
+Breakpoint 1 at 0x401000: file add.asm, line 9.
+(gdb) run
+Breakpoint 1, _start () at add.asm:9
+9	    mov  rax, 30         ; rax = 30
+(gdb) stepi
+10	    mov  rbx, 12         ; rbx = 12
+(gdb) stepi
+11	    add  rax, rbx        ; rax = rax + rbx = 42
+(gdb) stepi
+13	    mov  rdi, rax        ; exit code = our answer
+(gdb) info registers rax rbx
+rax            0x2a                42
+rbx            0xc                 12</code></pre></div>
+<p><code>0x2a</code> is 42 in hexadecimal (Lesson 1). Useful commands:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Command</th>
+<th>What it does</th>
+</tr></thead>
+<tbody><tr><td><code>break _start</code></td>
+<td>Pause when this label is reached</td>
+</tr>
+<tr><td><code>run</code></td>
+<td>Start the program</td>
+</tr>
+<tr><td><code>stepi</code> (or <code>si</code>)</td>
+<td>Run exactly one instruction</td>
+</tr>
+<tr><td><code>info registers</code></td>
+<td>Show all registers (<code>info registers rax</code> for one)</td>
+</tr>
+<tr><td><code>x/14c &amp;msg</code></td>
+<td>Examine 14 bytes of memory at <code>msg</code>, shown as characters</td>
+</tr>
+<tr><td><code>layout asm</code> then <code>layout regs</code></td>
+<td>Split screen: code above, registers live below</td>
+</tr>
+<tr><td><code>continue</code></td>
+<td>Run until the next breakpoint or the end</td>
+</tr>
+<tr><td><code>quit</code></td>
+<td>Leave gdb</td>
+</tr>
+</tbody></table></div>
+<p>Try <code>x/14c &amp;msg</code> on <code>hello</code>. You&#39;ll see <code>72 &#39;H&#39; 101 &#39;e&#39; 108 &#39;l&#39; ...</code> ending with <code>10 &#39;\n&#39;</code>: your string, byte by byte, exactly as Lesson 1 said text is stored.</p>
+<h2 id="11-what-does-c-turn-into">11. What does C turn into?<a class="h-anchor" href="#11-what-does-c-turn-into" aria-label="Link to this section">#</a></h2>
+<p>Now flip it around. Write C, and ask the compiler to show you its assembly.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-comment">/* square.c */</span>
+<span class="hljs-type">int</span> <span class="hljs-title function_">square</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> {
+    <span class="hljs-keyword">return</span> x * x;
+}</code></pre></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">gcc -O0 -S -masm=intel square.c -o square.s     <span class="hljs-comment"># -S: stop after making assembly</span></code></pre></div>
+<p>The <code>square</code> function in <code>square.s</code> (cleaned up a little):</p>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm"><span class="hljs-symbol">square:</span>
+    <span class="hljs-keyword">push</span>    <span class="hljs-built_in">rbp</span>
+    <span class="hljs-keyword">mov</span>     <span class="hljs-built_in">rbp</span>, <span class="hljs-built_in">rsp</span>
+    <span class="hljs-keyword">mov</span>     <span class="hljs-built_in">DWORD</span> <span class="hljs-built_in">PTR</span> -<span class="hljs-number">4</span>[<span class="hljs-built_in">rbp</span>], <span class="hljs-built_in">edi</span>    <span class="hljs-comment">; store x on the stack</span>
+    <span class="hljs-keyword">mov</span>     <span class="hljs-built_in">eax</span>, <span class="hljs-built_in">DWORD</span> <span class="hljs-built_in">PTR</span> -<span class="hljs-number">4</span>[<span class="hljs-built_in">rbp</span>]    <span class="hljs-comment">; load it back into eax</span>
+    <span class="hljs-keyword">imul</span>    <span class="hljs-built_in">eax</span>, <span class="hljs-built_in">eax</span>                  <span class="hljs-comment">; eax = x * x</span>
+    <span class="hljs-keyword">pop</span>     <span class="hljs-built_in">rbp</span>
+    <span class="hljs-keyword">ret</span></code></pre></div>
+<p>You can read this now. <code>x</code> arrives in <code>edi</code> (the 32-bit part of <code>rdi</code>, because <code>int</code> is 32 bits), the answer leaves in <code>eax</code>, and there is the same prologue and epilogue you wrote by hand. <code>-masm=intel</code> asks for the same Intel style as NASM; without it gcc uses the older AT&amp;T style, where the order of operands is reversed.</p>
+<p>Now turn on optimisation with <code>-O2</code>:</p>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm"><span class="hljs-symbol">square:</span>
+    <span class="hljs-keyword">imul</span>    <span class="hljs-built_in">edi</span>, <span class="hljs-built_in">edi</span>
+    <span class="hljs-keyword">mov</span>     <span class="hljs-built_in">eax</span>, <span class="hljs-built_in">edi</span>
+    <span class="hljs-keyword">ret</span></code></pre></div>
+<p>Three instructions. Even better, in <code>main</code> the compiler noticed that <code>square(1) + square(2) + square(3)</code> is always 14, so the loop disappears and the program just prints the number 14. This is why people stopped writing assembly by hand: the compiler is very good at it.</p>
+<p>To see the actual bytes in a finished program, <strong>disassemble</strong> it:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">gcc square.c -o square
+objdump -d -M intel square</code></pre></div>
+<div class="code-block"><pre><code class="hljs">0000000000001149 &lt;square&gt;:
+    1149:   f3 0f 1e fa      endbr64
+    114d:   55               push   rbp
+    114e:   48 89 e5         mov    rbp,rsp
+    1151:   89 7d fc         mov    DWORD PTR [rbp-0x4],edi
+    1154:   8b 45 fc         mov    eax,DWORD PTR [rbp-0x4]
+    1157:   0f af c0         imul   eax,eax
+    115a:   5d               pop    rbp
+    115b:   c3               ret</code></pre></div>
+<p>The middle column is the real machine code, in hex: <code>55</code> is <code>push rbp</code>, <code>c3</code> is <code>ret</code>. This is the exact view security researchers and malware analysts use when they reverse-engineer a program without its source. (<code>endbr64</code> is a security marker that newer Intel chips use to block some attacks. You can ignore it.)</p>
+<h2 id="12-assembly-ideas-mapped-to-c-and-python">12. Assembly ideas mapped to C and Python<a class="h-anchor" href="#12-assembly-ideas-mapped-to-c-and-python" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Assembly idea</th>
+<th>C</th>
+<th>Python</th>
+</tr></thead>
+<tbody><tr><td>Register (<code>rax</code>)</td>
+<td>a local variable the compiler keeps in a register</td>
+<td>a local variable</td>
+</tr>
+<tr><td>Memory label (<code>msg db ...</code>)</td>
+<td>a global variable or string literal</td>
+<td>a module-level variable</td>
+</tr>
+<tr><td><code>[address]</code></td>
+<td><code>*pointer</code></td>
+<td>(hidden from you)</td>
+</tr>
+<tr><td>Label + <code>cmp</code> + <code>jl</code> back</td>
+<td><code>for</code> / <code>while</code> loop</td>
+<td><code>for i in range(...)</code></td>
+</tr>
+<tr><td><code>cmp</code> + <code>jg</code> + <code>jmp</code></td>
+<td><code>if (a &gt; b) {...} else {...}</code></td>
+<td><code>if a &gt; b: ... else: ...</code></td>
+</tr>
+<tr><td><code>call</code> / <code>ret</code></td>
+<td>calling a function / <code>return</code></td>
+<td>calling a function / <code>return</code></td>
+</tr>
+<tr><td><code>push</code> / <code>pop</code>, stack frame</td>
+<td>local variables and the call stack</td>
+<td>the frames in a traceback</td>
+</tr>
+<tr><td><code>rdi</code>, <code>rsi</code> ... <code>rax</code></td>
+<td>function arguments and return value</td>
+<td>function arguments and return value</td>
+</tr>
+<tr><td><code>syscall</code></td>
+<td><code>write()</code>, <code>exit()</code> from the C library</td>
+<td><code>print()</code>, <code>sys.exit()</code> (which call C, which does the syscall)</td>
+</tr>
+<tr><td><code>section .bss</code> / <code>resb</code></td>
+<td><code>char buf[2];</code></td>
+<td><code>bytearray(2)</code></td>
+</tr>
+<tr><td>Hand-written <code>.asm</code> function</td>
+<td><code>extern</code> function called from C</td>
+<td>a C extension module (Lesson 6, pybind11)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>Everything in this lesson is in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/04-assembly" class="ext code-link" rel="noopener"><code>code/04-assembly/</code></a>, with a README listing the exact commands and expected output for each file. Run <code>make</code> there to build all of it, or build each one by hand the first time so the steps stick:</p>
+<ol>
+<li><code>hello.asm</code>, then <code>add.asm</code> and <code>add_print.asm</code></li>
+<li><code>count.asm</code> and <code>ifelse.asm</code></li>
+<li><code>func.asm</code></li>
+<li><code>add_numbers.asm</code> with <code>main.c</code></li>
+<li><code>square.c</code> with <code>make asm-listing</code> and <code>objdump -d -M intel square</code></li>
+</ol>
+<p>Open each one in gdb at least once and <code>stepi</code> through it while watching the registers.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Register</strong>: a tiny, very fast storage slot inside the CPU (<code>rax</code>, <code>rdi</code>, <code>rsp</code> ...)</li>
+<li><strong>Address / <code>[ ]</code></strong>: a byte&#39;s number in memory / &quot;the value stored at this address&quot;</li>
+<li><strong>Stack, <code>push</code>, <code>pop</code>, <code>rsp</code></strong>: last-in-first-out memory for function calls, and the register pointing at its top</li>
+<li><strong>System call (syscall)</strong>: a request from a program to the operating system kernel</li>
+<li><strong>Assembler (NASM)</strong> and <strong>linker (<code>ld</code>)</strong>: text to object file, object files to program</li>
+<li><strong>ELF</strong>: the file format of Linux programs and object files</li>
+<li><strong>Label</strong>: a name for an address, used for jumps and data</li>
+<li><strong>Flags / conditional jump</strong>: results of <code>cmp</code>, read by <code>je</code>, <code>jg</code>, <code>jl</code> and friends</li>
+<li><strong>Calling convention (System V ABI)</strong>: the agreed rules for where arguments and return values go</li>
+<li><strong>Stack frame / prologue / epilogue</strong>: a function&#39;s own area of the stack, and the code that sets it up and tears it down</li>
+<li><strong>Debugger (gdb)</strong>, <strong>disassembler (<code>objdump -d</code>)</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Which registers hold the syscall number and the first three arguments for a Linux syscall on x86-64?</li>
+<li>In <code>count.asm</code>, why is the counter kept in <code>rbx</code> and not <code>rcx</code>?</li>
+<li>What exactly do <code>call</code> and <code>ret</code> do with the stack?</li>
+<li>Why did <code>gcc -O2</code> make the <code>square</code> function shorter, and what happened to the loop in <code>main</code>?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Print a two-digit number.</strong> Change <code>add_print.asm</code> to add 30 and 12 and print <code>42</code>. Hint: <code>div</code> divides <code>rdx:rax</code> by a register, leaving the quotient in <code>rax</code> and the remainder in <code>rdx</code>. Divide by 10 to get each digit.</li>
+<li><strong>Sum 1 to 100.</strong> Write a loop that adds 1 to 100 into <code>rax</code>, and return the answer as the exit code with <code>% 256</code> in mind (5050 mod 256 = 186, so <code>echo $?</code> should print 186). Check it with gdb.</li>
+<li><strong>Max of three in C and assembly.</strong> Write <code>long max3(long a, long b, long c)</code> in assembly using <code>cmp</code> and jumps, call it from C, then write the same function in C and compare your version with <code>gcc -O2 -S -masm=intel</code>. Look for the <code>cmov</code> instruction: a &quot;conditional move&quot; that avoids jumping at all.</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M3.html">Lesson 3</a> · <strong>Next:</strong> <a href="../books/M5.html">Lesson 5: C from scratch: the language under everything</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M4" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M7.html" rel="prev" data-book="M7"><small>← Previous on the Start-here path</small><strong>M7: High-level languages, compilers and interpreters</strong></a><a class="pn pn-next part-M" href="../books/M5.html" rel="next" data-book="M5"><small>Next → on the Start-here path</small><strong>M5: C from scratch: the language under everything</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

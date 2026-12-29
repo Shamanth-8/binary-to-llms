@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M14: Teaching machines to learn: classic AI and machine learning · Binary to LLMs</title>
+<meta name="description" content="Teaching machines to learn: classic AI and machine learning. The difference between AI, machine learning and deep learning; Rule-based AI vs learning from data, and why the second won; The &quot;AI winters&quot; and what caused them; The main types of machine learning, with plain examples; The core workflow…">
+<meta property="og:title" content="M14: Teaching machines to learn: classic AI and machine learning · Binary to LLMs">
+<meta property="og:description" content="Teaching machines to learn: classic AI and machine learning. The difference between AI, machine learning and deep learning; Rule-based AI vs learning from data, and why the second won; The &quot;AI winters&quot; and what caused them; The main types of machine learning, with plain examples; The core workflow…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M14" data-next="books/M15.html" data-prev="books/M13.html" data-up="floors/1951.html" data-down="floors/1949.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-three-words-that-get-mixed-up">1. Three words that get mixed up</a></li><li class="toc-2"><a href="#2-the-early-dream-1950s1960s">2. The early dream (1950s–1960s)</a></li><li class="toc-2"><a href="#3-two-approaches-rules-vs-learning">3. Two approaches: rules vs learning</a></li><li class="toc-3"><a href="#symbolic-ai-rules">Symbolic AI (rules)</a></li><li class="toc-3"><a href="#machine-learning-data">Machine learning (data)</a></li><li class="toc-2"><a href="#4-the-ai-winters">4. The AI winters</a></li><li class="toc-2"><a href="#5-the-quiet-comeback-statistical-ml-1990s2000s">5. The quiet comeback: statistical ML (1990s–2000s)</a></li><li class="toc-2"><a href="#6-the-three-main-types-of-machine-learning">6. The three main types of machine learning</a></li><li class="toc-3"><a href="#supervised-learning-learn-from-labelled-examples">Supervised learning: learn from labelled examples</a></li><li class="toc-3"><a href="#unsupervised-learning-find-structure-without-answers">Unsupervised learning: find structure without answers</a></li><li class="toc-3"><a href="#reinforcement-learning-rl-learn-by-trial-and-reward">Reinforcement learning (RL): learn by trial and reward</a></li><li class="toc-2"><a href="#7-classic-algorithms-in-one-line-each">7. Classic algorithms in one line each</a></li><li class="toc-2"><a href="#8-the-ml-workflow">8. The ML workflow</a></li><li class="toc-2"><a href="#9-vocabulary-youll-use-daily">9. Vocabulary you&#39;ll use daily</a></li><li class="toc-2"><a href="#10-the-limit-of-classic-ml">10. The limit of classic ML</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M14">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1950.html">Floor 1950</a></li><li><span aria-current="page">M14: Teaching machines to learn: classic AI and machine learning</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · AI up to 2022</p>
+  <h1><span class="book-head-id">M14</span> Teaching machines to learn: classic AI and machine learning</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 1950 to about 2011 · <strong>Time to read:</strong> about 35 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M14" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/14-classic-ai-and-machine-learning.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>The difference between AI, machine learning and deep learning</li><li>Rule-based AI vs learning from data, and why the second won</li><li>The &quot;AI winters&quot; and what caused them</li><li>The main types of machine learning, with plain examples</li><li>The core workflow and vocabulary every ML job uses</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1950.html"><span class="chip-id">1950</span><span class="chip-title">Floor 1950</span></a><a class="chip chip-floor" href="../floors/1956.html"><span class="chip-id">1956</span><span class="chip-title">Floor 1956</span></a><a class="chip chip-floor" href="../floors/1958.html"><span class="chip-id">1958</span><span class="chip-title">Floor 1958</span></a><a class="chip chip-floor" href="../floors/1966.html"><span class="chip-id">1966</span><span class="chip-title">Floor 1966</span></a><a class="chip chip-floor" href="../floors/1997.html"><span class="chip-id">1997</span><span class="chip-title">Floor 1997</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-three-words-that-get-mixed-up">1. Three words that get mixed up<a class="h-anchor" href="#1-three-words-that-get-mixed-up" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><pre><code class="hljs">Artificial Intelligence (AI)        — any technique that makes machines act &quot;smart&quot;
+ └─ Machine Learning (ML)           — systems that learn patterns from data
+     └─ Deep Learning (DL)          — ML with many-layered neural networks
+         └─ Large Language Models   — deep learning models trained on huge text data</code></pre></div>
+<p>Everything in this guide from here on lives inside that nesting.</p>
+<h2 id="2-the-early-dream-1950s1960s">2. The early dream (1950s–1960s)<a class="h-anchor" href="#2-the-early-dream-1950s1960s" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1950</td>
+<td>Alan Turing&#39;s paper &quot;Computing Machinery and Intelligence&quot; asks &quot;Can machines think?&quot; and proposes the imitation game (the <strong>Turing test</strong>)</td>
+</tr>
+<tr><td>1956</td>
+<td>The <strong>Dartmouth workshop</strong> (John McCarthy, Marvin Minsky, Claude Shannon, Nathaniel Rochester). The proposal, written in 1955, coined the term &quot;artificial intelligence&quot;</td>
+</tr>
+<tr><td>1958</td>
+<td>Frank Rosenblatt&#39;s <strong>perceptron</strong>: a simple artificial neuron that could learn from examples</td>
+</tr>
+<tr><td>1959</td>
+<td>Arthur Samuel, who built a checkers program that improved by playing, popularises the term <strong>&quot;machine learning&quot;</strong></td>
+</tr>
+<tr><td>1966</td>
+<td><strong>ELIZA</strong> (Joseph Weizenbaum), a chatbot that mimicked a therapist with simple pattern matching. People got emotionally attached even though it understood nothing</td>
+</tr>
+</tbody></table></div>
+<p>Early researchers were wildly optimistic, predicting human-level AI within a generation.</p>
+<h2 id="3-two-approaches-rules-vs-learning">3. Two approaches: rules vs learning<a class="h-anchor" href="#3-two-approaches-rules-vs-learning" aria-label="Link to this section">#</a></h2>
+<h3 id="symbolic-ai-rules">Symbolic AI (rules)<a class="h-anchor" href="#symbolic-ai-rules" aria-label="Link to this section">#</a></h3>
+<p>Write down knowledge as explicit rules:</p>
+<div class="code-block"><pre><code class="hljs">IF temperature &gt; 38 AND has_cough THEN suggest &quot;possible flu&quot;</code></pre></div>
+<p>This led to <strong>expert systems</strong> in the 1970s–80s, which encoded specialists&#39; knowledge into thousands of rules (for example MYCIN for diagnosing blood infections, XCON for configuring computer orders). LISP and Prolog were the favourite languages.</p>
+<p><strong>Problem:</strong> the real world has too many exceptions. You can&#39;t write rules for recognising a cat in a photo, or understanding sarcasm. Rule systems were brittle and expensive to maintain.</p>
+<h3 id="machine-learning-data">Machine learning (data)<a class="h-anchor" href="#machine-learning-data" aria-label="Link to this section">#</a></h3>
+<p>Instead of writing rules, show the computer many <strong>examples</strong> and let it <strong>find the pattern</strong> itself.</p>
+<div class="code-block"><pre><code class="hljs">Traditional programming:   rules + data  → answers
+Machine learning:          data + answers → rules (a &quot;model&quot;)</code></pre></div>
+<p>Want spam detection? Don&#39;t write rules about spammy words; give the system 100,000 emails labelled &quot;spam&quot; or &quot;not spam&quot; and let it learn which features matter.</p>
+<h2 id="4-the-ai-winters">4. The AI winters<a class="h-anchor" href="#4-the-ai-winters" aria-label="Link to this section">#</a></h2>
+<p>Hype ran ahead of results twice, and funding collapsed:</p>
+<ul>
+<li><strong>First winter (roughly 1974–1980).</strong> Early systems couldn&#39;t handle real-world problems. In 1969 Minsky and Papert&#39;s book <em>Perceptrons</em> showed a single-layer perceptron can&#39;t learn even simple functions like XOR, which cooled interest in neural networks. The UK&#39;s 1973 Lighthill Report criticised AI&#39;s progress; governments cut funding.</li>
+<li><strong>Second winter (roughly 1987–1993).</strong> Expert systems proved costly and brittle; the specialised LISP-machine market collapsed.</li>
+</ul>
+<p>Lesson for today: real progress was happening underneath, but promises outran what the hardware and data of the time could deliver.</p>
+<h2 id="5-the-quiet-comeback-statistical-ml-1990s2000s">5. The quiet comeback: statistical ML (1990s–2000s)<a class="h-anchor" href="#5-the-quiet-comeback-statistical-ml-1990s2000s" aria-label="Link to this section">#</a></h2>
+<p>As computers got faster and digital data grew, researchers focused on <strong>statistics</strong>: practical methods with solid maths. Key milestones:</p>
+<ul>
+<li><strong>1986</strong>: Rumelhart, Hinton and Williams popularise <strong>backpropagation</strong>, an efficient way to train multi-layer neural networks (it solved the XOR problem). More in Lesson 15.</li>
+<li><strong>1990s</strong>: <strong>Support Vector Machines</strong> (SVMs), decision trees, and Bayesian methods become workhorses.</li>
+<li><strong>1997</strong>: IBM&#39;s <strong>Deep Blue</strong> beats world chess champion Garry Kasparov, mostly through brute-force search and handcrafted evaluation rather than learning.</li>
+<li><strong>2001</strong>: Leo Breiman&#39;s <strong>random forests</strong>.</li>
+<li><strong>2000s</strong>: ML quietly powers spam filters, search ranking, product recommendations (Amazon), credit scoring and fraud detection.</li>
+<li><strong>2006–2010</strong>: the Netflix Prize (a $1M competition to improve movie recommendations) popularises ML competitions; <strong>Kaggle</strong> launches in 2010.</li>
+<li><strong>2011</strong>: IBM <strong>Watson</strong> wins the quiz show <em>Jeopardy!</em>.</li>
+</ul>
+<p>The Python data stack arrives in this period: <strong>NumPy</strong> (2006), <strong>pandas</strong> (started 2008), <strong>matplotlib</strong> (2003), <strong>scikit-learn</strong> (begun 2007, first public release 2010), IPython notebooks (2011, later <strong>Jupyter</strong>, 2014).</p>
+<h2 id="6-the-three-main-types-of-machine-learning">6. The three main types of machine learning<a class="h-anchor" href="#6-the-three-main-types-of-machine-learning" aria-label="Link to this section">#</a></h2>
+<h3 id="supervised-learning-learn-from-labelled-examples">Supervised learning: learn from labelled examples<a class="h-anchor" href="#supervised-learning-learn-from-labelled-examples" aria-label="Link to this section">#</a></h3>
+<p>You have inputs and the correct answers.</p>
+<ul>
+<li><strong>Classification</strong>: predict a category. <em>Is this email spam? Will this customer churn? Is this tumour malignant?</em></li>
+<li><strong>Regression</strong>: predict a number. <em>What price will this flat sell for? How many minutes until delivery?</em></li>
+</ul>
+<h3 id="unsupervised-learning-find-structure-without-answers">Unsupervised learning: find structure without answers<a class="h-anchor" href="#unsupervised-learning-find-structure-without-answers" aria-label="Link to this section">#</a></h3>
+<p>You have inputs but no labels.</p>
+<ul>
+<li><strong>Clustering</strong>: group similar things. <em>Segment customers into types.</em> (k-means)</li>
+<li><strong>Dimensionality reduction</strong>: compress many features into a few. (PCA)</li>
+<li><strong>Anomaly detection</strong>: find unusual items. <em>Flag strange transactions.</em></li>
+</ul>
+<h3 id="reinforcement-learning-rl-learn-by-trial-and-reward">Reinforcement learning (RL): learn by trial and reward<a class="h-anchor" href="#reinforcement-learning-rl-learn-by-trial-and-reward" aria-label="Link to this section">#</a></h3>
+<p>An <strong>agent</strong> takes actions in an <strong>environment</strong> and gets <strong>rewards</strong>. Over many tries it learns a strategy. Used for games (AlphaGo, 2016), robotics, and later for tuning LLMs (RLHF, Lesson 18).</p>
+<p>(There&#39;s also <strong>semi-supervised</strong> and <strong>self-supervised</strong> learning. Self-supervised learning, where the data supplies its own labels, like &quot;predict the next word&quot;, is the secret behind LLMs.)</p>
+<h2 id="7-classic-algorithms-in-one-line-each">7. Classic algorithms in one line each<a class="h-anchor" href="#7-classic-algorithms-in-one-line-each" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Algorithm</th>
+<th>Idea</th>
+</tr></thead>
+<tbody><tr><td><strong>Linear regression</strong></td>
+<td>Fit a straight line (or plane) through the data</td>
+</tr>
+<tr><td><strong>Logistic regression</strong></td>
+<td>Like linear regression, but squashes output into a probability for yes/no</td>
+</tr>
+<tr><td><strong>k-Nearest Neighbours</strong></td>
+<td>Predict by looking at the most similar past examples</td>
+</tr>
+<tr><td><strong>Decision tree</strong></td>
+<td>A flowchart of yes/no questions learned from data</td>
+</tr>
+<tr><td><strong>Random forest</strong></td>
+<td>Many decision trees vote; more accurate and robust</td>
+</tr>
+<tr><td><strong>Gradient boosting</strong> (XGBoost 2014, LightGBM 2016)</td>
+<td>Trees built one after another, each fixing the last one&#39;s mistakes. Still often the best choice for tabular (spreadsheet-like) data</td>
+</tr>
+<tr><td><strong>SVM</strong></td>
+<td>Find the boundary that separates classes with the widest margin</td>
+</tr>
+<tr><td><strong>Naive Bayes</strong></td>
+<td>Probability-based; fast and good for text like spam</td>
+</tr>
+<tr><td><strong>k-means</strong></td>
+<td>Group points into k clusters around centres</td>
+</tr>
+<tr><td><strong>PCA</strong></td>
+<td>Find the directions with most variation to compress data</td>
+</tr>
+</tbody></table></div>
+<h2 id="8-the-ml-workflow">8. The ML workflow<a class="h-anchor" href="#8-the-ml-workflow" aria-label="Link to this section">#</a></h2>
+<p>Almost every ML project, from a college project to a bank&#39;s fraud model, follows this loop:</p>
+<ol>
+<li><strong>Define the problem.</strong> What exactly are we predicting, and how will it be used?</li>
+<li><strong>Collect data.</strong></li>
+<li><strong>Clean and explore</strong> (EDA): missing values, outliers, plots. Often most of the work.</li>
+<li><strong>Feature engineering</strong>: turn raw data into useful inputs (e.g. &quot;days since last purchase&quot;).</li>
+<li><strong>Split data</strong>: <strong>training set</strong> (to learn), <strong>validation set</strong> (to tune), <strong>test set</strong> (final honest check).</li>
+<li><strong>Train</strong> a model.</li>
+<li><strong>Evaluate</strong> with suitable metrics.</li>
+<li><strong>Tune</strong> and repeat.</li>
+<li><strong>Deploy</strong> (an API, a batch job) and <strong>monitor</strong> (data changes over time, called <strong>drift</strong>).</li>
+</ol>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> sklearn.datasets <span class="hljs-keyword">import</span> load_breast_cancer
+<span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> train_test_split
+<span class="hljs-keyword">from</span> sklearn.ensemble <span class="hljs-keyword">import</span> RandomForestClassifier
+<span class="hljs-keyword">from</span> sklearn.metrics <span class="hljs-keyword">import</span> accuracy_score
+
+X, y = load_breast_cancer(return_X_y=<span class="hljs-literal">True</span>)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=<span class="hljs-number">0.2</span>, random_state=<span class="hljs-number">42</span>)
+
+model = RandomForestClassifier(n_estimators=<span class="hljs-number">200</span>, random_state=<span class="hljs-number">42</span>)
+model.fit(X_train, y_train)
+<span class="hljs-built_in">print</span>(accuracy_score(y_test, model.predict(X_test)))   <span class="hljs-comment"># typically around 0.95+</span></code></pre></div>
+<h2 id="9-vocabulary-youll-use-daily">9. Vocabulary you&#39;ll use daily<a class="h-anchor" href="#9-vocabulary-youll-use-daily" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Features</strong> (inputs, X) and <strong>label/target</strong> (output, y)</li>
+<li><strong>Model</strong>: the learned function; <strong>parameters</strong>: numbers it learns; <strong>hyperparameters</strong>: settings you choose (number of trees, learning rate)</li>
+<li><strong>Loss function</strong>: how wrong the model is; training tries to make it small</li>
+<li><strong>Overfitting</strong>: memorising training data, failing on new data (like memorising past exam answers). <strong>Underfitting</strong>: too simple to capture the pattern</li>
+<li><strong>Bias–variance trade-off</strong>: too simple (high bias) vs too sensitive (high variance)</li>
+<li><strong>Regularisation</strong>: penalising complexity to reduce overfitting</li>
+<li><strong>Cross-validation</strong>: rotating which part of the data is used for validation for a more reliable score</li>
+<li><strong>Metrics</strong>:<ul>
+<li><strong>Accuracy</strong>: share of correct predictions (misleading when classes are imbalanced: if 99% of transactions are normal, predicting &quot;normal&quot; always gives 99% accuracy and catches no fraud)</li>
+<li><strong>Precision</strong>: of the items flagged, how many were right</li>
+<li><strong>Recall</strong>: of the real positives, how many were caught</li>
+<li><strong>F1</strong>: balance of precision and recall</li>
+<li><strong>ROC-AUC</strong>: how well the model ranks positives above negatives</li>
+<li><strong>RMSE / MAE</strong>: typical error size for regression</li>
+</ul>
+</li>
+</ul>
+<h2 id="10-the-limit-of-classic-ml">10. The limit of classic ML<a class="h-anchor" href="#10-the-limit-of-classic-ml" aria-label="Link to this section">#</a></h2>
+<p>Classic ML works brilliantly on <strong>structured data</strong> (tables). But for images, audio and language, humans had to hand-design features (edges in images, word counts in text), and progress was slow. The breakthrough that removed that bottleneck, by letting models learn their own features, is deep learning.</p>
+<hr>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>What&#39;s the difference between traditional programming and machine learning, in one line each?</li>
+<li>Give one example each of classification, regression and clustering.</li>
+<li>Why can 99% accuracy be a terrible score?</li>
+<li>What caused the AI winters?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M13.html">Lesson 13</a> · <strong>Next:</strong> <a href="../books/M15.html">Lesson 15: Deep learning: neural networks wake up</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M14" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M13.html" rel="prev" data-book="M13"><small>← Previous on the Start-here path</small><strong>M13: How modern software is built and run</strong></a><a class="pn pn-next part-M" href="../books/M15.html" rel="next" data-book="M15"><small>Next → on the Start-here path</small><strong>M15: Deep learning: neural networks wake up</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

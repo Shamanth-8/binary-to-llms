@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C1: Discrete maths and logic for programmers · Binary to LLMs</title>
+<meta name="description" content="Discrete maths and logic for programmers. Why &quot;discrete&quot; maths (whole things you can count) is the maths of computers; Sets, and how Python&#39;s set type is the same idea; Logic: AND, OR, NOT, implication, truth tables and De Morgan&#39;s laws; How to read and write a proof, including proof by induction…">
+<meta property="og:title" content="C1: Discrete maths and logic for programmers · Binary to LLMs">
+<meta property="og:description" content="Discrete maths and logic for programmers. Why &quot;discrete&quot; maths (whole things you can count) is the maths of computers; Sets, and how Python&#39;s set type is the same idea; Logic: AND, OR, NOT, implication, truth tables and De Morgan&#39;s laws; How to read and write a proof, including proof by induction…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-C" data-book="C1" data-next="books/C2.html" data-up="floors/1936.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-sets">2. Sets</a></li><li class="toc-2"><a href="#3-logic-and-truth-tables">3. Logic and truth tables</a></li><li class="toc-2"><a href="#4-proofs-how-you-know-not-just-believe">4. Proofs: how you know, not just believe</a></li><li class="toc-3"><a href="#direct-proof">Direct proof</a></li><li class="toc-3"><a href="#proof-by-contradiction">Proof by contradiction</a></li><li class="toc-3"><a href="#proof-by-induction">Proof by induction</a></li><li class="toc-3"><a href="#pigeonhole-principle">Pigeonhole principle</a></li><li class="toc-2"><a href="#5-functions-and-relations">5. Functions and relations</a></li><li class="toc-2"><a href="#6-counting-and-combinatorics">6. Counting and combinatorics</a></li><li class="toc-2"><a href="#7-modular-arithmetic">7. Modular arithmetic</a></li><li class="toc-2"><a href="#8-graph-basics">8. Graph basics</a></li><li class="toc-2"><a href="#9-big-o-notation-a-first-look">9. Big-O notation, a first look</a></li><li class="toc-2"><a href="#10-how-ai-is-changing-it">10. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-C" data-book-page="C1">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/basement.html">Basement</a></li><li><span aria-current="page">C1: Discrete maths and logic for programmers</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-C">C</span> CS core · CS core (the university syllabus, explained)</p>
+  <h1><span class="book-head-id">C1</span> Discrete maths and logic for programmers</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who can write a Python loop and wants the maths that sits under every data structure, algorithm, database query and crypto library · <strong>Before this:</strong> <a href="../books/M1.html">Lesson 1: Binary</a>, <a href="../books/M5.html">Lesson 5: C from scratch</a>, <a href="../books/M12.html">Lesson 12: Choosing a language</a> · <strong>Time to read:</strong> about 50 minutes, plus an evening of running the code</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="C1" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/cs-core/C01-discrete-math-and-logic.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Why &quot;discrete&quot; maths (whole things you can count) is the maths of computers</li><li>Sets, and how Python&#39;s <code>set</code> type is the same idea</li><li>Logic: AND, OR, NOT, implication, truth tables and De Morgan&#39;s laws</li><li>How to read and write a proof, including proof by induction and by contradiction</li><li>Functions and relations, and why &quot;one-to-one&quot; matters for hashing and databases</li><li>Counting: the product rule, permutations, combinations and Pascal&#39;s triangle</li><li>Modular arithmetic, GCD, fast powers and a toy version of RSA encryption</li><li>Graph basics: vertices, edges, degrees and Euler&#39;s bridges puzzle</li><li>Big-O notation: a first, gentle look (CS Core 3 goes further)</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M1.html" data-book="M1" title="Binary, the language of on and off"><span class="chip-id">M1</span><span class="chip-title">Binary, the language of on and off</span></a><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a><a class="chip part-M" href="../books/M12.html" data-book="M12" title="Choosing a language: why Python here, Java there"><span class="chip-id">M12</span><span class="chip-title">Choosing a language: why Python here, Java there</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/basement.html"><span class="chip-id">B</span><span class="chip-title">Basement</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C01-math"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/cs-core/C01-math</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>School maths is mostly <strong>continuous</strong>: smooth curves, real numbers, calculus. Computers are <strong>discrete</strong>: a bit is 0 or 1, memory has address 4096 or 4097 and nothing in between, a loop runs 10 times or 11 times. Discrete maths is the study of things you can count one by one.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>When</th>
+<th>Who</th>
+<th>What it gave programmers</th>
+</tr></thead>
+<tbody><tr><td>About 300 BCE</td>
+<td>Euclid</td>
+<td>The GCD algorithm, still used in every crypto library</td>
+</tr>
+<tr><td>Ancient India</td>
+<td>Pingala and later commentators</td>
+<td>Counting patterns of poetry meters, including the triangle we now call Pascal&#39;s</td>
+</tr>
+<tr><td>1736</td>
+<td>Leonhard Euler</td>
+<td>The Koenigsberg bridges puzzle, the start of graph theory</td>
+</tr>
+<tr><td>1854</td>
+<td>George Boole</td>
+<td>Algebra of True and False (Boolean algebra)</td>
+</tr>
+<tr><td>1870s</td>
+<td>Georg Cantor</td>
+<td>Set theory</td>
+</tr>
+<tr><td>1894</td>
+<td>Paul Bachmann, then Edmund Landau</td>
+<td>The big O notation, first used in number theory</td>
+</tr>
+<tr><td>1937</td>
+<td>Claude Shannon</td>
+<td>Showed that Boolean algebra describes switching circuits (Lesson 2)</td>
+</tr>
+<tr><td>1976</td>
+<td>Donald Knuth</td>
+<td>Fixed the meaning of O, Omega and Theta for computer science</td>
+</tr>
+<tr><td>1977</td>
+<td>Rivest, Shamir, Adleman</td>
+<td>RSA, public-key crypto built on modular arithmetic</td>
+</tr>
+</tbody></table></div>
+<p>The short version: logic became circuits, counting became complexity analysis, number theory became encryption, and graphs became networks, maps and social feeds.</p>
+<h2 id="2-sets">2. Sets<a class="h-anchor" href="#2-sets" aria-label="Link to this section">#</a></h2>
+<p>A <strong>set</strong> is a collection of distinct things with no order. <code>{1, 2, 3}</code> and <code>{3, 1, 2}</code> are the same set, and <code>{1, 1, 2}</code> is just <code>{1, 2}</code>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Symbol</th>
+<th>Name</th>
+<th>Meaning</th>
+<th>Python</th>
+</tr></thead>
+<tbody><tr><td>x ∈ A</td>
+<td>member</td>
+<td>x is in A</td>
+<td><code>x in A</code></td>
+</tr>
+<tr><td>A ∪ B</td>
+<td>union</td>
+<td>in A or B or both</td>
+<td><code>A | B</code></td>
+</tr>
+<tr><td>A ∩ B</td>
+<td>intersection</td>
+<td>in both</td>
+<td><code>A &amp; B</code></td>
+</tr>
+<tr><td>A − B</td>
+<td>difference</td>
+<td>in A, not in B</td>
+<td><code>A - B</code></td>
+</tr>
+<tr><td>A ⊆ B</td>
+<td>subset</td>
+<td>every item of A is in B</td>
+<td><code>A &lt;= B</code></td>
+</tr>
+<tr><td>∅</td>
+<td>empty set</td>
+<td>nothing</td>
+<td><code>set()</code></td>
+</tr>
+<tr><td>|A|</td>
+<td>size (cardinality)</td>
+<td>how many items</td>
+<td><code>len(A)</code></td>
+</tr>
+</tbody></table></div>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">A = {<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>}
+B = {<span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>}
+<span class="hljs-built_in">print</span>(A | B, A &amp; B, A - B, A ^ B)   <span class="hljs-comment"># {1,2,3,4,5} {3,4} {1,2} {1,2,5}</span></code></pre></div>
+<p>The <strong>power set</strong> of A is the set of all its subsets. A set with n items has 2ⁿ subsets, because for each item you make a yes/no choice. That is exactly a binary number with n bits (Lesson 1), and the code uses this trick:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">power_set</span>(<span class="hljs-params">s</span>):
+    items = <span class="hljs-built_in">list</span>(s)
+    result = []
+    <span class="hljs-keyword">for</span> mask <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span> ** <span class="hljs-built_in">len</span>(items)):          <span class="hljs-comment"># each bit says &quot;take it or not&quot;</span>
+        result.append({items[i] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(items)) <span class="hljs-keyword">if</span> mask &gt;&gt; i &amp; <span class="hljs-number">1</span>})
+    <span class="hljs-keyword">return</span> result</code></pre></div>
+<p>Where you meet sets at work: SQL&#39;s <code>UNION</code>, <code>INTERSECT</code> and <code>EXCEPT</code> (Lesson 11) are set operations; removing duplicates with <code>set(list)</code>; checking permissions (&quot;is this user&#39;s role set a subset of the allowed roles?&quot;).</p>
+<h2 id="3-logic-and-truth-tables">3. Logic and truth tables<a class="h-anchor" href="#3-logic-and-truth-tables" aria-label="Link to this section">#</a></h2>
+<p>A <strong>proposition</strong> is a statement that is either True or False: &quot;7 is prime&quot;, &quot;the list is empty&quot;. We combine them with <strong>connectives</strong>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Connective</th>
+<th>Written</th>
+<th>Python</th>
+<th>True when</th>
+</tr></thead>
+<tbody><tr><td>NOT</td>
+<td>¬p</td>
+<td><code>not p</code></td>
+<td>p is False</td>
+</tr>
+<tr><td>AND</td>
+<td>p ∧ q</td>
+<td><code>p and q</code></td>
+<td>both are True</td>
+</tr>
+<tr><td>OR</td>
+<td>p ∨ q</td>
+<td><code>p or q</code></td>
+<td>at least one is True</td>
+</tr>
+<tr><td>XOR</td>
+<td>p ⊕ q</td>
+<td><code>p != q</code></td>
+<td>exactly one is True</td>
+</tr>
+<tr><td>IMPLIES</td>
+<td>p → q</td>
+<td><code>(not p) or q</code></td>
+<td>p is False, or q is True</td>
+</tr>
+<tr><td>IFF</td>
+<td>p ↔ q</td>
+<td><code>p == q</code></td>
+<td>both have the same value</td>
+</tr>
+</tbody></table></div>
+<p>A <strong>truth table</strong> lists every combination of inputs. With n variables there are 2ⁿ rows, so a computer can check any small formula by brute force:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> product
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">implies</span>(<span class="hljs-params">p, q</span>):
+    <span class="hljs-keyword">return</span> (<span class="hljs-keyword">not</span> p) <span class="hljs-keyword">or</span> q
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">truth_table</span>(<span class="hljs-params">expr, names</span>):
+    <span class="hljs-keyword">return</span> [(*v, expr(*v)) <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> product([<span class="hljs-literal">False</span>, <span class="hljs-literal">True</span>], repeat=<span class="hljs-built_in">len</span>(names))]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">equivalent</span>(<span class="hljs-params">f, g, n</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">all</span>(f(*v) == g(*v) <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> product([<span class="hljs-literal">False</span>, <span class="hljs-literal">True</span>], repeat=n))</code></pre></div>
+<p>Running <code>sets_logic.py</code> prints:</p>
+<div class="code-block"><pre><code class="hljs">    p     q | result
+False False | True
+False  True | True
+ True False | False
+ True  True | True</code></pre></div>
+<p><strong>Implication confuses everyone at first.</strong> &quot;If it rains, the road is wet&quot; is only broken when it rains and the road is dry. If it does not rain, the promise was not tested, so we count it as True. Think of it as a promise that can only be broken one way.</p>
+<p>Three facts you will use constantly when reading or fixing <code>if</code> conditions:</p>
+<ul>
+<li><strong>De Morgan&#39;s laws:</strong> <code>not (p and q)</code> equals <code>(not p) or (not q)</code>, and <code>not (p or q)</code> equals <code>(not p) and (not q)</code>. To negate a condition, flip each part and swap AND with OR.</li>
+<li><strong>Contrapositive:</strong> <code>p → q</code> equals <code>¬q → ¬p</code>. &quot;If prime and greater than 2, then odd&quot; means &quot;if even, then not (prime and greater than 2)&quot;.</li>
+<li><strong>Converse is different:</strong> <code>p → q</code> does NOT mean <code>q → p</code>. &quot;All toppers study daily&quot; does not mean &quot;everyone who studies daily is a topper&quot;.</li>
+</ul>
+<p>The code checks all three by brute force: De Morgan and contrapositive come out <code>True</code>, the converse comes out <code>False</code>.</p>
+<p><strong>Quantifiers</strong> add &quot;for all&quot; (∀) and &quot;there exists&quot; (∃). In Python these are <code>all(...)</code> and <code>any(...)</code>. Negating them swaps one for the other: &quot;not every test passed&quot; is &quot;some test failed&quot;, or <code>not all(x)</code> equals <code>any(not v for v in x)</code>.</p>
+<p>A formula that is True on every row is a <strong>tautology</strong> (<code>p or not p</code>). One that is never True is a <strong>contradiction</strong>. Deciding whether a big formula can be True at all is the famous <strong>SAT</strong> problem; SAT solvers do this for formulas with millions of variables and are used to verify chips and plan schedules.</p>
+<h2 id="4-proofs-how-you-know-not-just-believe">4. Proofs: how you know, not just believe<a class="h-anchor" href="#4-proofs-how-you-know-not-just-believe" aria-label="Link to this section">#</a></h2>
+<p>Testing a claim on 1000 cases is evidence. A <strong>proof</strong> is certainty for all cases. Here is why that matters:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># n*n + n + 41 is prime for n = 0, 1, 2, ... 39.  Pattern?  No:</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">euler_polynomial_counterexample</span>():
+    n = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> is_prime(n * n + n + <span class="hljs-number">41</span>):
+        n += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> n          <span class="hljs-comment"># 40, because 40*40 + 40 + 41 = 41 * 41</span></code></pre></div>
+<p>Forty passing cases, then failure. Code can hunt for counterexamples quickly, but only a proof covers every n.</p>
+<h3 id="direct-proof">Direct proof<a class="h-anchor" href="#direct-proof" aria-label="Link to this section">#</a></h3>
+<p>Assume the &quot;if&quot; part, then reason step by step to the &quot;then&quot; part.</p>
+<blockquote class="callout callout-note"><p><strong>Claim:</strong> the sum of two odd numbers is even.
+<strong>Proof:</strong> an odd number has the form 2a + 1. So two odd numbers are 2a + 1 and 2b + 1. Their sum is 2a + 2b + 2 = 2(a + b + 1), which is 2 times a whole number, so it is even. ∎</p>
+</blockquote>
+<h3 id="proof-by-contradiction">Proof by contradiction<a class="h-anchor" href="#proof-by-contradiction" aria-label="Link to this section">#</a></h3>
+<p>Assume the opposite, and show it leads to nonsense.</p>
+<blockquote class="callout callout-note"><p><strong>Claim:</strong> there are infinitely many primes (Euclid).
+<strong>Proof:</strong> suppose there are only finitely many: p₁, p₂, ..., pₖ. Let N = p₁ × p₂ × ... × pₖ + 1. Dividing N by any pᵢ leaves remainder 1, so no pᵢ divides N. But every number above 1 has some prime factor, so N has a prime factor not on our list. Contradiction, so the list cannot be complete. ∎</p>
+</blockquote>
+<h3 id="proof-by-induction">Proof by induction<a class="h-anchor" href="#proof-by-induction" aria-label="Link to this section">#</a></h3>
+<p>Induction proves a statement for every n = 1, 2, 3, ... in two steps, like dominoes:</p>
+<ol>
+<li><strong>Base case:</strong> show it is true for n = 1 (the first domino falls).</li>
+<li><strong>Inductive step:</strong> assume it is true for some n = k, and show it must then be true for n = k + 1 (each domino knocks over the next).</li>
+</ol>
+<blockquote class="callout callout-note"><p><strong>Claim:</strong> 1 + 2 + ... + n = n(n + 1)/2.
+<strong>Base case:</strong> n = 1. Left side is 1. Right side is 1 × 2 / 2 = 1. ✓
+<strong>Inductive step:</strong> assume 1 + ... + k = k(k + 1)/2. Then
+1 + ... + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k/2 + 1) = (k + 1)(k + 2)/2,
+which is the formula with n = k + 1. ∎</p>
+</blockquote>
+<p>Why programmers care: <strong>induction is how recursion is proved correct.</strong> If <code>factorial(1)</code> is right (base case) and <code>factorial(k + 1)</code> is right whenever <code>factorial(k)</code> is right (inductive step), the function is right for every input. The same idea gives <strong>loop invariants</strong>: a fact that is true before the loop, stays true after each pass, and therefore holds at the end. Binary search, for example, keeps the invariant &quot;if the target exists, it is between <code>lo</code> and <code>hi</code>&quot;.</p>
+<h3 id="pigeonhole-principle">Pigeonhole principle<a class="h-anchor" href="#pigeonhole-principle" aria-label="Link to this section">#</a></h3>
+<p>If you put more than n items into n boxes, some box holds at least two. It sounds obvious, yet it proves real things: among any 11 numbers, two leave the same remainder when divided by 10. In hashing (CS Core 2) it proves that <strong>collisions are unavoidable</strong> whenever there are more possible keys than buckets.</p>
+<h2 id="5-functions-and-relations">5. Functions and relations<a class="h-anchor" href="#5-functions-and-relations" aria-label="Link to this section">#</a></h2>
+<p>A <strong>function</strong> f from set A to set B gives every input in A exactly one output in B. A Python <code>dict</code> is a function written out in full.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Property</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr></thead>
+<tbody><tr><td><strong>Injective</strong> (one-to-one)</td>
+<td>no two inputs share an output</td>
+<td>roll number -&gt; student name</td>
+</tr>
+<tr><td><strong>Surjective</strong> (onto)</td>
+<td>every possible output is used</td>
+<td>student -&gt; grade, if every grade was given at least once</td>
+</tr>
+<tr><td><strong>Bijective</strong></td>
+<td>both: a perfect pairing, so it can be reversed</td>
+<td>encryption key: plaintext &lt;-&gt; ciphertext</td>
+</tr>
+</tbody></table></div>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">is_injective</span>(<span class="hljs-params">f</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(<span class="hljs-built_in">set</span>(f.values())) == <span class="hljs-built_in">len</span>(f)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">is_surjective</span>(<span class="hljs-params">f, codomain</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">set</span>(f.values()) == <span class="hljs-built_in">set</span>(codomain)</code></pre></div>
+<p>Why it matters: a database <strong>primary key</strong> must identify rows one-to-one. A <strong>hash function</strong> maps a huge set of keys into a small set of buckets, so by pigeonhole it can never be injective. Encryption must be bijective or you could not decrypt.</p>
+<p>A <strong>relation</strong> on a set S is just a set of pairs (a, b), meaning &quot;a is related to b&quot;. <code>&lt;=</code> on numbers, &quot;follows&quot; on Instagram, and &quot;is a prerequisite of&quot; on courses are all relations. Three properties matter:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Property</th>
+<th>Rule</th>
+<th><code>&lt;=</code></th>
+<th>&quot;same remainder mod 3&quot;</th>
+<th>&quot;follows&quot;</th>
+</tr></thead>
+<tbody><tr><td>Reflexive</td>
+<td>every a relates to itself</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr><td>Symmetric</td>
+<td>a<del>b means b</del>a</td>
+<td>no</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr><td>Transitive</td>
+<td>a<del>b and b</del>c means a~c</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+</tbody></table></div>
+<p>A relation that has all three is an <strong>equivalence relation</strong>, and it splits the set into groups called <strong>equivalence classes</strong>. &quot;Same remainder mod 3&quot; splits 0..9 into <code>[0,3,6,9]</code>, <code>[1,4,7]</code>, <code>[2,5,8]</code>. This is exactly what <code>GROUP BY</code> does in SQL, and what union-find tracks in CS Core 2.</p>
+<h2 id="6-counting-and-combinatorics">6. Counting and combinatorics<a class="h-anchor" href="#6-counting-and-combinatorics" aria-label="Link to this section">#</a></h2>
+<p>Counting tells you how big a search space is, which tells you whether brute force is even possible.</p>
+<ul>
+<li><strong>Product rule:</strong> if one choice has m options and a second has n, together there are m × n. A 4-digit PIN has 10 × 10 × 10 × 10 = 10,000 options.</li>
+<li><strong>Sum rule:</strong> if you pick from one group OR another (no overlap), add them.</li>
+<li><strong>Permutations</strong> (order matters): arranging r items from n is n!/(n − r)!. Gold, silver and bronze among 8 runners: 8 × 7 × 6 = 336.</li>
+<li><strong>Combinations</strong> (order does not matter): choosing r from n is C(n, r) = n!/(r!(n − r)!). A team of 3 from 8: 336 / 3! = 56.</li>
+</ul>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">factorial</span>(<span class="hljs-params">n</span>):
+    result = <span class="hljs-number">1</span>
+    <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, n + <span class="hljs-number">1</span>):
+        result *= k
+    <span class="hljs-keyword">return</span> result
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">n_combinations</span>(<span class="hljs-params">n, r</span>):
+    <span class="hljs-keyword">return</span> factorial(n) // (factorial(r) * factorial(n - r))</code></pre></div>
+<p>The code checks each formula against <code>itertools.permutations</code> and <code>itertools.combinations</code>, which actually list every arrangement.</p>
+<p><strong>Pascal&#39;s triangle</strong> holds every C(n, r): each number is the sum of the two above it, because choosing r items from n either includes the last item (C(n − 1, r − 1) ways) or does not (C(n − 1, r) ways). Row n adds up to 2ⁿ, matching the power set count from section 2.</p>
+<div class="code-block"><pre><code class="hljs">        1
+       1 1
+      1 2 1
+     1 3 3 1
+    1 4 6 4 1</code></pre></div>
+<p><strong>Inclusion-exclusion</strong> fixes double counting: |A ∪ B| = |A| + |B| − |A ∩ B|. How many of 1..100 are divisible by 3 or 5? 33 + 20 − 6 = 47.</p>
+<p>Growth speeds worth remembering, because they decide what is feasible:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>n</th>
+<th>2ⁿ (subsets)</th>
+<th>n! (orderings)</th>
+</tr></thead>
+<tbody><tr><td>10</td>
+<td>1,024</td>
+<td>3,628,800</td>
+</tr>
+<tr><td>20</td>
+<td>1,048,576</td>
+<td>about 2.4 × 10¹⁸</td>
+</tr>
+<tr><td>60</td>
+<td>about 1.2 × 10¹⁸</td>
+<td>far beyond anything</td>
+</tr>
+</tbody></table></div>
+<p>Trying all orderings of 20 cities is already hopeless. That is why the travelling salesman problem needs cleverer methods.</p>
+<h2 id="7-modular-arithmetic">7. Modular arithmetic<a class="h-anchor" href="#7-modular-arithmetic" aria-label="Link to this section">#</a></h2>
+<p><code>a mod m</code> is the remainder after dividing a by m. Clock arithmetic is mod 12: 9 o&#39;clock plus 5 hours is (9 + 5) mod 12 = 2. In Python, for a positive m, <code>%</code> always gives a result between 0 and m − 1, even for negative a: <code>-17 % 5</code> is 3. (C&#39;s <code>%</code> can return a negative number, a classic porting bug.)</p>
+<p>Rules that make it useful: you can take the remainder at any step. (a + b) mod m = ((a mod m) + (b mod m)) mod m, and the same for multiplication. That is why competitive programming problems say &quot;print the answer modulo 1,000,000,007&quot;: numbers stay small at every step.</p>
+<p><strong>GCD</strong> (greatest common divisor) by Euclid&#39;s algorithm: gcd(a, b) = gcd(b, a mod b), and gcd(a, 0) = a.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">gcd</span>(<span class="hljs-params">a, b</span>):
+    <span class="hljs-keyword">while</span> b:
+        a, b = b, a % b
+    <span class="hljs-keyword">return</span> a                      <span class="hljs-comment"># gcd(252, 105) = 21</span></code></pre></div>
+<p>The <strong>extended</strong> version also finds x and y with a·x + b·y = gcd(a, b). From that you get the <strong>modular inverse</strong>: the number x with (a × x) mod m = 1, which exists only when gcd(a, m) = 1. The inverse of 3 mod 11 is 4, because 3 × 4 = 12 = 11 + 1.</p>
+<p><strong>Fast power</strong> (square and multiply) computes aᵉ mod m in about log₂(e) steps by reading e in binary:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">fast_pow</span>(<span class="hljs-params">base, exp, mod</span>):
+    result = <span class="hljs-number">1</span>
+    base %= mod
+    <span class="hljs-keyword">while</span> exp &gt; <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">if</span> exp &amp; <span class="hljs-number">1</span>:                 <span class="hljs-comment"># lowest bit is 1: multiply it in</span>
+            result = result * base % mod
+        base = base * base % mod    <span class="hljs-comment"># square for the next bit</span>
+        exp &gt;&gt;= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> result</code></pre></div>
+<p>Python&#39;s built-in <code>pow(a, e, m)</code> does the same thing.</p>
+<p><strong>Toy RSA</strong> puts it all together. Pick primes p = 61 and q = 53. Then n = 3233 is public, φ = 60 × 52 = 3120 is secret, e = 17 is public, and d = inverse of 17 mod 3120 = 2753 is private. Encrypt 65: 65¹⁷ mod 3233 = 2790. Decrypt: 2790²⁷⁵³ mod 3233 = 65. It works because of a theorem by Euler, and it is secure (with huge primes) because nobody knows a fast way to factor n back into p and q. Real RSA uses primes hundreds of digits long plus padding schemes; never write your own crypto for real use.</p>
+<p>Modular arithmetic also powers hash tables (<code>hash(key) % buckets</code>), circular buffers (<code>(i + 1) % size</code>), checksums and random number generators.</p>
+<h2 id="8-graph-basics">8. Graph basics<a class="h-anchor" href="#8-graph-basics" aria-label="Link to this section">#</a></h2>
+<p>A <strong>graph</strong> is a set of <strong>vertices</strong> (nodes) and <strong>edges</strong> (links between pairs). It models road maps, computer networks, friendships, web links, course prerequisites and the steps of a build.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Term</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody><tr><td>Undirected / directed</td>
+<td>edges go both ways / have an arrow (Instagram &quot;follows&quot;)</td>
+</tr>
+<tr><td>Weighted</td>
+<td>each edge has a number: distance, cost, time</td>
+</tr>
+<tr><td>Degree</td>
+<td>number of edges touching a vertex</td>
+</tr>
+<tr><td>Path</td>
+<td>a sequence of vertices joined by edges</td>
+</tr>
+<tr><td>Cycle</td>
+<td>a path that returns to its start</td>
+</tr>
+<tr><td>Connected</td>
+<td>every vertex can reach every other</td>
+</tr>
+<tr><td>Tree</td>
+<td>connected with no cycles; n vertices always have n − 1 edges</td>
+</tr>
+<tr><td>DAG</td>
+<td>directed acyclic graph, like a task schedule</td>
+</tr>
+</tbody></table></div>
+<p>The puzzle that started it all: the city of Koenigsberg had four land areas joined by seven bridges. Can you walk across each bridge exactly once? Euler proved in 1736 that it is impossible, and his reasoning works for any graph: such a walk exists only if the graph is connected and has 0 or 2 vertices with an odd degree. In Koenigsberg all four were odd.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">euler_walk_possible</span>(<span class="hljs-params">g</span>):
+    odd = <span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> degrees(g).values() <span class="hljs-keyword">if</span> d % <span class="hljs-number">2</span>)
+    <span class="hljs-keyword">return</span> is_connected(g) <span class="hljs-keyword">and</span> odd <span class="hljs-keyword">in</span> (<span class="hljs-number">0</span>, <span class="hljs-number">2</span>)</code></pre></div>
+<p>The <strong>handshake lemma</strong>: the degrees add up to exactly twice the number of edges, since every edge has two ends. The code checks it: degrees 5 + 3 + 3 + 3 = 14 = 2 × 7. CS Core 2 shows how to store graphs and CS Core 3 shows how to search them.</p>
+<h2 id="9-big-o-notation-a-first-look">9. Big-O notation, a first look<a class="h-anchor" href="#9-big-o-notation-a-first-look" aria-label="Link to this section">#</a></h2>
+<p>When we ask &quot;how fast is this code?&quot;, the answer in seconds depends on the laptop. Instead we count <strong>how the number of steps grows</strong> as the input size n grows, and keep only the biggest term.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">quadratic_steps</span>(<span class="hljs-params">n</span>):
+    steps = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+            steps += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> steps            <span class="hljs-comment"># n * n</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">halving_steps</span>(<span class="hljs-params">n</span>):
+    steps = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> n &gt; <span class="hljs-number">1</span>:
+        n //= <span class="hljs-number">2</span>
+        steps += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> steps            <span class="hljs-comment"># about log2(n)</span></code></pre></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>n</th>
+<th>O(log n)</th>
+<th>O(n)</th>
+<th>O(n²)</th>
+</tr></thead>
+<tbody><tr><td>10</td>
+<td>3</td>
+<td>10</td>
+<td>100</td>
+</tr>
+<tr><td>1,000</td>
+<td>9</td>
+<td>1,000</td>
+<td>1,000,000</td>
+</tr>
+<tr><td>10,000</td>
+<td>13</td>
+<td>10,000</td>
+<td>100,000,000</td>
+</tr>
+</tbody></table></div>
+<p>We drop constants and smaller terms: 3n² + 5n + 2 is O(n²), because for big n the n² part dominates. Formally, f(n) is O(g(n)) if f(n) ≤ c · g(n) for some constant c once n is large enough. Big-O is an <strong>upper bound</strong>. CS Core 3 adds Omega (lower bound) and Theta (tight bound) and analyses real algorithms.</p>
+<p>Notice the link to the rest of this lesson: logarithms come from halving (binary search), 2ⁿ comes from subsets, n! comes from orderings. Counting is complexity.</p>
+<h2 id="10-how-ai-is-changing-it">10. How AI is changing it<a class="h-anchor" href="#10-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>AI can draft proofs, but it can be confidently wrong.</strong> Large language models (Lesson 17) can write a proof that reads well and hides a broken step. Knowing what a valid induction step looks like is how you catch it.</li>
+<li><strong>Machine-checked proofs.</strong> Proof assistants such as Lean check every step mechanically. In 2024 DeepMind&#39;s AlphaProof and AlphaGeometry 2 reached silver-medal standard on International Mathematical Olympiad problems, with AlphaProof&#39;s proofs written and checked in Lean. Pairing a model that guesses with a checker that verifies is a pattern you will see more of.</li>
+<li><strong>The maths of AI is discrete maths plus more.</strong> Tokens are a finite set, attention masks are logic, embeddings live in vector spaces, and counting arguments explain why model search spaces are huge.</li>
+<li><strong>Your edge:</strong> an AI tool will happily write <code>if not (a and b)</code> in a confusing way, or claim an O(n) solution that is secretly O(n²). The ideas in this lesson are how you review its work.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>Everything is in <code>code/cs-core/C01-math/</code>. Run each file with <code>python3 &lt;file&gt;.py</code>, and run all tests with <code>python3 test_math.py</code> or <code>pytest -q</code>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>File</th>
+<th>Sections</th>
+<th>What it shows</th>
+</tr></thead>
+<tbody><tr><td><code>sets_logic.py</code></td>
+<td>2, 3</td>
+<td>set operations, power set, truth tables, De Morgan, contrapositive vs converse</td>
+</tr>
+<tr><td><code>proofs.py</code></td>
+<td>4</td>
+<td>checking the sum formula, finding the n² + n + 41 counterexample, pigeonhole</td>
+</tr>
+<tr><td><code>functions_relations.py</code></td>
+<td>5</td>
+<td>injective/surjective checks, relation properties, equivalence classes</td>
+</tr>
+<tr><td><code>counting.py</code></td>
+<td>6</td>
+<td>factorial, permutations, combinations, Pascal&#39;s triangle, inclusion-exclusion</td>
+</tr>
+<tr><td><code>modular.py</code></td>
+<td>7</td>
+<td>GCD, extended GCD, modular inverse, fast power, toy RSA</td>
+</tr>
+<tr><td><code>graphs_basics.py</code></td>
+<td>8</td>
+<td>degrees, handshake lemma, Euler&#39;s bridges</td>
+</tr>
+<tr><td><code>big_o.py</code></td>
+<td>9</td>
+<td>counting steps for O(log n), O(n), O(n²)</td>
+</tr>
+<tr><td><code>test_math.py</code></td>
+<td>all</td>
+<td>8 test functions with plain asserts</td>
+</tr>
+</tbody></table></div>
+<p>Mini project: extend <code>sets_logic.py</code> into a tiny <strong>truth-table calculator</strong> that reads a formula as text, such as <code>not (p and q) == (not p or not q)</code>, finds the variable names, and prints the table. Hint: collect the single-letter names, then call Python&#39;s <code>eval</code> with a dictionary of values for each row (safe here only because you type the formula yourself).</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Set / subset / power set / cardinality</strong>: a collection of distinct items / all items inside another set / the set of all subsets / the number of items</li>
+<li><strong>Proposition / connective / truth table</strong>: a True-or-False statement / AND, OR, NOT, IMPLIES / every input combination listed with its result</li>
+<li><strong>De Morgan&#39;s laws</strong>: negate each part and swap AND with OR</li>
+<li><strong>Contrapositive / converse</strong>: ¬q → ¬p (same meaning) / q → p (different meaning)</li>
+<li><strong>Induction</strong>: base case plus inductive step proves a claim for every n</li>
+<li><strong>Pigeonhole principle</strong>: more items than boxes forces a shared box</li>
+<li><strong>Injective / surjective / bijective</strong>: one-to-one / onto / both</li>
+<li><strong>Equivalence relation</strong>: reflexive, symmetric and transitive; splits a set into classes</li>
+<li><strong>Permutation / combination</strong>: ordered / unordered selection</li>
+<li><strong>Modular inverse</strong>: x with a·x mod m = 1</li>
+<li><strong>Degree / Euler walk</strong>: edges at a vertex / a walk using each edge once</li>
+<li><strong>Big-O</strong>: an upper bound on how steps grow with input size</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Use De Morgan&#39;s laws to rewrite <code>not (age &gt;= 18 or has_permission)</code> without the outer <code>not</code>.</li>
+<li>In an induction proof, what exactly do you assume and what do you have to show in the inductive step?</li>
+<li>Why can a hash function from all strings into 1,000 buckets never be injective?</li>
+<li>How many ways can you choose 2 project partners from a class of 30, and why do you divide by 2?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Prove by induction that 1 + 3 + 5 + ... + (2n − 1) = n², then run <code>odd_sum_holds</code> in <code>proofs.py</code> to check it for n up to 1000.</li>
+<li>Write <code>is_antisymmetric(rel)</code> (if a<del>b and b</del>a then a = b) and use it to show that <code>&lt;=</code> is a <strong>partial order</strong>: reflexive, antisymmetric and transitive.</li>
+<li>Change <code>toy_rsa()</code> to use primes 101 and 113 and a public exponent of your choice. Check that gcd(e, φ) = 1 first, or <code>mod_inverse</code> will raise an error.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Mathematics for Computer Science</strong> by Eric Lehman, F. Thomson Leighton and Albert R. Meyer: the MIT course text; rigorous proofs, induction, graphs, counting and probability, free online.</li>
+<li><strong>Discrete Mathematics and Its Applications</strong> by Kenneth H. Rosen: the standard undergraduate textbook, with thousands of exercises.</li>
+<li><strong>Concrete Mathematics</strong> by Ronald Graham, Donald Knuth and Oren Patashnik: sums, recurrences, binomial coefficients and generating functions at the depth needed to analyse algorithms.</li>
+<li><strong>Introduction to the Theory of Computation</strong> by Michael Sipser: automata, computability and NP-completeness, the formal side of &quot;what can computers do at all&quot;.</li>
+<li><strong>How to Prove It</strong> by Daniel J. Velleman: a whole book on reading and writing proofs, ideal if section 4 felt shaky.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="C1" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><span class="pn pn-prev is-empty"></span><a class="pn pn-next part-C" href="../books/C2.html" rel="next" data-book="C2"><small>Next → on the CS core wing</small><strong>C2: Data structures, built from scratch</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C4: Computer architecture · Binary to LLMs</title>
+<meta name="description" content="Computer architecture. What an instruction set architecture (ISA) is, and how x86, ARM and RISC-V differ; The datapath, pipelining, hazards and branch prediction; Superscalar and out-of-order execution; The memory hierarchy and caches: lines, associativity, hits and misses, and a C program that is…">
+<meta property="og:title" content="C4: Computer architecture · Binary to LLMs">
+<meta property="og:description" content="Computer architecture. What an instruction set architecture (ISA) is, and how x86, ARM and RISC-V differ; The datapath, pipelining, hazards and branch prediction; Superscalar and out-of-order execution; The memory hierarchy and caches: lines, associativity, hits and misses, and a C program that is…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-C" data-book="C4" data-next="books/C5.html" data-prev="books/C3.html" data-up="floors/1946.html" data-down="floors/1944.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-the-isa-the-contract">2. The ISA: the contract</a></li><li class="toc-2"><a href="#3-the-datapath-and-pipelining">3. The datapath and pipelining</a></li><li class="toc-3"><a href="#hazards">Hazards</a></li><li class="toc-3"><a href="#branch-prediction">Branch prediction</a></li><li class="toc-2"><a href="#4-superscalar-and-out-of-order-execution">4. Superscalar and out-of-order execution</a></li><li class="toc-2"><a href="#5-the-memory-hierarchy">5. The memory hierarchy</a></li><li class="toc-2"><a href="#6-caches-up-close">6. Caches up close</a></li><li class="toc-3"><a href="#the-experiment-row-major-vs-column-major">The experiment: row-major vs column-major</a></li><li class="toc-2"><a href="#7-virtual-memory-and-the-tlb">7. Virtual memory and the TLB</a></li><li class="toc-2"><a href="#8-multicore-and-cache-coherence">8. Multicore and cache coherence</a></li><li class="toc-2"><a href="#9-simd">9. SIMD</a></li><li class="toc-2"><a href="#10-amdahls-law">10. Amdahl&#39;s law</a></li><li class="toc-2"><a href="#11-why-moores-law-slowed">11. Why Moore&#39;s law slowed</a></li><li class="toc-2"><a href="#12-specialized-chips-gpu-tpu-npu">12. Specialized chips: GPU, TPU, NPU</a></li><li class="toc-2"><a href="#13-how-ai-is-changing-it">13. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-C" data-book-page="C4">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1945.html">Floor 1945</a></li><li><span aria-current="page">C4: Computer architecture</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-C">C</span> CS core · CS core (the university syllabus, explained)</p>
+  <h1><span class="book-head-id">C4</span> Computer architecture</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who can write a loop in C and wants to know why the same loop can run ten times faster or slower depending on how it touches memory · <strong>Before this:</strong> <a href="../books/M2.html">Lesson 2</a>, <a href="../books/M4.html">Lesson 4</a>, <a href="../books/M5.html">Lesson 5</a> · <strong>Time to read:</strong> about 60 minutes, plus an hour of experiments</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="C4" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/cs-core/C04-computer-architecture.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>What an <strong>instruction set architecture</strong> (ISA) is, and how x86, ARM and RISC-V differ</li><li>The <strong>datapath</strong>, <strong>pipelining</strong>, <strong>hazards</strong> and <strong>branch prediction</strong></li><li><strong>Superscalar</strong> and <strong>out-of-order</strong> execution</li><li>The <strong>memory hierarchy</strong> and <strong>caches</strong>: lines, associativity, hits and misses, and a C program that is 12x slower for one swapped loop</li><li><strong>Virtual memory</strong> and the <strong>TLB</strong>, <strong>multicore</strong> and <strong>cache coherence</strong></li><li><strong>SIMD</strong>, <strong>Amdahl&#39;s law</strong>, why <strong>Moore&#39;s law</strong> slowed, and why GPUs, TPUs and NPUs exist</li><li>Build along: five experiments that let you <em>see</em> each idea on your own machine</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M2.html" data-book="M2" title="From switches to a thinking machine (logic gates and the CPU)"><span class="chip-id">M2</span><span class="chip-title">From switches to a thinking machine (logic gates and the CPU)</span></a><a class="chip part-M" href="../books/M4.html" data-book="M4" title="Hands-on assembly: your first x86-64 programs"><span class="chip-id">M4</span><span class="chip-title">Hands-on assembly: your first x86-64 programs</span></a><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1945.html"><span class="chip-id">1945</span><span class="chip-title">Floor 1945</span></a><a class="chip chip-floor" href="../floors/1958.html"><span class="chip-id">1958</span><span class="chip-title">Floor 1958</span></a><a class="chip chip-floor" href="../floors/1965.html"><span class="chip-id">1965</span><span class="chip-title">Floor 1965</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C04-arch"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/cs-core/C04-arch</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>In 1945 John von Neumann described a computer whose memory holds both program and data, with a processor fetching instructions one by one (Lesson 2). In 1964 IBM&#39;s <strong>System/360</strong> created the word <em>architecture</em>: every 360 model, cheap or fast, would run the same programs. The <strong>instruction set</strong> became a contract, separate from the circuits behind it.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1964</td>
+<td>IBM System/360: one ISA, many implementations</td>
+</tr>
+<tr><td>1967</td>
+<td>Tomasulo&#39;s out-of-order algorithm (IBM 360/91); Gene Amdahl&#39;s law</td>
+</tr>
+<tr><td>1971</td>
+<td>Intel 4004, the first single-chip microprocessor</td>
+</tr>
+<tr><td>1978</td>
+<td>Intel 8086, the start of <strong>x86</strong></td>
+</tr>
+<tr><td>early 1980s</td>
+<td><strong>RISC</strong> research: Berkeley RISC (David Patterson), Stanford MIPS (John Hennessy)</td>
+</tr>
+<tr><td>1985</td>
+<td>First <strong>ARM</strong> chip (Acorn RISC Machine), Cambridge, England</td>
+</tr>
+<tr><td>2003</td>
+<td>AMD&#39;s 64-bit x86 ships (x86-64, what most laptops run)</td>
+</tr>
+<tr><td>around 2005</td>
+<td>Clock speeds stop rising; multicore chips arrive</td>
+</tr>
+<tr><td>2010</td>
+<td><strong>RISC-V</strong> starts at UC Berkeley as a free, open ISA</td>
+</tr>
+<tr><td>2016</td>
+<td>Google announces the <strong>TPU</strong>, a chip just for neural networks</td>
+</tr>
+<tr><td>2020</td>
+<td>Apple moves the Mac from x86 to its own ARM chips</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-the-isa-the-contract">2. The ISA: the contract<a class="h-anchor" href="#2-the-isa-the-contract" aria-label="Link to this section">#</a></h2>
+<p>An <strong>ISA</strong> is everything software can see: the instructions, registers, memory addressing and the bit encoding. The <code>mov</code>, <code>add</code> and <code>syscall</code> from Lesson 4 are x86-64 instructions. The <strong>microarchitecture</strong> is how one chip carries out that contract: pipeline depth, cache sizes, predictor design. A Core i3 and a Xeon share an ISA, so your program runs on both.</p>
+<p><strong>CISC vs RISC.</strong> Early ISAs were <strong>CISC</strong> (complex instruction set): many instructions, some doing a lot of work, which kept programs small when memory was expensive. In the early 1980s researchers found compilers mostly used the simple ones. <strong>RISC</strong> (reduced instruction set) keeps instructions few, simple and fixed-size, and only <em>load</em> and <em>store</em> touch memory. Simple instructions pipeline well (section 4). Today the line is blurred: x86 chips translate their instructions into simple internal <strong>micro-operations</strong> and run those on a RISC-like core.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th><strong>x86-64</strong></th>
+<th><strong>ARM (AArch64)</strong></th>
+<th><strong>RISC-V</strong></th>
+</tr></thead>
+<tbody><tr><td>Style</td>
+<td>CISC outside</td>
+<td>RISC</td>
+<td>RISC</td>
+</tr>
+<tr><td>Instruction length</td>
+<td>1 to 15 bytes</td>
+<td>fixed 4 bytes</td>
+<td>4 bytes (2-byte compressed option)</td>
+</tr>
+<tr><td>Arithmetic on memory</td>
+<td>yes: <code>add eax, [c]</code></td>
+<td>no: load, then add</td>
+<td>no: load, then add</td>
+</tr>
+<tr><td>General registers</td>
+<td>16</td>
+<td>31</td>
+<td>31 plus a zero register</td>
+</tr>
+<tr><td>Who controls it</td>
+<td>Intel and AMD</td>
+<td>Arm licenses it to chip makers</td>
+<td>open standard, no licence fee</td>
+</tr>
+<tr><td>Where you find it</td>
+<td>most PCs and servers</td>
+<td>phones, Macs, many cloud servers, Raspberry Pi</td>
+<td>microcontrollers, research, a growing number of products</td>
+</tr>
+</tbody></table></div>
+<p><code>a = b + c;</code> with all three in memory:</p>
+<div class="code-block"><pre><code class="hljs">x86-64                 ARM64                  RISC-V
+mov  eax, [b]          ldr  w8, [x0]          lw   t0, 0(a1)
+add  eax, [c]          ldr  w9, [x1]          lw   t1, 0(a2)
+mov  [a], eax          add  w8, w8, w9        add  t0, t0, t1
+                       str  w8, [x2]          sw   t0, 0(a0)</code></pre></div>
+<p>RISC-V is built in layers: a tiny base (RV32I or RV64I, under 50 instructions) plus lettered extensions: M (multiply), A (atomics), F and D (floating point), C (compressed), V (vectors). A sensor chip can implement only the base.</p>
+<h2 id="3-the-datapath-and-pipelining">3. The datapath and pipelining<a class="h-anchor" href="#3-the-datapath-and-pipelining" aria-label="Link to this section">#</a></h2>
+<p>The <strong>datapath</strong> is the hardware an instruction flows through. A simple RISC CPU uses five stages:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Stage</th>
+<th>For <code>add x5, x6, x7</code></th>
+<th>For <code>lw x5, 8(x6)</code></th>
+</tr></thead>
+<tbody><tr><td><strong>IF</strong> fetch</td>
+<td>read the instruction at the program counter, PC += 4</td>
+<td>same</td>
+</tr>
+<tr><td><strong>ID</strong> decode</td>
+<td>recognise &quot;add&quot;, read x6 and x7 from the register file</td>
+<td>read x6</td>
+</tr>
+<tr><td><strong>EX</strong> execute</td>
+<td>the ALU (Lesson 2&#39;s adder) computes x6 + x7</td>
+<td>compute the address x6 + 8</td>
+</tr>
+<tr><td><strong>MEM</strong> memory</td>
+<td>nothing</td>
+<td>read memory</td>
+</tr>
+<tr><td><strong>WB</strong> write back</td>
+<td>write the sum into x5</td>
+<td>write the loaded value into x5</td>
+</tr>
+</tbody></table></div>
+<p>Doing one instruction at a time leaves four stages idle. <strong>Pipelining</strong> starts the next instruction as soon as a stage frees up, like an assembly line:</p>
+<div class="code-block"><pre><code class="hljs">cycle:     1    2    3    4    5    6    7    8
+instr 1    IF   ID   EX   MEM  WB
+instr 2         IF   ID   EX   MEM  WB
+instr 3              IF   ID   EX   MEM  WB
+instr 4                   IF   ID   EX   MEM  WB</code></pre></div>
+<p>Each instruction still takes 5 cycles (<strong>latency</strong>), but one finishes every cycle (<strong>throughput</strong>). Modern chips have pipelines of roughly 15 to 20 stages.</p>
+<h3 id="hazards">Hazards<a class="h-anchor" href="#hazards" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Hazard</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr></thead>
+<tbody><tr><td><strong>Structural</strong></td>
+<td>two instructions need the same hardware at once</td>
+<td>duplicate it (separate instruction and data caches)</td>
+</tr>
+<tr><td><strong>Data</strong></td>
+<td><code>add x5,x6,x7</code> then <code>sub x8,x5,x1</code>: x5 isn&#39;t written back yet</td>
+<td><strong>forwarding</strong>: pass the ALU result straight to the next instruction; <strong>stall</strong> if still too late</td>
+</tr>
+<tr><td><strong>Control</strong></td>
+<td>after a branch, which instruction comes next?</td>
+<td><strong>branch prediction</strong></td>
+</tr>
+</tbody></table></div>
+<p>The classic leftover is the <strong>load-use</strong> hazard: <code>lw x5, 0(x6)</code> then <code>add x7, x5, x5</code>. The loaded value only exists after MEM, so the add waits one cycle (a <strong>bubble</strong>). Compilers reorder code to fill that gap.</p>
+<h3 id="branch-prediction">Branch prediction<a class="h-anchor" href="#branch-prediction" aria-label="Link to this section">#</a></h3>
+<p>Branches are common (very roughly one instruction in five or six), so the CPU <strong>guesses</strong> the direction, keeps fetching, and discards the work if wrong. A <strong>misprediction</strong> costs about the pipeline depth, around 15 to 20 cycles on a modern desktop chip.</p>
+<p>The simplest useful predictor is a <strong>2-bit saturating counter</strong> per branch:</p>
+<div class="code-block"><pre><code class="hljs">  strongly not   weakly not    weakly       strongly
+  taken [00] &lt;-&gt; taken [01] &lt;-&gt; taken [10] &lt;-&gt; taken [11]
+  &quot;taken&quot; moves right, &quot;not taken&quot; moves left; predict taken in 10 and 11</code></pre></div>
+<p>One odd result does not flip it, so a loop branch taken 99 times then not taken once stays well predicted. Real predictors also track recent branch history and are right well over 90 percent of the time on most code. A <strong>branch target buffer</strong> remembers where taken branches go.</p>
+<p><code>branch_prediction.c</code> sums only values of at least 128 from a random array. Unsorted, the <code>if</code> is a coin toss; sorted, it is &quot;no, no, ..., yes, yes&quot;:</p>
+<div class="code-block"><pre><code class="hljs">unsorted: sum = 8034272760  time = 0.292 s
+sorted:   sum = 8034272760  time = 0.051 s
+sorted is 5.7x faster</code></pre></div>
+<p>Same data, same answer. One catch, explained in the code: at normal optimisation gcc removes the branch with a <code>cmov</code> (conditional move) and the effect vanishes. Branch-free code is how experts dodge mispredictions.</p>
+<h2 id="4-superscalar-and-out-of-order-execution">4. Superscalar and out-of-order execution<a class="h-anchor" href="#4-superscalar-and-out-of-order-execution" aria-label="Link to this section">#</a></h2>
+<p>A <strong>superscalar</strong> CPU has several ALUs and issues several instructions per cycle when they don&#39;t depend on each other. <strong>Out-of-order (OoO)</strong> execution looks ahead through hundreds of upcoming instructions and runs whichever have their inputs ready:</p>
+<ol>
+<li><strong>Register renaming</strong>: the ISA has 16 or 31 registers but the chip has hundreds of physical ones, so unrelated uses of <code>rax</code> don&#39;t wait for each other.</li>
+<li><strong>Reservation stations</strong> (Tomasulo&#39;s idea): instructions wait there until their inputs arrive.</li>
+<li><strong>Reorder buffer</strong>: results <strong>retire</strong> in program order, so a fault can cancel everything after it cleanly.</li>
+</ol>
+<p>The dark side: in 2018 <strong>Spectre</strong> and <strong>Meltdown</strong> showed that work done on a wrongly guessed path, though discarded, leaves traces in the cache that an attacker can measure.</p>
+<h2 id="5-the-memory-hierarchy">5. The memory hierarchy<a class="h-anchor" href="#5-the-memory-hierarchy" aria-label="Link to this section">#</a></h2>
+<p>An add takes well under a nanosecond; a trip to main memory (DRAM) takes on the order of 100 ns. The fix is a <strong>hierarchy</strong> of small fast memories near the core:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Level</th>
+<th>Typical size</th>
+<th>Typical latency</th>
+</tr></thead>
+<tbody><tr><td>Registers</td>
+<td>a few hundred bytes</td>
+<td>part of the instruction</td>
+</tr>
+<tr><td><strong>L1 cache</strong></td>
+<td>32 to 64 KB per core for data</td>
+<td>about 1 ns (around 4 cycles)</td>
+</tr>
+<tr><td><strong>L2 cache</strong></td>
+<td>256 KB to a few MB per core</td>
+<td>a few ns</td>
+</tr>
+<tr><td><strong>L3 cache</strong></td>
+<td>several MB to hundreds of MB, shared</td>
+<td>roughly 10 to 40 ns</td>
+</tr>
+<tr><td><strong>Main memory</strong></td>
+<td>GBs</td>
+<td>roughly 80 to 120 ns</td>
+</tr>
+<tr><td>SSD / hard disk</td>
+<td>TBs</td>
+<td>tens of microseconds / milliseconds</td>
+</tr>
+</tbody></table></div>
+<p>Caches work because of <strong>locality</strong>: <strong>temporal</strong> (used now, used again soon: a loop counter) and <strong>spatial</strong> (neighbours of what you used: the next array element).</p>
+<p><code>cache_levels.c</code> chases pointers in random order through a growing block, so the CPU can&#39;t prefetch. On the test machine (L1 48 KB, L2 2 MB per core):</p>
+<div class="code-block"><pre><code class="hljs"> working set   ns / access
+       16 KB          1.31      &lt;- fits in L1
+      128 KB          3.21      &lt;- L2
+        1 MB          5.30
+        4 MB         24.09      &lt;- L3, plus TLB misses (section 7)
+       16 MB         89.86
+      256 MB        161.78      &lt;- mostly main memory</code></pre></div>
+<p>The same instruction got over 100 times slower.</p>
+<h2 id="6-caches-up-close">6. Caches up close<a class="h-anchor" href="#6-caches-up-close" aria-label="Link to this section">#</a></h2>
+<p><strong>Cache lines.</strong> Caches move fixed 64-byte blocks (on almost all current x86 and ARM chips). Read one <code>double</code> and its 7 neighbours come along free. A <strong>hit</strong> finds the line in the cache; a <strong>miss</strong> fetches it from the next level:</p>
+<div class="code-block"><pre><code class="hljs">average access time = hit time + miss rate x miss penalty
+                    = 1 ns + 0.05 x 20 ns = 2 ns    (halve the miss rate: 1.5 ns)</code></pre></div>
+<p><strong>Associativity: where can a line go?</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Organisation</th>
+<th>Rule</th>
+<th>Trade-off</th>
+</tr></thead>
+<tbody><tr><td><strong>Direct-mapped</strong></td>
+<td>one possible slot</td>
+<td>fast, but two hot lines mapping to the same slot keep evicting each other</td>
+</tr>
+<tr><td><strong>N-way set-associative</strong></td>
+<td>one <em>set</em> of N slots</td>
+<td>the usual choice, 8 to 16 ways</td>
+</tr>
+<tr><td><strong>Fully associative</strong></td>
+<td>any slot</td>
+<td>no conflicts but slow to search; used for small things like TLBs</td>
+</tr>
+</tbody></table></div>
+<p>Worked example: a 32 KB, 8-way cache with 64-byte lines has 32768 / 64 = 512 lines and 512 / 8 = <strong>64 sets</strong>. An address splits into the <strong>offset</strong> (byte in the line, log2 64 = <strong>6 bits</strong>), the <strong>index</strong> (which set, log2 64 = <strong>6 bits</strong>) and the <strong>tag</strong> (all higher bits, stored to identify the line):</p>
+<div class="code-block"><pre><code class="hljs"> address:  | ............ tag ............ | index (6) | offset (6) |</code></pre></div>
+<p>A load picks the set by index, compares the tag with all 8 slots at once, and on a full set evicts a victim (roughly least recently used). Misses are <strong>compulsory</strong> (first touch), <strong>capacity</strong> (data bigger than the cache) or <strong>conflict</strong> (too many hot lines in one set). Most data caches are <strong>write-back</strong>: a write marks the line dirty and memory is updated on eviction.</p>
+<h3 id="the-experiment-row-major-vs-column-major">The experiment: row-major vs column-major<a class="h-anchor" href="#the-experiment-row-major-vs-column-major" aria-label="Link to this section">#</a></h3>
+<p>C stores 2D arrays <strong>row by row</strong> (<strong>row-major</strong>). <code>cache_traversal.c</code> sums a 4096 x 4096 matrix of doubles (128 MB) two ways:</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)          <span class="hljs-comment">/* row-major: next element 8 bytes away */</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> j = <span class="hljs-number">0</span>; j &lt; n; j++)
+        sum_row += a[i * n + j];
+
+<span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> j = <span class="hljs-number">0</span>; j &lt; n; j++)          <span class="hljs-comment">/* column-major: next element 32 KB away */</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
+        sum_col += a[i * n + j];</code></pre></div>
+<div class="code-block"><pre><code class="hljs">N = 4096 (134 MB)
+row-major    sum = 50331645  time = 0.016 s
+column-major sum = 50331645  time = 0.183 s
+column-major is 11.7x slower</code></pre></div>
+<p>Row-major uses all 8 doubles of each line, and the hardware <strong>prefetcher</strong> spots the steady stride and fetches ahead. Column-major uses one double per line, then jumps; by the next column those lines are long evicted, and nearly every access lands on a new 4 KB page, which hurts the TLB too. NumPy arrays are row-major by default (&quot;C order&quot;); Fortran and MATLAB are column-major. Matrix libraries go further with <strong>blocking</strong> (tiling): finish all the work on small tiles that fit in cache. The same thinking explains why arrays beat linked lists for scanning, and why a &quot;struct of arrays&quot; beats an &quot;array of structs&quot; when a loop reads one field.</p>
+<h2 id="7-virtual-memory-and-the-tlb">7. Virtual memory and the TLB<a class="h-anchor" href="#7-virtual-memory-and-the-tlb" aria-label="Link to this section">#</a></h2>
+<p>Every program believes it has the whole address space to itself. That is <strong>virtual memory</strong>, run by the OS (Lesson 8) and the CPU together. Memory is split into <strong>pages</strong> (usually 4 KB); each process has a <strong>page table</strong> mapping virtual pages to physical frames; the CPU&#39;s <strong>MMU</strong> translates every address; a missing page raises a <strong>page fault</strong> that the OS handles (or turns into a segmentation fault). This gives isolation between processes, shared libraries, and the ability to push cold pages to disk.</p>
+<p>x86-64 page tables are four-level trees, so a translation could cost four extra memory reads. The <strong>TLB</strong> (translation lookaside buffer) caches recent translations, perhaps a few dozen to a couple of thousand entries. With 4 KB pages, 1500 entries cover only about 6 MB, so programs that roam over big data suffer TLB misses. <strong>Huge pages</strong> (2 MB or 1 GB) make one entry cover far more.</p>
+<h2 id="8-multicore-and-cache-coherence">8. Multicore and cache coherence<a class="h-anchor" href="#8-multicore-and-cache-coherence" aria-label="Link to this section">#</a></h2>
+<p>Since around 2005 chips add <strong>cores</strong> rather than speed. Each core has its own L1 (and usually L2) and they share L3. If two cores cache the same line and one writes, the other&#39;s copy is stale. <strong>Cache coherence</strong> protocols fix this in hardware. The classic <strong>MESI</strong> tags each line:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>State</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody><tr><td><strong>M</strong>odified</td>
+<td>only this cache has it, and it has changed</td>
+</tr>
+<tr><td><strong>E</strong>xclusive</td>
+<td>only this cache has it, unchanged</td>
+</tr>
+<tr><td><strong>S</strong>hared</td>
+<td>several caches may hold clean copies</td>
+</tr>
+<tr><td><strong>I</strong>nvalid</td>
+<td>unusable</td>
+</tr>
+</tbody></table></div>
+<p>Before writing, a core must own the line in M or E, which means <strong>invalidating</strong> every other copy.</p>
+<p>The surprise is <strong>false sharing</strong>. In <code>false_sharing.c</code> two threads increment their <em>own</em> counters, sharing no data. But if both counters sit in one 64-byte line, every write invalidates the other core&#39;s copy and the line bounces between cores:</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">packed</span> {</span> <span class="hljs-keyword">volatile</span> <span class="hljs-type">long</span> a; <span class="hljs-keyword">volatile</span> <span class="hljs-type">long</span> b; };               <span class="hljs-comment">/* same line */</span>
+<span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">padded</span> {</span> <span class="hljs-keyword">volatile</span> <span class="hljs-type">long</span> a; <span class="hljs-type">char</span> pad[<span class="hljs-number">56</span>]; <span class="hljs-keyword">volatile</span> <span class="hljs-type">long</span> b; };  <span class="hljs-comment">/* separate lines */</span></code></pre></div>
+<p>On a laptop with separate physical cores the packed version is typically many times slower. On the cloud machine used here some runs showed 15x and others nothing, because a cloud &quot;core&quot; can be a hyperthread sharing an L1 with its neighbour; the program prints every run so you can see it. The fix is to pad or align per-thread data to 64 bytes (C11 <code>alignas(64)</code>).</p>
+<p>Coherence covers one address. The order in which writes to <em>different</em> addresses become visible is the <strong>memory consistency model</strong>: fairly strict on x86, looser on ARM and RISC-V. That is why lock-free code needs atomics and memory barriers, and why &quot;works on my x86 laptop&quot; can break on an ARM server.</p>
+<h2 id="9-simd">9. SIMD<a class="h-anchor" href="#9-simd" aria-label="Link to this section">#</a></h2>
+<p><strong>SIMD</strong> (single instruction, multiple data) works on short vectors: SSE adds four 32-bit floats per instruction, AVX eight, AVX-512 sixteen. ARM has NEON and SVE; RISC-V has V.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c">__m128 va = _mm_load_ps(a + i);              <span class="hljs-comment">/* load 4 floats */</span>
+__m128 vb = _mm_load_ps(b + i);
+_mm_store_ps(c + i, _mm_add_ps(va, vb));     <span class="hljs-comment">/* 4 adds, one instruction */</span></code></pre></div>
+<div class="code-block"><pre><code class="hljs">scalar: 0.121 s  (c[last] = 2048.5)
+sse:    0.038 s  (c[last] = 2048.5)
+sse is 3.2x faster</code></pre></div>
+<p>Two lessons hide here. The arrays are kept small (16 KB) so they stay in cache; with big arrays both versions wait on RAM equally. A loop limited by memory is <strong>memory-bound</strong>, one limited by arithmetic <strong>compute-bound</strong>, and SIMD only helps the second. And at <code>-O3</code> gcc <strong>auto-vectorizes</strong> the plain loop itself. Usually you get SIMD by writing simple array loops, or by calling NumPy, whose inner loops are vectorized C.</p>
+<h2 id="10-amdahls-law">10. Amdahl&#39;s law<a class="h-anchor" href="#10-amdahls-law" aria-label="Link to this section">#</a></h2>
+<p>More cores only speed up the parallel part (Gene Amdahl, 1967):</p>
+<div class="code-block"><pre><code class="hljs">speedup = 1 / ((1 - p) + p / n)       p = parallel fraction, n = cores</code></pre></div>
+<p>Output of <code>amdahl.py</code>:</p>
+<div class="code-block"><pre><code class="hljs"> parallel part |      1      2      4      8     16     64   1024 | limit
+          50% |   1.00   1.33   1.60   1.78   1.88   1.97   2.00 |     2x
+          90% |   1.00   1.82   3.08   4.71   6.40   8.77   9.91 |    10x
+          99% |   1.00   1.98   3.88   7.48  13.91  39.26  91.18 |   100x</code></pre></div>
+<p>With 10 percent serial work, no number of cores beats 10x. <strong>Gustafson&#39;s law</strong> (1988) is the hopeful twist: with more cores people solve <em>bigger</em> problems, and the parallel part grows. Training bigger models on more GPUs is exactly that.</p>
+<h2 id="11-why-moores-law-slowed">11. Why Moore&#39;s law slowed<a class="h-anchor" href="#11-why-moores-law-slowed" aria-label="Link to this section">#</a></h2>
+<p>In 1965 Gordon Moore observed transistor counts doubling every year, revised in 1975 to every two years. Alongside it, <strong>Dennard scaling</strong> meant smaller transistors used proportionally less power, so clocks rose for free. Around 2005 Dennard scaling broke: tiny transistors leak current, voltage stopped falling, and faster clocks meant more heat than a chip could shed (the <strong>power wall</strong>). Clocks stalled at a few GHz. Transistor counts kept growing, more slowly and expensively, and went into more cores, bigger caches, and <strong>specialized hardware</strong>.</p>
+<h2 id="12-specialized-chips-gpu-tpu-npu">12. Specialized chips: GPU, TPU, NPU<a class="h-anchor" href="#12-specialized-chips-gpu-tpu-npu" aria-label="Link to this section">#</a></h2>
+<p>A CPU core spends most of its transistors on <em>guessing</em>: predictors, out-of-order machinery, big caches. Great for unpredictable code, wasted on doing the same maths to millions of numbers.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Chip</th>
+<th>Built for</th>
+<th>Key idea</th>
+</tr></thead>
+<tbody><tr><td><strong>GPU</strong></td>
+<td>graphics, then data-parallel maths, now AI</td>
+<td>thousands of simple cores; NVIDIA runs threads in <strong>warps</strong> of 32 executing the same instruction (SIMT) and hides memory latency by switching warps instead of relying on big caches; very high memory bandwidth</td>
+</tr>
+<tr><td><strong>TPU</strong> (Google)</td>
+<td>neural network matrix maths</td>
+<td>a <strong>systolic array</strong>: a grid of multiply-add units passing data to neighbours, so each value fetched is reused many times</td>
+</tr>
+<tr><td><strong>NPU</strong></td>
+<td>AI on phones and laptops at low power</td>
+<td>small matrix engines with low-precision (often 8-bit) arithmetic for face unlock, speech, photos and small on-device models</td>
+</tr>
+</tbody></table></div>
+<p>GPUs add <strong>tensor cores</strong> (a small matrix multiply in one step) and low-precision formats like FP16, BF16 and FP8, since neural networks tolerate rounding. Even CPUs join in: the Intel chip that tested this lesson lists <code>amx</code> and <code>avx512_bf16</code> in its flags. For large language models the limit is often <em>moving data</em>, not maths: every token streams billions of weights from memory, which is why AI chips use <strong>HBM</strong> (high bandwidth memory stacked beside the processor). Everything about locality applies at data-centre scale.</p>
+<h2 id="13-how-ai-is-changing-it">13. How AI is changing it<a class="h-anchor" href="#13-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>AI is the main customer.</strong> New chip features are often justified by neural networks: matrix units, low precision, huge bandwidth, fast chip-to-chip links for training on thousands of accelerators.</li>
+<li><strong>AI in chip design.</strong> Companies and researchers apply machine learning to design steps such as block placement and tuning tool settings; how far it beats expert humans is still debated.</li>
+<li><strong>Verify suggestions.</strong> An assistant can suggest a blocked loop or explain a profile, but cannot feel your cache. Experiments like these are how you check a suggested optimisation on real hardware.</li>
+<li><strong>Open ISAs.</strong> RISC-V lets anyone build a custom chip without licence fees, so many AI accelerator startups use RISC-V cores to drive their matrix engines.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All code is in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C04-arch" class="ext code-link" rel="noopener">code/cs-core/C04-arch/</a>; its README lists each file and the numbers measured when this lesson was written.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> code/cs-core/C04-<span class="hljs-built_in">arch</span>
+make &amp;&amp; make run      <span class="hljs-comment"># builds and runs everything, about 30 seconds</span>
+lscpu                 <span class="hljs-comment"># your own cache sizes (Linux)</span>
+make clean</code></pre></div>
+<p>Order: <code>cache_traversal</code> (section 6), <code>cache_levels</code> (5), <code>branch_prediction</code> (3), <code>false_sharing</code> (8), <code>simd_sum</code> (9), <code>amdahl.py</code> (10). Before each run, write down your guess. After, explain the result in one sentence using this lesson&#39;s words.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>ISA / microarchitecture / CISC / RISC / micro-operations</strong></li>
+<li><strong>Datapath / ALU / pipelining / latency / throughput / hazard / forwarding / bubble</strong></li>
+<li><strong>Branch prediction / misprediction / branch target buffer / cmov</strong></li>
+<li><strong>Superscalar / out-of-order / register renaming / reorder buffer / speculative execution</strong></li>
+<li><strong>Memory hierarchy / locality / cache line / hit / miss / prefetcher</strong></li>
+<li><strong>Direct-mapped / set-associative / tag, index, offset / write-back / blocking</strong></li>
+<li><strong>Virtual memory / page table / page fault / MMU / TLB / huge pages</strong></li>
+<li><strong>Cache coherence / MESI / false sharing / memory consistency model</strong></li>
+<li><strong>SIMD / auto-vectorization / memory-bound / compute-bound</strong></li>
+<li><strong>Amdahl&#39;s law / Gustafson&#39;s law / Moore&#39;s law / Dennard scaling / power wall</strong></li>
+<li><strong>GPU / warp / TPU / systolic array / NPU / tensor core / HBM</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Explain the difference between an ISA and a microarchitecture, using x86-64 and two Intel chips.</li>
+<li>Why does <code>lw x5, 0(x6)</code> followed by <code>add x7, x5, x1</code> cost a bubble even with forwarding?</li>
+<li>A cache is 64 KB, 4-way set-associative, with 64-byte lines. How many sets, and how many offset and index bits?</li>
+<li>Two threads each update their own counter, yet two threads are slower than one. What is happening and how do you fix it?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Find your cache sizes.</strong> Plot <code>cache_levels</code> output (log scale on the x axis), mark the jumps and compare with <code>lscpu</code>. Then make the cycle sequential (<code>next[i] = i + 1</code>) and explain why the steps almost vanish.</li>
+<li><strong>Blocked transpose.</strong> Write a simple <code>transpose(dst, src, n)</code> and a 32 x 32 tiled one. Time both for n = 4096 and explain the gap using sections 6 and 7.</li>
+<li><strong>Amdahl in practice.</strong> Sum a big array with 1, 2 and 4 pthreads plus a deliberately serial setup step. Measure the speedup and estimate p.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Computer Architecture: A Quantitative Approach</strong> by John Hennessy and David Patterson: the standard graduate text on pipelines, out-of-order cores, memory systems and domain-specific chips.</li>
+<li><strong>Computer Organization and Design, RISC-V Edition</strong> by David Patterson and John Hennessy: the undergraduate companion that builds a RISC-V datapath and pipeline step by step.</li>
+<li><strong>Computer Systems: A Programmer&#39;s Perspective</strong> by Randal Bryant and David O&#39;Hallaron: architecture from the programmer&#39;s side, with outstanding chapters on caches and virtual memory.</li>
+<li><strong>What Every Programmer Should Know About Memory</strong> by Ulrich Drepper (2007): DRAM, caches, TLBs and NUMA in measured detail.</li>
+<li><strong>A Primer on Memory Consistency and Cache Coherence</strong> by Vijay Nagarajan, Daniel Sorin, Mark Hill and David Wood: the precise treatment of what section 8 introduces.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="C4" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-C" href="../books/C3.html" rel="prev" data-book="C3"><small>← Previous on the CS core wing</small><strong>C3: Algorithms and complexity</strong></a><a class="pn pn-next part-C" href="../books/C5.html" rel="next" data-book="C5"><small>Next → on the CS core wing</small><strong>C5: Computer networks</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

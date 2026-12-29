@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M11: Data, databases and SQL · Binary to LLMs</title>
+<meta name="description" content="Data, databases and SQL. Why we need databases instead of just files; The relational model: tables, rows, keys; SQL basics you&#39;ll use forever; NoSQL, data warehouses and &quot;big data&quot;, and when each fits; How data became the fuel for machine learning">
+<meta property="og:title" content="M11: Data, databases and SQL · Binary to LLMs">
+<meta property="og:description" content="Data, databases and SQL. Why we need databases instead of just files; The relational model: tables, rows, keys; SQL basics you&#39;ll use forever; NoSQL, data warehouses and &quot;big data&quot;, and when each fits; How data became the fuel for machine learning">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M11" data-next="books/M12.html" data-prev="books/M10.html" data-up="floors/1971.html" data-down="floors/1969.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-why-not-just-use-files">1. Why not just use files?</a></li><li class="toc-2"><a href="#2-the-relational-model-1970">2. The relational model (1970)</a></li><li class="toc-2"><a href="#3-sql-asking-questions">3. SQL: asking questions</a></li><li class="toc-3"><a href="#transactions-and-acid">Transactions and ACID</a></li><li class="toc-3"><a href="#indexes">Indexes</a></li><li class="toc-2"><a href="#4-nosql-when-tables-dont-fit">4. NoSQL: when tables don&#39;t fit</a></li><li class="toc-2"><a href="#5-analytics-warehouses-big-data-lakes">5. Analytics: warehouses, big data, lakes</a></li><li class="toc-2"><a href="#6-where-data-meets-ai">6. Where data meets AI</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M11">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1970.html">Floor 1970</a></li><li><span aria-current="page">M11: Data, databases and SQL</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M11</span> Data, databases and SQL</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 1960s to 2010s · <strong>Time to read:</strong> about 25 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M11" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/11-data-databases-and-sql.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Why we need databases instead of just files</li><li>The relational model: tables, rows, keys</li><li>SQL basics you&#39;ll use forever</li><li>NoSQL, data warehouses and &quot;big data&quot;, and when each fits</li><li>How data became the fuel for machine learning</li></ul></section>
+<aside class="callout callout-example real-life" aria-labelledby="example-title"><p class="callout-title" id="example-title"><span aria-hidden="true">🌍</span> Real-life example</p><p>Imagine a shop storing orders in a spreadsheet file. Problems pile up fast: Two cashiers save at the same time → one person&#39;s changes vanish; The power cuts mid-save → the file is corrupted; Finding &quot;all orders from Bangalore last month over ₹5,000&quot; in a million rows is slow; A customer&#39;s address is copied into 50 order rows; they move,…</p><p><a href="#real-life-example">Read it in the book</a></p></aside>
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1970.html"><span class="chip-id">1970</span><span class="chip-title">Floor 1970</span></a><a class="chip chip-floor" href="../floors/1974.html"><span class="chip-id">1974</span><span class="chip-title">Floor 1974</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-why-not-just-use-files">1. Why not just use files?<a class="h-anchor" href="#1-why-not-just-use-files" aria-label="Link to this section">#</a></h2>
+<p id="real-life-example">Imagine a shop storing orders in a spreadsheet file. Problems pile up fast:</p>
+<ul>
+<li>Two cashiers save at the same time → one person&#39;s changes vanish.</li>
+<li>The power cuts mid-save → the file is corrupted.</li>
+<li>Finding &quot;all orders from Bangalore last month over ₹5,000&quot; in a million rows is slow.</li>
+<li>A customer&#39;s address is copied into 50 order rows; they move, and you update 49.</li>
+</ul>
+<p>A <strong>database</strong> is software designed to store data safely, let many people use it at once, and answer questions quickly. The program managing it is a <strong>DBMS</strong> (Database Management System).</p>
+<h2 id="2-the-relational-model-1970">2. The relational model (1970)<a class="h-anchor" href="#2-the-relational-model-1970" aria-label="Link to this section">#</a></h2>
+<p>In <strong>1970</strong> Edgar F. Codd at IBM published the <strong>relational model</strong>: store data in <strong>tables</strong> (he called them relations), and describe <em>what</em> data you want rather than <em>how</em> to find it.</p>
+<p><strong>customers</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>customer_id</th>
+<th>name</th>
+<th>city</th>
+</tr></thead>
+<tbody><tr><td>1</td>
+<td>Asha</td>
+<td>Bangalore</td>
+</tr>
+<tr><td>2</td>
+<td>Ravi</td>
+<td>Mysore</td>
+</tr>
+</tbody></table></div>
+<p><strong>orders</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>order_id</th>
+<th>customer_id</th>
+<th>amount</th>
+<th>order_date</th>
+</tr></thead>
+<tbody><tr><td>101</td>
+<td>1</td>
+<td>4500</td>
+<td>2026-11-02</td>
+</tr>
+<tr><td>102</td>
+<td>1</td>
+<td>7200</td>
+<td>2026-11-15</td>
+</tr>
+<tr><td>103</td>
+<td>2</td>
+<td>1200</td>
+<td>2026-11-20</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Each <strong>row</strong> is one record; each <strong>column</strong> is one attribute.</li>
+<li>A <strong>primary key</strong> uniquely identifies a row (<code>customer_id</code> in customers).</li>
+<li>A <strong>foreign key</strong> points to a row in another table (<code>orders.customer_id</code> → <code>customers.customer_id</code>).</li>
+<li><strong>Normalisation</strong>: store each fact once (Asha&#39;s city lives only in <code>customers</code>) and link with keys. No more 49-out-of-50 updates.</li>
+</ul>
+<h2 id="3-sql-asking-questions">3. SQL: asking questions<a class="h-anchor" href="#3-sql-asking-questions" aria-label="Link to this section">#</a></h2>
+<p><strong>SQL</strong> (Structured Query Language) was developed at IBM in the 1970s (first called SEQUEL, 1974, by Donald Chamberlin and Raymond Boyce). It became the standard language for relational databases and is still one of the most-used languages in the world. It&#39;s <strong>declarative</strong>: you say what result you want, and the database works out how to get it fast.</p>
+<div class="code-block" data-lang="SQL"><pre><code class="hljs language-sql"><span class="hljs-comment">-- All orders over 5000</span>
+<span class="hljs-keyword">SELECT</span> order_id, amount
+<span class="hljs-keyword">FROM</span> orders
+<span class="hljs-keyword">WHERE</span> amount <span class="hljs-operator">&gt;</span> <span class="hljs-number">5000</span>;
+
+<span class="hljs-comment">-- Total spent per customer, highest first</span>
+<span class="hljs-keyword">SELECT</span> c.name, <span class="hljs-built_in">SUM</span>(o.amount) <span class="hljs-keyword">AS</span> total
+<span class="hljs-keyword">FROM</span> customers c
+<span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.customer_id <span class="hljs-operator">=</span> c.customer_id
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> c.name
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> total <span class="hljs-keyword">DESC</span>;</code></pre></div>
+<p>The core verbs: <code>SELECT</code> (read), <code>INSERT</code> (add), <code>UPDATE</code> (change), <code>DELETE</code> (remove), plus <code>JOIN</code> (combine tables), <code>GROUP BY</code> (summarise), <code>WHERE</code> (filter).</p>
+<p>Popular relational databases: <strong>Oracle</strong> (1979), <strong>Microsoft SQL Server</strong>, <strong>MySQL</strong> (1995), <strong>PostgreSQL</strong> (grew out of Berkeley&#39;s POSTGRES project, renamed 1996), <strong>SQLite</strong> (2000, a tiny database inside a single file; it&#39;s in every phone and browser).</p>
+<h3 id="transactions-and-acid">Transactions and ACID<a class="h-anchor" href="#transactions-and-acid" aria-label="Link to this section">#</a></h3>
+<p>A <strong>transaction</strong> groups steps that must all happen or none happen. Moving ₹1,000 from Asha to Ravi means &quot;subtract from Asha&quot; <em>and</em> &quot;add to Ravi&quot;. Relational databases guarantee <strong>ACID</strong>:</p>
+<ul>
+<li><strong>Atomic</strong>: all or nothing.</li>
+<li><strong>Consistent</strong>: rules (like &quot;balance can&#39;t be negative&quot;) always hold.</li>
+<li><strong>Isolated</strong>: simultaneous transactions don&#39;t trip over each other.</li>
+<li><strong>Durable</strong>: once confirmed, it survives a crash.</li>
+</ul>
+<p>That&#39;s why banks, airlines and shops trust relational databases.</p>
+<h3 id="indexes">Indexes<a class="h-anchor" href="#indexes" aria-label="Link to this section">#</a></h3>
+<p>An <strong>index</strong> is like the index at the back of a book: a sorted lookup structure so the database can jump straight to matching rows instead of scanning everything. Good indexes turn a 10-second query into a 10-millisecond one.</p>
+<h2 id="4-nosql-when-tables-dont-fit">4. NoSQL: when tables don&#39;t fit<a class="h-anchor" href="#4-nosql-when-tables-dont-fit" aria-label="Link to this section">#</a></h2>
+<p>In the 2000s, web giants hit limits: billions of users, data spread across thousands of machines, and data that didn&#39;t fit neat tables. A family of <strong>NoSQL</strong> (&quot;not only SQL&quot;) databases appeared:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Type</th>
+<th>Stores data as</th>
+<th>Examples</th>
+<th>Good for</th>
+</tr></thead>
+<tbody><tr><td>Document</td>
+<td>JSON-like documents</td>
+<td>MongoDB (2009)</td>
+<td>Flexible app data, user profiles</td>
+</tr>
+<tr><td>Key-value</td>
+<td>key → value pairs</td>
+<td>Redis (2009), DynamoDB</td>
+<td>Caching, sessions, super-fast lookups</td>
+</tr>
+<tr><td>Wide-column</td>
+<td>Rows with flexible columns across many machines</td>
+<td>Cassandra (2008)</td>
+<td>Massive write-heavy data</td>
+</tr>
+<tr><td>Graph</td>
+<td>Nodes and relationships</td>
+<td>Neo4j</td>
+<td>Social networks, fraud rings, recommendations</td>
+</tr>
+</tbody></table></div>
+<p>Trade-off: many NoSQL systems relax some ACID guarantees to scale across many machines. Today the line is blurry: PostgreSQL stores JSON well, and many NoSQL systems added transactions. A sensible default for a new app is still a relational database like PostgreSQL, and you reach for others when you have a specific need.</p>
+<h2 id="5-analytics-warehouses-big-data-lakes">5. Analytics: warehouses, big data, lakes<a class="h-anchor" href="#5-analytics-warehouses-big-data-lakes" aria-label="Link to this section">#</a></h2>
+<p>Running the shop (<strong>OLTP</strong>, online transaction processing) is different from analysing it (<strong>OLAP</strong>, online analytical processing: &quot;which products sell best on weekends by region?&quot;).</p>
+<ul>
+<li><strong>Data warehouse</strong>: a database built for big analytical queries over history. Modern cloud ones: Snowflake, Google BigQuery, Amazon Redshift.</li>
+<li><strong>ETL / ELT</strong>: Extract data from apps, Transform it (clean, join), Load it into the warehouse.</li>
+<li><strong>Big data</strong> (mid-2000s onward): when data is too large for one machine. <strong>Hadoop</strong> (2006) spread storage and computation across clusters; <strong>Apache Spark</strong> (from 2009 at UC Berkeley) made it much faster by working in memory.</li>
+<li><strong>Data lake</strong>: cheap storage holding raw files of every kind (logs, images, CSVs) for later analysis.</li>
+<li><strong>BI tools</strong> (Tableau, Power BI, Looker) sit on top so analysts can build dashboards without much code.</li>
+</ul>
+<h2 id="6-where-data-meets-ai">6. Where data meets AI<a class="h-anchor" href="#6-where-data-meets-ai" aria-label="Link to this section">#</a></h2>
+<p>Machine learning is learning patterns <em>from data</em>. The explosion of digital data (web pages, photos, clicks, sensor readings) in the 2000s and 2010s is a big reason AI took off:</p>
+<ul>
+<li>ImageNet (2009) gave researchers 14 million labelled images, enabling the deep learning breakthrough (Lesson 15).</li>
+<li>LLMs are trained on huge amounts of text gathered from the web, books and code (Lessons 16 and 17).</li>
+<li><strong>Vector databases</strong> (Pinecone, Weaviate, pgvector for PostgreSQL, 2020s) store text as lists of numbers so an AI system can find passages by meaning, which powers RAG (Lesson 19).</li>
+</ul>
+<p>And in day-to-day data jobs, the toolkit is: <strong>SQL</strong> to pull data, <strong>Python</strong> (pandas) to clean and analyse, a <strong>BI tool</strong> to show it.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Database / DBMS</strong>: organised data store and the software that runs it</li>
+<li><strong>Table, row, column, primary key, foreign key</strong></li>
+<li><strong>SQL</strong>: declarative language for relational data</li>
+<li><strong>Transaction / ACID</strong>: all-or-nothing safety guarantees</li>
+<li><strong>Index</strong>: lookup structure for fast queries</li>
+<li><strong>NoSQL</strong>: document, key-value, wide-column, graph databases</li>
+<li><strong>OLTP vs OLAP / data warehouse / ETL</strong>: running the business vs analysing it</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why is copying a customer&#39;s address into every order row a bad idea?</li>
+<li>Write a SQL query to find all customers from Bangalore.</li>
+<li>What does &quot;atomic&quot; mean in ACID, using the money-transfer example?</li>
+<li>When might you choose Redis over PostgreSQL?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M10.html">Lesson 10</a> · <strong>Next:</strong> <a href="../books/M12.html">Lesson 12: Choosing a language: why Python here, Java there</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M11" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M10.html" rel="prev" data-book="M10"><small>← Previous on the Start-here path</small><strong>M10: The internet and the web</strong></a><a class="pn pn-next part-M" href="../books/M12.html" rel="next" data-book="M12"><small>Next → on the Start-here path</small><strong>M12: Choosing a language: why Python here, Java there</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

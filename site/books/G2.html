@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2: Python in depth · Binary to LLMs</title>
+<meta name="description" content="Python in depth. Where Python came from, the Python 2 to 3 split, and why Python won data science and AI; How CPython runs your code: source, bytecode (seen with dis) and the interpreter loop; The data model: everything is an object, names are labels, and mutability; Closures, decorators,…">
+<meta property="og:title" content="G2: Python in depth · Binary to LLMs">
+<meta property="og:description" content="Python in depth. Where Python came from, the Python 2 to 3 split, and why Python won data science and AI; How CPython runs your code: source, bytecode (seen with dis) and the interpreter loop; The data model: everything is an object, names are labels, and mutability; Closures, decorators,…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-G" data-book="G2" data-next="books/M8.html" data-prev="books/M6.html" data-up="floors/1992.html" data-down="floors/1990.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-python-got-here">1. How Python got here</a></li><li class="toc-2"><a href="#2-how-cpython-runs-your-code">2. How CPython runs your code</a></li><li class="toc-2"><a href="#3-the-data-model-everything-is-an-object">3. The data model: everything is an object</a></li><li class="toc-2"><a href="#4-functions-closures-and-decorators">4. Functions, closures and decorators</a></li><li class="toc-2"><a href="#5-iterators-generators-and-comprehensions">5. Iterators, generators and comprehensions</a></li><li class="toc-2"><a href="#6-context-managers">6. Context managers</a></li><li class="toc-2"><a href="#7-classes-and-dunder-methods">7. Classes and dunder methods</a></li><li class="toc-2"><a href="#8-type-hints-and-mypy">8. Type hints and mypy</a></li><li class="toc-2"><a href="#9-modules-packages-and-environments">9. Modules, packages and environments</a></li><li class="toc-2"><a href="#10-errors-and-exceptions">10. Errors and exceptions</a></li><li class="toc-2"><a href="#11-the-gil-and-concurrency">11. The GIL and concurrency</a></li><li class="toc-2"><a href="#12-performance-measure-then-fix">12. Performance: measure, then fix</a></li><li class="toc-2"><a href="#13-testing-with-pytest">13. Testing with pytest</a></li><li class="toc-2"><a href="#14-packaging-a-library-with-pyprojecttoml">14. Packaging a library with pyproject.toml</a></li><li class="toc-2"><a href="#15-how-ai-is-changing-python-work">15. How AI is changing Python work</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-G" data-book-page="G2">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1991.html">Floor 1991</a></li><li><span aria-current="page">G2: Python in depth</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-G">G</span> Language guides</p>
+  <h1><span class="book-head-id">G2</span> Python in depth</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who already writes everyday Python (loops, functions, lists, dicts) and wants to understand how it really works and write it like a professional · <strong>Before this:</strong> <a href="../books/M5.html">Lesson 5: C from scratch</a>, <a href="../books/M7.html">Lesson 7: High-level languages, compilers and interpreters</a>, <a href="../books/M9.html">Lesson 9: Personal computers and OOP</a>, <a href="../books/M12.html">Lesson 12: Choosing a language</a> · <strong>Time to read:</strong> about 70 minutes, plus an evening of building</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="G2" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/languages/G02-python-in-depth.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Where Python came from, the Python 2 to 3 split, and why Python won data science and AI</li><li>How CPython runs your code: source, bytecode (seen with <code>dis</code>) and the interpreter loop</li><li>The data model: everything is an object, names are labels, and mutability</li><li>Closures, decorators, generators, comprehensions, context managers and dunder methods</li><li>Dataclasses, type hints and mypy, modules, packages, virtual environments, pip and uv</li><li>The GIL, and when to use threads, processes or asyncio (plus the new free-threaded build)</li><li>Profiling, NumPy vectorisation and dropping to C; testing with pytest; packaging with <code>pyproject.toml</code></li><li>Build along: <code>logscope</code>, a typed, tested, installable log analyser with an asyncio part</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a><a class="chip part-M" href="../books/M7.html" data-book="M7" title="High-level languages, compilers and interpreters"><span class="chip-id">M7</span><span class="chip-title">High-level languages, compilers and interpreters</span></a><a class="chip part-M" href="../books/M9.html" data-book="M9" title="Personal computers and object-oriented programming"><span class="chip-id">M9</span><span class="chip-title">Personal computers and object-oriented programming</span></a><a class="chip part-M" href="../books/M12.html" data-book="M12" title="Choosing a language: why Python here, Java there"><span class="chip-id">M12</span><span class="chip-title">Choosing a language: why Python here, Java there</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1991.html"><span class="chip-id">1991</span><span class="chip-title">Floor 1991</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/languages/G02-python"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/languages/G02-python</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-python-got-here">1. How Python got here<a class="h-anchor" href="#1-how-python-got-here" aria-label="Link to this section">#</a></h2>
+<p>In late <strong>1989</strong> <strong>Guido van Rossum</strong>, a programmer at the CWI research institute in the Netherlands, started a hobby project over the Christmas holidays: a scripting language that was easy to read, sitting between shell scripts and C. He named it after the comedy show <em>Monty Python&#39;s Flying Circus</em>. The first public release came in <strong>February 1991</strong>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1991</td>
+<td>Python 0.9.0 released, already with classes, exceptions, lists and dicts</td>
+</tr>
+<tr><td>2000</td>
+<td>Python 2.0: list comprehensions and a garbage collector for reference cycles</td>
+</tr>
+<tr><td>2006 to 2008</td>
+<td>NumPy (2006), scikit-learn (2007) and pandas (2008) appear</td>
+</tr>
+<tr><td>2008</td>
+<td><strong>Python 3.0</strong>: a deliberate break to fix old design mistakes</td>
+</tr>
+<tr><td>2015</td>
+<td>Python 3.5: <code>async</code>/<code>await</code> and type hints (PEP 484). TensorFlow is released</td>
+</tr>
+<tr><td>2016</td>
+<td>PyTorch released</td>
+</tr>
+<tr><td>2018</td>
+<td>Guido steps down as &quot;Benevolent Dictator For Life&quot;; an elected steering council takes over</td>
+</tr>
+<tr><td>2020</td>
+<td><strong>Python 2 reaches end of life</strong> on 1 January; its last release, 2.7.18, ships in April</td>
+</tr>
+<tr><td>2022</td>
+<td>Python 3.11 runs typical code noticeably faster (the &quot;Faster CPython&quot; work)</td>
+</tr>
+<tr><td>2024</td>
+<td>Python 3.13: an experimental <strong>free-threaded build</strong> without the GIL, and an experimental JIT</td>
+</tr>
+<tr><td>2025</td>
+<td>Python 3.14: the free-threaded build becomes officially supported, though still optional</td>
+</tr>
+</tbody></table></div>
+<p><strong>Python 2 vs 3.</strong> Python 3 changed things that broke old code on purpose: <code>print</code> became a function (<code>print(&quot;hi&quot;)</code> instead of <code>print &quot;hi&quot;</code>), strings became Unicode by default with a separate <code>bytes</code> type, and <code>5 / 2</code> became <code>2.5</code> (use <code>//</code> for whole-number division). Moving big codebases took more than a decade, which is why the end of Python 2 in 2020 was such a milestone. Today you will only meet Python 2 in very old systems.</p>
+<p><strong>Why Python won data science and AI.</strong> Python itself is slow for number crunching, but it is very good at <strong>gluing fast code together</strong>. NumPy put arrays of numbers in C memory and let Python describe what to do with them. That meant scientists could write readable code that ran at C speed. Then came pandas, scikit-learn, Jupyter notebooks, and finally TensorFlow and PyTorch, which did the same trick with GPUs (Lesson 15). Once researchers published in Python, everyone followed, and the network effect has kept it on top through the LLM era (Lessons 17 to 20).</p>
+<h2 id="2-how-cpython-runs-your-code">2. How CPython runs your code<a class="h-anchor" href="#2-how-cpython-runs-your-code" aria-label="Link to this section">#</a></h2>
+<p>&quot;Python&quot; is the language; <strong>CPython</strong> is the main program that runs it, written in C (Lesson 5). Running <code>python3 app.py</code> goes through these steps:</p>
+<div class="code-block"><pre><code class="hljs">app.py --tokenise--&gt; tokens --parse--&gt; syntax tree (AST) --compile--&gt; bytecode --&gt; interpreter loop
+                                                                      (cached as __pycache__/*.pyc)</code></pre></div>
+<p>The <strong>interpreter loop</strong> is a big C <code>switch</code> that reads one bytecode instruction at a time and does it. You can see the bytecode with the standard <code>dis</code> module:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> dis
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">add_tax</span>(<span class="hljs-params">price, rate=<span class="hljs-number">0.18</span></span>):
+    total = price * (<span class="hljs-number">1</span> + rate)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">round</span>(total, <span class="hljs-number">2</span>)
+
+dis.dis(add_tax)</code></pre></div>
+<p>Real output on Python 3.13:</p>
+<div class="code-block"><pre><code class="hljs">  7           LOAD_FAST                0 (price)
+              LOAD_CONST               1 (1)
+              LOAD_FAST                1 (rate)
+              BINARY_OP                0 (+)
+              BINARY_OP                5 (*)
+              STORE_FAST               2 (total)
+
+  8           LOAD_GLOBAL              1 (round + NULL)
+              LOAD_FAST                2 (total)
+              LOAD_CONST               2 (2)
+              CALL                     2
+              RETURN_VALUE</code></pre></div>
+<p>Like Java&#39;s bytecode (Guide G1), this is a <strong>stack machine</strong>: push <code>price</code>, push <code>1</code>, push <code>rate</code>, add the top two, multiply, store. The big difference from Java is that CPython has traditionally <strong>interpreted</strong> this forever instead of JIT-compiling it, and it must check types at run time on every <code>BINARY_OP</code> because <code>+</code> could mean adding ints, joining strings or calling your own <code>__add__</code>. That is why a pure Python loop is roughly 10 to 100 times slower than the same loop in C. Since 3.11, CPython <strong>specialises</strong> instructions it has seen with the same types many times (an add that always gets two ints gets a faster int-only version), which is a big part of the 3.11 speed-up. Exact instruction names change between versions, so your output may differ a little.</p>
+<h2 id="3-the-data-model-everything-is-an-object">3. The data model: everything is an object<a class="h-anchor" href="#3-the-data-model-everything-is-an-object" aria-label="Link to this section">#</a></h2>
+<p>In Python, every value is an <strong>object</strong> with three things: an <strong>identity</strong> (<code>id(x)</code>, in CPython its memory address), a <strong>type</strong> (<code>type(x)</code>) and a <strong>value</strong>. Integers, strings, functions, classes and modules are all objects.</p>
+<p>A variable is not a box holding a value, as in C. It is a <strong>name</strong> (a label) attached to an object. Assignment never copies; it attaches another label:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">a = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]
+b = a              <span class="hljs-comment"># a second label on the SAME list</span>
+b.append(<span class="hljs-number">4</span>)
+<span class="hljs-built_in">print</span>(a)           <span class="hljs-comment"># [1, 2, 3, 4]</span>
+<span class="hljs-built_in">print</span>(a <span class="hljs-keyword">is</span> b)      <span class="hljs-comment"># True: same object</span>
+c = a.copy()       <span class="hljs-comment"># a genuinely new list</span></code></pre></div>
+<p>Objects are either <strong>mutable</strong> (can change in place: <code>list</code>, <code>dict</code>, <code>set</code>, most of your own classes) or <strong>immutable</strong> (cannot: <code>int</code>, <code>float</code>, <code>str</code>, <code>tuple</code>, <code>frozenset</code>). &quot;Changing&quot; an immutable object really makes a new one and moves the label: after <code>s += &quot; Patel&quot;</code>, <code>s</code> points to a new string.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Check</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody><tr><td><code>x == y</code></td>
+<td>same <strong>value</strong> (calls <code>__eq__</code>)</td>
+</tr>
+<tr><td><code>x is y</code></td>
+<td>same <strong>object</strong> (same identity). Use it for <code>None</code>: <code>if x is None</code></td>
+</tr>
+</tbody></table></div>
+<p>The most famous trap follows from this. A default argument is created <strong>once</strong>, when the function is defined:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">add_item_bad</span>(<span class="hljs-params">item, basket=[]</span>):       <span class="hljs-comment"># one shared list for every call!</span>
+    basket.append(item)
+    <span class="hljs-keyword">return</span> basket
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">add_item_good</span>(<span class="hljs-params">item, basket=<span class="hljs-literal">None</span></span>):
+    <span class="hljs-keyword">if</span> basket <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        basket = []
+    basket.append(item)
+    <span class="hljs-keyword">return</span> basket</code></pre></div>
+<p><code>add_item_bad(&quot;apple&quot;)</code> then <code>add_item_bad(&quot;mango&quot;)</code> gives <code>[&#39;apple&#39;, &#39;mango&#39;]</code> the second time. Functions receive references, so a function can <strong>mutate</strong> an object you pass in, but <strong>rebinding</strong> the parameter (<code>lst = [...]</code>) only moves its local label.</p>
+<p>CPython frees memory mainly by <strong>reference counting</strong>: each object counts how many labels point to it and is freed the moment that count hits zero. A separate <strong>cycle collector</strong> finds groups of objects that only point at each other. Compare Java&#39;s tracing GC (Guide G1) and C&#39;s manual <code>free</code> (Lesson 5).</p>
+<h2 id="4-functions-closures-and-decorators">4. Functions, closures and decorators<a class="h-anchor" href="#4-functions-closures-and-decorators" aria-label="Link to this section">#</a></h2>
+<p>Functions are objects: you can store them, pass them and return them (<code>sorted(names, key=str.lower)</code> passes a function). Parameters can be positional-only (before <code>/</code>), collected (<code>*args</code> into a tuple, <code>**kwargs</code> into a dict) or keyword-only (after <code>*</code>).</p>
+<p>A <strong>closure</strong> is a function that remembers variables from the function that created it, even after that function has returned:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">make_counter</span>():
+    count = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">counter</span>():
+        <span class="hljs-keyword">nonlocal</span> count        <span class="hljs-comment"># without this, count += 1 would create a new local variable</span>
+        count += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> count
+    <span class="hljs-keyword">return</span> counter
+
+c1 = make_counter()
+c1(), c1(), c1()              <span class="hljs-comment"># 1, 2, 3, and a second counter starts again at 1</span></code></pre></div>
+<p>A <strong>decorator</strong> is just a function that takes a function and returns a new one. The <code>@</code> line is shorthand for <code>slow_sum = timed(slow_sum)</code>:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> functools, time
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">timed</span>(<span class="hljs-params">fn</span>):
+<span class="hljs-meta">    @functools.wraps(<span class="hljs-params">fn</span>)                 </span><span class="hljs-comment"># keep the original name and docstring</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">wrapper</span>(<span class="hljs-params">*args, **kwargs</span>):
+        start = time.perf_counter()
+        result = fn(*args, **kwargs)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{fn.__name__}</span> took <span class="hljs-subst">{(time.perf_counter() - start) * <span class="hljs-number">1000</span>:<span class="hljs-number">.2</span>f}</span> ms&quot;</span>)
+        <span class="hljs-keyword">return</span> result
+    <span class="hljs-keyword">return</span> wrapper
+
+<span class="hljs-meta">@timed</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">slow_sum</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">range</span>(n))</code></pre></div>
+<p>A decorator that takes arguments, like <code>@retry(times=3)</code>, needs one more layer: <code>retry(3)</code> returns the real decorator. You use decorators all the time: <code>@property</code>, <code>@dataclass</code>, <code>@functools.lru_cache</code> (memoisation: <code>fib(80)</code> becomes instant), FastAPI&#39;s <code>@app.get(&quot;/&quot;)</code>, pytest&#39;s <code>@pytest.fixture</code>. <code>03_functions.py</code> has all of them.</p>
+<h2 id="5-iterators-generators-and-comprehensions">5. Iterators, generators and comprehensions<a class="h-anchor" href="#5-iterators-generators-and-comprehensions" aria-label="Link to this section">#</a></h2>
+<p>A <code>for</code> loop works on anything <strong>iterable</strong>. Behind the scenes it calls <code>iter(x)</code> to get an <strong>iterator</strong>, then calls <code>next()</code> on it until it raises <code>StopIteration</code>. A class can do this with <code>__iter__</code> and <code>__next__</code>, but a <strong>generator</strong> is far easier: any function containing <code>yield</code>.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">countdown</span>(<span class="hljs-params">start</span>):
+    <span class="hljs-keyword">while</span> start &gt; <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">yield</span> start            <span class="hljs-comment"># hand back a value and PAUSE here, keeping all local variables</span>
+        start -= <span class="hljs-number">1</span>
+
+<span class="hljs-built_in">list</span>(countdown(<span class="hljs-number">5</span>))             <span class="hljs-comment"># [5, 4, 3, 2, 1]</span></code></pre></div>
+<p>Generators are <strong>lazy</strong>: they produce one value at a time, only when asked. An infinite generator is fine, and memory stays tiny. From <code>04_generators.py</code>:</p>
+<div class="code-block"><pre><code class="hljs">list: 8,448,728 bytes, generator: 200 bytes</code></pre></div>
+<p>You can chain generators like Unix pipes (<code>message(only(&quot;ERROR&quot;, lines))</code>), and <code>yield from</code> hands over to another iterable, which makes recursive flattening easy. <strong>Comprehensions</strong> build collections in one readable line, and the parenthesised form is a generator expression:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">passed = [name <span class="hljs-keyword">for</span> name, m <span class="hljs-keyword">in</span> marks.items() <span class="hljs-keyword">if</span> m &gt;= <span class="hljs-number">60</span>]          <span class="hljs-comment"># list</span>
+grades = {name: (<span class="hljs-string">&quot;A&quot;</span> <span class="hljs-keyword">if</span> m &gt;= <span class="hljs-number">80</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;B&quot;</span>) <span class="hljs-keyword">for</span> name, m <span class="hljs-keyword">in</span> marks.items()}   <span class="hljs-comment"># dict</span>
+letters = {name[<span class="hljs-number">0</span>] <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> marks}                              <span class="hljs-comment"># set</span>
+total = <span class="hljs-built_in">sum</span>(x * x <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1_000_000</span>))                       <span class="hljs-comment"># generator: no big list</span></code></pre></div>
+<h2 id="6-context-managers">6. Context managers<a class="h-anchor" href="#6-context-managers" aria-label="Link to this section">#</a></h2>
+<p>A <code>with</code> block guarantees clean-up, even if an error happens inside. You know it from files (<code>with open(...) as f:</code>). Any object with <code>__enter__</code> and <code>__exit__</code> works:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Timer</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__enter__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.start = time.perf_counter()
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>                         <span class="hljs-comment"># this becomes the &quot;as t&quot; variable</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__exit__</span>(<span class="hljs-params">self, exc_type, exc, tb</span>):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{(time.perf_counter() - self.start) * <span class="hljs-number">1000</span>:<span class="hljs-number">.1</span>f}</span> ms&quot;</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>                        <span class="hljs-comment"># False: let exceptions continue upwards</span></code></pre></div>
+<p>The quick way is a generator with <code>@contextlib.contextmanager</code>: code before <code>yield</code> is the setup, code after it (in a <code>finally</code>) is the clean-up. Real uses: database transactions that commit or roll back, locks, temporary directories, and <code>torch.no_grad()</code> in PyTorch.</p>
+<h2 id="7-classes-and-dunder-methods">7. Classes and dunder methods<a class="h-anchor" href="#7-classes-and-dunder-methods" aria-label="Link to this section">#</a></h2>
+<p>Python&#39;s OOP (Lesson 9) is built on <strong>dunder</strong> (&quot;double underscore&quot;) methods. Python&#39;s syntax calls them for you, so your own classes can behave like built-in types:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>You write</th>
+<th>Python calls</th>
+</tr></thead>
+<tbody><tr><td><code>print(m)</code>, <code>str(m)</code></td>
+<td><code>m.__str__()</code> (for users)</td>
+</tr>
+<tr><td><code>repr(m)</code>, the REPL</td>
+<td><code>m.__repr__()</code> (for developers)</td>
+</tr>
+<tr><td><code>a + b</code>, <code>a * 3</code></td>
+<td><code>a.__add__(b)</code>, <code>a.__mul__(3)</code></td>
+</tr>
+<tr><td><code>a == b</code>, <code>a &lt; b</code></td>
+<td><code>__eq__</code>, <code>__lt__</code></td>
+</tr>
+<tr><td><code>len(p)</code>, <code>p[0]</code>, <code>x in p</code></td>
+<td><code>__len__</code>, <code>__getitem__</code>, <code>__contains__</code></td>
+</tr>
+<tr><td><code>for x in p</code></td>
+<td><code>__iter__</code> (or <code>__getitem__</code> as a fallback)</td>
+</tr>
+<tr><td><code>with obj:</code></td>
+<td><code>__enter__</code>, <code>__exit__</code></td>
+</tr>
+<tr><td><code>hash(m)</code>, used by sets and dict keys</td>
+<td><code>__hash__</code></td>
+</tr>
+</tbody></table></div>
+<p><code>06_classes.py</code> builds a <code>Money</code> class where <code>Money(25050) + Money(1000)</code> prints <code>Rs 260.50</code>. <strong>Properties</strong> give attribute syntax with checks behind it (<code>s.cgpa = 11</code> raises an error). Inheritance uses <code>super().__init__(...)</code>, and Python allows multiple inheritance, resolving method lookups in a fixed order called the <strong>MRO</strong> (<code>Dog.__mro__</code>).</p>
+<p><strong>Dataclasses</strong> (Python 3.7) write <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> for you:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> dataclasses <span class="hljs-keyword">import</span> dataclass, field
+
+<span class="hljs-meta">@dataclass(<span class="hljs-params">order=<span class="hljs-literal">True</span></span>)</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Expense</span>:
+    amount: <span class="hljs-built_in">float</span>
+    category: <span class="hljs-built_in">str</span>
+    note: <span class="hljs-built_in">str</span> = <span class="hljs-string">&quot;&quot;</span>
+    tags: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>] = field(default_factory=<span class="hljs-built_in">list</span>)     <span class="hljs-comment"># never a bare [] default (section 3!)</span>
+
+<span class="hljs-meta">@dataclass(<span class="hljs-params">frozen=<span class="hljs-literal">True</span>, slots=<span class="hljs-literal">True</span></span>)                  </span><span class="hljs-comment"># immutable, and lighter in memory</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Point</span>:
+    x: <span class="hljs-built_in">float</span>
+    y: <span class="hljs-built_in">float</span></code></pre></div>
+<h2 id="8-type-hints-and-mypy">8. Type hints and mypy<a class="h-anchor" href="#8-type-hints-and-mypy" aria-label="Link to this section">#</a></h2>
+<p>Python is dynamically typed: types are checked only when code runs. Since Python 3.5 you can add <strong>type hints</strong>:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">summarize</span>(<span class="hljs-params">records: Iterable[LogRecord]</span>) -&gt; Summary: ...
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">parse_line</span>(<span class="hljs-params">line: <span class="hljs-built_in">str</span></span>) -&gt; LogRecord | <span class="hljs-literal">None</span>: ...</code></pre></div>
+<p>Python itself <strong>ignores</strong> hints at run time. Separate tools read them: <strong>mypy</strong> (the first big one, started by Jukka Lehtosalo), Pyright (which powers VS Code&#39;s Pylance) and others check your whole program before it runs, catching mistakes like passing a <code>str</code> where an <code>int</code> is expected or forgetting that a function can return <code>None</code>. It is static typing (Guide G1) that you add gradually. A <strong>Protocol</strong> describes &quot;anything with an <code>area()</code> method&quot; so duck typing stays checkable. In strict mode, mypy requires hints everywhere; our build-along passes <code>mypy --strict</code>. Libraries such as Pydantic and FastAPI also read hints at run time to validate data.</p>
+<h2 id="9-modules-packages-and-environments">9. Modules, packages and environments<a class="h-anchor" href="#9-modules-packages-and-environments" aria-label="Link to this section">#</a></h2>
+<p>A <strong>module</strong> is a <code>.py</code> file; <code>import stats</code> runs it once and caches it. A <strong>package</strong> is a folder of modules, usually with an <code>__init__.py</code>. Python searches for imports in the folders listed in <code>sys.path</code>: your script&#39;s folder first, then the standard library, then <strong>site-packages</strong> where installed packages live. That order is why naming your own file <code>json.py</code> breaks <code>import json</code>.</p>
+<p><code>if __name__ == &quot;__main__&quot;:</code> runs code only when the file is executed directly, not when imported. A <code>__main__.py</code> inside a package makes <code>python -m package</code> work.</p>
+<p>A <strong>virtual environment</strong> is a private copy of site-packages for one project, so project A can use one version of a library and project B another:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">python3 -m venv .venv            <span class="hljs-comment"># create</span>
+<span class="hljs-built_in">source</span> .venv/bin/activate        <span class="hljs-comment"># use it (Windows: .venv\Scripts\activate)</span>
+pip install requests             <span class="hljs-comment"># installs only into .venv</span>
+pip freeze &gt; requirements.txt    <span class="hljs-comment"># record exact versions</span></code></pre></div>
+<p><strong>pip</strong> installs from <strong>PyPI</strong>, the Python package index. <strong>uv</strong> (from Astral, written in Rust, 2024) does the same jobs as pip, venv and more, much faster: <code>uv venv</code>, <code>uv pip install</code>, or full project management with <code>uv add</code> and <code>uv run</code>. Many new projects use it.</p>
+<h2 id="10-errors-and-exceptions">10. Errors and exceptions<a class="h-anchor" href="#10-errors-and-exceptions" aria-label="Link to this section">#</a></h2>
+<p>Python reports problems by raising exceptions. All of them inherit from <code>BaseException</code>, and the ones you normally catch from <code>Exception</code>.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">try</span>:
+    value = <span class="hljs-built_in">int</span>(text)
+<span class="hljs-keyword">except</span> ValueError <span class="hljs-keyword">as</span> e:              <span class="hljs-comment"># catch the specific error you expect</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;not a number:&quot;</span>, e)
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;parsed fine&quot;</span>)             <span class="hljs-comment"># runs only if no exception</span>
+<span class="hljs-keyword">finally</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;always runs&quot;</span>)
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">InsufficientFunds</span>(<span class="hljs-title class_ inherited__">Exception</span>):  <span class="hljs-comment"># your own exception type</span>
+    <span class="hljs-keyword">pass</span>
+
+<span class="hljs-keyword">raise</span> RuntimeError(<span class="hljs-string">&quot;upload failed&quot;</span>) <span class="hljs-keyword">from</span> err    <span class="hljs-comment"># chain: keeps the original cause</span></code></pre></div>
+<p>Rules of thumb: catch the narrowest exception you can; never write a bare <code>except:</code> that hides every bug; and prefer <strong>&quot;easier to ask forgiveness than permission&quot;</strong> (try it and catch the error) over checking everything first, which is the usual Python style. Unlike Java (Guide G1), Python has no checked exceptions.</p>
+<h2 id="11-the-gil-and-concurrency">11. The GIL and concurrency<a class="h-anchor" href="#11-the-gil-and-concurrency" aria-label="Link to this section">#</a></h2>
+<p>CPython has a <strong>Global Interpreter Lock (GIL)</strong>: only one thread can run Python bytecode at a time. It exists because reference counting (section 3) would otherwise need a lock on every object. The GIL is <strong>released</strong> while a thread waits for I/O (network, disk, <code>sleep</code>) and by many C libraries such as NumPy during heavy maths. So:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Tool</th>
+<th>How it works</th>
+<th>Good for</th>
+<th>Real timings from <code>07_concurrency.py</code> (4 cores)</th>
+</tr></thead>
+<tbody><tr><td>plain loop</td>
+<td>one thing at a time</td>
+<td>simple code</td>
+<td>CPU: 0.64 s · I/O (20 waits of 0.2 s): 4.00 s</td>
+</tr>
+<tr><td><code>threading</code> / <code>ThreadPoolExecutor</code></td>
+<td>OS threads sharing memory, one runs Python at a time</td>
+<td>waiting work (I/O): web requests, files</td>
+<td>CPU: 0.57 s (no gain) · I/O: 0.20 s</td>
+</tr>
+<tr><td><code>multiprocessing</code> / <code>ProcessPoolExecutor</code></td>
+<td>separate processes, each with its own interpreter and GIL</td>
+<td>CPU-heavy pure Python</td>
+<td>CPU: 0.15 s (about 4x)</td>
+</tr>
+<tr><td><code>asyncio</code></td>
+<td>one thread, an <strong>event loop</strong> switching between tasks at each <code>await</code></td>
+<td>thousands of network connections</td>
+<td>I/O: 0.20 s</td>
+</tr>
+</tbody></table></div>
+<p><strong>asyncio</strong> in one picture: <code>async def</code> makes a <strong>coroutine</strong>; <code>await something</code> means &quot;pause me here and let other tasks run until this is ready&quot;; <code>asyncio.gather(...)</code> runs many at once; <code>asyncio.run(main())</code> starts the loop. It only helps if every slow step is awaitable. A blocking call (a normal file read, <code>time.sleep</code>) freezes the whole loop, so wrap it in <code>await asyncio.to_thread(func)</code>, as our build-along does.</p>
+<p><strong>The free-threaded build.</strong> PEP 703 made the GIL optional. Python 3.13 shipped an <strong>experimental</strong> separate build (often installed as <code>python3.13t</code>) with the GIL removed, using new techniques to make reference counting safe across threads. In 3.14 it became officially supported but is still optional, not the default. On that build, CPU-bound threads can finally run in parallel; single-threaded code is a little slower, and C extensions must be updated to support it. Check which build you have with <code>sys._is_gil_enabled()</code>; <code>07_concurrency.py</code> prints it. (Only the normal build was available here, so the free-threaded timings were not measured.)</p>
+<h2 id="12-performance-measure-then-fix">12. Performance: measure, then fix<a class="h-anchor" href="#12-performance-measure-then-fix" aria-label="Link to this section">#</a></h2>
+<p>The first rule of speed: <strong>profile before you optimise</strong>, because the slow part is rarely where you guess. <code>cProfile</code> is built in:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">python -m cProfile -s cumulative 08_performance.py</code></pre></div>
+<p>Real output (trimmed) for a function that builds a string and removes duplicates:</p>
+<div class="code-block"><pre><code class="hljs">   ncalls  tottime  cumtime filename:lineno(function)
+        1    0.006    0.406 08_performance.py:35(slow_report)
+        1    0.376    0.376 08_performance.py:27(dedupe)
+        1    0.023    0.023 08_performance.py:20(build_text)</code></pre></div>
+<p><code>dedupe</code> used <code>if d not in unique_list</code>, which scans the list each time. Switching to a <code>set</code> and <code>&quot;,&quot;.join(...)</code> made the whole thing about <strong>20 times</strong> faster (397 ms to 19 ms). The ladder of fixes, cheapest first:</p>
+<ol>
+<li><strong>Better algorithm or data structure</strong> (sets and dicts for lookups, <code>collections.Counter</code>, <code>heapq</code>).</li>
+<li><strong>Built-ins and the standard library</strong>, which are written in C (<code>sum</code>, <code>sorted</code>, <code>join</code>, <code>itertools</code>).</li>
+<li><strong>Vectorise with NumPy</strong>: one call works on a whole array in C. A distance over a million numbers took 59 ms as a loop and 5 ms with NumPy.</li>
+<li><strong>Drop to C</strong> (or C++, Rust, or Cython) for a hot loop that can&#39;t be vectorised.</li>
+</ol>
+<p><code>09_call_c.py</code> shows step 4 with only the standard library. The loop is written in C (<code>fastsum.c</code>), compiled into a shared library with <code>gcc -O2 -shared -fPIC fastsum.c -o libfastsum.so</code>, and called with <code>ctypes</code>:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">lib = ctypes.CDLL(<span class="hljs-string">&quot;./libfastsum.so&quot;</span>)
+lib.cpu_task.argtypes = [ctypes.c_int64]
+lib.cpu_task.restype = ctypes.c_int64
+lib.cpu_task(<span class="hljs-number">10_000_000</span>)          <span class="hljs-comment"># Python: 0.47 s, C: 0.007 s, same answer</span></code></pre></div>
+<p>This is exactly how NumPy and PyTorch work: Python on top, C, C++ and CUDA underneath (Track 12). Real projects use <strong>pybind11</strong> (C++) or <strong>PyO3</strong> (Rust) to write extensions with less boilerplate.</p>
+<h2 id="13-testing-with-pytest">13. Testing with pytest<a class="h-anchor" href="#13-testing-with-pytest" aria-label="Link to this section">#</a></h2>
+<p><strong>pytest</strong> is the standard Python test tool. A test is any function named <code>test_...</code> in a file named <code>test_...py</code>, and you check things with a plain <code>assert</code>; pytest shows you exactly which values differed when it fails.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+<span class="hljs-keyword">import</span> pytest
+<span class="hljs-keyword">from</span> logscope.parser <span class="hljs-keyword">import</span> Level, parse_line, parse_lines
+<span class="hljs-keyword">from</span> logscope.stats <span class="hljs-keyword">import</span> filter_records
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_parse_good_line</span>():
+    r = parse_line(<span class="hljs-string">&quot;2026-12-27 09:03:01 ERROR [db] connection refused&quot;</span>)
+    <span class="hljs-keyword">assert</span> r <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> r.level <span class="hljs-keyword">is</span> Level.ERROR <span class="hljs-keyword">and</span> r.component == <span class="hljs-string">&quot;db&quot;</span>
+
+<span class="hljs-meta">@pytest.fixture                       </span><span class="hljs-comment"># shared setup, passed in by parameter name</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">app_records</span>():
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">list</span>(parse_lines(Path(<span class="hljs-string">&quot;samples/app.log&quot;</span>).read_text().splitlines()))
+
+<span class="hljs-meta">@pytest.mark.parametrize(<span class="hljs-params"><span class="hljs-string">&quot;level, expected&quot;</span>, [(<span class="hljs-params">Level.ERROR, <span class="hljs-number">3</span></span>), (<span class="hljs-params">Level.WARN, <span class="hljs-number">4</span></span>)]</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_filter</span>(<span class="hljs-params">app_records, level, expected</span>):        <span class="hljs-comment"># runs once per pair</span>
+    <span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(<span class="hljs-built_in">list</span>(filter_records(app_records, level))) == expected
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_bad_input</span>():
+    <span class="hljs-keyword">with</span> pytest.raises(ValueError):
+        <span class="hljs-built_in">int</span>(<span class="hljs-string">&quot;x&quot;</span>)</code></pre></div>
+<p>Built-in fixtures used in the build-along: <code>capsys</code> captures printed output, <code>tmp_path</code> gives a fresh temporary folder. Run <code>pytest</code> and it finds and runs everything.</p>
+<h2 id="14-packaging-a-library-with-pyprojecttoml">14. Packaging a library with <code>pyproject.toml</code><a class="h-anchor" href="#14-packaging-a-library-with-pyprojecttoml" aria-label="Link to this section">#</a></h2>
+<p>Modern Python projects describe themselves in one file, <strong><code>pyproject.toml</code></strong>, and use the <strong>src layout</strong>:</p>
+<div class="code-block"><pre><code class="hljs">logscope/
+├── pyproject.toml
+├── src/logscope/        __init__.py, parser.py, stats.py, aio.py, cli.py, __main__.py
+├── tests/               test_parser.py, test_stats.py, test_aio_and_cli.py
+└── samples/             app.log, worker.log</code></pre></div>
+<div class="code-block" data-lang="TOML"><pre><code class="hljs language-ini"><span class="hljs-section">[build-system]</span>
+<span class="hljs-attr">requires</span> = [<span class="hljs-string">&quot;setuptools&gt;=68&quot;</span>]
+<span class="hljs-attr">build-backend</span> = <span class="hljs-string">&quot;setuptools.build_meta&quot;</span>
+
+<span class="hljs-section">[project]</span>
+<span class="hljs-attr">name</span> = <span class="hljs-string">&quot;logscope&quot;</span>
+<span class="hljs-attr">version</span> = <span class="hljs-string">&quot;0.1.0&quot;</span>
+<span class="hljs-attr">requires-python</span> = <span class="hljs-string">&quot;&gt;=3.10&quot;</span>
+<span class="hljs-attr">dependencies</span> = []
+
+<span class="hljs-section">[project.optional-dependencies]</span>
+<span class="hljs-attr">dev</span> = [<span class="hljs-string">&quot;pytest&gt;=8&quot;</span>, <span class="hljs-string">&quot;mypy&gt;=1.8&quot;</span>]
+
+<span class="hljs-section">[project.scripts]</span>
+<span class="hljs-attr">logscope</span> = <span class="hljs-string">&quot;logscope.cli:main&quot;</span>      <span class="hljs-comment"># pip creates a `logscope` command that calls main()</span></code></pre></div>
+<p><code>pip install -e &quot;.[dev]&quot;</code> installs it in <strong>editable</strong> mode (your edits take effect immediately) plus the dev tools. <code>python -m build</code> (after <code>pip install build</code>) makes a <strong>wheel</strong> (<code>.whl</code>, a ready-to-install zip) that you could upload to PyPI with <code>twine</code>, or <code>uv build</code> and <code>uv publish</code> do the same.</p>
+<h2 id="15-how-ai-is-changing-python-work">15. How AI is changing Python work<a class="h-anchor" href="#15-how-ai-is-changing-python-work" aria-label="Link to this section">#</a></h2>
+<p>Python is the language AI tools know best, because there is so much of it in their training data, and the language most AI work is done in. In 2026:</p>
+<ul>
+<li><strong>Coding agents write a lot of Python</strong> (Lesson 22). Type hints and tests matter more than ever, because they let you and the agent check generated code quickly: <code>mypy --strict</code> and <code>pytest</code> catch many AI mistakes in seconds.</li>
+<li><strong>The ecosystem is speeding up.</strong> Rust-based tools such as uv and the Ruff linter are replacing slower Python tools, and the free-threaded build and JIT work aim at making Python itself faster.</li>
+<li><strong>Python is the control layer of AI.</strong> Training, fine-tuning, RAG and agent frameworks (Lessons 18 to 20) are Python on top of C++ and CUDA kernels.</li>
+</ul>
+<p>What still needs you: knowing why a data pipeline is slow (section 12), choosing processes, threads or asyncio correctly (section 11), and catching data-model bugs like shared mutable defaults (section 3) that look fine in a quick review.</p>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All code is in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/languages/G02-python" class="ext code-link" rel="noopener">code/languages/G02-python/</a>. Run <code>01_bytecode.py</code> to <code>09_call_c.py</code> in order; each matches a section above.</p>
+<p>Then build <code>logscope/</code>, a log analyser that pulls the whole lesson together:</p>
+<ul>
+<li><code>parser.py</code>: an <code>IntEnum</code> for levels, a regex, a <strong>frozen dataclass</strong> <code>LogRecord</code>, and a <strong>generator</strong> <code>parse_lines</code> that never loads the whole file</li>
+<li><code>stats.py</code>: a <code>Summary</code> dataclass of <code>Counter</code>s, one-pass <code>summarize</code>, <code>filter_records</code> as a generator expression, and <code>merge</code> for combining files</li>
+<li><code>aio.py</code>: reads many files at once with <code>asyncio.gather</code>, <code>asyncio.to_thread</code> for the blocking reads, and a <code>Semaphore</code> that caps open files</li>
+<li><code>cli.py</code>: <code>argparse</code> subcommands with table or JSON output and proper exit codes</li>
+<li>Full <strong>type hints</strong> (passes <code>mypy --strict</code>) and <strong>16 pytest tests</strong> using fixtures, <code>parametrize</code>, <code>capsys</code> and <code>tmp_path</code></li>
+</ul>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> code/languages/G02-python/logscope
+python3 -m venv .venv &amp;&amp; <span class="hljs-built_in">source</span> .venv/bin/activate
+pip install -e <span class="hljs-string">&quot;.[dev]&quot;</span>
+pytest
+mypy
+logscope summary samples/app.log samples/worker.log
+logscope errors samples/app.log --level WARN</code></pre></div>
+<div class="code-block"><pre><code class="hljs">16 passed in 0.05s
+Success: no issues found in 6 source files
+
+== samples/app.log: 8 records, error rate 37.5%
+   from 2026-12-27 09:00:01 to 2026-12-27 09:05:00
+   DEBUG      1
+   INFO       3
+   WARN       1
+   ERROR      3
+   components: db=4, web=2, auth=2
+   top error x2: connection refused
+...
+== ALL FILES: 13 records, error rate 38.5%
+   top error x3: connection refused</code></pre></div>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>CPython</strong>, <strong>bytecode</strong>, <strong><code>dis</code></strong>, <strong><code>.pyc</code></strong>, <strong>specialising interpreter</strong></li>
+<li><strong>Object identity</strong>, <strong>name binding</strong>, <strong>mutable vs immutable</strong>, <strong>reference counting</strong></li>
+<li><strong>Closure</strong>, <strong><code>nonlocal</code></strong>, <strong>decorator</strong>, <strong><code>functools.wraps</code></strong>, <strong><code>lru_cache</code></strong></li>
+<li><strong>Iterator protocol</strong>, <strong>generator</strong>, <strong><code>yield</code></strong>, <strong>lazy evaluation</strong>, <strong>comprehension</strong></li>
+<li><strong>Context manager</strong>, <strong>dunder method</strong>, <strong>property</strong>, <strong>MRO</strong>, <strong>dataclass</strong>, <strong>Protocol</strong></li>
+<li><strong>Type hint</strong>, <strong>mypy</strong>, <strong>virtual environment</strong>, <strong>site-packages</strong>, <strong>PyPI</strong>, <strong>pip</strong>, <strong>uv</strong></li>
+<li><strong>GIL</strong>, <strong>threading</strong>, <strong>multiprocessing</strong>, <strong>asyncio</strong>, <strong>coroutine</strong>, <strong>event loop</strong>, <strong>free-threaded build</strong></li>
+<li><strong>cProfile</strong>, <strong>vectorisation</strong>, <strong>ctypes</strong>, <strong>pytest</strong>, <strong>fixture</strong>, <strong><code>pyproject.toml</code></strong>, <strong>wheel</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>After <code>a = [1, 2]; b = a; b.append(3)</code>, what is <code>a</code>, and why? What would be different if <code>a</code> were a tuple?</li>
+<li>What does <code>@timed</code> above <code>def slow_sum</code> actually do, written without the <code>@</code>?</li>
+<li>Why does a generator expression use almost no memory compared with a list comprehension over a million items?</li>
+<li>You need to download 500 web pages, and separately resize 500 images in pure Python. Which of threads, processes or asyncio fits each job on a normal (GIL) build, and why?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Add a <code>top</code> command to logscope</strong>: <code>logscope top samples/*.log -n 5</code> prints the 5 most common messages at any level. Add a test with <code>capsys</code>, keep <code>mypy --strict</code> clean.</li>
+<li><strong>Make it stream live.</strong> Write an async generator <code>follow(path)</code> that yields new lines as they are appended to a file (check every 0.2 s with <code>await asyncio.sleep</code>), and print ERROR lines as they appear while you append to the file from another terminal.</li>
+<li><strong>Race the GIL.</strong> Run <code>07_concurrency.py</code> on a free-threaded build (<code>python3.13t</code> or <code>python3.14t</code>, if you can install one) and compare the &quot;4 threads&quot; CPU timing with the normal build. Explain the difference.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Fluent Python, 2nd edition</strong> by Luciano Ramalho: the definitive deep dive into the data model, iterators, decorators, concurrency and typing.</li>
+<li><strong>CPython Internals</strong> by Anthony Shaw: a guided tour of the C source of the interpreter, from the parser to the evaluation loop and memory management.</li>
+<li><strong>PEP 703, &quot;Making the Global Interpreter Lock Optional in CPython&quot;</strong> by Sam Gross: the design that made the free-threaded build possible, including biased reference counting.</li>
+<li><strong>High Performance Python, 2nd edition</strong> by Micha Gorelick and Ian Ozsvald: profiling, NumPy, Cython, multiprocessing and clusters, with measurements.</li>
+<li><strong>Structure and Interpretation of Computer Programs</strong> by Harold Abelson and Gerald Jay Sussman: the classic on closures, higher-order functions and interpreters, the ideas behind sections 2 and 4.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="G2" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M6.html" rel="prev" data-book="M6"><small>← Previous on the Start-here path</small><strong>M6: C++ from scratch: C with superpowers</strong></a><a class="pn pn-next part-M" href="../books/M8.html" rel="next" data-book="M8"><small>Next → on the Start-here path</small><strong>M8: Operating systems, the manager in the middle</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

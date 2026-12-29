@@ -1,148 +1,137 @@
-# The library: how the website works
+# The library: how the website is built
 
-This folder turns the Markdown manual into a website that works like a real library building.
-The Markdown files stay the source of truth. The website only reads them.
+The Markdown manual is also a website that works like a real library building.
+The Markdown files stay the source of truth. The build turns them into plain HTML pages in `site/`:
+no framework, no server code, no database, nothing loaded from other websites.
 
 | In the building | In the files |
 |---|---|
-| **Floor** | One year of computing history, 1936 to today. Years before 1936 share the **Basement**. |
+| **Floor** | One year of computing history, 1936 to today. Years before 1936 share the **Basement**. One page each: `site/floors/1972.html`. |
 | **Plaque** | One row of [timeline.md](../timeline.md) for that year ("1972: The C language; Pong"). |
-| **Book** | One lesson file: M main path, C CS core, G language guides, T tracks. |
-| **Shelf** | The books a floor's plaques point to, grouped by wing. A book can stand on several floors; "First shelved here" marks the floor where its story starts. |
-| **Landing** | A year with no events and no books yet. It shows as a thin line in the lift, and fills in as the timeline grows. |
-| **Wings** | Every book of one part (M, C, G or T), plus a **Reference wing** for books that aren't tied to a year (for example "Choosing a language"). |
-| **Lift** | The panel on the left (a pop-up on phones) for moving between floors. |
-| **Information desk** | README, timeline, glossary, topic list, changelog and the daily notes, readable in the same reader. |
+| **Book** | One lesson file: M main path, C CS core, G language guides, T tracks. One page each: `site/books/M5.html`. |
+| **Shelf** | The books a floor's plaques point to. A book can stand on several floors; "First shelved here" marks the floor where its story starts. |
+| **Landing** | A year with no events and no books yet. A thin line in the lift, a small dark button in the lobby. It fills in as the timeline grows. |
+| **Wings** | Every book of one part (M, C, G or T), plus a **Reference wing** (`site/floors/reference.html`) for books not tied to a year. |
+| **Lift** | The panel beside every floor, the big button panel in the lobby, and the ▼ G ▲ buttons. |
+| **Information desk** | Timeline, glossary, table of contents (README), topic list, changelog and daily notes, each as its own page. |
+
+## The pipeline
+
+```
+lessons, timeline.md, glossary.md, README.md, updates/*.md
+        │
+        ▼  python3 library/build_library.py      (the catalogue: what is on which floor)
+library/library.json
+        │
+        ▼  npm run build  =  node scripts/build.mjs   (renders every page)
+site/   index.html, start.html, catalogue.html, timeline.html, glossary.html, contents.html,
+        topics.html, changelog.html, updates.html, updates/<date>.html, 404.html,
+        floors/<year>.html, floors/basement.html, floors/reference.html, books/<ID>.html,
+        sitemap.xml, robots.txt, assets/{style.css, app.js, favicon.svg, search-index.json}
+        │
+        ▼  npm run check  =  node scripts/check-site.mjs  (links, anchors, pages, JSON, sitemap)
+```
+
+`npm run build` runs the Python step itself when `python3` exists, and otherwise uses the committed `library.json`
+(some hosting services have no Python). Both steps are **deterministic**: the same Markdown always gives the same
+files, byte for byte, nothing depends on the clock, and files are only rewritten when their content changes.
+Pages that are no longer produced (for example a renamed book) are deleted from `site/`. So a day's commit only
+shows the pages that really changed.
 
 ## Files
 
 | File | What it does |
 |---|---|
-| [`../index.html`](../index.html) | The page itself. Put the repository on GitHub Pages and this is the home page. |
-| [`app.js`](app.js) | All the behaviour: lift, floors, shelves, reading room, search, progress, keyboard. No framework. |
-| [`style.css`](style.css) | All the looks, with light and dark themes and phone layouts. |
-| [`build_library.py`](build_library.py) | Reads the Markdown and writes `library.json`. Python 3 standard library only. |
-| [`library.json`](library.json) | The catalogue the page loads. **Generated: don't edit it by hand.** |
-| [`../.nojekyll`](../.nojekyll) | Tells GitHub Pages to serve the `.md` files as they are (without it, Pages converts them and the reader can't fetch them). |
+| [`build_library.py`](build_library.py) | Reads the Markdown and writes `library.json`. Python 3 standard library only. `--check` exits with an error if `library.json` is out of date. |
+| [`library.json`](library.json) | The catalogue: floors, events, books, start-here path, routes, glossary. **Generated: don't edit it by hand.** |
+| [`../scripts/build.mjs`](../scripts/build.mjs) | Renders every page into `site/` with [marked](https://marked.js.org/) (Markdown) and [highlight.js](https://highlightjs.org/) (code colours), both pinned in `package.json`. |
+| [`../scripts/check-site.mjs`](../scripts/check-site.mjs) | Checks the built site: every internal link, asset and `#anchor`, links into this repository on GitHub, one page per book and floor, valid JSON and sitemap. |
+| [`../theme/style.css`](../theme/style.css) | All the looks: wood, brass, CRT screens and neon; light and dark; phone layouts; print; reduced motion. |
+| [`../theme/app.js`](../theme/app.js) | Small extras on top of working HTML: read marks, search, keyboard lift, theme switch, reading progress, copy buttons. |
+| [`../site/`](../site/) | The built website. **Generated and committed**, so the HTML pages are in the repository. Don't edit it by hand. |
+| [`../vercel.json`](../vercel.json), [`../amplify.yml`](../amplify.yml) | Hosting settings for Vercel and AWS Amplify (see the README's Deploy section). |
+| [`../.github/workflows/build.yml`](../.github/workflows/build.yml) | On every push and pull request: install, catalogue check, build, link check, and a check that the committed `site/` matches the Markdown. |
+| [`../index.html`](../index.html) | Only forwards to `site/index.html`, for servers that show the repository root. |
 
-The page loads two libraries from the jsDelivr CDN, pinned to exact versions with integrity hashes:
-[marked](https://marked.js.org/) 18.4.5 to turn Markdown into HTML, and [highlight.js](https://highlightjs.org/) 11.11.1 to colour code.
-If the CDN can't be reached, books still open as plain text.
+## What a reader gets on each page
 
-## What the reader can do
+- **Lobby:** a welcome screen, today's update (newest daily note or changelog line), the lift panel with every year grouped by era,
+  the Start-here books, the four wings (M, C, G, T) and how to use the library.
+- **Floor:** brass plaques for that year's events, each linking to the books that explain it; the shelf of books; ▼ G ▲ lift buttons;
+  the full lift beside it. A landing says it is empty and offers the nearest floors with content.
+- **Book:** breadcrumbs (Lobby › Floor › Book), the lesson rendered with coloured code and a copy button on every code block,
+  a table of contents that follows the scroll, a reading progress bar, **In plain words** (the lesson's own "What you'll learn" list),
+  a **Real-life example** box when the lesson contains one, "Read first", the floors the book stands on, its code folders on GitHub,
+  **Mark as read**, and previous / next along the Start-here path (or along its wing for books not on that path).
+  "Check yourself" answers stay folded until clicked.
+- **Everywhere:** search (press `/`) over books, chapters, glossary words and timeline events; light and dark mode (`t`);
+  keyboard lift (`[` and `]`, or `j` and `k`); help (`?`). Read marks are kept only in the reader's own browser.
 
-- Ride the **lift** between years; press a thin landing line to visit an empty year.
-- Read each year's **plaques**, then open a **book** from the shelf.
-- In the **reading room**: a table of contents that follows your scroll, a reading progress bar,
-  "Read first" books, the floors the book appears on, links to its code, **Mark as read**, and next / previous book.
-  Links between lessons open inside the reader. Links into `code/` open the folder on GitHub (or its README, when run locally).
-  "Check yourself" answers written as `<details>` stay folded until clicked.
-- **Start here**: the beginner path from README.md, in order, with progress.
-- **Reading map**: every floor as a square, coloured by how many of its books you've read. Read marks are saved only in your browser (localStorage).
-- **Search** (press `/`): book titles and summaries, glossary words and timeline events.
-- Light and dark mode, keyboard shortcuts (press `?` on the page), and a layout for phones.
+Links between lessons become links between pages. Links into `code/` open the folder on GitHub. Any other repository file opens on GitHub.
 
-## Run it on your own computer
+## Writing for the library
 
-Browsers block `fetch()` from files opened straight from the disk, so use a tiny web server:
+A book is any `.md` file outside `code/`, `library/`, `updates/`, `site/`, `theme/` and `scripts/` whose first line is
+`# Lesson M4: Title`, `# CS Core C3: Title`, `# Guide G1: Title` or `# Track T8: Title`. Use the standard opening:
 
-```bash
-cd binary-to-llms                    # the folder that holds index.html
-python3 library/build_library.py     # refresh the catalogue
-python3 -m http.server 8000
+```markdown
+# Track T14: Quantum computing
+
+**For:** ... · **Before this:** [CS Core 10](../cs-core/C10-cryptography.md) · **Era:** 1980 to today · **Time to read:** about 50 minutes
+
+## What you'll learn
+
+- First thing, in plain words
+- Second thing
 ```
 
-Then open <http://localhost:8000>. Stop the server with `Ctrl+C`.
+- The **What you'll learn** list becomes the "In plain words" box at the top of the page, so write it for someone who has never coded.
+- A **real-life example** is found, never invented: a section whose heading says "worked example", "real-life" or "everyday example";
+  a paragraph that starts with `**Worked example.**`; a paragraph that starts with "Imagine", "Picture" or "Think of"; or, clearest of all,
+  a blockquote:
 
-## How the catalogue is built
+  ```markdown
+  > **Real-life example:** When you pay with UPI, your phone and the bank ...
+  ```
 
-`python3 library/build_library.py` does this, the same way every time:
-
-1. **Books.** Every `.md` file outside `code/`, `library/` and `updates/` whose first line looks like
-   `# Lesson M4: Title`, `# CS Core C3: Title`, `# Guide G1: Title` or `# Track T8: Title` becomes a book.
-   From each file it takes the title, the "Era", "Time to read" (or "Time") and "Before this" fields of the line under the title,
-   and the bullet list under "What you'll learn" (or "What you'll be able to build / do") as the summary.
-2. **Floors.** Each row of timeline.md lands on a floor by its first year:
-   `1958 / 1959` → 1958, `Late 1940s` → 1947, `Mid 1990s` → 1994, `1970s to 1980s` → 1970, `1 Jan 1983` → 1983, `Feb 2026` → 2026.
-   Years before 1936 go to the Basement. Floors run from 1936 to 2026, or to the latest year in the timeline if that is later,
-   so a 2027 row adds a 2027 floor by itself.
-3. **Where a book is first shelved.** The earliest timeline year that links to it. A book that no timeline row links to
-   goes on the year from its "Era" line; with no Era line either, it goes to the Reference wing.
-4. **Extras.** Glossary terms (with the books in brackets), the "Start here" list and "Suggested routes" from README.md,
-   the shelf headings from README.md's tables, the daily notes in `updates/`, and which `code/` folders have a README.
-5. It prints a summary and warnings (a lesson with no "What you'll learn" list, a link to a file that doesn't exist).
-
-It only rewrites `library.json` when something changed, so running it twice gives the same file.
-`python3 library/build_library.py --check` exits with an error if `library.json` is out of date (useful in CI).
+  Other labelled blockquotes become coloured callouts too: `> **Warning:**`, `> **Tip:**`, `> **Rule of thumb:**`, `> **Note:**`.
+- Answers written as `*(Answer: ...)*` or `<details><summary>Answer</summary> ... </details>` fold away until clicked.
+- Only a few HTML tags are allowed inside Markdown (`details`, `summary`, `kbd`, `sub`, `sup`, `br` and similar, without attributes).
+  Anything else is shown as text.
 
 ## The daily job
 
-Each daily update already writes Markdown. Add one step at the end:
+Each daily update edits Markdown, then rebuilds and commits:
 
-1. Write or extend the lesson as usual. A new book needs the standard first lines:
+1. Write or extend the lesson as usual. A new book needs the standard opening above.
+2. Add or update the rows in `timeline.md` that link to it. That is what puts it on a floor; a new row for an empty year turns that landing into a floor.
+3. Add new words to `glossary.md` in the usual `- **Term:** definition. (T14)` form, and a dated line to `CHANGELOG.md`
+   (and a note in `updates/YYYY-MM-DD.md` if there is news). The newest of these shows as "Today's update" in the lobby.
+4. Run, from the repository folder:
 
-   ```markdown
-   # Track T14: Quantum computing
-
-   **For:** ... · **Before this:** [CS Core 10](../cs-core/C10-cryptography.md) · **Era:** 1980 to today · **Time to read:** about 50 minutes
-
-   ## What you'll learn
-
-   - First thing
-   - Second thing
+   ```bash
+   python3 library/build_library.py   # read any warnings it prints
+   npm run build                      # (npm ci first on a fresh machine)
+   npm run check                      # must say "site check passed"
    ```
 
-2. Add or update the rows in `timeline.md` that link to it. That is what puts it on a floor.
-   A new row for an empty year turns that landing into a floor.
-3. Add new words to `glossary.md` in the usual `- **Term:** definition. (T14)` form.
-4. Run `python3 library/build_library.py`, read any warnings, and commit the Markdown **and** `library/library.json` together.
+5. Commit the Markdown, `library/library.json` **and** `site/` together. Vercel or Amplify redeploys by itself after the push.
 
-Nothing in `index.html`, `app.js` or `style.css` needs to change when books or floors are added.
+Nothing in `theme/` or `scripts/` needs to change when books or floors are added.
 
-Optional: let GitHub rebuild the catalogue on every push by adding `.github/workflows/library.yml`:
+## Site address
 
-```yaml
-name: Rebuild library catalogue
-on:
-  push:
-    paths: ["**.md", "library/build_library.py"]
-permissions:
-  contents: write
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: python3 library/build_library.py
-      - run: |
-          git config user.name "library-bot"
-          git config user.email "library-bot@users.noreply.github.com"
-          git add library/library.json
-          git diff --cached --quiet || git commit -m "Rebuild library catalogue"
-          git push
+The pages use relative links, so they work at a domain's root, under a sub-folder (GitHub Pages) or from a local server.
+Only `sitemap.xml` and the canonical links need the full address. The build takes it from, in order: the `SITE_URL` variable,
+Vercel's own production address, Amplify's branch address, then `library.siteUrl` in `package.json`.
+With none of them (for example on your own computer) the sitemap uses paths starting with `/`.
+
+## Run it on your own computer
+
+```bash
+npm install
+npm run build
+python3 -m http.server 8000 -d site    # or: npx serve site
 ```
 
-## Put it on GitHub Pages
-
-1. Push the contents of this folder (`binary-to-llms`, with `index.html` at the top) to a GitHub repository.
-   Keep the `.nojekyll` file.
-2. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, pick `main` and `/ (root)`, and save.
-3. After a minute the library is live at `https://<your-user>.github.io/<repository>/`.
-   Everything uses relative addresses and `#/...` routes, so it works under that sub-path with no build step.
-4. "View on GitHub" and code links find the repository by themselves on a `github.io` address.
-   On a custom domain, or if `index.html` sits in a sub-folder of the repository, fill in the three
-   `library-repo`, `library-branch` and `library-root` lines near the top of `index.html`.
-
-## Addresses inside the site
-
-| Address | Opens |
-|---|---|
-| `#/` | The lobby |
-| `#/floor/1972`, `#/floor/basement` | A floor |
-| `#/read/M5`, `#/read/C5/tcp` | A book, optionally at a section |
-| `#/doc/timeline.md` | Any other Markdown page |
-| `#/start`, `#/part/T`, `#/wing/reference`, `#/map` | Start here, a wing, the reference wing, the reading map |
-
-These addresses can be shared: they open the same room for anyone.
+Open <http://localhost:8000>. Search needs a web server like this; every other part also works when a page is opened straight from the disk.

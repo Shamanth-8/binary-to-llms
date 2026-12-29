@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M0: Setting up your computer · Binary to LLMs</title>
+<meta name="description" content="Setting up your computer. What a terminal and a shell are, and why programmers still type commands; The 15 commands you need on day one, with a short practice session; How paths work: absolute and relative, ~, .">
+<meta property="og:title" content="M0: Setting up your computer · Binary to LLMs">
+<meta property="og:description" content="Setting up your computer. What a terminal and a shell are, and why programmers still type commands; The 15 commands you need on day one, with a short practice session; How paths work: absolute and relative, ~, .">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M0" data-next="books/M1.html" data-up="floors/1970.html" data-down="floors/1968.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-the-terminal-and-the-shell">2. The terminal and the shell</a></li><li class="toc-2"><a href="#3-paths-where-you-are">3. Paths: where you are</a></li><li class="toc-2"><a href="#4-the-15-commands-a-beginner-needs">4. The 15 commands a beginner needs</a></li><li class="toc-3"><a href="#practice-session">Practice session</a></li><li class="toc-2"><a href="#5-the-toolchain-what-you-install-and-why">5. The toolchain: what you install and why</a></li><li class="toc-2"><a href="#6-linux-ubuntu-debian-and-fedora">6. Linux: Ubuntu, Debian and Fedora</a></li><li class="toc-3"><a href="#ubuntu-and-debian">Ubuntu and Debian</a></li><li class="toc-3"><a href="#fedora">Fedora</a></li><li class="toc-2"><a href="#7-windows-wsl2-with-ubuntu-step-by-step">7. Windows: WSL2 with Ubuntu, step by step</a></li><li class="toc-2"><a href="#8-mac-homebrew">8. Mac: Homebrew</a></li><li class="toc-2"><a href="#9-vs-code-and-a-few-extensions">9. VS Code and a few extensions</a></li><li class="toc-2"><a href="#10-your-workspace-folder">10. Your workspace folder</a></li><li class="toc-2"><a href="#11-python-with-venv-and-pip">11. Python with venv and pip</a></li><li class="toc-2"><a href="#12-git-set-up-then-your-first-repository">12. Git: set up, then your first repository</a></li><li class="toc-2"><a href="#13-reading-an-error-message-and-searching-for-it">13. Reading an error message, and searching for it</a></li><li class="toc-2"><a href="#14-how-the-manuals-code-folder-is-laid-out">14. How the manual&#39;s code/ folder is laid out</a></li><li class="toc-2"><a href="#15-how-ai-is-changing-it">15. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M0">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1969.html">Floor 1969</a></li><li><span aria-current="page">M0: Setting up your computer</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M0</span> Setting up your computer</h1>
+  <p class="book-meta-line"><strong>For:</strong> complete beginners · <strong>Before this:</strong> nothing · <strong>Time to read:</strong> about 45 minutes (plus install time)</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M0" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/00-setting-up-your-computer.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>What a terminal and a shell are, and why programmers still type commands</li><li>The 15 commands you need on day one, with a short practice session</li><li>How paths work: absolute and relative, <code>~</code>, <code>.</code> and <code>..</code></li><li>How to install the toolchain this manual uses on Linux (Ubuntu, Debian, Fedora), Windows (WSL2 with Ubuntu) and Mac (Homebrew)</li><li>VS Code and a few useful extensions</li><li>Python with <code>venv</code> and <code>pip</code>, and why you never <code>pip install</code> into the system</li><li>Git: set your name, make your first repository, commit and read the log</li><li>How to read an error message and search for it</li><li>How the manual&#39;s <code>code/</code> folder is laid out, and how to run an example</li><li>Build along: a script that checks your whole setup and tells you what is missing</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1969.html"><span class="chip-id">1969</span><span class="chip-title">Floor 1969</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/00-setup"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/00-setup</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>In the 1960s and 1970s a <strong>terminal</strong> was a physical machine: a keyboard and a printer (a <strong>teletype</strong>), later a keyboard and a screen, wired to a big shared computer. You typed a line, the computer typed back. The famous DEC <strong>VT100</strong> video terminal came out in 1978, and the terminal app on your laptop still imitates it. That is why Linux calls terminals &quot;tty&quot;, short for teletype.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1971</td>
+<td>The first Unix shell (the Thompson shell)</td>
+</tr>
+<tr><td>1979</td>
+<td>The <strong>Bourne shell</strong> (<code>sh</code>), by Stephen Bourne, ships with Unix Version 7</td>
+</tr>
+<tr><td>1989</td>
+<td><strong>Bash</strong> (&quot;Bourne Again SHell&quot;), by Brian Fox for the GNU project; it became the Linux default</td>
+</tr>
+<tr><td>1991</td>
+<td>Linux; package managers like Debian&#39;s <code>apt</code> and Red Hat&#39;s RPM follow in the 1990s</td>
+</tr>
+<tr><td>2005</td>
+<td><strong>Git</strong>, written by Linus Torvalds to manage the Linux kernel&#39;s code</td>
+</tr>
+<tr><td>2008</td>
+<td>GitHub opens; Python 3.0 is released; <code>pip</code> appears</td>
+</tr>
+<tr><td>2009</td>
+<td><strong>Homebrew</strong> brings a package manager to the Mac; Node.js is released</td>
+</tr>
+<tr><td>2012</td>
+<td>Python 3.3 adds <strong><code>venv</code></strong> to the standard library</td>
+</tr>
+<tr><td>2015</td>
+<td>Microsoft releases <strong>VS Code</strong></td>
+</tr>
+<tr><td>2016, 2020</td>
+<td><strong>WSL</strong> puts Linux inside Windows; <strong>WSL2</strong> (a real Linux kernel in a light virtual machine) becomes generally available in 2020</td>
+</tr>
+<tr><td>2019</td>
+<td>macOS switches its default shell from Bash to <strong>zsh</strong></td>
+</tr>
+</tbody></table></div>
+<p>The tools look old because they <em>are</em> old, and they lasted because they work: every cloud server, Docker container and GPU cluster you will meet is driven from a shell.</p>
+<h2 id="2-the-terminal-and-the-shell">2. The terminal and the shell<a class="h-anchor" href="#2-the-terminal-and-the-shell" aria-label="Link to this section">#</a></h2>
+<p>Two words that people mix up:</p>
+<ul>
+<li>The <strong>terminal</strong> is the window. It shows text and sends your key presses on. Examples: GNOME Terminal on Fedora and Ubuntu, Terminal or iTerm2 on Mac, Windows Terminal on Windows.</li>
+<li>The <strong>shell</strong> is the program running inside that window. It reads the line you type, works out what you mean, runs it and shows the result. Examples: <strong>bash</strong> (Linux default), <strong>zsh</strong> (Mac default), PowerShell (Windows).</li>
+</ul>
+<p>When the shell is waiting, it shows a <strong>prompt</strong>, something like:</p>
+<div class="code-block"><pre><code class="hljs">sham@fedora:~$</code></pre></div>
+<p>That reads &quot;user <code>sham</code> on computer <code>fedora</code>, currently in <code>~</code> (your home folder), <code>$</code> means an ordinary user&quot;. In this manual a line starting with <code>$</code> is something you type (without the <code>$</code>); lines without it are output.</p>
+<p>Every command has the same shape:</p>
+<div class="code-block"><pre><code class="hljs">ls   -l       /etc
+^    ^        ^
+|    option   argument (what to work on)
+command (the program to run)</code></pre></div>
+<p>Options change <em>how</em> a command works (<code>-l</code> means &quot;long format&quot;). Arguments say <em>what</em> it works on. Short options use one dash (<code>-l</code>), long ones use two (<code>--help</code>).</p>
+<p>Keys that save hours:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Key</th>
+<th>What it does</th>
+</tr></thead>
+<tbody><tr><td><strong>Tab</strong></td>
+<td>Completes a command or file name. Press twice to see choices. Use it constantly: it prevents typos.</td>
+</tr>
+<tr><td><strong>Up / Down arrows</strong></td>
+<td>Step through commands you typed before</td>
+</tr>
+<tr><td><strong>Ctrl+C</strong></td>
+<td>Stops the running program (it does <em>not</em> copy in a terminal)</td>
+</tr>
+<tr><td><strong>Ctrl+Shift+C / Ctrl+Shift+V</strong></td>
+<td>Copy and paste in most Linux terminals (Cmd+C / Cmd+V on Mac)</td>
+</tr>
+<tr><td><strong>Ctrl+R</strong></td>
+<td>Search your past commands; type a few letters, press Enter to run</td>
+</tr>
+<tr><td><strong>Ctrl+L</strong></td>
+<td>Clears the screen (same as <code>clear</code>)</td>
+</tr>
+</tbody></table></div>
+<p>Why type at all when there are mouse-driven apps? Because a typed command can be <strong>repeated</strong>, <strong>saved in a script</strong>, <strong>sent to a remote machine</strong> and <strong>combined</strong> with other commands. You cannot email someone a mouse click.</p>
+<h2 id="3-paths-where-you-are">3. Paths: where you are<a class="h-anchor" href="#3-paths-where-you-are" aria-label="Link to this section">#</a></h2>
+<p>Files live in a <strong>tree</strong> of folders (Linux people say <strong>directories</strong>). The top of the tree is the <strong>root</strong>, written <code>/</code>.</p>
+<div class="code-block"><pre><code class="hljs">/                      the root
+├── home/
+│   └── sham/          your home folder, also written ~
+│       ├── code/
+│       │   └── hello-repo/
+│       └── notes.txt
+├── etc/               system settings
+├── usr/
+│   └── bin/           most installed programs live here
+└── tmp/               temporary files, wiped on reboot</code></pre></div>
+<p>A <strong>path</strong> is the address of a file in that tree.</p>
+<ul>
+<li>An <strong>absolute path</strong> starts at the root, so it always means the same file: <code>/home/sham/notes.txt</code>.</li>
+<li>A <strong>relative path</strong> starts from wherever you are now (your <strong>current working directory</strong>). If you are in <code>/home/sham</code>, the relative path <code>code/hello-repo</code> means <code>/home/sham/code/hello-repo</code>.</li>
+</ul>
+<p>Four shortcuts:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Symbol</th>
+<th>Means</th>
+<th>Example</th>
+</tr></thead>
+<tbody><tr><td><code>~</code></td>
+<td>your home folder</td>
+<td><code>cd ~</code> goes home from anywhere</td>
+</tr>
+<tr><td><code>.</code></td>
+<td>the folder you are in</td>
+<td><code>./check_setup.sh</code> runs a file from here</td>
+</tr>
+<tr><td><code>..</code></td>
+<td>the folder one level up</td>
+<td><code>cd ..</code> goes up one level; <code>../..</code> goes up two</td>
+</tr>
+<tr><td><code>/</code></td>
+<td>the root (at the start), or the separator between folders</td>
+<td><code>/usr/bin/python3</code></td>
+</tr>
+</tbody></table></div>
+<p>Two rules that prevent most beginner pain:</p>
+<ol>
+<li><strong>Names are case sensitive</strong> on Linux. <code>Notes.txt</code> and <code>notes.txt</code> are different files. (Mac is usually not case sensitive, Windows is not; Linux servers are, so build the habit.)</li>
+<li><strong>Avoid spaces in names.</strong> The shell splits on spaces, so <code>cd My Projects</code> tries to go to <code>My</code>. Either quote it (<code>cd &quot;My Projects&quot;</code>) or, better, name things <code>my-projects</code>.</li>
+</ol>
+<p>On Windows the paths look different (<code>C:\Users\Sham\notes.txt</code>, with backslashes). Inside WSL you are on Linux, so you use <code>/home/sham/...</code>, and your Windows C: drive appears at <code>/mnt/c</code>.</p>
+<h2 id="4-the-15-commands-a-beginner-needs">4. The 15 commands a beginner needs<a class="h-anchor" href="#4-the-15-commands-a-beginner-needs" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>#</th>
+<th>Command</th>
+<th>Stands for</th>
+<th>What it does</th>
+<th>Example</th>
+</tr></thead>
+<tbody><tr><td>1</td>
+<td><code>pwd</code></td>
+<td>print working directory</td>
+<td>Shows where you are</td>
+<td><code>pwd</code></td>
+</tr>
+<tr><td>2</td>
+<td><code>ls</code></td>
+<td>list</td>
+<td>Lists files; <code>-l</code> long form, <code>-a</code> include hidden files, <code>-h</code> human sizes</td>
+<td><code>ls -lah</code></td>
+</tr>
+<tr><td>3</td>
+<td><code>cd</code></td>
+<td>change directory</td>
+<td>Moves you to another folder</td>
+<td><code>cd ~/code</code></td>
+</tr>
+<tr><td>4</td>
+<td><code>mkdir</code></td>
+<td>make directory</td>
+<td>Makes a folder; <code>-p</code> makes parents too</td>
+<td><code>mkdir -p a/b/c</code></td>
+</tr>
+<tr><td>5</td>
+<td><code>touch</code></td>
+<td></td>
+<td>Makes an empty file (or updates its time)</td>
+<td><code>touch notes.txt</code></td>
+</tr>
+<tr><td>6</td>
+<td><code>cp</code></td>
+<td>copy</td>
+<td>Copies a file; <code>-r</code> for a folder</td>
+<td><code>cp a.txt b.txt</code></td>
+</tr>
+<tr><td>7</td>
+<td><code>mv</code></td>
+<td>move</td>
+<td>Moves <strong>or renames</strong></td>
+<td><code>mv old.txt new.txt</code></td>
+</tr>
+<tr><td>8</td>
+<td><code>rm</code></td>
+<td>remove</td>
+<td>Deletes files; <code>-r</code> folders. <strong>Read the warning below.</strong></td>
+<td><code>rm b.txt</code></td>
+</tr>
+<tr><td>9</td>
+<td><code>cat</code></td>
+<td>concatenate</td>
+<td>Prints a whole file</td>
+<td><code>cat notes.txt</code></td>
+</tr>
+<tr><td>10</td>
+<td><code>less</code></td>
+<td></td>
+<td>Scrolls through a long file: Space next page, <code>/word</code> search, <code>q</code> quit</td>
+<td><code>less /etc/os-release</code></td>
+</tr>
+<tr><td>11</td>
+<td><code>echo</code></td>
+<td></td>
+<td>Prints text; with <code>&gt;</code> it writes a file, with <code>&gt;&gt;</code> it appends</td>
+<td><code>echo hi &gt; a.txt</code></td>
+</tr>
+<tr><td>12</td>
+<td><code>which</code></td>
+<td></td>
+<td>Shows which program a command runs</td>
+<td><code>which python3</code></td>
+</tr>
+<tr><td>13</td>
+<td><code>man</code> / <code>--help</code></td>
+<td>manual</td>
+<td>The built-in manual (<code>q</code> to quit), or a short help text</td>
+<td><code>man ls</code>, <code>ls --help</code></td>
+</tr>
+<tr><td>14</td>
+<td><code>history</code></td>
+<td></td>
+<td>Lists the commands you typed</td>
+<td><code>history</code></td>
+</tr>
+<tr><td>15</td>
+<td><code>clear</code></td>
+<td></td>
+<td>Clears the screen</td>
+<td><code>clear</code></td>
+</tr>
+</tbody></table></div>
+<p>Two symbols from row 11 are worth learning now. <code>&gt;</code> <strong>redirects</strong> a command&#39;s output into a file, replacing what was there. <code>&gt;&gt;</code> adds to the end instead. You will use them all the time, for example <code>python3 train.py &gt; log.txt</code>.</p>
+<blockquote>
+<p><strong>Warning about <code>rm</code>.</strong> The terminal has <strong>no recycle bin</strong>. <code>rm</code> deletes immediately and for good. <code>rm -r folder</code> deletes a folder and everything in it. Before pressing Enter on any <code>rm</code>, read the line twice. Use <code>rm -i</code> (asks before each file) while you are learning, use <code>rmdir</code> for empty folders, and be extra careful with <code>sudo rm</code> and with <code>*</code> (for example <code>rm *</code> deletes every file in the current folder). Never run an <code>rm</code> command you copied from a website or a chatbot without understanding every word of it.</p>
+</blockquote>
+<p><code>which</code> deserves one more line. When you type <code>python3</code>, the shell looks through a list of folders called your <strong>PATH</strong> (see it with <code>echo $PATH</code>) and runs the first <code>python3</code> it finds. <code>which python3</code> tells you which one that is. If you ever see <code>command not found</code>, either the program is not installed or its folder is not on your PATH.</p>
+<p>On a Mac, many commands come from BSD Unix rather than GNU, so <code>--help</code> sometimes does not work; <code>man</code> always does.</p>
+<h3 id="practice-session">Practice session<a class="h-anchor" href="#practice-session" aria-label="Link to this section">#</a></h3>
+<p>Type these yourself (do not paste; your fingers need the practice). Output is shown under each command.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">$ <span class="hljs-built_in">cd</span> ~
+$ <span class="hljs-built_in">pwd</span>
+/home/sham
+$ <span class="hljs-built_in">mkdir</span> practice
+$ <span class="hljs-built_in">cd</span> practice
+$ <span class="hljs-built_in">touch</span> notes.txt
+$ <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Hello from the terminal&quot;</span> &gt; hello.txt
+$ <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Second line&quot;</span> &gt;&gt; hello.txt
+$ <span class="hljs-built_in">ls</span>
+hello.txt  notes.txt
+$ <span class="hljs-built_in">ls</span> -l
+total 4
+-rw-r--r-- 1 sham sham 36 Dec 28 08:01 hello.txt
+-rw-r--r-- 1 sham sham  0 Dec 28 08:01 notes.txt
+$ <span class="hljs-built_in">cat</span> hello.txt
+Hello from the terminal
+Second line
+$ <span class="hljs-built_in">cp</span> hello.txt copy.txt
+$ <span class="hljs-built_in">mv</span> copy.txt renamed.txt
+$ <span class="hljs-built_in">mkdir</span> old
+$ <span class="hljs-built_in">mv</span> renamed.txt old/
+$ <span class="hljs-built_in">cd</span> old
+$ <span class="hljs-built_in">pwd</span>
+/home/sham/practice/old
+$ <span class="hljs-built_in">ls</span> ..
+hello.txt  notes.txt  old
+$ <span class="hljs-built_in">cd</span> ..
+$ <span class="hljs-built_in">rm</span> -i old/renamed.txt
+<span class="hljs-built_in">rm</span>: remove regular file <span class="hljs-string">&#x27;old/renamed.txt&#x27;</span>? y
+$ <span class="hljs-built_in">rmdir</span> old
+$ <span class="hljs-built_in">which</span> python3
+/usr/bin/python3
+$ <span class="hljs-built_in">history</span> | <span class="hljs-built_in">tail</span> -5
+$ clear</code></pre></div>
+<p><code>ls -l</code> shows, from left: permissions (<code>rw-</code> = read and write for you), owner, group, size in bytes (36: count the letters plus two newline characters), date, name. <code>history | tail -5</code> uses a <strong>pipe</strong> (<code>|</code>): it sends the output of <code>history</code> into <code>tail</code>, which keeps the last five lines. Pipes are how small commands combine into big ones.</p>
+<h2 id="5-the-toolchain-what-you-install-and-why">5. The toolchain: what you install and why<a class="h-anchor" href="#5-the-toolchain-what-you-install-and-why" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Tool</th>
+<th>What it is</th>
+<th>Used in</th>
+</tr></thead>
+<tbody><tr><td><strong>VS Code</strong></td>
+<td>A free code editor with a built-in terminal</td>
+<td>Everywhere</td>
+</tr>
+<tr><td><strong>Git</strong></td>
+<td>Saves snapshots of your code and syncs them</td>
+<td>Everywhere; Lesson 13 in depth</td>
+</tr>
+<tr><td><strong>Python 3</strong>, <code>venv</code>, <code>pip</code></td>
+<td>The language, its isolated environments, its package installer</td>
+<td>Lessons 11, 14 to 23, the Python guide</td>
+</tr>
+<tr><td><strong>gcc</strong>, <strong>g++</strong></td>
+<td>The GNU C and C++ compilers</td>
+<td>Lessons 5 and 6, kernel and CUDA tracks</td>
+</tr>
+<tr><td><strong>make</strong></td>
+<td>Rebuilds programs from a <code>Makefile</code></td>
+<td>Lessons 4 to 6</td>
+</tr>
+<tr><td><strong>gdb</strong></td>
+<td>The GNU debugger: pause a program and look inside</td>
+<td>Lessons 4 and 5</td>
+</tr>
+<tr><td><strong>nasm</strong></td>
+<td>An x86-64 assembler</td>
+<td>Lesson 4</td>
+</tr>
+<tr><td><strong>Node.js</strong> (with <code>npm</code>)</td>
+<td>JavaScript outside the browser</td>
+<td>The web track and the JavaScript guide</td>
+</tr>
+</tbody></table></div>
+<p>Two words you will see in every install guide:</p>
+<ul>
+<li>A <strong>package manager</strong> is an app store for the terminal. It downloads a program, installs what it depends on, and updates it later. Ubuntu and Debian use <code>apt</code>, Fedora uses <code>dnf</code>, Mac uses Homebrew (<code>brew</code>), Windows has <code>winget</code>.</li>
+<li><strong><code>sudo</code></strong> (&quot;superuser do&quot;) runs one command as the administrator. It asks for <em>your</em> password. While you type it, <strong>nothing appears on screen</strong>, not even dots. That is normal; type it and press Enter.</li>
+</ul>
+<p>Pick the section for your computer below, then jump to section 9.</p>
+<h2 id="6-linux-ubuntu-debian-and-fedora">6. Linux: Ubuntu, Debian and Fedora<a class="h-anchor" href="#6-linux-ubuntu-debian-and-fedora" aria-label="Link to this section">#</a></h2>
+<h3 id="ubuntu-and-debian">Ubuntu and Debian<a class="h-anchor" href="#ubuntu-and-debian" aria-label="Link to this section">#</a></h3>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> apt update                       <span class="hljs-comment"># refresh the list of available packages</span>
+<span class="hljs-built_in">sudo</span> apt upgrade                      <span class="hljs-comment"># bring what you have up to date</span>
+<span class="hljs-built_in">sudo</span> apt install git build-essential gdb nasm python3 python3-pip python3-venv nodejs npm</code></pre></div>
+<p><code>build-essential</code> is a bundle containing <code>gcc</code>, <code>g++</code> and <code>make</code>. For VS Code, the simplest way on Ubuntu is <code>sudo snap install code --classic</code>; or download the <code>.deb</code> file from the VS Code website and run <code>sudo apt install ./code_*.deb</code> in the folder where it saved.</p>
+<p>The <code>nodejs</code> in Ubuntu&#39;s own list can be a few versions behind. It is fine for this manual. If a later lesson needs a newer one, a tool called <strong>nvm</strong> (Node Version Manager) installs any version in your home folder.</p>
+<h3 id="fedora">Fedora<a class="h-anchor" href="#fedora" aria-label="Link to this section">#</a></h3>
+<p>Fedora (what Sham uses) ships new versions of everything and is a close cousin of Red Hat Enterprise Linux, which runs many company servers.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> dnf upgrade --refresh            <span class="hljs-comment"># refresh and update everything</span>
+<span class="hljs-built_in">sudo</span> dnf install git gcc gcc-c++ make gdb nasm python3 python3-pip nodejs</code></pre></div>
+<p>Note the names differ from Ubuntu: the C++ compiler package is <code>gcc-c++</code>, and <code>venv</code> already comes inside Fedora&#39;s <code>python3</code>.</p>
+<p>VS Code on Fedora comes from Microsoft&#39;s own package repository. Add the repository once, then install like any other package (these lines are Microsoft&#39;s published instructions; if they ever change, the VS Code website&#39;s Linux setup page has the current ones):</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> rpm --import https://packages.microsoft.com/keys/microsoft.asc
+<span class="hljs-built_in">echo</span> -e <span class="hljs-string">&quot;[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc&quot;</span> | <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">tee</span> /etc/yum.repos.d/vscode.repo &gt; /dev/null
+dnf check-update
+<span class="hljs-built_in">sudo</span> dnf install code</code></pre></div>
+<p>Line 1 trusts Microsoft&#39;s signing key so <code>dnf</code> can check the package was not tampered with; line 2 tells <code>dnf</code> where VS Code lives. From then on <code>sudo dnf upgrade</code> updates VS Code too.</p>
+<h2 id="7-windows-wsl2-with-ubuntu-step-by-step">7. Windows: WSL2 with Ubuntu, step by step<a class="h-anchor" href="#7-windows-wsl2-with-ubuntu-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>This manual is written for Linux, because that is what servers, Docker, CUDA clusters and most tutorials use. On Windows you get a real Ubuntu inside Windows with <strong>WSL2</strong> (Windows Subsystem for Linux, version 2). You need Windows 10 version 2004 or later, or Windows 11.</p>
+<ol>
+<li>Click Start, type <strong>PowerShell</strong>, right-click it and choose <strong>Run as administrator</strong>.</li>
+<li>Type <code>wsl --install</code> and press Enter. This turns on WSL2 and downloads Ubuntu.</li>
+<li><strong>Restart</strong> the computer when it asks.</li>
+<li>After the restart an Ubuntu window opens (or open <strong>Ubuntu</strong> from the Start menu). Wait for it to finish, then choose a <strong>Linux username</strong> (lowercase, no spaces) and a <strong>password</strong>. The password does not show while you type. This is your Linux account, separate from your Windows login; remember the password, <code>sudo</code> will ask for it.</li>
+<li>Check you got version 2. In PowerShell: <code>wsl -l -v</code>. The VERSION column should say <code>2</code>. If it says 1, run <code>wsl --set-version Ubuntu 2</code>.</li>
+<li>Inside the Ubuntu window, follow the <strong>Ubuntu</strong> commands in section 6. Everything else in this manual now works as written.</li>
+<li>Install <strong>VS Code on Windows</strong> (not inside Ubuntu), from the VS Code website or with <code>winget install --id Microsoft.VisualStudioCode -e</code> in PowerShell. In VS Code, install the <strong>WSL</strong> extension (section 9). Now, in the Ubuntu window, typing <code>code .</code> opens VS Code on Windows, connected to your Linux files.</li>
+</ol>
+<p>Three tips that save a lot of confusion:</p>
+<ul>
+<li><strong>Keep your code in the Linux home folder</strong> (<code>~/code</code>), not under <code>/mnt/c/...</code>. Linux tools work on Linux files many times faster.</li>
+<li>To see your Linux files in Windows File Explorer, run <code>explorer.exe .</code> from Ubuntu.</li>
+<li>If <code>wsl --install</code> complains about virtualisation, it must be switched on in your computer&#39;s firmware settings (BIOS or UEFI, usually reached by pressing a key like F2 or Del at startup). Look for &quot;Intel VT-x&quot;, &quot;AMD-V&quot; or &quot;SVM&quot;.</li>
+</ul>
+<p>If you want to check the Windows side before WSL is ready, run <code>py check_setup.py</code> from the <code>code/00-setup/</code> folder in PowerShell (section 14).</p>
+<h2 id="8-mac-homebrew">8. Mac: Homebrew<a class="h-anchor" href="#8-mac-homebrew" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><p>Open <strong>Terminal</strong> (press Cmd+Space, type Terminal). The shell is <strong>zsh</strong>; everything in this manual works the same in zsh, except that your settings file is <code>~/.zshrc</code> instead of <code>~/.bashrc</code>.</p>
+</li>
+<li><p>Install Apple&#39;s <strong>Command Line Tools</strong>, which give you <code>git</code>, <code>make</code> and a C compiler:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">xcode-select --install</code></pre></div>
+</li>
+<li><p>Install <strong>Homebrew</strong>, the Mac package manager. This is the install command published on Homebrew&#39;s own website:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">/bin/bash -c <span class="hljs-string">&quot;<span class="hljs-subst">$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)</span>&quot;</span></code></pre></div>
+<p>At the end it prints &quot;Next steps&quot;: two lines that add <code>brew</code> to your PATH. Copy and run them. On Apple Silicon Macs Homebrew lives in <code>/opt/homebrew</code>, on Intel Macs in <code>/usr/local</code>.</p>
+</li>
+<li><p>Install the rest:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">brew install python node nasm
+brew install --cask visual-studio-code</code></pre></div>
+</li>
+<li><p>Open VS Code, press Cmd+Shift+P, type <strong>Shell Command: Install &#39;code&#39; command in PATH</strong> and press Enter. Now <code>code .</code> works from Terminal.</p>
+</li>
+</ol>
+<p>Three things are different on a Mac:</p>
+<ul>
+<li><code>gcc</code> on a Mac is really <strong>Apple clang</strong> under another name. For the C and C++ lessons that makes no difference.</li>
+<li><strong>Apple Silicon (M1, M2, M3 and later) is ARM, not x86-64.</strong> The C, C++, Python and JavaScript in this manual run fine. But the x86-64 assembly in <strong>Lesson 4</strong> will not run, and an ARM Linux virtual machine will not help either, because the chip is still ARM. Use a cloud Linux machine with an Intel or AMD processor, or a virtual machine app that <em>emulates</em> x86-64 (it works, slowly).</li>
+<li><strong>gdb does not run on Apple Silicon.</strong> Use <strong>lldb</strong>, which came with the Command Line Tools. Its commands are close to gdb&#39;s (<code>breakpoint set</code>, <code>run</code>, <code>next</code>, <code>print</code>).</li>
+</ul>
+<h2 id="9-vs-code-and-a-few-extensions">9. VS Code and a few extensions<a class="h-anchor" href="#9-vs-code-and-a-few-extensions" aria-label="Link to this section">#</a></h2>
+<p>Learn three things on day one:</p>
+<ul>
+<li><strong>Open a folder, not a file</strong>: File, Open Folder, or <code>code .</code> from the terminal. VS Code then understands your whole project.</li>
+<li>The <strong>built-in terminal</strong>: press Ctrl+` (the key under Esc). It opens a shell already in your project folder.</li>
+<li>The <strong>Command Palette</strong>: Ctrl+Shift+P (Cmd+Shift+P on Mac). Type what you want (&quot;format document&quot;, &quot;change theme&quot;) instead of hunting through menus.</li>
+</ul>
+<p>A few extensions, all made by Microsoft, are enough to start. Install them from the Extensions panel (the four-squares icon on the left) or from the terminal:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">code --install-extension ms-python.python                <span class="hljs-comment"># Python: run, debug, pick your venv</span>
+code --install-extension ms-vscode.cpptools              <span class="hljs-comment"># C and C++: highlighting, debugging with gdb</span>
+code --install-extension ms-vscode-remote.remote-wsl     <span class="hljs-comment"># Windows only: work inside WSL</span></code></pre></div>
+<p>Every extension can read your files, so add others only as lessons need them, and only well-known ones.</p>
+<h2 id="10-your-workspace-folder">10. Your workspace folder<a class="h-anchor" href="#10-your-workspace-folder" aria-label="Link to this section">#</a></h2>
+<p>Pick one place for all your code and stick to it. This manual assumes <code>~/code</code>:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">mkdir</span> -p ~/code
+<span class="hljs-built_in">cd</span> ~/code</code></pre></div>
+<p>Put this manual itself there too, as <code>~/code/binary-to-llms</code>: unzip it into <code>~/code</code>, or if you have it on GitHub, <code>git clone</code> it from inside <code>~/code</code>. Each project you start gets its own folder next to it, for example <code>~/code/hello-repo</code>. One folder per project, each with its own Git history and its own Python environment, keeps things from tangling.</p>
+<h2 id="11-python-with-venv-and-pip">11. Python with venv and pip<a class="h-anchor" href="#11-python-with-venv-and-pip" aria-label="Link to this section">#</a></h2>
+<p><code>pip</code> installs Python packages such as <code>numpy</code> or <code>requests</code>. The trap: if you install into the system&#39;s Python, different projects fight over versions, and you can break tools that your operating system itself depends on. So since around 2023, Ubuntu, Debian and Homebrew&#39;s Python refuse, with this error:</p>
+<div class="code-block"><pre><code class="hljs">error: externally-managed-environment</code></pre></div>
+<p>The fix is a <strong>virtual environment</strong> (venv): a private folder with its own copy of Python and its own packages, one per project.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> ~/code/hello-repo
+python3 -m venv .venv            <span class="hljs-comment"># make it (once per project)</span>
+<span class="hljs-built_in">source</span> .venv/bin/activate        <span class="hljs-comment"># switch it on (every new terminal)</span>
+python --version                 <span class="hljs-comment"># inside a venv, plain &quot;python&quot; works</span>
+pip install requests             <span class="hljs-comment"># goes into .venv only</span>
+pip freeze &gt; requirements.txt    <span class="hljs-comment"># write down exact versions</span>
+deactivate                       <span class="hljs-comment"># switch it off</span></code></pre></div>
+<p>When a venv is active, your prompt starts with <code>(.venv)</code>. On Windows outside WSL the activate line is <code>.venv\Scripts\activate</code>; if PowerShell refuses to run it, run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once.</p>
+<p>Someone else (or you, on another laptop) rebuilds the same environment with <code>pip install -r requirements.txt</code>. The <code>.venv</code> folder itself is never shared or committed; it is easy to rebuild and large.</p>
+<h2 id="12-git-set-up-then-your-first-repository">12. Git: set up, then your first repository<a class="h-anchor" href="#12-git-set-up-then-your-first-repository" aria-label="Link to this section">#</a></h2>
+<p>Git takes <strong>snapshots</strong> of a folder. Each snapshot is a <strong>commit</strong>: the files as they were, plus who made it, when and why. You can go back to any commit, see what changed, and later share the history with others (GitHub is a website that hosts Git repositories).</p>
+<p>Tell Git who you are, once per computer. Git writes this into every commit:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">git config --global user.name <span class="hljs-string">&quot;Your Name&quot;</span>
+git config --global user.email <span class="hljs-string">&quot;you@example.com&quot;</span>
+git config --global init.defaultBranch main</code></pre></div>
+<p>Use the email you will use on GitHub. The last line names your first branch <code>main</code>, the modern default.</p>
+<p>Now make a repository:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">$ <span class="hljs-built_in">mkdir</span> -p ~/code/hello-repo &amp;&amp; <span class="hljs-built_in">cd</span> ~/code/hello-repo
+$ git init
+Initialized empty Git repository <span class="hljs-keyword">in</span> /home/sham/code/hello-repo/.git/
+$ <span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;print(&quot;Hello from my first repo&quot;)&#x27;</span> &gt; hello.py
+$ git status --short
+?? hello.py
+$ git add hello.py
+$ git commit -m <span class="hljs-string">&quot;Add hello.py&quot;</span>
+[main (root-commit) 5c22b08] Add hello.py
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hello.py
+$ <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;print(&#x27;second line&#x27;)&quot;</span> &gt;&gt; hello.py
+$ git diff
+@@ -1 +1,2 @@
+ <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Hello from my first repo&quot;</span>)
++<span class="hljs-built_in">print</span>(<span class="hljs-string">&#x27;second line&#x27;</span>)
+$ git commit -am <span class="hljs-string">&quot;Print a second line&quot;</span>
+$ git <span class="hljs-built_in">log</span> --oneline
+fd6722d Print a second line
+5c22b08 Add hello.py</code></pre></div>
+<p>What each step means:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Command</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody><tr><td><code>git init</code></td>
+<td>Make this folder a repository (creates a hidden <code>.git</code> folder holding the history)</td>
+</tr>
+<tr><td><code>git status</code></td>
+<td>What changed since the last commit? <code>??</code> means &quot;Git is not tracking this file yet&quot;</td>
+</tr>
+<tr><td><code>git add file</code></td>
+<td>Put this change in the <strong>staging area</strong>: &quot;include it in the next snapshot&quot;</td>
+</tr>
+<tr><td><code>git commit -m &quot;msg&quot;</code></td>
+<td>Take the snapshot, with a message saying <em>why</em></td>
+</tr>
+<tr><td><code>git commit -am &quot;msg&quot;</code></td>
+<td>Add every already-tracked changed file and commit, in one step</td>
+</tr>
+<tr><td><code>git diff</code></td>
+<td>Show what changed but is not yet staged</td>
+</tr>
+<tr><td><code>git log --oneline</code></td>
+<td>The history, newest first; the short codes (<code>fd6722d</code>) are commit IDs</td>
+</tr>
+</tbody></table></div>
+<p>The two-step add then commit exists so you can choose exactly what goes into each snapshot. Write messages that complete the sentence &quot;This commit will...&quot;: &quot;Add hello.py&quot;, &quot;Fix off-by-one in loop&quot;.</p>
+<p>Finally, tell Git what never to save. Make a file called <code>.gitignore</code>:</p>
+<div class="code-block"><pre><code class="hljs">.venv/
+__pycache__/
+*.o</code></pre></div>
+<p>Lesson 13 and a later Bash and Git lab go much further: branches, merging, conflicts, pull requests.</p>
+<h2 id="13-reading-an-error-message-and-searching-for-it">13. Reading an error message, and searching for it<a class="h-anchor" href="#13-reading-an-error-message-and-searching-for-it" aria-label="Link to this section">#</a></h2>
+<p>An error is the computer telling you exactly what it did not understand. Here are four you will meet this week.</p>
+<p><strong>1. The shell cannot find a program.</strong></p>
+<div class="code-block"><pre><code class="hljs">bash: lsx: command not found</code></pre></div>
+<p>A typo, or the tool is not installed, or not on your PATH. Check spelling, then <code>which name</code>.</p>
+<p><strong>2. A file or folder is not where you said.</strong></p>
+<div class="code-block"><pre><code class="hljs">cat: missing.txt: No such file or directory</code></pre></div>
+<p>Run <code>pwd</code> and <code>ls</code>: you are usually in a different folder than you think, or the name&#39;s case is different.</p>
+<p><strong>3. A compiler error.</strong> Here a semicolon is missing at the end of line 2:</p>
+<div class="code-block"><pre><code class="hljs">bad.c: In function &#39;main&#39;:
+bad.c:3:5: error: expected &#39;,&#39; or &#39;;&#39; before &#39;return&#39;
+    3 |     return x;
+      |     ^~~~~~</code></pre></div>
+<p>The format is <code>file:line:column: error: message</code>. The compiler noticed the problem at line 3, column 5, but the mistake is at the end of line 2. Compilers often report where they got confused, which is just <em>after</em> the real mistake, so look at the line before too. And <strong>fix the first error first</strong>: one mistake can cause twenty more messages below it.</p>
+<p><strong>4. A Python traceback.</strong></p>
+<div class="code-block"><pre><code class="hljs">Traceback (most recent call last):
+  File &quot;/home/sham/bad.py&quot;, line 2, in &lt;module&gt;
+    print(nums[3])
+          ~~~~^^^
+IndexError: list index out of range</code></pre></div>
+<p><strong>Read it from the bottom up.</strong> The last line is the error type and message (<code>IndexError</code>: you asked for item 3 of a three-item list, whose items are 0, 1 and 2). Above it is the exact file, line and code. In a long traceback, look for the lowest line that names <em>your</em> file; lines inside libraries are usually just the messengers.</p>
+<p><strong>Permission denied</strong> usually means a script is not marked as runnable (run it as <code>bash script.sh</code>, or <code>chmod +x script.sh</code> once) or you are touching a system folder. Do not &quot;fix&quot; it with <code>sudo</code> until you know why.</p>
+<p>When you cannot fix it yourself, search well:</p>
+<ol>
+<li><strong>Copy the stable part</strong> of the message: the error type and the words, not your own file names, paths, line numbers or memory addresses. Search <code>&quot;expected &#39;;&#39; before&quot;</code> gcc, not <code>/home/sham/bad.c:3:5</code>.</li>
+<li><strong>Put the exact phrase in quotes</strong> and add the tool name (gcc, python, git, npm).</li>
+<li><strong>Check the date and version</strong> of what you find. An answer from 2014 may be about a tool that has changed.</li>
+<li>Check the obvious: are you in the right folder (<code>pwd</code>)? Is your venv active? Did you save the file?</li>
+</ol>
+<p>If you ask a person, or an AI assistant, include: what you ran, what you expected, what happened (the <strong>full</strong> error text, pasted as text, not a photo), what you already tried, and your system and versions (<code>check_setup.sh</code> prints them). </p>
+<h2 id="14-how-the-manuals-code-folder-is-laid-out">14. How the manual&#39;s <code>code/</code> folder is laid out<a class="h-anchor" href="#14-how-the-manuals-code-folder-is-laid-out" aria-label="Link to this section">#</a></h2>
+<p>Every runnable example in this manual lives in <code>code/</code>, in a folder named after its lesson, and every folder has a <code>README.md</code> saying how to run each file and what output to expect.</p>
+<div class="code-block"><pre><code class="hljs">binary-to-llms/
+├── README.md                   start here: reading orders
+├── 00-setting-up-your-computer.md
+├── 01-binary-...md  to  24-...md   the main path
+├── cs-core/                    C01 to C11: CS theory (algorithms, networks, compilers...)
+├── languages/                  L01 to L05: Java, Python, JavaScript and TypeScript, Rust, Go
+├── tracks/                     T01 to T13: web, games, security, kernel, CUDA, Blender...
+└── code/
+    ├── 00-setup/               this lesson: check_setup.sh, check_setup.py
+    ├── 04-assembly/            Lesson 4
+    ├── 05-c/                   Lesson 5
+    ├── 06-cpp/                 Lesson 6
+    ├── cs-core/C01-math/ ...   one folder per CS core topic
+    ├── languages/G01-java/ ... one folder per language guide
+    └── tracks/T01-web/ ...     one folder per track</code></pre></div>
+<p>To run any example, the pattern is always the same: go to its folder, read its README, run the command it gives.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">$ <span class="hljs-built_in">cd</span> ~/code/binary-to-llms/code/05-c
+$ <span class="hljs-built_in">cat</span> README.md | less          <span class="hljs-comment"># read how to run things (q to quit)</span>
+$ make 01_hello
+gcc -std=c17 -Wall -Wextra -g 01_hello.c -o 01_hello
+$ ./01_hello
+Hello, world!</code></pre></div>
+<p><code>./01_hello</code> means &quot;the program called <code>01_hello</code> in <em>this</em> folder&quot;. The <code>./</code> is needed because the current folder is not on your PATH, which is a safety feature: it stops a file someone left in a folder from pretending to be a real command.</p>
+<p>Experiment in a copy (<code>cp -r 05-c ~/code/my-c-practice</code>) so the original stays clean.</p>
+<h2 id="15-how-ai-is-changing-it">15. How AI is changing it<a class="h-anchor" href="#15-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<p>AI assistants now live in editors and terminals: they explain errors, suggest commands and write setup scripts. That is a real speed-up. Three rules keep it safe:</p>
+<ul>
+<li><strong>Read before you run.</strong> A suggested command runs with your permissions. Be most careful with <code>rm</code>, <code>sudo</code>, <code>chmod</code>, anything piped into a shell (<code>curl ... | bash</code>), and anything you cannot explain word by word. The Homebrew line in section 8 is an example of a pipe-into-shell you can trust, because it comes from the project&#39;s own site.</li>
+<li><strong>Check package names.</strong> AI tools sometimes invent package names that sound right. Attackers have started publishing malware under such made-up names, hoping someone installs them. Install only packages whose name you have confirmed on the project&#39;s own page.</li>
+<li><strong>Still learn the basics.</strong> If you can read the error yourself, you can tell when the AI&#39;s explanation is wrong.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All code is in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/00-setup" class="ext code-link" rel="noopener"><code>code/00-setup/</code></a>. It holds two scripts that check every tool this manual uses. They only look: they never install, remove or change anything. Each tool gets one line, <code>OK</code> with its version, or <code>MISSING</code> with the exact install command for <em>your</em> system (they detect Ubuntu and Debian, Fedora, macOS, WSL and Windows).</p>
+<p>On Linux, WSL or Mac:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">$ <span class="hljs-built_in">cd</span> ~/code/binary-to-llms/code/00-setup
+$ bash check_setup.sh
+From binary to LLMs: setup check
+System: Ubuntu 24.04.5 LTS (package manager: apt)
+
+  [ OK      ] git      git version 2.43.0
+  [ OK      ] python3  Python 3.13.18
+  [ OK      ] pip      pip 24.0
+  [ OK      ] venv     python3 -m venv works
+  [ OK      ] gcc      gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+  [ OK      ] g++      g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+  [ OK      ] make     GNU Make 4.3
+  [ OK      ] gdb      GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1
+  [ OK      ] nasm     NASM version 2.16.01
+  [ OK      ] node     v22.24.0
+  [ MISSING ] code     install: <span class="hljs-built_in">sudo</span> snap install code --classic  (or the .deb from the VS Code site)
+
+Summary: 10 OK, 1 missing.
+Run the install commands above, open a new terminal, and run this script again.
+This script installed nothing.</code></pre></div>
+<p>That is a real run on a cloud Ubuntu machine with no editor installed. Your versions will differ. On Windows before WSL is ready, run <code>py check_setup.py</code> in PowerShell from the same folder: it checks Git, Python, Node.js, VS Code and WSL, and tells you to run <code>check_setup.sh</code> inside Ubuntu for the compilers.</p>
+<p>Then finish your setup in five steps:</p>
+<ol>
+<li><p>Run the checker. Install whatever it lists as missing. Run it again until everything says OK (Mac users: <code>gdb</code> and, for Lesson 4, <code>nasm</code> can stay as they are; see section 8).</p>
+</li>
+<li><p>Make <code>~/code</code>, and put this manual in <code>~/code/binary-to-llms</code>.</p>
+</li>
+<li><p>Make <code>~/code/hello-repo</code>, <code>git init</code> it, add a <code>.gitignore</code> with <code>.venv/</code> in it.</p>
+</li>
+<li><p>In it, make one tiny program per language and run each:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;print(&quot;hello from Python&quot;)&#x27;</span> &gt; hello.py &amp;&amp; python3 hello.py
+<span class="hljs-built_in">printf</span> <span class="hljs-string">&#x27;#include &lt;stdio.h&gt;\nint main(void) { printf(&quot;hello from C\\n&quot;); return 0; }\n&#x27;</span> &gt; hello.c
+gcc -Wall -Wextra hello.c -o hello &amp;&amp; ./hello
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;console.log(&quot;hello from Node&quot;)&#x27;</span> &gt; hello.js &amp;&amp; node hello.js</code></pre></div>
+</li>
+<li><p>Commit the source files (not the compiled <code>hello</code>), then check with <code>git log --oneline</code>:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;hello&quot;</span> &gt;&gt; .gitignore
+git add .gitignore hello.py hello.c hello.js
+git commit -m <span class="hljs-string">&quot;Hello in three languages&quot;</span></code></pre></div>
+</li>
+</ol>
+<p>If all five work, your computer is ready for the rest of the manual.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Terminal / shell / prompt</strong>, <strong>bash / zsh / PowerShell</strong></li>
+<li><strong>Command / option / argument</strong>, <strong>tab completion</strong></li>
+<li><strong>Directory</strong>, <strong>root (<code>/</code>)</strong>, <strong>home (<code>~</code>)</strong>, <strong>current working directory</strong></li>
+<li><strong>Absolute path / relative path</strong>, <strong><code>.</code> and <code>..</code></strong></li>
+<li><strong>Redirect (<code>&gt;</code>, <code>&gt;&gt;</code>)</strong>, <strong>pipe (<code>|</code>)</strong>, <strong>PATH</strong></li>
+<li><strong>Package manager</strong> (<code>apt</code>, <code>dnf</code>, <code>brew</code>, <code>winget</code>), <strong><code>sudo</code></strong></li>
+<li><strong>WSL2</strong>, <strong>Homebrew</strong>, <strong>Command Line Tools</strong>, <strong>Apple Silicon (ARM)</strong></li>
+<li><strong>Toolchain</strong>: compiler, debugger, assembler, build tool</li>
+<li><strong>Virtual environment (venv)</strong>, <strong><code>pip</code></strong>, <strong><code>requirements.txt</code></strong></li>
+<li><strong>Repository</strong>, <strong>commit</strong>, <strong>staging area</strong>, <strong><code>.gitignore</code></strong>, <strong>branch <code>main</code></strong></li>
+<li><strong>Error message</strong>, <strong>traceback</strong>, <strong><code>file:line:column</code></strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>You are in <code>/home/sham/code/project</code>. What absolute path does each of these mean: <code>./src</code>, <code>../notes.txt</code>, <code>~/Downloads</code>?</li>
+</ol>
+<details class="answer"><summary>Answer</summary>
+<p><code>./src</code> is <code>/home/sham/code/project/src</code> (a folder inside where you are). <code>../notes.txt</code> is <code>/home/sham/code/notes.txt</code> (<code>..</code> goes up one level to <code>code</code>). <code>~/Downloads</code> is <code>/home/sham/Downloads</code>, because <code>~</code> is always your home folder, wherever you are.</p>
+</details>
+<ol start="2">
+<li>What is the difference between the terminal and the shell? Which shell do you get by default on Fedora, and which on a new Mac?</li>
+</ol>
+<details class="answer"><summary>Answer</summary>
+<p>The terminal is the window that shows text and passes your keys on. The shell is the program inside it that reads each command, runs it and prints the result. Fedora (like most Linux systems) starts <strong>bash</strong>; macOS has used <strong>zsh</strong> by default since 2019.</p>
+</details>
+<ol start="3">
+<li>Why should you create a virtual environment instead of running <code>pip install</code> into the system Python? Give the commands to create and switch on a venv on Linux.</li>
+</ol>
+<details class="answer"><summary>Answer</summary>
+<p>Different projects need different package versions, and the operating system&#39;s own tools depend on the system Python, so installing there causes version fights and can break the system (which is why many systems now refuse with <code>externally-managed-environment</code>). A venv gives each project its own private Python and packages. Create it with <code>python3 -m venv .venv</code> and switch it on with <code>source .venv/bin/activate</code>; <code>deactivate</code> switches it off.</p>
+</details>
+<ol start="4">
+<li>gcc says <code>bad.c:3:5: error: expected &#39;;&#39; before &#39;return&#39;</code>. Where do you look first, and what would you type into a search engine if you could not fix it?</li>
+</ol>
+<details class="answer"><summary>Answer</summary>
+<p>Look at line 3, column 5, <strong>and the end of line 2</strong>: the compiler reports where it got confused, which is just after the real mistake (here a missing <code>;</code> at the end of line 2). Fix the first error before the others. To search, copy the stable part in quotes and add the tool name, for example <code>&quot;expected &#39;;&#39; before&quot; gcc</code>, leaving out your own file name and line numbers.</p>
+</details>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Folder scavenger hunt.</strong> In one command, make <code>~/practice/hunt/a/b/c</code> (hint: <code>mkdir -p</code>). Make a file in each level with <code>touch</code>. Move the deepest file up to <code>hunt</code> with <code>mv</code> using <code>..</code> paths only. Draw the tree on paper, then check with <code>ls -R ~/practice/hunt</code>. Finally delete the whole thing with <code>rm -ri ~/practice/hunt</code> and answer each question it asks.</li>
+<li><strong>Make the shell yours.</strong> Open <code>~/.bashrc</code> (Linux and WSL) or <code>~/.zshrc</code> (Mac) in VS Code with <code>code ~/.bashrc</code>, add the line <code>alias ll=&#39;ls -lah&#39;</code> at the end, save, then run <code>source ~/.bashrc</code>. Now <code>ll</code> works. Use <code>type ll</code> to see what it really runs.</li>
+<li><strong>Break it and get it back.</strong> In <code>hello-repo</code>, delete every line of <code>hello.py</code> and save. Run <code>git status</code> and <code>git diff</code> and read what they say. Then bring the file back with <code>git restore hello.py</code>. Now you know why commits matter: nothing committed is ever really lost.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>The Linux Command Line</strong> by William Shotts: a complete, free book that takes you from these 15 commands to writing real shell scripts, permissions, processes and regular expressions. <a href="https://linuxcommand.org" class="ext" rel="noopener">https://linuxcommand.org</a></li>
+<li><strong>Pro Git</strong> by Scott Chacon and Ben Straub: the standard Git book, free online; its &quot;Git Internals&quot; chapter shows how commits, trees and blobs are stored, which makes every Git command make sense. <a href="https://git-scm.com/book" class="ext" rel="noopener">https://git-scm.com/book</a></li>
+<li><strong>The Missing Semester of Your CS Education</strong> (MIT): short lectures on the shell, editors, Git, debugging and the command-line environment that most degree courses never teach. <a href="https://missing.csail.mit.edu" class="ext" rel="noopener">https://missing.csail.mit.edu</a></li>
+<li><strong>The UNIX Programming Environment</strong> by Brian Kernighan and Rob Pike: the 1984 classic on the Unix way of thinking, small tools joined with pipes, from the people who built it.</li>
+<li><strong>Advanced Programming in the UNIX Environment</strong> by W. Richard Stevens and Stephen Rago: what the shell is actually doing underneath, with files, processes, signals and terminals at the system-call level. Read it alongside Lesson 8 and the kernel track.</li>
+</ul>
+<p><strong>Previous:</strong> <a href="../contents.html">README</a> · <strong>Next:</strong> <a href="../books/M1.html">Lesson 1: Binary, the language of on and off</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M0" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><span class="pn pn-prev is-empty"></span><a class="pn pn-next part-M" href="../books/M1.html" rel="next" data-book="M1"><small>Next → on the Start-here path</small><strong>M1: Binary, the language of on and off</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

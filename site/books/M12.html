@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M12: Choosing a language: why Python here, Java there · Binary to LLMs</title>
+<meta name="description" content="Choosing a language: why Python here, Java there. The handful of questions that decide which language fits a job; An honest profile of each major language: what it&#39;s good at, what it costs, and who uses it; Why &quot;the best language&quot; is the wrong question; A quick decision guide">
+<meta property="og:title" content="M12: Choosing a language: why Python here, Java there · Binary to LLMs">
+<meta property="og:description" content="Choosing a language: why Python here, Java there. The handful of questions that decide which language fits a job; An honest profile of each major language: what it&#39;s good at, what it costs, and who uses it; Why &quot;the best language&quot; is the wrong question; A quick decision guide">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M12" data-next="books/M13.html" data-prev="books/M11.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-the-real-reasons-a-language-gets-chosen">1. The real reasons a language gets chosen</a></li><li class="toc-2"><a href="#2-language-profiles">2. Language profiles</a></li><li class="toc-3"><a href="#c-1972">C (1972)</a></li><li class="toc-3"><a href="#c-1985">C++ (1985)</a></li><li class="toc-3"><a href="#java-1995">Java (1995)</a></li><li class="toc-3"><a href="#kotlin-2011-10-in-2016">Kotlin (2011, 1.0 in 2016)</a></li><li class="toc-3"><a href="#c-20002002">C# (2000/2002)</a></li><li class="toc-3"><a href="#python-1991">Python (1991)</a></li><li class="toc-3"><a href="#r-1993">R (1993)</a></li><li class="toc-3"><a href="#javascript-1995-and-typescript-2012">JavaScript (1995) and TypeScript (2012)</a></li><li class="toc-3"><a href="#php-1995">PHP (1995)</a></li><li class="toc-3"><a href="#ruby-1995">Ruby (1995)</a></li><li class="toc-3"><a href="#go-2009">Go (2009)</a></li><li class="toc-3"><a href="#rust-10-in-2015">Rust (1.0 in 2015)</a></li><li class="toc-3"><a href="#swift-2014">Swift (2014)</a></li><li class="toc-3"><a href="#sql-1970s">SQL (1970s)</a></li><li class="toc-3"><a href="#others-youll-hear-about">Others you&#39;ll hear about</a></li><li class="toc-2"><a href="#3-side-by-side">3. Side by side</a></li><li class="toc-2"><a href="#4-a-worked-example-one-product-many-languages">4. A worked example: one product, many languages</a></li><li class="toc-2"><a href="#5-quick-decision-guide">5. Quick decision guide</a></li><li class="toc-3"><a href="#for-a-fresher-aiming-at-data-science-ml-or-ai-engineering">For a fresher aiming at data science, ML or AI engineering</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M12">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/reference.html">Reference wing</a></li><li><span aria-current="page">M12: Choosing a language: why Python here, Java there</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M12</span> Choosing a language: why Python here, Java there</h1>
+  <p class="book-meta-line"><strong>Time to read:</strong> about 35 minutes · <strong>This is the &quot;tech stacks and niches&quot; lesson</strong></p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M12" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/12-choosing-a-language.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>The handful of questions that decide which language fits a job</li><li>An honest profile of each major language: what it&#39;s good at, what it costs, and who uses it</li><li>Why &quot;the best language&quot; is the wrong question</li><li>A quick decision guide</li></ul></section>
+<aside class="callout callout-example real-life" aria-labelledby="example-title"><p class="callout-title" id="example-title"><span aria-hidden="true">🌍</span> Real-life example: one product, many languages</p><p>Picture a food delivery app like Swiggy or Zomato. A real company might use: Kotlin for the Android app and Swift for the iPhone app (or React Native/Flutter to share code); TypeScript + React for the website and restaurant dashboard; Java or Go for the core order and payment services that must be fast and reliable at huge scale;…</p><p><a href="#4-a-worked-example-one-product-many-languages">Read it in the book</a></p></aside>
+<div class="book-facts"></div>
+<div class="prose">
+<h2 id="1-the-real-reasons-a-language-gets-chosen">1. The real reasons a language gets chosen<a class="h-anchor" href="#1-the-real-reasons-a-language-gets-chosen" aria-label="Link to this section">#</a></h2>
+<p>People argue about languages like football teams. In practice the choice comes down to a few trade-offs you&#39;ve already learned:</p>
+<ol>
+<li><strong>Where must the code run?</strong> Browser → JavaScript. iPhone → Swift. Android → Kotlin. Tiny chip → C. GPU kernel → CUDA C++. Sometimes the platform decides for you.</li>
+<li><strong>How fast must it run vs how fast must we build it?</strong> Compiled languages (C++, Rust, Go) run fast. Dynamic languages (Python, Ruby, JavaScript) let you build fast.</li>
+<li><strong>How big is the team and codebase, and how long will it live?</strong> Static typing (Java, C#, TypeScript, Go) pays off when hundreds of people maintain code for years.</li>
+<li><strong>How much control over memory and hardware do we need?</strong> Operating systems and game engines need it; a web form doesn&#39;t.</li>
+<li><strong>What libraries already exist?</strong> This is often the biggest factor. Python won data science largely because NumPy, pandas, scikit-learn and PyTorch exist.</li>
+<li><strong>Who can we hire, and what does the company already use?</strong> A bank with 20 years of Java will write new services in Java.</li>
+</ol>
+<p>Keep these six in mind. Every profile below is really an answer to them.</p>
+<h2 id="2-language-profiles">2. Language profiles<a class="h-anchor" href="#2-language-profiles" aria-label="Link to this section">#</a></h2>
+<h3 id="c-1972">C (1972)<a class="h-anchor" href="#c-1972" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> as close to the hardware as you can get while staying portable. Tiny, fast, predictable. Every other language can call C code.</li>
+<li><strong>Costs:</strong> manual memory, easy to write bugs and security holes, few built-in conveniences.</li>
+<li><strong>Used for:</strong> operating system kernels (Linux), embedded devices and microcontrollers, drivers, the Python interpreter itself, databases (SQLite).</li>
+<li><strong>Why here:</strong> when you need every byte and cycle, or there&#39;s no OS at all.</li>
+</ul>
+<h3 id="c-1985">C++ (1985)<a class="h-anchor" href="#c-1985" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> C&#39;s speed plus objects, templates and a big standard library. &quot;Zero-cost abstractions&quot;: high-level code that compiles to fast machine code.</li>
+<li><strong>Costs:</strong> very large and complex language; still manual memory (modern C++ has smart pointers that help); long compile times.</li>
+<li><strong>Used for:</strong> game engines (Unreal), browsers, high-frequency trading, CAD and video software, robotics, and the engines inside PyTorch, TensorFlow and llama.cpp.</li>
+<li><strong>Why here:</strong> performance-critical systems that are also big and complex.</li>
+</ul>
+<h3 id="java-1995">Java (1995)<a class="h-anchor" href="#java-1995" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> portable (JVM), statically typed, garbage collected, very stable, fast once the JIT warms up, enormous enterprise ecosystem (Spring), easy to hire for.</li>
+<li><strong>Costs:</strong> verbose; slower to start up; less pleasant for quick experiments.</li>
+<li><strong>Used for:</strong> bank and insurance backends, large e-commerce systems, Android (historically), big data tools (Kafka, Hadoop, Elasticsearch), many Indian IT services projects.</li>
+<li><strong>Why here:</strong> large teams building long-lived, reliable business systems.</li>
+</ul>
+<h3 id="kotlin-2011-10-in-2016">Kotlin (2011, 1.0 in 2016)<a class="h-anchor" href="#kotlin-2011-10-in-2016" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> modern, concise JVM language; works with all Java libraries; safer handling of &quot;null&quot; values.</li>
+<li><strong>Used for:</strong> Android apps (Google&#39;s preferred language since 2019), and increasingly backend services.</li>
+<li><strong>Why here:</strong> you want the JVM&#39;s ecosystem without Java&#39;s boilerplate.</li>
+</ul>
+<h3 id="c-20002002">C# (2000/2002)<a class="h-anchor" href="#c-20002002" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> similar to Java with many modern features; excellent tooling (Visual Studio); runs on .NET on Windows, Linux and Mac.</li>
+<li><strong>Used for:</strong> enterprise apps in Microsoft-heavy companies, Windows desktop apps, and games with the <strong>Unity</strong> engine.</li>
+<li><strong>Why here:</strong> Microsoft ecosystem or Unity games.</li>
+</ul>
+<h3 id="python-1991">Python (1991)<a class="h-anchor" href="#python-1991" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> reads almost like English; huge standard library; easiest mainstream language to learn; fastest to prototype; unmatched libraries for data and AI (NumPy, pandas, scikit-learn, PyTorch, TensorFlow, Hugging Face); great &quot;glue&quot; for connecting systems.</li>
+<li><strong>Costs:</strong> the standard interpreter is slow for pure-Python loops (often 10–100× slower than C for raw computation); dynamic typing can let bugs slip into big codebases; historically the GIL limited multi-threaded parallelism; not suitable for browsers or phone apps.</li>
+<li><strong>Used for:</strong> data science and analytics, machine learning and LLM apps, automation and scripting, backend APIs (Django, Flask, FastAPI), scientific computing, teaching.</li>
+<li><strong>Why here:</strong> in ML, the slow parts run in C/C++/CUDA inside the libraries, so Python&#39;s slowness rarely matters, and its readability lets researchers try ideas quickly. Researchers adopted it, wrote libraries in it, and the ecosystem snowballed.</li>
+</ul>
+<h3 id="r-1993">R (1993)<a class="h-anchor" href="#r-1993" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> built by statisticians for statistics; superb plotting (ggplot2) and statistical packages.</li>
+<li><strong>Used for:</strong> academic research, biostatistics, some analytics teams.</li>
+<li><strong>Why here:</strong> heavy statistics work; Python has overtaken it for general data science and ML in industry.</li>
+</ul>
+<h3 id="javascript-1995-and-typescript-2012">JavaScript (1995) and TypeScript (2012)<a class="h-anchor" href="#javascript-1995-and-typescript-2012" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> runs in every browser, no install needed; with Node.js (2009) it also runs servers; huge package ecosystem (npm); one language for frontend and backend. TypeScript adds static types and is now the norm for serious JavaScript projects.</li>
+<li><strong>Costs:</strong> quirky early design (<code>&quot;5&quot; + 3 === &quot;53&quot;</code>); ecosystem moves fast and has many dependencies.</li>
+<li><strong>Used for:</strong> every interactive website, web apps (React, Next.js), backend APIs (Node, Express), cross-platform mobile (React Native) and desktop apps (Electron: VS Code, Slack, Discord).</li>
+<li><strong>Why here:</strong> anything touching the browser; full-stack teams who want one language.</li>
+</ul>
+<h3 id="php-1995">PHP (1995)<a class="h-anchor" href="#php-1995" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> made for web pages; easy cheap hosting; WordPress and Laravel.</li>
+<li><strong>Used for:</strong> WordPress powers a large share of all websites; Facebook started in PHP.</li>
+<li><strong>Why here:</strong> content sites and quick, cheaply hosted web apps.</li>
+</ul>
+<h3 id="ruby-1995">Ruby (1995)<a class="h-anchor" href="#ruby-1995" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> elegant, programmer-friendly. <strong>Ruby on Rails</strong> (2004) made building web apps very fast.</li>
+<li><strong>Used for:</strong> startups and web apps (GitHub and Shopify were built with Rails).</li>
+<li><strong>Why here:</strong> small teams shipping web products quickly.</li>
+</ul>
+<h3 id="go-2009">Go (2009)<a class="h-anchor" href="#go-2009" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> designed at Google to be simple, compile fast, and make concurrency easy (lightweight &quot;goroutines&quot;). Produces a single fast binary. Garbage collected.</li>
+<li><strong>Costs:</strong> deliberately minimal language; fewer data science libraries.</li>
+<li><strong>Used for:</strong> cloud infrastructure (Docker and Kubernetes are written in Go), network services, command-line tools, backend microservices.</li>
+<li><strong>Why here:</strong> servers handling many connections at once, cloud tooling.</li>
+</ul>
+<h3 id="rust-10-in-2015">Rust (1.0 in 2015)<a class="h-anchor" href="#rust-10-in-2015" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> C/C++-level speed with memory safety checked by the compiler (ownership), no garbage collector. Excellent tooling (Cargo).</li>
+<li><strong>Costs:</strong> steep learning curve; slower to write at first.</li>
+<li><strong>Used for:</strong> browsers (parts of Firefox), parts of the Windows and Linux kernels, cloud infrastructure, fast Python tools (Polars, the <code>uv</code> and <code>ruff</code> tools, Hugging Face tokenizers).</li>
+<li><strong>Why here:</strong> you need C++ speed but can&#39;t afford memory bugs.</li>
+</ul>
+<h3 id="swift-2014">Swift (2014)<a class="h-anchor" href="#swift-2014" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Strengths:</strong> Apple&#39;s modern, safe, fast language.</li>
+<li><strong>Used for:</strong> iPhone, iPad, Mac and Apple Watch apps.</li>
+<li><strong>Why here:</strong> Apple platforms.</li>
+</ul>
+<h3 id="sql-1970s">SQL (1970s)<a class="h-anchor" href="#sql-1970s" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Not a general-purpose language but the universal language of data. Almost every software and data role uses it. (Lesson 11.)</li>
+</ul>
+<h3 id="others-youll-hear-about">Others you&#39;ll hear about<a class="h-anchor" href="#others-youll-hear-about" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Scala</strong>: functional + OOP on the JVM; Apache Spark.</li>
+<li><strong>MATLAB</strong>: engineering and signal processing in academia.</li>
+<li><strong>Julia</strong> (2012): fast scientific computing, aimed at replacing MATLAB/Python for numerics.</li>
+<li><strong>Bash / shell</strong>: automating servers and dev tasks.</li>
+<li><strong>CUDA C++</strong>: programming NVIDIA GPUs directly; the low level of AI.</li>
+<li><strong>Mojo</strong> (2023): Python-like syntax aimed at much higher speed for AI work; still young.</li>
+</ul>
+<h2 id="3-side-by-side">3. Side by side<a class="h-anchor" href="#3-side-by-side" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Language</th>
+<th>Runs as</th>
+<th>Typing</th>
+<th>Memory</th>
+<th>Speed</th>
+<th>Learning curve</th>
+<th>Home turf</th>
+</tr></thead>
+<tbody><tr><td>C</td>
+<td>Native</td>
+<td>Static</td>
+<td>Manual</td>
+<td>★★★★★</td>
+<td>Hard</td>
+<td>Kernels, embedded</td>
+</tr>
+<tr><td>C++</td>
+<td>Native</td>
+<td>Static</td>
+<td>Manual (+ smart pointers)</td>
+<td>★★★★★</td>
+<td>Very hard</td>
+<td>Games, trading, AI engines</td>
+</tr>
+<tr><td>Rust</td>
+<td>Native</td>
+<td>Static</td>
+<td>Ownership</td>
+<td>★★★★★</td>
+<td>Hard</td>
+<td>Safe systems, infra</td>
+</tr>
+<tr><td>Go</td>
+<td>Native</td>
+<td>Static</td>
+<td>GC</td>
+<td>★★★★</td>
+<td>Easy</td>
+<td>Cloud, servers</td>
+</tr>
+<tr><td>Java</td>
+<td>JVM + JIT</td>
+<td>Static</td>
+<td>GC</td>
+<td>★★★★</td>
+<td>Medium</td>
+<td>Enterprise, Android</td>
+</tr>
+<tr><td>C#</td>
+<td>.NET + JIT</td>
+<td>Static</td>
+<td>GC</td>
+<td>★★★★</td>
+<td>Medium</td>
+<td>Microsoft stack, Unity</td>
+</tr>
+<tr><td>JavaScript / TS</td>
+<td>Engine + JIT</td>
+<td>Dynamic / Static</td>
+<td>GC</td>
+<td>★★★</td>
+<td>Easy–medium</td>
+<td>Web, full-stack</td>
+</tr>
+<tr><td>Python</td>
+<td>Interpreter</td>
+<td>Dynamic (+ hints)</td>
+<td>GC</td>
+<td>★★ (★★★★★ via C libs)</td>
+<td>Easiest</td>
+<td>Data, AI, scripting</td>
+</tr>
+<tr><td>R</td>
+<td>Interpreter</td>
+<td>Dynamic</td>
+<td>GC</td>
+<td>★★</td>
+<td>Medium</td>
+<td>Statistics</td>
+</tr>
+<tr><td>SQL</td>
+<td>Database engine</td>
+<td>Declarative</td>
+<td>n/a</td>
+<td>Depends on DB</td>
+<td>Easy to start</td>
+<td>Data everywhere</td>
+</tr>
+</tbody></table></div>
+<p>Stars are rough comparisons for typical code, not benchmarks.</p>
+<h2 id="4-a-worked-example-one-product-many-languages">4. A worked example: one product, many languages<a class="h-anchor" href="#4-a-worked-example-one-product-many-languages" aria-label="Link to this section">#</a></h2>
+<p>Picture a food delivery app like Swiggy or Zomato. A real company might use:</p>
+<ul>
+<li><strong>Kotlin</strong> for the Android app and <strong>Swift</strong> for the iPhone app (or <strong>React Native</strong>/Flutter to share code).</li>
+<li><strong>TypeScript + React</strong> for the website and restaurant dashboard.</li>
+<li><strong>Java or Go</strong> for the core order and payment services that must be fast and reliable at huge scale.</li>
+<li><strong>PostgreSQL/MySQL</strong> for orders, <strong>Redis</strong> for caching, <strong>Kafka</strong> to stream events.</li>
+<li><strong>Python</strong> for the data team: delivery time prediction, recommendations, demand forecasting, dashboards.</li>
+<li><strong>SQL</strong> everywhere for analysis.</li>
+<li><strong>Go and Bash</strong> inside the cloud tooling (Docker, Kubernetes, Terraform).</li>
+</ul>
+<p>No single &quot;best&quot; language; each part uses the tool that fits.</p>
+<h2 id="5-quick-decision-guide">5. Quick decision guide<a class="h-anchor" href="#5-quick-decision-guide" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>If you want to…</th>
+<th>Start with</th>
+</tr></thead>
+<tbody><tr><td>Analyse data, do ML or build LLM apps</td>
+<td><strong>Python</strong> + <strong>SQL</strong></td>
+</tr>
+<tr><td>Build websites and web apps</td>
+<td><strong>JavaScript/TypeScript</strong> (+ a backend in Python, Node or Go)</td>
+</tr>
+<tr><td>Get a job at a large bank or IT services firm</td>
+<td><strong>Java</strong> (with Spring)</td>
+</tr>
+<tr><td>Build Android / iOS apps</td>
+<td><strong>Kotlin</strong> / <strong>Swift</strong></td>
+</tr>
+<tr><td>Write fast systems or infrastructure</td>
+<td><strong>Go</strong> (simpler) or <strong>Rust</strong> (safer, harder)</td>
+</tr>
+<tr><td>Make games</td>
+<td><strong>C#</strong> (Unity) or <strong>C++</strong> (Unreal)</td>
+</tr>
+<tr><td>Work on embedded devices or OS internals</td>
+<td><strong>C</strong></td>
+</tr>
+<tr><td>Write GPU-level AI performance code</td>
+<td><strong>C++ / CUDA</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="for-a-fresher-aiming-at-data-science-ml-or-ai-engineering">For a fresher aiming at data science, ML or AI engineering<a class="h-anchor" href="#for-a-fresher-aiming-at-data-science-ml-or-ai-engineering" aria-label="Link to this section">#</a></h3>
+<p>Python + SQL are the core. Add enough JavaScript/TypeScript (or a Python web framework like FastAPI with a simple frontend) to put your models in front of users. Learning one statically typed language (Java, Go or TypeScript) is a useful second step for backend roles.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Ecosystem</strong>: the libraries, tools and community around a language</li>
+<li><strong>Trade-off</strong>: gaining one thing (speed, safety) by giving up another (simplicity, build time)</li>
+<li><strong>Glue language</strong>: a language good at connecting other systems and libraries (Python, Bash)</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Give two reasons Python dominates machine learning even though it&#39;s slow.</li>
+<li>Why do Docker and Kubernetes use Go rather than Python?</li>
+<li>A startup needs a website, an API and a recommendation model with three engineers. Which languages would you pick and why?</li>
+<li>What does Rust offer that C++ doesn&#39;t?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M11.html">Lesson 11</a> · <strong>Next:</strong> <a href="../books/M13.html">Lesson 13: How modern software is built and run</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M12" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M11.html" rel="prev" data-book="M11"><small>← Previous on the Start-here path</small><strong>M11: Data, databases and SQL</strong></a><a class="pn pn-next part-M" href="../books/M13.html" rel="next" data-book="M13"><small>Next → on the Start-here path</small><strong>M13: How modern software is built and run</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

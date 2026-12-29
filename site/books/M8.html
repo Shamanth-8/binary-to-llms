@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M8: Operating systems, the manager in the middle · Binary to LLMs</title>
+<meta name="description" content="Operating systems, the manager in the middle. What an operating system (OS) does and why every computer needs one; Processes, threads, files and permissions in plain words; The Unix family tree (Linux, macOS, Android) and Windows; Why developers love the terminal and why servers run Linux">
+<meta property="og:title" content="M8: Operating systems, the manager in the middle · Binary to LLMs">
+<meta property="og:description" content="Operating systems, the manager in the middle. What an operating system (OS) does and why every computer needs one; Processes, threads, files and permissions in plain words; The Unix family tree (Linux, macOS, Android) and Windows; Why developers love the terminal and why servers run Linux">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M8" data-next="books/M9.html" data-prev="books/G2.html" data-up="floors/1970.html" data-down="floors/1968.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-why-an-os-exists">1. Why an OS exists</a></li><li class="toc-2"><a href="#2-key-ideas">2. Key ideas</a></li><li class="toc-3"><a href="#concurrency-vs-parallelism">Concurrency vs parallelism</a></li><li class="toc-2"><a href="#3-a-short-history">3. A short history</a></li><li class="toc-2"><a href="#4-the-family-tree-today">4. The family tree today</a></li><li class="toc-2"><a href="#5-the-terminal-shell">5. The terminal (shell)</a></li><li class="toc-2"><a href="#6-why-this-matters-for-you">6. Why this matters for you</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M8">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1969.html">Floor 1969</a></li><li><span aria-current="page">M8: Operating systems, the manager in the middle</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M8</span> Operating systems, the manager in the middle</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 1960s to 2000s · <strong>Time to read:</strong> about 20 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M8" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/08-operating-systems.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>What an operating system (OS) does and why every computer needs one</li><li>Processes, threads, files and permissions in plain words</li><li>The Unix family tree (Linux, macOS, Android) and Windows</li><li>Why developers love the terminal and why servers run Linux</li></ul></section>
+<aside class="callout callout-example real-life" aria-labelledby="example-title"><p class="callout-title" id="example-title"><span aria-hidden="true">🌍</span> Real-life example</p><p>Imagine every app on your laptop fighting directly over the CPU, memory, screen and disk. Chaos. The operating system is the manager that sits between programs and hardware:</p><p><a href="#real-life-example">Read it in the book</a></p></aside>
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1969.html"><span class="chip-id">1969</span><span class="chip-title">Floor 1969</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-why-an-os-exists">1. Why an OS exists<a class="h-anchor" href="#1-why-an-os-exists" aria-label="Link to this section">#</a></h2>
+<p id="real-life-example">Imagine every app on your laptop fighting directly over the CPU, memory, screen and disk. Chaos. The <strong>operating system</strong> is the manager that sits between programs and hardware:</p>
+<div class="code-block"><pre><code class="hljs">Apps (Chrome, VS Code, Spotify)
+        ↓  ask for things via &quot;system calls&quot;
+Operating system (kernel)
+        ↓  controls
+Hardware (CPU, RAM, disk, network, screen)</code></pre></div>
+<p>Its main jobs:</p>
+<ol>
+<li><strong>Share the CPU</strong>: run many programs &quot;at once&quot; by switching between them very quickly (multitasking).</li>
+<li><strong>Share memory</strong>: give each program its own space and stop programs reading each other&#39;s memory.</li>
+<li><strong>Manage files</strong>: turn raw disk blocks into folders and files.</li>
+<li><strong>Talk to devices</strong>: through <strong>drivers</strong>, small programs that know how to control a particular printer, GPU or Wi-Fi card.</li>
+<li><strong>Keep things secure</strong>: users, passwords, permissions.</li>
+</ol>
+<p>The core part that does this is the <strong>kernel</strong>. Everything else (the desktop, file manager, settings app) is built on top.</p>
+<h2 id="2-key-ideas">2. Key ideas<a class="h-anchor" href="#2-key-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Process</strong>: a running program with its own memory. Opening Chrome starts processes.</li>
+<li><strong>Thread</strong>: a line of work inside a process. One process can have many threads sharing its memory (a browser tab might use one thread for drawing, another for network).</li>
+<li><strong>Scheduler</strong>: the part of the kernel deciding which thread runs on which CPU core next, many times a second.</li>
+<li><strong>Virtual memory</strong>: each process believes it has a big private memory space; the OS maps that onto real RAM and spills to disk if needed.</li>
+<li><strong>File system</strong>: how files are organised on disk (NTFS on Windows, ext4 on Linux, APFS on Mac).</li>
+<li><strong>Permissions</strong>: who may read, write or run a file.</li>
+<li><strong>System call</strong>: the doorway an app uses to ask the kernel for something, like &quot;open this file&quot; or &quot;send this network packet&quot;.</li>
+</ul>
+<h3 id="concurrency-vs-parallelism">Concurrency vs parallelism<a class="h-anchor" href="#concurrency-vs-parallelism" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Concurrency</strong>: juggling many tasks by switching between them (one cook handling three dishes).</li>
+<li><strong>Parallelism</strong>: actually doing tasks at the same moment on different cores (three cooks).</li>
+</ul>
+<p>These words come back when comparing languages: Go was built for easy concurrency; Python has historically had a lock (the <strong>GIL</strong>) that stopped threads running Python code in parallel. Python 3.13 (2024) introduced an optional build without the GIL, which is still being adopted.</p>
+<h2 id="3-a-short-history">3. A short history<a class="h-anchor" href="#3-a-short-history" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1950s</td>
+<td>Early machines ran one job at a time; operators loaded programs by hand</td>
+</tr>
+<tr><td>1960s</td>
+<td><strong>Time-sharing</strong> systems let many users share one big computer. MULTICS project (MIT, Bell Labs, GE)</td>
+</tr>
+<tr><td>1969</td>
+<td>Ken Thompson and Dennis Ritchie start <strong>Unix</strong> at Bell Labs</td>
+</tr>
+<tr><td>1973</td>
+<td>Unix rewritten in C, making it portable to new machines</td>
+</tr>
+<tr><td>1981</td>
+<td><strong>MS-DOS</strong> ships with the IBM PC</td>
+</tr>
+<tr><td>1984</td>
+<td>Apple <strong>Macintosh</strong> popularises the graphical interface (windows, icons, mouse), building on ideas from Xerox PARC</td>
+</tr>
+<tr><td>1985</td>
+<td>Microsoft <strong>Windows 1.0</strong></td>
+</tr>
+<tr><td>1991</td>
+<td>Linus Torvalds releases the <strong>Linux</strong> kernel; combined with GNU tools (from Richard Stallman&#39;s GNU project, started 1983) it becomes a free Unix-like OS</td>
+</tr>
+<tr><td>1993</td>
+<td>Windows NT, the base of every modern Windows</td>
+</tr>
+<tr><td>2001</td>
+<td>Mac OS X, built on a Unix-based core</td>
+</tr>
+<tr><td>2007–08</td>
+<td>iPhone (iOS) and Android (built on the Linux kernel) bring full OSes to phones</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-the-family-tree-today">4. The family tree today<a class="h-anchor" href="#4-the-family-tree-today" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><pre><code class="hljs">Unix (1969)
+ ├─ BSD → macOS, iOS (Apple&#39;s Darwin core)
+ └─ Unix ideas → Linux (1991) → Android, Ubuntu, Fedora, servers, supercomputers
+Windows NT (1993) → Windows 10 / 11 / Server</code></pre></div>
+<ul>
+<li><strong>Linux</strong> runs most web servers and cloud machines, and essentially all of the world&#39;s top supercomputers. It&#39;s free, open source and easy to automate.</li>
+<li><strong>Windows</strong> dominates office desktops and PC gaming.</li>
+<li><strong>macOS</strong> is popular with developers and designers because it&#39;s Unix underneath with a polished desktop.</li>
+<li><strong>Android</strong> (Linux-based) and <strong>iOS</strong> run phones.</li>
+</ul>
+<h2 id="5-the-terminal-shell">5. The terminal (shell)<a class="h-anchor" href="#5-the-terminal-shell" aria-label="Link to this section">#</a></h2>
+<p>Before graphical interfaces, you typed commands. Developers still do, because typing is precise, repeatable and scriptable.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">ls</span>                 <span class="hljs-comment"># list files</span>
+<span class="hljs-built_in">cd</span> projects        <span class="hljs-comment"># change directory</span>
+<span class="hljs-built_in">mkdir</span> demo         <span class="hljs-comment"># make a folder</span>
+python app.py      <span class="hljs-comment"># run a program</span>
+grep <span class="hljs-string">&quot;error&quot;</span> log.txt   <span class="hljs-comment"># search text in a file</span></code></pre></div>
+<p>The program reading your commands is the <strong>shell</strong> (bash, zsh on Linux/Mac; PowerShell on Windows). Unix&#39;s philosophy: small tools that each do one thing well, connected by <strong>pipes</strong>:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cat</span> log.txt | grep <span class="hljs-string">&quot;error&quot;</span> | <span class="hljs-built_in">wc</span> -l    <span class="hljs-comment"># count lines containing &quot;error&quot;</span></code></pre></div>
+<p>Learning the terminal pays off everywhere: servers, Docker, Git, cloud, and AI coding agents, which mostly work by running terminal commands.</p>
+<h2 id="6-why-this-matters-for-you">6. Why this matters for you<a class="h-anchor" href="#6-why-this-matters-for-you" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>When you deploy a Python or ML app, it almost always runs on <strong>Linux</strong>, often inside a <strong>container</strong> (Lesson 13).</li>
+<li>Understanding processes, memory and threads explains why a model &quot;runs out of memory&quot; or why a server can handle many users at once.</li>
+<li><strong>Virtualisation</strong> (running a whole OS inside another) and <strong>containers</strong> (lightweight isolated apps sharing one kernel) are OS ideas that made cloud computing possible.</li>
+</ul>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Operating system / kernel</strong>: the manager between apps and hardware, and its core</li>
+<li><strong>Driver</strong>: code that controls a specific device</li>
+<li><strong>Process / thread</strong>: a running program / a line of work inside it</li>
+<li><strong>Scheduler</strong>: decides what runs on which core</li>
+<li><strong>Virtual memory</strong>: each process gets its own illusion of memory</li>
+<li><strong>Shell / terminal</strong>: text interface for commands</li>
+<li><strong>Concurrency vs parallelism</strong>: juggling vs truly simultaneous</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Name three jobs of an operating system.</li>
+<li>What&#39;s the difference between a process and a thread?</li>
+<li>Why do most servers run Linux?</li>
+<li>What does <code>cat log.txt | grep error</code> do?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M7.html">Lesson 7</a> · <strong>Next:</strong> <a href="../books/M9.html">Lesson 9: Personal computers and object-oriented programming</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M8" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-G" href="../books/G2.html" rel="prev" data-book="G2"><small>← Previous on the Start-here path</small><strong>G2: Python in depth</strong></a><a class="pn pn-next part-M" href="../books/M9.html" rel="next" data-book="M9"><small>Next → on the Start-here path</small><strong>M9: Personal computers and object-oriented programming</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

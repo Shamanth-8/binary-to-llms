@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M23: Open vs closed models, and running models on your own machine · Binary to LLMs</title>
+<meta name="description" content="Open vs closed models, and running models on your own machine. The difference between closed (API-only) models and open-weight models; Why &quot;open weights&quot; is not the same as &quot;open source&quot;, and what licences mean; The main open-weight families, including India&#39;s Sarvam; Quantization, GGUF, llama.cpp,…">
+<meta property="og:title" content="M23: Open vs closed models, and running models on your own machine · Binary to LLMs">
+<meta property="og:description" content="Open vs closed models, and running models on your own machine. The difference between closed (API-only) models and open-weight models; Why &quot;open weights&quot; is not the same as &quot;open source&quot;, and what licences mean; The main open-weight families, including India&#39;s Sarvam; Quantization, GGUF, llama.cpp,…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M23" data-next="books/M24.html" data-prev="books/M22.html" data-up="floors/2024.html" data-down="floors/2022.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-two-ways-to-get-a-model">1. Two ways to get a model</a></li><li class="toc-2"><a href="#2-a-short-history-of-open-weights">2. A short history of open weights</a></li><li class="toc-2"><a href="#3-open-weights-vs-open-source">3. &quot;Open weights&quot; vs &quot;open source&quot;</a></li><li class="toc-2"><a href="#4-where-to-find-models-hugging-face">4. Where to find models: Hugging Face</a></li><li class="toc-2"><a href="#5-quantization-making-models-fit">5. Quantization: making models fit</a></li><li class="toc-2"><a href="#6-running-a-model-locally-with-ollama">6. Running a model locally with Ollama</a></li><li class="toc-2"><a href="#7-mixture-of-experts-moe">7. Mixture of experts (MoE)</a></li><li class="toc-2"><a href="#8-when-to-use-which">8. When to use which</a></li><li class="toc-2"><a href="#9-a-fresher-project-idea">9. A fresher project idea</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M23">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/2023.html">Floor 2023</a></li><li><span aria-current="page">M23: Open vs closed models, and running models on your own machine</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · The current AI era</p>
+  <h1><span class="book-head-id">M23</span> Open vs closed models, and running models on your own machine</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 2023 to today · <strong>Time to read:</strong> about 30 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M23" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/23-open-vs-closed-models-and-running-locally.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>The difference between closed (API-only) models and open-weight models</li><li>Why &quot;open weights&quot; is not the same as &quot;open source&quot;, and what licences mean</li><li>The main open-weight families, including India&#39;s Sarvam</li><li>Quantization, GGUF, llama.cpp, Ollama and Hugging Face</li><li>Roughly how much memory a model needs, and how to run one locally</li><li>What &quot;mixture of experts&quot; and names like &quot;35B-A3B&quot; mean</li><li>How to choose between a closed API and an open model</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/2023.html"><span class="chip-id">2023</span><span class="chip-title">Floor 2023</span></a><a class="chip chip-floor" href="../floors/2025.html"><span class="chip-id">2025</span><span class="chip-title">Floor 2025</span></a><a class="chip chip-floor" href="../floors/2026.html"><span class="chip-id">2026</span><span class="chip-title">Floor 2026</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-two-ways-to-get-a-model">1. Two ways to get a model<a class="h-anchor" href="#1-two-ways-to-get-a-model" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th><strong>Closed models</strong></th>
+<th><strong>Open-weight models</strong></th>
+</tr></thead>
+<tbody><tr><td>How you use it</td>
+<td>Through an API or app; the company runs it</td>
+<td>Download the weights and run them yourself (or use a host)</td>
+</tr>
+<tr><td>Examples</td>
+<td>OpenAI (GPT models), Anthropic (Claude), Google (Gemini)</td>
+<td>Meta (Llama), Mistral, Alibaba (Qwen), DeepSeek, Moonshot (Kimi)</td>
+</tr>
+<tr><td>You can see the weights?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr><td>Cost</td>
+<td>Pay per token</td>
+<td>Free to download; you pay for hardware or hosting</td>
+</tr>
+<tr><td>Data privacy</td>
+<td>Data goes to the provider (under their terms)</td>
+<td>Can stay entirely on your machine or servers</td>
+</tr>
+<tr><td>Customisation</td>
+<td>Limited to what the API offers</td>
+<td>Full fine-tuning possible</td>
+</tr>
+<tr><td>Typical quality</td>
+<td>Usually the very best at any moment</td>
+<td>Close behind (see Lesson 24)</td>
+</tr>
+</tbody></table></div>
+<p>Remember from Lesson 17: a model&#39;s <strong>weights</strong> are the billions of numbers learned in training. Whoever has the weights can run the model.</p>
+<h2 id="2-a-short-history-of-open-weights">2. A short history of open weights<a class="h-anchor" href="#2-a-short-history-of-open-weights" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>When</th>
+<th>Event</th>
+</tr></thead>
+<tbody><tr><td>Feb 2023</td>
+<td><strong>Meta&#39;s LLaMA</strong> released to researchers; the weights leaked publicly within weeks</td>
+</tr>
+<tr><td>Mar 2023</td>
+<td><strong>llama.cpp</strong> (Georgi Gerganov) runs LLaMA on ordinary laptops using the CPU</td>
+</tr>
+<tr><td>Jul 2023</td>
+<td><strong>Llama 2</strong> released for commercial use under Meta&#39;s own licence</td>
+</tr>
+<tr><td>Sep 2023</td>
+<td><strong>Mistral</strong> (a French startup) releases Mistral 7B under the Apache 2.0 licence</td>
+</tr>
+<tr><td>Dec 2023</td>
+<td>Mistral&#39;s <strong>Mixtral</strong> popularises mixture-of-experts in open models</td>
+</tr>
+<tr><td>2023 onward</td>
+<td><strong>Alibaba&#39;s Qwen</strong> family grows into one of the most-used open model families</td>
+</tr>
+<tr><td>Jan 2025</td>
+<td><strong>DeepSeek&#39;s</strong> R1 reasoning model, released openly, shows open models can compete near the frontier</td>
+</tr>
+<tr><td>2025 onward</td>
+<td><strong>Moonshot AI&#39;s Kimi</strong> models join the leading open-weight releases</td>
+</tr>
+<tr><td>18 Feb 2026</td>
+<td><strong>Sarvam AI</strong> (Bengaluru) launches Sarvam-30B and Sarvam-105B at the India AI Impact Summit and says both will be open-sourced (reported by Business Today)</td>
+</tr>
+</tbody></table></div>
+<p>Chinese labs (Qwen, DeepSeek, Moonshot and others) have become a major force in open weights.</p>
+<h2 id="3-open-weights-vs-open-source">3. &quot;Open weights&quot; vs &quot;open source&quot;<a class="h-anchor" href="#3-open-weights-vs-open-source" aria-label="Link to this section">#</a></h2>
+<p>These words get mixed up, and it matters for real projects.</p>
+<ul>
+<li><strong>Open weights:</strong> you can download and run the trained model. You usually do <strong>not</strong> get the training data or the full training code.</li>
+<li><strong>Open source</strong> (in the strict sense from Lesson 13): you can use, study, change and share it freely. For AI, the Open Source Initiative published an Open Source AI Definition in 2024 that also expects enough information about the training data to rebuild the model. Few big models meet that bar.</li>
+</ul>
+<p>Always check the <strong>licence</strong> before using a model in a product:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Licence type</th>
+<th>What it usually allows</th>
+<th>Examples</th>
+</tr></thead>
+<tbody><tr><td><strong>Apache 2.0 / MIT</strong></td>
+<td>Commercial use, modification, redistribution, with attribution</td>
+<td>Many Mistral and Qwen models, DeepSeek R1 (MIT)</td>
+</tr>
+<tr><td><strong>Custom licence</strong></td>
+<td>Usually commercial use, but with conditions: user-count limits, naming rules, banned uses</td>
+<td>Meta&#39;s Llama licences</td>
+</tr>
+<tr><td><strong>Research / non-commercial</strong></td>
+<td>Experiments only, not products</td>
+<td>Some releases, often early ones</td>
+</tr>
+</tbody></table></div>
+<p>Interview tip: if you say &quot;we used Llama because it&#39;s open source&quot;, a careful interviewer may ask &quot;which licence?&quot;. Know the answer.</p>
+<h2 id="4-where-to-find-models-hugging-face">4. Where to find models: Hugging Face<a class="h-anchor" href="#4-where-to-find-models-hugging-face" aria-label="Link to this section">#</a></h2>
+<p><strong>Hugging Face</strong> is the &quot;GitHub of models&quot;. It hosts hundreds of thousands of models and datasets, each with a <strong>model card</strong> (what it is, how it was trained, licence, limits). Its <code>transformers</code> Python library loads most of them in a few lines.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> transformers <span class="hljs-keyword">import</span> pipeline
+gen = pipeline(<span class="hljs-string">&quot;text-generation&quot;</span>, model=<span class="hljs-string">&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;</span>)   <span class="hljs-comment"># a tiny model</span>
+<span class="hljs-built_in">print</span>(gen(<span class="hljs-string">&quot;Explain overfitting in one sentence.&quot;</span>, max_new_tokens=<span class="hljs-number">60</span>)[<span class="hljs-number">0</span>][<span class="hljs-string">&quot;generated_text&quot;</span>])</code></pre></div>
+<h2 id="5-quantization-making-models-fit">5. Quantization: making models fit<a class="h-anchor" href="#5-quantization-making-models-fit" aria-label="Link to this section">#</a></h2>
+<p>A model&#39;s weights are usually stored as 16-bit numbers (2 bytes each). <strong>Quantization</strong> stores them with fewer bits, such as 8-bit or <strong>4-bit</strong>, trading a little quality for a lot less memory and faster speed on modest hardware.</p>
+<p>Rule of thumb: <strong>memory for weights ≈ number of parameters × bytes per parameter</strong>, plus extra for the context (the &quot;KV cache&quot;) and the program itself.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Model size</th>
+<th>16-bit</th>
+<th>8-bit</th>
+<th>4-bit</th>
+</tr></thead>
+<tbody><tr><td>7B to 8B parameters</td>
+<td>about 14 to 16 GB</td>
+<td>about 7 to 8 GB</td>
+<td>about 4 to 5 GB</td>
+</tr>
+<tr><td>70B parameters</td>
+<td>about 140 GB</td>
+<td>about 70 GB</td>
+<td>about 35 to 40 GB</td>
+</tr>
+</tbody></table></div>
+<p>So a 7B or 8B model at 4-bit runs on a laptop with <strong>16 GB of RAM</strong> comfortably (8 GB is tight), or on a GPU with about <strong>6 to 8 GB of VRAM</strong>. A GPU is much faster; a CPU works, just slower. Apple Silicon Macs do well because their memory is shared between CPU and GPU.</p>
+<p>Common formats:</p>
+<ul>
+<li><strong>GGUF:</strong> the file format used by llama.cpp and tools built on it. Filenames show the quantization, for example <code>Q4_K_M</code> (a popular 4-bit setting).</li>
+<li>Others you may see: GPTQ, AWQ, and MLX (for Apple Silicon).</li>
+</ul>
+<h2 id="6-running-a-model-locally-with-ollama">6. Running a model locally with Ollama<a class="h-anchor" href="#6-running-a-model-locally-with-ollama" aria-label="Link to this section">#</a></h2>
+<p><strong>Ollama</strong> (2023) wraps llama.cpp-style engines in a simple tool. It downloads a quantized model and runs it with one command.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">ollama run llama3.2          <span class="hljs-comment"># downloads a small Llama model, then opens a chat</span>
+&gt;&gt;&gt; Explain a confusion matrix to a beginner.</code></pre></div>
+<p>Ollama also runs a local server (by default at <code>http://localhost:11434</code>), so your Python code can call it like an API, with no internet and no per-token bill:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># pip install ollama</span>
+<span class="hljs-keyword">import</span> ollama
+
+reply = ollama.chat(
+    model=<span class="hljs-string">&quot;llama3.2&quot;</span>,
+    messages=[{<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;Give three ideas for a pandas practice project.&quot;</span>}],
+)
+<span class="hljs-built_in">print</span>(reply[<span class="hljs-string">&quot;message&quot;</span>][<span class="hljs-string">&quot;content&quot;</span>])</code></pre></div>
+<p>Other popular tools: <strong>llama.cpp</strong> itself (most control), <strong>LM Studio</strong> (a desktop app with a GUI), and <strong>vLLM</strong> (for serving models fast on GPU servers).</p>
+<h2 id="7-mixture-of-experts-moe">7. Mixture of experts (MoE)<a class="h-anchor" href="#7-mixture-of-experts-moe" aria-label="Link to this section">#</a></h2>
+<p>In a normal (&quot;dense&quot;) model, every parameter is used for every token. In a <strong>mixture-of-experts</strong> model, each layer has many small &quot;expert&quot; sub-networks and a <strong>router</strong> that picks only a few experts for each token.</p>
+<p>Model names often show this. <strong>&quot;35B-A3B&quot;</strong> means:</p>
+<ul>
+<li><strong>35B total</strong> parameters stored in the model</li>
+<li>about <strong>3B active</strong> parameters used for each token</li>
+</ul>
+<p>Why it matters:</p>
+<ul>
+<li><strong>Speed and cost per token</strong> are closer to a 3B model, so MoE models are fast for their size.</li>
+<li><strong>Memory</strong> is still closer to a 35B model, because all the experts must be loaded, even if only a few run at a time.</li>
+</ul>
+<p>Many leading open and closed models are believed to use MoE.</p>
+<h2 id="8-when-to-use-which">8. When to use which<a class="h-anchor" href="#8-when-to-use-which" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Situation</th>
+<th>Good choice</th>
+</tr></thead>
+<tbody><tr><td>You need the best possible quality, fast, with no setup</td>
+<td>A closed API</td>
+</tr>
+<tr><td>A prototype or hackathon demo</td>
+<td>A closed API, or a hosted open model</td>
+</tr>
+<tr><td>Sensitive data that must not leave your machines (health, finance, government)</td>
+<td>An open-weight model you host yourself</td>
+</tr>
+<tr><td>Very high volume of simple tasks (classification, extraction)</td>
+<td>A small open model, possibly fine-tuned, can be much cheaper</td>
+</tr>
+<tr><td>No internet, or on-device apps</td>
+<td>A small quantized open model</td>
+</tr>
+<tr><td>Learning how LLMs really work</td>
+<td>Run open models locally and experiment</td>
+</tr>
+<tr><td>Indian languages</td>
+<td>Test both; also try India-focused models such as Sarvam&#39;s</td>
+</tr>
+</tbody></table></div>
+<p>Many real systems mix both: a small local model for routine work and a closed frontier model for the hard cases.</p>
+<h2 id="9-a-fresher-project-idea">9. A fresher project idea<a class="h-anchor" href="#9-a-fresher-project-idea" aria-label="Link to this section">#</a></h2>
+<p>Run a 4-bit 7B or 8B model with Ollama, build a small RAG app over your college notes (Lesson 19), and compare its answers, speed and cost with a closed API on the same 20 questions. Write up the results in a table. That one project shows you understand quantization, local inference, RAG and evaluation.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Closed model</strong>: used only through the provider&#39;s API or app</li>
+<li><strong>Open-weight model</strong>: weights you can download and run yourself</li>
+<li><strong>Licence (Apache 2.0, MIT, custom)</strong>: the legal terms for using a model</li>
+<li><strong>Hugging Face / model card</strong>: the main model hub / a model&#39;s description page</li>
+<li><strong>Quantization</strong>: storing weights with fewer bits (8-bit, 4-bit) to save memory</li>
+<li><strong>GGUF</strong>: the model file format used by llama.cpp and Ollama</li>
+<li><strong>llama.cpp / Ollama</strong>: tools for running models on ordinary computers</li>
+<li><strong>VRAM</strong>: memory on a graphics card</li>
+<li><strong>Mixture of experts (MoE)</strong>: a model where only a few expert sub-networks run per token; &quot;35B-A3B&quot; means 35B total, about 3B active</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Give two advantages of an open-weight model and two of a closed API.</li>
+<li>Roughly how much memory does an 8B model need at 16-bit and at 4-bit?</li>
+<li>Why is &quot;open weights&quot; not always the same as &quot;open source&quot;?</li>
+<li>A model is called &quot;35B-A3B&quot;. What does that mean for its speed and its memory use?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M22.html">Lesson 22</a> · <strong>Next:</strong> <a href="../books/M24.html">Lesson 24: Where things stand now</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M23" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M22.html" rel="prev" data-book="M22"><small>← Previous on the Start-here path</small><strong>M22: Coding agents and vibe coding</strong></a><a class="pn pn-next part-M" href="../books/M24.html" rel="next" data-book="M24"><small>Next → on the Start-here path</small><strong>M24: Where things stand now</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

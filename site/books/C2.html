@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C2: Data structures, built from scratch · Binary to LLMs</title>
+<meta name="description" content="Data structures, built from scratch. Why the way data sits in memory decides how fast your code runs; Arrays and dynamic arrays (what Python&#39;s list really is); Linked lists, stacks, queues and deques; Hash tables, and the two classic ways to handle collisions; Trees, binary search trees, heaps and…">
+<meta property="og:title" content="C2: Data structures, built from scratch · Binary to LLMs">
+<meta property="og:description" content="Data structures, built from scratch. Why the way data sits in memory decides how fast your code runs; Arrays and dynamic arrays (what Python&#39;s list really is); Linked lists, stacks, queues and deques; Hash tables, and the two classic ways to handle collisions; Trees, binary search trees, heaps and…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-C" data-book="C2" data-next="books/C3.html" data-prev="books/C1.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-memory-first-why-layout-matters">2. Memory first: why layout matters</a></li><li class="toc-2"><a href="#3-arrays-and-dynamic-arrays">3. Arrays and dynamic arrays</a></li><li class="toc-2"><a href="#4-linked-lists">4. Linked lists</a></li><li class="toc-2"><a href="#5-stacks-queues-and-deques">5. Stacks, queues and deques</a></li><li class="toc-2"><a href="#6-hash-tables">6. Hash tables</a></li><li class="toc-2"><a href="#7-trees-and-binary-search-trees">7. Trees and binary search trees</a></li><li class="toc-2"><a href="#8-heaps-and-priority-queues">8. Heaps and priority queues</a></li><li class="toc-2"><a href="#9-tries">9. Tries</a></li><li class="toc-2"><a href="#10-graphs-adjacency-list-vs-adjacency-matrix">10. Graphs: adjacency list vs adjacency matrix</a></li><li class="toc-2"><a href="#11-union-find-disjoint-set-union">11. Union-find (disjoint set union)</a></li><li class="toc-2"><a href="#12-the-complexity-table">12. The complexity table</a></li><li class="toc-2"><a href="#13-how-ai-is-changing-it">13. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-C" data-book-page="C2">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/reference.html">Reference wing</a></li><li><span aria-current="page">C2: Data structures, built from scratch</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-C">C</span> CS core · CS core (the university syllabus, explained)</p>
+  <h1><span class="book-head-id">C2</span> Data structures, built from scratch</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who uses Python lists and dicts every day and wants to know what is inside them, and anyone preparing for DSA interview rounds · <strong>Before this:</strong> <a href="../books/M1.html">Lesson 1: Binary</a>, <a href="../books/M5.html">Lesson 5: C from scratch</a>, <a href="../books/M12.html">Lesson 12: Choosing a language</a>, <a href="../books/C1.html">CS Core 1: Discrete maths</a> · <strong>Time to read:</strong> about 60 minutes, plus a weekend of building</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="C2" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/cs-core/C02-data-structures.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Why the way data sits in memory decides how fast your code runs</li><li>Arrays and dynamic arrays (what Python&#39;s <code>list</code> really is)</li><li>Linked lists, stacks, queues and deques</li><li>Hash tables, and the two classic ways to handle collisions</li><li>Trees, binary search trees, heaps and priority queues</li><li>Tries for prefix search and autocomplete</li><li>Graphs as adjacency lists and adjacency matrices</li><li>Union-find for &quot;are these two in the same group?&quot;</li><li>A complexity table to keep next to your desk</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M1.html" data-book="M1" title="Binary, the language of on and off"><span class="chip-id">M1</span><span class="chip-title">Binary, the language of on and off</span></a><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a><a class="chip part-M" href="../books/M12.html" data-book="M12" title="Choosing a language: why Python here, Java there"><span class="chip-id">M12</span><span class="chip-title">Choosing a language: why Python here, Java there</span></a><a class="chip part-C" href="../books/C1.html" data-book="C1" title="Discrete maths and logic for programmers"><span class="chip-id">C1</span><span class="chip-title">Discrete maths and logic for programmers</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C02-ds"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/cs-core/C02-ds</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>A <strong>data structure</strong> is a way of arranging data in memory so that the operations you need are fast. An algorithm is only as fast as the structure it runs on.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1940s</td>
+<td>Arrays: the first stored-program computers kept data in numbered memory cells (Lesson 2)</td>
+</tr>
+<tr><td>1953</td>
+<td>Hans Peter Luhn at IBM describes hashing with chaining</td>
+</tr>
+<tr><td>1955 to 1956</td>
+<td>Allen Newell, Cliff Shaw and Herbert Simon use linked lists in their IPL language for early AI programs</td>
+</tr>
+<tr><td>1959 to 1960</td>
+<td>René de la Briandais describes the trie; Edward Fredkin names it, from &quot;retrieval&quot;</td>
+</tr>
+<tr><td>1962</td>
+<td>Georgy Adelson-Velsky and Evgenii Landis invent the AVL tree, the first self-balancing BST</td>
+</tr>
+<tr><td>1964</td>
+<td>J. W. J. Williams invents the binary heap (for heapsort); Galler and Fischer describe union-find</td>
+</tr>
+<tr><td>1970</td>
+<td>Rudolf Bayer and Edward McCreight invent the B-tree, still inside nearly every database (Lesson 11)</td>
+</tr>
+<tr><td>1975</td>
+<td>Robert Tarjan proves union-find with both tricks is almost constant time per operation</td>
+</tr>
+</tbody></table></div>
+<p>Today you rarely write these by hand at work, because every language ships them. But you need to know their costs to choose well, and product companies test exactly this in interviews (CS Core 3, section 12).</p>
+<h2 id="2-memory-first-why-layout-matters">2. Memory first: why layout matters<a class="h-anchor" href="#2-memory-first-why-layout-matters" aria-label="Link to this section">#</a></h2>
+<p>Memory is one long row of numbered bytes (Lesson 5). The CPU does not fetch one byte at a time; it pulls a <strong>cache line</strong> (usually 64 bytes) into a small, very fast cache. So reading things that sit <strong>next to each other</strong> is much faster than jumping around. Keep that picture in mind: contiguous is fast, scattered is slow.</p>
+<h2 id="3-arrays-and-dynamic-arrays">3. Arrays and dynamic arrays<a class="h-anchor" href="#3-arrays-and-dynamic-arrays" aria-label="Link to this section">#</a></h2>
+<p>An <strong>array</strong> is one block of same-sized slots. To find item i, the machine computes <code>start + i × item_size</code>, one multiplication and one addition, so <strong>indexing is O(1)</strong> no matter how big the array is.</p>
+<p>The catch: the block has a fixed size. A <strong>dynamic array</strong> grows by allocating a bigger block (usually double) and copying everything across.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">DynamicArray</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>._capacity = <span class="hljs-number">1</span>
+        <span class="hljs-variable language_">self</span>._size = <span class="hljs-number">0</span>
+        <span class="hljs-variable language_">self</span>._data = [<span class="hljs-literal">None</span>] * <span class="hljs-variable language_">self</span>._capacity   <span class="hljs-comment"># pretend this is one raw block</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">append</span>(<span class="hljs-params">self, value</span>):
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>._size == <span class="hljs-variable language_">self</span>._capacity:       <span class="hljs-comment"># full: double the block</span>
+            <span class="hljs-variable language_">self</span>._resize(<span class="hljs-number">2</span> * <span class="hljs-variable language_">self</span>._capacity)
+        <span class="hljs-variable language_">self</span>._data[<span class="hljs-variable language_">self</span>._size] = value
+        <span class="hljs-variable language_">self</span>._size += <span class="hljs-number">1</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_resize</span>(<span class="hljs-params">self, new_cap</span>):
+        new_data = [<span class="hljs-literal">None</span>] * new_cap
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-variable language_">self</span>._size):            <span class="hljs-comment"># O(n) copy, but rare</span>
+            new_data[i] = <span class="hljs-variable language_">self</span>._data[i]
+        <span class="hljs-variable language_">self</span>._data, <span class="hljs-variable language_">self</span>._capacity = new_data, new_cap</code></pre></div>
+<p>One append that triggers a resize costs O(n), but resizes happen at sizes 1, 2, 4, 8, ..., so the total copying for n appends is less than 2n. That makes append <strong>O(1) amortized</strong> (CS Core 3, section 10 proves it). Inserting at the front is O(n), because everything shifts right.</p>
+<p><strong>In C:</strong> <code>int a[4]</code> is 16 contiguous bytes; a dynamic array is a struct holding a pointer from <code>malloc</code>, a size and a capacity, grown with <code>realloc</code>. Python&#39;s <code>list</code> is a dynamic array of <strong>pointers</strong> to Python objects, and CPython grows it by a bit more than 1.125 times rather than doubling; the idea is the same.</p>
+<h2 id="4-linked-lists">4. Linked lists<a class="h-anchor" href="#4-linked-lists" aria-label="Link to this section">#</a></h2>
+<p>A <strong>linked list</strong> stores each item in its own <strong>node</strong> with a pointer to the next node. Nodes can be anywhere in memory.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
+    __slots__ = (<span class="hljs-string">&quot;value&quot;</span>, <span class="hljs-string">&quot;next&quot;</span>)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, value, <span class="hljs-built_in">next</span>=<span class="hljs-literal">None</span></span>):
+        <span class="hljs-variable language_">self</span>.value = value
+        <span class="hljs-variable language_">self</span>.<span class="hljs-built_in">next</span> = <span class="hljs-built_in">next</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">LinkedList</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.head = <span class="hljs-literal">None</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">push_front</span>(<span class="hljs-params">self, value</span>):          <span class="hljs-comment"># O(1)</span>
+        <span class="hljs-variable language_">self</span>.head = Node(value, <span class="hljs-variable language_">self</span>.head)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">reverse</span>(<span class="hljs-params">self</span>):                    <span class="hljs-comment"># a favourite interview question</span>
+        prev, node = <span class="hljs-literal">None</span>, <span class="hljs-variable language_">self</span>.head
+        <span class="hljs-keyword">while</span> node:
+            node.<span class="hljs-built_in">next</span>, prev, node = prev, node, node.<span class="hljs-built_in">next</span>
+        <span class="hljs-variable language_">self</span>.head = prev</code></pre></div>
+<p>Adding or removing at the head is O(1), and once you hold a node you can unlink its neighbour in O(1). But finding item i means walking i steps: O(n). A <strong>doubly linked list</strong> adds a <code>prev</code> pointer so you can walk backwards and delete a node in O(1) given only that node.</p>
+<p><strong>In C:</strong> <code>struct Node { int value; struct Node *next; };</code> is 16 bytes on a 64-bit machine: 4 for the int, 4 of padding so the pointer starts on an 8-byte boundary, and 8 for the pointer. The <code>layout.c</code> demo prints real addresses:</p>
+<div class="code-block"><pre><code class="hljs">array: each int is 4 bytes
+  arr[0] at 0x...e50
+  arr[1] at 0x...e54      &lt;- 4 bytes apart, one cache line holds 16 of them
+linked list: each node is 16 bytes (value + pointer + padding)
+  node 10 at 0x...370
+  node 20 at 0x...330     &lt;- wherever malloc found room</code></pre></div>
+<p>This is why, in practice, arrays usually beat linked lists even when the Big-O says otherwise: walking a linked list misses the cache on almost every node. Linked lists still shine inside other structures: hash table chains, LRU caches, the Linux kernel&#39;s lists, and free lists in memory allocators.</p>
+<h2 id="5-stacks-queues-and-deques">5. Stacks, queues and deques<a class="h-anchor" href="#5-stacks-queues-and-deques" aria-label="Link to this section">#</a></h2>
+<p>These are defined by <strong>what you are allowed to do</strong>, not by how they are stored.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Structure</th>
+<th>Rule</th>
+<th>Operations (all O(1))</th>
+<th>Real uses</th>
+</tr></thead>
+<tbody><tr><td><strong>Stack</strong></td>
+<td>last in, first out (LIFO)</td>
+<td>push, pop, peek</td>
+<td>function call stack, undo, bracket matching, DFS</td>
+</tr>
+<tr><td><strong>Queue</strong></td>
+<td>first in, first out (FIFO)</td>
+<td>enqueue, dequeue</td>
+<td>print jobs, task queues, BFS, message brokers</td>
+</tr>
+<tr><td><strong>Deque</strong></td>
+<td>add/remove at both ends</td>
+<td>push/pop front and back</td>
+<td>sliding window maximum, browser history, work stealing</td>
+</tr>
+</tbody></table></div>
+<p>A Python list&#39;s end is a perfect stack. A classic use is checking brackets:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">balanced</span>(<span class="hljs-params">text</span>):
+    pairs = {<span class="hljs-string">&quot;)&quot;</span>: <span class="hljs-string">&quot;(&quot;</span>, <span class="hljs-string">&quot;]&quot;</span>: <span class="hljs-string">&quot;[&quot;</span>, <span class="hljs-string">&quot;}&quot;</span>: <span class="hljs-string">&quot;{&quot;</span>}
+    st = []
+    <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> text:
+        <span class="hljs-keyword">if</span> ch <span class="hljs-keyword">in</span> <span class="hljs-string">&quot;([{&quot;</span>:
+            st.append(ch)
+        <span class="hljs-keyword">elif</span> ch <span class="hljs-keyword">in</span> pairs:
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> st <span class="hljs-keyword">or</span> st.pop() != pairs[ch]:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">not</span> st</code></pre></div>
+<p>For a queue, <code>list.pop(0)</code> is a trap: it shifts every item, so it is O(n). The fix is a <strong>circular buffer</strong>: a fixed array with a <code>head</code> index that wraps around using <code>%</code> (CS Core 1, section 7).</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">enqueue</span>(<span class="hljs-params">self, x</span>):
+    <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>._size == <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>._buf):
+        <span class="hljs-variable language_">self</span>._grow()
+    tail = (<span class="hljs-variable language_">self</span>._head + <span class="hljs-variable language_">self</span>._size) % <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>._buf)   <span class="hljs-comment"># wrap around</span>
+    <span class="hljs-variable language_">self</span>._buf[tail] = x
+    <span class="hljs-variable language_">self</span>._size += <span class="hljs-number">1</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dequeue</span>(<span class="hljs-params">self</span>):
+    x = <span class="hljs-variable language_">self</span>._buf[<span class="hljs-variable language_">self</span>._head]
+    <span class="hljs-variable language_">self</span>._head = (<span class="hljs-variable language_">self</span>._head + <span class="hljs-number">1</span>) % <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>._buf)
+    <span class="hljs-variable language_">self</span>._size -= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> x</code></pre></div>
+<p>The full file also builds a <strong>deque</strong> on a doubly linked list. In real Python code, use <code>collections.deque</code>, which is O(1) at both ends.</p>
+<p><strong>In C:</strong> a stack is an array plus a <code>top</code> index; the call stack itself is a region of memory where each function call pushes a frame (Lesson 4). Circular buffers are everywhere in C: keyboard input, network cards and audio drivers use them because they never allocate.</p>
+<h2 id="6-hash-tables">6. Hash tables<a class="h-anchor" href="#6-hash-tables" aria-label="Link to this section">#</a></h2>
+<p>A <strong>hash table</strong> gives you average O(1) insert, lookup and delete by key. Python&#39;s <code>dict</code> and <code>set</code>, Java&#39;s <code>HashMap</code> and Redis are all hash tables.</p>
+<p>The idea: a <strong>hash function</strong> turns a key into a big number, and <code>hash(key) % number_of_buckets</code> picks a slot. Two keys can land in the same slot, a <strong>collision</strong>, and by the pigeonhole principle (CS Core 1) collisions are unavoidable. There are two classic fixes.</p>
+<p><strong>Separate chaining:</strong> each bucket holds a small list of (key, value) pairs.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">put</span>(<span class="hljs-params">self, key, value</span>):
+    bucket = <span class="hljs-variable language_">self</span>._buckets[<span class="hljs-built_in">hash</span>(key) % <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>._buckets)]
+    <span class="hljs-keyword">for</span> i, (k, _) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(bucket):
+        <span class="hljs-keyword">if</span> k == key:
+            bucket[i] = (key, value)      <span class="hljs-comment"># update existing key</span>
+            <span class="hljs-keyword">return</span>
+    bucket.append((key, value))
+    <span class="hljs-variable language_">self</span>._size += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>._size / <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>._buckets) &gt; <span class="hljs-number">0.75</span>:   <span class="hljs-comment"># load factor too high</span>
+        <span class="hljs-variable language_">self</span>._rehash()                            <span class="hljs-comment"># double the buckets</span></code></pre></div>
+<p><strong>Open addressing (linear probing):</strong> everything lives in one array; on a collision, try the next slot, then the next. Deleting needs care: you leave a <strong>tombstone</strong> marker instead of emptying the slot, or later searches would stop too early and miss keys further along the chain.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">get</span>(<span class="hljs-params">self, key, default=<span class="hljs-literal">None</span></span>):
+    i = <span class="hljs-built_in">hash</span>(key) % <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>._keys)
+    <span class="hljs-keyword">while</span> <span class="hljs-variable language_">self</span>._keys[i] <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:          <span class="hljs-comment"># stop at a truly empty slot</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>._keys[i] <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> _DELETED <span class="hljs-keyword">and</span> <span class="hljs-variable language_">self</span>._keys[i] == key:
+            <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>._vals[i]
+        i = (i + <span class="hljs-number">1</span>) % <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>._keys)         <span class="hljs-comment"># probe the next slot</span>
+    <span class="hljs-keyword">return</span> default</code></pre></div>
+<p>The <strong>load factor</strong> (items divided by slots) controls speed. When it gets too high, both versions allocate a bigger table and re-insert every item, which is O(n) but rare, so the average stays O(1). In the worst case (every key collides) operations become O(n), which attackers have exploited with crafted keys. That is why Python randomises string hashes on each run.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Approach</th>
+<th>Used by</th>
+<th>Strength</th>
+</tr></thead>
+<tbody><tr><td>Chaining</td>
+<td>Java&#39;s <code>HashMap</code> (which turns long chains into small trees)</td>
+<td>simple, tolerates high load</td>
+</tr>
+<tr><td>Open addressing</td>
+<td>CPython&#39;s <code>dict</code>, many C and C++ fast hash maps</td>
+<td>cache friendly, no extra nodes</td>
+</tr>
+</tbody></table></div>
+<p>Keys must be <strong>immutable</strong> (or at least never change their hash): that is why a Python list cannot be a dict key but a tuple can.</p>
+<p><strong>In C:</strong> there is no built-in hash table. You write a struct with an array of slots and a hash function such as FNV-1a for strings, which is a great exercise after Lesson 5.</p>
+<h2 id="7-trees-and-binary-search-trees">7. Trees and binary search trees<a class="h-anchor" href="#7-trees-and-binary-search-trees" aria-label="Link to this section">#</a></h2>
+<p>A <strong>tree</strong> is a hierarchy: one <strong>root</strong>, each node has <strong>children</strong>, nodes with no children are <strong>leaves</strong>. Folders on your laptop, the HTML page (DOM), JSON documents and company org charts are trees. The <strong>height</strong> is the number of levels.</p>
+<p>A <strong>binary tree</strong> gives each node at most two children: left and right. Walking through every node is a <strong>traversal</strong>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Traversal</th>
+<th>Order</th>
+<th>Typical use</th>
+</tr></thead>
+<tbody><tr><td>Preorder</td>
+<td>node, left, right</td>
+<td>copying a tree, printing folder structure</td>
+</tr>
+<tr><td>Inorder</td>
+<td>left, node, right</td>
+<td>a BST in sorted order</td>
+</tr>
+<tr><td>Postorder</td>
+<td>left, right, node</td>
+<td>deleting a tree, computing folder sizes</td>
+</tr>
+<tr><td>Level order</td>
+<td>level by level (uses a queue)</td>
+<td>shortest path in a tree, printing by depth</td>
+</tr>
+</tbody></table></div>
+<p>A <strong>binary search tree (BST)</strong> adds one rule: everything in the left subtree is smaller than the node, everything in the right is larger. Searching becomes a game of higher or lower:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">contains</span>(<span class="hljs-params">self, key</span>):
+    node = <span class="hljs-variable language_">self</span>.root
+    <span class="hljs-keyword">while</span> node:
+        <span class="hljs-keyword">if</span> key == node.key:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+        node = node.left <span class="hljs-keyword">if</span> key &lt; node.key <span class="hljs-keyword">else</span> node.right
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span></code></pre></div>
+<p>Deleting has three cases: a leaf (just remove it), one child (lift the child up), or two children (copy in the smallest key from the right subtree, then delete that one). The full code handles all three.</p>
+<p>Every operation costs O(height). If the tree is balanced, height is about log₂ n, so a million keys need about 20 steps. But insert keys in sorted order and the tree becomes a long chain: <code>bst.py</code> shows that inserting 1..10 gives height 10. <strong>Self-balancing trees</strong> (AVL, red-black) fix this by rotating nodes after inserts so height stays O(log n). C++&#39;s <code>std::map</code> and Java&#39;s <code>TreeMap</code> are red-black trees. Use a balanced tree instead of a hash table when you need keys <strong>in order</strong>: range queries, &quot;next bigger key&quot;, leaderboards.</p>
+<p><strong>In C:</strong> a node is <code>struct TreeNode { int key; struct TreeNode *left, *right; };</code>, each allocated with <code>malloc</code>. Databases use <strong>B-trees</strong> instead: each node holds hundreds of keys in one disk page, so the tree is only 3 or 4 levels deep even for billions of rows.</p>
+<h2 id="8-heaps-and-priority-queues">8. Heaps and priority queues<a class="h-anchor" href="#8-heaps-and-priority-queues" aria-label="Link to this section">#</a></h2>
+<p>A <strong>priority queue</strong> always hands you the most urgent item next: the shortest job, the closest city, the highest bid. The standard way to build one is a <strong>binary heap</strong>: a tree where every parent is smaller than its children (a min-heap), so the smallest item sits at the root.</p>
+<p>The trick is that a heap is a <strong>complete</strong> tree (filled level by level), so it fits in a plain array with no pointers. For the item at index i, the parent is at <code>(i - 1) // 2</code> and the children at <code>2i + 1</code> and <code>2i + 2</code>.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">push</span>(<span class="hljs-params">self, x</span>):                       <span class="hljs-comment"># O(log n)</span>
+    a = <span class="hljs-variable language_">self</span>._a
+    a.append(x)
+    i = <span class="hljs-built_in">len</span>(a) - <span class="hljs-number">1</span>
+    <span class="hljs-keyword">while</span> i &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> a[(i - <span class="hljs-number">1</span>) // <span class="hljs-number">2</span>] &gt; a[i]:      <span class="hljs-comment"># sift up</span>
+        p = (i - <span class="hljs-number">1</span>) // <span class="hljs-number">2</span>
+        a[i], a[p] = a[p], a[i]
+        i = p
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">pop</span>(<span class="hljs-params">self</span>):                           <span class="hljs-comment"># O(log n)</span>
+    top = <span class="hljs-variable language_">self</span>._a[<span class="hljs-number">0</span>]
+    last = <span class="hljs-variable language_">self</span>._a.pop()
+    <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>._a:
+        <span class="hljs-variable language_">self</span>._a[<span class="hljs-number">0</span>] = last                <span class="hljs-comment"># move the last item to the root</span>
+        <span class="hljs-variable language_">self</span>._sift_down(<span class="hljs-number">0</span>)               <span class="hljs-comment"># and let it sink to its place</span>
+    <span class="hljs-keyword">return</span> top</code></pre></div>
+<p>Push <code>(priority, item)</code> tuples and you have a priority queue: <code>(1, &quot;fix prod bug&quot;)</code> comes out before <code>(3, &quot;reply to mail&quot;)</code>. In real Python use the <code>heapq</code> module. Heaps power Dijkstra&#39;s shortest paths and heapsort (CS Core 3), event schedulers, and &quot;top k&quot; problems: to keep the 10 largest of a million numbers, keep a min-heap of size 10.</p>
+<p><strong>In C:</strong> exactly the same array layout, which is why heaps are fast: parent and children are found by arithmetic, and the array is contiguous.</p>
+<h2 id="9-tries">9. Tries<a class="h-anchor" href="#9-tries" aria-label="Link to this section">#</a></h2>
+<p>A <strong>trie</strong> (prefix tree) stores strings one character per level. Words that share a prefix share a path, so &quot;car&quot;, &quot;card&quot;, &quot;care&quot; and &quot;cart&quot; all go through c, a, r.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">TrieNode</span>:
+    __slots__ = (<span class="hljs-string">&quot;children&quot;</span>, <span class="hljs-string">&quot;end&quot;</span>)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.children = {}      <span class="hljs-comment"># char -&gt; TrieNode</span>
+        <span class="hljs-variable language_">self</span>.end = <span class="hljs-literal">False</span>        <span class="hljs-comment"># does a word end here?</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self, word</span>):         <span class="hljs-comment"># O(length of word)</span>
+    node = <span class="hljs-variable language_">self</span>.root
+    <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> word:
+        node = node.children.setdefault(ch, TrieNode())
+    node.end = <span class="hljs-literal">True</span></code></pre></div>
+<p>Lookup costs O(length of the word), whatever the number of stored words. And <code>starts_with(&quot;car&quot;)</code> walks to the &quot;r&quot; node and collects everything below it: <code>[&#39;car&#39;, &#39;card&#39;, &#39;care&#39;, &#39;cart&#39;]</code>. That is <strong>autocomplete</strong>, and tries also appear in spell checkers, IP routing tables (longest matching prefix) and word games.</p>
+<p><strong>In C:</strong> each node often holds a fixed array <code>struct TrieNode *child[26]</code> for lowercase letters, which is very fast to index but wastes memory when most slots are empty. Compressed tries (radix trees) merge single-child chains to save space; the Linux kernel uses radix-tree style structures internally.</p>
+<h2 id="10-graphs-adjacency-list-vs-adjacency-matrix">10. Graphs: adjacency list vs adjacency matrix<a class="h-anchor" href="#10-graphs-adjacency-list-vs-adjacency-matrix" aria-label="Link to this section">#</a></h2>
+<p>CS Core 1 introduced graphs. To store one with V vertices and E edges, you have two main choices:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">GraphList</span>:                          <span class="hljs-comment"># adjacency list</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, n</span>):
+        <span class="hljs-variable language_">self</span>.adj = [[] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">add_edge</span>(<span class="hljs-params">self, u, v</span>):
+        <span class="hljs-variable language_">self</span>.adj[u].append(v)
+        <span class="hljs-variable language_">self</span>.adj[v].append(u)
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">GraphMatrix</span>:                        <span class="hljs-comment"># adjacency matrix</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, n</span>):
+        <span class="hljs-variable language_">self</span>.m = [[<span class="hljs-number">0</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">add_edge</span>(<span class="hljs-params">self, u, v</span>):
+        <span class="hljs-variable language_">self</span>.m[u][v] = <span class="hljs-variable language_">self</span>.m[v][u] = <span class="hljs-number">1</span></code></pre></div>
+<p>For edges 0-1, 0-2, 1-3, 2-3, 3-4 the list is <code>[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3]]</code> and the matrix is a 5 × 5 grid of 0s and 1s.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th>Adjacency list</th>
+<th>Adjacency matrix</th>
+</tr></thead>
+<tbody><tr><td>Memory</td>
+<td>O(V + E)</td>
+<td>O(V²)</td>
+</tr>
+<tr><td>Is there an edge u-v?</td>
+<td>O(degree of u)</td>
+<td>O(1)</td>
+</tr>
+<tr><td>List neighbours of u</td>
+<td>O(degree of u)</td>
+<td>O(V)</td>
+</tr>
+<tr><td>Best for</td>
+<td>sparse graphs: roads, social networks, the web</td>
+<td>small or dense graphs, quick edge checks</td>
+</tr>
+</tbody></table></div>
+<p>Most real graphs are sparse (a person has hundreds of friends, not billions), so the adjacency list is the default. For weighted graphs, store <code>(neighbour, weight)</code> pairs. The matrix form matters for maths: graph neural networks and PageRank are built on matrix operations over it.</p>
+<h2 id="11-union-find-disjoint-set-union">11. Union-find (disjoint set union)<a class="h-anchor" href="#11-union-find-disjoint-set-union" aria-label="Link to this section">#</a></h2>
+<p>Union-find tracks which items are in the same group, with two operations: <code>union(a, b)</code> merges their groups, and <code>find(a)</code> names a&#39;s group leader. Two items are connected if they have the same leader.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">self, x</span>):
+    root = x
+    <span class="hljs-keyword">while</span> <span class="hljs-variable language_">self</span>.parent[root] != root:
+        root = <span class="hljs-variable language_">self</span>.parent[root]
+    <span class="hljs-keyword">while</span> <span class="hljs-variable language_">self</span>.parent[x] != root:          <span class="hljs-comment"># path compression</span>
+        <span class="hljs-variable language_">self</span>.parent[x], x = root, <span class="hljs-variable language_">self</span>.parent[x]
+    <span class="hljs-keyword">return</span> root
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">union</span>(<span class="hljs-params">self, a, b</span>):
+    ra, rb = <span class="hljs-variable language_">self</span>.find(a), <span class="hljs-variable language_">self</span>.find(b)
+    <span class="hljs-keyword">if</span> ra == rb:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>                       <span class="hljs-comment"># already together</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.rank[ra] &lt; <span class="hljs-variable language_">self</span>.rank[rb]:      <span class="hljs-comment"># union by rank:</span>
+        ra, rb = rb, ra                    <span class="hljs-comment"># hang the shorter tree</span>
+    <span class="hljs-variable language_">self</span>.parent[rb] = ra                   <span class="hljs-comment"># under the taller one</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.rank[ra] == <span class="hljs-variable language_">self</span>.rank[rb]:
+        <span class="hljs-variable language_">self</span>.rank[ra] += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre></div>
+<p>Each group is a tree of parent pointers. <strong>Path compression</strong> makes every node on a search path point straight to the root, and <strong>union by rank</strong> keeps trees shallow. With both, each operation takes O(α(n)) amortized, where α is the inverse Ackermann function, which is at most 4 for any input that fits in our universe. Treat it as constant.</p>
+<p>Uses: Kruskal&#39;s minimum spanning tree (CS Core 3), counting connected groups, detecting cycles while adding edges, image segmentation and merging duplicate customer records.</p>
+<h2 id="12-the-complexity-table">12. The complexity table<a class="h-anchor" href="#12-the-complexity-table" aria-label="Link to this section">#</a></h2>
+<p>Average case unless marked. n is the number of items, h the tree height, L the key length.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Structure</th>
+<th>Access by index</th>
+<th>Search</th>
+<th>Insert</th>
+<th>Delete</th>
+<th>Notes</th>
+</tr></thead>
+<tbody><tr><td>Array (fixed)</td>
+<td>O(1)</td>
+<td>O(n), O(log n) if sorted</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>contiguous, cache friendly</td>
+</tr>
+<tr><td>Dynamic array</td>
+<td>O(1)</td>
+<td>O(n)</td>
+<td>O(1) amortized at end, O(n) in middle</td>
+<td>O(1) at end, O(n) in middle</td>
+<td>Python <code>list</code></td>
+</tr>
+<tr><td>Linked list</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(1) at head or given node</td>
+<td>O(1) given node (doubly)</td>
+<td>scattered nodes</td>
+</tr>
+<tr><td>Stack / queue / deque</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>rule-based access</td>
+</tr>
+<tr><td>Hash table</td>
+<td>n/a</td>
+<td>O(1), O(n) worst</td>
+<td>O(1), O(n) worst</td>
+<td>O(1), O(n) worst</td>
+<td>no order</td>
+</tr>
+<tr><td>BST</td>
+<td>n/a</td>
+<td>O(h)</td>
+<td>O(h)</td>
+<td>O(h)</td>
+<td>h = log n if balanced, n if skewed</td>
+</tr>
+<tr><td>Balanced BST (AVL, red-black)</td>
+<td>n/a</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>keys kept in order</td>
+</tr>
+<tr><td>Binary heap</td>
+<td>n/a</td>
+<td>O(n)</td>
+<td>O(log n)</td>
+<td>O(log n) pop min</td>
+<td>min in O(1)</td>
+</tr>
+<tr><td>Trie</td>
+<td>n/a</td>
+<td>O(L)</td>
+<td>O(L)</td>
+<td>O(L)</td>
+<td>prefix queries</td>
+</tr>
+<tr><td>Graph (adjacency list)</td>
+<td>n/a</td>
+<td>edge check O(degree)</td>
+<td>add edge O(1)</td>
+<td>O(degree)</td>
+<td>memory O(V + E)</td>
+</tr>
+<tr><td>Union-find</td>
+<td>n/a</td>
+<td>find O(α(n))</td>
+<td>union O(α(n))</td>
+<td>n/a</td>
+<td>amortized, nearly constant</td>
+</tr>
+</tbody></table></div>
+<p>How to choose, in one breath: need lookup by key, use a hash table; need order or ranges, a balanced tree; need the smallest or largest repeatedly, a heap; need prefixes, a trie; need &quot;same group?&quot;, union-find; otherwise, start with a dynamic array.</p>
+<h2 id="13-how-ai-is-changing-it">13. How AI is changing it<a class="h-anchor" href="#13-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>The structures are inside the models.</strong> A transformer&#39;s <strong>KV cache</strong> is a growing array per layer; tokenizers look up pieces of text in hash tables and prefix structures; vector databases (Lesson 19) use graph indexes such as HNSW to find nearest neighbours fast.</li>
+<li><strong>Coding assistants write the boilerplate.</strong> Ask an AI tool for a trie and you get one in seconds. What it cannot know is that your keys arrive sorted (so a plain BST would degrade to a list) or that your data is too big for memory (so you need a B-tree on disk). Choosing the structure is still your job.</li>
+<li><strong>Interviews still test this.</strong> Because AI can write code, interviewers lean even harder on whether you can explain the trade-offs and the complexity out loud.</li>
+<li><strong>Learned data structures</strong> are an active research area: models that predict where a key sits in a sorted array, as a replacement for parts of an index.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>Everything is in <code>code/cs-core/C02-ds/</code>. Run any file with <code>python3 &lt;file&gt;.py</code>. Run all tests with <code>python3 test_ds.py</code> or <code>pytest -q</code>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>File</th>
+<th>Section</th>
+<th>Built from scratch</th>
+</tr></thead>
+<tbody><tr><td><code>dynamic_array.py</code></td>
+<td>3</td>
+<td>doubling array with an element-copy counter</td>
+</tr>
+<tr><td><code>linked_list.py</code></td>
+<td>4</td>
+<td>singly linked list with find, remove, reverse</td>
+</tr>
+<tr><td><code>stack_queue.py</code></td>
+<td>5</td>
+<td>stack, bracket checker, circular-buffer queue, doubly linked deque</td>
+</tr>
+<tr><td><code>hash_table.py</code></td>
+<td>6</td>
+<td>chaining map and linear-probing map with tombstones</td>
+</tr>
+<tr><td><code>bst.py</code></td>
+<td>7</td>
+<td>BST with insert, search, three-case delete, traversals, height</td>
+</tr>
+<tr><td><code>heap.py</code></td>
+<td>8</td>
+<td>array-based min-heap used as a priority queue</td>
+</tr>
+<tr><td><code>trie.py</code></td>
+<td>9</td>
+<td>trie with prefix search</td>
+</tr>
+<tr><td><code>graph.py</code></td>
+<td>10</td>
+<td>adjacency list and adjacency matrix</td>
+</tr>
+<tr><td><code>union_find.py</code></td>
+<td>11</td>
+<td>union by rank plus path compression</td>
+</tr>
+<tr><td><code>layout.c</code></td>
+<td>2, 4</td>
+<td>prints real addresses of array items vs linked list nodes</td>
+</tr>
+<tr><td><code>test_ds.py</code></td>
+<td>all</td>
+<td>tests, including 5,000 random operations on each hash map checked against Python&#39;s <code>dict</code></td>
+</tr>
+</tbody></table></div>
+<p>Mini project: build an <strong>LRU cache</strong> (least recently used) with <code>get</code> and <code>put</code> in O(1): a hash map from key to node, plus a doubly linked list ordered by last use. On <code>get</code>, move the node to the front; on <code>put</code> when full, drop the node at the back. This is a very common interview question and a real component in web servers and databases.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Contiguous / cache line</strong>: stored side by side / the 64-byte chunk the CPU loads at once</li>
+<li><strong>Dynamic array / amortized O(1)</strong>: an array that doubles when full / cheap on average even if one operation is expensive</li>
+<li><strong>Node / pointer</strong>: a small record / the address of another record</li>
+<li><strong>LIFO / FIFO / circular buffer</strong>: stack order / queue order / an array whose index wraps with <code>%</code></li>
+<li><strong>Hash function / collision / load factor</strong>: key to number / two keys in one slot / items divided by slots</li>
+<li><strong>Chaining / open addressing / tombstone</strong>: lists per bucket / probe for the next free slot / marker for a deleted slot</li>
+<li><strong>BST / balanced tree / traversal</strong>: left smaller, right larger / height kept O(log n) / visiting every node in a set order</li>
+<li><strong>Heap / priority queue</strong>: parent smaller than children, stored in an array / &quot;give me the most urgent item&quot;</li>
+<li><strong>Trie</strong>: a tree keyed by characters, for prefix search</li>
+<li><strong>Adjacency list / matrix</strong>: neighbour lists / V × V grid</li>
+<li><strong>Union-find / path compression / union by rank</strong>: group tracking / point nodes at the root / attach short trees under tall ones</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why is indexing an array O(1) but indexing a linked list O(n)? Answer in terms of memory addresses.</li>
+<li>Why does open addressing need tombstones when you delete, and what would go wrong without them?</li>
+<li>You insert the keys 10, 20, 30, 40, 50 into a plain BST in that order. What is its height, and what does that do to search time?</li>
+<li>For a social network with 100 million users and about 200 friends each, would you store the graph as a list or a matrix? Estimate the memory of each.</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Add a <code>_shrink</code> step to <code>DynamicArray.pop</code> that halves the capacity when the array is only a quarter full. Why a quarter and not a half? (Hint: think about alternating push and pop right at the boundary.)</li>
+<li>Write <code>level_order()</code> for the BST using the <code>Queue</code> class from <code>stack_queue.py</code>, returning a list of levels such as <code>[[50], [30, 70], [20, 40, 60, 80]]</code>.</li>
+<li>Port <code>ChainedHashMap</code> to C with string keys, the FNV-1a hash and <code>malloc</code>ed chain nodes. Run it under <code>-fsanitize=address</code> (Lesson 5) to catch leaks.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Introduction to Algorithms</strong> by Thomas Cormen, Charles Leiserson, Ronald Rivest and Clifford Stein (&quot;CLRS&quot;): full proofs for hashing, red-black trees, B-trees and disjoint sets.</li>
+<li><strong>Algorithms</strong> (4th edition) by Robert Sedgewick and Kevin Wayne: clear implementations and experiments, with a companion Princeton course.</li>
+<li><strong>The Art of Computer Programming, Volumes 1 and 3</strong> by Donald Knuth: the deepest treatment of lists, trees, sorting and searching ever written.</li>
+<li><strong>Purely Functional Data Structures</strong> by Chris Okasaki: how to build fast structures that never change in place, the basis of persistent data structures.</li>
+<li><strong>Advanced Data Structures</strong> (MIT 6.851) by Erik Demaine: lectures on cache-oblivious structures, succinct data structures and dynamic optimality.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="C2" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-C" href="../books/C1.html" rel="prev" data-book="C1"><small>← Previous on the CS core wing</small><strong>C1: Discrete maths and logic for programmers</strong></a><a class="pn pn-next part-C" href="../books/C3.html" rel="next" data-book="C3"><small>Next → on the CS core wing</small><strong>C3: Algorithms and complexity</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

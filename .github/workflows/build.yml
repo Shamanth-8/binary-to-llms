@@ -1,0 +1,46 @@
+# Checks that the library builds, that every link works, and that the committed
+# site/ and library/library.json match the Markdown. No deploy step, no secrets.
+name: Build the library
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: npm ci
+
+      - name: Catalogue is up to date
+        run: python3 library/build_library.py --check
+
+      - name: Build the site
+        run: npm run build
+
+      - name: Check links, anchors and pages
+        run: npm run check
+
+      - name: Committed site/ matches the Markdown
+        run: |
+          if [ -n "$(git status --porcelain -- site library/library.json)" ]; then
+            git status --short -- site library/library.json
+            echo "::error::site/ or library/library.json is out of date. Run 'npm run build' and commit the result."
+            exit 1
+          fi

@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C3: Algorithms and complexity · Binary to LLMs</title>
+<meta name="description" content="Algorithms and complexity. Big-O, Big-Theta and Big-Omega, and how to read the complexity of a loop; Recursion, and how to trust it; Six sorting algorithms and when each one wins; Binary search (also &quot;on the answer&quot;), two pointers and sliding window; BFS, DFS, Dijkstra, topological sort, and…">
+<meta property="og:title" content="C3: Algorithms and complexity · Binary to LLMs">
+<meta property="og:description" content="Algorithms and complexity. Big-O, Big-Theta and Big-Omega, and how to read the complexity of a loop; Recursion, and how to trust it; Six sorting algorithms and when each one wins; Binary search (also &quot;on the answer&quot;), two pointers and sliding window; BFS, DFS, Dijkstra, topological sort, and…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-C" data-book="C3" data-next="books/C4.html" data-prev="books/C2.html" data-up="floors/1960.html" data-down="floors/1958.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-big-o-big-theta-big-omega">2. Big-O, Big-Theta, Big-Omega</a></li><li class="toc-2"><a href="#3-recursion">3. Recursion</a></li><li class="toc-2"><a href="#4-sorting">4. Sorting</a></li><li class="toc-2"><a href="#5-binary-search">5. Binary search</a></li><li class="toc-2"><a href="#6-two-pointers-and-sliding-window">6. Two pointers and sliding window</a></li><li class="toc-2"><a href="#7-graph-algorithms">7. Graph algorithms</a></li><li class="toc-2"><a href="#8-greedy-algorithms">8. Greedy algorithms</a></li><li class="toc-2"><a href="#9-dynamic-programming-step-by-step">9. Dynamic programming, step by step</a></li><li class="toc-3"><a href="#fibonacci-see-the-overlap">Fibonacci: see the overlap</a></li><li class="toc-3"><a href="#01-knapsack">0/1 knapsack</a></li><li class="toc-3"><a href="#longest-common-subsequence-lcs">Longest common subsequence (LCS)</a></li><li class="toc-3"><a href="#edit-distance">Edit distance</a></li><li class="toc-2"><a href="#10-backtracking">10. Backtracking</a></li><li class="toc-2"><a href="#11-amortized-analysis">11. Amortized analysis</a></li><li class="toc-2"><a href="#12-coding-interviews-in-india">12. Coding interviews in India</a></li><li class="toc-2"><a href="#13-how-ai-is-changing-it">13. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-C" data-book-page="C3">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1959.html">Floor 1959</a></li><li><span aria-current="page">C3: Algorithms and complexity</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-C">C</span> CS core · CS core (the university syllabus, explained)</p>
+  <h1><span class="book-head-id">C3</span> Algorithms and complexity</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who wants to write code that stays fast as data grows, and anyone facing DSA rounds in placements · <strong>Before this:</strong> <a href="../books/M1.html">Lesson 1: Binary</a>, <a href="../books/M5.html">Lesson 5: C from scratch</a>, <a href="../books/M12.html">Lesson 12: Choosing a language</a>, <a href="../books/C1.html">CS Core 1</a>, <a href="../books/C2.html">CS Core 2</a> · <strong>Time to read:</strong> about 70 minutes, then 8 to 12 weeks of practice</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="C3" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/cs-core/C03-algorithms-and-complexity.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Big-O, Big-Theta and Big-Omega, and how to read the complexity of a loop</li><li>Recursion, and how to trust it</li><li>Six sorting algorithms and when each one wins</li><li>Binary search (also &quot;on the answer&quot;), two pointers and sliding window</li><li>BFS, DFS, Dijkstra, topological sort, and minimum spanning trees</li><li>Greedy algorithms, and how to tell when greedy is wrong</li><li>Dynamic programming, step by step, on four classic problems</li><li>Backtracking, amortized analysis, and a 10-week plan for Indian DSA interview rounds</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M1.html" data-book="M1" title="Binary, the language of on and off"><span class="chip-id">M1</span><span class="chip-title">Binary, the language of on and off</span></a><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a><a class="chip part-M" href="../books/M12.html" data-book="M12" title="Choosing a language: why Python here, Java there"><span class="chip-id">M12</span><span class="chip-title">Choosing a language: why Python here, Java there</span></a><a class="chip part-C" href="../books/C1.html" data-book="C1" title="Discrete maths and logic for programmers"><span class="chip-id">C1</span><span class="chip-title">Discrete maths and logic for programmers</span></a><a class="chip part-C" href="../books/C2.html" data-book="C2" title="Data structures, built from scratch"><span class="chip-id">C2</span><span class="chip-title">Data structures, built from scratch</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1959.html"><span class="chip-id">1959</span><span class="chip-title">Floor 1959</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C03-algo"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/cs-core/C03-algo</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>An <strong>algorithm</strong> is a precise, finite list of steps that solves a problem. The word comes from the name of <strong>Muhammad ibn Musa al-Khwarizmi</strong>, a 9th-century mathematician in Baghdad whose book taught the decimal place-value system that came from India.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>About 300 BCE</td>
+<td>Euclid&#39;s GCD algorithm (CS Core 1)</td>
+</tr>
+<tr><td>1945</td>
+<td>John von Neumann describes merge sort</td>
+</tr>
+<tr><td>1950s</td>
+<td>Richard Bellman develops dynamic programming</td>
+</tr>
+<tr><td>1956 to 1959</td>
+<td>Edsger Dijkstra&#39;s shortest path algorithm, published 1959; Kruskal (1956) and Prim (1957) publish MST algorithms</td>
+</tr>
+<tr><td>1959 to 1961</td>
+<td>Tony Hoare invents quicksort</td>
+</tr>
+<tr><td>1964</td>
+<td>J. W. J. Williams publishes heapsort</td>
+</tr>
+<tr><td>1971 to 1972</td>
+<td>Stephen Cook and Richard Karp define NP-completeness</td>
+</tr>
+</tbody></table></div>
+<p>The central question: not &quot;does it work?&quot; but &quot;how does its cost grow with the input?&quot;</p>
+<h2 id="2-big-o-big-theta-big-omega">2. Big-O, Big-Theta, Big-Omega<a class="h-anchor" href="#2-big-o-big-theta-big-omega" aria-label="Link to this section">#</a></h2>
+<p>CS Core 1 introduced Big-O. Here are all three, for a running time f(n):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Notation</th>
+<th>Meaning</th>
+<th>Read it as</th>
+</tr></thead>
+<tbody><tr><td>f = <strong>O</strong>(g)</td>
+<td>f grows no faster than g (up to a constant)</td>
+<td>upper bound, &quot;at most&quot;</td>
+</tr>
+<tr><td>f = <strong>Ω</strong>(g)</td>
+<td>f grows at least as fast as g</td>
+<td>lower bound, &quot;at least&quot;</td>
+</tr>
+<tr><td>f = <strong>Θ</strong>(g)</td>
+<td>both: f grows exactly like g</td>
+<td>tight bound</td>
+</tr>
+</tbody></table></div>
+<p>Merge sort is Θ(n log n) on every input. Insertion sort is Θ(n) on sorted input and Θ(n²) on reversed input, which is why we speak of <strong>best, average and worst case</strong>: different inputs, each with its own bound. When people casually say &quot;O(n log n)&quot;, they usually mean Theta.</p>
+<p>Reading complexity from code:</p>
+<ul>
+<li>A loop over n items: O(n). Two nested loops over n: O(n²).</li>
+<li>A loop that halves (or doubles) its variable: O(log n).</li>
+<li>Sequential steps add, and the biggest wins: O(n) + O(n²) = O(n²).</li>
+<li>Recursion: write a <strong>recurrence</strong>. Merge sort does two halves plus a linear merge: T(n) = 2T(n/2) + n, which solves to O(n log n) (log n levels, n work per level).</li>
+</ul>
+<p>The ladder, best to worst: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ), O(n!). A rough rule for judges and interviews: about 10⁸ simple steps per second, so for n = 10⁵ you need O(n log n) or better, and O(n²) is fine only up to about 10⁴.</p>
+<p><strong>NP-complete</strong> problems (travelling salesman, SAT, constrained scheduling) have answers that are easy to check but, as far as anyone knows, hard to find. Whether P equals NP is computer science&#39;s most famous open question.</p>
+<h2 id="3-recursion">3. Recursion<a class="h-anchor" href="#3-recursion" aria-label="Link to this section">#</a></h2>
+<p>A recursive function solves a problem by calling itself on a smaller version. It needs a <strong>base case</strong> that stops, and a <strong>recursive case</strong> that moves towards it.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">hanoi</span>(<span class="hljs-params">n, src=<span class="hljs-string">&quot;A&quot;</span>, via=<span class="hljs-string">&quot;B&quot;</span>, dst=<span class="hljs-string">&quot;C&quot;</span>, moves=<span class="hljs-literal">None</span></span>):
+    <span class="hljs-keyword">if</span> moves <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        moves = []
+    <span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> moves
+    hanoi(n - <span class="hljs-number">1</span>, src, dst, via, moves)   <span class="hljs-comment"># park n-1 discs on the spare peg</span>
+    moves.append((src, dst))             <span class="hljs-comment"># move the biggest disc</span>
+    hanoi(n - <span class="hljs-number">1</span>, via, src, dst, moves)   <span class="hljs-comment"># bring the n-1 discs back on top</span>
+    <span class="hljs-keyword">return</span> moves                          <span class="hljs-comment"># 2**n - 1 moves</span></code></pre></div>
+<p>To trust recursion, use induction (CS Core 1): check the base case, assume the smaller call works, and check your step builds the right answer from it. Do not trace every call in your head.</p>
+<p>Each call takes a <strong>stack frame</strong> (Lesson 4). Python stops at about 1000 levels with <code>RecursionError</code>; for deep inputs, use a loop and your own stack.</p>
+<h2 id="4-sorting">4. Sorting<a class="h-anchor" href="#4-sorting" aria-label="Link to this section">#</a></h2>
+<p>Sorting is the most studied problem in computing, because binary search, deduplication, merging and ranking all need sorted data.</p>
+<p><strong>Bubble sort:</strong> repeatedly swap neighbours that are out of order; the largest item bubbles to the end each pass. Simple and slow.</p>
+<p><strong>Insertion sort:</strong> build a sorted prefix, shifting bigger items right to drop each new item into its gap, like sorting playing cards in your hand. Excellent for small or nearly sorted arrays.</p>
+<p><strong>Merge sort (divide and conquer):</strong> split in half, sort each half recursively, merge the two sorted halves.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">merge_sort</span>(<span class="hljs-params">a</span>):
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(a) &lt;= <span class="hljs-number">1</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">list</span>(a)
+    mid = <span class="hljs-built_in">len</span>(a) // <span class="hljs-number">2</span>
+    left, right = merge_sort(a[:mid]), merge_sort(a[mid:])
+    out, i, j = [], <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(left) <span class="hljs-keyword">and</span> j &lt; <span class="hljs-built_in">len</span>(right):
+        <span class="hljs-keyword">if</span> left[i] &lt;= right[j]:          <span class="hljs-comment"># &lt;= keeps equal items in order (stable)</span>
+            out.append(left[i]); i += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">else</span>:
+            out.append(right[j]); j += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> out + left[i:] + right[j:]</code></pre></div>
+<p><strong>Quicksort:</strong> pick a <strong>pivot</strong>, move smaller items left of it and bigger items right (partition), then sort each side. Usually the fastest in practice because it works in place and is cache friendly. A bad pivot every time (for example, always the first item of sorted input) makes it O(n²); the code picks the middle item, and real libraries use random or median-of-three pivots.</p>
+<p><strong>Heapsort:</strong> build a max-heap (CS Core 2) in O(n), then repeatedly swap the max to the end and sift down. Guaranteed O(n log n), no extra memory.</p>
+<p><strong>Counting sort:</strong> for small non-negative integers, count how many of each value appear, then write them out. No comparisons at all, so it beats the n log n limit.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Algorithm</th>
+<th>Best</th>
+<th>Average</th>
+<th>Worst</th>
+<th>Extra memory</th>
+<th>Stable?</th>
+</tr></thead>
+<tbody><tr><td>Bubble</td>
+<td>O(n)</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>yes</td>
+</tr>
+<tr><td>Insertion</td>
+<td>O(n)</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>yes</td>
+</tr>
+<tr><td>Merge</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n)</td>
+<td>yes</td>
+</tr>
+<tr><td>Quick</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n²)</td>
+<td>O(log n) stack</td>
+<td>no</td>
+</tr>
+<tr><td>Heap</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(1)</td>
+<td>no</td>
+</tr>
+<tr><td>Counting</td>
+<td>O(n + k)</td>
+<td>O(n + k)</td>
+<td>O(n + k)</td>
+<td>O(k)</td>
+<td>yes</td>
+</tr>
+</tbody></table></div>
+<p><strong>Stable</strong> means equal items keep their original order, which matters when you sort by one column and then another. It is a theorem that any sort that only compares items needs Ω(n log n) comparisons in the worst case.</p>
+<p>One run of <code>sorting.py</code> on 3000 random numbers: bubble about 270 ms, insertion 135 ms, merge, quick and heap 2 to 5 ms, built-in <code>sorted</code> 0.3 ms. The built-in is <strong>Timsort</strong> (Tim Peters, 2002), a merge and insertion hybrid in C. Use it at work; write the others to learn.</p>
+<h2 id="5-binary-search">5. Binary search<a class="h-anchor" href="#5-binary-search" aria-label="Link to this section">#</a></h2>
+<p>On a sorted array, check the middle: if the target is bigger, throw away the left half, otherwise the right. Each step halves the range, so it is O(log n): about 20 steps for a million items.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">binary_search</span>(<span class="hljs-params">a, target</span>):
+    lo, hi = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(a) - <span class="hljs-number">1</span>
+    <span class="hljs-keyword">while</span> lo &lt;= hi:              <span class="hljs-comment"># invariant: if target exists, it is in a[lo..hi]</span>
+        mid = (lo + hi) // <span class="hljs-number">2</span>
+        <span class="hljs-keyword">if</span> a[mid] == target:
+            <span class="hljs-keyword">return</span> mid
+        <span class="hljs-keyword">if</span> a[mid] &lt; target:
+            lo = mid + <span class="hljs-number">1</span>
+        <span class="hljs-keyword">else</span>:
+            hi = mid - <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span></code></pre></div>
+<p>Famously easy to get wrong (off-by-one errors, infinite loops); the loop invariant in the comment keeps it right. In C, <code>(lo + hi) / 2</code> can overflow for huge arrays; write <code>lo + (hi - lo) / 2</code>. Python&#39;s <code>bisect</code> module provides <code>bisect_left</code> (the <code>lower_bound</code> function in the code).</p>
+<p><strong>Binary search on the answer</strong> is a powerful interview pattern. If you can check &quot;does answer k work?&quot; and the check is monotonic (once k works, every bigger k works), binary search over k. Example: piles of bananas <code>[3, 6, 7, 11]</code>, 8 hours, find the slowest eating speed that finishes: the code tries speeds between 1 and 11 and returns 4.</p>
+<h2 id="6-two-pointers-and-sliding-window">6. Two pointers and sliding window<a class="h-anchor" href="#6-two-pointers-and-sliding-window" aria-label="Link to this section">#</a></h2>
+<p><strong>Two pointers:</strong> on a sorted array, find a pair with a given sum by starting one pointer at each end. If the sum is too small, move the left pointer right; too big, move the right pointer left. O(n) instead of checking all O(n²) pairs (<code>pair_with_sum</code> in the code).</p>
+<p><strong>Sliding window:</strong> for problems about contiguous stretches (subarrays, substrings), keep a window and update it incrementally instead of recomputing. A fixed window of k days adds the new day and drops the oldest, O(n) total. A variable window grows on the right and shrinks from the left when a rule breaks:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_unique_substring</span>(<span class="hljs-params">s</span>):
+    last_seen, start, best = {}, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i, ch <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(s):
+        <span class="hljs-keyword">if</span> ch <span class="hljs-keyword">in</span> last_seen <span class="hljs-keyword">and</span> last_seen[ch] &gt;= start:
+            start = last_seen[ch] + <span class="hljs-number">1</span>     <span class="hljs-comment"># shrink past the repeat</span>
+        last_seen[ch] = i
+        best = <span class="hljs-built_in">max</span>(best, i - start + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> best                            <span class="hljs-comment"># &quot;abcabcbb&quot; -&gt; 3</span></code></pre></div>
+<h2 id="7-graph-algorithms">7. Graph algorithms<a class="h-anchor" href="#7-graph-algorithms" aria-label="Link to this section">#</a></h2>
+<p>Graphs are stored as adjacency lists (CS Core 2). V is the number of vertices, E the number of edges.</p>
+<p><strong>BFS (breadth-first search)</strong> explores level by level with a queue. On an unweighted graph it gives the <strong>fewest-edges distance</strong> from the start. O(V + E).</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bfs</span>(<span class="hljs-params">adj, start</span>):
+    dist = {start: <span class="hljs-number">0</span>}
+    q = deque([start])
+    <span class="hljs-keyword">while</span> q:
+        u = q.popleft()
+        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> adj[u]:
+            <span class="hljs-keyword">if</span> v <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> dist:
+                dist[v] = dist[u] + <span class="hljs-number">1</span>
+                q.append(v)
+    <span class="hljs-keyword">return</span> dist</code></pre></div>
+<p><strong>DFS (depth-first search)</strong> goes as deep as possible, then backs up, using recursion or a stack. O(V + E). Used for finding connected components, detecting cycles, solving mazes and topological sorting.</p>
+<p><strong>Dijkstra&#39;s algorithm</strong> finds shortest paths when edges have <strong>non-negative</strong> weights. Always settle the closest unsettled vertex next, using a min-heap. O((V + E) log V).</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> heapq
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dijkstra</span>(<span class="hljs-params">wadj, src</span>):
+    dist = {src: <span class="hljs-number">0</span>}
+    pq = [(<span class="hljs-number">0</span>, src)]
+    <span class="hljs-keyword">while</span> pq:
+        d, u = heapq.heappop(pq)
+        <span class="hljs-keyword">if</span> d &gt; dist.get(u, <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)):
+            <span class="hljs-keyword">continue</span>                      <span class="hljs-comment"># an outdated entry, skip it</span>
+        <span class="hljs-keyword">for</span> v, w <span class="hljs-keyword">in</span> wadj[u]:
+            nd = d + w
+            <span class="hljs-keyword">if</span> nd &lt; dist.get(v, <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)):
+                dist[v] = nd
+                heapq.heappush(pq, (nd, v))
+    <span class="hljs-keyword">return</span> dist</code></pre></div>
+<p>In the example, Home, Metro, Office costs 4 + 3 = 7 and Home, Bus, Office costs 1 + 7 = 8, but Home, Bus, Metro, Office costs 1 + 2 + 3 = 6, and Dijkstra finds it. With negative weights it can give wrong answers; use Bellman-Ford instead.</p>
+<p><strong>Topological sort</strong> orders the vertices of a DAG so every edge points forward: course prerequisites, build steps, spreadsheet cell updates. <strong>Kahn&#39;s algorithm</strong> repeatedly takes a vertex with no remaining incoming edges. If some vertices never become free, there is a cycle, and no valid order exists. O(V + E).</p>
+<p><strong>Minimum spanning tree (MST):</strong> connect all vertices of a weighted undirected graph using edges of least total weight, for example laying cable between offices.</p>
+<ul>
+<li><strong>Kruskal:</strong> sort all edges by weight; add each one unless it would make a cycle, checked with union-find (CS Core 2). O(E log E).</li>
+<li><strong>Prim:</strong> grow one tree from a start vertex, always adding the cheapest edge that leaves the tree, using a heap. O(E log V).</li>
+</ul>
+<h2 id="8-greedy-algorithms">8. Greedy algorithms<a class="h-anchor" href="#8-greedy-algorithms" aria-label="Link to this section">#</a></h2>
+<p>A <strong>greedy</strong> algorithm takes the choice that looks best now and never reconsiders. Fast, simple, and sometimes provably optimal.</p>
+<p><strong>Activity selection:</strong> to fit the most non-overlapping meetings in one room, always pick the meeting that <strong>ends first</strong>. An exchange argument proves it: any optimal schedule can swap its first meeting for the earliest-ending one without losing anything.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">max_meetings</span>(<span class="hljs-params">meetings</span>):
+    chosen, last_end = [], <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;-inf&quot;</span>)
+    <span class="hljs-keyword">for</span> s, e <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(meetings, key=<span class="hljs-keyword">lambda</span> m: m[<span class="hljs-number">1</span>]):
+        <span class="hljs-keyword">if</span> s &gt;= last_end:
+            chosen.append((s, e))
+            last_end = e
+    <span class="hljs-keyword">return</span> chosen</code></pre></div>
+<p><strong>When greedy fails:</strong> making change by always taking the biggest coin works for Indian currency (Rs 289 = 200 + 50 + 20 + 10 + 5 + 2 + 2). But with coins {1, 3, 4} and amount 6, greedy takes 4 + 1 + 1 (three coins) while 3 + 3 uses two. When you think &quot;greedy&quot;, look for a counterexample or a proof; if neither appears, try DP.</p>
+<p>Dijkstra, Kruskal, Prim and Huffman coding are all greedy algorithms with proofs.</p>
+<h2 id="9-dynamic-programming-step-by-step">9. Dynamic programming, step by step<a class="h-anchor" href="#9-dynamic-programming-step-by-step" aria-label="Link to this section">#</a></h2>
+<p><strong>Dynamic programming (DP)</strong> solves problems whose subproblems <strong>overlap</strong>, by solving each subproblem once and storing its answer. It applies when the best answer is built from best answers to smaller pieces (<strong>optimal substructure</strong>).</p>
+<p>The recipe, used for every example below:</p>
+<ol>
+<li><strong>Define the state:</strong> what does <code>dp[i]</code> (or <code>dp[i][j]</code>) mean, in words?</li>
+<li><strong>Write the transition:</strong> how is it computed from smaller states?</li>
+<li><strong>Set the base cases.</strong></li>
+<li><strong>Choose the order:</strong> top-down (recursion plus a cache) or bottom-up (fill a table).</li>
+<li><strong>Read off the answer</strong>, and if needed walk back through the table to rebuild it.</li>
+</ol>
+<h3 id="fibonacci-see-the-overlap">Fibonacci: see the overlap<a class="h-anchor" href="#fibonacci-see-the-overlap" aria-label="Link to this section">#</a></h3>
+<p><code>fib(n) = fib(n-1) + fib(n-2)</code>. The naive version recomputes the same values exponentially many times, O(2ⁿ); <code>fib_naive(30)</code> makes over a million calls. Add a cache and each value is computed once:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> lru_cache
+
+<span class="hljs-meta">@lru_cache(<span class="hljs-params">maxsize=<span class="hljs-literal">None</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_memo</span>(<span class="hljs-params">n</span>):                  <span class="hljs-comment"># top-down, O(n)</span>
+    <span class="hljs-keyword">return</span> n <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span> <span class="hljs-keyword">else</span> fib_memo(n - <span class="hljs-number">1</span>) + fib_memo(n - <span class="hljs-number">2</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_table</span>(<span class="hljs-params">n</span>):                 <span class="hljs-comment"># bottom-up, O(n) time, O(1) memory</span>
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span>:
+        <span class="hljs-keyword">return</span> n
+    prev, cur = <span class="hljs-number">0</span>, <span class="hljs-number">1</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n - <span class="hljs-number">1</span>):
+        prev, cur = cur, prev + cur
+    <span class="hljs-keyword">return</span> cur</code></pre></div>
+<p>The same idea fixes the coin problem from section 8: <code>best[x]</code> is the fewest coins for amount x, and <code>best[x] = 1 + min(best[x - c])</code> over coins c. It finds 2 coins for 6.</p>
+<h3 id="01-knapsack">0/1 knapsack<a class="h-anchor" href="#01-knapsack" aria-label="Link to this section">#</a></h3>
+<p>Items have weights and values; the bag holds capacity W; each item is taken or left. State: <code>dp[i][w]</code> = best value using the first i items with room w. Transition: either skip item i (<code>dp[i-1][w]</code>) or, if it fits, take it (<code>dp[i-1][w - weight] + value</code>).</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+    wt, val = weights[i - <span class="hljs-number">1</span>], values[i - <span class="hljs-number">1</span>]
+    <span class="hljs-keyword">for</span> w <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(capacity + <span class="hljs-number">1</span>):
+        dp[i][w] = dp[i - <span class="hljs-number">1</span>][w]                                 <span class="hljs-comment"># skip</span>
+        <span class="hljs-keyword">if</span> wt &lt;= w:
+            dp[i][w] = <span class="hljs-built_in">max</span>(dp[i][w], dp[i - <span class="hljs-number">1</span>][w - wt] + val)   <span class="hljs-comment"># take</span></code></pre></div>
+<p>Weights <code>[1, 3, 4, 5]</code>, values <code>[1, 4, 5, 7]</code>, capacity 7: the answer is 9, taking the items of weight 3 and 4. The tests compare it with brute force on 30 random cases. Time O(n × W).</p>
+<h3 id="longest-common-subsequence-lcs">Longest common subsequence (LCS)<a class="h-anchor" href="#longest-common-subsequence-lcs" aria-label="Link to this section">#</a></h3>
+<p>A subsequence keeps order but may skip characters. State: <code>dp[i][j]</code> = LCS length of the first i characters of a and the first j of b. If the characters match, <code>dp[i-1][j-1] + 1</code>; otherwise <code>max(dp[i-1][j], dp[i][j-1])</code>. For &quot;ABCBDAB&quot; and &quot;BDCABA&quot; the length is 4 (one answer is &quot;BCBA&quot;). <code>git diff</code> and DNA comparison are built on this idea.</p>
+<h3 id="edit-distance">Edit distance<a class="h-anchor" href="#edit-distance" aria-label="Link to this section">#</a></h3>
+<p>The fewest single-character inserts, deletes or replaces to turn a into b. State: <code>dp[i][j]</code> for the first i and j characters. Base cases: <code>dp[i][0] = i</code>, <code>dp[0][j] = j</code>. If characters match, copy the diagonal; otherwise <code>1 + min(delete, insert, replace)</code>.</p>
+<div class="code-block"><pre><code class="hljs">        &quot;&quot;  s  i  t  t  i  n  g
+    &quot;&quot;   0  1  2  3  4  5  6  7
+    k    1  1  2  3  4  5  6  7
+    i    2  2  1  2  3  4  5  6
+    t    3  3  2  1  2  3  4  5
+    t    4  4  3  2  1  2  3  4
+    e    5  5  4  3  2  2  3  4
+    n    6  6  5  4  3  3  2  3</code></pre></div>
+<p>&quot;kitten&quot; to &quot;sitting&quot; is 3. Spell checkers and fuzzy search use this.</p>
+<h2 id="10-backtracking">10. Backtracking<a class="h-anchor" href="#10-backtracking" aria-label="Link to this section">#</a></h2>
+<p><strong>Backtracking</strong> builds a solution one choice at a time and undoes a choice when it leads nowhere: <strong>choose, explore, un-choose</strong>. It explores a tree of options and <strong>prunes</strong> branches that cannot work.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">n_queens</span>(<span class="hljs-params">n</span>):
+    cols, diag1, diag2 = <span class="hljs-built_in">set</span>(), <span class="hljs-built_in">set</span>(), <span class="hljs-built_in">set</span>()
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">place</span>(<span class="hljs-params">row</span>):
+        <span class="hljs-keyword">if</span> row == n:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+        count = <span class="hljs-number">0</span>
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+            <span class="hljs-keyword">if</span> c <span class="hljs-keyword">in</span> cols <span class="hljs-keyword">or</span> row - c <span class="hljs-keyword">in</span> diag1 <span class="hljs-keyword">or</span> row + c <span class="hljs-keyword">in</span> diag2:
+                <span class="hljs-keyword">continue</span>                  <span class="hljs-comment"># prune: square is attacked</span>
+            cols.add(c); diag1.add(row - c); diag2.add(row + c)
+            count += place(row + <span class="hljs-number">1</span>)
+            cols.remove(c); diag1.remove(row - c); diag2.remove(row + c)
+        <span class="hljs-keyword">return</span> count
+    <span class="hljs-keyword">return</span> place(<span class="hljs-number">0</span>)                       <span class="hljs-comment"># n = 8 gives 92</span></code></pre></div>
+<p>The same template generates subsets (2ⁿ) and permutations (n!) and solves Sudoku. It is exponential in the worst case, so pruning is everything.</p>
+<h2 id="11-amortized-analysis">11. Amortized analysis<a class="h-anchor" href="#11-amortized-analysis" aria-label="Link to this section">#</a></h2>
+<p><strong>Amortized</strong> cost is the guaranteed average over a whole sequence of operations, for operations that are usually cheap and occasionally expensive.</p>
+<p>The doubling array from CS Core 2: a resize at size k copies k items, but resizes happen only at sizes 1, 2, 4, ..., up to n. The copies add up to 1 + 2 + 4 + ... + n &lt; 2n. Add n writes and the total is under 3n, so each append is <strong>O(1) amortized</strong>. <code>amortized.py</code> measures about 2 to 3 units of work per append for doubling, against 50,000 per append at n = 100,000 when growing by one slot. Hash table resizing is analysed the same way.</p>
+<h2 id="12-coding-interviews-in-india">12. Coding interviews in India<a class="h-anchor" href="#12-coding-interviews-in-india" aria-label="Link to this section">#</a></h2>
+<p>Most product companies in India (big tech, unicorns, funded startups, and many fintechs and SaaS firms) hire freshers through a similar funnel, whether on campus or off campus:</p>
+<ol>
+<li><strong>Online assessment (OA):</strong> 60 to 120 minutes, usually two to four DSA problems on a platform such as HackerRank or HackerEarth, sometimes with MCQs on CS fundamentals.</li>
+<li><strong>Technical rounds:</strong> typically two or three, 45 to 60 minutes each, one or two problems. Think aloud, write working code, state the complexity.</li>
+<li><strong>Other rounds:</strong> CS fundamentals and your projects, sometimes low-level design, then a hiring manager or HR round.</li>
+</ol>
+<p>Service companies usually test aptitude and basic coding instead.</p>
+<p><strong>A method for every problem, out loud:</strong></p>
+<ol>
+<li>Restate the problem and ask about input size, ranges, duplicates and edge cases.</li>
+<li>Work one small example by hand.</li>
+<li>Say the brute force and its complexity. That already earns credit.</li>
+<li>Find the bottleneck and match a pattern from the table below.</li>
+<li>Code it cleanly with good names.</li>
+<li>Test it yourself on the example and edge cases (empty, one item, all equal, very large).</li>
+<li>State time and space complexity.</li>
+</ol>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>If the problem says...</th>
+<th>Think of</th>
+</tr></thead>
+<tbody><tr><td>sorted array, &quot;find&quot;</td>
+<td>binary search, two pointers</td>
+</tr>
+<tr><td>contiguous subarray or substring</td>
+<td>sliding window, prefix sums</td>
+</tr>
+<tr><td>&quot;have I seen this before?&quot;</td>
+<td>hash map or set</td>
+</tr>
+<tr><td>k largest, k closest, merge k lists</td>
+<td>heap</td>
+</tr>
+<tr><td>brackets, &quot;next greater element&quot;</td>
+<td>stack</td>
+</tr>
+<tr><td>shortest path, fewest steps</td>
+<td>BFS (unweighted), Dijkstra (weighted)</td>
+</tr>
+<tr><td>dependencies, ordering</td>
+<td>topological sort</td>
+</tr>
+<tr><td>&quot;are these connected?&quot;, grouping</td>
+<td>union-find, DFS</td>
+</tr>
+<tr><td>all combinations, all arrangements</td>
+<td>backtracking</td>
+</tr>
+<tr><td>&quot;count the ways&quot;, &quot;minimum cost&quot;, choices that repeat</td>
+<td>dynamic programming</td>
+</tr>
+<tr><td>prefixes of words</td>
+<td>trie</td>
+</tr>
+</tbody></table></div>
+<p><strong>A 10-week practice plan</strong> (about 2 hours on weekdays, more at weekends):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Weeks</th>
+<th>Focus (about 15 problems a week)</th>
+</tr></thead>
+<tbody><tr><td>1 to 2</td>
+<td>Complexity, arrays, strings, hashing, two pointers, sliding window, prefix sums</td>
+</tr>
+<tr><td>3 to 4</td>
+<td>Binary search (also on the answer), linked lists, stacks, queues</td>
+</tr>
+<tr><td>5 to 6</td>
+<td>Trees and BSTs, heaps, greedy, intervals</td>
+</tr>
+<tr><td>7 to 8</td>
+<td>Graphs (BFS, DFS, topological sort, union-find, Dijkstra), backtracking</td>
+</tr>
+<tr><td>9 to 10</td>
+<td>1D and 2D DP, then timed mocks (2 or 3 a week) and revising every mistake</td>
+</tr>
+</tbody></table></div>
+<p>Habits that matter more than the count:</p>
+<ul>
+<li>Follow one curated list on LeetCode or GeeksforGeeks (NeetCode 150, Blind 75 and Striver&#39;s SDE Sheet are well known) rather than random problems.</li>
+<li>Try for 25 to 30 minutes before reading a solution, then re-solve it from scratch two days later. Keep a notebook of your mistakes.</li>
+<li>Do mock interviews out loud with a friend. Silence is the most common failure.</li>
+<li>Revise OS (Lesson 8), DBMS (Lesson 11), networks (Lesson 10) and OOP (Lesson 9) in parallel, and be ready to defend every resume project&#39;s trade-offs.</li>
+<li>Pick one language and know its library well. Python is accepted at most companies; C++ and Java are also common.</li>
+</ul>
+<h2 id="13-how-ai-is-changing-it">13. How AI is changing it<a class="h-anchor" href="#13-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>AI can solve many textbook problems.</strong> So interviews weigh your reasoning, follow-ups (&quot;now the data does not fit in memory&quot;) and live debugging more, and some companies have begun experimenting with rounds where AI help is allowed. Never use AI in an interview unless the interviewer clearly says you may.</li>
+<li><strong>AI discovers algorithms too.</strong> In 2023 DeepMind&#39;s AlphaDev found faster routines for sorting very short sequences, and they were added to the LLVM C++ standard library.</li>
+<li><strong>Complexity matters more, not less.</strong> AI-written code often passes small tests while hiding an O(n²) loop. Spotting that is a core skill.</li>
+<li><strong>Use AI to learn, not to skip learning.</strong> Solve first, then ask an assistant to critique your solution or generate tricky tests.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>Everything is in <code>code/cs-core/C03-algo/</code>. Run any file with <code>python3 &lt;file&gt;.py</code>. Run all tests with <code>python3 test_algo.py</code> or <code>pytest -q</code>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>File</th>
+<th>Section</th>
+<th>What it contains</th>
+</tr></thead>
+<tbody><tr><td><code>recursion.py</code></td>
+<td>3</td>
+<td>factorial, Hanoi, recursion limit</td>
+</tr>
+<tr><td><code>sorting.py</code></td>
+<td>4</td>
+<td>six sorts plus a timing table</td>
+</tr>
+<tr><td><code>searching.py</code></td>
+<td>5, 6</td>
+<td>binary search, lower bound, search on the answer, two pointers, sliding windows</td>
+</tr>
+<tr><td><code>graph_algos.py</code></td>
+<td>7</td>
+<td>BFS, DFS, Dijkstra, Kahn, Kruskal, Prim</td>
+</tr>
+<tr><td><code>greedy.py</code></td>
+<td>8</td>
+<td>activity selection, coins and a counterexample</td>
+</tr>
+<tr><td><code>dp.py</code></td>
+<td>9</td>
+<td>Fibonacci three ways, min coins, knapsack, LCS, edit distance</td>
+</tr>
+<tr><td><code>backtracking.py</code></td>
+<td>10</td>
+<td>subsets, permutations, N-queens</td>
+</tr>
+<tr><td><code>amortized.py</code></td>
+<td>11</td>
+<td>doubling versus growing by one</td>
+</tr>
+<tr><td><code>test_algo.py</code></td>
+<td>all</td>
+<td>random inputs checked against <code>sorted</code>, <code>bisect</code> and brute force; Kruskal vs Prim on 20 random graphs</td>
+</tr>
+</tbody></table></div>
+<p>Mini project: a <strong>route planner</strong>. Read a city map from a text file (<code>from to minutes</code> per line), find the fastest route with Dijkstra (keep a <code>parent</code> map to print the path) and the fewest hops with BFS.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Big-O / Omega / Theta</strong>: upper / lower / tight bound on growth</li>
+<li><strong>Recurrence</strong>: running time written in terms of smaller inputs</li>
+<li><strong>Stable / in place</strong>: equal items keep their order / O(1) extra memory</li>
+<li><strong>Divide and conquer</strong>: split, solve the parts, combine</li>
+<li><strong>Loop invariant</strong>: a fact true before and after every pass</li>
+<li><strong>Two pointers / sliding window</strong>: two moving indices / an incrementally updated range</li>
+<li><strong>BFS / DFS / Dijkstra / topological sort / MST</strong>: level order / deep first / weighted shortest paths / dependency order / cheapest connecting tree</li>
+<li><strong>Greedy / DP / backtracking</strong>: best local choice / reuse overlapping subproblems / choose, explore, un-choose</li>
+<li><strong>Memoization / tabulation</strong>: top-down cache / bottom-up table</li>
+<li><strong>Amortized cost</strong>: guaranteed average over a sequence of operations</li>
+<li><strong>NP-complete</strong>: easy to check, no known fast way to solve</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Insertion sort is O(n²), yet libraries use it for small arrays. Why, and what are its best-case input and complexity?</li>
+<li>Why does Dijkstra&#39;s algorithm need non-negative edge weights? Sketch a three-vertex graph where a negative edge breaks it.</li>
+<li>Give the state, transition and base cases for edit distance in your own words.</li>
+<li>Explain why appending to a doubling array is O(1) amortized even though one append can cost O(n).</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Change <code>dijkstra</code> to also return a <code>parent</code> map, and write <code>path(parent, target)</code> that rebuilds the actual route.</li>
+<li>Write the space-saving version of LCS that keeps only two rows of the table, and confirm with <code>test_algo.py</code> that the length still matches.</li>
+<li>Time <code>quick_sort</code> on <code>list(range(3000))</code> with the pivot changed to the first element instead of the middle. Explain what you see, then fix it with a random pivot.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Introduction to Algorithms</strong> by Cormen, Leiserson, Rivest and Stein (&quot;CLRS&quot;): rigorous proofs for every algorithm here, the master theorem for recurrences, and NP-completeness.</li>
+<li><strong>Algorithm Design</strong> by Jon Kleinberg and Éva Tardos: how to design greedy, DP and network flow algorithms and prove them correct.</li>
+<li><strong>The Algorithm Design Manual</strong> by Steven Skiena: a practical catalogue that maps real problems to known algorithms.</li>
+<li><strong>Computers and Intractability</strong> by Michael Garey and David Johnson: the classic guide to NP-completeness and recognising hard problems.</li>
+<li><strong>&quot;A note on two problems in connexion with graphs&quot;</strong> by Edsger W. Dijkstra (1959): the three-page original paper on shortest paths and spanning trees.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="C3" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-C" href="../books/C2.html" rel="prev" data-book="C2"><small>← Previous on the CS core wing</small><strong>C2: Data structures, built from scratch</strong></a><a class="pn pn-next part-C" href="../books/C4.html" rel="next" data-book="C4"><small>Next → on the CS core wing</small><strong>C4: Computer architecture</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

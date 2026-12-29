@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C6: How compilers and interpreters work · Binary to LLMs</title>
+<meta name="description" content="How compilers and interpreters work. The pipeline every language implementation follows: lex, parse, analyse, then interpret or generate code; Lexing: turning characters into tokens; Grammars, precedence and associativity, and recursive-descent parsing; Abstract syntax trees (ASTs) and semantic…">
+<meta property="og:title" content="C6: How compilers and interpreters work · Binary to LLMs">
+<meta property="og:description" content="How compilers and interpreters work. The pipeline every language implementation follows: lex, parse, analyse, then interpret or generate code; Lexing: turning characters into tokens; Grammars, precedence and associativity, and recursive-descent parsing; Abstract syntax trees (ASTs) and semantic…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-C" data-book="C6" data-next="books/C7.html" data-prev="books/C5.html" data-up="floors/1953.html" data-down="floors/1951.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-the-pipeline">2. The pipeline</a></li><li class="toc-2"><a href="#3-lexing-characters-into-tokens">3. Lexing: characters into tokens</a></li><li class="toc-2"><a href="#4-grammars-precedence-and-associativity">4. Grammars, precedence and associativity</a></li><li class="toc-2"><a href="#5-recursive-descent-parsing">5. Recursive-descent parsing</a></li><li class="toc-2"><a href="#6-the-ast-and-semantic-analysis">6. The AST and semantic analysis</a></li><li class="toc-2"><a href="#7-tree-walking-interpreters">7. Tree-walking interpreters</a></li><li class="toc-2"><a href="#8-bytecode-and-virtual-machines">8. Bytecode and virtual machines</a></li><li class="toc-3"><a href="#how-cpython-runs-your-code">How CPython runs your code</a></li><li class="toc-2"><a href="#9-code-generation-and-optimization">9. Code generation and optimization</a></li><li class="toc-2"><a href="#10-llvm-one-back-end-for-many-languages">10. LLVM: one back end for many languages</a></li><li class="toc-2"><a href="#11-jit-compilers-compiling-while-running">11. JIT compilers: compiling while running</a></li><li class="toc-2"><a href="#12-how-ai-is-changing-it">12. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-C" data-book-page="C6">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1952.html">Floor 1952</a></li><li><span aria-current="page">C6: How compilers and interpreters work</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-C">C</span> CS core · CS core (the university syllabus, explained)</p>
+  <h1><span class="book-head-id">C6</span> How compilers and interpreters work</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who has used Python, C and maybe a bit of JavaScript and now wants to know what happens between typing code and the computer running it · <strong>Before this:</strong> <a href="../books/M7.html">Lesson 7</a> · <strong>Time to read:</strong> about 70 minutes, plus two hours to build your own language</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="C6" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/cs-core/C06-compilers-and-interpreters.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>The <strong>pipeline</strong> every language implementation follows: lex, parse, analyse, then interpret or generate code</li><li><strong>Lexing</strong>: turning characters into tokens</li><li><strong>Grammars</strong>, precedence and associativity, and <strong>recursive-descent parsing</strong></li><li><strong>Abstract syntax trees</strong> (ASTs) and <strong>semantic analysis</strong></li><li><strong>Tree-walking interpreters</strong></li><li><strong>Bytecode and virtual machines</strong>, including how CPython runs your code and how to read it with <code>dis</code></li><li><strong>Code generation</strong>, <strong>optimization passes</strong>, <strong>LLVM</strong> and <strong>JIT compilers</strong></li><li>Build along: a complete calculator language (lexer, parser, AST, interpreter, optimizer, bytecode compiler, stack VM) in about 500 lines of Python</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M7.html" data-book="M7" title="High-level languages, compilers and interpreters"><span class="chip-id">M7</span><span class="chip-title">High-level languages, compilers and interpreters</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1952.html"><span class="chip-id">1952</span><span class="chip-title">Floor 1952</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C06-compilers"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/cs-core/C06-compilers</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>In Lesson 7 you met the idea: a <strong>compiler</strong> translates the whole program ahead of time, an <strong>interpreter</strong> runs it as it reads it. This lesson opens the box.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1952 to 1956</td>
+<td>Grace Hopper&#39;s A-0 system; Noam Chomsky&#39;s hierarchy of grammars, later the theory behind parsing</td>
+</tr>
+<tr><td>1957</td>
+<td><strong>FORTRAN</strong> (John Backus&#39;s team at IBM): the first widely used optimizing compiler</td>
+</tr>
+<tr><td>1958 to 1960</td>
+<td><strong>Lisp</strong>: an early interpreter and the first garbage collector; <strong>ALGOL 60</strong> described with <strong>BNF</strong> grammar notation</td>
+</tr>
+<tr><td>1970s</td>
+<td>Pascal&#39;s <strong>p-code</strong> bytecode VM; <strong>Lex</strong> and <strong>Yacc</strong> at Bell Labs</td>
+</tr>
+<tr><td>1986 to 1987</td>
+<td>The &quot;Dragon Book&quot; (Aho, Sethi, Ullman); <strong>GCC</strong> (Richard Stallman)</td>
+</tr>
+<tr><td>1995 to 1999</td>
+<td><strong>Java</strong> and the JVM; the HotSpot <strong>JIT</strong> makes bytecode fast</td>
+</tr>
+<tr><td>2000 to 2003</td>
+<td><strong>LLVM</strong> started by Chris Lattner at the University of Illinois</td>
+</tr>
+<tr><td>2008</td>
+<td>Google&#39;s <strong>V8</strong> JIT-compiles JavaScript</td>
+</tr>
+<tr><td>2010s</td>
+<td>Swift, Rust and Julia built on LLVM; WebAssembly gives browsers a portable compile target</td>
+</tr>
+<tr><td>2020s</td>
+<td>ML compilers (XLA, TVM, Triton, <code>torch.compile</code>); CPython&#39;s specializing interpreter (3.11) and experimental JIT (3.13)</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-the-pipeline">2. The pipeline<a class="h-anchor" href="#2-the-pipeline" aria-label="Link to this section">#</a></h2>
+<p>Almost every language implementation, from a calculator to GCC, follows the same stages:</p>
+<div class="code-block"><pre><code class="hljs"> &quot;let x = 2 * (3 + 4)&quot;
+   |  [ LEXER ]   characters -&gt; tokens
+ LET NAME(x) EQUALS NUMBER(2) STAR LPAREN NUMBER(3) PLUS NUMBER(4) RPAREN
+   |  [ PARSER ]  tokens -&gt; abstract syntax tree
+ Let x ( BinOp * ( Num 2, BinOp + ( Num 3, Num 4 ) ) )
+   |  [ SEMANTIC ANALYSIS ]  are names defined? do types match?
+   +--&gt; [ INTERPRETER ]  walk the tree, compute values
+   +--&gt; [ OPTIMIZER + CODE GENERATOR ]  bytecode or machine code --&gt; [ VM or CPU ]</code></pre></div>
+<p>The first half (lexer, parser, analysis) is the <strong>front end</strong>: it understands the language. The second half is the <strong>back end</strong>: it produces something runnable. Between them sits an <strong>intermediate representation (IR)</strong>, here the AST. Keeping front and back ends separate is the most important design idea in compilers, and LLVM (section 10) takes it furthest.</p>
+<h2 id="3-lexing-characters-into-tokens">3. Lexing: characters into tokens<a class="h-anchor" href="#3-lexing-characters-into-tokens" aria-label="Link to this section">#</a></h2>
+<p>A <strong>lexer</strong> (scanner, tokenizer) groups characters into <strong>tokens</strong>, the words of the language, dropping spaces and comments. Each token records its kind, text and line number.</p>
+<div class="code-block"><pre><code class="hljs">let area = 3.14159 * r ^ 2   # circle
+LET  NAME(area)  EQUALS  NUMBER(3.14159)  STAR  NAME(r)  CARET  NUMBER(2)  NEWLINE</code></pre></div>
+<p>The core of our lexer (slightly simplified) is one loop that looks at the current character and decides what kind of token starts there:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(src):
+    ch = src[i]
+    <span class="hljs-keyword">if</span> ch <span class="hljs-keyword">in</span> <span class="hljs-string">&quot; \t\r&quot;</span>:                       <span class="hljs-comment"># skip spaces</span>
+        i += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">elif</span> ch.isdigit() <span class="hljs-keyword">or</span> ch == <span class="hljs-string">&quot;.&quot;</span>:         <span class="hljs-comment"># a number: eat all digits and dots</span>
+        start = i
+        <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(src) <span class="hljs-keyword">and</span> (src[i].isdigit() <span class="hljs-keyword">or</span> src[i] == <span class="hljs-string">&quot;.&quot;</span>):
+            i += <span class="hljs-number">1</span>
+        tokens.append(Token(<span class="hljs-string">&quot;NUMBER&quot;</span>, src[start:i], line))
+    <span class="hljs-keyword">elif</span> ch.isalpha() <span class="hljs-keyword">or</span> ch == <span class="hljs-string">&quot;_&quot;</span>:         <span class="hljs-comment"># a name, or a keyword like let</span>
+        start = i
+        <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(src) <span class="hljs-keyword">and</span> (src[i].isalnum() <span class="hljs-keyword">or</span> src[i] == <span class="hljs-string">&quot;_&quot;</span>):
+            i += <span class="hljs-number">1</span>
+        word = src[start:i]
+        tokens.append(Token(KEYWORDS.get(word, <span class="hljs-string">&quot;NAME&quot;</span>), word, line))
+    <span class="hljs-keyword">elif</span> ch <span class="hljs-keyword">in</span> SYMBOLS:                     <span class="hljs-comment"># + - * / ^ ( ) = ...</span>
+        tokens.append(Token(SYMBOLS[ch], ch, line))
+        i += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-keyword">raise</span> CalcError(<span class="hljs-string">f&quot;line <span class="hljs-subst">{line}</span>: unexpected character <span class="hljs-subst">{ch!r}</span>&quot;</span>)</code></pre></div>
+<p>Real lexers also handle string escapes, two-character tokens like <code>&gt;=</code>, and (in Python) indentation as INDENT and DEDENT tokens. Token patterns are <strong>regular languages</strong>, the simplest level of Chomsky&#39;s hierarchy, so tools like Lex build lexers from regular expressions.</p>
+<h2 id="4-grammars-precedence-and-associativity">4. Grammars, precedence and associativity<a class="h-anchor" href="#4-grammars-precedence-and-associativity" aria-label="Link to this section">#</a></h2>
+<p>Tokens are words; a <strong>grammar</strong> says which sequences of words form valid sentences. Grammars are written in <strong>BNF</strong>-like notation: each rule says what a name can be made of.</p>
+<div class="code-block"><pre><code class="hljs">program := stmt (NEWLINE stmt)*
+stmt    := &#39;let&#39; NAME &#39;=&#39; expr | &#39;print&#39; expr | expr
+expr    := term ((&#39;+&#39; | &#39;-&#39;) term)*
+term    := unary ((&#39;*&#39; | &#39;/&#39; | &#39;%&#39;) unary)*
+unary   := &#39;-&#39; unary | power
+power   := atom (&#39;^&#39; unary)?
+atom    := NUMBER | NAME | NAME &#39;(&#39; args &#39;)&#39; | &#39;(&#39; expr &#39;)&#39;</code></pre></div>
+<p><code>*</code> means &quot;zero or more&quot;, <code>?</code> &quot;optional&quot;, <code>|</code> &quot;or&quot;. This is a <strong>context-free grammar</strong>: unlike regular expressions it can describe nesting, like brackets inside brackets.</p>
+<p>The grammar&#39;s structure encodes the maths rules:</p>
+<ul>
+<li><strong>Precedence</strong>: <code>*</code> binds tighter than <code>+</code>, so <code>2 + 3 * 4</code> is 14, not 20. We get this by layering: an <code>expr</code> is made of <code>term</code>s, so multiplication is grouped first, deeper in the tree.</li>
+<li><strong>Left associativity</strong>: <code>10 - 4 - 3</code> must be <code>(10 - 4) - 3 = 3</code>, not <code>10 - (4 - 3) = 9</code>. The <code>( ... )*</code> loop builds the tree leftwards.</li>
+<li><strong>Right associativity</strong>: <code>2 ^ 3 ^ 2</code> is <code>2 ^ (3 ^ 2) = 512</code> in maths. The <code>power</code> rule calls back into itself (through <code>unary</code>) on the right side, which groups rightwards.</li>
+<li><strong>Unary minus vs power</strong>: <code>-2 ^ 2</code> is <code>-(2 ^ 2) = -4</code>, as in maths and Python, because <code>unary</code> sits above <code>power</code>.</li>
+</ul>
+<p>A grammar is <strong>ambiguous</strong> if one input has two possible trees. The naive rule <code>expr := expr &#39;+&#39; expr | expr &#39;*&#39; expr | NUMBER</code> is ambiguous for <code>2 + 3 * 4</code>; the layered version is not.</p>
+<h2 id="5-recursive-descent-parsing">5. Recursive-descent parsing<a class="h-anchor" href="#5-recursive-descent-parsing" aria-label="Link to this section">#</a></h2>
+<p>A <strong>parser</strong> turns tokens into a tree. The most popular hand-written technique is <strong>recursive descent</strong>: write one function per grammar rule, and have each function call the functions for the rules it contains. GCC&#39;s C and C++ front ends, Clang, V8 and CPython&#39;s own parser (since 3.9, a PEG parser generated from a grammar) all descend recursively in this way.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">expr</span>(<span class="hljs-params">self</span>):                               <span class="hljs-comment"># expr := term ((&#x27;+&#x27; | &#x27;-&#x27;) term)*</span>
+    node = <span class="hljs-variable language_">self</span>.term()
+    <span class="hljs-keyword">while</span> <span class="hljs-variable language_">self</span>.peek().kind <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;PLUS&quot;</span>, <span class="hljs-string">&quot;MINUS&quot;</span>):
+        op = <span class="hljs-variable language_">self</span>.advance()
+        node = BinOp(op.text, node, <span class="hljs-variable language_">self</span>.term(), op.line)   <span class="hljs-comment"># loop: left-associative</span>
+    <span class="hljs-keyword">return</span> node
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">term</span>(<span class="hljs-params">self</span>):                               <span class="hljs-comment"># term := unary ((&#x27;*&#x27; | &#x27;/&#x27; | &#x27;%&#x27;) unary)*</span>
+    node = <span class="hljs-variable language_">self</span>.unary()
+    <span class="hljs-keyword">while</span> <span class="hljs-variable language_">self</span>.peek().kind <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;STAR&quot;</span>, <span class="hljs-string">&quot;SLASH&quot;</span>, <span class="hljs-string">&quot;PERCENT&quot;</span>):
+        op = <span class="hljs-variable language_">self</span>.advance()
+        node = BinOp(op.text, node, <span class="hljs-variable language_">self</span>.unary(), op.line)
+    <span class="hljs-keyword">return</span> node
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">unary</span>(<span class="hljs-params">self</span>):                              <span class="hljs-comment"># unary := &#x27;-&#x27; unary | power</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.peek().kind == <span class="hljs-string">&quot;MINUS&quot;</span>:
+        <span class="hljs-variable language_">self</span>.advance()
+        <span class="hljs-keyword">return</span> UnaryOp(<span class="hljs-string">&quot;-&quot;</span>, <span class="hljs-variable language_">self</span>.unary())
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.power()
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">power</span>(<span class="hljs-params">self</span>):                              <span class="hljs-comment"># power := atom (&#x27;^&#x27; unary)?</span>
+    base = <span class="hljs-variable language_">self</span>.atom()
+    <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.peek().kind == <span class="hljs-string">&quot;CARET&quot;</span>:
+        op = <span class="hljs-variable language_">self</span>.advance()
+        <span class="hljs-keyword">return</span> BinOp(<span class="hljs-string">&quot;^&quot;</span>, base, <span class="hljs-variable language_">self</span>.unary(), op.line)      <span class="hljs-comment"># recursion: right-associative</span>
+    <span class="hljs-keyword">return</span> base
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">atom</span>(<span class="hljs-params">self</span>):                               <span class="hljs-comment"># NUMBER | NAME | NAME(args) | ( expr )</span>
+    tok = <span class="hljs-variable language_">self</span>.peek()
+    <span class="hljs-keyword">if</span> tok.kind == <span class="hljs-string">&quot;NUMBER&quot;</span>:
+        <span class="hljs-variable language_">self</span>.advance()
+        <span class="hljs-keyword">return</span> Num(<span class="hljs-built_in">float</span>(tok.text))
+    <span class="hljs-keyword">if</span> tok.kind == <span class="hljs-string">&quot;LPAREN&quot;</span>:
+        <span class="hljs-variable language_">self</span>.advance()
+        node = <span class="hljs-variable language_">self</span>.expr()                    <span class="hljs-comment"># recursion handles any nesting depth</span>
+        <span class="hljs-variable language_">self</span>.expect(<span class="hljs-string">&quot;RPAREN&quot;</span>)
+        <span class="hljs-keyword">return</span> node
+    ...                                       <span class="hljs-comment"># NAME and function calls: see the file</span></code></pre></div>
+<p>Trace <code>2 + 3 * 4</code>: <code>expr</code> calls <code>term</code>, which calls <code>unary</code>, <code>power</code>, <code>atom</code> and gets <code>Num 2</code>. Back in <code>term</code>, the next token is <code>+</code>, not <code>*</code>, so <code>term</code> returns <code>Num 2</code>. <code>expr</code> sees <code>+</code>, eats it, and calls <code>term</code> again. This <code>term</code> gets <code>Num 3</code>, sees <code>*</code>, eats it, gets <code>Num 4</code>, and returns <code>BinOp(*, 3, 4)</code>. <code>expr</code> builds <code>BinOp(+, 2, BinOp(*, 3, 4))</code>. Precedence fell out of which function called which.</p>
+<p><strong>Error messages</strong> come from <code>expect</code>: when the token is not what the grammar allows, report it with its line number.</p>
+<div class="code-block"><pre><code class="hljs">$ python3 calc.py -e &quot;(1 + 2&quot;
+error: line 1: expected RPAREN, got &#39;EOF&#39;</code></pre></div>
+<p>Other families: <strong>LR parsers</strong>, generated by tools like Yacc and Bison, work bottom-up and handle more grammars but are hard to write by hand; <strong>Pratt parsing</strong> handles precedence with a table of binding powers.</p>
+<h2 id="6-the-ast-and-semantic-analysis">6. The AST and semantic analysis<a class="h-anchor" href="#6-the-ast-and-semantic-analysis" aria-label="Link to this section">#</a></h2>
+<p>The parser&#39;s output is an <strong>abstract syntax tree</strong>: &quot;abstract&quot; because parentheses, semicolons and spaces vanish (their effect is in the tree&#39;s shape). Our nodes are small dataclasses:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-meta">@dataclass</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">BinOp</span>:
+    op: <span class="hljs-built_in">str</span>          <span class="hljs-comment"># + - * / % ^</span>
+    left: <span class="hljs-built_in">object</span>
+    right: <span class="hljs-built_in">object</span>
+    line: <span class="hljs-built_in">int</span> = <span class="hljs-number">0</span></code></pre></div>
+<p>Python shows its own: <code>ast.dump(ast.parse(&quot;x = 2 + 3 * y&quot;))</code> prints <code>Assign(... value=BinOp(left=Constant(value=2), op=Add(), right=BinOp(left=Constant(value=3), op=Mult(), right=Name(id=&#39;y&#39;))))</code>, the same shape as ours (some fields trimmed here). Linters, formatters and editor refactoring all work on ASTs.</p>
+<p><strong>Semantic analysis</strong> checks what the grammar cannot: is every variable defined? Does <code>&quot;hello&quot; * 2.5</code> make sense? Right number of arguments? Statically typed languages (C, Java, Rust) do <strong>type checking</strong> here with a <strong>symbol table</strong> mapping names to types and scopes. Our calculator, like Python, finds such errors at run time.</p>
+<h2 id="7-tree-walking-interpreters">7. Tree-walking interpreters<a class="h-anchor" href="#7-tree-walking-interpreters" aria-label="Link to this section">#</a></h2>
+<p>The simplest way to run an AST: walk it recursively and compute.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">evaluate</span>(<span class="hljs-params">node, env</span>):
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(node, Num):
+        <span class="hljs-keyword">return</span> node.value
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(node, Var):
+        <span class="hljs-keyword">if</span> node.name <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> env:
+            <span class="hljs-keyword">raise</span> CalcError(<span class="hljs-string">f&quot;line <span class="hljs-subst">{node.line}</span>: undefined variable <span class="hljs-subst">{node.name!r}</span>&quot;</span>)
+        <span class="hljs-keyword">return</span> env[node.name]
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(node, UnaryOp):
+        <span class="hljs-keyword">return</span> -evaluate(node.operand, env)
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(node, BinOp):               <span class="hljs-comment"># children first, then combine</span>
+        <span class="hljs-keyword">return</span> binop(node.op, evaluate(node.left, env), evaluate(node.right, env), node.line)
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(node, Call):
+        <span class="hljs-keyword">return</span> call(node.func, [evaluate(a, env) <span class="hljs-keyword">for</span> a <span class="hljs-keyword">in</span> node.args], node.line)</code></pre></div>
+<p><code>env</code> is the <strong>environment</strong>, a dictionary from variable names to values. That is all an interpreter is. Early Ruby (before 1.9) and many teaching languages work like this.</p>
+<p>The catch is speed. Every step chases pointers between tree nodes scattered in memory (CS Core 4&#39;s cache lesson applies), checks node types, and makes recursive calls. A flat list of simple instructions is faster to run, and that leads to bytecode.</p>
+<h2 id="8-bytecode-and-virtual-machines">8. Bytecode and virtual machines<a class="h-anchor" href="#8-bytecode-and-virtual-machines" aria-label="Link to this section">#</a></h2>
+<p><strong>Bytecode</strong> is a compact, flat list of instructions for an imaginary computer, a <strong>virtual machine (VM)</strong>. Most VMs, including CPython&#39;s and the JVM&#39;s, are <strong>stack machines</strong>: instructions take their inputs from a stack and push their results back.</p>
+<p>To compile an expression for a stack machine, walk the tree in <strong>post-order</strong> (children first, then the operator). For <code>2 + 3 * 4</code> that gives <code>2 3 4 * +</code>, which is <strong>reverse Polish notation</strong>.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">compile_expr</span>(<span class="hljs-params">node, code</span>):
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(node, Num):
+        code.emit(<span class="hljs-string">&quot;PUSH_CONST&quot;</span>, code.const(node.value))
+    <span class="hljs-keyword">elif</span> <span class="hljs-built_in">isinstance</span>(node, Var):
+        code.emit(<span class="hljs-string">&quot;LOAD&quot;</span>, code.name(node.name), node.line)
+    <span class="hljs-keyword">elif</span> <span class="hljs-built_in">isinstance</span>(node, UnaryOp):
+        compile_expr(node.operand, code)
+        code.emit(<span class="hljs-string">&quot;NEG&quot;</span>)
+    <span class="hljs-keyword">elif</span> <span class="hljs-built_in">isinstance</span>(node, BinOp):
+        compile_expr(node.left, code)          <span class="hljs-comment"># post-order: left, right, then operator</span>
+        compile_expr(node.right, code)
+        code.emit(OPS[node.op], <span class="hljs-literal">None</span>, node.line)</code></pre></div>
+<p>The VM is a loop that looks a lot like the CPU&#39;s fetch-decode-execute cycle from Lesson 2:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+    op, arg, line = code.instructions[pc]      <span class="hljs-comment"># fetch</span>
+    pc += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">if</span> op == <span class="hljs-string">&quot;PUSH_CONST&quot;</span>:                     <span class="hljs-comment"># decode and execute</span>
+        stack.append(code.constants[arg])
+    <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;STORE&quot;</span>:
+        env[code.names[arg]] = stack.pop()
+    <span class="hljs-keyword">elif</span> op <span class="hljs-keyword">in</span> BIN:                            <span class="hljs-comment"># ADD SUB MUL DIV MOD POW</span>
+        b, a = stack.pop(), stack.pop()        <span class="hljs-comment"># the right operand is on top</span>
+        stack.append(binop(BIN[op], a, b, line))
+    <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;HALT&quot;</span>:
+        <span class="hljs-keyword">return</span> result
+    ...                                        <span class="hljs-comment"># LOAD, NEG, CALL, PRINT, RESULT: see the file</span></code></pre></div>
+<p>Run <code>python3 calc.py -e &quot;let x = 2; x * (3 + 4)&quot; --show --trace</code> and you see every stage:</p>
+<div class="code-block"><pre><code class="hljs">== bytecode ==
+   0  PUSH_CONST 0   (2)
+   1  STORE      0   (x)
+   2  LOAD       0   (x)
+   3  PUSH_CONST 1   (3)
+   4  PUSH_CONST 2   (4)
+   5  ADD
+   6  MUL
+   7  RESULT
+   8  HALT
+== output ==
+    0  PUSH_CONST  stack before: []
+    1  STORE       stack before: [&#39;2&#39;]
+    2  LOAD        stack before: []
+    3  PUSH_CONST  stack before: [&#39;2&#39;]
+    4  PUSH_CONST  stack before: [&#39;2&#39;, &#39;3&#39;]
+    5  ADD         stack before: [&#39;2&#39;, &#39;3&#39;, &#39;4&#39;]
+    6  MUL         stack before: [&#39;2&#39;, &#39;7&#39;]
+    7  RESULT      stack before: [&#39;14&#39;]
+    8  HALT        stack before: []
+14</code></pre></div>
+<p>Bytecode is <strong>compact</strong> (cache-friendly), <strong>fast to dispatch</strong> (no tree pointers or per-node type checks), <strong>portable</strong> (a <code>.class</code> or <code>.pyc</code> runs wherever the VM runs) and <strong>saveable</strong>, so parsing happens once. Some VMs (Lua, Android&#39;s Dalvik) are <strong>register machines</strong> instead, with instructions like <code>ADD r1, r2, r3</code>: fewer instructions, each bigger.</p>
+<h3 id="how-cpython-runs-your-code">How CPython runs your code<a class="h-anchor" href="#how-cpython-runs-your-code" aria-label="Link to this section">#</a></h3>
+<p>When you run <code>python3 app.py</code>:</p>
+<ol>
+<li>CPython&#39;s tokenizer and PEG parser build an AST (the same one <code>ast.parse</code> shows).</li>
+<li>The compiler turns it into a <strong>code object</strong> holding bytecode, constants and names.</li>
+<li>Imported modules have their bytecode cached as <code>.pyc</code> files in <code>__pycache__</code>, so the next import skips steps 1 and 2.</li>
+<li>The <strong>evaluation loop</strong>, a large function written in C, runs the bytecode on a stack, exactly like our VM but with a few hundred opcodes.</li>
+</ol>
+<p>Since Python 3.11 the loop is <strong>specializing</strong>: after <code>BINARY_OP</code> has run a few times, CPython rewrites it in place into a faster version for the types it saw (say, two ints) and falls back if they change.</p>
+<p>The <code>dis</code> module shows the bytecode. Output of <code>dis_demo.py</code> on Python 3.13:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">area</span>(<span class="hljs-params">r</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-number">3.14159</span> * r ** <span class="hljs-number">2</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">seconds</span>():
+    <span class="hljs-keyword">return</span> <span class="hljs-number">60</span> * <span class="hljs-number">60</span> * <span class="hljs-number">24</span></code></pre></div>
+<div class="code-block"><pre><code class="hljs">== area(r) ==
+ 10           RESUME                   0
+ 11           LOAD_CONST               1 (3.14159)
+              LOAD_FAST                0 (r)
+              LOAD_CONST               2 (2)
+              BINARY_OP                8 (**)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+== seconds() ==
+ 13           RESUME                   0
+ 14           RETURN_CONST             1 (86400)</code></pre></div>
+<p><code>area</code> is the same post-order stack code our compiler makes: constant, variable, constant, power, multiply. <code>seconds</code> has no multiplication at all: CPython computed <code>86400</code> at compile time, the optimization in the next section. (Opcode names vary between Python versions.)</p>
+<h2 id="9-code-generation-and-optimization">9. Code generation and optimization<a class="h-anchor" href="#9-code-generation-and-optimization" aria-label="Link to this section">#</a></h2>
+<p>A compiler targeting real hardware has more work in its back end:</p>
+<ul>
+<li><strong>Instruction selection</strong>: choose machine instructions for each IR operation (on x86, <code>x * 8</code> can become a shift, <code>x &lt;&lt; 3</code>).</li>
+<li><strong>Register allocation</strong>: fit thousands of variables into 16 or 31 registers, <strong>spilling</strong> the rest to the stack; a classic method is <strong>graph colouring</strong> (variables alive at the same time can&#39;t share a colour, that is, a register).</li>
+<li><strong>Instruction scheduling</strong>: reorder instructions to avoid pipeline stalls (CS Core 4, section 3).</li>
+</ul>
+<p>Before that, the <strong>optimizer</strong> runs a series of <strong>passes</strong>, each a transformation that keeps the program&#39;s meaning but makes it faster or smaller:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Pass</th>
+<th>Before</th>
+<th>After</th>
+</tr></thead>
+<tbody><tr><td><strong>Constant folding</strong></td>
+<td><code>x = 60 * 60 * 24</code></td>
+<td><code>x = 86400</code></td>
+</tr>
+<tr><td><strong>Constant propagation</strong></td>
+<td><code>n = 10; y = n * 2</code></td>
+<td><code>y = 20</code></td>
+</tr>
+<tr><td><strong>Dead code elimination</strong></td>
+<td><code>if False: ...</code>, or a result never used</td>
+<td>removed</td>
+</tr>
+<tr><td><strong>Inlining</strong></td>
+<td>call to a tiny function</td>
+<td>the function&#39;s body pasted in, with no call overhead</td>
+</tr>
+<tr><td><strong>Loop-invariant code motion</strong></td>
+<td><code>for i in ...: y = k * 2; ...</code></td>
+<td>compute <code>k * 2</code> once, before the loop</td>
+</tr>
+<tr><td><strong>Vectorization</strong></td>
+<td>a loop over arrays</td>
+<td>SIMD instructions (CS Core 4, section 9)</td>
+</tr>
+</tbody></table></div>
+<p>Our calculator has the first one. <code>calc_optimize.py</code> folds any sub-tree made only of numbers:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">fold</span>(<span class="hljs-params">node</span>):
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(node, BinOp):
+        left, right = fold(node.left), fold(node.right)
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(left, Num) <span class="hljs-keyword">and</span> <span class="hljs-built_in">isinstance</span>(right, Num):
+            <span class="hljs-keyword">try</span>:
+                <span class="hljs-keyword">return</span> Num(binop(node.op, left.value, right.value, node.line))
+            <span class="hljs-keyword">except</span> CalcError:
+                <span class="hljs-keyword">pass</span>                       <span class="hljs-comment"># leave 1/0 alone so it still fails at run time</span>
+        <span class="hljs-keyword">return</span> BinOp(node.op, left, right, node.line)
+    ...</code></pre></div>
+<div class="code-block"><pre><code class="hljs">$ python3 calc.py -e &quot;60*60*24 + x&quot; --show -O
+== AST ==
+Expr
+  BinOp +
+    Num 86400
+    Var x</code></pre></div>
+<p>Notice the <code>try</code>: an optimizer must never change behaviour. Folding <code>1/0</code> at compile time would turn a run-time error into a compile-time crash. Much of the difficulty of real optimizers is proving that a transformation is safe, especially in C, where <strong>undefined behaviour</strong> (Lesson 5) gives the compiler permission to assume certain things never happen.</p>
+<p>Real compilers optimize an IR in <strong>SSA form</strong> (static single assignment: every variable assigned exactly once, <code>x1 = ...; x2 = x1 + 1</code>), which makes data flow explicit. GCC and Clang&#39;s <code>-O0</code> to <code>-O3</code> choose how many passes run.</p>
+<h2 id="10-llvm-one-back-end-for-many-languages">10. LLVM: one back end for many languages<a class="h-anchor" href="#10-llvm-one-back-end-for-many-languages" aria-label="Link to this section">#</a></h2>
+<p>Writing an optimizer and code generator for every CPU is enormous work. <strong>LLVM</strong> splits the problem:</p>
+<div class="code-block"><pre><code class="hljs">  C / C++ (Clang) ---\                         /---&gt; x86-64
+  Rust -------------- &gt;  LLVM IR  --[passes]-- ----&gt; ARM64
+  Swift ------------ /   (SSA form)            \---&gt; RISC-V, WebAssembly, GPUs ...
+  Julia, Zig ... ---/</code></pre></div>
+<p>A language only needs a front end that emits <strong>LLVM IR</strong>, a typed, SSA-form assembly-like language. It then gets dozens of mature optimization passes and every supported CPU for free. You can see it yourself: <code>clang -O2 -S -emit-llvm hello.c</code> writes <code>hello.ll</code>, and an add looks like <code>%3 = add nsw i32 %1, %2</code>. That is why Rust and Swift produced fast code so quickly.</p>
+<h2 id="11-jit-compilers-compiling-while-running">11. JIT compilers: compiling while running<a class="h-anchor" href="#11-jit-compilers-compiling-while-running" aria-label="Link to this section">#</a></h2>
+<p>A <strong>JIT (just-in-time) compiler</strong> starts by interpreting, <strong>profiles</strong> which code is hot, and compiles the hot parts to machine code while the program runs. Compiling late, it knows things an ahead-of-time compiler cannot (&quot;only ever called with integers&quot;, &quot;this branch is never taken&quot;), generates fast code assuming them behind a cheap <strong>guard</strong>, and <strong>deoptimizes</strong> back to the interpreter if a guard fails.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>System</th>
+<th>Language</th>
+<th>Notes</th>
+</tr></thead>
+<tbody><tr><td>HotSpot</td>
+<td>Java and other JVM languages</td>
+<td>interprets, then compiles hot methods with increasingly aggressive tiers</td>
+</tr>
+<tr><td>V8</td>
+<td>JavaScript (Chrome, Node.js)</td>
+<td>several tiers, from a bytecode interpreter up to an optimizing compiler</td>
+</tr>
+<tr><td>PyPy</td>
+<td>Python</td>
+<td>a <strong>tracing JIT</strong>: records the actual path taken through a hot loop and compiles that trace</td>
+</tr>
+<tr><td>CPython 3.13 and later</td>
+<td>Python</td>
+<td>an experimental JIT, off by default, built on the specializing interpreter</td>
+</tr>
+<tr><td><code>torch.compile</code>, XLA, Triton</td>
+<td>neural networks</td>
+<td>trace a model&#39;s operations and compile fused GPU kernels</td>
+</tr>
+</tbody></table></div>
+<p>The last row matters for an AI engineer: <code>torch.compile(model)</code> captures the graph of tensor operations and <strong>fuses</strong> several into one GPU kernel, so intermediate results never round-trip through slow GPU memory. Same pipeline as this lesson, with tensors instead of numbers.</p>
+<h2 id="12-how-ai-is-changing-it">12. How AI is changing it<a class="h-anchor" href="#12-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>LLMs as front ends.</strong> An assistant turns English into code that a compiler then checks; type checkers catch many model mistakes before they run.</li>
+<li><strong>ML inside compilers.</strong> Machine learning now makes some decisions that were hand-tuned heuristics, such as when to inline; LLVM has infrastructure for such learned policies.</li>
+<li><strong>Compilers for AI.</strong> The fastest-growing compiler work is ML compilers: MLIR (a framework for multi-level IRs, from tensor operations down to hardware), XLA, TVM, Triton and every AI chip vendor&#39;s toolchain.</li>
+<li><strong>Translation.</strong> LLMs are being tried for large migrations, such as C to memory-safe Rust or COBOL to Java, with tests and compilers checking the results.</li>
+<li><strong>Understanding still matters.</strong> When generated code is slow or fails cryptically, knowing what parsers, type checkers and optimizers do lets you debug instead of re-prompting blindly.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All code is in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C06-compilers" class="ext code-link" rel="noopener">code/cs-core/C06-compilers/</a>. Pure Python, nothing to install. Read the files in pipeline order: <code>calc_lexer.py</code>, <code>calc_ast.py</code>, <code>calc_parser.py</code>, <code>calc_interp.py</code>, <code>calc_optimize.py</code>, <code>calc_compiler.py</code>, <code>calc_vm.py</code>, then the driver <code>calc.py</code>.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> code/cs-core/C06-compilers
+python3 calc.py example.calc              <span class="hljs-comment"># tree-walking interpreter</span>
+python3 calc.py example.calc --vm -O      <span class="hljs-comment"># optimize, compile, run on the VM</span>
+python3 calc.py -e <span class="hljs-string">&quot;2 + 3 * 4&quot;</span> --show --trace
+python3 calc.py                           <span class="hljs-comment"># REPL</span>
+python3 test_calc.py                      <span class="hljs-comment"># the test suite</span>
+python3 dis_demo.py                       <span class="hljs-comment"># compare with CPython&#x27;s bytecode</span></code></pre></div>
+<p><code>example.calc</code> computes a circle&#39;s area from <code>let r = 7</code>, folds <code>60 * 60 * 24</code>, and checks <code>-2 ^ 2</code>, <code>2 ^ 3 ^ 2</code>, <code>sqrt(16) + abs(-3) * max(2, 5)</code>, <code>17 % 5</code> and <code>(1 + 2) * (3 + 4)</code>. Output, identical in every mode: <code>153.93791</code>, <code>86400</code>, <code>-4</code>, <code>512</code>, <code>19</code>, <code>2</code>, <code>21</code>.</p>
+<p>The test suite is the habit to copy. Besides fixed cases, errors and folding, it generates 500 random nested expressions and checks that the tree interpreter, the VM, the optimized VM <em>and</em> Python&#39;s <code>eval</code> agree. Testing two implementations against each other (<strong>differential testing</strong>) catches bugs neither finds alone.</p>
+<div class="code-block"><pre><code class="hljs">12 fixed cases pass (tree interpreter == VM == optimized VM)
+500 random expressions agree with Python&#39;s own eval
+8 error cases give the right message
+constant folding: 60 * 60 * 24 compiles to a single PUSH_CONST 86400
+ALL TESTS PASS</code></pre></div>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Front end / back end / IR / lexer / token / keyword</strong></li>
+<li><strong>Grammar / BNF / context-free / regular language / precedence / associativity / ambiguity</strong></li>
+<li><strong>Recursive descent / LR parser / Pratt parser / AST / semantic analysis / symbol table</strong></li>
+<li><strong>Tree-walking interpreter / environment / bytecode / stack machine / register machine / post-order</strong></li>
+<li><strong>Code object / <code>.pyc</code> / evaluation loop / <code>dis</code> / specializing interpreter</strong></li>
+<li><strong>Instruction selection / register allocation / spilling / optimization pass / constant folding / inlining / SSA</strong></li>
+<li><strong>LLVM / LLVM IR / JIT / guard / deoptimization / tracing JIT / kernel fusion / differential testing</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Draw the AST for <code>1 - 2 - 3 * 4</code> using our grammar. What value does it give, and which grammar rule makes the subtraction left-associative?</li>
+<li>Write the stack-machine bytecode our compiler produces for <code>-(a + 2) * b</code>, and trace the stack through each instruction with <code>a = 3, b = 4</code>.</li>
+<li>Why does a tree-walking interpreter tend to run slower than a bytecode VM for the same language, even when both are written in Python?</li>
+<li>What can a JIT compiler know that an ahead-of-time compiler cannot, and what does it do when that assumption turns out to be wrong?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Add comparisons and <code>if</code>.</strong> Add <code>&lt;</code>, <code>&gt;</code> and <code>==</code> (lower precedence than <code>+</code>) and an expression <code>if c then a else b</code>. In the VM you will need two new instructions, <code>JUMP</code> and <code>JUMP_IF_FALSE</code>, and the compiler must <strong>back-patch</strong> the jump targets once it knows where the <code>else</code> part starts.</li>
+<li><strong>Add user functions.</strong> Support <code>def sq(x) = x * x</code> then <code>sq(5)</code>. Decide how arguments are passed (a new environment per call in the interpreter, a <code>CALL_USER</code> and <code>RETURN</code> in the VM) and add tests that recursion like a factorial works.</li>
+<li><strong>Measure the speed-up.</strong> Write a calc program that runs a long computation (after task 1, a loop; before it, a very long expression) and time the tree interpreter against the VM with <code>time.perf_counter</code>. Then profile both with <code>python3 -m cProfile calc.py ...</code> and find where each spends its time.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Crafting Interpreters</strong> by Robert Nystrom: builds a full language twice, as a tree-walking interpreter in Java and a fast bytecode VM in C, in the same spirit as this lesson but complete with closures, classes and garbage collection. The author publishes the whole book free online.</li>
+<li><strong>Compilers: Principles, Techniques, and Tools</strong> (the &quot;Dragon Book&quot;) by Alfred Aho, Monica Lam, Ravi Sethi and Jeffrey Ullman: the classic theory of lexing, LR parsing, data-flow analysis and optimization.</li>
+<li><strong>Engineering a Compiler</strong> by Keith Cooper and Linda Torczon: a modern, practical treatment of IRs, SSA, optimization and register allocation.</li>
+<li><strong>&quot;LLVM: A Compilation Framework for Lifelong Program Analysis and Transformation&quot;</strong> by Chris Lattner and Vikram Adve (2004): the paper that introduced LLVM&#39;s design.</li>
+<li><strong>Types and Programming Languages</strong> by Benjamin Pierce: the standard text on type systems, for when semantic analysis becomes its own field.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="C6" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-C" href="../books/C5.html" rel="prev" data-book="C5"><small>← Previous on the CS core wing</small><strong>C5: Computer networks</strong></a><a class="pn pn-next part-C" href="../books/C7.html" rel="next" data-book="C7"><small>Next → on the CS core wing</small><strong>C7: Theory of computation</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

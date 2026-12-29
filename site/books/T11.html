@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T11: Operating systems and kernel engineering · Binary to LLMs</title>
+<meta name="description" content="Operating systems and kernel engineering. C programs that make system calls directly, start processes with fork and exec, and show virtual memory and inodes in action; A race condition you can see with your own eyes, and two correct fixes; A &quot;hello world&quot; Linux kernel module with its Makefile; A…">
+<meta property="og:title" content="T11: Operating systems and kernel engineering · Binary to LLMs">
+<meta property="og:description" content="Operating systems and kernel engineering. C programs that make system calls directly, start processes with fork and exec, and show virtual memory and inodes in action; A race condition you can see with your own eyes, and two correct fixes; A &quot;hello world&quot; Linux kernel module with its Makefile; A…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-T" data-book="T11" data-next="books/T12.html" data-prev="books/T10.html" data-up="floors/1970.html" data-down="floors/1968.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-how-ai-is-changing-it">2. How AI is changing it</a></li><li class="toc-2"><a href="#3-kernel-space-and-user-space">3. Kernel space and user space</a></li><li class="toc-2"><a href="#4-system-calls-the-only-door">4. System calls: the only door</a></li><li class="toc-2"><a href="#5-processes-and-threads">5. Processes and threads</a></li><li class="toc-2"><a href="#6-scheduling">6. Scheduling</a></li><li class="toc-2"><a href="#7-virtual-memory-and-paging">7. Virtual memory and paging</a></li><li class="toc-2"><a href="#8-interrupts">8. Interrupts</a></li><li class="toc-2"><a href="#9-file-systems-and-inodes">9. File systems and inodes</a></li><li class="toc-2"><a href="#10-device-drivers">10. Device drivers</a></li><li class="toc-2"><a href="#11-synchronization">11. Synchronization</a></li><li class="toc-2"><a href="#12-monolithic-kernels-microkernels-and-the-linux-source">12. Monolithic kernels, microkernels and the Linux source</a></li><li class="toc-2"><a href="#13-ebpf-safe-programs-inside-the-kernel">13. eBPF: safe programs inside the kernel</a></li><li class="toc-2"><a href="#14-roadmap">14. Roadmap</a></li><li class="toc-2"><a href="#15-build-along-a-hello-world-kernel-module">15. Build along: a hello world kernel module</a></li><li class="toc-2"><a href="#16-build-along-a-tiny-bootable-os">16. Build along: a tiny bootable OS</a></li><li class="toc-2"><a href="#17-jobs-and-next-steps">17. Jobs and next steps</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-T" data-book-page="T11">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1969.html">Floor 1969</a></li><li><span aria-current="page">T11: Operating systems and kernel engineering</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-T">T</span> Build-along tracks · Build-along tracks by field</p>
+  <h1><span class="book-head-id">T11</span> Operating systems and kernel engineering</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who wants to know what really happens below <code>print()</code>, and anyone aiming for kernel, systems, embedded Linux or performance roles · <strong>Before this:</strong> <a href="../books/M3.html">Lesson 3: Machine code and assembly</a>, <a href="../books/M4.html">Lesson 4: Hands-on assembly</a>, <a href="../books/M5.html">Lesson 5: C from scratch</a>, <a href="../books/M8.html">Lesson 8: Operating systems</a> · <strong>Time:</strong> about 60 minutes to read, 10 to 14 weeks for the roadmap</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="T11" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/tracks/T11-operating-systems-and-kernel-engineering.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll be able to build</h2><ul><li>C programs that make system calls directly, start processes with <code>fork</code> and <code>exec</code>, and show virtual memory and inodes in action</li><li>A race condition you can see with your own eyes, and two correct fixes</li><li>A &quot;hello world&quot; Linux kernel module with its Makefile</li><li>A 512-byte boot sector that switches an x86 PC into 32-bit protected mode and writes straight to the screen</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M3.html" data-book="M3" title="Talking to the machine (machine code and assembly)"><span class="chip-id">M3</span><span class="chip-title">Talking to the machine (machine code and assembly)</span></a><a class="chip part-M" href="../books/M4.html" data-book="M4" title="Hands-on assembly: your first x86-64 programs"><span class="chip-id">M4</span><span class="chip-title">Hands-on assembly: your first x86-64 programs</span></a><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a><a class="chip part-M" href="../books/M8.html" data-book="M8" title="Operating systems, the manager in the middle"><span class="chip-id">M8</span><span class="chip-title">Operating systems, the manager in the middle</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1969.html"><span class="chip-id">1969</span><span class="chip-title">Floor 1969</span></a><a class="chip chip-floor" href="../floors/1991.html"><span class="chip-id">1991</span><span class="chip-title">Floor 1991</span></a><a class="chip chip-floor" href="../floors/2022.html"><span class="chip-id">2022</span><span class="chip-title">Floor 2022</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/tracks/T11-kernel"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/tracks/T11-kernel</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+<th>Why it matters</th>
+</tr></thead>
+<tbody><tr><td>1950s</td>
+<td><strong>Batch systems</strong></td>
+<td>Jobs on punched cards ran one after another under a small &quot;monitor&quot; program. No interaction</td>
+</tr>
+<tr><td>1961 to 1964</td>
+<td><strong>Time-sharing</strong> (CTSS at MIT)</td>
+<td>The CPU switches between users so fast that each feels they own the machine. The birth of the scheduler</td>
+</tr>
+<tr><td>1964 to 1969</td>
+<td><strong>Multics</strong> (MIT, Bell Labs, GE)</td>
+<td>Ambitious: folders, protection rings, dynamic linking. Bell Labs left in 1969</td>
+</tr>
+<tr><td>1969</td>
+<td><strong>Unix</strong> at Bell Labs</td>
+<td>Ken Thompson and Dennis Ritchie wanted a small, simple Multics. Rewritten in C in 1973 (<a href="../books/M5.html">Lesson 5</a>), so it could move to new machines</td>
+</tr>
+<tr><td>1977 onward</td>
+<td><strong>BSD</strong> (Berkeley)</td>
+<td>Berkeley&#39;s Unix added virtual memory and, in 1983, the TCP/IP sockets API that the whole internet still uses. FreeBSD, OpenBSD and NetBSD descend from it</td>
+</tr>
+<tr><td>1987</td>
+<td><strong>Minix</strong></td>
+<td>Andrew Tanenbaum&#39;s small teaching Unix, built as a microkernel, with its full source in his textbook</td>
+</tr>
+<tr><td>1991</td>
+<td><strong>Linux</strong></td>
+<td>Linus Torvalds, a Helsinki student, posted a hobby kernel inspired by Minix. Under the GPL it grew through volunteers, then companies</td>
+</tr>
+<tr><td>1993</td>
+<td><strong>Windows NT</strong></td>
+<td>Led by Dave Cutler, who earlier built DEC&#39;s VMS. A hybrid kernel, and the base of every Windows since XP</td>
+</tr>
+<tr><td>2001</td>
+<td><strong>Mac OS X</strong> with the <strong>XNU</strong> kernel</td>
+<td>XNU mixes the Mach microkernel with large parts of BSD. Today it runs macOS and iOS</td>
+</tr>
+<tr><td>2008</td>
+<td><strong>Android</strong></td>
+<td>A Linux kernel under a Java (later Kotlin) world. It made Linux the most used kernel on Earth</td>
+</tr>
+<tr><td>2022</td>
+<td><strong>Rust in Linux 6.1</strong></td>
+<td>The first new language accepted into the kernel besides C and assembly</td>
+</tr>
+</tbody></table></div>
+<p>The common thread: hardware got cheaper and more parallel, and the OS had to share it fairly and safely among ever more programs.</p>
+<h2 id="2-how-ai-is-changing-it">2. How AI is changing it<a class="h-anchor" href="#2-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>AI workloads drive kernel work.</strong> GPU and accelerator drivers, huge memory allocations, fast networking between machines and scheduling of training jobs all need kernel support. Linux 6.12 added <strong>sched_ext</strong>, which lets people write CPU schedulers as eBPF programs (section 13) and experiment safely.</li>
+<li><strong>AI assistants help you read</strong> a source tree of tens of millions of lines, as long as you check each answer against the code.</li>
+<li><strong>The bar for patches does not drop.</strong> Every patch carries a <code>Signed-off-by:</code> line where you certify you have the right to submit it, and maintainers expect you to understand every line. A plausible-looking but wrong patch wastes a maintainer&#39;s time and damages your name on a public mailing list.</li>
+<li><strong>Using AI tools well:</strong> give the exact kernel version (<code>uname -r</code>), since internal APIs change between releases; paste the full <code>dmesg</code> crash trace, not a summary; and only ever load AI-written kernel code in a VM after reading every line.</li>
+<li><strong>Kernel bugs are security bugs.</strong> Automated fuzzers find kernel bugs by the thousand; humans still have to understand and fix them.</li>
+</ul>
+<h2 id="3-kernel-space-and-user-space">3. Kernel space and user space<a class="h-anchor" href="#3-kernel-space-and-user-space" aria-label="Link to this section">#</a></h2>
+<p>The CPU has privilege levels. On x86 they are called <strong>rings</strong>: the kernel runs in <strong>ring 0</strong> and can do anything (touch any memory, talk to devices, turn interrupts off). Your programs run in <strong>ring 3</strong>, where those instructions cause a fault. ARM chips have similar levels called exception levels.</p>
+<div class="code-block"><pre><code class="hljs">+---------------------------------------------+
+| user space (ring 3): python, chrome, bash   |  each in its own address space
++------------------ system call --------------+
+| kernel space (ring 0): scheduler, memory,   |  one shared kernel
+| file systems, network stack, drivers        |
++---------------------------------------------+
+| hardware: CPU, RAM, disk, network card      |
++---------------------------------------------+</code></pre></div>
+<p>Why bother? A bug in your program should kill only your program, and one user should not read another&#39;s files. The wall between the two spaces makes that true.</p>
+<h2 id="4-system-calls-the-only-door">4. System calls: the only door<a class="h-anchor" href="#4-system-calls-the-only-door" aria-label="Link to this section">#</a></h2>
+<p>A <strong>system call</strong> is a request from user space to the kernel: &quot;open this file&quot;, &quot;give me memory&quot;, &quot;start a process&quot;. On x86-64 Linux, the program puts a number in register <code>rax</code> (1 means <code>write</code>, 39 means <code>getpid</code>), arguments in other registers, and runs the <code>syscall</code> instruction. The CPU jumps to ring 0, the kernel does the work, puts the result in <code>rax</code> and returns. You did exactly this in assembly in <a href="../books/M4.html">Lesson 4</a>.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;1. printf (C library, buffered)\n&quot;</span>);
+fflush(<span class="hljs-built_in">stdout</span>);
+write(<span class="hljs-number">1</span>, <span class="hljs-string">&quot;2. write() wrapper in libc\n&quot;</span>, <span class="hljs-number">27</span>);       <span class="hljs-comment">/* fd 1 = stdout */</span>
+syscall(SYS_write, <span class="hljs-number">1</span>, <span class="hljs-string">&quot;3. raw syscall number\n&quot;</span>, <span class="hljs-number">22</span>);</code></pre></div>
+<p><strong>strace</strong> shows every system call a program makes. Run <code>strace ./syscalls</code> on <code>01_syscalls.c</code>:</p>
+<div class="code-block"><pre><code class="hljs">write(1, &quot;1. printf (C library, buffered)\n&quot;, 32) = 32
+write(1, &quot;2. write() wrapper in libc\n&quot;, 27) = 27
+write(1, &quot;3. raw syscall number\n&quot;, 22) = 22
+getpid()                                = 7483</code></pre></div>
+<p>Three different C functions, one system call underneath. Try <code>strace -c ls</code> to get a table of how many calls of each kind <code>ls</code> makes. When a program hangs or fails mysteriously, strace is often the fastest way to see what it was really doing.</p>
+<h2 id="5-processes-and-threads">5. Processes and threads<a class="h-anchor" href="#5-processes-and-threads" aria-label="Link to this section">#</a></h2>
+<p>A <strong>process</strong> is a running program: its own virtual memory, open files, and at least one thread. A <strong>thread</strong> is one line of execution with its own registers and stack; threads of the same process share memory. The kernel keeps a record for each one (in Linux, <code>struct task_struct</code>).</p>
+<p>Unix starts programs in two steps, which is unusual but elegant:</p>
+<ul>
+<li><strong>fork()</strong> copies the current process. It returns twice: 0 in the child, the child&#39;s id in the parent.</li>
+<li><strong>exec()</strong> replaces the current program with a new one, keeping the same process id.</li>
+<li><strong>wait()</strong> lets the parent sleep until the child finishes and collect its exit code.</li>
+</ul>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">pid_t</span> pid = fork();
+<span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>) {                         <span class="hljs-comment">/* child */</span>
+    <span class="hljs-type">char</span> *argv[] = {<span class="hljs-string">&quot;ls&quot;</span>, <span class="hljs-string">&quot;-l&quot;</span>, <span class="hljs-string">&quot;/etc/hostname&quot;</span>, <span class="hljs-literal">NULL</span>};
+    execvp(<span class="hljs-string">&quot;ls&quot;</span>, argv);                 <span class="hljs-comment">/* only returns on error */</span>
+    _exit(<span class="hljs-number">127</span>);
+}
+<span class="hljs-type">int</span> status;
+waitpid(pid, &amp;status, <span class="hljs-number">0</span>);               <span class="hljs-comment">/* parent */</span>
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;child exited with code %d\n&quot;</span>, WEXITSTATUS(status));</code></pre></div>
+<p>Your shell does exactly this for every command. Between fork and exec the child can rearrange its open files: that is how <code>ls &gt; out.txt</code> works.</p>
+<h2 id="6-scheduling">6. Scheduling<a class="h-anchor" href="#6-scheduling" aria-label="Link to this section">#</a></h2>
+<p>With 4 CPU cores and 300 runnable threads, someone must decide who runs next. That is the <strong>scheduler</strong>. Every few milliseconds a timer interrupt fires, and the kernel may perform a <strong>context switch</strong>: save the running thread&#39;s registers, pick another, load its registers.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Policy</th>
+<th>Idea</th>
+<th>Weakness</th>
+</tr></thead>
+<tbody><tr><td>First come, first served</td>
+<td>Run each job to completion</td>
+<td>One long job blocks everyone</td>
+</tr>
+<tr><td>Round robin</td>
+<td>Short time slices in turn</td>
+<td>Ignores priority</td>
+</tr>
+<tr><td>Priority</td>
+<td>Important work first</td>
+<td>Low priority can starve</td>
+</tr>
+<tr><td>Fair share</td>
+<td>Run whoever has had the least CPU</td>
+<td>More bookkeeping</td>
+</tr>
+</tbody></table></div>
+<p>Linux used the <strong>Completely Fair Scheduler</strong> (a fair-share design using a red-black tree sorted by CPU time used) from 2007, and moved to a newer algorithm called <strong>EEVDF</strong> in version 6.6. Real-time tasks (audio, robot control) get special policies that always run before normal ones. You can nudge priority with <code>nice</code> and watch it all in <code>top</code> or <code>htop</code>.</p>
+<h2 id="7-virtual-memory-and-paging">7. Virtual memory and paging<a class="h-anchor" href="#7-virtual-memory-and-paging" aria-label="Link to this section">#</a></h2>
+<p>Every process believes it has a huge private memory starting near address 0. That is an illusion built by the <strong>MMU</strong> (memory management unit) in the CPU together with the kernel.</p>
+<ul>
+<li>Memory is cut into <strong>pages</strong>, usually 4 KB.</li>
+<li>A <strong>page table</strong> per process maps each virtual page to a physical page frame in RAM, with permission bits (read, write, execute, user or kernel).</li>
+<li>The <strong>TLB</strong> is a small cache of recent translations, because walking the page table on every access would be too slow.</li>
+<li>Touching a page that is not mapped causes a <strong>page fault</strong>. The kernel then either loads the page (from the program file, or from <strong>swap</strong> on disk), or kills the process with &quot;segmentation fault&quot;.</li>
+</ul>
+<p><code>05_virtual_memory.c</code> proves the illusion:</p>
+<div class="code-block"><pre><code class="hljs">page size: 4096 bytes
+child : &amp;global=0x55a6e9917010  global=100
+parent: &amp;global=0x55a6e9917010  global=1</code></pre></div>
+<p>Same address, different values: each process&#39;s address maps to a different physical page. After <code>fork</code>, parent and child share pages marked read-only; the first write triggers a fault and the kernel copies just that page. This is <strong>copy-on-write</strong>, and it is why fork is cheap. The addresses change every run because of <strong>ASLR</strong> (address space layout randomisation), which stops attackers guessing where things live.</p>
+<h2 id="8-interrupts">8. Interrupts<a class="h-anchor" href="#8-interrupts" aria-label="Link to this section">#</a></h2>
+<p>The CPU cannot keep asking every device &quot;anything new?&quot;. Instead, devices raise an <strong>interrupt</strong>: the CPU stops what it is doing, saves its state and jumps to a handler registered in a table (on x86 the <strong>IDT</strong>, interrupt descriptor table).</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Kind</th>
+<th>Example</th>
+</tr></thead>
+<tbody><tr><td>Hardware interrupt (IRQ)</td>
+<td>A key press, a network packet arriving, a disk finishing a read, the timer tick</td>
+</tr>
+<tr><td>Exception (fault)</td>
+<td>Divide by zero, page fault, invalid instruction</td>
+</tr>
+<tr><td>Deliberate trap</td>
+<td>The <code>syscall</code> instruction, breakpoints</td>
+</tr>
+</tbody></table></div>
+<p>Handlers must be fast because other work is paused, so Linux splits them: a short <strong>top half</strong> acknowledges the device and a <strong>bottom half</strong> does the heavier work later. See live counts with <code>cat /proc/interrupts</code>.</p>
+<h2 id="9-file-systems-and-inodes">9. File systems and inodes<a class="h-anchor" href="#9-file-systems-and-inodes" aria-label="Link to this section">#</a></h2>
+<p>A disk is just numbered blocks. A <strong>file system</strong> (ext4, XFS, Btrfs on Linux; NTFS on Windows; APFS on macOS) organises them into files and folders.</p>
+<p>On Unix file systems each file has an <strong>inode</strong>: a record holding its size, owner, permissions, timestamps and the list of blocks holding its data. The inode does <strong>not</strong> hold the name. A <strong>directory</strong> is just a table mapping names to inode numbers. That means one file can have two names (<strong>hard links</strong>), and deleting a name only removes the file when the link count reaches zero.</p>
+<div class="code-block"><pre><code class="hljs">notes.txt    inode 763100     links 2  size 12 bytes
+alias.txt    inode 763100     links 2  size 12 bytes
+after deleting notes.txt:
+alias.txt    inode 763100     links 1  size 12 bytes</code></pre></div>
+<p>Try <code>ls -i</code> and <code>stat</code> on any file. Above all the real file systems sits the <strong>VFS</strong> (virtual file system) layer, a common interface so that <code>open</code> and <code>read</code> work the same on ext4, a USB stick or <code>/proc</code>, which is not on disk at all but generated by the kernel when you read it.</p>
+<h2 id="10-device-drivers">10. Device drivers<a class="h-anchor" href="#10-device-drivers" aria-label="Link to this section">#</a></h2>
+<p>A <strong>driver</strong> is kernel code for one kind of hardware. It reads and writes the device&#39;s registers (usually mapped to memory addresses), handles its interrupts, and sets up <strong>DMA</strong> so the device copies data to RAM without the CPU. Upward it offers a standard interface:</p>
+<ul>
+<li><strong>Character devices</strong> (byte streams): serial ports, <code>/dev/null</code>, <code>/dev/random</code></li>
+<li><strong>Block devices</strong> (fixed-size blocks): disks, SSDs</li>
+<li><strong>Network devices</strong>: Ethernet and Wi-Fi cards, used through sockets</li>
+</ul>
+<p>&quot;Everything is a file&quot; means many devices appear under <code>/dev</code>. In the Linux source, <code>drivers/</code> is by far the largest folder: most kernel code exists to support hardware.</p>
+<h2 id="11-synchronization">11. Synchronization<a class="h-anchor" href="#11-synchronization" aria-label="Link to this section">#</a></h2>
+<p>When threads share data, the result can depend on timing. That is a <strong>race condition</strong>. <code>counter++</code> looks like one step but is three: load, add, store. Two threads can both load 5, both add 1 and both store 6, losing an update.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">static</span> <span class="hljs-type">void</span> *<span class="hljs-title function_">worker</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span> {
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; ADDS; i++) {
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">strcmp</span>(mode, <span class="hljs-string">&quot;mutex&quot;</span>) == <span class="hljs-number">0</span>) {
+            pthread_mutex_lock(&amp;lock);    <span class="hljs-comment">/* one thread at a time */</span>
+            counter++;
+            pthread_mutex_unlock(&amp;lock);
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (<span class="hljs-built_in">strcmp</span>(mode, <span class="hljs-string">&quot;atomic&quot;</span>) == <span class="hljs-number">0</span>) {
+            atomic_fetch_add(&amp;acounter, <span class="hljs-number">1</span>);
+        } <span class="hljs-keyword">else</span> {
+            counter++;                    <span class="hljs-comment">/* broken */</span>
+        }
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;
+}</code></pre></div>
+<p>Four threads, one million adds each:</p>
+<div class="code-block"><pre><code class="hljs">mode=none   expected 4000000, got 2191430, lost 1808570 updates
+mode=mutex  expected 4000000, got 4000000, lost 0 updates
+mode=atomic expected 4000000, got 4000000, lost 0 updates</code></pre></div>
+<p>The tools:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Tool</th>
+<th>What it does</th>
+</tr></thead>
+<tbody><tr><td><strong>Mutex</strong></td>
+<td>A lock. Only the holder may enter the <strong>critical section</strong>; others sleep</td>
+</tr>
+<tr><td><strong>Spinlock</strong></td>
+<td>Waiters loop instead of sleeping. For very short kernel sections and interrupt handlers, which must not sleep</td>
+</tr>
+<tr><td><strong>Semaphore</strong></td>
+<td>A counter. <code>wait</code> decrements (sleeping at 0), <code>post</code> increments. Counts resources such as free buffer slots (<code>04_semaphore.c</code>)</td>
+</tr>
+<tr><td><strong>Atomic operation</strong></td>
+<td>A single indivisible CPU instruction, like <code>lock add</code> on x86</td>
+</tr>
+<tr><td><strong>RCU</strong></td>
+<td>Read-copy-update: readers take no lock, writers publish new copies</td>
+</tr>
+</tbody></table></div>
+<p>Locks bring <strong>deadlock</strong>: thread A holds lock 1 and waits for lock 2, thread B the reverse. The usual cure is to always take locks in the same order. Compile with <code>-fsanitize=thread</code> and ThreadSanitizer reports races for you.</p>
+<h2 id="12-monolithic-kernels-microkernels-and-the-linux-source">12. Monolithic kernels, microkernels and the Linux source<a class="h-anchor" href="#12-monolithic-kernels-microkernels-and-the-linux-source" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Design</th>
+<th>Idea</th>
+<th>Examples</th>
+</tr></thead>
+<tbody><tr><td><strong>Monolithic</strong></td>
+<td>All services (file systems, drivers, network) run in kernel space as one program. Fast, but a driver bug can crash everything</td>
+<td>Linux, the BSDs</td>
+</tr>
+<tr><td><strong>Microkernel</strong></td>
+<td>The kernel does only the minimum (address spaces, threads, message passing). Drivers and file systems are user-space servers. Safer, but messages cost time</td>
+<td>Minix 3, QNX (common in cars), seL4 (mathematically proven correct)</td>
+</tr>
+<tr><td><strong>Hybrid</strong></td>
+<td>A microkernel-style design with many services moved back into kernel space for speed</td>
+<td>Windows NT, XNU</td>
+</tr>
+</tbody></table></div>
+<p>Tanenbaum and Torvalds argued about this in public in 1992. Linux softened the monolithic weakness with <strong>loadable modules</strong>, loaded and unloaded while running.</p>
+<p><strong>The Linux source tree</strong>, top-level folders worth knowing:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Folder</th>
+<th>Contents</th>
+</tr></thead>
+<tbody><tr><td><code>arch/</code></td>
+<td>Code for each CPU family (x86, arm64, riscv): boot, interrupts, page tables</td>
+</tr>
+<tr><td><code>kernel/</code></td>
+<td>Scheduler, signals, timers, process creation</td>
+</tr>
+<tr><td><code>mm/</code></td>
+<td>Memory management: page allocator, virtual memory, swap</td>
+</tr>
+<tr><td><code>fs/</code></td>
+<td>VFS and every file system (<code>fs/ext4/</code>, <code>fs/btrfs/</code>)</td>
+</tr>
+<tr><td><code>drivers/</code></td>
+<td>Device drivers, the biggest part</td>
+</tr>
+<tr><td><code>net/</code></td>
+<td>The network stack: TCP/IP, sockets</td>
+</tr>
+<tr><td><code>rust/</code></td>
+<td>Rust support and safe wrappers</td>
+</tr>
+<tr><td><code>Documentation/</code></td>
+<td>Real docs, including how to submit patches</td>
+</tr>
+</tbody></table></div>
+<p><strong>How kernel development works.</strong> There is no pull-request button. Work happens by email:</p>
+<ol>
+<li>Commit your change in git; check its style with <code>scripts/checkpatch.pl</code>.</li>
+<li><code>scripts/get_maintainer.pl</code> (using the <code>MAINTAINERS</code> file) tells you which <strong>maintainers</strong> and mailing lists own that code.</li>
+<li>Mail the patch as plain text with <code>git send-email</code>, with a <code>Signed-off-by:</code> line.</li>
+<li>Reviewers reply inline; you send &quot;v2&quot;, &quot;v3&quot; until it is accepted.</li>
+<li>Maintainers collect patches in their trees. Linus Torvalds pulls them in a two-week <strong>merge window</strong>, then releases weekly &quot;rc&quot; test versions; a new kernel ships roughly every nine or ten weeks.</li>
+</ol>
+<p><strong>Rust in the kernel</strong> arrived in 6.1. Its ownership rules (see the C vs Rust comparison in <a href="../books/M12.html">Lesson 12</a>) rule out whole classes of memory bugs at compile time. Today it is used mainly for new drivers, with C still the core language.</p>
+<h2 id="13-ebpf-safe-programs-inside-the-kernel">13. eBPF: safe programs inside the kernel<a class="h-anchor" href="#13-ebpf-safe-programs-inside-the-kernel" aria-label="Link to this section">#</a></h2>
+<p><strong>eBPF</strong> (extended Berkeley Packet Filter, around 2014 onward) lets you load small programs into a running kernel without writing a module. The kernel&#39;s <strong>verifier</strong> checks each program first: it must terminate, must not read memory it shouldn&#39;t, and cannot crash the kernel. Then a JIT compiler turns it into machine code. Programs attach to <strong>hooks</strong>: system calls, kernel functions, network packets, tracepoints.</p>
+<p>Uses: tracing, performance analysis, fast networking, security monitoring. A one-liner with the <code>bpftrace</code> tool (needs root on a real Linux machine) shows every file being opened, system-wide:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> bpftrace -e <span class="hljs-string">&#x27;tracepoint:syscalls:sys_enter_openat { printf(&quot;%s %s\n&quot;, comm, str(args-&gt;filename)); }&#x27;</span></code></pre></div>
+<p><code>comm</code> is the process name. Compare this with strace, which watches one process and slows it down a lot.</p>
+<h2 id="14-roadmap">14. Roadmap<a class="h-anchor" href="#14-roadmap" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Weeks</th>
+<th>Focus</th>
+<th>Done when you can</th>
+</tr></thead>
+<tbody><tr><td>1 to 2</td>
+<td>C pointers, structs, bit operations</td>
+<td>Read pointer-heavy linked list code with ease</td>
+</tr>
+<tr><td>3 to 4</td>
+<td>System calls, processes, signals; strace, gdb</td>
+<td>Write a mini shell with fork, exec and wait</td>
+</tr>
+<tr><td>5 to 6</td>
+<td>Threads, locks, memory; sanitizers, Valgrind</td>
+<td>Write a thread-safe queue and prove it</td>
+</tr>
+<tr><td>7 to 8</td>
+<td>xv6 (MIT&#39;s tiny teaching Unix) or section 16</td>
+<td>Add a new system call to xv6</td>
+</tr>
+<tr><td>9 to 10</td>
+<td>Modules, character drivers, sysfs, in a VM</td>
+<td>Write a device that user programs can read</td>
+</tr>
+<tr><td>11 to 14</td>
+<td>One subsystem; your own kernel build; eBPF</td>
+<td>Boot a kernel you built; send one small real patch</td>
+</tr>
+</tbody></table></div>
+<h2 id="15-build-along-a-hello-world-kernel-module">15. Build along: a hello world kernel module<a class="h-anchor" href="#15-build-along-a-hello-world-kernel-module" aria-label="Link to this section">#</a></h2>
+<p><code>hello-module/hello.c</code>:</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/init.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/module.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/kernel.h&gt;</span></span>
+
+<span class="hljs-type">static</span> <span class="hljs-type">int</span> times = <span class="hljs-number">1</span>;
+module_param(times, <span class="hljs-type">int</span>, <span class="hljs-number">0444</span>);   <span class="hljs-comment">/* insmod hello.ko times=3 */</span>
+
+<span class="hljs-type">static</span> <span class="hljs-type">int</span> __init <span class="hljs-title function_">hello_init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>
+{
+	<span class="hljs-type">int</span> i;
+
+	<span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; times; i++)
+		pr_info(<span class="hljs-string">&quot;hello: hello from the kernel (%d)\n&quot;</span>, i + <span class="hljs-number">1</span>);
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-comment">/* hello_exit() prints a goodbye line the same way */</span>
+module_init(hello_init);
+module_exit(hello_exit);
+MODULE_LICENSE(<span class="hljs-string">&quot;GPL&quot;</span>);</code></pre></div>
+<p>Kernel code has no <code>printf</code> and no C library: <code>pr_info</code> writes to the kernel&#39;s log buffer. <code>module_init</code> names the function run on load; a non-zero return would make loading fail. Without <code>MODULE_LICENSE(&quot;GPL&quot;)</code> the kernel marks itself &quot;tainted&quot; and refuses some features.</p>
+<p>The <code>Makefile</code> does not compile the code itself. It hands the job to the kernel&#39;s own build system with <code>make -C /lib/modules/$(uname -r)/build M=$(CURDIR) modules</code>, which produces <code>hello.ko</code>:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">make
+<span class="hljs-built_in">sudo</span> insmod hello.ko <span class="hljs-built_in">times</span>=3   <span class="hljs-comment"># insert the module into the running kernel</span>
+<span class="hljs-built_in">sudo</span> dmesg | <span class="hljs-built_in">tail</span> -5           <span class="hljs-comment"># read the kernel log: three hello lines</span>
+lsmod | grep hello             <span class="hljs-comment"># it is now listed as loaded</span>
+<span class="hljs-built_in">sudo</span> rmmod hello               <span class="hljs-comment"># remove it; dmesg shows goodbye</span></code></pre></div>
+<p><strong>This could not be loaded here.</strong> The manual&#39;s container has no kernel headers and, like every container, shares its host&#39;s kernel, so loading modules is forbidden. Use a Linux virtual machine (VirtualBox or similar with Ubuntu) with Secure Boot off, so a mistake only crashes the VM. A bug in a module can freeze the whole system: there is no ring 3 safety net.</p>
+<h2 id="16-build-along-a-tiny-bootable-os">16. Build along: a tiny bootable OS<a class="h-anchor" href="#16-build-along-a-tiny-bootable-os" aria-label="Link to this section">#</a></h2>
+<p>When an old-style PC (or the QEMU emulator) starts, the <strong>BIOS</strong> reads the first 512-byte sector of the disk to address <code>0x7C00</code> and jumps there, but only if the last two bytes are <code>0x55 0xAA</code>. The CPU starts in 16-bit <strong>real mode</strong>, like a 1978 Intel 8086: no protection, only 1 MB addressable. Modern PCs use UEFI instead, but QEMU&#39;s default firmware still supports this classic path, which is simpler to learn.</p>
+<p>The build-along outline:</p>
+<ol>
+<li><strong>Boot sector</strong> (below): segments, stack, BIOS print, protected mode, write to the screen.</li>
+<li><strong>Load more sectors</strong> with BIOS <code>int 0x13</code> while still in real mode; 512 bytes fills fast.</li>
+<li><strong>Jump to C</strong>: build <code>kernel_main()</code> with <code>gcc -m32 -ffreestanding -nostdlib</code> and call it.</li>
+<li><strong>Interrupts</strong>: an IDT, the PIC interrupt controller, timer and keyboard handlers.</li>
+<li><strong>Memory and tasks</strong>: a page allocator, paging, 64-bit long mode, a scheduler.</li>
+</ol>
+<p>Step 1 in full:</p>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm">[org <span class="hljs-number">0x7c00</span>]
+[<span class="hljs-meta">bits</span> <span class="hljs-number">16</span>]
+<span class="hljs-symbol">start:</span>
+    <span class="hljs-keyword">cli</span>
+    <span class="hljs-keyword">xor</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">ax</span>
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ds</span>, <span class="hljs-built_in">ax</span>
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">es</span>, <span class="hljs-built_in">ax</span>
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ss</span>, <span class="hljs-built_in">ax</span>
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">sp</span>, <span class="hljs-number">0x7c00</span>
+    <span class="hljs-keyword">sti</span>
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">si</span>, msg_real
+    <span class="hljs-keyword">call</span> print16            <span class="hljs-comment">; BIOS int 0x10 teletype, character by character</span>
+    <span class="hljs-keyword">in</span> <span class="hljs-built_in">al</span>, <span class="hljs-number">0x92</span>             <span class="hljs-comment">; enable the A20 line so memory above 1 MB works</span>
+    <span class="hljs-keyword">or</span> <span class="hljs-built_in">al</span>, <span class="hljs-number">2</span>
+    <span class="hljs-keyword">out</span> <span class="hljs-number">0x92</span>, <span class="hljs-built_in">al</span>
+
+    <span class="hljs-keyword">cli</span>
+    <span class="hljs-keyword">lgdt</span> [gdt_descriptor]   <span class="hljs-comment">; load the segment table</span>
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">eax</span>, <span class="hljs-built_in">cr0</span>
+    <span class="hljs-keyword">or</span> <span class="hljs-built_in">eax</span>, <span class="hljs-number">1</span>               <span class="hljs-comment">; set the protection enable bit</span>
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cr0</span>, <span class="hljs-built_in">eax</span>
+    <span class="hljs-keyword">jmp</span> CODE_SEG:protected_mode
+
+[<span class="hljs-meta">bits</span> <span class="hljs-number">32</span>]
+<span class="hljs-symbol">protected_mode:</span>
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, DATA_SEG
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ds</span>, <span class="hljs-built_in">ax</span>
+    <span class="hljs-comment">; ... other segment registers and the stack ...</span>
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">esi</span>, msg_prot
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">edi</span>, <span class="hljs-number">0xb8000</span> + <span class="hljs-number">160</span>*<span class="hljs-number">2</span>    <span class="hljs-comment">; VGA text memory, row 2</span>
+<span class="hljs-symbol">.loop:</span>
+    <span class="hljs-keyword">lodsb</span>
+    <span class="hljs-keyword">test</span> <span class="hljs-built_in">al</span>, <span class="hljs-built_in">al</span>
+    <span class="hljs-keyword">jz</span> .hang
+    <span class="hljs-keyword">mov</span> <span class="hljs-number">ah</span>, <span class="hljs-number">0x2f</span>                <span class="hljs-comment">; white on green</span>
+    <span class="hljs-keyword">mov</span> [<span class="hljs-built_in">edi</span>], <span class="hljs-built_in">ax</span>
+    <span class="hljs-keyword">add</span> <span class="hljs-built_in">edi</span>, <span class="hljs-number">2</span>
+    <span class="hljs-keyword">jmp</span> .loop
+<span class="hljs-symbol">.hang:</span>
+    <span class="hljs-keyword">hlt</span>
+    <span class="hljs-keyword">jmp</span> .hang
+
+<span class="hljs-built_in">times</span> <span class="hljs-number">510</span> - ($ - $$) <span class="hljs-built_in">db</span> <span class="hljs-number">0</span>
+<span class="hljs-built_in">dw</span> <span class="hljs-number">0xaa55</span></code></pre></div>
+<p>The full file adds <code>print16</code>, the messages and the <strong>GDT</strong>. Key ideas:</p>
+<ul>
+<li><strong>The GDT</strong> (global descriptor table) holds 8-byte segment descriptors. Ours are &quot;flat&quot;: base 0, limit 4 GB, one for code, one for data. In protected mode a segment register holds an offset into this table (0x08, 0x10), not an address.</li>
+<li><strong>The far jump</strong> after setting CR0 reloads <code>CS</code> from the GDT and throws away instructions the CPU had already fetched in 16-bit mode.</li>
+<li><strong>VGA text memory</strong> at <code>0xB8000</code> is the screen: 80 columns by 25 rows, two bytes per cell (the character, then its colour). Writing there makes text appear, with no driver at all. BIOS calls no longer work in protected mode, so this is our only output.</li>
+</ul>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">nasm -f bin boot.asm -o boot.bin      <span class="hljs-comment"># exactly 512 bytes</span>
+qemu-system-i386 -drive format=raw,file=boot.bin</code></pre></div>
+<p><strong>Tested here:</strong> it assembles to exactly 512 bytes ending in <code>55 aa</code>. QEMU is not installed in this container, so it was not booted in QEMU. Instead <code>emulate_boot.py</code> ran it in the Unicorn CPU emulator (built from QEMU&#39;s CPU code), confirming the BIOS message, the switch to protected mode and &quot;Hello from 32-bit protected mode!&quot; in VGA memory. Run <code>make run</code> on your own machine to see it.</p>
+<h2 id="17-jobs-and-next-steps">17. Jobs and next steps<a class="h-anchor" href="#17-jobs-and-next-steps" aria-label="Link to this section">#</a></h2>
+<p><strong>Role names to search for in Bangalore</strong>, which has many semiconductor, networking, storage, automotive and cloud engineering centres:</p>
+<ul>
+<li>Linux Kernel Engineer, Systems Software Engineer</li>
+<li>Embedded Linux Engineer, Device Driver Engineer</li>
+<li>BSP (Board Support Package) Engineer: bringing Linux up on new boards</li>
+<li>Firmware / Bootloader Engineer, Virtualization Engineer</li>
+<li>Performance Engineer (profiling, eBPF)</li>
+<li>Systems Validation / Test Engineer (a common way in)</li>
+</ul>
+<p>Interviews go deep on C, pointers, processes vs threads, locks, virtual memory and &quot;what happens when you type <code>ls</code> and press Enter&quot;.</p>
+<p><strong>Portfolio ideas:</strong> a mini shell with pipes; a character device driver with a test program; the tiny OS reading the keyboard; an eBPF tool showing which processes open most files. Even one small accepted kernel patch is a strong signal.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Kernel / user space</strong>, <strong>ring 0 / ring 3</strong></li>
+<li><strong>System call</strong>, <strong>strace</strong></li>
+<li><strong>Process</strong>, <strong>thread</strong>, <strong>fork / exec / wait</strong>, <strong>context switch</strong>, <strong>scheduler</strong></li>
+<li><strong>Virtual memory</strong>, <strong>page</strong>, <strong>page table</strong>, <strong>MMU</strong>, <strong>TLB</strong>, <strong>page fault</strong>, <strong>copy-on-write</strong>, <strong>swap</strong></li>
+<li><strong>Interrupt</strong>, <strong>IRQ</strong>, <strong>IDT</strong>, <strong>inode</strong>, <strong>hard link</strong>, <strong>VFS</strong>, <strong>driver</strong>, <strong>DMA</strong></li>
+<li><strong>Race condition</strong>, <strong>critical section</strong>, <strong>mutex</strong>, <strong>spinlock</strong>, <strong>semaphore</strong>, <strong>atomic</strong>, <strong>deadlock</strong></li>
+<li><strong>Monolithic / micro / hybrid kernel</strong>, <strong>loadable module</strong>, <strong>eBPF</strong>, <strong>verifier</strong></li>
+<li><strong>Boot sector</strong>, <strong>real mode</strong>, <strong>protected mode</strong>, <strong>GDT</strong>, <strong>VGA text memory</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why does <code>printf</code> end up as a <code>write</code> system call, and what does the CPU do differently when it runs the <code>syscall</code> instruction?</li>
+<li>After <code>fork</code>, the parent and child print the same address for <code>global</code> but different values. Explain how.</li>
+<li>Why does <code>counter++</code> lose updates with four threads, and why do both a mutex and an atomic add fix it?</li>
+<li>What are the two conditions for the BIOS to boot a sector, and why must the boot code stop using <code>int 0x10</code> after entering protected mode?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Mini shell.</strong> Extend <code>02_fork_exec_wait.c</code> into a loop that reads a line, splits it into words and runs it. Then add <code>&gt;</code> redirection using <code>open</code> and <code>dup2</code> in the child before <code>exec</code>.</li>
+<li><strong>Deadlock on purpose.</strong> Write two threads that take two mutexes in opposite orders and hang forever. Then fix it by taking them in the same order.</li>
+<li><strong>Grow the boot sector.</strong> Print a second line in another colour, then add a loop that fills the whole screen with a pattern by writing all 2000 cells of VGA memory.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Operating Systems: Three Easy Pieces</strong>, Remzi and Andrea Arpaci-Dusseau (free online): the best modern undergraduate to masters text on virtualisation, concurrency and persistence.</li>
+<li><strong>MIT 6.1810 (formerly 6.S081) Operating System Engineering</strong> with the xv6 teaching kernel: you add system calls, page tables and locks to a real, small Unix.</li>
+<li><strong>Linux Kernel Development</strong>, Robert Love: a clear tour of how Linux implements processes, scheduling, memory and synchronisation.</li>
+<li><strong>Linux Device Drivers, 3rd edition</strong>, Corbet, Rubini and Kroah-Hartman: the classic driver book. The kernel APIs are dated, but the concepts still hold.</li>
+<li><strong>seL4: Formal Verification of an OS Kernel</strong>, Klein and others (SOSP 2009): how a microkernel was proven correct by machine-checked mathematics.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="T11" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-T" href="../books/T10.html" rel="prev" data-book="T10"><small>← Previous on the Build-along tracks wing</small><strong>T10: Embedded systems and IoT</strong></a><a class="pn pn-next part-T" href="../books/T12.html" rel="next" data-book="T12"><small>Next → on the Build-along tracks wing</small><strong>T12: GPU programming and CUDA</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

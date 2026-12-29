@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M3: Talking to the machine (machine code and assembly) · Binary to LLMs</title>
+<meta name="description" content="Talking to the machine (machine code and assembly). What &quot;machine code&quot; is; What an instruction set is, and why your phone and laptop speak different ones; What assembly language is and what it looks like; Why almost nobody writes assembly today, and the few places people still do">
+<meta property="og:title" content="M3: Talking to the machine (machine code and assembly) · Binary to LLMs">
+<meta property="og:description" content="Talking to the machine (machine code and assembly). What &quot;machine code&quot; is; What an instruction set is, and why your phone and laptop speak different ones; What assembly language is and what it looks like; Why almost nobody writes assembly today, and the few places people still do">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M3" data-next="books/M7.html" data-prev="books/M2.html" data-up="floors/1946.html" data-down="floors/1944.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-machine-code-the-cpus-only-language">1. Machine code: the CPU&#39;s only language</a></li><li class="toc-2"><a href="#2-instruction-sets-isas">2. Instruction sets (ISAs)</a></li><li class="toc-2"><a href="#3-assembly-machine-code-with-names">3. Assembly: machine code with names</a></li><li class="toc-3"><a href="#a-slightly-bigger-example">A slightly bigger example</a></li><li class="toc-2"><a href="#4-key-ideas-assembly-teaches-you">4. Key ideas assembly teaches you</a></li><li class="toc-2"><a href="#5-where-assembly-is-still-used">5. Where assembly is still used</a></li><li class="toc-2"><a href="#6-the-big-lesson-layers-of-abstraction">6. The big lesson: layers of abstraction</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M3">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1945.html">Floor 1945</a></li><li><span aria-current="page">M3: Talking to the machine (machine code and assembly)</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M3</span> Talking to the machine (machine code and assembly)</h1>
+  <p class="book-meta-line"><strong>Era:</strong> late 1940s to 1950s · <strong>Time to read:</strong> about 20 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M3" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/03-machine-code-and-assembly.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>What &quot;machine code&quot; is</li><li>What an instruction set is, and why your phone and laptop speak different ones</li><li>What assembly language is and what it looks like</li><li>Why almost nobody writes assembly today, and the few places people still do</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1945.html"><span class="chip-id">1945</span><span class="chip-title">Floor 1945</span></a><a class="chip chip-floor" href="../floors/1947.html"><span class="chip-id">1947</span><span class="chip-title">Floor 1947</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-machine-code-the-cpus-only-language">1. Machine code: the CPU&#39;s only language<a class="h-anchor" href="#1-machine-code-the-cpus-only-language" aria-label="Link to this section">#</a></h2>
+<p>In Lesson 2 you saw that the CPU fetches instructions from memory. Each instruction is just a bit pattern, for example:</p>
+<div class="code-block"><pre><code class="hljs">10110000 01100001</code></pre></div>
+<p>On an Intel/AMD (x86) processor, that pattern means &quot;put the number 97 into the register called AL&quot;. The first byte says <em>what to do</em> (the <strong>opcode</strong>), the second gives <em>what to do it with</em> (the <strong>operand</strong>).</p>
+<p>This raw stream of bits is <strong>machine code</strong>. It is the only thing a CPU truly understands. Every program you have ever run, whether written in Python, Java or anything else, ends up as machine code (or is run by a program that is itself machine code).</p>
+<h2 id="2-instruction-sets-isas">2. Instruction sets (ISAs)<a class="h-anchor" href="#2-instruction-sets-isas" aria-label="Link to this section">#</a></h2>
+<p>Each family of processors has its own vocabulary of instructions, called an <strong>Instruction Set Architecture (ISA)</strong>. Common ones:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>ISA</th>
+<th>Where you find it</th>
+</tr></thead>
+<tbody><tr><td><strong>x86-64</strong> (Intel, AMD)</td>
+<td>Most Windows laptops, desktops, many servers</td>
+</tr>
+<tr><td><strong>ARM</strong></td>
+<td>Almost every phone, Apple&#39;s M-series Macs, many newer servers and laptops</td>
+</tr>
+<tr><td><strong>RISC-V</strong></td>
+<td>Open, free-to-use ISA (2010s), growing in chips and education</td>
+</tr>
+</tbody></table></div>
+<p>Machine code for one ISA is gibberish to another. That&#39;s why an app compiled for an Intel PC won&#39;t run directly on an ARM phone. Keep this in mind: it&#39;s a big reason <strong>Java</strong> (Lesson 9) and <strong>Python</strong> (Lesson 7) were designed to run on a middle layer instead of directly on the chip.</p>
+<p>Two design styles you&#39;ll hear about:</p>
+<ul>
+<li><strong>CISC</strong> (Complex Instruction Set): many powerful instructions, some doing a lot in one step. x86 is the classic example.</li>
+<li><strong>RISC</strong> (Reduced Instruction Set): fewer, simpler instructions that each run very fast. ARM and RISC-V follow this style. Simple instructions also tend to use less power, which is why phones use ARM.</li>
+</ul>
+<h2 id="3-assembly-machine-code-with-names">3. Assembly: machine code with names<a class="h-anchor" href="#3-assembly-machine-code-with-names" aria-label="Link to this section">#</a></h2>
+<p>Writing raw bits is slow and almost guaranteed to go wrong. So very early on (late 1940s; Kathleen Booth is often credited with one of the first assembly languages, around 1947), people replaced bit patterns with short words called <strong>mnemonics</strong>:</p>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm"><span class="hljs-keyword">mov</span>  <span class="hljs-built_in">al</span>, <span class="hljs-number">97</span>      <span class="hljs-comment">; put 97 into register AL</span>
+<span class="hljs-keyword">add</span>  <span class="hljs-built_in">al</span>, <span class="hljs-number">3</span>       <span class="hljs-comment">; add 3 → AL now holds 100</span></code></pre></div>
+<p>That&#39;s <strong>assembly language</strong>. A program called an <strong>assembler</strong> translates each line, almost one-to-one, into machine code.</p>
+<h3 id="a-slightly-bigger-example">A slightly bigger example<a class="h-anchor" href="#a-slightly-bigger-example" aria-label="Link to this section">#</a></h3>
+<p>Adding the numbers 1 to 10 in x86-64 assembly (simplified):</p>
+<div class="code-block" data-lang="Assembly"><pre><code class="hljs language-x86asm">    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-number">0</span>        <span class="hljs-comment">; total = 0</span>
+    <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">rcx</span>, <span class="hljs-number">1</span>        <span class="hljs-comment">; i = 1</span>
+<span class="hljs-symbol">loop_start:</span>
+    <span class="hljs-keyword">add</span>  <span class="hljs-built_in">rax</span>, <span class="hljs-built_in">rcx</span>      <span class="hljs-comment">; total = total + i</span>
+    <span class="hljs-keyword">inc</span>  <span class="hljs-built_in">rcx</span>           <span class="hljs-comment">; i = i + 1</span>
+    <span class="hljs-keyword">cmp</span>  <span class="hljs-built_in">rcx</span>, <span class="hljs-number">11</span>       <span class="hljs-comment">; compare i with 11</span>
+    <span class="hljs-keyword">jne</span>  loop_start    <span class="hljs-comment">; if i != 11, jump back</span>
+    <span class="hljs-comment">; rax now holds 55</span></code></pre></div>
+<p>The same thing in Python:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">total = <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">11</span>))</code></pre></div>
+<p>You can see both the power and the pain. Assembly gives you total control: every register and every jump is yours. But you must manage everything by hand, and the code only works on one ISA.</p>
+<h2 id="4-key-ideas-assembly-teaches-you">4. Key ideas assembly teaches you<a class="h-anchor" href="#4-key-ideas-assembly-teaches-you" aria-label="Link to this section">#</a></h2>
+<p>Even if you never write it, assembly explains things you&#39;ll meet in every language:</p>
+<ul>
+<li><strong>Registers and memory addresses.</strong> Variables are really just named places in memory.</li>
+<li><strong>Jumps.</strong> <code>if</code>, <code>for</code> and <code>while</code> in every language become compare-and-jump instructions underneath.</li>
+<li><strong>The stack.</strong> When one function calls another, the CPU saves where to come back to on a region of memory called the <strong>stack</strong>. A &quot;stack overflow&quot; error means a program called functions so deeply (often by endless recursion) that this region ran out.</li>
+<li><strong>Pointers.</strong> A value can be the <em>address</em> of other data. C (Lesson 5) exposes this directly; Python and Java hide it.</li>
+</ul>
+<h2 id="5-where-assembly-is-still-used">5. Where assembly is still used<a class="h-anchor" href="#5-where-assembly-is-still-used" aria-label="Link to this section">#</a></h2>
+<p>Almost nobody writes whole programs in assembly now, because compilers (next lesson) usually produce code as good or better, far faster. But it still shows up in:</p>
+<ul>
+<li><strong>Very low-level code</strong>: the first instructions a computer runs when it boots, parts of operating system kernels.</li>
+<li><strong>Tiny devices</strong>: some microcontrollers with very little memory.</li>
+<li><strong>Performance hot spots</strong>: hand-tuned maths routines, video codecs, and some of the kernels that make AI run fast on GPUs.</li>
+<li><strong>Security and reverse engineering</strong>: reading the machine code of a program to find bugs or malware.</li>
+</ul>
+<h2 id="6-the-big-lesson-layers-of-abstraction">6. The big lesson: layers of abstraction<a class="h-anchor" href="#6-the-big-lesson-layers-of-abstraction" aria-label="Link to this section">#</a></h2>
+<p>Computing history is a story of <strong>abstraction</strong>: hiding messy detail behind a simpler interface so people can think about bigger problems.</p>
+<div class="code-block"><pre><code class="hljs">Your idea
+  ↓
+Python / Java / JavaScript code      ← Lesson 7 onward
+  ↓
+Compiler or interpreter
+  ↓
+Assembly / machine code              ← this lesson
+  ↓
+CPU instructions → logic gates       ← Lesson 2
+  ↓
+Transistors switching 0 and 1        ← Lesson 1</code></pre></div>
+<p>Each layer lets you ignore the ones below it most of the time. An LLM writing code for you in 2026 is simply the newest layer on top of this stack.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Machine code</strong>: raw binary instructions the CPU executes</li>
+<li><strong>Opcode / operand</strong>: the &quot;what to do&quot; and &quot;with what&quot; parts of an instruction</li>
+<li><strong>ISA</strong>: the instruction vocabulary of a processor family (x86-64, ARM, RISC-V)</li>
+<li><strong>RISC vs CISC</strong>: simple-and-fast instructions vs rich-and-complex ones</li>
+<li><strong>Assembly</strong>: human-readable names for machine instructions</li>
+<li><strong>Assembler</strong>: translates assembly to machine code</li>
+<li><strong>Stack</strong>: memory region that tracks function calls</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why can&#39;t an app built for an x86 laptop run directly on an ARM phone?</li>
+<li>What does an <code>if</code> statement turn into at the machine level?</li>
+<li>Name two places assembly is still written today.</li>
+<li>In your own words, what is &quot;abstraction&quot;?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M2.html">Lesson 2</a> · <strong>Next:</strong> <a href="../books/M4.html">Lesson 4: Hands-on assembly: your first x86-64 programs</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M3" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M2.html" rel="prev" data-book="M2"><small>← Previous on the Start-here path</small><strong>M2: From switches to a thinking machine (logic gates and the CPU)</strong></a><a class="pn pn-next part-M" href="../books/M7.html" rel="next" data-book="M7"><small>Next → on the Start-here path</small><strong>M7: High-level languages, compilers and interpreters</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C8: How databases work inside · Binary to LLMs</title>
+<meta name="description" content="How databases work inside. How a database lays data out on disk in pages, and row stores vs column stores; B-trees and B+ trees, and why almost every index is one; LSM trees, the write-optimised alternative; Indexes, query plans and EXPLAIN in SQLite, and the basics of query optimisation;…">
+<meta property="og:title" content="C8: How databases work inside · Binary to LLMs">
+<meta property="og:description" content="How databases work inside. How a database lays data out on disk in pages, and row stores vs column stores; B-trees and B+ trees, and why almost every index is one; LSM trees, the write-optimised alternative; Indexes, query plans and EXPLAIN in SQLite, and the basics of query optimisation;…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-C" data-book="C8" data-next="books/C9.html" data-prev="books/C7.html" data-up="floors/1971.html" data-down="floors/1969.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-a-database-is-a-program-that-fights-the-disk">1. A database is a program that fights the disk</a></li><li class="toc-2"><a href="#2-storage-pages-heaps-and-the-buffer-pool">2. Storage: pages, heaps and the buffer pool</a></li><li class="toc-2"><a href="#3-row-stores-vs-column-stores">3. Row stores vs column stores</a></li><li class="toc-2"><a href="#4-b-trees-and-b-trees">4. B-trees and B+ trees</a></li><li class="toc-3"><a href="#41-why-not-a-hash-table-or-a-binary-tree">4.1 Why not a hash table or a binary tree?</a></li><li class="toc-3"><a href="#42-the-rules">4.2 The rules</a></li><li class="toc-3"><a href="#43-b-trees">4.3 B+ trees</a></li><li class="toc-2"><a href="#5-lsm-trees-built-for-writes">5. LSM trees: built for writes</a></li><li class="toc-2"><a href="#6-indexes-and-query-plans">6. Indexes and query plans</a></li><li class="toc-2"><a href="#7-query-optimisation-basics">7. Query optimisation basics</a></li><li class="toc-2"><a href="#8-transactions-and-acid">8. Transactions and ACID</a></li><li class="toc-2"><a href="#9-isolation-levels-and-anomalies">9. Isolation levels and anomalies</a></li><li class="toc-2"><a href="#10-locking-vs-mvcc">10. Locking vs MVCC</a></li><li class="toc-2"><a href="#11-write-ahead-logging-and-recovery">11. Write-ahead logging and recovery</a></li><li class="toc-2"><a href="#12-replication-and-sharding">12. Replication and sharding</a></li><li class="toc-2"><a href="#13-oltp-vs-olap">13. OLTP vs OLAP</a></li><li class="toc-2"><a href="#14-nosql-families">14. NoSQL families</a></li><li class="toc-2"><a href="#15-how-this-field-got-here">15. How this field got here</a></li><li class="toc-2"><a href="#16-how-ai-is-changing-it">16. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-C" data-book-page="C8">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1970.html">Floor 1970</a></li><li><span aria-current="page">C8: How databases work inside</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-C">C</span> CS core · CS core (the university syllabus, explained)</p>
+  <h1><span class="book-head-id">C8</span> How databases work inside</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who can write SQL and now wants to know what the database does with it, so queries stop being magic and slow queries stop being a mystery · <strong>Before this:</strong> <a href="../books/M11.html">Lesson 11</a> · <strong>Time to read:</strong> about 45 minutes, plus 2 to 3 hours for the build-alongs</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="C8" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/cs-core/C08-database-internals.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>How a database lays data out on disk in pages, and row stores vs column stores</li><li>B-trees and B+ trees, and why almost every index is one</li><li>LSM trees, the write-optimised alternative</li><li>Indexes, query plans and <code>EXPLAIN</code> in SQLite, and the basics of query optimisation</li><li>Transactions, ACID, isolation levels and the anomalies they prevent</li><li>Locking vs MVCC, write-ahead logging and crash recovery</li><li>Replication, sharding, OLTP vs OLAP, and the NoSQL families</li><li>Build along: a crash-safe key-value store with compaction, a mini B-tree, a toy LSM tree and a toy MVCC store</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M11.html" data-book="M11" title="Data, databases and SQL"><span class="chip-id">M11</span><span class="chip-title">Data, databases and SQL</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1970.html"><span class="chip-id">1970</span><span class="chip-title">Floor 1970</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C08-db-internals"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/cs-core/C08-db-internals</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-a-database-is-a-program-that-fights-the-disk">1. A database is a program that fights the disk<a class="h-anchor" href="#1-a-database-is-a-program-that-fights-the-disk" aria-label="Link to this section">#</a></h2>
+<p>A database is ordinary software (SQLite is a C library). Its job is to keep data <strong>safe</strong> (nothing lost in a crash), <strong>correct</strong> under many users, and <strong>fast</strong>. The enemy is storage speed:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Operation</th>
+<th>Rough time</th>
+</tr></thead>
+<tbody><tr><td>Read from RAM</td>
+<td>about 100 nanoseconds</td>
+</tr>
+<tr><td>Random read from an NVMe SSD</td>
+<td>tens of microseconds</td>
+</tr>
+<tr><td>Random read from a spinning hard disk</td>
+<td>about 10 milliseconds</td>
+</tr>
+</tbody></table></div>
+<p>Disks are also far faster at <strong>sequential</strong> access (reading neighbouring bytes) than random access, and they read whole <strong>blocks</strong>, never single bytes. Nearly every design in this lesson either reduces random reads or turns random writes into sequential ones.</p>
+<h2 id="2-storage-pages-heaps-and-the-buffer-pool">2. Storage: pages, heaps and the buffer pool<a class="h-anchor" href="#2-storage-pages-heaps-and-the-buffer-pool" aria-label="Link to this section">#</a></h2>
+<p>Databases split files into fixed-size <strong>pages</strong>: 4096 bytes by default in SQLite, 8 KB in PostgreSQL, 16 KB in MySQL&#39;s InnoDB. A page is the unit of reading, writing and caching.</p>
+<p>A common layout is the <strong>slotted page</strong>: a header, an array of slots pointing to rows, and the rows packed from the end of the page backwards. Free space sits in the middle, so rows can be variable length and can move inside the page without changing their slot number.</p>
+<div class="code-block"><pre><code class="hljs">+--------+------+------+------+------------- free -------------+-------+-------+-------+
+| header | slot1| slot2| slot3|  --&gt;                       &lt;--  | row 3 | row 2 | row 1 |
++--------+------+------+------+---------------------------------+-------+-------+-------+</code></pre></div>
+<p>A table stored as unordered pages is a <strong>heap file</strong>. A row is found by its page number and slot, a <strong>row id</strong>. The <strong>buffer pool</strong> is the database&#39;s own cache of pages in RAM. When it is full, a policy such as LRU (least recently used) evicts a page, writing it back first if it is <strong>dirty</strong> (changed in memory).</p>
+<h2 id="3-row-stores-vs-column-stores">3. Row stores vs column stores<a class="h-anchor" href="#3-row-stores-vs-column-stores" aria-label="Link to this section">#</a></h2>
+<p>Take an <code>orders</code> table with columns <code>order_id, customer_id, city, amount</code>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th>Row store</th>
+<th>Column store</th>
+</tr></thead>
+<tbody><tr><td>On disk</td>
+<td>Whole rows together: <code>(1, 42, Pune, 900) (2, 7, Delhi, 250) ...</code></td>
+<td>Each column together: <code>1 2 3 ...</code>, <code>42 7 ...</code>, <code>Pune Delhi ...</code></td>
+</tr>
+<tr><td>Great at</td>
+<td>Fetching or updating whole rows: &quot;show order 1042&quot;</td>
+<td>Scanning a few columns of many rows: &quot;average amount per city&quot;</td>
+</tr>
+<tr><td>Examples</td>
+<td>PostgreSQL, MySQL, SQLite, Oracle</td>
+<td>DuckDB, ClickHouse, Snowflake, BigQuery, Parquet files</td>
+</tr>
+</tbody></table></div>
+<p>Column stores read only the columns a query needs and <strong>compress</strong> brilliantly, because a column holds similar values (city names repeat, so store each once plus small codes). They also process values in batches (<strong>vectorised execution</strong>), which suits modern CPUs. The price: inserting one row touches every column file. Hence section 14: OLTP uses row stores, analytics uses column stores.</p>
+<h2 id="4-b-trees-and-b-trees">4. B-trees and B+ trees<a class="h-anchor" href="#4-b-trees-and-b-trees" aria-label="Link to this section">#</a></h2>
+<h3 id="41-why-not-a-hash-table-or-a-binary-tree">4.1 Why not a hash table or a binary tree?<a class="h-anchor" href="#41-why-not-a-hash-table-or-a-binary-tree" aria-label="Link to this section">#</a></h3>
+<p>A hash table finds one key fast but cannot answer <code>WHERE amount BETWEEN 1000 AND 2000</code> or <code>ORDER BY</code>. A binary search tree is ordered, but each node holds one key, so a billion keys means about 30 levels, each possibly a random disk read. Rudolf Bayer and Edward McCreight&#39;s fix (1970, at Boeing) was the <strong>B-tree</strong>: make each node a whole page holding hundreds of sorted keys.</p>
+<h3 id="42-the-rules">4.2 The rules<a class="h-anchor" href="#42-the-rules" aria-label="Link to this section">#</a></h3>
+<p>With minimum degree t, every node except the root holds between t − 1 and 2t − 1 sorted keys; a node with k keys has k + 1 children, and child i holds keys between keys i − 1 and i. <strong>All leaves sit at the same depth</strong>, so the tree is always balanced.</p>
+<p><strong>Search:</strong> binary search inside the node, follow the right child, repeat. <strong>Insert:</strong> walk down to a leaf and insert. If a node on the way is full, <strong>split</strong> it: the middle key moves up into the parent and the rest become two half-full nodes. If the root splits, the tree grows one level <strong>at the top</strong>, which keeps all leaves level.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from btree.py: split a full child of parent (t = minimum degree)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">_split_child</span>(<span class="hljs-params">self, parent, i</span>):
+    t = <span class="hljs-variable language_">self</span>.t
+    full = parent.children[i]
+    right = Node(leaf=full.leaf)
+    mid_key, mid_val = full.keys[t - <span class="hljs-number">1</span>], full.values[t - <span class="hljs-number">1</span>]
+    right.keys, full.keys = full.keys[t:], full.keys[:t - <span class="hljs-number">1</span>]
+    right.values, full.values = full.values[t:], full.values[:t - <span class="hljs-number">1</span>]
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> full.leaf:
+        right.children, full.children = full.children[t:], full.children[:t]
+    parent.keys.insert(i, mid_key)              <span class="hljs-comment"># middle key moves up</span>
+    parent.values.insert(i, mid_val)
+    parent.children.insert(i + <span class="hljs-number">1</span>, right)</code></pre></div>
+<p>Height grows with log base (fanout) of n. With about 100 keys per node, 100,000 keys need 3 levels, and a billion need about 5. Running <code>btree.py</code> with t = 50 on 100,000 random keys prints <code>height: 3</code> and <code>nodes read to find one key: 3</code>. Real databases keep the top levels in the buffer pool, so a lookup often costs one or two disk reads. The tests insert thousands of random keys for t = 2, 3 and 8, check every B-tree rule after each run, and compare searches and range scans with a Python dict.</p>
+<h3 id="43-b-trees">4.3 B+ trees<a class="h-anchor" href="#43-b-trees" aria-label="Link to this section">#</a></h3>
+<p>Real databases (InnoDB, PostgreSQL, SQLite&#39;s tables) and file systems such as NTFS and XFS use the <strong>B+ tree</strong> variant:</p>
+<ul>
+<li>Values (or row pointers) live <strong>only in the leaves</strong>; inner nodes hold only keys for routing, so they fit more keys and the tree is shallower.</li>
+<li>Leaves are <strong>linked</strong> left to right, so a range scan finds the first key and then walks sideways.</li>
+</ul>
+<p>Our mini tree is a plain B-tree to stay short; turning it into a B+ tree is exercise 2.</p>
+<p><strong>Clustered vs secondary indexes.</strong> In InnoDB and SQLite tables, the table itself is a B+ tree ordered by primary key, with rows in the leaves: a <strong>clustered index</strong>. Any other index is a <strong>secondary index</strong> whose leaves store the primary key, so a lookup goes secondary index → primary key → row.</p>
+<h2 id="5-lsm-trees-built-for-writes">5. LSM trees: built for writes<a class="h-anchor" href="#5-lsm-trees-built-for-writes" aria-label="Link to this section">#</a></h2>
+<p>B-trees update pages in place, so each small write can mean a random page write. Write-heavy systems (Cassandra, RocksDB, LevelDB, HBase, ScyllaDB) use the <strong>log-structured merge tree</strong> (LSM tree, O&#39;Neil and colleagues, 1996):</p>
+<ol>
+<li>Writes go to the <strong>write-ahead log</strong> (for safety) and an in-memory sorted table, the <strong>memtable</strong>.</li>
+<li>When the memtable fills, it is written out in one sequential pass as an immutable sorted file, an <strong>SSTable</strong> (sorted string table).</li>
+<li>Reads check the memtable, then SSTables <strong>from newest to oldest</strong>. A <strong>Bloom filter</strong> per SSTable (a small bit array that answers &quot;definitely not here&quot; or &quot;maybe here&quot;) skips most files.</li>
+<li><strong>Compaction</strong> merges SSTables in the background, keeping only the newest version of each key and dropping deleted keys, which are marked by <strong>tombstones</strong>.</li>
+</ol>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from lsm.py</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get</span>(<span class="hljs-params">self, key</span>):
+    <span class="hljs-keyword">if</span> key <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.memtable:
+        v = <span class="hljs-variable language_">self</span>.memtable[key]
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">if</span> v <span class="hljs-keyword">is</span> TOMB <span class="hljs-keyword">else</span> v
+    <span class="hljs-keyword">for</span> keys, vals <span class="hljs-keyword">in</span> <span class="hljs-built_in">reversed</span>(<span class="hljs-variable language_">self</span>.runs):          <span class="hljs-comment"># newest run first</span>
+        i = bisect.bisect_left(keys, key)            <span class="hljs-comment"># binary search inside a sorted run</span>
+        <span class="hljs-keyword">if</span> i &lt; <span class="hljs-built_in">len</span>(keys) <span class="hljs-keyword">and</span> keys[i] == key:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">if</span> vals[i] <span class="hljs-keyword">is</span> TOMB <span class="hljs-keyword">else</span> vals[i]
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span></code></pre></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th>B-tree</th>
+<th>LSM tree</th>
+</tr></thead>
+<tbody><tr><td>Writes</td>
+<td>Random in-place page writes</td>
+<td>Sequential appends, very fast</td>
+</tr>
+<tr><td>Reads</td>
+<td>One root-to-leaf path</td>
+<td>May check several files (Bloom filters help)</td>
+</tr>
+<tr><td>Hidden cost</td>
+<td>Page splits, fragmentation</td>
+<td>Compaction rewrites data many times (<strong>write amplification</strong>)</td>
+</tr>
+<tr><td>Typical use</td>
+<td>General OLTP databases</td>
+<td>Write-heavy, time series, logs</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-indexes-and-query-plans">6. Indexes and query plans<a class="h-anchor" href="#6-indexes-and-query-plans" aria-label="Link to this section">#</a></h2>
+<p>An <strong>index</strong> is a separate B+ tree (usually) mapping column values to rows. It makes reads on that column fast and every write slightly slower, because the index must be updated too. <code>EXPLAIN QUERY PLAN</code> asks SQLite how it will run a query. <code>explain_demo.py</code> builds 200,000 orders in an in-memory database:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">q = <span class="hljs-string">&quot;SELECT order_id, amount FROM orders WHERE customer_id = ?&quot;</span>
+plan(con, q, (<span class="hljs-number">1234</span>,))      <span class="hljs-comment"># [&#x27;SCAN orders&#x27;]                     4.0 ms per query</span>
+con.execute(<span class="hljs-string">&quot;CREATE INDEX idx_orders_customer ON orders(customer_id)&quot;</span>)
+plan(con, q, (<span class="hljs-number">1234</span>,))      <span class="hljs-comment"># [&#x27;SEARCH orders USING INDEX idx_orders_customer (customer_id=?)&#x27;]</span>
+                           <span class="hljs-comment">#                                     0.003 ms per query</span></code></pre></div>
+<p><strong>SCAN</strong> reads every row; <strong>SEARCH</strong> walks the index. The measured run here was over 1000 times faster. More lessons from the same script:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Query</th>
+<th>Plan</th>
+<th>Why</th>
+</tr></thead>
+<tbody><tr><td><code>WHERE order_id = 5</code></td>
+<td><code>SEARCH ... USING INTEGER PRIMARY KEY</code></td>
+<td>The table is a B+ tree on its key</td>
+</tr>
+<tr><td><code>SELECT customer_id ... WHERE customer_id &gt; 19990</code></td>
+<td><code>USING COVERING INDEX</code></td>
+<td>The index holds every needed column, so the table is never touched</td>
+</tr>
+<tr><td><code>WHERE customer_id + 0 = 1234</code></td>
+<td><code>SCAN</code></td>
+<td>An expression on the column hides it from the index</td>
+</tr>
+<tr><td>Index on <code>(city, amount)</code>, <code>WHERE city = &#39;Pune&#39; AND amount &gt; 19000</code></td>
+<td><code>SEARCH ... (city=? AND amount&gt;?)</code></td>
+<td>Composite index used left to right</td>
+</tr>
+<tr><td>Same index, <code>WHERE amount &gt; 19000</code></td>
+<td><code>SCAN</code></td>
+<td>Leftmost column missing, like a phone book sorted by surname searched by first name</td>
+</tr>
+</tbody></table></div>
+<p>PostgreSQL and MySQL have <code>EXPLAIN</code> too; PostgreSQL&#39;s <code>EXPLAIN ANALYZE</code> actually runs the query and shows real times and row counts per step.</p>
+<h2 id="7-query-optimisation-basics">7. Query optimisation basics<a class="h-anchor" href="#7-query-optimisation-basics" aria-label="Link to this section">#</a></h2>
+<p>SQL is declarative, so the database chooses <em>how</em>. A query passes through:</p>
+<ol>
+<li><strong>Parse</strong> into a tree, check names and types.</li>
+<li><strong>Rewrite</strong> into an equivalent but better form, for example pushing filters down so rows are discarded early.</li>
+<li><strong>Plan:</strong> enumerate candidate plans (which indexes, join order, join algorithm) and estimate each one&#39;s cost.</li>
+<li><strong>Execute</strong> the cheapest.</li>
+</ol>
+<p>Costs come from <strong>statistics</strong>: row counts, distinct values, histograms of value distributions, gathered by <code>ANALYZE</code>. The key estimate is <strong>selectivity</strong>: what fraction of rows pass a filter. An index wins when few rows match; for a filter matching half the table, a full scan is cheaper than jumping around through the index.</p>
+<p>Three join algorithms:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Algorithm</th>
+<th>How</th>
+<th>Best when</th>
+</tr></thead>
+<tbody><tr><td>Nested loop</td>
+<td>For each row of A, find matches in B (ideally via an index on B)</td>
+<td>A is small, B has an index</td>
+</tr>
+<tr><td>Hash join</td>
+<td>Build a hash table on the smaller input, probe it with the other</td>
+<td>Large inputs, equality joins</td>
+</tr>
+<tr><td>Sort-merge join</td>
+<td>Sort both on the join key, walk them together</td>
+<td>Inputs already sorted, or range conditions</td>
+</tr>
+</tbody></table></div>
+<p>Join order matters enormously: joining 10 tables has millions of possible orders, so optimisers use dynamic programming (the approach of IBM&#39;s System R in 1979) or heuristics. Out-of-date statistics are a classic cause of a query that suddenly turns slow.</p>
+<h2 id="8-transactions-and-acid">8. Transactions and ACID<a class="h-anchor" href="#8-transactions-and-acid" aria-label="Link to this section">#</a></h2>
+<p>A <strong>transaction</strong> groups operations into one all-or-nothing unit:</p>
+<div class="code-block" data-lang="SQL"><pre><code class="hljs language-sql"><span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-keyword">UPDATE</span> accounts <span class="hljs-keyword">SET</span> balance <span class="hljs-operator">=</span> balance <span class="hljs-operator">-</span> <span class="hljs-number">500</span> <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+<span class="hljs-keyword">UPDATE</span> accounts <span class="hljs-keyword">SET</span> balance <span class="hljs-operator">=</span> balance <span class="hljs-operator">+</span> <span class="hljs-number">500</span> <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">2</span>;
+<span class="hljs-keyword">COMMIT</span>;</code></pre></div>
+<p><strong>ACID</strong> names its four promises:</p>
+<ul>
+<li><strong>Atomicity:</strong> all of it happens or none of it. A crash between the two updates must not lose ₹500.</li>
+<li><strong>Consistency:</strong> the data moves from one valid state to another, respecting constraints (keys, <code>CHECK</code>, foreign keys).</li>
+<li><strong>Isolation:</strong> concurrent transactions do not see each other&#39;s half-done work; ideally the result equals some one-at-a-time order.</li>
+<li><strong>Durability:</strong> once <code>COMMIT</code> returns, the change survives a crash or power cut.</li>
+</ul>
+<p>Atomicity and durability come from logging (section 11); isolation from locking or MVCC (section 10).</p>
+<h2 id="9-isolation-levels-and-anomalies">9. Isolation levels and anomalies<a class="h-anchor" href="#9-isolation-levels-and-anomalies" aria-label="Link to this section">#</a></h2>
+<p>Perfect isolation is expensive, so databases offer weaker levels that allow specific <strong>anomalies</strong>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Anomaly</th>
+<th>What happens</th>
+</tr></thead>
+<tbody><tr><td>Dirty read</td>
+<td>You read another transaction&#39;s uncommitted change, which is later rolled back</td>
+</tr>
+<tr><td>Non-repeatable read</td>
+<td>You read a row twice and get different values, because someone committed in between</td>
+</tr>
+<tr><td>Phantom read</td>
+<td>You run the same <code>WHERE</code> twice and new rows appear</td>
+</tr>
+<tr><td>Lost update</td>
+<td>Two transactions read 100, add 10 and add 20, both write; one addition vanishes</td>
+</tr>
+<tr><td>Write skew</td>
+<td>Two doctors each check &quot;at least one other doctor is on call&quot;, each go off call; now nobody is</td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Level (SQL standard)</th>
+<th>Prevents</th>
+</tr></thead>
+<tbody><tr><td>Read uncommitted</td>
+<td>Almost nothing</td>
+</tr>
+<tr><td>Read committed</td>
+<td>Dirty reads (PostgreSQL&#39;s default)</td>
+</tr>
+<tr><td>Repeatable read</td>
+<td>Also non-repeatable reads (MySQL InnoDB&#39;s default)</td>
+</tr>
+<tr><td>Serializable</td>
+<td>Everything: the result equals some serial order</td>
+</tr>
+</tbody></table></div>
+<p>Real implementations differ from the standard&#39;s wording. PostgreSQL&#39;s repeatable read is really <strong>snapshot isolation</strong>, which stops lost updates on the same row but allows write skew. Practical rule: know your database&#39;s default, and when correctness depends on a check-then-write, use <code>SERIALIZABLE</code>, a <code>SELECT ... FOR UPDATE</code> lock, or a constraint.</p>
+<h2 id="10-locking-vs-mvcc">10. Locking vs MVCC<a class="h-anchor" href="#10-locking-vs-mvcc" aria-label="Link to this section">#</a></h2>
+<p><strong>Two-phase locking (2PL):</strong> a transaction takes shared locks to read and exclusive locks to write, and releases nothing until it is done (strict 2PL releases at commit). This gives serializability, but readers block writers and writers block readers, and two transactions waiting on each other&#39;s locks form a <strong>deadlock</strong>, which the database breaks by aborting one.</p>
+<p><strong>MVCC (multi-version concurrency control)</strong> keeps <strong>several versions</strong> of each row. Every transaction reads from a <strong>snapshot</strong> taken when it started, so readers never block writers. Two transactions writing the same row conflict: usually the first to commit wins and the other aborts or waits. PostgreSQL, Oracle, InnoDB and SQL Server all offer MVCC. The cost is garbage: old versions must be cleaned up (PostgreSQL&#39;s <code>VACUUM</code>).</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from mvcc.py (simplified)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">read</span>(<span class="hljs-params">self, key</span>):
+    <span class="hljs-keyword">if</span> key <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.writes:                          <span class="hljs-comment"># read your own writes</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.writes[key]
+    visible = [v <span class="hljs-keyword">for</span> ts, v <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.store.versions.get(key, []) <span class="hljs-keyword">if</span> ts &lt;= <span class="hljs-variable language_">self</span>.snapshot]
+    <span class="hljs-keyword">return</span> visible[-<span class="hljs-number">1</span>] <span class="hljs-keyword">if</span> visible <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">commit</span>(<span class="hljs-params">self</span>):
+    <span class="hljs-keyword">for</span> key <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.writes:                         <span class="hljs-comment"># first committer wins</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">any</span>(ts &gt; <span class="hljs-variable language_">self</span>.snapshot <span class="hljs-keyword">for</span> ts, _ <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.store.versions.get(key, [])):
+            <span class="hljs-keyword">raise</span> Conflict(<span class="hljs-string">f&quot;write-write conflict on <span class="hljs-subst">{key!r}</span>&quot;</span>)
+    ...</code></pre></div>
+<p>Running <code>mvcc.py</code>: a reader that started before a write still sees the old balance (100) while new transactions see 50; then two transactions both try <code>balance + something</code>, the first commits and the second is aborted instead of silently losing an update.</p>
+<h2 id="11-write-ahead-logging-and-recovery">11. Write-ahead logging and recovery<a class="h-anchor" href="#11-write-ahead-logging-and-recovery" aria-label="Link to this section">#</a></h2>
+<p>Writing pages in place is dangerous: a crash halfway leaves a torn page. The <strong>write-ahead logging</strong> rule: <em>before a changed page reaches disk, a log record describing the change must already be safely on disk.</em> The log is append-only, so writing it is sequential and fast.</p>
+<ul>
+<li><strong>Commit</strong> means &quot;the commit record is in the log and <code>fsync</code> has returned&quot;. <code>fsync</code> forces the operating system to push its cached data to the physical device; without it, &quot;written&quot; data may still sit in RAM.</li>
+<li>Pages are written back lazily. A <strong>checkpoint</strong> periodically flushes dirty pages and notes how far the log is applied, so recovery need not start from the beginning of time.</li>
+<li><strong>Recovery</strong> after a crash: <strong>redo</strong> logged changes of committed transactions that may not have reached the pages, and <strong>undo</strong> changes of transactions that never committed. The standard algorithm is <strong>ARIES</strong> (C. Mohan and colleagues at IBM, 1992).</li>
+</ul>
+<p>PostgreSQL calls its log the WAL; SQLite has a rollback journal and an optional WAL mode. Replication often works by shipping the log to other machines.</p>
+<p>Our key-value store applies the same ideas in miniature: an append-only log, a CRC32 checksum on every record, <code>fsync</code> before returning, and recovery that replays the log and <strong>cuts off a torn final record</strong> whose checksum fails.</p>
+<h2 id="12-replication-and-sharding">12. Replication and sharding<a class="h-anchor" href="#12-replication-and-sharding" aria-label="Link to this section">#</a></h2>
+<p><strong>Replication</strong> keeps copies on several machines for safety and read capacity.</p>
+<ul>
+<li><strong>Leader-follower</strong> (primary-replica): writes go to the leader, which streams its log to followers. <strong>Synchronous</strong> replication waits for a follower before confirming a commit (safer, slower); <strong>asynchronous</strong> does not (faster, but a leader crash can lose the last few commits, and readers of a follower may see stale data, called <strong>replication lag</strong>).</li>
+<li><strong>Multi-leader:</strong> several nodes accept writes (for example one per region) and must resolve conflicting writes.</li>
+<li><strong>Leaderless</strong> (Amazon&#39;s Dynamo design, Cassandra): write to W of N replicas, read from R; if R + W &gt; N, every read overlaps at least one replica holding the latest write.</li>
+</ul>
+<p><strong>Sharding</strong> (partitioning) splits data across machines when one machine cannot hold it or keep up. <strong>Range sharding</strong> (A to F on shard 1) keeps ranges together but can create hot spots; <strong>hash sharding</strong> spreads load evenly but scatters ranges. CS Core 9 shows consistent hashing, which limits data movement when shards are added. Transactions across shards need coordination such as <strong>two-phase commit</strong> (prepare everywhere, then commit everywhere), which is slow and blocks if the coordinator fails.</p>
+<h2 id="13-oltp-vs-olap">13. OLTP vs OLAP<a class="h-anchor" href="#13-oltp-vs-olap" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th>OLTP (online transaction processing)</th>
+<th>OLAP (online analytical processing)</th>
+</tr></thead>
+<tbody><tr><td>Work</td>
+<td>Many small reads and writes: place order, update stock</td>
+<td>Few huge read queries: revenue by month by region</td>
+</tr>
+<tr><td>Rows touched per query</td>
+<td>A handful, via indexes</td>
+<td>Millions, via scans</td>
+</tr>
+<tr><td>Storage</td>
+<td>Row store, B+ trees, MVCC</td>
+<td>Column store, compression, vectorised execution</td>
+</tr>
+<tr><td>Examples</td>
+<td>PostgreSQL, MySQL, SQLite</td>
+<td>DuckDB, ClickHouse, Snowflake, BigQuery</td>
+</tr>
+</tbody></table></div>
+<p>Companies usually run both: OLTP databases serve the app, and an ETL or change-data-capture pipeline copies data into a <strong>warehouse</strong> or <strong>lakehouse</strong> (Parquet files plus a table format) for analysts and ML (Lesson 11).</p>
+<h2 id="14-nosql-families">14. NoSQL families<a class="h-anchor" href="#14-nosql-families" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Family</th>
+<th>Model</th>
+<th>Examples</th>
+<th>Fits</th>
+</tr></thead>
+<tbody><tr><td>Key-value</td>
+<td>Opaque value per key</td>
+<td>Redis, DynamoDB, RocksDB</td>
+<td>Caches, sessions, counters</td>
+</tr>
+<tr><td>Document</td>
+<td>JSON-like documents</td>
+<td>MongoDB, Couchbase</td>
+<td>Nested data read as a whole</td>
+</tr>
+<tr><td>Wide-column</td>
+<td>Rows with flexible columns, partitioned by key, LSM storage</td>
+<td>Cassandra, HBase, ScyllaDB</td>
+<td>Huge write volumes, time series</td>
+</tr>
+<tr><td>Graph</td>
+<td>Nodes and edges</td>
+<td>Neo4j</td>
+<td>Relationships: fraud rings, recommendations</td>
+</tr>
+<tr><td>Search</td>
+<td>Inverted index from words to documents</td>
+<td>Elasticsearch, OpenSearch</td>
+<td>Full-text search, logs</td>
+</tr>
+<tr><td>Vector</td>
+<td>Embeddings with nearest-neighbour indexes</td>
+<td>pgvector, Milvus</td>
+<td>Semantic search, RAG (Lesson 19)</td>
+</tr>
+</tbody></table></div>
+<p>&quot;NoSQL&quot; mostly meant giving up joins or strict transactions to scale out easily. The line has blurred: PostgreSQL stores JSON and vectors, MongoDB has multi-document transactions, and <strong>NewSQL</strong> systems such as Google Spanner and CockroachDB offer SQL with distributed transactions.</p>
+<h2 id="15-how-this-field-got-here">15. How this field got here<a class="h-anchor" href="#15-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1970</td>
+<td>Codd&#39;s relational model; Bayer and McCreight&#39;s B-tree</td>
+</tr>
+<tr><td>1970s</td>
+<td>IBM System R and Berkeley&#39;s Ingres prove relational databases practical; System R&#39;s cost-based optimiser (1979)</td>
+</tr>
+<tr><td>1981</td>
+<td>Jim Gray&#39;s transaction concepts (Turing Award 1998)</td>
+</tr>
+<tr><td>1992</td>
+<td>ARIES recovery algorithm</td>
+</tr>
+<tr><td>1996</td>
+<td>The LSM tree paper</td>
+</tr>
+<tr><td>2000</td>
+<td>SQLite first released</td>
+</tr>
+<tr><td>2006 to 2007</td>
+<td>Google Bigtable and Amazon Dynamo papers spark NoSQL</td>
+</tr>
+<tr><td>2005 onward</td>
+<td>Column stores return (C-Store, then Vertica, later DuckDB and ClickHouse)</td>
+</tr>
+<tr><td>2012</td>
+<td>Google Spanner: globally distributed SQL transactions</td>
+</tr>
+</tbody></table></div>
+<h2 id="16-how-ai-is-changing-it">16. How AI is changing it<a class="h-anchor" href="#16-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Text-to-SQL:</strong> LLMs turn questions into SQL. Treat it as a draft: read the query, check its plan, and never let a model run writes against production without review.</li>
+<li><strong>Learned components:</strong> research systems replace parts of the engine with models, such as learned indexes that predict a key&#39;s position, and learned cardinality estimates for the optimiser. Most production databases still rely mainly on classic statistics.</li>
+<li><strong>Vector search everywhere:</strong> embeddings made approximate nearest-neighbour indexes (like HNSW graphs) a standard database feature.</li>
+<li><strong>Tuning assistants:</strong> tools suggest indexes and configuration from query logs; <code>EXPLAIN</code> is still how you check them.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All files are in <code>code/cs-core/C08-db-internals/</code>, Python 3 only (SQLite ships with Python).</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>File</th>
+<th>What it does</th>
+</tr></thead>
+<tbody><tr><td><code>kvstore.py</code></td>
+<td>Bitcask-style store: append-only log, CRC32 per record, fsync, in-memory hash index, tombstones, compaction, crash recovery</td>
+</tr>
+<tr><td><code>btree.py</code></td>
+<td>Mini B-tree: insert with splits, search, range scan, rule checker</td>
+</tr>
+<tr><td><code>lsm.py</code></td>
+<td>Toy LSM tree: memtable, sorted runs, newest-first reads, compaction</td>
+</tr>
+<tr><td><code>mvcc.py</code></td>
+<td>Toy MVCC store: snapshots, versions, first-committer-wins</td>
+</tr>
+<tr><td><code>explain_demo.py</code></td>
+<td>SQLite <code>EXPLAIN QUERY PLAN</code> before and after indexes, with timings</td>
+</tr>
+<tr><td><code>test_db.py</code></td>
+<td>8 tests: <code>python3 -m unittest -v test_db.py</code></td>
+</tr>
+</tbody></table></div>
+<p>The heart of the key-value store. Every record is <code>crc | key length | value length | key | value</code>; the index maps each key to where its newest value sits in the file:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from kvstore.py (simplified)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">put</span>(<span class="hljs-params">self, key: <span class="hljs-built_in">str</span>, value: <span class="hljs-built_in">str</span></span>):
+    <span class="hljs-variable language_">self</span>.index[key] = <span class="hljs-variable language_">self</span>._append(key.encode(), value.encode())  <span class="hljs-comment"># (offset, length)</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get</span>(<span class="hljs-params">self, key: <span class="hljs-built_in">str</span></span>):
+    <span class="hljs-keyword">if</span> key <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.index:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+    offset, vlen = <span class="hljs-variable language_">self</span>.index[key]
+    <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-variable language_">self</span>.path, <span class="hljs-string">&quot;rb&quot;</span>) <span class="hljs-keyword">as</span> r:       <span class="hljs-comment"># one seek + one read, whatever the file size</span>
+        r.seek(offset)
+        <span class="hljs-keyword">return</span> r.read(vlen).decode()</code></pre></div>
+<p>Writing <code>counter</code> 1000 times grows the log to about 22 KB. <code>compact()</code> writes only live keys to a new file and atomically swaps it in with <code>os.replace</code>; the log shrinks to 42 bytes. Reopening the store rebuilds the index by replaying the log. The tests run 2000 random puts and deletes against a Python dict, compact, restart and compare, then append garbage to simulate a crash mid-write and check the store recovers its good records and keeps working.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Page / slotted page / heap file / buffer pool</strong></li>
+<li><strong>Row store / column store / vectorised execution</strong></li>
+<li><strong>B-tree / B+ tree / fanout / clustered and secondary index / covering index</strong></li>
+<li><strong>LSM tree / memtable / SSTable / compaction / tombstone / Bloom filter / write amplification</strong></li>
+<li><strong>Query plan / selectivity / statistics / nested loop, hash and merge joins</strong></li>
+<li><strong>ACID / isolation level / dirty read / phantom / lost update / write skew / snapshot isolation</strong></li>
+<li><strong>2PL / deadlock / MVCC / VACUUM</strong></li>
+<li><strong>WAL / fsync / checkpoint / redo and undo / ARIES</strong></li>
+<li><strong>Replication lag / quorum / sharding / two-phase commit / OLTP / OLAP</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why does a B-tree with 100 keys per node need only about 5 levels for a billion keys, and why does that matter more on disk than in RAM?</li>
+<li>You have an index on <code>(city, amount)</code>. Which of these can use it: <code>WHERE city = ?</code>, <code>WHERE amount = ?</code>, <code>WHERE city = ? AND amount &gt; ?</code>? Explain using the phone book idea.</li>
+<li>Describe the write skew anomaly with the on-call doctors example. Does snapshot isolation prevent it? What would?</li>
+<li>In the write-ahead logging rule, what must be on disk before a commit is reported, and how does recovery use the log after a crash?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Add <strong>hint files</strong> to <code>kvstore.py</code>: after compaction, save the index to a small side file so restart does not need to replay the whole log. Keep the log replay as a fallback and test both.</li>
+<li>Turn <code>btree.py</code> into a B+ tree: values only in leaves, leaves linked, and a range scan that walks the leaf chain. Compare node reads for a range query.</li>
+<li>In <code>explain_demo.py</code>, add a <code>customers</code> table, join it to <code>orders</code>, and study the plan with and without an index on the join column. Then run <code>ANALYZE</code> and see whether anything changes.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><em>Designing Data-Intensive Applications</em> by Martin Kleppmann: the best single book on storage engines, replication, partitioning and transactions in real systems.</li>
+<li><em>Database System Concepts</em> by Silberschatz, Korth and Sudarshan: the classic university textbook, with full detail on indexing, query processing and recovery.</li>
+<li><em>Database Internals</em> by Alex Petrov: storage engines (B-trees, LSM trees) and distributed database algorithms, close to real source code.</li>
+<li>C. Mohan and colleagues, &quot;ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging&quot; (1992): the recovery algorithm most databases follow.</li>
+<li>Carnegie Mellon University&#39;s Database Systems course (15-445/645) by Andy Pavlo: free lecture videos where you build parts of a real database engine.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="C8" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-C" href="../books/C7.html" rel="prev" data-book="C7"><small>← Previous on the CS core wing</small><strong>C7: Theory of computation</strong></a><a class="pn pn-next part-C" href="../books/C9.html" rel="next" data-book="C9"><small>Next → on the CS core wing</small><strong>C9: Distributed systems</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

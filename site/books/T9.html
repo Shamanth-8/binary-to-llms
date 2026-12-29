@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T9: DevOps and cloud · Binary to LLMs</title>
+<meta name="description" content="DevOps and cloud. A Linux health-check script using the commands every DevOps engineer types daily; A small Python web app packed into a Docker image that runs the same everywhere; A GitHub Actions pipeline that tests your code and builds the image on every push; A docker-compose setup that runs…">
+<meta property="og:title" content="T9: DevOps and cloud · Binary to LLMs">
+<meta property="og:description" content="DevOps and cloud. A Linux health-check script using the commands every DevOps engineer types daily; A small Python web app packed into a Docker image that runs the same everywhere; A GitHub Actions pipeline that tests your code and builds the image on every push; A docker-compose setup that runs…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-T" data-book="T9" data-next="books/T10.html" data-prev="books/T8.html" data-up="floors/2007.html" data-down="floors/2005.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-how-ai-changed-it">2. How AI changed it</a></li><li class="toc-2"><a href="#3-the-stack-today">3. The stack today</a></li><li class="toc-2"><a href="#4-roadmap">4. Roadmap</a></li><li class="toc-2"><a href="#5-build-along-linux-and-bash-basics">5. Build along: Linux and bash basics</a></li><li class="toc-2"><a href="#6-build-along-put-a-python-app-in-a-container">6. Build along: put a Python app in a container</a></li><li class="toc-2"><a href="#7-build-along-ci-with-github-actions-and-app--database-with-compose">7. Build along: CI with GitHub Actions, and app + database with compose</a></li><li class="toc-2"><a href="#8-working-with-ai-tools-in-this-field">8. Working with AI tools in this field</a></li><li class="toc-2"><a href="#9-jobs-and-next-steps">9. Jobs and next steps</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-T" data-book-page="T9">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/2006.html">Floor 2006</a></li><li><span aria-current="page">T9: DevOps and cloud</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-T">T</span> Build-along tracks · Build-along tracks by field</p>
+  <h1><span class="book-head-id">T9</span> DevOps and cloud</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who wants to be the person who gets code running reliably for real users, or an ML engineer who wants to deploy their own models · <strong>Before this:</strong> <a href="../books/M8.html">Lesson 8: Operating systems</a>, <a href="../books/M13.html">Lesson 13: How modern software is built</a>, <a href="../books/M22.html">Lesson 22: Coding agents</a>; <a href="../books/M5.html">Lesson 5: C</a> helps you understand what a compiled binary is · <strong>Time:</strong> 8 to 10 weeks for the roadmap, one weekend for the build-alongs</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="T9" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/tracks/T09-devops-and-cloud.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll be able to build</h2><ul><li>A Linux health-check script using the commands every DevOps engineer types daily</li><li>A small Python web app packed into a Docker image that runs the same everywhere</li><li>A GitHub Actions pipeline that tests your code and builds the image on every push</li><li>A docker-compose setup that runs the app and a PostgreSQL database together, with data that survives restarts</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M8.html" data-book="M8" title="Operating systems, the manager in the middle"><span class="chip-id">M8</span><span class="chip-title">Operating systems, the manager in the middle</span></a><a class="chip part-M" href="../books/M13.html" data-book="M13" title="How modern software is built and run"><span class="chip-id">M13</span><span class="chip-title">How modern software is built and run</span></a><a class="chip part-M" href="../books/M22.html" data-book="M22" title="Coding agents and vibe coding"><span class="chip-id">M22</span><span class="chip-title">Coding agents and vibe coding</span></a><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/2006.html"><span class="chip-id">2006</span><span class="chip-title">Floor 2006</span></a><a class="chip chip-floor" href="../floors/2009.html"><span class="chip-id">2009</span><span class="chip-title">Floor 2009</span></a><a class="chip chip-floor" href="../floors/2013.html"><span class="chip-id">2013</span><span class="chip-title">Floor 2013</span></a><a class="chip chip-floor" href="../floors/2014.html"><span class="chip-id">2014</span><span class="chip-title">Floor 2014</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/tracks/T09-devops"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/tracks/T09-devops</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>DevOps answers one question: <strong>how do we get code from a developer&#39;s laptop to users quickly, safely, and keep it running?</strong></p>
+<p><strong>The sysadmin era (1970s to 2000s).</strong> Companies bought physical servers and put them in a server room. <strong>System administrators</strong> installed the operating system by hand, configured each machine, wrote shell scripts, and got woken up at night when something broke. Developers wrote code and &quot;threw it over the wall&quot; to operations. Releases happened every few months and were scary, because nobody could be sure the server matched the developer&#39;s machine.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+<th>Why it matters</th>
+</tr></thead>
+<tbody><tr><td>1969 to 1991</td>
+<td><strong>Unix</strong>, then <strong>Linux</strong></td>
+<td>Servers become cheap, scriptable, text-configured machines (<a href="../books/M8.html">Lesson 8</a>)</td>
+</tr>
+<tr><td>Late 1990s</td>
+<td><strong>LAMP</strong> stack, VMware&#39;s PC virtualization (1999)</td>
+<td>Websites everywhere. <strong>Virtual machines</strong> let one physical server act as several</td>
+</tr>
+<tr><td>2005</td>
+<td><strong>Puppet</strong>; Chef (2009) and Ansible (2012) follow</td>
+<td><strong>Configuration management</strong>: describe how a server should be set up in code, not by hand</td>
+</tr>
+<tr><td>2006</td>
+<td><strong>AWS</strong> launches S3 and EC2</td>
+<td>Rent servers by the hour with an API call. The cloud begins (<a href="../books/M13.html">Lesson 13</a>)</td>
+</tr>
+<tr><td>2009</td>
+<td>Flickr&#39;s &quot;10+ deploys per day&quot; talk; the first <strong>DevOpsDays</strong> in Ghent, Belgium</td>
+<td>The <strong>DevOps movement</strong>: developers and operations share responsibility and automate everything</td>
+</tr>
+<tr><td>2011</td>
+<td><strong>Jenkins</strong> (renamed from Hudson)</td>
+<td>Continuous integration servers become standard</td>
+</tr>
+<tr><td>2013</td>
+<td><strong>Docker</strong></td>
+<td>Containers become easy: package an app with everything it needs</td>
+</tr>
+<tr><td>2014</td>
+<td><strong>Kubernetes</strong> (Google); <strong>Terraform</strong> (HashiCorp); AWS Lambda</td>
+<td>Run containers across many machines; <strong>infrastructure as code</strong> for whole clouds; serverless functions</td>
+</tr>
+<tr><td>2016</td>
+<td>Google&#39;s <strong>Site Reliability Engineering</strong> book</td>
+<td>SRE spreads: run operations like a software engineering problem, with error budgets and on-call rules</td>
+</tr>
+<tr><td>2019</td>
+<td><strong>GitHub Actions</strong> CI/CD</td>
+<td>Pipelines live next to your code, free for public repos</td>
+</tr>
+</tbody></table></div>
+<p>The big idea behind all of it: <strong>treat servers like code.</strong> If a server is described in a file (a Dockerfile, a Terraform file, a pipeline YAML), you can review it, version it in Git, and rebuild it exactly. Engineers call this moving from &quot;pets&quot; (hand-cared-for servers with names) to &quot;cattle&quot; (identical, replaceable machines).</p>
+<h2 id="2-how-ai-changed-it">2. How AI changed it<a class="h-anchor" href="#2-how-ai-changed-it" aria-label="Link to this section">#</a></h2>
+<p><strong>What AI tools do well now</strong></p>
+<ul>
+<li><strong>Writing config.</strong> Dockerfiles, GitHub Actions YAML, Kubernetes manifests and Terraform files are repetitive and well documented, which is exactly what LLMs are good at. A coding agent (<a href="../books/M22.html">Lesson 22</a>) can write a working first draft in seconds.</li>
+<li><strong>Reading logs and errors.</strong> Paste a failing pipeline log or a crash trace and ask &quot;what went wrong?&quot;. Models are fast at spotting the one important line in 500 lines of noise.</li>
+<li><strong>AIOps.</strong> The name for using ML on operations data: spotting unusual spikes in metrics, grouping thousands of alerts into one incident, and suggesting a likely cause. Monitoring tools now ship with built-in AI assistants that summarise incidents.</li>
+<li><strong>Agents in the pipeline.</strong> Agents review pull requests, suggest fixes for failing CI runs, and open pull requests to update dependencies.</li>
+<li><strong>Running AI itself.</strong> Serving LLMs and ML models is now a big part of the job: GPUs, model servers, autoscaling and cost control. This overlaps with <strong>MLOps</strong> (<a href="../books/M13.html">Lesson 13</a>).</li>
+</ul>
+<p><strong>What still needs a human</strong></p>
+<ul>
+<li><strong>Permission to change production.</strong> An agent with cloud admin keys can delete a database in one command. Give tools the <strong>least privilege</strong> they need, read <code>terraform plan</code> before <code>apply</code>, and keep a human approval step before production deploys.</li>
+<li><strong>Security.</strong> Generated config often runs containers as root, opens ports to the whole internet, or hard-codes passwords. You must catch it.</li>
+<li><strong>Cost.</strong> A wrong instance size or a forgotten GPU machine can burn a month&#39;s budget in days. Someone has to own the bill.</li>
+<li><strong>Incidents.</strong> At 2 a.m. during an outage, deciding what to roll back, who to tell and what to try next is judgement, not autocomplete.</li>
+</ul>
+<h2 id="3-the-stack-today">3. The stack today<a class="h-anchor" href="#3-the-stack-today" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Layer</th>
+<th>What to learn</th>
+<th>Popular alternatives</th>
+</tr></thead>
+<tbody><tr><td>Operating system</td>
+<td><strong>Linux</strong> (Ubuntu), bash, SSH, permissions, systemd</td>
+<td>RHEL/Rocky, Debian</td>
+</tr>
+<tr><td>Version control</td>
+<td><strong>Git</strong> and GitHub</td>
+<td>GitLab, Bitbucket</td>
+</tr>
+<tr><td>Containers</td>
+<td><strong>Docker</strong>, docker compose</td>
+<td>Podman</td>
+</tr>
+<tr><td>CI/CD</td>
+<td><strong>GitHub Actions</strong></td>
+<td>GitLab CI, Jenkins, Azure DevOps</td>
+</tr>
+<tr><td>Cloud</td>
+<td><strong>AWS</strong> (EC2, S3, IAM, RDS, VPC)</td>
+<td>Azure, Google Cloud</td>
+</tr>
+<tr><td>Infrastructure as code</td>
+<td><strong>Terraform</strong></td>
+<td>OpenTofu (an open-source fork), Pulumi, AWS CloudFormation</td>
+</tr>
+<tr><td>Configuration</td>
+<td><strong>Ansible</strong></td>
+<td>Puppet, Chef</td>
+</tr>
+<tr><td>Orchestration</td>
+<td><strong>Kubernetes</strong></td>
+<td>Amazon ECS, managed services like EKS, AKS, GKE</td>
+</tr>
+<tr><td>Monitoring</td>
+<td><strong>Prometheus</strong> and <strong>Grafana</strong></td>
+<td>Datadog, New Relic, CloudWatch</td>
+</tr>
+<tr><td>Web server / proxy</td>
+<td><strong>Nginx</strong></td>
+<td>Caddy, Traefik</td>
+</tr>
+</tbody></table></div>
+<p><strong>Recommendation:</strong> learn in this order: <strong>Linux and bash → Git → Docker → GitHub Actions → AWS → Terraform → Kubernetes.</strong> Pick AWS as your first cloud: it is the one you will see most often in job posts, and the ideas carry over to Azure and Google Cloud. Do not start with Kubernetes. It only makes sense once containers and the cloud feel easy.</p>
+<h2 id="4-roadmap">4. Roadmap<a class="h-anchor" href="#4-roadmap" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Stage</th>
+<th>Weeks</th>
+<th>Learn</th>
+<th>Prove it with</th>
+</tr></thead>
+<tbody><tr><td>1. Linux</td>
+<td>1 to 2</td>
+<td>Files, permissions (<code>chmod</code>, <code>chown</code>), processes, <code>systemctl</code>, SSH keys, bash scripts, pipes and <code>grep</code></td>
+<td><code>server-check.sh</code> (below), a cheap cloud VM you set up with only SSH</td>
+</tr>
+<tr><td>2. Containers</td>
+<td>3</td>
+<td>Images, layers, volumes, networks, compose, small and safe images</td>
+<td>Containerise one of your own projects</td>
+</tr>
+<tr><td>3. CI/CD</td>
+<td>4</td>
+<td>Workflows, jobs, secrets, caching, deploying on merge</td>
+<td>Tests and image build on every push (below)</td>
+</tr>
+<tr><td>4. Cloud</td>
+<td>5 to 6</td>
+<td>IAM users and roles, EC2, S3, RDS, VPC basics, security groups, budgets and billing alerts</td>
+<td>Deploy the compose app on an EC2 VM behind Nginx</td>
+</tr>
+<tr><td>5. Infrastructure as code</td>
+<td>7</td>
+<td>Terraform providers, resources, state, <code>plan</code> and <code>apply</code>, modules</td>
+<td>Create that VM, security group and bucket with Terraform, then destroy and recreate it</td>
+</tr>
+<tr><td>6. Kubernetes and monitoring</td>
+<td>8 to 10</td>
+<td>Pods, deployments, services, ingress, Helm; Prometheus metrics, Grafana dashboards, alerts</td>
+<td>Run the app on a local cluster (kind or minikube) with a dashboard</td>
+</tr>
+</tbody></table></div>
+<p><strong>Set a billing alert on day one</strong> of any cloud account. Free tiers have limits, and a forgotten resource keeps charging.</p>
+<hr>
+<h2 id="5-build-along-linux-and-bash-basics">5. Build along: Linux and bash basics<a class="h-anchor" href="#5-build-along-linux-and-bash-basics" aria-label="Link to this section">#</a></h2>
+<p>Every server, container and CI runner you touch runs Linux. These commands cover most daily work:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Task</th>
+<th>Command</th>
+</tr></thead>
+<tbody><tr><td>Where am I, what&#39;s here</td>
+<td><code>pwd</code>, <code>ls -la</code></td>
+</tr>
+<tr><td>Read a file / follow a log as it grows</td>
+<td><code>cat file</code>, <code>less file</code>, <code>tail -f app.log</code></td>
+</tr>
+<tr><td>Search inside files</td>
+<td><code>grep -rn &quot;ERROR&quot; logs/</code></td>
+</tr>
+<tr><td>Disk and memory</td>
+<td><code>df -h</code>, <code>du -sh *</code>, <code>free -h</code></td>
+</tr>
+<tr><td>Processes</td>
+<td><code>ps aux</code>, <code>top</code> (or <code>htop</code>), <code>kill PID</code></td>
+</tr>
+<tr><td>Network</td>
+<td><code>ss -tuln</code> (listening ports), <code>curl -I https://example.com</code></td>
+</tr>
+<tr><td>Permissions</td>
+<td><code>chmod +x script.sh</code>, <code>chown user:group file</code></td>
+</tr>
+<tr><td>Services</td>
+<td><code>sudo systemctl status nginx</code>, <code>journalctl -u nginx -n 50</code></td>
+</tr>
+<tr><td>Remote login</td>
+<td><code>ssh -i key.pem ubuntu@SERVER_IP</code></td>
+</tr>
+</tbody></table></div>
+<p>Now put several together in a script. This one only reads; it changes nothing.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># server-check.sh: a quick health report for a Linux machine or container.</span>
+<span class="hljs-comment"># Run: bash server-check.sh        (reads only; changes nothing)</span>
+<span class="hljs-built_in">set</span> -euo pipefail          <span class="hljs-comment"># stop on errors, unset variables and failed pipes</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;== Who and where ==&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;User: <span class="hljs-subst">$(whoami)</span>   Host: <span class="hljs-subst">$(hostname)</span>   Directory: <span class="hljs-subst">$(pwd)</span>&quot;</span>
+<span class="hljs-built_in">uname</span> -sr                  <span class="hljs-comment"># kernel name and version</span>
+
+<span class="hljs-built_in">echo</span>; <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;== Uptime and load ==&quot;</span>
+<span class="hljs-built_in">uptime</span>
+
+<span class="hljs-built_in">echo</span>; <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;== Disk space (human readable) ==&quot;</span>
+<span class="hljs-built_in">df</span> -h / | <span class="hljs-built_in">tail</span> -n 1
+
+<span class="hljs-built_in">echo</span>; <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;== Memory ==&quot;</span>
+free -h 2&gt;/dev/null || <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;free not available (macOS? try: vm_stat)&quot;</span>
+
+<span class="hljs-built_in">echo</span>; <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;== Top 5 processes by memory ==&quot;</span>
+ps aux --<span class="hljs-built_in">sort</span>=-%mem 2&gt;/dev/null | <span class="hljs-built_in">head</span> -n 6 || ps aux | <span class="hljs-built_in">head</span> -n 6
+
+<span class="hljs-built_in">echo</span>; <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;== Listening ports ==&quot;</span>
+ss -tuln 2&gt;/dev/null | <span class="hljs-built_in">head</span> -n 10 || <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;ss not available (try: netstat -tuln)&quot;</span>
+
+<span class="hljs-built_in">echo</span>; <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;== Is the web app answering? ==&quot;</span>
+<span class="hljs-keyword">if</span> curl -fsS --max-time 2 http://localhost:8000/health; <span class="hljs-keyword">then</span>
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;  &lt;- app is healthy&quot;</span>
+<span class="hljs-keyword">else</span>
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;app not reachable on port 8000 (start it with: docker compose up)&quot;</span>
+<span class="hljs-keyword">fi</span></code></pre></div>
+<p>Run it with <code>bash server-check.sh</code>. <code>set -euo pipefail</code> is a good habit at the top of every script: it stops at the first error instead of carrying on with bad data. The <code>|| echo ...</code> parts give a friendly message when a command is missing, so the script also works inside a slim container.</p>
+<p><strong>Try next:</strong> add a warning when the disk is more than 80% full (<code>df --output=pcent /</code>), and run the script every hour with <code>cron</code>.</p>
+<h2 id="6-build-along-put-a-python-app-in-a-container">6. Build along: put a Python app in a container<a class="h-anchor" href="#6-build-along-put-a-python-app-in-a-container" aria-label="Link to this section">#</a></h2>
+<p><strong>The app.</strong> A tiny Flask app with two routes. It counts visits in memory, or in PostgreSQL when a <code>DATABASE_URL</code> environment variable is set. Reading settings from environment variables, not hard-coding them, is how the same image runs on your laptop and in production.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-string">&quot;&quot;&quot;A tiny web app to practise DevOps on: Docker, CI and docker-compose.
+
+Without DATABASE_URL it counts visits in memory.
+With DATABASE_URL (set by docker-compose) it counts them in PostgreSQL.
+&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> os
+
+<span class="hljs-keyword">from</span> flask <span class="hljs-keyword">import</span> Flask, jsonify
+
+app = Flask(__name__)
+DATABASE_URL = os.environ.get(<span class="hljs-string">&quot;DATABASE_URL&quot;</span>)
+memory_count = <span class="hljs-number">0</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_visit</span>():
+    <span class="hljs-string">&quot;&quot;&quot;Add one visit and return the new total.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">global</span> memory_count
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> DATABASE_URL:
+        memory_count += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> memory_count
+    <span class="hljs-keyword">import</span> psycopg                                  <span class="hljs-comment"># only needed when a database is used</span>
+    <span class="hljs-keyword">with</span> psycopg.connect(DATABASE_URL) <span class="hljs-keyword">as</span> conn:     <span class="hljs-comment"># commits when the block ends</span>
+        conn.execute(<span class="hljs-string">&quot;CREATE TABLE IF NOT EXISTS visits (id SERIAL PRIMARY KEY, at TIMESTAMP DEFAULT now())&quot;</span>)
+        conn.execute(<span class="hljs-string">&quot;INSERT INTO visits DEFAULT VALUES&quot;</span>)
+        <span class="hljs-keyword">return</span> conn.execute(<span class="hljs-string">&quot;SELECT count(*) FROM visits&quot;</span>).fetchone()[<span class="hljs-number">0</span>]
+
+
+<span class="hljs-meta">@app.get(<span class="hljs-params"><span class="hljs-string">&quot;/&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">home</span>():
+    <span class="hljs-keyword">return</span> jsonify(message=<span class="hljs-string">&quot;Hello from a container!&quot;</span>, visits=count_visit())
+
+
+<span class="hljs-meta">@app.get(<span class="hljs-params"><span class="hljs-string">&quot;/health&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">health</span>():
+    <span class="hljs-string">&quot;&quot;&quot;Load balancers, Docker and Kubernetes call this to check the app is alive.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> jsonify(status=<span class="hljs-string">&quot;ok&quot;</span>)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    app.run(host=<span class="hljs-string">&quot;0.0.0.0&quot;</span>, port=<span class="hljs-built_in">int</span>(os.environ.get(<span class="hljs-string">&quot;PORT&quot;</span>, <span class="hljs-number">8000</span>)))</code></pre></div>
+<p><strong>The tests</strong> (<code>test_app.py</code>), run with <code>pytest</code>:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> app <span class="hljs-keyword">import</span> app
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_health</span>():
+    client = app.test_client()
+    response = client.get(<span class="hljs-string">&quot;/health&quot;</span>)
+    <span class="hljs-keyword">assert</span> response.status_code == <span class="hljs-number">200</span>
+    <span class="hljs-keyword">assert</span> response.get_json() == {<span class="hljs-string">&quot;status&quot;</span>: <span class="hljs-string">&quot;ok&quot;</span>}
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_home_counts_visits</span>():
+    client = app.test_client()
+    first = client.get(<span class="hljs-string">&quot;/&quot;</span>).get_json()[<span class="hljs-string">&quot;visits&quot;</span>]
+    second = client.get(<span class="hljs-string">&quot;/&quot;</span>).get_json()[<span class="hljs-string">&quot;visits&quot;</span>]
+    <span class="hljs-keyword">assert</span> second == first + <span class="hljs-number">1</span></code></pre></div>
+<p><strong>Dependencies.</strong> Two files, so the production image doesn&#39;t carry test tools:</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext"># requirements.txt
+flask==3.1.*
+gunicorn==23.*
+psycopg[binary]==3.2.*
+
+# requirements-dev.txt
+-r requirements.txt
+pytest==8.*</code></pre></div>
+<p><strong>The Dockerfile.</strong> A recipe that Docker follows from top to bottom. Each line makes a cached <strong>layer</strong>.</p>
+<div class="code-block" data-lang="Dockerfile"><pre><code class="hljs language-dockerfile"><span class="hljs-comment"># 1. Start from a small official Python image</span>
+<span class="hljs-keyword">FROM</span> python:<span class="hljs-number">3.12</span>-slim
+
+<span class="hljs-comment"># 2. Don&#x27;t write .pyc files; print logs straight away</span>
+<span class="hljs-keyword">ENV</span> PYTHONDONTWRITEBYTECODE=<span class="hljs-number">1</span> PYTHONUNBUFFERED=<span class="hljs-number">1</span>
+
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> /app</span>
+
+<span class="hljs-comment"># 3. Install dependencies first, so Docker can reuse this layer when only code changes</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> requirements.txt .</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> pip install --no-cache-dir -r requirements.txt</span>
+
+<span class="hljs-comment"># 4. Copy the code and run as a normal user, not root</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> . .</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> useradd --create-home appuser</span>
+<span class="hljs-keyword">USER</span> appuser
+
+<span class="hljs-keyword">EXPOSE</span> <span class="hljs-number">8000</span>
+<span class="hljs-comment"># 5. gunicorn is a production web server; Flask&#x27;s built-in one is for development only</span>
+<span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">&quot;gunicorn&quot;</span>, <span class="hljs-string">&quot;--bind&quot;</span>, <span class="hljs-string">&quot;0.0.0.0:8000&quot;</span>, <span class="hljs-string">&quot;--workers&quot;</span>, <span class="hljs-string">&quot;2&quot;</span>, <span class="hljs-string">&quot;app:app&quot;</span>]</span></code></pre></div>
+<p>A <code>.dockerignore</code> file keeps junk out of the image: <code>.venv/</code>, <code>__pycache__/</code>, <code>.pytest_cache/</code>, <code>.git/</code> and <code>.env</code> (never bake secrets into an image).</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">docker build -t devops-demo .
+docker run --<span class="hljs-built_in">rm</span> -p 8000:8000 devops-demo
+curl http://localhost:8000/health        <span class="hljs-comment"># {&quot;status&quot;:&quot;ok&quot;}</span></code></pre></div>
+<p><strong>Why this order?</strong> Copying <code>requirements.txt</code> and installing before copying the code means that when you change only <code>app.py</code>, Docker reuses the slow install layer, and rebuilds take seconds. Running as <code>appuser</code> instead of root limits the damage if someone breaks into the app.</p>
+<h2 id="7-build-along-ci-with-github-actions-and-app--database-with-compose">7. Build along: CI with GitHub Actions, and app + database with compose<a class="h-anchor" href="#7-build-along-ci-with-github-actions-and-app--database-with-compose" aria-label="Link to this section">#</a></h2>
+<p><strong>CI.</strong> Save this as <code>.github/workflows/ci.yml</code> in your repository. On every push to <code>main</code> and every pull request, GitHub starts a fresh Linux machine, installs your dependencies, runs the tests, and builds the image only if the tests passed.</p>
+<div class="code-block" data-lang="YAML"><pre><code class="hljs language-yaml"><span class="hljs-attr">name:</span> <span class="hljs-string">CI</span>
+
+<span class="hljs-attr">on:</span>
+  <span class="hljs-attr">push:</span>
+    <span class="hljs-attr">branches:</span> [<span class="hljs-string">main</span>]
+  <span class="hljs-attr">pull_request:</span>
+
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">test:</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v4</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/setup-python@v5</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">python-version:</span> <span class="hljs-string">&quot;3.12&quot;</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Install</span> <span class="hljs-string">dependencies</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">pip</span> <span class="hljs-string">install</span> <span class="hljs-string">-r</span> <span class="hljs-string">requirements-dev.txt</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Run</span> <span class="hljs-string">tests</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">pytest</span> <span class="hljs-string">-v</span>
+
+  <span class="hljs-attr">docker-build:</span>
+    <span class="hljs-attr">needs:</span> <span class="hljs-string">test</span>                 <span class="hljs-comment"># only build the image if the tests passed</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v4</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Build</span> <span class="hljs-string">the</span> <span class="hljs-string">Docker</span> <span class="hljs-string">image</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">docker</span> <span class="hljs-string">build</span> <span class="hljs-string">-t</span> <span class="hljs-string">devops-demo:${{</span> <span class="hljs-string">github.sha</span> <span class="hljs-string">}}</span> <span class="hljs-string">.</span></code></pre></div>
+<p>Push the repo, open the <strong>Actions</strong> tab, and watch it run. Break a test on purpose to see a red cross on your pull request; that is CI doing its job. Next, add branch protection in the repo settings so nothing merges into <code>main</code> until CI is green.</p>
+<p><strong>Compose.</strong> Real apps need more than one container. <code>docker-compose.yml</code> describes them together:</p>
+<div class="code-block" data-lang="YAML"><pre><code class="hljs language-yaml"><span class="hljs-attr">services:</span>
+  <span class="hljs-attr">db:</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-string">postgres:16</span>
+    <span class="hljs-attr">environment:</span>
+      <span class="hljs-attr">POSTGRES_USER:</span> <span class="hljs-string">app</span>
+      <span class="hljs-attr">POSTGRES_PASSWORD:</span> <span class="hljs-string">devpassword</span>      <span class="hljs-comment"># fine for local practice; use secrets in real deployments</span>
+      <span class="hljs-attr">POSTGRES_DB:</span> <span class="hljs-string">appdb</span>
+    <span class="hljs-attr">volumes:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">dbdata:/var/lib/postgresql/data</span>   <span class="hljs-comment"># keeps data when the container is recreated</span>
+    <span class="hljs-attr">healthcheck:</span>
+      <span class="hljs-attr">test:</span> [<span class="hljs-string">&quot;CMD-SHELL&quot;</span>, <span class="hljs-string">&quot;pg_isready -U app -d appdb&quot;</span>]
+      <span class="hljs-attr">interval:</span> <span class="hljs-string">3s</span>
+      <span class="hljs-attr">retries:</span> <span class="hljs-number">10</span>
+
+  <span class="hljs-attr">web:</span>
+    <span class="hljs-attr">build:</span> <span class="hljs-string">.</span>
+    <span class="hljs-attr">ports:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&quot;8000:8000&quot;</span>                        <span class="hljs-comment"># your laptop&#x27;s port 8000 -&gt; container&#x27;s port 8000</span>
+    <span class="hljs-attr">environment:</span>
+      <span class="hljs-attr">DATABASE_URL:</span> <span class="hljs-string">postgresql://app:devpassword@db:5432/appdb</span>   <span class="hljs-comment"># &quot;db&quot; is the service name above</span>
+    <span class="hljs-attr">depends_on:</span>
+      <span class="hljs-attr">db:</span>
+        <span class="hljs-attr">condition:</span> <span class="hljs-string">service_healthy</span>         <span class="hljs-comment"># wait until Postgres is ready</span>
+
+<span class="hljs-attr">volumes:</span>
+  <span class="hljs-attr">dbdata:</span></code></pre></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">docker compose up --build -d      <span class="hljs-comment"># start both in the background</span>
+curl http://localhost:8000/       <span class="hljs-comment"># visits: 1, then 2, 3... stored in Postgres</span>
+docker compose logs web           <span class="hljs-comment"># read the app&#x27;s logs</span>
+docker compose down               <span class="hljs-comment"># stop; data stays in the dbdata volume</span>
+docker compose up -d &amp;&amp; curl http://localhost:8000/   <span class="hljs-comment"># the count carries on</span>
+docker compose down -v            <span class="hljs-comment"># stop and delete the data</span></code></pre></div>
+<p><strong>Three ideas to notice:</strong></p>
+<ol>
+<li><strong>Service names are hostnames.</strong> Inside the compose network, the app reaches the database at <code>db:5432</code>, not <code>localhost</code>.</li>
+<li><strong>Volumes keep data.</strong> Containers are throwaway; the <code>dbdata</code> volume is not.</li>
+<li><strong>Health checks prevent race conditions.</strong> <code>depends_on</code> with <code>service_healthy</code> waits until Postgres accepts connections, so the app doesn&#39;t crash on startup.</li>
+</ol>
+<p><strong>Try next:</strong> move the password into a <code>.env</code> file listed in <code>.gitignore</code>, add Nginx as a third service in front of the app, or deploy the whole thing to an AWS EC2 VM.</p>
+<hr>
+<h2 id="8-working-with-ai-tools-in-this-field">8. Working with AI tools in this field<a class="h-anchor" href="#8-working-with-ai-tools-in-this-field" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Generate, then review like a security reviewer.</strong> Ask &quot;write a Dockerfile for this FastAPI app&quot;, then check: does it run as root? Is the base image pinned? Are secrets copied in? Are ports open wider than needed?</li>
+<li><strong>Paste the real error.</strong> &quot;My GitHub Actions job fails with this log: ...&quot; gets a far better answer than &quot;CI is broken&quot;.</li>
+<li><strong>Never give an agent production keys.</strong> Let agents work on a branch or a test environment. Production changes go through a pull request, CI, and a human approval.</li>
+<li><strong>Always <code>plan</code> before <code>apply</code>.</strong> Ask an agent to write Terraform, run <code>terraform plan</code> yourself, and read every line that says &quot;destroy&quot; before anything runs.</li>
+<li><strong>Keep secrets out of prompts.</strong> Strip keys, passwords and internal hostnames from logs before you paste them anywhere (<a href="../books/M22.html">Lesson 22</a>).</li>
+<li><strong>Ask &quot;why&quot; questions.</strong> &quot;Why does this Dockerfile copy requirements.txt before the code?&quot; builds understanding you will need in interviews.</li>
+</ul>
+<h2 id="9-jobs-and-next-steps">9. Jobs and next steps<a class="h-anchor" href="#9-jobs-and-next-steps" aria-label="Link to this section">#</a></h2>
+<p><strong>Role names freshers apply for in India:</strong></p>
+<ul>
+<li>DevOps Engineer (fresher or trainee)</li>
+<li>Cloud Engineer, Cloud Support Associate / Engineer</li>
+<li>Site Reliability Engineer (junior)</li>
+<li>Linux System Administrator</li>
+<li>Build and Release Engineer</li>
+<li>Platform Engineer (usually after some experience)</li>
+<li>MLOps Engineer (a strong fit for an AI/ML graduate who can deploy models)</li>
+</ul>
+<p>Many service companies and cloud partners hire freshers into cloud and DevOps teams and train them. Entry certifications such as AWS Certified Cloud Practitioner, then AWS Solutions Architect Associate, help get past resume filters; projects matter more in interviews.</p>
+<p><strong>Portfolio ideas:</strong></p>
+<ol>
+<li><strong>This track&#39;s project, deployed:</strong> the compose app on a cloud VM behind Nginx with HTTPS, created by Terraform, deployed by GitHub Actions. Put an architecture diagram in the README.</li>
+<li><strong>Deploy one of your ML projects:</strong> a model behind a FastAPI endpoint in Docker, with a <code>/health</code> route, CI, and a short note on latency and cost.</li>
+<li><strong>A monitoring dashboard:</strong> Prometheus and Grafana watching your app, with one alert that fires when the error rate goes up.</li>
+<li><strong>A Kubernetes version</strong> on a local kind cluster, with a Helm chart.</li>
+</ol>
+<p>Write down what broke and how you fixed it. &quot;The container couldn&#39;t reach Postgres because I used localhost&quot; is a great interview story.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>DevOps</strong>: developers and operations sharing responsibility, with heavy automation</li>
+<li><strong>SRE</strong>: site reliability engineering, running operations as a software problem</li>
+<li><strong>CI / CD</strong>: automatically test every change / automatically release what passes</li>
+<li><strong>Container / image</strong>: a running isolated app / the packaged recipe it starts from</li>
+<li><strong>Volume</strong>: storage that outlives a container</li>
+<li><strong>Infrastructure as code</strong>: servers and networks described in files (Terraform)</li>
+<li><strong>Orchestration</strong>: running and healing many containers across machines (Kubernetes)</li>
+<li><strong>Least privilege</strong>: give each person or tool only the access it needs</li>
+<li><strong>AIOps</strong>: using ML on logs, metrics and alerts to find problems faster</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why does the Dockerfile copy <code>requirements.txt</code> and install it before copying the rest of the code?</li>
+<li>In the compose file, why does the app connect to <code>db:5432</code> instead of <code>localhost:5432</code>?</li>
+<li>What does the <code>needs: test</code> line in the CI workflow do?</li>
+<li>Name one thing you would never let an AI agent do on its own in a production cloud account, and why.</li>
+</ol>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="T9" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-T" href="../books/T8.html" rel="prev" data-book="T8"><small>← Previous on the Build-along tracks wing</small><strong>T8: Ethical hacking and cybersecurity</strong></a><a class="pn pn-next part-T" href="../books/T10.html" rel="next" data-book="T10"><small>Next → on the Build-along tracks wing</small><strong>T10: Embedded systems and IoT</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

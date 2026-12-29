@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M18: Teaching a model to be useful: prompting, fine-tuning and RLHF · Binary to LLMs</title>
+<meta name="description" content="Teaching a model to be useful: prompting, fine-tuning and RLHF. How to steer a model with prompts: few-shot, chain-of-thought and system prompts; What fine-tuning, instruction tuning and LoRA are, and when to use them; How RLHF turns a base model into a helpful assistant; Newer alignment methods:…">
+<meta property="og:title" content="M18: Teaching a model to be useful: prompting, fine-tuning and RLHF · Binary to LLMs">
+<meta property="og:description" content="Teaching a model to be useful: prompting, fine-tuning and RLHF. How to steer a model with prompts: few-shot, chain-of-thought and system prompts; What fine-tuning, instruction tuning and LoRA are, and when to use them; How RLHF turns a base model into a helpful assistant; Newer alignment methods:…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M18" data-next="books/M19.html" data-prev="books/M17.html" data-up="floors/2022.html" data-down="floors/2020.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-the-problem-a-base-model-is-not-an-assistant">1. The problem: a base model is not an assistant</a></li><li class="toc-2"><a href="#2-prompt-engineering">2. Prompt engineering</a></li><li class="toc-2"><a href="#3-fine-tuning">3. Fine-tuning</a></li><li class="toc-3"><a href="#lora-fine-tuning-on-a-budget">LoRA: fine-tuning on a budget</a></li><li class="toc-2"><a href="#4-rlhf-learning-from-human-preferences">4. RLHF: learning from human preferences</a></li><li class="toc-2"><a href="#5-simpler-and-scalable-alternatives">5. Simpler and scalable alternatives</a></li><li class="toc-2"><a href="#6-reasoning-models-thinking-before-answering">6. Reasoning models: thinking before answering</a></li><li class="toc-2"><a href="#7-putting-it-together">7. Putting it together</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M18">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/2021.html">Floor 2021</a></li><li><span aria-current="page">M18: Teaching a model to be useful: prompting, fine-tuning and RLHF</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · The current AI era</p>
+  <h1><span class="book-head-id">M18</span> Teaching a model to be useful: prompting, fine-tuning and RLHF</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 2017 to today · <strong>Time to read:</strong> about 35 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M18" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/18-prompting-fine-tuning-and-rlhf.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>How to steer a model with prompts: few-shot, chain-of-thought and system prompts</li><li>What fine-tuning, instruction tuning and LoRA are, and when to use them</li><li>How RLHF turns a base model into a helpful assistant</li><li>Newer alignment methods: DPO and Constitutional AI</li><li>How &quot;reasoning models&quot; learned to think before answering</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/2021.html"><span class="chip-id">2021</span><span class="chip-title">Floor 2021</span></a><a class="chip chip-floor" href="../floors/2022.html"><span class="chip-id">2022</span><span class="chip-title">Floor 2022</span></a><a class="chip chip-floor" href="../floors/2024.html"><span class="chip-id">2024</span><span class="chip-title">Floor 2024</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-the-problem-a-base-model-is-not-an-assistant">1. The problem: a base model is not an assistant<a class="h-anchor" href="#1-the-problem-a-base-model-is-not-an-assistant" aria-label="Link to this section">#</a></h2>
+<p>Lesson 17 ended with a <strong>base model</strong>: it can continue any text, but it doesn&#39;t follow instructions, doesn&#39;t know when to stop, and will happily continue harmful or nonsense text. There are three main levers to make it useful, from cheapest to most expensive:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Lever</th>
+<th>What changes</th>
+<th>Cost</th>
+<th>Typical use</th>
+</tr></thead>
+<tbody><tr><td><strong>Prompting</strong></td>
+<td>Only the input text</td>
+<td>Free to try</td>
+<td>Every project starts here</td>
+</tr>
+<tr><td><strong>Fine-tuning</strong></td>
+<td>Some or all of the weights</td>
+<td>Hours on GPUs, needs data</td>
+<td>Fixed style, format or narrow skill</td>
+</tr>
+<tr><td><strong>RL from feedback</strong></td>
+<td>The weights, guided by preferences or rewards</td>
+<td>Large teams and budgets</td>
+<td>Making a general assistant helpful and safe</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-prompt-engineering">2. Prompt engineering<a class="h-anchor" href="#2-prompt-engineering" aria-label="Link to this section">#</a></h2>
+<p>A <strong>prompt</strong> is everything you send the model. <strong>Prompt engineering</strong> is writing it so the model does what you want.</p>
+<p><strong>Zero-shot</strong>: just ask.</p>
+<div class="code-block"><pre><code class="hljs">Classify this review as positive or negative: &quot;Delivery was late and the food was cold.&quot;</code></pre></div>
+<p><strong>Few-shot</strong>: show a few examples first. GPT-3 (2020) made this famous; the model copies the pattern without any retraining.</p>
+<div class="code-block"><pre><code class="hljs">Review: &quot;Loved the biryani!&quot;          → positive
+Review: &quot;Waited 90 minutes.&quot;          → negative
+Review: &quot;Delivery was late and cold.&quot; →</code></pre></div>
+<p><strong>Chain-of-thought (CoT)</strong>: Wei et al. at Google (2022) showed that if the examples include step-by-step working, large models get much better at maths and logic. A follow-up paper the same year found that simply adding &quot;Let&#39;s think step by step&quot; helped too.</p>
+<p><strong>System prompts</strong>: chat models take a separate <strong>system</strong> message that sets the role, rules and tone for the whole conversation. The user then sends normal messages.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">messages = [
+    {<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;system&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;You are a concise tutor for B.Tech students. &quot;</span>
+                                  <span class="hljs-string">&quot;Answer in under 100 words and show one example.&quot;</span>},
+    {<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>,   <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;What is overfitting?&quot;</span>},
+]
+<span class="hljs-comment"># response = client.chat(messages=messages)   # same idea in every provider&#x27;s API</span></code></pre></div>
+<p>Practical tips that work across models:</p>
+<ul>
+<li>Be specific about the task, the audience and the output format (for example &quot;return JSON with keys name and score&quot;)</li>
+<li>Give context and source material rather than hoping the model knows it</li>
+<li>Break big tasks into steps</li>
+<li>Test prompts on several inputs, like you would test code</li>
+</ul>
+<h2 id="3-fine-tuning">3. Fine-tuning<a class="h-anchor" href="#3-fine-tuning" aria-label="Link to this section">#</a></h2>
+<p><strong>Fine-tuning</strong> means continuing training on a smaller, focused dataset so the model&#39;s weights change.</p>
+<ul>
+<li><strong>Supervised fine-tuning (SFT)</strong>: train on example pairs of (prompt, ideal answer). If you have 2,000 examples of support tickets and perfect replies, the model learns that style.</li>
+<li><strong>Instruction tuning</strong>: SFT on many different tasks phrased as instructions (&quot;Summarise this&quot;, &quot;Translate to Hindi&quot;, &quot;Write a SQL query for...&quot;). Google&#39;s <strong>FLAN</strong> (2021) showed this makes models much better at following instructions they have never seen. It is the first step in turning a base model into a chat model.</li>
+</ul>
+<h3 id="lora-fine-tuning-on-a-budget">LoRA: fine-tuning on a budget<a class="h-anchor" href="#lora-fine-tuning-on-a-budget" aria-label="Link to this section">#</a></h3>
+<p>Full fine-tuning updates every parameter, which needs huge memory. <strong>LoRA (Low-Rank Adaptation)</strong>, from Microsoft researchers in 2021, freezes the original weights and trains two small matrices per layer whose product is added on top.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">d, r = <span class="hljs-number">4096</span>, <span class="hljs-number">8</span>                      <span class="hljs-comment"># layer size, LoRA rank</span>
+full = d * d                        <span class="hljs-comment"># parameters in one full weight matrix</span>
+lora = d * r + r * d                <span class="hljs-comment"># two thin matrices A (d x r) and B (r x d)</span>
+<span class="hljs-built_in">print</span>(full, lora, <span class="hljs-built_in">round</span>(full / lora))   <span class="hljs-comment"># 16,777,216 vs 65,536, about 256x fewer</span></code></pre></div>
+<p>Benefits: training fits on a single GPU for many model sizes, and the result is a small &quot;adapter&quot; file you can swap in and out. <strong>QLoRA</strong> (2023) went further by loading the frozen model in 4-bit precision. With Hugging Face&#39;s <code>peft</code> library it looks like this:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> peft <span class="hljs-keyword">import</span> LoraConfig, get_peft_model
+config = LoraConfig(r=<span class="hljs-number">8</span>, lora_alpha=<span class="hljs-number">16</span>, target_modules=[<span class="hljs-string">&quot;q_proj&quot;</span>, <span class="hljs-string">&quot;v_proj&quot;</span>],
+                    lora_dropout=<span class="hljs-number">0.05</span>, task_type=<span class="hljs-string">&quot;CAUSAL_LM&quot;</span>)
+model = get_peft_model(base_model, config)    <span class="hljs-comment"># only the adapter weights will train</span></code></pre></div>
+<p><strong>When to fine-tune:</strong> you need a consistent format, tone or narrow skill that prompting can&#39;t reliably get, and you have hundreds to thousands of good examples. <strong>When not to:</strong> to teach the model new or changing facts. For that, retrieval (Lesson 19) is cheaper and easier to update.</p>
+<h2 id="4-rlhf-learning-from-human-preferences">4. RLHF: learning from human preferences<a class="h-anchor" href="#4-rlhf-learning-from-human-preferences" aria-label="Link to this section">#</a></h2>
+<p>It&#39;s hard to write down what a &quot;good answer&quot; is, but people can easily say which of two answers is better. <strong>Reinforcement learning from human feedback (RLHF)</strong> uses exactly that.</p>
+<ul>
+<li><strong>2017</strong>: Christiano et al. (OpenAI and DeepMind) trained agents, for example a simulated robot doing a backflip, using only humans&#39; choices between pairs of short video clips.</li>
+<li><strong>2022</strong>: OpenAI&#39;s <strong>InstructGPT</strong> applied the method to language models, and the same recipe produced ChatGPT.</li>
+</ul>
+<p>The InstructGPT recipe has three steps:</p>
+<ol>
+<li><strong>SFT</strong>: fine-tune the base model on answers written by human labellers.</li>
+<li><strong>Reward model</strong>: the model writes several answers per prompt; humans rank them; a separate model is trained to predict those rankings as a score.</li>
+<li><strong>Reinforcement learning</strong>: the LLM generates answers, the reward model scores them, and an RL algorithm (PPO) nudges the LLM towards higher scores, with a penalty for drifting too far from the original model.</li>
+</ol>
+<p>This is the reinforcement learning from Lesson 14: the LLM is the agent, writing text is the action, and the reward model gives the reward.</p>
+<p>RLHF made models more helpful, more honest about uncertainty and better at refusing harmful requests. Its weaknesses: human labelling is slow and costly, and models can learn to please the reward model (for example by being overly long or flattering) rather than to be correct. This is called <strong>reward hacking</strong>.</p>
+<h2 id="5-simpler-and-scalable-alternatives">5. Simpler and scalable alternatives<a class="h-anchor" href="#5-simpler-and-scalable-alternatives" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>DPO (Direct Preference Optimization, 2023)</strong>: Rafailov et al. at Stanford showed you can train directly on the preference pairs (&quot;answer A beat answer B&quot;) with a simple classification-style loss. No separate reward model, no RL loop. It became popular, especially for open models, because it is stable and cheap.</li>
+<li><strong>Constitutional AI (Anthropic, 2022)</strong>: instead of humans labelling every harmful example, the model is given a written list of principles (a &quot;constitution&quot;). It critiques and revises its own answers against those principles, and AI-generated preferences then train it. This is called <strong>RLAIF</strong> (RL from AI feedback). It makes the rules explicit and reduces the human labelling needed.</li>
+</ul>
+<h2 id="6-reasoning-models-thinking-before-answering">6. Reasoning models: thinking before answering<a class="h-anchor" href="#6-reasoning-models-thinking-before-answering" aria-label="Link to this section">#</a></h2>
+<p>Chain-of-thought showed that writing out steps helps. The next step was to <strong>train</strong> models to do it.</p>
+<ul>
+<li><strong>OpenAI o1 (September 2024)</strong> was trained with reinforcement learning to produce a long internal chain of thought before giving its final answer. It did much better on maths competition problems, science questions and coding.</li>
+<li><strong>DeepSeek-R1 (January 2025)</strong>, from the Chinese lab DeepSeek, reached similar results and released its <strong>weights openly</strong> under a permissive licence, along with a paper describing the method. It showed that a model rewarded only for getting checkable answers right (correct maths results, code that passes tests) learns to reason, re-check and correct itself on its own. Its release briefly shook AI stocks, because it suggested strong models could be built more cheaply than assumed.</li>
+<li>Other labs, including Anthropic and Google, added &quot;thinking&quot; or &quot;extended thinking&quot; modes in the months that followed.</li>
+</ul>
+<p>This introduced a new dial: <strong>test-time compute</strong>. Instead of only making models bigger during training, you can let a model spend more tokens thinking when it answers. More thinking usually means better answers on hard problems, at the cost of time and money. For simple questions it is wasted effort.</p>
+<p>Model names change fast in this area. Check the daily updates folder for the latest versions.</p>
+<h2 id="7-putting-it-together">7. Putting it together<a class="h-anchor" href="#7-putting-it-together" aria-label="Link to this section">#</a></h2>
+<p>How a modern assistant is typically made:</p>
+<div class="code-block"><pre><code class="hljs">Pretraining (Lesson 17) → base model
+   → Instruction tuning / SFT → follows instructions
+   → RLHF, DPO or Constitutional AI → helpful, honest, safer
+   → RL on checkable tasks → reasons step by step
+   → Your prompt (+ retrieval, Lesson 19, + tools, Lesson 20) → your app</code></pre></div>
+<p>As an engineer you will mostly work at the last step: prompting, sometimes LoRA fine-tuning, and connecting models to data and tools.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Few-shot prompting</strong>: putting examples in the prompt</li>
+<li><strong>Chain-of-thought</strong>: having the model write out its reasoning steps</li>
+<li><strong>System prompt</strong>: a message that sets the model&#39;s role and rules</li>
+<li><strong>SFT / instruction tuning</strong>: fine-tuning on example answers / on many instruction-style tasks</li>
+<li><strong>LoRA</strong>: training small add-on matrices instead of all weights</li>
+<li><strong>RLHF</strong>: reinforcement learning guided by a reward model trained on human preferences</li>
+<li><strong>Reward model</strong>: a model that scores answers the way humans would</li>
+<li><strong>DPO</strong>: preference training without a reward model or RL loop</li>
+<li><strong>Constitutional AI / RLAIF</strong>: alignment using written principles and AI feedback</li>
+<li><strong>Test-time compute</strong>: extra thinking a model does while answering</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>You want an LLM to always reply in a fixed JSON format for your app. Would you try prompting or fine-tuning first, and why?</li>
+<li>Why does LoRA need so much less memory than full fine-tuning?</li>
+<li>Name the three steps of the InstructGPT recipe.</li>
+<li>What is test-time compute, and when is it not worth paying for?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M17.html">Lesson 17</a> · <strong>Next:</strong> <a href="../books/M19.html">Lesson 19: Giving models memory: embeddings, vector databases and RAG</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M18" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M17.html" rel="prev" data-book="M17"><small>← Previous on the Start-here path</small><strong>M17: How LLMs work and the ChatGPT moment</strong></a><a class="pn pn-next part-M" href="../books/M19.html" rel="next" data-book="M19"><small>Next → on the Start-here path</small><strong>M19: Giving models memory: embeddings, vector databases and RAG</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

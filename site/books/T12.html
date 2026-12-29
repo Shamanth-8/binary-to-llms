@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T12: GPU programming and CUDA · Binary to LLMs</title>
+<meta name="description" content="GPU programming and CUDA. A CUDA C vector add: your first kernel, launched on a million threads; A matrix multiply that uses fast shared memory in tiles, timed against a naive version; A parallel sum (reduction) and a program that overlaps copies and compute with streams; The same ideas in Python…">
+<meta property="og:title" content="T12: GPU programming and CUDA · Binary to LLMs">
+<meta property="og:description" content="GPU programming and CUDA. A CUDA C vector add: your first kernel, launched on a million threads; A matrix multiply that uses fast shared memory in tiles, timed against a naive version; A parallel sum (reduction) and a program that overlaps copies and compute with streams; The same ideas in Python…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-T" data-book="T12" data-next="books/T13.html" data-prev="books/T11.html" data-up="floors/2000.html" data-down="floors/1998.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-how-ai-is-changing-it">2. How AI is changing it</a></li><li class="toc-2"><a href="#3-cpu-vs-gpu-two-different-bets">3. CPU vs GPU: two different bets</a></li><li class="toc-2"><a href="#4-the-cuda-programming-model">4. The CUDA programming model</a></li><li class="toc-2"><a href="#5-build-along-vector-add">5. Build along: vector add</a></li><li class="toc-2"><a href="#6-the-memory-hierarchy">6. The memory hierarchy</a></li><li class="toc-2"><a href="#7-build-along-tiled-matrix-multiply">7. Build along: tiled matrix multiply</a></li><li class="toc-2"><a href="#8-build-along-reductions">8. Build along: reductions</a></li><li class="toc-2"><a href="#9-streams-overlapping-work">9. Streams: overlapping work</a></li><li class="toc-2"><a href="#10-profiling-measure-dont-guess">10. Profiling: measure, don&#39;t guess</a></li><li class="toc-2"><a href="#11-how-pytorch-uses-cuda">11. How PyTorch uses CUDA</a></li><li class="toc-2"><a href="#12-python-kernels-triton-and-numba">12. Python kernels: Triton and Numba</a></li><li class="toc-2"><a href="#13-beyond-nvidia-and-flashattention">13. Beyond NVIDIA, and FlashAttention</a></li><li class="toc-2"><a href="#14-try-it-free-on-a-real-gpu">14. Try it free on a real GPU</a></li><li class="toc-2"><a href="#15-roadmap">15. Roadmap</a></li><li class="toc-2"><a href="#16-jobs-and-next-steps">16. Jobs and next steps</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-T" data-book-page="T12">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1999.html">Floor 1999</a></li><li><span aria-current="page">T12: GPU programming and CUDA</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-T">T</span> Build-along tracks · Build-along tracks by field</p>
+  <h1><span class="book-head-id">T12</span> GPU programming and CUDA</h1>
+  <p class="book-meta-line"><strong>For:</strong> AI/ML students who want to know why their model trains on a GPU and how to make it faster, and anyone curious about ML performance, inference or HPC roles · <strong>Before this:</strong> <a href="../books/M2.html">Lesson 2: Logic gates and the CPU</a>, <a href="../books/M5.html">Lesson 5: C from scratch</a>, <a href="../books/M6.html">Lesson 6: C++ from scratch</a>, <a href="../books/M15.html">Lesson 15: Deep learning</a> · <strong>Time:</strong> about 55 minutes to read, 8 to 10 weeks for the roadmap</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="T12" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/tracks/T12-gpu-programming-and-cuda.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll be able to build</h2><ul><li>A CUDA C vector add: your first kernel, launched on a million threads</li><li>A matrix multiply that uses fast shared memory in tiles, timed against a naive version</li><li>A parallel sum (reduction) and a program that overlaps copies and compute with streams</li><li>The same ideas in Python with Numba and Triton, and a correct way to time PyTorch on a GPU</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M2.html" data-book="M2" title="From switches to a thinking machine (logic gates and the CPU)"><span class="chip-id">M2</span><span class="chip-title">From switches to a thinking machine (logic gates and the CPU)</span></a><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a><a class="chip part-M" href="../books/M6.html" data-book="M6" title="C++ from scratch: C with superpowers"><span class="chip-id">M6</span><span class="chip-title">C++ from scratch: C with superpowers</span></a><a class="chip part-M" href="../books/M15.html" data-book="M15" title="Deep learning: neural networks wake up"><span class="chip-id">M15</span><span class="chip-title">Deep learning: neural networks wake up</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1999.html"><span class="chip-id">1999</span><span class="chip-title">Floor 1999</span></a><a class="chip chip-floor" href="../floors/2007.html"><span class="chip-id">2007</span><span class="chip-title">Floor 2007</span></a><a class="chip chip-floor" href="../floors/2017.html"><span class="chip-id">2017</span><span class="chip-title">Floor 2017</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/tracks/T12-cuda"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/tracks/T12-cuda</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+<th>Why it matters</th>
+</tr></thead>
+<tbody><tr><td>1990s</td>
+<td><strong>Fixed-function graphics pipelines</strong></td>
+<td>Chips that only drew triangles: transform, light, colour pixels, with steps wired into the hardware. NVIDIA called its 1999 GeForce 256 the first &quot;GPU&quot;</td>
+</tr>
+<tr><td>2001</td>
+<td><strong>Programmable shaders</strong> (GeForce 3, DirectX 8)</td>
+<td>Small programs could now run for every vertex and every pixel. The GPU became a programmable parallel computer</td>
+</tr>
+<tr><td>early 2000s</td>
+<td><strong>GPGPU</strong> (&quot;general-purpose GPU&quot;)</td>
+<td>Researchers disguised maths as graphics: data stored as textures, computation written as pixel shaders. Painful but fast. Stanford&#39;s BrookGPU project (2004) was a key step</td>
+</tr>
+<tr><td>2006 to 2007</td>
+<td><strong>CUDA</strong></td>
+<td>NVIDIA&#39;s G80 chip plus a C-like language for computing, no graphics knowledge needed. The toolkit shipped publicly in 2007</td>
+</tr>
+<tr><td>2009</td>
+<td><strong>OpenCL</strong></td>
+<td>An open standard from the Khronos group (started by Apple) that runs on GPUs from many vendors</td>
+</tr>
+<tr><td>2012</td>
+<td><strong>AlexNet</strong></td>
+<td>Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton trained a CNN on two gaming GPUs and won ImageNet by a wide margin (<a href="../books/M15.html">Lesson 15</a>). Deep learning and GPUs became inseparable</td>
+</tr>
+<tr><td>2014</td>
+<td><strong>cuDNN</strong></td>
+<td>NVIDIA&#39;s library of tuned deep learning kernels (convolutions and more). Frameworks call it instead of writing their own</td>
+</tr>
+<tr><td>2017</td>
+<td><strong>Tensor cores</strong> (Volta V100)</td>
+<td>Special units that do small matrix multiplies in low precision in one step. Huge speed-ups for neural networks</td>
+</tr>
+<tr><td>2020s</td>
+<td><strong>The AI boom</strong></td>
+<td>Large language models are trained on thousands of GPUs at once. GPU memory, interconnects and kernels become the bottleneck that whole teams work on</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-how-ai-is-changing-it">2. How AI is changing it<a class="h-anchor" href="#2-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>AI made GPUs the most wanted chips in computing.</strong> Every big model is trained and served on GPUs or similar accelerators, so people who can make kernels faster are in demand.</li>
+<li><strong>Compilers write more kernels for you.</strong> <code>torch.compile</code> (PyTorch 2.0) turns your model into fused GPU kernels automatically, often written in Triton (section 12).</li>
+<li><strong>AI assistants can draft CUDA</strong>, and are useful for boilerplate and explanations. But GPU bugs are subtle: a missing <code>__syncthreads()</code> gives wrong answers only sometimes. Always check against a CPU reference, as this track does, and profile before trusting any speed claim.</li>
+<li><strong>Attention got its own kernels.</strong> FlashAttention (section 13) shows that careful thinking about memory can beat raw compute power.</li>
+</ul>
+<h2 id="3-cpu-vs-gpu-two-different-bets">3. CPU vs GPU: two different bets<a class="h-anchor" href="#3-cpu-vs-gpu-two-different-bets" aria-label="Link to this section">#</a></h2>
+<p>A CPU core is built to run <strong>one thread as fast as possible</strong>: big caches, branch prediction, out-of-order execution (<a href="../books/M2.html">Lesson 2</a>). A typical laptop has 8 to 16 such cores.</p>
+<p>A GPU bets the other way: <strong>thousands of simple cores</strong> running the same instructions on different data. Each is slow alone, but together they finish huge, regular jobs (every pixel, every element of a matrix) far faster.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th>CPU</th>
+<th>GPU</th>
+</tr></thead>
+<tbody><tr><td>Cores</td>
+<td>A few, complex</td>
+<td>Thousands, simple</td>
+</tr>
+<tr><td>Good at</td>
+<td>Branchy logic, low latency, one task at a time</td>
+<td>The same operation on millions of values</td>
+</tr>
+<tr><td>Memory</td>
+<td>Large caches, system RAM</td>
+<td>Very high bandwidth memory (GDDR or HBM), smaller caches</td>
+</tr>
+<tr><td>Hides slow memory by</td>
+<td>Caches and prediction</td>
+<td>Switching to other threads while some wait</td>
+</tr>
+</tbody></table></div>
+<p><strong>How an NVIDIA GPU is organised:</strong></p>
+<ul>
+<li>The chip has many <strong>streaming multiprocessors (SMs)</strong>. Each SM has its own cores, registers, schedulers and a small fast memory.</li>
+<li>Threads run in groups of <strong>32 called warps</strong>. All 32 threads in a warp execute the same instruction at the same time on their own data. NVIDIA calls this <strong>SIMT</strong> (single instruction, multiple threads).</li>
+<li>If threads in a warp take different sides of an <code>if</code>, the warp runs both sides one after the other with some threads switched off. This is <strong>warp divergence</strong>, and it wastes time.</li>
+<li>An SM keeps many warps ready. When one waits hundreds of cycles for memory, the scheduler instantly runs another. This is how GPUs hide memory latency: by having lots of other work, not by big caches.</li>
+</ul>
+<h2 id="4-the-cuda-programming-model">4. The CUDA programming model<a class="h-anchor" href="#4-the-cuda-programming-model" aria-label="Link to this section">#</a></h2>
+<p>CUDA is C++ with a few additions. You write a <strong>kernel</strong>, a function that runs on the GPU, once per thread.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Term</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody><tr><td><strong>Host</strong></td>
+<td>The CPU and its memory</td>
+</tr>
+<tr><td><strong>Device</strong></td>
+<td>The GPU and its memory</td>
+</tr>
+<tr><td><strong>Kernel</strong></td>
+<td>A function marked <code>__global__</code>, launched from the host, run by many GPU threads</td>
+</tr>
+<tr><td><strong>Thread</strong></td>
+<td>One instance of the kernel</td>
+</tr>
+<tr><td><strong>Block</strong></td>
+<td>A group of threads (up to 1024) that run on one SM and can share memory and synchronise</td>
+</tr>
+<tr><td><strong>Grid</strong></td>
+<td>All the blocks of one launch</td>
+</tr>
+</tbody></table></div>
+<p>Inside a kernel, built-in variables tell each thread who it is: <code>threadIdx.x</code> (position in its block), <code>blockIdx.x</code> (which block), <code>blockDim.x</code> (threads per block). The standard formula for a unique global index:</p>
+<div class="code-block"><pre><code class="hljs">i = blockIdx.x * blockDim.x + threadIdx.x
+
+block 0: threads 0..255   -&gt; i = 0..255
+block 1: threads 0..255   -&gt; i = 256..511
+block 2: threads 0..255   -&gt; i = 512..767</code></pre></div>
+<p>Blocks and grids can also be 2D or 3D (<code>threadIdx.y</code>, <code>blockIdx.y</code>), which suits images and matrices. The launch syntax <code>kernel&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(args)</code> sets the shape.</p>
+<p><strong>The usual program shape:</strong> allocate GPU memory, copy inputs host to device, launch the kernel, copy results device to host, free memory. Kernel launches are <strong>asynchronous</strong>: the CPU carries on immediately, so you must synchronise before reading results or timing.</p>
+<h2 id="5-build-along-vector-add">5. Build along: vector add<a class="h-anchor" href="#5-build-along-vector-add" aria-label="Link to this section">#</a></h2>
+<p><code>01_vector_add.cu</code>, the heart of it:</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-function">__global__ <span class="hljs-type">void</span> <span class="hljs-title">vector_add</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">float</span> *a, <span class="hljs-type">const</span> <span class="hljs-type">float</span> *b, <span class="hljs-type">float</span> *c, <span class="hljs-type">int</span> n)</span> </span>{
+    <span class="hljs-type">int</span> i = blockIdx.x * blockDim.x + threadIdx.x;   <span class="hljs-comment">// my element</span>
+    <span class="hljs-keyword">if</span> (i &lt; n)                                       <span class="hljs-comment">// last block may stick out</span>
+        c[i] = a[i] + b[i];
+}
+
+<span class="hljs-comment">// in main():</span>
+<span class="hljs-built_in">cudaMalloc</span>(&amp;d_a, bytes);  <span class="hljs-built_in">cudaMalloc</span>(&amp;d_b, bytes);  <span class="hljs-built_in">cudaMalloc</span>(&amp;d_c, bytes);
+<span class="hljs-built_in">cudaMemcpy</span>(d_a, h_a, bytes, cudaMemcpyHostToDevice);
+<span class="hljs-built_in">cudaMemcpy</span>(d_b, h_b, bytes, cudaMemcpyHostToDevice);
+
+<span class="hljs-type">int</span> threads = <span class="hljs-number">256</span>;                           <span class="hljs-comment">// a multiple of the warp size, 32</span>
+<span class="hljs-type">int</span> blocks = (n + threads - <span class="hljs-number">1</span>) / threads;    <span class="hljs-comment">// round up: 1,048,576 / 256 = 4096</span>
+vector_add&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(d_a, d_b, d_c, n);
+<span class="hljs-built_in">cudaMemcpy</span>(h_c, d_c, bytes, cudaMemcpyDeviceToHost);   <span class="hljs-comment">// also waits for the kernel</span></code></pre></div>
+<p>Notice there is <strong>no loop</strong> in the kernel. The loop has become the grid: a million threads, each doing one addition. The <code>if (i &lt; n)</code> guard matters whenever <code>n</code> is not a multiple of 256. The full file also wraps every call in a <code>CHECK</code> macro, because CUDA errors are silent unless you ask.</p>
+<p>Build with <code>nvcc -O2 01_vector_add.cu -o vector_add</code>. Expected output on a GPU: <code>blocks=4096 threads=256  c[10]=7.0  errors=0</code>.</p>
+<p><strong>The CPU check</strong> in <code>ref_check.py</code> replays the exact same indexing, one block at a time, with NumPy:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">tid = np.arange(threads)                      <span class="hljs-comment"># all threads of one block</span>
+<span class="hljs-keyword">for</span> block_idx <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(blocks):
+    i = block_idx * threads + tid             <span class="hljs-comment"># blockIdx.x * blockDim.x + threadIdx.x</span>
+    ok = i &lt; n                                <span class="hljs-comment"># if (i &lt; n)</span>
+    c[i[ok]] = a[i[ok]] + b[i[ok]]</code></pre></div>
+<p>Result here: <code>blocks=4096, c[10]=7.0, matches numpy: True</code>.</p>
+<h2 id="6-the-memory-hierarchy">6. The memory hierarchy<a class="h-anchor" href="#6-the-memory-hierarchy" aria-label="Link to this section">#</a></h2>
+<p>Speed on a GPU is mostly about memory. From fastest and smallest to slowest and largest:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Memory</th>
+<th>Who can see it</th>
+<th>Speed and size</th>
+</tr></thead>
+<tbody><tr><td><strong>Registers</strong></td>
+<td>One thread</td>
+<td>Fastest. Local variables live here</td>
+</tr>
+<tr><td><strong>Shared memory</strong></td>
+<td>All threads in one block</td>
+<td>On the SM, tens of KB per block, about as fast as L1 cache. You manage it yourself with <code>__shared__</code></td>
+</tr>
+<tr><td><strong>L1 / L2 cache</strong></td>
+<td>Automatic</td>
+<td>Caches global memory</td>
+</tr>
+<tr><td><strong>Global memory</strong></td>
+<td>Every thread and the host</td>
+<td>Gigabytes, high bandwidth, but hundreds of cycles of latency. <code>cudaMalloc</code> gives you this</td>
+</tr>
+</tbody></table></div>
+<p><strong>Coalescing</strong> is the most important rule for global memory. When the 32 threads of a warp read 32 neighbouring <code>float</code>s, the hardware merges them into a few wide transactions. When they read scattered addresses, each needs its own transaction and bandwidth collapses. So <code>a[i]</code> with <code>i</code> following <code>threadIdx.x</code> is good; <code>a[i * 1000]</code> is bad.</p>
+<p><strong>Arithmetic intensity</strong> is how many calculations you do per byte loaded. Vector add does one addition per 12 bytes moved, so it is <strong>memory-bound</strong>: the cores sit waiting for data. Matrix multiply can reuse each value many times, so with care it becomes <strong>compute-bound</strong>, which is where GPUs shine.</p>
+<h2 id="7-build-along-tiled-matrix-multiply">7. Build along: tiled matrix multiply<a class="h-anchor" href="#7-build-along-tiled-matrix-multiply" aria-label="Link to this section">#</a></h2>
+<p>A naive kernel gives each thread one output <code>C[row][col]</code> and loops over <code>k</code>, reading a whole row of A and column of B from global memory. With N = 1000 every value of A and B is read 1000 times from slow memory.</p>
+<p>The fix: a block of 16 x 16 threads cooperates. They load a 16 x 16 <strong>tile</strong> of A and of B into shared memory once, then each thread does 16 multiply-adds from fast memory. Then they slide to the next tile. Global reads drop by a factor of 16.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">define</span> TILE 16</span>
+<span class="hljs-function">__global__ <span class="hljs-type">void</span> <span class="hljs-title">matmul_tiled</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">float</span> *A, <span class="hljs-type">const</span> <span class="hljs-type">float</span> *B, <span class="hljs-type">float</span> *C, <span class="hljs-type">int</span> N)</span> </span>{
+    __shared__ <span class="hljs-type">float</span> As[TILE][TILE];
+    __shared__ <span class="hljs-type">float</span> Bs[TILE][TILE];
+    <span class="hljs-type">int</span> tx = threadIdx.x, ty = threadIdx.y;
+    <span class="hljs-type">int</span> row = blockIdx.y * TILE + ty;
+    <span class="hljs-type">int</span> col = blockIdx.x * TILE + tx;
+    <span class="hljs-type">float</span> sum = <span class="hljs-number">0.0f</span>;
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> t = <span class="hljs-number">0</span>; t &lt; (N + TILE - <span class="hljs-number">1</span>) / TILE; t++) {
+        <span class="hljs-type">int</span> a_col = t * TILE + tx, b_row = t * TILE + ty;
+        As[ty][tx] = (row &lt; N &amp;&amp; a_col &lt; N) ? A[row * N + a_col] : <span class="hljs-number">0.0f</span>;
+        Bs[ty][tx] = (b_row &lt; N &amp;&amp; col &lt; N) ? B[b_row * N + col] : <span class="hljs-number">0.0f</span>;
+        __syncthreads();                 <span class="hljs-comment">// whole tile loaded before anyone uses it</span>
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">0</span>; k &lt; TILE; k++)
+            sum += As[ty][k] * Bs[k][tx];
+        __syncthreads();                 <span class="hljs-comment">// everyone done before the tile is overwritten</span>
+    }
+    <span class="hljs-keyword">if</span> (row &lt; N &amp;&amp; col &lt; N) C[row * N + col] = sum;
+}</code></pre></div>
+<p>Launch with <code>dim3 threads(16, 16)</code> and a 2D grid. The two <code>__syncthreads()</code> calls are a <strong>barrier</strong>: no thread in the block passes until all arrive. Remove the first and some threads read tiles that are half loaded; remove the second and fast threads overwrite a tile others are still reading. Both bugs give wrong answers only sometimes, the worst kind.</p>
+<p>The full file times both kernels with <strong>CUDA events</strong> (timers that run on the GPU) and checks five entries against a CPU loop. N = 1000 is deliberately not a multiple of 16, to test the edge tiles. Real libraries like cuBLAS go much further (bigger tiles, each thread computing several outputs, tensor cores), but this is the core idea.</p>
+<p><strong>CPU check:</strong> <code>ref_check.py</code> replays the two phases of every block (load tile with the same bounds rules, then multiply) and compares with <code>A @ B</code>. For N = 16, 37 and 100 the largest error was below 1e-13. The Numba version in section 12 also ran in Numba&#39;s CUDA simulator with a float32 error of about 4e-6.</p>
+<h2 id="8-build-along-reductions">8. Build along: reductions<a class="h-anchor" href="#8-build-along-reductions" aria-label="Link to this section">#</a></h2>
+<p>Summing an array looks serial, but it can be done as a <strong>tree</strong>: 256 values become 128 pairwise sums, then 64, down to 1, in 8 steps instead of 255.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-function">__global__ <span class="hljs-type">void</span> <span class="hljs-title">block_sum</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">float</span> *in, <span class="hljs-type">float</span> *out, <span class="hljs-type">int</span> n)</span> </span>{
+    __shared__ <span class="hljs-type">float</span> s[THREADS];
+    <span class="hljs-type">int</span> tid = threadIdx.x;
+    <span class="hljs-type">int</span> i = blockIdx.x * blockDim.x * <span class="hljs-number">2</span> + tid;     <span class="hljs-comment">// each thread adds two inputs first</span>
+    <span class="hljs-type">float</span> v = <span class="hljs-number">0.0f</span>;
+    <span class="hljs-keyword">if</span> (i &lt; n) v += in[i];
+    <span class="hljs-keyword">if</span> (i + blockDim.x &lt; n) v += in[i + blockDim.x];
+    s[tid] = v;
+    __syncthreads();
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> stride = blockDim.x / <span class="hljs-number">2</span>; stride &gt; <span class="hljs-number">0</span>; stride &gt;&gt;= <span class="hljs-number">1</span>) {
+        <span class="hljs-keyword">if</span> (tid &lt; stride) s[tid] += s[tid + stride];
+        __syncthreads();
+    }
+    <span class="hljs-keyword">if</span> (tid == <span class="hljs-number">0</span>) <span class="hljs-built_in">atomicAdd</span>(out, s[<span class="hljs-number">0</span>]);            <span class="hljs-comment">// one safe add per block</span>
+}</code></pre></div>
+<p>Each block reduces its slice; then thread 0 adds the block&#39;s total to the answer with <code>atomicAdd</code>, an indivisible read-add-write. This is the same race-condition problem as threads on a CPU (<a href="../books/T11.html">Track 11</a>), solved the same way. Faster versions use <strong>warp shuffle</strong> instructions that pass values between threads of a warp through registers, skipping shared memory for the last 32 values.</p>
+<p><strong>CPU check:</strong> summing 2^24 ones gives exactly 16,777,216, and random inputs of length 1000 and 777 match NumPy.</p>
+<h2 id="9-streams-overlapping-work">9. Streams: overlapping work<a class="h-anchor" href="#9-streams-overlapping-work" aria-label="Link to this section">#</a></h2>
+<p>A <strong>stream</strong> is a queue of GPU work that runs in order. Different streams can run at the same time, so while stream 1 computes chunk 1, stream 2 can copy chunk 2. <code>04_streams.cu</code> splits an array into 4 chunks:</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">0</span>; k &lt; NSTREAMS; k++) {
+    <span class="hljs-type">int</span> off = k * chunk;
+    <span class="hljs-built_in">cudaMemcpyAsync</span>(d + off, h + off, cbytes, cudaMemcpyHostToDevice, s[k]);
+    scale_add&lt;&lt;&lt;(chunk + <span class="hljs-number">255</span>) / <span class="hljs-number">256</span>, <span class="hljs-number">256</span>, <span class="hljs-number">0</span>, s[k]&gt;&gt;&gt;(d + off, chunk, <span class="hljs-number">3.0f</span>, <span class="hljs-number">1.0f</span>);
+    <span class="hljs-built_in">cudaMemcpyAsync</span>(h + off, d + off, cbytes, cudaMemcpyDeviceToHost, s[k]);
+}
+<span class="hljs-built_in">cudaDeviceSynchronize</span>();</code></pre></div>
+<p>Async copies need <strong>pinned</strong> (page-locked) host memory from <code>cudaMallocHost</code>, so the GPU can copy by DMA without the OS moving the page (<a href="../books/T11.html">Track 11</a>, section 7). PyTorch&#39;s <code>DataLoader(pin_memory=True)</code> uses the same trick.</p>
+<h2 id="10-profiling-measure-dont-guess">10. Profiling: measure, don&#39;t guess<a class="h-anchor" href="#10-profiling-measure-dont-guess" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Nsight Systems</strong> shows a timeline of the whole program: CPU work, copies, kernels and gaps. Use it first to find where time goes (often copies, or the GPU idling while the CPU prepares data).</li>
+<li><strong>Nsight Compute</strong> studies one kernel in depth: memory throughput, achieved occupancy (how many warps are kept busy on each SM), coalescing, divergence.</li>
+<li>The quick start: <code>nsys profile ./matmul</code>, then open the report in the Nsight Systems viewer. <code>nvidia-smi</code> shows GPU use and memory live.</li>
+</ul>
+<p>Typical lessons: copies between host and device are slow (keep data on the GPU), small kernels waste launch overhead (fuse them), and a memory-bound kernel is judged by bytes per second, not FLOPs.</p>
+<h2 id="11-how-pytorch-uses-cuda">11. How PyTorch uses CUDA<a class="h-anchor" href="#11-how-pytorch-uses-cuda" aria-label="Link to this section">#</a></h2>
+<p>When you write <code>x = torch.randn(4096, 4096, device=&quot;cuda&quot;)</code>, PyTorch allocates GPU memory through its own <strong>caching allocator</strong> (it keeps freed blocks for reuse because <code>cudaMalloc</code> is slow). <code>a @ b</code> then calls a <strong>cuBLAS</strong> matrix multiply kernel; a convolution calls <strong>cuDNN</strong>; many other operations use PyTorch&#39;s own CUDA kernels. Every call is queued asynchronously, which is why timing needs <code>torch.cuda.synchronize()</code>:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">c = a @ b                         <span class="hljs-comment"># warm-up</span>
+torch.cuda.synchronize()
+t0 = time.perf_counter()
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">10</span>):
+    c = a @ b
+torch.cuda.synchronize()          <span class="hljs-comment"># wait for the GPU before stopping the clock</span>
+dt = (time.perf_counter() - t0) / <span class="hljs-number">10</span></code></pre></div>
+<p><code>torch.autocast(&quot;cuda&quot;, dtype=torch.float16)</code> runs suitable operations in half precision so tensor cores can work. <code>torch.compile(model)</code> fuses chains of small operations (say, add then ReLU then multiply) into one generated kernel, saving trips to global memory. <code>07_pytorch_cuda.py</code> falls back to the CPU if no GPU is present.</p>
+<h2 id="12-python-kernels-triton-and-numba">12. Python kernels: Triton and Numba<a class="h-anchor" href="#12-python-kernels-triton-and-numba" aria-label="Link to this section">#</a></h2>
+<p><strong>Triton</strong> (from OpenAI, released 2021) lets you write kernels in Python at the level of <strong>blocks of data</strong> instead of single threads. You say what one program does with a block of, say, 1024 elements; the compiler handles threads, warps, coalescing and shared memory. Many kernels generated by <code>torch.compile</code> are Triton.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-meta">@triton.jit</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">add_kernel</span>(<span class="hljs-params">x_ptr, y_ptr, out_ptr, n, BLOCK_SIZE: tl.constexpr</span>):
+    pid = tl.program_id(axis=<span class="hljs-number">0</span>)
+    offsets = pid * BLOCK_SIZE + tl.arange(<span class="hljs-number">0</span>, BLOCK_SIZE)
+    mask = offsets &lt; n                       <span class="hljs-comment"># same job as &quot;if (i &lt; n)&quot;</span>
+    x = tl.load(x_ptr + offsets, mask=mask)
+    y = tl.load(y_ptr + offsets, mask=mask)
+    tl.store(out_ptr + offsets, x + y, mask=mask)
+
+<span class="hljs-comment"># launch: add_kernel[(triton.cdiv(n, 1024),)](x, y, out, n, BLOCK_SIZE=1024)</span></code></pre></div>
+<p><strong>Numba</strong> compiles Python functions to GPU code with <code>@cuda.jit</code>, keeping the CUDA thread model, so it is a gentle way to practise CUDA without C++:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-meta">@cuda.jit</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">vector_add</span>(<span class="hljs-params">a, b, c</span>):
+    i = cuda.grid(<span class="hljs-number">1</span>)          <span class="hljs-comment"># = blockIdx.x * blockDim.x + threadIdx.x</span>
+    <span class="hljs-keyword">if</span> i &lt; c.size:
+        c[i] = a[i] + b[i]
+
+vector_add[blocks, threads](d_a, d_b, d_c)</code></pre></div>
+<p><code>05_numba_cuda.py</code> also contains the tiled matmul using <code>cuda.shared.array</code> and <code>cuda.syncthreads()</code>. Numba can simulate CUDA on a CPU with <code>NUMBA_ENABLE_CUDASIM=1</code>; that is how it was tested here (correct results, no speed).</p>
+<h2 id="13-beyond-nvidia-and-flashattention">13. Beyond NVIDIA, and FlashAttention<a class="h-anchor" href="#13-beyond-nvidia-and-flashattention" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Platform</th>
+<th>Vendor</th>
+<th>Notes</th>
+</tr></thead>
+<tbody><tr><td><strong>ROCm / HIP</strong></td>
+<td>AMD</td>
+<td>HIP is a C++ API almost identical to CUDA (<code>hipMalloc</code>, same <code>&lt;&lt;&lt; &gt;&gt;&gt;</code> launches); &quot;hipify&quot; tools convert CUDA code. PyTorch has a ROCm build</td>
+</tr>
+<tr><td><strong>Metal</strong></td>
+<td>Apple</td>
+<td>Apple&#39;s GPU API for M-series chips. PyTorch uses it through the <code>&quot;mps&quot;</code> device</td>
+</tr>
+<tr><td><strong>oneAPI / SYCL</strong></td>
+<td>Intel (open standard)</td>
+<td>Single-source C++ for CPUs, GPUs and other accelerators</td>
+</tr>
+<tr><td><strong>OpenCL, Vulkan compute</strong></td>
+<td>Khronos</td>
+<td>Portable across vendors, more verbose</td>
+</tr>
+</tbody></table></div>
+<p>The concepts (kernels, thread groups, shared memory, coalescing) carry over almost unchanged.</p>
+<p><strong>FlashAttention</strong> (Tri Dao and colleagues, 2022) is a famous example of memory-aware kernel design. Standard attention in a transformer (<a href="../books/M16.html">Lesson 16</a>) computes a score matrix of size sequence length by sequence length, writes it to global memory, reads it back for the softmax, writes again, reads again to multiply by V. For long sequences that matrix is huge, and the time goes on memory traffic, not maths.</p>
+<p>FlashAttention never stores the full matrix. It loads <strong>tiles</strong> of Q, K and V into shared memory, computes a block of scores, and keeps a <strong>running maximum and running sum</strong> so the softmax can be corrected as new blocks arrive (&quot;online softmax&quot;). The answer is exactly the same attention, but memory grows linearly with sequence length instead of quadratically, and it runs much faster. It is the tiled matmul idea from section 7, applied with care to a whole layer.</p>
+<h2 id="14-try-it-free-on-a-real-gpu">14. Try it free on a real GPU<a class="h-anchor" href="#14-try-it-free-on-a-real-gpu" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Google Colab:</strong> new notebook, <strong>Runtime &gt; Change runtime type</strong>, pick a GPU such as the T4. Check with <code>!nvidia-smi</code> and <code>!nvcc --version</code>. Write a file with <code>%%writefile 01_vector_add.cu</code> at the top of a cell, then run <code>!nvcc -O2 01_vector_add.cu -o vector_add &amp;&amp; ./vector_add</code>. If nvcc complains about the architecture, add <code>-arch=sm_75</code> for a T4.</li>
+<li><strong>Kaggle notebooks:</strong> <strong>Settings &gt; Accelerator &gt; GPU</strong> (phone verification is needed once). The same commands work.</li>
+</ul>
+<p>Free GPU time is limited and the offers change, so save work often. The code README lists the expected output of every file.</p>
+<h2 id="15-roadmap">15. Roadmap<a class="h-anchor" href="#15-roadmap" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Weeks</th>
+<th>Focus</th>
+<th>Done when you can</th>
+</tr></thead>
+<tbody><tr><td>1</td>
+<td>C pointers and arrays, NumPy fluency</td>
+<td>Explain row-major indexing <code>A[row * N + col]</code></td>
+</tr>
+<tr><td>2 to 3</td>
+<td>Kernels, indexing, memory copies, error checks</td>
+<td>Write vector add and a 2D image kernel (grayscale) from memory</td>
+</tr>
+<tr><td>4 to 5</td>
+<td>Shared memory, tiling, coalescing, reductions</td>
+<td>Beat your naive matmul and explain why</td>
+</tr>
+<tr><td>6</td>
+<td>Streams, events, Nsight Systems and Compute</td>
+<td>Read a timeline and name the bottleneck</td>
+</tr>
+<tr><td>7 to 8</td>
+<td>Triton; custom PyTorch operators</td>
+<td>Write a fused Triton kernel that beats two separate PyTorch ops</td>
+</tr>
+<tr><td>9 to 10</td>
+<td>Read FlashAttention and a cuBLAS-style matmul write-up</td>
+<td>Implement softmax in Triton with the online trick</td>
+</tr>
+</tbody></table></div>
+<h2 id="16-jobs-and-next-steps">16. Jobs and next steps<a class="h-anchor" href="#16-jobs-and-next-steps" aria-label="Link to this section">#</a></h2>
+<p>Role names to search for: <strong>CUDA Engineer / GPU Software Engineer</strong>, <strong>ML Performance or Inference Optimisation Engineer</strong>, <strong>Deep Learning Compiler Engineer</strong>, <strong>HPC Engineer</strong>, <strong>AI Infrastructure Engineer</strong>, <strong>GPU Driver Engineer</strong>. Bangalore hosts engineering centres of chip makers and AI companies that hire for these. Interviews ask about the memory hierarchy, coalescing, warp divergence, reductions and why a given kernel is memory-bound.</p>
+<p><strong>Portfolio ideas:</strong> a matmul that you take from naive to tiled to register-blocked, with a speed table at each step; a fused Triton kernel (say, layer norm) benchmarked against PyTorch; an inference speed-up write-up for a model you trained, with Nsight screenshots.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>GPU</strong>, <strong>shader</strong>, <strong>GPGPU</strong>, <strong>CUDA</strong>, <strong>OpenCL</strong></li>
+<li><strong>Streaming multiprocessor (SM)</strong>, <strong>warp</strong> (32 threads), <strong>SIMT</strong>, <strong>warp divergence</strong></li>
+<li><strong>Kernel</strong> (<code>__global__</code>), <strong>host / device</strong>, <strong>thread / block / grid</strong>, <code>threadIdx</code>, <code>blockIdx</code>, <code>blockDim</code></li>
+<li><strong>Registers</strong>, <strong>shared memory</strong>, <strong>global memory</strong>, <strong>coalescing</strong>, <strong>arithmetic intensity</strong>, <strong>memory-bound / compute-bound</strong></li>
+<li><strong>Tiling</strong>, <code>__syncthreads()</code> (<strong>barrier</strong>), <strong>reduction</strong>, <strong>atomicAdd</strong>, <strong>warp shuffle</strong></li>
+<li><strong>Stream</strong>, <strong>pinned memory</strong>, <strong>CUDA events</strong>, <strong>Nsight Systems / Compute</strong>, <strong>occupancy</strong></li>
+<li><strong>cuBLAS</strong>, <strong>cuDNN</strong>, <strong>tensor cores</strong>, <strong>Triton</strong>, <strong>Numba</strong>, <strong>ROCm / HIP</strong>, <strong>FlashAttention</strong>, <strong>online softmax</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why does a warp of 32 threads slow down when half the threads take the <code>if</code> branch and half the <code>else</code>?</li>
+<li>For a launch with 256 threads per block, which element does thread 10 of block 3 handle, and why does the kernel need <code>if (i &lt; n)</code>?</li>
+<li>In the tiled matmul, what goes wrong if you delete the first <code>__syncthreads()</code>? And the second?</li>
+<li>Vector add on a GPU is called &quot;memory-bound&quot;. What does that mean, and why is matrix multiply different?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Grayscale an image.</strong> Write a kernel with a 2D grid where each thread converts one RGB pixel to gray (<code>0.299 R + 0.587 G + 0.114 B</code>). Write the NumPy reference first and compare.</li>
+<li><strong>Find the best block size.</strong> Time <code>01_vector_add</code> and <code>02_matmul_tiled</code> with 64, 128, 256, 512 and 1024 threads per block (tile 8, 16, 32 for matmul) on Colab and plot the results.</li>
+<li><strong>Softmax in Triton.</strong> Write a row-wise softmax kernel (subtract the row maximum first for stability) and check it against <code>torch.softmax</code>.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Programming Massively Parallel Processors</strong>, David Kirk, Wen-mei Hwu and Izzat El Hajj: the standard textbook on CUDA, tiling, reductions and parallel patterns.</li>
+<li><strong>CUDA C++ Programming Guide</strong> and <strong>CUDA C++ Best Practices Guide</strong>, NVIDIA: the official reference for the model, memory spaces and optimisation rules.</li>
+<li><strong>FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</strong>, Tri Dao and others (NeurIPS 2022): the IO-aware tiling argument in full, with proofs.</li>
+<li><strong>Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations</strong>, Philippe Tillet, H. T. Kung and David Cox (MAPL 2019): the ideas behind block-level GPU programming.</li>
+<li><strong>Roofline: An Insightful Visual Performance Model for Multicore Architectures</strong>, Williams, Waterman and Patterson (Communications of the ACM, 2009): the model behind memory-bound vs compute-bound reasoning.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="T12" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-T" href="../books/T11.html" rel="prev" data-book="T11"><small>← Previous on the Build-along tracks wing</small><strong>T11: Operating systems and kernel engineering</strong></a><a class="pn pn-next part-T" href="../books/T13.html" rel="next" data-book="T13"><small>Next → on the Build-along tracks wing</small><strong>T13: 3D graphics, animation and Blender</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

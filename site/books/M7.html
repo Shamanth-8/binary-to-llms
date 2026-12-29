@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M7: High-level languages, compilers and interpreters · Binary to LLMs</title>
+<meta name="description" content="High-level languages, compilers and interpreters. How the first &quot;real&quot; programming languages appeared; The difference between a compiler and an interpreter (the single most useful idea for comparing languages); Static vs dynamic typing; Manual memory management vs garbage collection; Why C became…">
+<meta property="og:title" content="M7: High-level languages, compilers and interpreters · Binary to LLMs">
+<meta property="og:description" content="High-level languages, compilers and interpreters. How the first &quot;real&quot; programming languages appeared; The difference between a compiler and an interpreter (the single most useful idea for comparing languages); Static vs dynamic typing; Manual memory management vs garbage collection; Why C became…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M7" data-next="books/M4.html" data-prev="books/M3.html" data-up="floors/1953.html" data-down="floors/1951.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-the-leap-write-what-you-mean">1. The leap: write what you mean</a></li><li class="toc-2"><a href="#2-compiler-vs-interpreter-the-key-idea">2. Compiler vs interpreter (the key idea)</a></li><li class="toc-3"><a href="#compiler-translate-everything-first">Compiler: translate everything first</a></li><li class="toc-3"><a href="#interpreter-translate-as-you-go">Interpreter: translate as you go</a></li><li class="toc-3"><a href="#the-middle-path-bytecode-and-virtual-machines">The middle path: bytecode and virtual machines</a></li><li class="toc-3"><a href="#jit-making-vms-fast">JIT: making VMs fast</a></li><li class="toc-2"><a href="#3-typing-when-does-the-language-check-your-data-types">3. Typing: when does the language check your data types?</a></li><li class="toc-2"><a href="#4-memory-who-cleans-up">4. Memory: who cleans up?</a></li><li class="toc-2"><a href="#5-why-c-matters-so-much">5. Why C matters so much</a></li><li class="toc-2"><a href="#6-programming-styles-paradigms">6. Programming styles (paradigms)</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M7">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1952.html">Floor 1952</a></li><li><span aria-current="page">M7: High-level languages, compilers and interpreters</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M7</span> High-level languages, compilers and interpreters</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 1952 to 1991 · <strong>Time to read:</strong> about 30 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M7" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/07-high-level-languages-compilers-interpreters.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>How the first &quot;real&quot; programming languages appeared</li><li>The difference between a <strong>compiler</strong> and an <strong>interpreter</strong> (the single most useful idea for comparing languages)</li><li>Static vs dynamic typing</li><li>Manual memory management vs garbage collection</li><li>Why C became the foundation of modern software</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1952.html"><span class="chip-id">1952</span><span class="chip-title">Floor 1952</span></a><a class="chip chip-floor" href="../floors/1957.html"><span class="chip-id">1957</span><span class="chip-title">Floor 1957</span></a><a class="chip chip-floor" href="../floors/1959.html"><span class="chip-id">1959</span><span class="chip-title">Floor 1959</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-the-leap-write-what-you-mean">1. The leap: write what you mean<a class="h-anchor" href="#1-the-leap-write-what-you-mean" aria-label="Link to this section">#</a></h2>
+<p>Assembly ties you to one chip and makes you think like the machine. In the 1950s people asked: could we write something closer to maths or English, and have a program translate it to machine code for us?</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Language / tool</th>
+<th>Big idea</th>
+</tr></thead>
+<tbody><tr><td>1952</td>
+<td><strong>A-0</strong> (Grace Hopper)</td>
+<td>One of the first compilers: a program that turns other code into machine code</td>
+</tr>
+<tr><td>1957</td>
+<td><strong>FORTRAN</strong> (John Backus, IBM)</td>
+<td>&quot;Formula Translation&quot;. Write maths like <code>Y = A*X + B</code>. Still used in weather and physics simulations</td>
+</tr>
+<tr><td>1958</td>
+<td><strong>LISP</strong> (John McCarthy)</td>
+<td>Code as lists, functions as values. Became the main AI language for decades</td>
+</tr>
+<tr><td>1959</td>
+<td><strong>COBOL</strong> (committee, influenced by Hopper)</td>
+<td>English-like business language. Still runs a lot of banking and government systems</td>
+</tr>
+<tr><td>1964</td>
+<td><strong>BASIC</strong> (Kemeny and Kurtz, Dartmouth)</td>
+<td>Simple language for students; later shipped on early home computers</td>
+</tr>
+<tr><td>1970</td>
+<td><strong>Pascal</strong> (Niklaus Wirth)</td>
+<td>Clean, structured language for teaching</td>
+</tr>
+<tr><td>1972</td>
+<td><strong>C</strong> (Dennis Ritchie, Bell Labs)</td>
+<td>Close to the hardware but portable. Built Unix and most operating systems since</td>
+</tr>
+<tr><td>1991</td>
+<td><strong>Python</strong> (Guido van Rossum)</td>
+<td>Readability first; &quot;batteries included&quot;</td>
+</tr>
+</tbody></table></div>
+<p>A language like FORTRAN is called <strong>high-level</strong>: one line can stand for many machine instructions, and the same code can be translated for different chips.</p>
+<h2 id="2-compiler-vs-interpreter-the-key-idea">2. Compiler vs interpreter (the key idea)<a class="h-anchor" href="#2-compiler-vs-interpreter-the-key-idea" aria-label="Link to this section">#</a></h2>
+<p>A computer still only runs machine code. There are two main ways to get from your code to running instructions.</p>
+<h3 id="compiler-translate-everything-first">Compiler: translate everything first<a class="h-anchor" href="#compiler-translate-everything-first" aria-label="Link to this section">#</a></h3>
+<p>A <strong>compiler</strong> reads your whole program and translates it into a machine-code file <em>before</em> it runs. Think of translating a whole book into Kannada, then handing out the translated book.</p>
+<div class="code-block"><pre><code class="hljs">hello.c  --(compiler)--&gt;  hello.exe  --(run)--&gt; output</code></pre></div>
+<ul>
+<li>✅ Fast to run: the translation is already done and can be heavily optimised.</li>
+<li>✅ Many errors caught before running.</li>
+<li>❌ You must recompile after each change, and recompile for each kind of machine.</li>
+<li>Examples: <strong>C, C++, Rust, Go, Swift</strong>.</li>
+</ul>
+<h3 id="interpreter-translate-as-you-go">Interpreter: translate as you go<a class="h-anchor" href="#interpreter-translate-as-you-go" aria-label="Link to this section">#</a></h3>
+<p>An <strong>interpreter</strong> reads your program and carries it out line by line (or statement by statement), at run time. Think of a live interpreter translating a speech sentence by sentence.</p>
+<div class="code-block"><pre><code class="hljs">hello.py  --(python interpreter runs it directly)--&gt; output</code></pre></div>
+<ul>
+<li>✅ Quick to try things: change a line, run again. Great for experiments and notebooks.</li>
+<li>✅ The same code runs anywhere the interpreter is installed.</li>
+<li>❌ Slower, because translation work happens while running.</li>
+<li>❌ Some errors only appear when that line actually runs.</li>
+<li>Examples: classic <strong>BASIC</strong>, shell scripts; <strong>Python</strong> and <strong>JavaScript</strong> behave this way from your point of view.</li>
+</ul>
+<h3 id="the-middle-path-bytecode-and-virtual-machines">The middle path: bytecode and virtual machines<a class="h-anchor" href="#the-middle-path-bytecode-and-virtual-machines" aria-label="Link to this section">#</a></h3>
+<p>Many modern languages do both:</p>
+<ol>
+<li>Compile source code into <strong>bytecode</strong>, a compact, chip-neutral instruction set.</li>
+<li>Run that bytecode on a <strong>virtual machine (VM)</strong>, a program that acts like an imaginary CPU.</li>
+</ol>
+<ul>
+<li><strong>Java</strong> compiles to bytecode that runs on the <strong>JVM</strong> (Java Virtual Machine). Same <code>.class</code> file runs on Windows, Linux, Mac.</li>
+<li><strong>Python</strong> (the standard CPython) quietly compiles your <code>.py</code> into bytecode (<code>.pyc</code> files) and then interprets that bytecode.</li>
+<li><strong>C#</strong> compiles to bytecode for the .NET runtime.</li>
+</ul>
+<h3 id="jit-making-vms-fast">JIT: making VMs fast<a class="h-anchor" href="#jit-making-vms-fast" aria-label="Link to this section">#</a></h3>
+<p>A <strong>Just-In-Time (JIT) compiler</strong> watches which parts of the bytecode run a lot and compiles <em>those</em> into real machine code while the program runs. The JVM, .NET, and modern JavaScript engines (like V8 in Chrome, 2008) all use JITs. This is why Java and JavaScript are much faster than a simple interpreter would be.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Approach</th>
+<th>Examples</th>
+<th>Typical speed</th>
+<th>Typical flexibility</th>
+</tr></thead>
+<tbody><tr><td>Compiled to machine code</td>
+<td>C, C++, Rust, Go</td>
+<td>Fastest</td>
+<td>Least portable binaries</td>
+</tr>
+<tr><td>Bytecode + VM + JIT</td>
+<td>Java, C#, Kotlin, JavaScript (V8)</td>
+<td>Fast</td>
+<td>Portable</td>
+</tr>
+<tr><td>Bytecode + interpreter</td>
+<td>Python (CPython), Ruby</td>
+<td>Slower</td>
+<td>Very easy to iterate</td>
+</tr>
+</tbody></table></div>
+<p>(These are typical, not absolute. PyPy is a Python with a JIT; Python 3.13 added an experimental JIT. Language and implementation are different things.)</p>
+<h2 id="3-typing-when-does-the-language-check-your-data-types">3. Typing: when does the language check your data types?<a class="h-anchor" href="#3-typing-when-does-the-language-check-your-data-types" aria-label="Link to this section">#</a></h2>
+<p>Every value has a <strong>type</strong>: integer, text (string), list, and so on.</p>
+<p><strong>Static typing</strong>: types are known and checked <em>before</em> the program runs, usually because you declare them.</p>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-type">int</span> <span class="hljs-variable">count</span> <span class="hljs-operator">=</span> <span class="hljs-number">5</span>;
+count = <span class="hljs-string">&quot;five&quot;</span>;   <span class="hljs-comment">// ❌ compile error: can&#x27;t put text in an int</span></code></pre></div>
+<p><strong>Dynamic typing</strong>: types are attached to values and checked <em>while</em> running.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">count = <span class="hljs-number">5</span>
+count = <span class="hljs-string">&quot;five&quot;</span>    <span class="hljs-comment"># fine in Python; count now holds a string</span></code></pre></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th>Static (Java, C, C++, Go, Rust, TypeScript)</th>
+<th>Dynamic (Python, JavaScript, Ruby)</th>
+</tr></thead>
+<tbody><tr><td>Errors found</td>
+<td>Earlier, at compile time</td>
+<td>Later, at run time</td>
+</tr>
+<tr><td>Code to write</td>
+<td>More (declarations)</td>
+<td>Less, faster to start</td>
+</tr>
+<tr><td>Big teams, big codebases</td>
+<td>Easier to keep safe and refactor</td>
+<td>Needs more tests and discipline</td>
+</tr>
+<tr><td>Editor help (autocomplete)</td>
+<td>Excellent</td>
+<td>Good, better with type hints</td>
+</tr>
+</tbody></table></div>
+<p>There&#39;s a related axis: <strong>strong vs weak</strong> typing. Python is dynamic but <em>strong</em>: <code>&quot;5&quot; + 3</code> is an error. JavaScript is dynamic and <em>weak</em>: <code>&quot;5&quot; + 3</code> quietly becomes <code>&quot;53&quot;</code>. Python added optional <strong>type hints</strong> (2015) and JavaScript got <strong>TypeScript</strong> (2012) precisely to bring static-typing benefits to dynamic languages.</p>
+<h2 id="4-memory-who-cleans-up">4. Memory: who cleans up?<a class="h-anchor" href="#4-memory-who-cleans-up" aria-label="Link to this section">#</a></h2>
+<p>Programs constantly ask for memory to store data, and must give it back when done.</p>
+<p><strong>Manual memory management</strong> (C, and C++ by default): the programmer asks for memory (<code>malloc</code>) and must free it (<code>free</code>).</p>
+<ul>
+<li>✅ Full control, no surprise pauses, very fast.</li>
+<li>❌ Forget to free → <strong>memory leak</strong>. Free too early or twice → crashes and <strong>security holes</strong>. A large share of serious security bugs in big C/C++ codebases come from memory errors (Microsoft and Google have each reported figures around 70%).</li>
+</ul>
+<p><strong>Garbage collection (GC)</strong> (Java, Python, JavaScript, Go, C#): the runtime notices data nothing points to anymore and frees it automatically. LISP introduced this idea in 1959.</p>
+<ul>
+<li>✅ Much safer and easier.</li>
+<li>❌ Uses more memory, and the collector occasionally needs CPU time, which can cause small pauses.</li>
+</ul>
+<p><strong>Ownership</strong> (Rust, 2015): the compiler checks memory rules <em>before</em> running, so you get C-like speed without a garbage collector and without most memory bugs. The cost is a steeper learning curve.</p>
+<h2 id="5-why-c-matters-so-much">5. Why C matters so much<a class="h-anchor" href="#5-why-c-matters-so-much" aria-label="Link to this section">#</a></h2>
+<p>C (1972) hit a sweet spot: high-level enough to be portable and readable, low-level enough to control memory and hardware directly. In 1973 Unix was rewritten in C, which proved an entire operating system could be written in a high-level language and moved to new machines.</p>
+<p>Today, C or C++ sits underneath almost everything:</p>
+<ul>
+<li>Operating systems (Linux, Windows and macOS kernels are mostly C/C++)</li>
+<li>The Python interpreter itself (CPython is written in C)</li>
+<li>Databases, browsers, game engines</li>
+<li>The fast maths libraries that NumPy, PyTorch and TensorFlow call</li>
+</ul>
+<p>This is the secret behind &quot;Python is slow but Python runs AI&quot;: your Python code is a thin, friendly layer that calls into heavily optimised C, C++ and GPU (CUDA) code where the real number crunching happens.</p>
+<h2 id="6-programming-styles-paradigms">6. Programming styles (paradigms)<a class="h-anchor" href="#6-programming-styles-paradigms" aria-label="Link to this section">#</a></h2>
+<p>Languages also differ in <em>how they ask you to think</em>:</p>
+<ul>
+<li><strong>Procedural</strong>: a list of steps and functions (C, early Python scripts).</li>
+<li><strong>Object-oriented (OOP)</strong>: bundle data and the functions that act on it into &quot;objects&quot; (Java, C++, Python classes). More in Lesson 9.</li>
+<li><strong>Functional</strong>: build programs from functions that avoid changing data (LISP, Haskell; <code>map</code>/<code>filter</code>/<code>lambda</code> in Python and JavaScript).</li>
+<li><strong>Declarative</strong>: describe <em>what</em> you want, not <em>how</em> (SQL in Lesson 11, HTML in Lesson 10).</li>
+</ul>
+<p>Most modern languages mix several of these.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>High-level language</strong>: code closer to human thinking, translated for the machine</li>
+<li><strong>Compiler</strong>: translates the whole program ahead of time</li>
+<li><strong>Interpreter</strong>: executes code directly at run time</li>
+<li><strong>Bytecode / virtual machine</strong>: chip-neutral instructions run by a software CPU</li>
+<li><strong>JIT</strong>: compiles hot code to machine code during execution</li>
+<li><strong>Static vs dynamic typing</strong>: type checks before vs during running</li>
+<li><strong>Garbage collection</strong>: automatic memory clean-up</li>
+<li><strong>Paradigm</strong>: a style of programming (procedural, OOP, functional, declarative)</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>In one sentence each, what&#39;s the difference between a compiler and an interpreter?</li>
+<li>Java code runs on Windows and Linux without recompiling. Why?</li>
+<li>Give one advantage and one disadvantage of garbage collection.</li>
+<li>If Python is slower than C, how do Python AI libraries run fast?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M6.html">Lesson 6</a> · <strong>Next:</strong> <a href="../books/M8.html">Lesson 8: Operating systems</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M7" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M3.html" rel="prev" data-book="M3"><small>← Previous on the Start-here path</small><strong>M3: Talking to the machine (machine code and assembly)</strong></a><a class="pn pn-next part-M" href="../books/M4.html" rel="next" data-book="M4"><small>Next → on the Start-here path</small><strong>M4: Hands-on assembly: your first x86-64 programs</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

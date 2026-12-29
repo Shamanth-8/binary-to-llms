@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M17: How LLMs work and the ChatGPT moment · Binary to LLMs</title>
+<meta name="description" content="How LLMs work and the ChatGPT moment. What tokens are and how a tokenizer turns text into numbers; The one trick behind every LLM: predicting the next token; What pretraining, parameters and the context window mean; How temperature and sampling change a model&#39;s answers; Scaling laws, and why bigger…">
+<meta property="og:title" content="M17: How LLMs work and the ChatGPT moment · Binary to LLMs">
+<meta property="og:description" content="How LLMs work and the ChatGPT moment. What tokens are and how a tokenizer turns text into numbers; The one trick behind every LLM: predicting the next token; What pretraining, parameters and the context window mean; How temperature and sampling change a model&#39;s answers; Scaling laws, and why bigger…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M17" data-next="books/M18.html" data-prev="books/M16.html" data-up="floors/2019.html" data-down="floors/2017.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-tokens-how-text-becomes-numbers">1. Tokens: how text becomes numbers</a></li><li class="toc-2"><a href="#2-the-core-trick-predict-the-next-token">2. The core trick: predict the next token</a></li><li class="toc-2"><a href="#3-pretraining-reading-a-large-slice-of-the-internet">3. Pretraining: reading a large slice of the internet</a></li><li class="toc-2"><a href="#4-the-context-window">4. The context window</a></li><li class="toc-2"><a href="#5-sampling-and-temperature">5. Sampling and temperature</a></li><li class="toc-2"><a href="#6-scaling-laws-bigger-keeps-working">6. Scaling laws: bigger keeps working</a></li><li class="toc-2"><a href="#7-from-gpt-1-to-chatgpt">7. From GPT-1 to ChatGPT</a></li><li class="toc-2"><a href="#8-the-race-that-followed">8. The race that followed</a></li><li class="toc-2"><a href="#9-hallucination">9. Hallucination</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M17">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/2018.html">Floor 2018</a></li><li><span aria-current="page">M17: How LLMs work and the ChatGPT moment</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · The current AI era</p>
+  <h1><span class="book-head-id">M17</span> How LLMs work and the ChatGPT moment</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 2018 to 2023 · <strong>Time to read:</strong> about 35 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M17" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/17-how-llms-work-and-the-chatgpt-moment.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>What tokens are and how a tokenizer turns text into numbers</li><li>The one trick behind every LLM: predicting the next token</li><li>What pretraining, parameters and the context window mean</li><li>How temperature and sampling change a model&#39;s answers</li><li>Scaling laws, and why bigger models kept getting better</li><li>The path from GPT-1 to ChatGPT, and the race that followed</li><li>Why LLMs &quot;hallucinate&quot;</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/2018.html"><span class="chip-id">2018</span><span class="chip-title">Floor 2018</span></a><a class="chip chip-floor" href="../floors/2019.html"><span class="chip-id">2019</span><span class="chip-title">Floor 2019</span></a><a class="chip chip-floor" href="../floors/2020.html"><span class="chip-id">2020</span><span class="chip-title">Floor 2020</span></a><a class="chip chip-floor" href="../floors/2022.html"><span class="chip-id">2022</span><span class="chip-title">Floor 2022</span></a><a class="chip chip-floor" href="../floors/2023.html"><span class="chip-id">2023</span><span class="chip-title">Floor 2023</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-tokens-how-text-becomes-numbers">1. Tokens: how text becomes numbers<a class="h-anchor" href="#1-tokens-how-text-becomes-numbers" aria-label="Link to this section">#</a></h2>
+<p>Lesson 1 showed that computers only handle numbers. A <strong>large language model (LLM)</strong> is no different. Before it reads anything, a <strong>tokenizer</strong> cuts the text into pieces called <strong>tokens</strong> and gives each piece an ID.</p>
+<p>A token is usually a common word, part of a word, or a punctuation mark. Most modern tokenizers use <strong>byte pair encoding (BPE)</strong>: start from single bytes, then repeatedly merge the pairs that appear most often in the training text, until you have a vocabulary of tens of thousands to a couple of hundred thousand pieces.</p>
+<div class="code-block"><pre><code class="hljs">&quot;Bangalore traffic is unbelievable&quot;
+→ [&quot;Bang&quot;, &quot;alore&quot;, &quot; traffic&quot;, &quot; is&quot;, &quot; un&quot;, &quot;believ&quot;, &quot;able&quot;]   (illustrative split)
+→ [ID, ID, ID, ID, ID, ID, ID]                                    (one integer per piece)</code></pre></div>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># pip install tiktoken   (OpenAI&#x27;s open-source tokenizer library)</span>
+<span class="hljs-keyword">import</span> tiktoken
+enc = tiktoken.get_encoding(<span class="hljs-string">&quot;cl100k_base&quot;</span>)
+ids = enc.encode(<span class="hljs-string">&quot;Bangalore traffic is unbelievable&quot;</span>)
+<span class="hljs-built_in">print</span>(ids)                          <span class="hljs-comment"># a short list of integers</span>
+<span class="hljs-built_in">print</span>([enc.decode([i]) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> ids])   <span class="hljs-comment"># the text piece behind each ID</span></code></pre></div>
+<p>Useful rules of thumb:</p>
+<ul>
+<li>In English, one token is roughly <strong>4 characters</strong>, or about <strong>three quarters of a word</strong>.</li>
+<li>Languages that were rare in the training data, including Kannada and Hindi, often need <strong>more tokens per word</strong>, so the same message costs more and fills the model&#39;s memory faster.</li>
+<li>APIs charge <strong>per token</strong> (input and output), so tokens are also money.</li>
+</ul>
+<p>Each token ID is then turned into a vector (a list of numbers) called an <strong>embedding</strong>. Lesson 19 explores embeddings in depth.</p>
+<h2 id="2-the-core-trick-predict-the-next-token">2. The core trick: predict the next token<a class="h-anchor" href="#2-the-core-trick-predict-the-next-token" aria-label="Link to this section">#</a></h2>
+<p>An LLM does one thing: given the tokens so far, it outputs a <strong>probability for every token in its vocabulary</strong> being the next one.</p>
+<div class="code-block"><pre><code class="hljs">Input:  &quot;The capital of Karnataka is&quot;
+Output: &quot; Bengaluru&quot; 0.71, &quot; Bangalore&quot; 0.22, &quot; a&quot; 0.01, ...</code></pre></div>
+<p>To write a whole answer, the model picks a token, adds it to the input, and predicts again. This loop is called <strong>autoregressive generation</strong>. Every essay, poem or Python function an LLM writes comes out one token at a time this way.</p>
+<p>It sounds too simple to be smart. The surprise of this era was that to predict the next token <em>well</em> across billions of documents, a model has to pick up grammar, facts, styles, some reasoning and even code structure.</p>
+<h2 id="3-pretraining-reading-a-large-slice-of-the-internet">3. Pretraining: reading a large slice of the internet<a class="h-anchor" href="#3-pretraining-reading-a-large-slice-of-the-internet" aria-label="Link to this section">#</a></h2>
+<p><strong>Pretraining</strong> is where the model learns. It is shown huge amounts of text (web pages, books, Wikipedia, code, papers) and, at every position, asked to predict the next token. The text supplies its own answers, so no humans need to label anything. This is the <strong>self-supervised learning</strong> Lesson 14 mentioned.</p>
+<ul>
+<li>The model is a <strong>transformer</strong> (Lesson 16), so it can look at all earlier tokens at once using attention.</li>
+<li>Its <strong>parameters</strong> (also called weights) are the numbers adjusted during training. More parameters means more capacity to store patterns.</li>
+<li>GPT-3 was trained on about <strong>300 billion tokens</strong>. Later models used many trillions.</li>
+<li>Pretraining runs for weeks or months on thousands of GPUs and costs millions of dollars, which is why only a few organisations do it from scratch.</li>
+</ul>
+<p>The result is a <strong>base model</strong>: brilliant at continuing text, but not yet a helpful assistant. Ask a base model &quot;What is the capital of France?&quot; and it might reply with three more quiz questions, because that&#39;s how such text often continues. Turning it into an assistant is Lesson 18.</p>
+<h2 id="4-the-context-window">4. The context window<a class="h-anchor" href="#4-the-context-window" aria-label="Link to this section">#</a></h2>
+<p>The <strong>context window</strong> is how many tokens the model can look at in one go: your prompt, any documents you paste, the conversation so far, and its own reply.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Model</th>
+<th>Year</th>
+<th>Context window</th>
+</tr></thead>
+<tbody><tr><td>GPT-3</td>
+<td>2020</td>
+<td>2,048 tokens</td>
+</tr>
+<tr><td>GPT-4 (at launch)</td>
+<td>2023</td>
+<td>8,192 or 32,768 tokens</td>
+</tr>
+<tr><td>Later models</td>
+<td>2024 onwards</td>
+<td>hundreds of thousands, some around a million</td>
+</tr>
+</tbody></table></div>
+<p>Anything outside the window is invisible to the model. It has no memory between separate chats unless the application adds one (Lesson 19 shows how).</p>
+<h2 id="5-sampling-and-temperature">5. Sampling and temperature<a class="h-anchor" href="#5-sampling-and-temperature" aria-label="Link to this section">#</a></h2>
+<p>The model gives probabilities; something has to choose. That choice is <strong>sampling</strong>, and you control it with a few settings:</p>
+<ul>
+<li><strong>Temperature</strong>: scales how &quot;sharp&quot; the probabilities are. Low (0 to 0.3) means nearly always pick the top token: focused, repeatable, good for code and facts. High (0.8 to 1.2) spreads the choice: more varied and creative, but more likely to wander.</li>
+<li><strong>Top-k</strong>: only consider the k most likely tokens.</li>
+<li><strong>Top-p</strong> (nucleus sampling): only consider the smallest set of tokens whose probabilities add up to p, say 0.9.</li>
+</ul>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+logits = np.array([<span class="hljs-number">4.0</span>, <span class="hljs-number">3.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.5</span>])          <span class="hljs-comment"># raw scores for 4 candidate tokens</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">probs</span>(<span class="hljs-params">logits, temperature</span>):
+    z = logits / temperature
+    e = np.exp(z - z.<span class="hljs-built_in">max</span>())
+    <span class="hljs-keyword">return</span> e / e.<span class="hljs-built_in">sum</span>()
+
+<span class="hljs-built_in">print</span>(probs(logits, <span class="hljs-number">0.2</span>).<span class="hljs-built_in">round</span>(<span class="hljs-number">3</span>))   <span class="hljs-comment"># almost all weight on the first token</span>
+<span class="hljs-built_in">print</span>(probs(logits, <span class="hljs-number">1.0</span>).<span class="hljs-built_in">round</span>(<span class="hljs-number">3</span>))   <span class="hljs-comment"># spread out more</span></code></pre></div>
+<p>This is why asking the same question twice can give two different answers.</p>
+<h2 id="6-scaling-laws-bigger-keeps-working">6. Scaling laws: bigger keeps working<a class="h-anchor" href="#6-scaling-laws-bigger-keeps-working" aria-label="Link to this section">#</a></h2>
+<p>Two research results shaped the whole industry:</p>
+<ul>
+<li><strong>Kaplan et al. (OpenAI, 2020)</strong> found that a model&#39;s error falls smoothly and predictably as you increase <strong>parameters, data and compute</strong>, following a power law. That made huge training runs look like a safe bet rather than a gamble.</li>
+<li><strong>Chinchilla (Hoffmann et al., DeepMind, 2022)</strong> showed most big models were <em>undertrained</em>: for a fixed compute budget, you should grow data along with model size. Their 70-billion-parameter Chinchilla, trained on about 1.4 trillion tokens, beat much larger models. The popular takeaway was roughly <strong>20 training tokens per parameter</strong>.</li>
+</ul>
+<p>Scaling also brought <strong>in-context learning</strong>: large models could do a new task just from a few examples written in the prompt, with no retraining.</p>
+<h2 id="7-from-gpt-1-to-chatgpt">7. From GPT-1 to ChatGPT<a class="h-anchor" href="#7-from-gpt-1-to-chatgpt" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Date</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>June 2018</td>
+<td><strong>GPT-1</strong> (OpenAI): about 117 million parameters. Showed that generative pretraining, then fine-tuning, works across many tasks</td>
+</tr>
+<tr><td>2019</td>
+<td><strong>GPT-2</strong>: 1.5 billion parameters. OpenAI first held back the full model over misuse worries, then released it in stages during the year</td>
+</tr>
+<tr><td>2020</td>
+<td><strong>GPT-3</strong>: <strong>175 billion parameters</strong>. The paper &quot;Language Models are Few-Shot Learners&quot; showed strong few-shot ability; offered through a paid API</td>
+</tr>
+<tr><td>Jan / Mar 2022</td>
+<td><strong>InstructGPT</strong>: GPT-3 fine-tuned to follow instructions using human feedback. OpenAI made these models the API default in January; the paper followed in March. Labellers preferred a 1.3-billion-parameter InstructGPT over the 175-billion GPT-3</td>
+</tr>
+<tr><td>30 Nov 2022</td>
+<td><strong>ChatGPT</strong> launches as a free &quot;research preview&quot;, built on a GPT-3.5 model and trained with the same human-feedback method</td>
+</tr>
+<tr><td>Jan 2023</td>
+<td>ChatGPT reaches an estimated <strong>100 million users in about two months</strong> (a widely reported analyst estimate), one of the fastest-growing consumer apps ever</td>
+</tr>
+<tr><td>Mar 2023</td>
+<td><strong>GPT-4</strong>: much stronger reasoning, accepts images as input. OpenAI did not disclose its size</td>
+</tr>
+</tbody></table></div>
+<p>What made ChatGPT the moment, rather than GPT-3? The model was not hugely bigger. The difference was <strong>the chat interface plus instruction tuning</strong>: anyone could type a question in plain language and get a helpful, polite answer for free.</p>
+<h2 id="8-the-race-that-followed">8. The race that followed<a class="h-anchor" href="#8-the-race-that-followed" aria-label="Link to this section">#</a></h2>
+<p>Within months, every big tech company and many startups were shipping LLMs:</p>
+<ul>
+<li><strong>Microsoft</strong> put OpenAI&#39;s models into Bing search (February 2023) and later into Office and Windows.</li>
+<li><strong>Meta</strong> released <strong>LLaMA</strong> (February 2023) to researchers; its weights leaked publicly within a week and sparked a wave of open models you can run yourself (Lesson 23).</li>
+<li><strong>Anthropic</strong> launched <strong>Claude</strong> (March 2023).</li>
+<li><strong>Google</strong> launched <strong>Bard</strong> (2023), then announced the <strong>Gemini</strong> model family (December 2023), and later renamed Bard to Gemini.</li>
+</ul>
+<p>New versions now arrive every few months. Check the daily updates folder for the latest versions.</p>
+<h2 id="9-hallucination">9. Hallucination<a class="h-anchor" href="#9-hallucination" aria-label="Link to this section">#</a></h2>
+<p>An LLM is trained to produce <em>plausible</em> next tokens, not <em>true</em> ones. When it doesn&#39;t know, it often still writes something fluent and confident. This is called <strong>hallucination</strong>: invented facts, fake citations, wrong numbers, libraries that don&#39;t exist.</p>
+<p>A famous case: in 2023 a lawyer in New York submitted a court brief with case citations made up by ChatGPT and was sanctioned by the judge.</p>
+<p>How people reduce it:</p>
+<ul>
+<li>Give the model the source material in the prompt (retrieval, Lesson 19)</li>
+<li>Let it call tools such as search or a calculator (Lesson 20)</li>
+<li>Ask it to cite sources, and check them</li>
+<li>Treat outputs as drafts to verify, especially for facts, law, medicine and money</li>
+</ul>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Token / tokenizer</strong>: a chunk of text with an ID / the program that splits text into tokens</li>
+<li><strong>Next-token prediction</strong>: the training goal and the generation method of an LLM</li>
+<li><strong>Pretraining</strong>: self-supervised training on huge text; produces a <strong>base model</strong></li>
+<li><strong>Parameters</strong>: the learned numbers inside the model</li>
+<li><strong>Context window</strong>: the maximum number of tokens the model sees at once</li>
+<li><strong>Temperature, top-k, top-p</strong>: settings that control how random the output is</li>
+<li><strong>Scaling laws</strong>: the predictable link between size, data, compute and quality</li>
+<li><strong>Hallucination</strong>: confident but false output</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why might the same sentence cost more tokens in Kannada than in English?</li>
+<li>Explain in two lines how an LLM writes a 200-word answer.</li>
+<li>What did Chinchilla show that changed how models were trained?</li>
+<li>GPT-3 existed for two years before ChatGPT. What made ChatGPT take off?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M16.html">Lesson 16</a> · <strong>Next:</strong> <a href="../books/M18.html">Lesson 18: Teaching a model to be useful: prompting, fine-tuning and RLHF</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M17" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M16.html" rel="prev" data-book="M16"><small>← Previous on the Start-here path</small><strong>M16: Attention is all you need: transformers and the road to 2022</strong></a><a class="pn pn-next part-M" href="../books/M18.html" rel="next" data-book="M18"><small>Next → on the Start-here path</small><strong>M18: Teaching a model to be useful: prompting, fine-tuning and RLHF</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

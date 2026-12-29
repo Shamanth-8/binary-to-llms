@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C7: Theory of computation · Binary to LLMs</title>
+<meta name="description" content="Theory of computation. Alphabets, strings and languages in the formal sense; Finite automata (DFA and NFA), with a Python simulator; How regular expressions turn into automata, with a working mini regex engine; Context-free grammars and pushdown automata, the theory behind every parser; Turing…">
+<meta property="og:title" content="C7: Theory of computation · Binary to LLMs">
+<meta property="og:description" content="Theory of computation. Alphabets, strings and languages in the formal sense; Finite automata (DFA and NFA), with a Python simulator; How regular expressions turn into automata, with a working mini regex engine; Context-free grammars and pushdown automata, the theory behind every parser; Turing…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-C" data-book="C7" data-next="books/C8.html" data-prev="books/C6.html" data-up="floors/1937.html" data-down="floors/basement.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-the-big-question">1. The big question</a></li><li class="toc-2"><a href="#2-alphabets-strings-and-languages">2. Alphabets, strings and languages</a></li><li class="toc-2"><a href="#3-finite-automata">3. Finite automata</a></li><li class="toc-3"><a href="#31-the-dfa">3.1 The DFA</a></li><li class="toc-3"><a href="#32-the-nfa">3.2 The NFA</a></li><li class="toc-3"><a href="#33-nfas-are-no-more-powerful-than-dfas">3.3 NFAs are no more powerful than DFAs</a></li><li class="toc-3"><a href="#34-what-finite-automata-cannot-do">3.4 What finite automata cannot do</a></li><li class="toc-2"><a href="#4-regular-expressions-are-automata-in-disguise">4. Regular expressions are automata in disguise</a></li><li class="toc-2"><a href="#5-context-free-grammars-and-pushdown-automata">5. Context-free grammars and pushdown automata</a></li><li class="toc-3"><a href="#51-grammars">5.1 Grammars</a></li><li class="toc-3"><a href="#52-pushdown-automata">5.2 Pushdown automata</a></li><li class="toc-3"><a href="#53-what-pdas-cannot-do">5.3 What PDAs cannot do</a></li><li class="toc-2"><a href="#6-turing-machines">6. Turing machines</a></li><li class="toc-2"><a href="#7-the-church-turing-thesis">7. The Church-Turing thesis</a></li><li class="toc-2"><a href="#8-decidability-and-the-halting-problem">8. Decidability and the halting problem</a></li><li class="toc-3"><a href="#81-decidable-and-recognisable">8.1 Decidable and recognisable</a></li><li class="toc-3"><a href="#82-the-halting-problem">8.2 The halting problem</a></li><li class="toc-3"><a href="#83-what-the-theorem-does-not-say">8.3 What the theorem does NOT say</a></li><li class="toc-3"><a href="#84-rices-theorem">8.4 Rice&#39;s theorem</a></li><li class="toc-2"><a href="#9-complexity-p-np-and-np-complete">9. Complexity: P, NP and NP-complete</a></li><li class="toc-3"><a href="#91-p-and-np">9.1 P and NP</a></li><li class="toc-3"><a href="#92-reductions">9.2 Reductions</a></li><li class="toc-3"><a href="#93-np-complete-and-p-vs-np">9.3 NP-complete and P vs NP</a></li><li class="toc-2"><a href="#10-why-this-matters-to-a-real-programmer">10. Why this matters to a real programmer</a></li><li class="toc-2"><a href="#11-how-this-field-got-here">11. How this field got here</a></li><li class="toc-2"><a href="#12-how-ai-is-changing-it">12. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-C" data-book-page="C7">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1936.html">Floor 1936</a></li><li><span aria-current="page">C7: Theory of computation</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-C">C</span> CS core · CS core (the university syllabus, explained)</p>
+  <h1><span class="book-head-id">C7</span> Theory of computation</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who wants to know what computers can and cannot do, and why some problems stay slow on any hardware · <strong>Before this:</strong> <a href="../books/M2.html">Lesson 2</a>, <a href="../books/C1.html">CS Core 1</a> · <strong>Time to read:</strong> about 45 minutes, plus 2 hours for the build-alongs</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="C7" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/cs-core/C07-theory-of-computation.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Alphabets, strings and languages in the formal sense</li><li>Finite automata (DFA and NFA), with a Python simulator</li><li>How regular expressions turn into automata, with a working mini regex engine</li><li>Context-free grammars and pushdown automata, the theory behind every parser</li><li>Turing machines, with a small simulator</li><li>The Church-Turing thesis, decidability and the halting problem, explained carefully</li><li>P, NP, NP-complete, reductions and the P vs NP question</li><li>Why all of this matters to a working programmer</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M2.html" data-book="M2" title="From switches to a thinking machine (logic gates and the CPU)"><span class="chip-id">M2</span><span class="chip-title">From switches to a thinking machine (logic gates and the CPU)</span></a><a class="chip part-C" href="../books/C1.html" data-book="C1" title="Discrete maths and logic for programmers"><span class="chip-id">C1</span><span class="chip-title">Discrete maths and logic for programmers</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1936.html"><span class="chip-id">1936</span><span class="chip-title">Floor 1936</span></a><a class="chip chip-floor" href="../floors/1971.html"><span class="chip-id">1971</span><span class="chip-title">Floor 1971</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C07-theory"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/cs-core/C07-theory</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-the-big-question">1. The big question<a class="h-anchor" href="#1-the-big-question" aria-label="Link to this section">#</a></h2>
+<p>Theory of computation asks two questions about any problem:</p>
+<ol>
+<li><strong>Computability:</strong> can <em>any</em> computer solve it at all, given unlimited time and memory?</li>
+<li><strong>Complexity:</strong> if so, how much time and memory does it need as the input grows?</li>
+</ol>
+<p>We cannot answer these by studying a laptop, which changes every year. Instead we study tiny, precise <strong>models of computation</strong> and climb a ladder of three:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Model</th>
+<th>Memory</th>
+<th>Recognises</th>
+<th>Real world twin</th>
+</tr></thead>
+<tbody><tr><td>Finite automaton</td>
+<td>Only its current state</td>
+<td>Regular languages</td>
+<td>Regex engines, lexers, protocol handlers, vending machines</td>
+</tr>
+<tr><td>Pushdown automaton</td>
+<td>A stack</td>
+<td>Context-free languages</td>
+<td>Parsers for code, JSON, HTML</td>
+</tr>
+<tr><td>Turing machine</td>
+<td>An unlimited tape</td>
+<td>Everything computable</td>
+<td>Every real computer (ignoring finite memory)</td>
+</tr>
+</tbody></table></div>
+<p>Each step adds memory, and each step can solve problems the one below provably cannot.</p>
+<h2 id="2-alphabets-strings-and-languages">2. Alphabets, strings and languages<a class="h-anchor" href="#2-alphabets-strings-and-languages" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>An <strong>alphabet</strong> Σ (&quot;sigma&quot;) is a finite set of symbols, for example {0, 1}.</li>
+<li>A <strong>string</strong> is a finite sequence of symbols: <code>0110</code>, <code>1</code>, or the <strong>empty string</strong> ε (&quot;epsilon&quot;).</li>
+<li>Σ* is the set of <em>all</em> strings over Σ, including ε.</li>
+<li>A <strong>language</strong> is any set of strings, that is, any subset of Σ*.</li>
+</ul>
+<p>Examples over {0, 1}: L1 = strings ending in <code>01</code>; L2 = binary numbers divisible by 3 (<code>0</code>, <code>11</code>, <code>110</code>, <code>1001</code>, ...); L3 = some 0s followed by the same number of 1s (ε, <code>01</code>, <code>0011</code>, ...).</p>
+<p>Why talk about languages? Because <strong>any yes/no question is a language</strong>. &quot;Is n prime?&quot; becomes &quot;is this binary string in the language of primes?&quot; &quot;Does this file compile?&quot; becomes &quot;is this string a valid program?&quot; A machine <strong>solves</strong> a problem if it can tell, for any string, whether it is in the language. One ruler for all problems.</p>
+<h2 id="3-finite-automata">3. Finite automata<a class="h-anchor" href="#3-finite-automata" aria-label="Link to this section">#</a></h2>
+<h3 id="31-the-dfa">3.1 The DFA<a class="h-anchor" href="#31-the-dfa" aria-label="Link to this section">#</a></h3>
+<p>A <strong>deterministic finite automaton</strong> (DFA) is a set of states joined by arrows. It reads input one symbol at a time, follows exactly one arrow per symbol, and says yes if it ends in an <strong>accepting state</strong>. Formally: states Q, alphabet Σ, a transition function δ (delta) from (state, symbol) to state, a start state, and accepting states.</p>
+<p>A DFA for L2 (divisible by 3): reading binary left to right, each bit doubles the value and adds itself. So we only need to remember <strong>the value so far, mod 3</strong>: three states.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from automata.py (simplified)</span>
+delta = {(r, b): (<span class="hljs-number">2</span> * r + <span class="hljs-built_in">int</span>(b)) % <span class="hljs-number">3</span> <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>) <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> <span class="hljs-string">&quot;01&quot;</span>}
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dfa_accepts</span>(<span class="hljs-params">word, delta=delta, start=<span class="hljs-number">0</span>, accept={<span class="hljs-number">0</span>}</span>):
+    state = start
+    <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> word:
+        state = delta[(state, ch)]      <span class="hljs-comment"># exactly one move per symbol</span>
+    <span class="hljs-keyword">return</span> state <span class="hljs-keyword">in</span> accept
+
+<span class="hljs-built_in">print</span>(dfa_accepts(<span class="hljs-string">&quot;110&quot;</span>), dfa_accepts(<span class="hljs-string">&quot;101&quot;</span>))   <span class="hljs-comment"># six: True, five: False</span></code></pre></div>
+<p>Reading <code>110</code>: state 0 to 1, 1 to 0, 0 to 0. The machine never stores the number, only a remainder. A DFA runs in <strong>linear time</strong> and <strong>constant memory</strong>, which is why they are everywhere: compiler lexers, TCP&#39;s connection states (LISTEN, ESTABLISHED, ...), traffic lights, UI wizards.</p>
+<h3 id="32-the-nfa">3.2 The NFA<a class="h-anchor" href="#32-the-nfa" aria-label="Link to this section">#</a></h3>
+<p>A <strong>non-deterministic finite automaton</strong> (NFA) may have several arrows (or none) for one symbol, and <strong>ε-moves</strong> that read nothing. It accepts if <strong>some</strong> path ends in an accepting state. Think of it as running all paths at once.</p>
+<p>For L1 (ends in <code>01</code>): stay in state <code>a</code> on anything, but on a <code>0</code> you may also jump to <code>b</code> (&quot;I guess this is the second-to-last symbol&quot;), and from <code>b</code> a <code>1</code> reaches accepting state <code>c</code>. The simulator tracks the <strong>set</strong> of possible states:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from automata.py</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">accepts</span>(<span class="hljs-params">self, word</span>):
+    current = <span class="hljs-variable language_">self</span>.eps_closure({<span class="hljs-variable language_">self</span>.start})   <span class="hljs-comment"># every state we could be in</span>
+    <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> word:
+        current = <span class="hljs-variable language_">self</span>.step(current, ch)       <span class="hljs-comment"># move all of them, then follow ε-moves</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> current:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">bool</span>(current &amp; <span class="hljs-variable language_">self</span>.accept)</code></pre></div>
+<h3 id="33-nfas-are-no-more-powerful-than-dfas">3.3 NFAs are no more powerful than DFAs<a class="h-anchor" href="#33-nfas-are-no-more-powerful-than-dfas" aria-label="Link to this section">#</a></h3>
+<p>Every NFA can be turned into an equivalent DFA by the <strong>subset construction</strong> (Rabin and Scott, 1959): each DFA state is a <em>set</em> of NFA states, exactly what our simulator tracks. An n-state NFA has at most 2^n subsets, so the DFA is finite, though possibly exponentially larger. <code>nfa_to_dfa</code> does this, and the tests check both machines agree on every string up to length 10. Non-determinism returns later as the &quot;N&quot; in NP, where nobody knows whether it adds power.</p>
+<h3 id="34-what-finite-automata-cannot-do">3.4 What finite automata cannot do<a class="h-anchor" href="#34-what-finite-automata-cannot-do" aria-label="Link to this section">#</a></h3>
+<p>A DFA remembers only a fixed amount, so it cannot count without limit. L3 = {0^n 1^n} is <strong>not regular</strong>. The proof tool is the <strong>pumping lemma</strong>: in any long enough string of a regular language, some middle piece can be repeated and the result stays in the language. Pump the 0s of <code>000111</code> and you get unequal counts. Practical meaning: <strong>a regex cannot match nested brackets of any depth</strong>, which is why &quot;parse HTML with regex&quot; is a famous mistake.</p>
+<h2 id="4-regular-expressions-are-automata-in-disguise">4. Regular expressions are automata in disguise<a class="h-anchor" href="#4-regular-expressions-are-automata-in-disguise" aria-label="Link to this section">#</a></h2>
+<p>Stephen Kleene defined <strong>regular expressions</strong> in 1951 with three operations: concatenation <code>ab</code>, union <code>a|b</code>, and the Kleene star <code>a*</code> (zero or more). <code>a+</code> and <code>a?</code> are shorthands. <strong>Kleene&#39;s theorem</strong>: regexes and finite automata describe exactly the same languages, the <strong>regular languages</strong>.</p>
+<p>In 1968 Ken Thompson (later a creator of Unix) showed how to turn any regex into an NFA mechanically. <strong>Thompson&#39;s construction</strong> builds a fragment per piece and glues them with ε-moves:</p>
+<div class="code-block"><pre><code class="hljs"> char a:  (s) --a--&gt; (e)
+ r|t:     (s) -ε-&gt; [r] -ε-&gt; (e)   and   (s) -ε-&gt; [t] -ε-&gt; (e)
+ rt:      (s) -ε-&gt; [r] -ε-&gt; [t] -ε-&gt; (e)
+ r*:      like r, plus a skip edge (s) -ε-&gt; (e) and a loop from r&#39;s end back to r&#39;s start</code></pre></div>
+<p><code>regex_engine.py</code> does this in about 100 lines: a parser builds a tree, <code>build</code> makes the NFA, and section 3&#39;s simulator runs it.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> regex_engine <span class="hljs-keyword">import</span> fullmatch
+<span class="hljs-built_in">print</span>(fullmatch(<span class="hljs-string">&quot;(a|b)*abb&quot;</span>, <span class="hljs-string">&quot;aababb&quot;</span>))     <span class="hljs-comment"># True</span>
+<span class="hljs-built_in">print</span>(fullmatch(<span class="hljs-string">&quot;colou?r&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>))        <span class="hljs-comment"># True</span>
+<span class="hljs-built_in">print</span>(fullmatch(<span class="hljs-string">&quot;(0|1(01*0)*1)*&quot;</span>, <span class="hljs-string">&quot;110&quot;</span>))   <span class="hljs-comment"># True: the div-by-3 DFA written as a regex</span></code></pre></div>
+<p>The tests compare it against Python&#39;s <code>re.fullmatch</code> on every a/b string up to length 8.</p>
+<p><strong>Catastrophic backtracking.</strong> Python&#39;s, Java&#39;s and JavaScript&#39;s regex engines mostly <strong>backtrack</strong>: try one path, back up on failure, try another. That allows extras like backreferences (<code>(a+)\1</code>, which are not regular), but some patterns take exponential time. <code>re.fullmatch(r&quot;(a+)+b&quot;, &quot;a&quot; * n)</code> must fail (no <code>b</code>), yet first tries every way of splitting the a&#39;s. When this lesson was tested, 20 a&#39;s took 0.03 s and 22 took 0.17 s; the time roughly doubles per extra <code>a</code>. A Thompson-style engine tracks a set of states, so it always runs in time proportional to pattern size × text length. Google&#39;s RE2 and Rust&#39;s <code>regex</code> crate work this way on purpose. The attack that exploits slow patterns is called <strong>ReDoS</strong> (regular expression denial of service).</p>
+<h2 id="5-context-free-grammars-and-pushdown-automata">5. Context-free grammars and pushdown automata<a class="h-anchor" href="#5-context-free-grammars-and-pushdown-automata" aria-label="Link to this section">#</a></h2>
+<h3 id="51-grammars">5.1 Grammars<a class="h-anchor" href="#51-grammars" aria-label="Link to this section">#</a></h3>
+<p>A <strong>context-free grammar</strong> (CFG) describes a language with rewrite rules. Noam Chomsky formalised them in 1956; John Backus and Peter Naur used the same idea (BNF) to define ALGOL 60 in 1960, and every language spec since has a grammar.</p>
+<div class="code-block"><pre><code class="hljs">expr   -&gt; expr &quot;+&quot; term   | term
+term   -&gt; term &quot;*&quot; factor | factor
+factor -&gt; NUMBER | &quot;(&quot; expr &quot;)&quot;</code></pre></div>
+<p>Start from <code>expr</code> and replace names with options until only real symbols remain; the result is a <strong>parse tree</strong>, which compilers build (Lesson 7). The layering encodes precedence: <code>*</code> binds tighter because it sits lower. Grammars handle nesting: <code>S -&gt; &quot;0&quot; S &quot;1&quot; | ε</code> generates {0^n 1^n}, which no DFA can. A grammar with two parse trees for one string is <strong>ambiguous</strong>, and language designers add rules to prevent that.</p>
+<p>The parser inside <code>regex_engine.py</code> is a <strong>recursive descent parser</strong>: one function per grammar rule (the grammar is in its docstring), each calling the others. Most hand-written parsers, including those in GCC and Clang, work this way.</p>
+<h3 id="52-pushdown-automata">5.2 Pushdown automata<a class="h-anchor" href="#52-pushdown-automata" aria-label="Link to this section">#</a></h3>
+<p>A <strong>pushdown automaton</strong> (PDA) is an NFA plus an unlimited <strong>stack</strong> whose top it can pop and push. For {a^n b^n}: push an X per a, pop one per b, accept if the stack is back to its bottom marker <code>$</code> when input ends.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from pda.py: (state, input or &quot;&quot;, stack top) -&gt; [(new state, string pushed in place of top)]</span>
+ANBN = {
+    (<span class="hljs-string">&quot;p&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;$&quot;</span>): [(<span class="hljs-string">&quot;p&quot;</span>, <span class="hljs-string">&quot;X$&quot;</span>)],     (<span class="hljs-string">&quot;p&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;X&quot;</span>): [(<span class="hljs-string">&quot;p&quot;</span>, <span class="hljs-string">&quot;XX&quot;</span>)],   <span class="hljs-comment"># push per a</span>
+    (<span class="hljs-string">&quot;p&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>, <span class="hljs-string">&quot;X&quot;</span>): [(<span class="hljs-string">&quot;q&quot;</span>, <span class="hljs-string">&quot;&quot;</span>)],       (<span class="hljs-string">&quot;q&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>, <span class="hljs-string">&quot;X&quot;</span>): [(<span class="hljs-string">&quot;q&quot;</span>, <span class="hljs-string">&quot;&quot;</span>)],     <span class="hljs-comment"># pop per b</span>
+    (<span class="hljs-string">&quot;p&quot;</span>, <span class="hljs-string">&quot;&quot;</span>,  <span class="hljs-string">&quot;$&quot;</span>): [(<span class="hljs-string">&quot;done&quot;</span>, <span class="hljs-string">&quot;$&quot;</span>)],   (<span class="hljs-string">&quot;q&quot;</span>, <span class="hljs-string">&quot;&quot;</span>,  <span class="hljs-string">&quot;$&quot;</span>): [(<span class="hljs-string">&quot;done&quot;</span>, <span class="hljs-string">&quot;$&quot;</span>)], <span class="hljs-comment"># empty stack: accept</span>
+}</code></pre></div>
+<p>The simulator explores every (state, position, stack) configuration breadth first, so it handles non-determinism. <code>pda.py</code> also has balanced brackets <code>([()])</code> and even palindromes like <code>abba</code>, where the machine must &quot;guess&quot; the middle. Unlike finite automata, <strong>non-deterministic PDAs are strictly stronger than deterministic ones</strong>; real parsers stick to grammars a deterministic PDA handles (the LL and LR families) because they parse in linear time. CFGs and PDAs describe exactly the same languages, the <strong>context-free languages</strong>.</p>
+<h3 id="53-what-pdas-cannot-do">5.3 What PDAs cannot do<a class="h-anchor" href="#53-what-pdas-cannot-do" aria-label="Link to this section">#</a></h3>
+<p>{a^n b^n c^n} is not context-free: one stack matches a&#39;s against b&#39;s and then has nothing left to check the c&#39;s. Real languages have such rules too (&quot;declare before use&quot;), so compilers check them in a separate <strong>semantic analysis</strong> pass.</p>
+<h2 id="6-turing-machines">6. Turing machines<a class="h-anchor" href="#6-turing-machines" aria-label="Link to this section">#</a></h2>
+<p>In 1936 Alan Turing, aged 24, modelled what a human calculator does: read symbols, keep a state of mind, write, move attention. A <strong>Turing machine</strong> has an infinite <strong>tape</strong> of cells, a <strong>head</strong> that reads, writes and moves left or right, a finite set of <strong>states</strong>, and a rule table: (state, symbol read) → (symbol to write, move, next state). Special states accept, reject or halt.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from turing.py (the loop, simplified)</span>
+<span class="hljs-keyword">while</span> state <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;halt&quot;</span>, <span class="hljs-string">&quot;accept&quot;</span>, <span class="hljs-string">&quot;reject&quot;</span>):
+    <span class="hljs-keyword">if</span> steps &gt;= max_steps:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;no answer yet (step budget used up)&quot;</span>
+    write, move, state = rules[(state, tape.get(head, <span class="hljs-string">&quot;_&quot;</span>))]   <span class="hljs-comment"># &quot;_&quot; is blank</span>
+    tape[head] = write
+    head += {<span class="hljs-string">&quot;L&quot;</span>: -<span class="hljs-number">1</span>, <span class="hljs-string">&quot;R&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;S&quot;</span>: <span class="hljs-number">0</span>}[move]
+    steps += <span class="hljs-number">1</span>
+
+INCREMENT = {                                   <span class="hljs-comment"># add 1 to a binary number</span>
+    (<span class="hljs-string">&quot;start&quot;</span>, <span class="hljs-string">&quot;0&quot;</span>): (<span class="hljs-string">&quot;0&quot;</span>, <span class="hljs-string">&quot;R&quot;</span>, <span class="hljs-string">&quot;start&quot;</span>),        <span class="hljs-comment"># walk right to the end</span>
+    (<span class="hljs-string">&quot;start&quot;</span>, <span class="hljs-string">&quot;1&quot;</span>): (<span class="hljs-string">&quot;1&quot;</span>, <span class="hljs-string">&quot;R&quot;</span>, <span class="hljs-string">&quot;start&quot;</span>),
+    (<span class="hljs-string">&quot;start&quot;</span>, <span class="hljs-string">&quot;_&quot;</span>): (<span class="hljs-string">&quot;_&quot;</span>, <span class="hljs-string">&quot;L&quot;</span>, <span class="hljs-string">&quot;carry&quot;</span>),
+    (<span class="hljs-string">&quot;carry&quot;</span>, <span class="hljs-string">&quot;1&quot;</span>): (<span class="hljs-string">&quot;0&quot;</span>, <span class="hljs-string">&quot;L&quot;</span>, <span class="hljs-string">&quot;carry&quot;</span>),        <span class="hljs-comment"># 1 + carry = 0, keep carrying</span>
+    (<span class="hljs-string">&quot;carry&quot;</span>, <span class="hljs-string">&quot;0&quot;</span>): (<span class="hljs-string">&quot;1&quot;</span>, <span class="hljs-string">&quot;S&quot;</span>, <span class="hljs-string">&quot;halt&quot;</span>),         <span class="hljs-comment"># 0 + carry = 1, done</span>
+    (<span class="hljs-string">&quot;carry&quot;</span>, <span class="hljs-string">&quot;_&quot;</span>): (<span class="hljs-string">&quot;1&quot;</span>, <span class="hljs-string">&quot;S&quot;</span>, <span class="hljs-string">&quot;halt&quot;</span>),         <span class="hljs-comment"># new leading 1</span>
+}
+<span class="hljs-comment"># run_tm(INCREMENT, &quot;1011&quot;) -&gt; (&#x27;halt&#x27;, &#x27;1100&#x27;, 8): eleven + 1 = twelve</span></code></pre></div>
+<p><code>python3 turing.py</code> shows the head moving step by step. It also has a machine for {a^n b^n c^n}, the language that beat the PDA: it crosses off one a, one b and one c per pass (as X, Y, Z). The tape is memory it can revisit, which a stack is not.</p>
+<p>Note the <code>max_steps</code> budget: some machines never halt, and a simulator cannot wait forever, so it says &quot;no answer yet&quot;. That phrase is section 8 in miniature.</p>
+<p><strong>Universal machines.</strong> Turing showed that a machine&#39;s rule table can be written on the tape, and one <strong>universal Turing machine</strong> can simulate any machine from its description. Programs are data: the stored-program idea behind every computer. Your Python interpreter is a universal machine.</p>
+<h2 id="7-the-church-turing-thesis">7. The Church-Turing thesis<a class="h-anchor" href="#7-the-church-turing-thesis" aria-label="Link to this section">#</a></h2>
+<p>Alonzo Church defined computation with the <strong>lambda calculus</strong> (pure functions, the ancestor of Lisp and Haskell). It, Turing machines, and every model since (register machines, Conway&#39;s Game of Life, any programming language with unbounded memory, called <strong>Turing complete</strong>) compute exactly the same functions.</p>
+<p>The <strong>Church-Turing thesis</strong>: <em>anything computable by a step-by-step mechanical procedure is computable by a Turing machine.</em> It is a thesis, not a theorem, because &quot;mechanical procedure&quot; is informal, but no counterexample has appeared in about 90 years. Quantum computers may be faster on some problems but compute the same set of functions. So if a problem is unsolvable in Python, it is unsolvable in C, CUDA or any future language.</p>
+<h2 id="8-decidability-and-the-halting-problem">8. Decidability and the halting problem<a class="h-anchor" href="#8-decidability-and-the-halting-problem" aria-label="Link to this section">#</a></h2>
+<h3 id="81-decidable-and-recognisable">8.1 Decidable and recognisable<a class="h-anchor" href="#81-decidable-and-recognisable" aria-label="Link to this section">#</a></h3>
+<p>A language is <strong>decidable</strong> if some Turing machine always halts with the right yes/no (&quot;is n prime?&quot;, &quot;is this valid JSON?&quot;). It is <strong>recognisable</strong> if a machine says yes on every yes-instance but may run forever on no-instances. Machines can be listed one by one like integers, but languages cannot (Cantor&#39;s diagonal argument), so <strong>most languages are undecidable</strong>. The shock is that some are useful questions.</p>
+<h3 id="82-the-halting-problem">8.2 The halting problem<a class="h-anchor" href="#82-the-halting-problem" aria-label="Link to this section">#</a></h3>
+<p><strong>HALT:</strong> given program P and input x, does P eventually stop on x? Turing proved in 1936 that <strong>no program decides HALT for every P and x</strong>. Slowly, in Python terms:</p>
+<ol>
+<li>Suppose <code>halts(program, input)</code> always returns, and always correctly says True (stops) or False (runs forever).</li>
+<li>Write:</li>
+</ol>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">troublemaker</span>(<span class="hljs-params">program</span>):
+    <span class="hljs-keyword">if</span> halts(program, program):    <span class="hljs-comment"># would &#x27;program&#x27; stop when fed its own code?</span>
+        <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:                <span class="hljs-comment"># then do the opposite: loop forever</span>
+            <span class="hljs-keyword">pass</span>
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-keyword">return</span>                     <span class="hljs-comment"># it would loop, so stop</span></code></pre></div>
+<ol start="3">
+<li>Run <code>troublemaker(troublemaker)</code>. If <code>halts</code> says True, troublemaker loops forever: <code>halts</code> was wrong. If it says False, troublemaker returns at once: wrong again.</li>
+<li>So no correct <code>halts</code> can exist. This is a <strong>diagonal argument</strong>: an input built to make the decider contradict itself.</li>
+</ol>
+<p><code>halting.py</code> makes it concrete, with programs as Python generators so they can run for a limited number of steps. For any candidate decider, <code>make_troublemaker</code> builds its nemesis:</p>
+<div class="code-block"><pre><code class="hljs">always_yes           claims halts=True, troublemaker really finished=False -&gt; WRONG
+always_no            claims halts=False, troublemaker really finished=True -&gt; WRONG
+try_it_for_a_while   never answers on its own troublemaker (endless recursion)</code></pre></div>
+<p>The &quot;obvious&quot; fix, running the program for a while, fails too: judging the troublemaker means running it, which asks the decider about itself, forever. And &quot;not stopped after 1000 steps&quot; never proves it won&#39;t stop at step 1001.</p>
+<h3 id="83-what-the-theorem-does-not-say">8.3 What the theorem does NOT say<a class="h-anchor" href="#83-what-the-theorem-does-not-say" aria-label="Link to this section">#</a></h3>
+<p>It does not say we can never tell if a program halts: <code>print(&quot;hi&quot;)</code> obviously does, and tools prove termination for many real programs. It says <strong>no single algorithm is correct on all programs</strong>, so any analysis tool must sometimes say &quot;I don&#39;t know&quot; or be wrong.</p>
+<h3 id="84-rices-theorem">8.4 Rice&#39;s theorem<a class="h-anchor" href="#84-rices-theorem" aria-label="Link to this section">#</a></h3>
+<p>Henry Rice proved (1951 thesis, published 1953) that <strong>every non-trivial question about a program&#39;s behaviour</strong> is undecidable: &quot;does it ever divide by zero?&quot;, &quot;does it leak a password?&quot;, &quot;do these two functions compute the same thing?&quot;, &quot;is this file malware?&quot; That is why linters, type checkers, antivirus and static analysers are all <strong>approximations</strong> that either miss bugs or flag correct code. Type systems choose to reject some correct programs to guarantee the accepted ones have no type errors. It is mathematics, not laziness.</p>
+<h2 id="9-complexity-p-np-and-np-complete">9. Complexity: P, NP and NP-complete<a class="h-anchor" href="#9-complexity-p-np-and-np-complete" aria-label="Link to this section">#</a></h2>
+<h3 id="91-p-and-np">9.1 P and NP<a class="h-anchor" href="#91-p-and-np" aria-label="Link to this section">#</a></h3>
+<p><strong>P</strong> is the set of yes/no problems solvable in <strong>polynomial time</strong> (O(n), O(n log n), O(n³), ...): sorting, shortest paths, matching, and primality testing, shown to be in P in 2002 by the AKS algorithm of Manindra Agrawal, Neeraj Kayal and Nitin Saxena at IIT Kanpur. P is the rough definition of &quot;efficiently solvable&quot;.</p>
+<p><strong>NP</strong> is the set of yes/no problems whose <strong>yes answers can be checked in polynomial time</strong> given a hint called a <strong>certificate</strong>. (&quot;Non-deterministic polynomial&quot;: an NFA-style machine could guess the certificate, then check it.) <strong>Subset sum</strong> asks whether some subset of numbers hits a target exactly. Finding one may mean trying all 2^n subsets; checking a proposed one is a quick sum:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from np_demo.py</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">subset_sum_verify</span>(<span class="hljs-params">nums, target, certificate</span>):     <span class="hljs-comment"># linear time</span>
+    <span class="hljs-keyword">return</span> (<span class="hljs-built_in">len</span>(<span class="hljs-built_in">set</span>(certificate)) == <span class="hljs-built_in">len</span>(certificate)
+            <span class="hljs-keyword">and</span> <span class="hljs-built_in">all</span>(<span class="hljs-number">0</span> &lt;= i &lt; <span class="hljs-built_in">len</span>(nums) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> certificate)
+            <span class="hljs-keyword">and</span> <span class="hljs-built_in">sum</span>(nums[i] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> certificate) == target)</code></pre></div>
+<p><code>subset_sum_brute</code> tries all subsets. Measured here, with an impossible target to force a full search:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>n</th>
+<th>Subsets tried</th>
+<th>Time</th>
+</tr></thead>
+<tbody><tr><td>14</td>
+<td>16,384</td>
+<td>0.005 s</td>
+</tr>
+<tr><td>18</td>
+<td>262,144</td>
+<td>0.1 s</td>
+</tr>
+<tr><td>20</td>
+<td>1,048,576</td>
+<td>0.4 s</td>
+</tr>
+</tbody></table></div>
+<p>Two extra numbers, four times the work; n = 60 would need about 10^18 tries. Checking stays instant. Every P problem is in NP; the open question is the reverse.</p>
+<h3 id="92-reductions">9.2 Reductions<a class="h-anchor" href="#92-reductions" aria-label="Link to this section">#</a></h3>
+<p>A <strong>reduction</strong> from A to B quickly translates any instance of A into an instance of B with the same answer. A fast B solver then gives a fast A solver, so B is at least as hard as A.</p>
+<p>Example in <code>np_demo.py</code>: an <strong>independent set</strong> is a set of vertices with no edge between them; a <strong>vertex cover</strong> touches every edge. S is independent exactly when everything outside S is a cover. So &quot;independent set of size k?&quot; equals &quot;vertex cover of size n − k?&quot;, and the code finds a maximum independent set by searching for a minimum cover. Programmers reduce daily: &quot;this timetabling problem is really graph colouring&quot;.</p>
+<h3 id="93-np-complete-and-p-vs-np">9.3 NP-complete and P vs NP<a class="h-anchor" href="#93-np-complete-and-p-vs-np" aria-label="Link to this section">#</a></h3>
+<p>A problem is <strong>NP-hard</strong> if every NP problem reduces to it, and <strong>NP-complete</strong> if it is also in NP. In 1971 Stephen Cook (and independently Leonid Levin) proved <strong>SAT</strong> NP-complete: given a Boolean formula like (x1 OR NOT x2) AND (x2 OR x3), can some True/False assignment make it true? In 1972 Richard Karp showed 21 more problems NP-complete by reductions; thousands are known now:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Problem</th>
+<th>Everyday form</th>
+</tr></thead>
+<tbody><tr><td>SAT</td>
+<td>Dependency solving, hardware verification</td>
+</tr>
+<tr><td>Travelling salesman (decision form)</td>
+<td>Is there a delivery tour shorter than L?</td>
+</tr>
+<tr><td>Graph colouring</td>
+<td>Exam timetables, compiler register allocation</td>
+</tr>
+<tr><td>Knapsack, subset sum</td>
+<td>Packing, budgeting</td>
+</tr>
+</tbody></table></div>
+<p>Because they all reduce to each other, <strong>a polynomial algorithm for one NP-complete problem gives one for all of NP</strong>.</p>
+<p>Is <strong>P = NP</strong>? Nobody knows. It is a Clay Mathematics Institute Millennium Prize Problem with a one million US dollar prize, and most researchers believe P ≠ NP. If P = NP with a practical algorithm, much cryptography would fall, since finding a key is a search whose guesses are easy to check. (Factoring, behind RSA, is not known to be NP-complete, but a fast general NP solver would still break it.) Related classes: <strong>PSPACE</strong> (polynomial memory, contains NP) and <strong>EXPTIME</strong> (exponential time, provably bigger than P).</p>
+<h2 id="10-why-this-matters-to-a-real-programmer">10. Why this matters to a real programmer<a class="h-anchor" href="#10-why-this-matters-to-a-real-programmer" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Spot NP-hard problems early.</strong> &quot;Optimal route for 500 stops&quot; is the travelling salesman problem. Promise heuristics or approximations, not perfection.</li>
+<li><strong>Use solvers.</strong> SAT and SMT solvers (MiniSat, Z3) and optimisation solvers (Google OR-Tools) handle many huge real instances fast despite exponential worst cases. Some package managers, conda among them, use SAT solving to pick compatible versions.</li>
+<li><strong>Right tool for text.</strong> Regular languages for tokens, grammars for nesting, linear-time regex engines when users supply patterns.</li>
+<li><strong>Analysis tools approximate.</strong> Rice&#39;s theorem is why tests are still needed.</li>
+<li><strong>Draw the state machine.</strong> Many UI, protocol and game bugs vanish when you design the DFA first and code an explicit <code>state</code> variable.</li>
+</ol>
+<h2 id="11-how-this-field-got-here">11. How this field got here<a class="h-anchor" href="#11-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1936</td>
+<td>Turing machines and the halting problem; Church&#39;s lambda calculus</td>
+</tr>
+<tr><td>1951 to 1959</td>
+<td>Kleene&#39;s regular expressions; Chomsky&#39;s grammars (1956); Rabin and Scott&#39;s NFAs (Turing Award 1976)</td>
+</tr>
+<tr><td>1965</td>
+<td>Hartmanis and Stearns found complexity theory</td>
+</tr>
+<tr><td>1968</td>
+<td>Thompson&#39;s regex-to-NFA construction</td>
+</tr>
+<tr><td>1971 to 1972</td>
+<td>Cook and Levin: SAT is NP-complete; Karp&#39;s 21 problems</td>
+</tr>
+<tr><td>2002</td>
+<td>AKS: primality is in P</td>
+</tr>
+<tr><td>2000s onward</td>
+<td>SAT and SMT solvers become fast enough for industry</td>
+</tr>
+</tbody></table></div>
+<h2 id="12-how-ai-is-changing-it">12. How AI is changing it<a class="h-anchor" href="#12-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Formal languages as a ruler for AI.</strong> Researchers test which languages in this hierarchy transformers can learn and generalise, for example deeply nested brackets on inputs longer than training.</li>
+<li><strong>The limits still apply.</strong> An LLM cannot decide halting or solve NP-complete problems in general. When one writes a fast &quot;solver&quot; for an NP-hard task, check whether it is a heuristic.</li>
+<li><strong>LLM plus solver.</strong> A common pattern: the LLM turns a messy problem into a formal model (SAT, SMT, integer programming) and an exact solver solves it.</li>
+<li><strong>Proofs.</strong> Proof assistants like Lean check proofs mechanically; AI systems increasingly help find proofs that the checker then verifies.</li>
+<li><strong>Constrained generation.</strong> Tools that force an LLM to emit valid JSON run a finite automaton or PDA beside the model and block tokens that would break the grammar: sections 3 and 5 inside AI products.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>Everything is in <code>code/cs-core/C07-theory/</code>; only Python 3 is needed.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>File</th>
+<th>What it does</th>
+</tr></thead>
+<tbody><tr><td><code>automata.py</code></td>
+<td>DFA, NFA, ε-closure, subset construction</td>
+</tr>
+<tr><td><code>regex_engine.py</code></td>
+<td>Recursive descent regex parser, Thompson&#39;s construction, full match</td>
+</tr>
+<tr><td><code>pda.py</code></td>
+<td>Non-deterministic PDA simulator: a^n b^n, brackets, even palindromes</td>
+</tr>
+<tr><td><code>turing.py</code></td>
+<td>Turing machines: increment, a^n b^n c^n, one that never halts</td>
+</tr>
+<tr><td><code>halting.py</code></td>
+<td>The troublemaker against three candidate halting deciders</td>
+</tr>
+<tr><td><code>np_demo.py</code></td>
+<td>Subset sum and SAT (brute force vs verify), independent set via vertex cover</td>
+</tr>
+<tr><td><code>test_theory.py</code></td>
+<td>15 tests: <code>python3 -m unittest -v test_theory.py</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Alphabet / string / language / ε</strong>: symbols / sequences of them / a set of sequences / the empty string</li>
+<li><strong>DFA / NFA / subset construction</strong>: one move per symbol / any number plus ε-moves / NFA to DFA</li>
+<li><strong>Regular language / pumping lemma</strong>: described by a regex / a tool to prove a language is not regular</li>
+<li><strong>CFG / PDA</strong>: grammar of rewrite rules / automaton with a stack</li>
+<li><strong>Turing machine / universal TM / Turing complete</strong></li>
+<li><strong>Church-Turing thesis</strong>: mechanical computation equals Turing machine computation</li>
+<li><strong>Decidable / recognisable / halting problem / Rice&#39;s theorem</strong></li>
+<li><strong>P / NP / NP-hard / NP-complete / reduction / certificate</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Sketch a DFA over {a, b} accepting strings with an even number of a&#39;s. Why can no DFA accept strings with equal numbers of a&#39;s and b&#39;s?</li>
+<li>Why can a backtracking engine take exponential time on <code>(a+)+b</code> while a Thompson NFA simulation cannot?</li>
+<li>Walk through why <code>troublemaker(troublemaker)</code> defeats any claimed halting decider, then say what the theorem does not claim.</li>
+<li>A friend says &quot;my scheduling problem is NP-complete, so it can&#39;t be solved.&quot; What is right and wrong here, and what would you do?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Add <code>minimise()</code> to the DFA class: merge states that no string can tell apart. Test it on <code>nfa_to_dfa</code>&#39;s output.</li>
+<li>Write a Turing machine for unary addition (<code>111+11</code> becomes <code>11111</code>) and add a test.</li>
+<li>Encode graph 3-colouring as SAT clauses and solve small graphs with <code>sat_brute</code>.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><em>Introduction to the Theory of Computation</em> by Michael Sipser: the standard, very clear textbook for this whole lesson, with full proofs.</li>
+<li><em>Introduction to Automata Theory, Languages, and Computation</em> by Hopcroft, Motwani and Ullman: more depth on automata, grammars and parsing.</li>
+<li><em>Computational Complexity: A Modern Approach</em> by Sanjeev Arora and Boaz Barak: graduate complexity, from NP to randomness and quantum.</li>
+<li>Alan Turing, &quot;On Computable Numbers, with an Application to the Entscheidungsproblem&quot; (1936): the founding paper, surprisingly readable.</li>
+<li>Stephen Cook, &quot;The Complexity of Theorem-Proving Procedures&quot; (1971), and Richard Karp, &quot;Reducibility Among Combinatorial Problems&quot; (1972): the birth of NP-completeness.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="C7" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-C" href="../books/C6.html" rel="prev" data-book="C6"><small>← Previous on the CS core wing</small><strong>C6: How compilers and interpreters work</strong></a><a class="pn pn-next part-C" href="../books/C8.html" rel="next" data-book="C8"><small>Next → on the CS core wing</small><strong>C8: How databases work inside</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

@@ -2,8 +2,8 @@
 """Build library/library.json for the Binary to LLMs library.
 
 The Markdown files stay the source of truth. This script reads them and
-writes one JSON index that the web library (index.html + library/app.js)
-loads at runtime:
+writes one JSON index (the catalogue) that the website build
+(scripts/build.mjs, run with `npm run build`) turns into the pages in site/:
 
 * timeline.md  -> floors (one per year) and their event plaques
 * every lesson -> books (M main path, C CS core, G language guides, T tracks)
@@ -67,7 +67,7 @@ DEFAULT_START_HERE = ["M0", "M1", "M2", "M3", "M7", "M4", "M5", "M6", "G2",
                       "M8", "M9", "M10", "M11", "M12", "M13", "M14", "M15",
                       "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "M24"]
 
-SKIP_DIRS = {"code", "library", "updates", "solutions", "exports", ".git", "node_modules"}
+SKIP_DIRS = {"code", "library", "updates", "solutions", "exports", "site", "theme", "scripts", ".git", ".github", "node_modules"}
 
 H1_RE = re.compile(r"^#\s+(?:Lesson|CS Core|Guide|Track|Book)?\s*([MCGT])(\d+)\s*:\s*(.+?)\s*$")
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")

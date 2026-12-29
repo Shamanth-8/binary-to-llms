@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G4: Rust from scratch · Binary to LLMs</title>
+<meta name="description" content="Rust from scratch. Why a Mozilla side project became the first new language accepted into the Linux kernel; Cargo, variables, mutability and Rust&#39;s types; Ownership, borrowing and lifetimes, slowly, with memory pictures and the real compiler errors; Structs, enums and pattern matching, Option and…">
+<meta property="og:title" content="G4: Rust from scratch · Binary to LLMs">
+<meta property="og:description" content="Rust from scratch. Why a Mozilla side project became the first new language accepted into the Linux kernel; Cargo, variables, mutability and Rust&#39;s types; Ownership, borrowing and lifetimes, slowly, with memory pictures and the real compiler errors; Structs, enums and pattern matching, Option and…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-G" data-book="G4" data-next="books/G5.html" data-prev="books/G3.html" data-up="floors/2016.html" data-down="floors/2014.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-cargo-and-your-first-program">2. Cargo and your first program</a></li><li class="toc-2"><a href="#3-variables-mutability-and-types">3. Variables, mutability and types</a></li><li class="toc-2"><a href="#4-ownership-the-big-idea">4. Ownership: the big idea</a></li><li class="toc-2"><a href="#5-borrowing-using-without-owning">5. Borrowing: using without owning</a></li><li class="toc-2"><a href="#6-lifetimes-how-long-a-borrow-is-valid">6. Lifetimes: how long a borrow is valid</a></li><li class="toc-2"><a href="#7-structs-enums-and-pattern-matching">7. Structs, enums and pattern matching</a></li><li class="toc-2"><a href="#8-option-and-result-no-null-no-exceptions">8. Option and Result: no null, no exceptions</a></li><li class="toc-2"><a href="#9-traits-and-generics">9. Traits and generics</a></li><li class="toc-2"><a href="#10-collections-iterators-and-closures">10. Collections, iterators and closures</a></li><li class="toc-2"><a href="#11-modules-crates-and-tests">11. Modules, crates and tests</a></li><li class="toc-2"><a href="#12-fearless-concurrency">12. Fearless concurrency</a></li><li class="toc-2"><a href="#13-unsafe-and-calling-c">13. unsafe and calling C</a></li><li class="toc-2"><a href="#14-where-rust-is-used">14. Where Rust is used</a></li><li class="toc-2"><a href="#15-how-ai-is-changing-it">15. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-G" data-book-page="G4">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/2015.html">Floor 2015</a></li><li><span aria-current="page">G4: Rust from scratch</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-G">G</span> Language guides</p>
+  <h1><span class="book-head-id">G4</span> Rust from scratch</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who has met pointers in C and wants C&#39;s speed without its memory bugs · <strong>Before this:</strong> <a href="../books/M5.html">Lesson 5: C from scratch</a> (pointers, stack and heap, <code>malloc</code>/<code>free</code>), <a href="../books/M6.html">Lesson 6: C++ from scratch</a>, <a href="../books/M12.html">Lesson 12: Choosing a language</a> · <strong>Time to read:</strong> about 75 minutes, plus an evening of building</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="G4" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/languages/G04-rust-from-scratch.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Why a Mozilla side project became the first new language accepted into the Linux kernel</li><li>Cargo, variables, mutability and Rust&#39;s types</li><li><strong>Ownership, borrowing and lifetimes</strong>, slowly, with memory pictures and the real compiler errors</li><li>Structs, enums and pattern matching, <code>Option</code> and <code>Result</code>, and error handling with <code>?</code></li><li>Traits and generics, collections, iterators and closures</li><li>Modules and testing with <code>cargo test</code></li><li>Fearless concurrency with threads, channels, <code>Arc</code> and <code>Mutex</code></li><li><code>unsafe</code> and calling C, and where Rust is used today</li><li>Build along: a word-frequency command-line tool with unit and integration tests</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a><a class="chip part-M" href="../books/M6.html" data-book="M6" title="C++ from scratch: C with superpowers"><span class="chip-id">M6</span><span class="chip-title">C++ from scratch: C with superpowers</span></a><a class="chip part-M" href="../books/M12.html" data-book="M12" title="Choosing a language: why Python here, Java there"><span class="chip-id">M12</span><span class="chip-title">Choosing a language: why Python here, Java there</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/2015.html"><span class="chip-id">2015</span><span class="chip-title">Floor 2015</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/languages/G04-rust"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/languages/G04-rust</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>In Lesson 5 you met the classic C bugs: buffer overflows, use-after-free, double free, dangling pointers. They are not just crashes. They are the most common way attackers break into software. Microsoft has said that about <strong>70%</strong> of the security bugs it fixes each year are memory-safety bugs, and Google&#39;s Chrome team has reported a similar share. Garbage-collected languages (Python, Java, Go) avoid these bugs but pay with a run-time collector, which is a problem for kernels, browsers, games and embedded devices.</p>
+<p>Rust&#39;s promise: memory safety <strong>without</strong> a garbage collector, checked at <strong>compile time</strong>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>2006</td>
+<td><strong>Graydon Hoare</strong>, a programmer at Mozilla, starts Rust as a personal project</td>
+</tr>
+<tr><td>2009 to 2010</td>
+<td>Mozilla sponsors it and announces it publicly; it is used to build <strong>Servo</strong>, an experimental browser engine</td>
+</tr>
+<tr><td><strong>2015</strong></td>
+<td><strong>Rust 1.0</strong> (May), with a promise that stable code keeps compiling</td>
+</tr>
+<tr><td>2016 onwards</td>
+<td>Voted the &quot;most loved&quot; (later &quot;most admired&quot;) language in the Stack Overflow developer survey year after year</td>
+</tr>
+<tr><td>2017</td>
+<td>Firefox ships Servo&#39;s Rust CSS engine to all users</td>
+</tr>
+<tr><td>2021</td>
+<td>The independent <strong>Rust Foundation</strong> is formed, backed by AWS, Google, Huawei, Microsoft and Mozilla</td>
+</tr>
+<tr><td>2022</td>
+<td><strong>Linux 6.1</strong> merges initial Rust support, the first language besides C (and assembly) accepted for kernel code</td>
+</tr>
+<tr><td>2022 to 2024</td>
+<td>Google writes new Android system code in memory-safe languages, Rust among them, and reports memory-safety bugs falling from about 76% of Android&#39;s vulnerabilities in 2019 to about 24% in 2024. Microsoft starts shipping Rust inside Windows, including parts of the kernel</td>
+</tr>
+<tr><td>2023 to 2024</td>
+<td>US government cybersecurity agencies publicly urge software makers to move to memory-safe languages, Rust among them</td>
+</tr>
+</tbody></table></div>
+<p>The key idea is simple to state: <strong>every piece of memory has exactly one owner, and the compiler tracks who owns what and who is borrowing it.</strong> When the owner goes away, the memory is freed, automatically and at a known moment. If your code could ever use memory after it is freed, the program does not compile.</p>
+<h2 id="2-cargo-and-your-first-program">2. Cargo and your first program<a class="h-anchor" href="#2-cargo-and-your-first-program" aria-label="Link to this section">#</a></h2>
+<p>Install with <strong>rustup</strong> (the official installer). It gives you <code>rustc</code> (the compiler) and <strong>Cargo</strong>, which builds, runs, tests and downloads libraries (called <strong>crates</strong>, from crates.io). Think pip, venv, make and pytest in one tool.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">cargo new hello        <span class="hljs-comment"># creates hello/Cargo.toml and hello/src/main.rs</span>
+<span class="hljs-built_in">cd</span> hello
+cargo run              <span class="hljs-comment"># compile and run: prints &quot;Hello, world!&quot;</span>
+cargo build --release  <span class="hljs-comment"># optimised build in target/release/</span>
+cargo <span class="hljs-built_in">test</span>             <span class="hljs-comment"># run tests</span>
+cargo clippy           <span class="hljs-comment"># linter with helpful suggestions</span>
+cargo <span class="hljs-built_in">fmt</span>              <span class="hljs-comment"># format the code</span></code></pre></div>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;Hello, world!&quot;</span>);   <span class="hljs-comment">// println! is a macro (the ! says so)</span>
+}</code></pre></div>
+<p>Rust compiles to native machine code through LLVM, the same back end as the <code>clang</code> C compiler, so the result is about as fast as C.</p>
+<h2 id="3-variables-mutability-and-types">3. Variables, mutability and types<a class="h-anchor" href="#3-variables-mutability-and-types" aria-label="Link to this section">#</a></h2>
+<p>From <code>concepts/src/bin/01_variables.rs</code>:</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">x</span> = <span class="hljs-number">5</span>;              <span class="hljs-comment">// immutable by default</span>
+<span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">count</span> = <span class="hljs-number">0</span>;      <span class="hljs-comment">// mut opts in to change</span>
+count += <span class="hljs-number">1</span>;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">input</span> = <span class="hljs-string">&quot;42&quot;</span>;
+<span class="hljs-keyword">let</span> <span class="hljs-variable">input</span>: <span class="hljs-type">i32</span> = input.<span class="hljs-title function_ invoke__">parse</span>().<span class="hljs-title function_ invoke__">expect</span>(<span class="hljs-string">&quot;not a number&quot;</span>);   <span class="hljs-comment">// shadowing: a new variable</span></code></pre></div>
+<p>Variables are <strong>immutable unless you say <code>mut</code></strong>. When you see <code>mut</code>, you know that value changes, which makes code easier to reason about.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Type</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody><tr><td><code>i8 i16 i32 i64 i128</code></td>
+<td>Signed integers of that many bits. <code>i32</code> is the default</td>
+</tr>
+<tr><td><code>u8 u16 u32 u64 u128</code></td>
+<td>Unsigned (never negative). <code>u8</code> is a byte</td>
+</tr>
+<tr><td><code>usize</code>, <code>isize</code></td>
+<td>Pointer-sized (64-bit on your laptop); used for indexes and lengths</td>
+</tr>
+<tr><td><code>f32</code>, <code>f64</code></td>
+<td>Floating point; <code>f64</code> is the default</td>
+</tr>
+<tr><td><code>bool</code></td>
+<td><code>true</code> / <code>false</code></td>
+</tr>
+<tr><td><code>char</code></td>
+<td>One Unicode scalar value, always 4 bytes, so <code>&#39;ಕ&#39;</code> fits</td>
+</tr>
+<tr><td><code>(i32, f64)</code></td>
+<td>A tuple</td>
+</tr>
+<tr><td><code>[i32; 4]</code></td>
+<td>A fixed-size array of four <code>i32</code></td>
+</tr>
+</tbody></table></div>
+<p>Overflow does not pass silently: in a debug build <code>255u8 + 1</code> panics (stops with an error), and you can choose explicitly with <code>checked_add</code> (returns <code>None</code> on overflow) or <code>wrapping_add</code> (wraps to 0).</p>
+<p><code>if</code>, <code>match</code> and blocks are <strong>expressions</strong>: they produce values. A function returns its last expression if it has no semicolon:</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">grade</span> = <span class="hljs-keyword">if</span> marks[<span class="hljs-number">2</span>] &gt;= <span class="hljs-number">90</span> { <span class="hljs-string">&quot;O&quot;</span> } <span class="hljs-keyword">else</span> { <span class="hljs-string">&quot;A&quot;</span> };
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">square</span>(n: <span class="hljs-type">i32</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">i32</span> {
+    n * n          <span class="hljs-comment">// no semicolon: this is the return value</span>
+}</code></pre></div>
+<h2 id="4-ownership-the-big-idea">4. Ownership: the big idea<a class="h-anchor" href="#4-ownership-the-big-idea" aria-label="Link to this section">#</a></h2>
+<p>Recall from Lesson 5 that small fixed-size values live on the <strong>stack</strong>, and data that grows lives on the <strong>heap</strong>. A Rust <code>String</code> is three numbers on the stack (pointer, length, capacity) pointing to text on the heap, exactly what you would build by hand in C.</p>
+<p>The three ownership rules:</p>
+<ol>
+<li>Each value has one variable that <strong>owns</strong> it.</li>
+<li>There is only <strong>one owner at a time</strong>.</li>
+<li>When the owner goes out of scope, the value is <strong>dropped</strong> (its memory freed).</li>
+</ol>
+<p>Now watch what assignment does to a <code>String</code> (<code>02_ownership.rs</code>):</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">s1</span> = <span class="hljs-type">String</span>::<span class="hljs-title function_ invoke__">from</span>(<span class="hljs-string">&quot;Bangalore&quot;</span>);
+<span class="hljs-keyword">let</span> <span class="hljs-variable">s2</span> = s1;           <span class="hljs-comment">// MOVE</span>
+<span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{s1}&quot;</span>);      <span class="hljs-comment">// compile error</span></code></pre></div>
+<div class="code-block"><pre><code class="hljs">before let s2 = s1:                  after: ownership MOVED to s2
+stack          heap                  stack          heap
+s1: ptr ----&gt; &quot;Bangalore&quot;            s1: (invalid)
+    len 9                            s2: ptr ----&gt; &quot;Bangalore&quot;
+    cap 9                                len 9
+                                         cap 9</code></pre></div>
+<p>Copying only the stack part would give two owners of the same heap text, and when both went out of scope it would be freed twice: the C <strong>double free</strong> bug. Rust avoids it by declaring <code>s1</code> dead after the move. Here is the real compiler message, from <code>compiler-errors/e1_use_after_move.rs</code>:</p>
+<div class="code-block"><pre><code class="hljs">error[E0382]: borrow of moved value: `s1`
+ --&gt; e1_use_after_move.rs:4:16
+  |
+2 |     let s1 = String::from(&quot;hello&quot;);
+  |         -- move occurs because `s1` has type `String`, which does not implement the `Copy` trait
+3 |     let s2 = s1;
+  |              -- value moved here
+4 |     println!(&quot;{s1} {s2}&quot;);
+  |                ^^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 |     let s2 = s1.clone();
+  |                ++++++++</code></pre></div>
+<p>Rust&#39;s error messages are famously good: they point at each line involved and suggest a fix. Read them slowly; they teach you the language.</p>
+<ul>
+<li><code>.clone()</code> makes a real deep copy of the heap data, when you actually want two.</li>
+<li>Simple stack-only types (integers, floats, <code>bool</code>, <code>char</code>) are <strong><code>Copy</code></strong>: assignment copies them and both stay usable.</li>
+<li>Passing a value to a function <strong>moves</strong> it too. After <code>takes_ownership(s3)</code>, <code>s3</code> is gone, and the function frees it when it returns.</li>
+</ul>
+<p><strong>Drop</strong> runs at the end of each scope, in reverse order of creation. The <code>Noisy</code> type in <code>02_ownership.rs</code> prints when it is dropped:</p>
+<div class="code-block"><pre><code class="hljs">entering inner scope
+  leaving inner scope
+  drop(second) called: memory freed here
+  drop(first) called: memory freed here
+back in main</code></pre></div>
+<p>No <code>free</code>, no garbage collector, no leaks: the compiler inserts the cleanup for you. This pattern (a resource is released when its owner goes out of scope) is called <strong>RAII</strong>, and C++ uses it too (Lesson 6). It works for files, locks and network connections as well as memory.</p>
+<h2 id="5-borrowing-using-without-owning">5. Borrowing: using without owning<a class="h-anchor" href="#5-borrowing-using-without-owning" aria-label="Link to this section">#</a></h2>
+<p>Moving everything into functions would be painful. Instead you <strong>borrow</strong> with a <strong>reference</strong>, written <code>&amp;</code>. From <code>03_borrowing.rs</code>:</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">length</span>(s: &amp;<span class="hljs-type">String</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">usize</span> { s.<span class="hljs-title function_ invoke__">len</span>() }   <span class="hljs-comment">// borrows, reads</span>
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">shout</span>(s: &amp;<span class="hljs-keyword">mut</span> <span class="hljs-type">String</span>) { s.<span class="hljs-title function_ invoke__">push</span>(<span class="hljs-string">&#x27;!&#x27;</span>); }     <span class="hljs-comment">// borrows mutably, changes</span>
+
+<span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">city</span> = <span class="hljs-type">String</span>::<span class="hljs-title function_ invoke__">from</span>(<span class="hljs-string">&quot;Bengaluru&quot;</span>);
+<span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;length = {}&quot;</span>, <span class="hljs-title function_ invoke__">length</span>(&amp;city));       <span class="hljs-comment">// city is still ours</span>
+<span class="hljs-title function_ invoke__">shout</span>(&amp;<span class="hljs-keyword">mut</span> city);                             <span class="hljs-comment">// &quot;Bengaluru!&quot;</span></code></pre></div>
+<div class="code-block"><pre><code class="hljs">city (owner) ----&gt; &quot;Bengaluru!&quot; on the heap
+   ^
+   |  &amp;city: a pointer to the owner, with no right to free
+ length&#39;s s</code></pre></div>
+<p><strong>The borrowing rules</strong>, checked by the part of the compiler called the <strong>borrow checker</strong>:</p>
+<blockquote>
+<p>At any moment you may have <strong>either</strong> any number of shared references <code>&amp;T</code> <strong>or</strong> exactly one mutable reference <code>&amp;mut T</code>, but not both. And a reference must never outlive the value it points to.</p>
+</blockquote>
+<p>&quot;Many readers or one writer&quot; is exactly the rule that prevents data races between threads and iterator invalidation within one thread. A classic C++ bug, compiled as Rust (<code>e2_change_while_borrowed.rs</code>):</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">list</span> = <span class="hljs-built_in">vec!</span>[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+<span class="hljs-keyword">let</span> <span class="hljs-variable">first</span> = &amp;list[<span class="hljs-number">0</span>];      <span class="hljs-comment">// a reference into the vector&#x27;s heap buffer</span>
+list.<span class="hljs-title function_ invoke__">push</span>(<span class="hljs-number">4</span>);              <span class="hljs-comment">// push may move the buffer to a bigger one...</span>
+<span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{first}&quot;</span>);       <span class="hljs-comment">// ...leaving first pointing at freed memory</span></code></pre></div>
+<div class="code-block"><pre><code class="hljs">error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable
+ --&gt; e2_change_while_borrowed.rs:4:5
+  |
+3 |     let first = &amp;list[0];
+  |                  ---- immutable borrow occurs here
+4 |     list.push(4);
+  |     ^^^^^^^^^^^^ mutable borrow occurs here
+5 |     println!(&quot;{first}&quot;);
+  |                ----- immutable borrow later used here</code></pre></div>
+<p>In C++ this compiles and may crash much later. In Rust it never compiles. The compiler is smart about where a borrow ends: a reference counts only until its last use, so in <code>03_borrowing.rs</code> two shared references are used, then a mutable one is taken afterwards, and that is allowed.</p>
+<p><strong>Slices</strong> are borrowed views into part of something: <code>&amp;str</code> is a view into string data and <code>&amp;[i32]</code> into an array or vector. Prefer <code>&amp;str</code> over <code>&amp;String</code> in function parameters, because it accepts both <code>String</code>s and literals (clippy will remind you).</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">first_word</span>(s: &amp;<span class="hljs-type">str</span>) <span class="hljs-punctuation">-&gt;</span> &amp;<span class="hljs-type">str</span> {
+    <span class="hljs-keyword">match</span> s.<span class="hljs-title function_ invoke__">find</span>(<span class="hljs-string">&#x27; &#x27;</span>) { <span class="hljs-title function_ invoke__">Some</span>(i) =&gt; &amp;s[..i], <span class="hljs-literal">None</span> =&gt; s }
+}
+<span class="hljs-keyword">let</span> <span class="hljs-variable">middle</span>: &amp;[<span class="hljs-type">i32</span>] = &amp;marks[<span class="hljs-number">1</span>..<span class="hljs-number">4</span>];    <span class="hljs-comment">// [74, 95, 58]</span></code></pre></div>
+<h2 id="6-lifetimes-how-long-a-borrow-is-valid">6. Lifetimes: how long a borrow is valid<a class="h-anchor" href="#6-lifetimes-how-long-a-borrow-is-valid" aria-label="Link to this section">#</a></h2>
+<p>A reference must not outlive its owner. In C you can return a pointer to a local variable and get garbage. In Rust (<code>e3_dangling.rs</code>):</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">dangle</span>() <span class="hljs-punctuation">-&gt;</span> &amp;<span class="hljs-type">String</span> {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">s</span> = <span class="hljs-type">String</span>::<span class="hljs-title function_ invoke__">from</span>(<span class="hljs-string">&quot;gone soon&quot;</span>);
+    &amp;s                     <span class="hljs-comment">// s is dropped when the function ends</span>
+}</code></pre></div>
+<div class="code-block"><pre><code class="hljs">error[E0106]: missing lifetime specifier
+ --&gt; e3_dangling.rs:1:16
+  |
+1 | fn dangle() -&gt; &amp;String {
+  |                ^ expected named lifetime parameter
+  |
+  = help: this function&#39;s return type contains a borrowed value, but there is no value for it to be borrowed from
+help: instead, you are more likely to want to return an owned value</code></pre></div>
+<p>The fix is to return the owned <code>String</code>, moving it out. A <strong>lifetime</strong> is the compiler&#39;s name for &quot;the stretch of code during which a reference is valid&quot;. Usually the compiler works them out itself. When a function returns a reference and has several reference inputs, you name the relationship with a lifetime parameter like <code>&#39;a</code>:</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">longer</span>&lt;<span class="hljs-symbol">&#x27;a</span>&gt;(x: &amp;<span class="hljs-symbol">&#x27;a</span> <span class="hljs-type">str</span>, y: &amp;<span class="hljs-symbol">&#x27;a</span> <span class="hljs-type">str</span>) <span class="hljs-punctuation">-&gt;</span> &amp;<span class="hljs-symbol">&#x27;a</span> <span class="hljs-type">str</span> {
+    <span class="hljs-keyword">if</span> x.<span class="hljs-title function_ invoke__">len</span>() &gt;= y.<span class="hljs-title function_ invoke__">len</span>() { x } <span class="hljs-keyword">else</span> { y }
+}</code></pre></div>
+<p>Read <code>&#39;a</code> as: &quot;the result is valid only as long as <strong>both</strong> inputs are&quot;. Lifetimes do not change how long anything lives; they are labels that let the compiler check your promise. A struct that holds a reference also needs one: <code>struct Highlight&lt;&#39;a&gt; { text: &amp;&#39;a str }</code>.</p>
+<h2 id="7-structs-enums-and-pattern-matching">7. Structs, enums and pattern matching<a class="h-anchor" href="#7-structs-enums-and-pattern-matching" aria-label="Link to this section">#</a></h2>
+<p>A <strong>struct</strong> groups data, and <code>impl</code> adds methods (<code>04_structs_enums.rs</code>):</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-meta">#[derive(Debug, Clone, PartialEq)]</span>     <span class="hljs-comment">// auto-generate printing, cloning, ==</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Student</span> { name: <span class="hljs-type">String</span>, marks: <span class="hljs-type">u32</span> }
+
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">Student</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">new</span>(name: &amp;<span class="hljs-type">str</span>, marks: <span class="hljs-type">u32</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-keyword">Self</span> { Student { name: name.<span class="hljs-title function_ invoke__">to_string</span>(), marks } }
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">passed</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">bool</span> { <span class="hljs-keyword">self</span>.marks &gt;= <span class="hljs-number">40</span> }        <span class="hljs-comment">// &amp;self: reads</span>
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">add_bonus</span>(&amp;<span class="hljs-keyword">mut</span> <span class="hljs-keyword">self</span>, b: <span class="hljs-type">u32</span>) { <span class="hljs-keyword">self</span>.marks = (<span class="hljs-keyword">self</span>.marks + b).<span class="hljs-title function_ invoke__">min</span>(<span class="hljs-number">100</span>); }  <span class="hljs-comment">// &amp;mut self: changes</span>
+}</code></pre></div>
+<p>Rust <strong>enums</strong> are much more powerful than C enums: each variant can carry its own data. A value is exactly one variant at a time.</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">enum</span> <span class="hljs-title class_">Shape</span> {
+    Circle { radius: <span class="hljs-type">f64</span> },
+    Rectangle { w: <span class="hljs-type">f64</span>, h: <span class="hljs-type">f64</span> },
+    <span class="hljs-title function_ invoke__">Triangle</span>(<span class="hljs-type">f64</span>, <span class="hljs-type">f64</span>, <span class="hljs-type">f64</span>),
+}
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">Shape</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">area</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">f64</span> {
+        <span class="hljs-keyword">match</span> <span class="hljs-keyword">self</span> {
+            Shape::Circle { radius } =&gt; std::<span class="hljs-type">f64</span>::consts::PI * radius * radius,
+            Shape::Rectangle { w, h } =&gt; w * h,
+            Shape::<span class="hljs-title function_ invoke__">Triangle</span>(a, b, c) =&gt; { <span class="hljs-keyword">let</span> <span class="hljs-variable">s</span> = (a + b + c) / <span class="hljs-number">2.0</span>; (s * (s - a) * (s - b) * (s - c)).<span class="hljs-title function_ invoke__">sqrt</span>() }
+        }
+    }
+}</code></pre></div>
+<p><code>match</code> compares a value against <strong>patterns</strong> and pulls data out of them. It must be <strong>exhaustive</strong>: add a <code>Hexagon</code> variant and every <code>match</code> that forgets it stops compiling, which is a gift when you refactor. Patterns can have guards: <code>Command::Remove(i) if *i == 0 =&gt; ...</code>.</p>
+<h2 id="8-option-and-result-no-null-no-exceptions">8. <code>Option</code> and <code>Result</code>: no null, no exceptions<a class="h-anchor" href="#8-option-and-result-no-null-no-exceptions" aria-label="Link to this section">#</a></h2>
+<p>Rust has no <code>null</code>. A value that might be missing is an <code>Option&lt;T&gt;</code>, an ordinary enum:</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">enum</span> <span class="hljs-title class_">Option</span>&lt;T&gt; { <span class="hljs-title function_ invoke__">Some</span>(T), <span class="hljs-literal">None</span> }      <span class="hljs-comment">// defined in the standard library</span>
+
+<span class="hljs-keyword">match</span> <span class="hljs-title function_ invoke__">find</span>(&amp;class, <span class="hljs-string">&quot;Ravi&quot;</span>) {
+    <span class="hljs-title function_ invoke__">Some</span>(st) =&gt; <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;found {} with {}&quot;</span>, st.name, st.marks),
+    <span class="hljs-literal">None</span> =&gt; <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;no student called Ravi&quot;</span>),
+}
+<span class="hljs-keyword">let</span> <span class="hljs-variable">marks</span> = <span class="hljs-title function_ invoke__">find</span>(&amp;class, <span class="hljs-string">&quot;Ravi&quot;</span>).<span class="hljs-title function_ invoke__">map</span>(|s| s.marks).<span class="hljs-title function_ invoke__">unwrap_or</span>(<span class="hljs-number">0</span>);</code></pre></div>
+<p>You cannot use the student without handling <code>None</code>, so the &quot;null pointer exception&quot; class of bugs disappears.</p>
+<p>Rust also has no exceptions. A function that can fail returns <code>Result&lt;T, E&gt;</code>: <code>Ok(value)</code> or <code>Err(error)</code>. The <strong><code>?</code> operator</strong> means &quot;if this is an <code>Err</code>, return it from my function right now; otherwise give me the value&quot;. From <code>05_errors.rs</code>:</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">average_from_file</span>(path: &amp;<span class="hljs-type">str</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">Result</span>&lt;<span class="hljs-type">f64</span>, GradeError&gt; {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">text</span> = fs::<span class="hljs-title function_ invoke__">read_to_string</span>(path)?;   <span class="hljs-comment">// io error? return it early</span>
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">marks</span> = <span class="hljs-title function_ invoke__">parse_marks</span>(&amp;text)?;        <span class="hljs-comment">// parse error? return it early</span>
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">total</span>: <span class="hljs-type">u32</span> = marks.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">map</span>(|&amp;m| m <span class="hljs-keyword">as</span> <span class="hljs-type">u32</span>).<span class="hljs-title function_ invoke__">sum</span>();
+    <span class="hljs-title function_ invoke__">Ok</span>(total <span class="hljs-keyword">as</span> <span class="hljs-type">f64</span> / marks.<span class="hljs-title function_ invoke__">len</span>().<span class="hljs-title function_ invoke__">max</span>(<span class="hljs-number">1</span>) <span class="hljs-keyword">as</span> <span class="hljs-type">f64</span>)
+}</code></pre></div>
+<p><code>GradeError</code> is our own enum with variants <code>Io</code>, <code>Parse { line, source }</code> and <code>OutOfRange { line, value }</code>. It implements <code>Display</code> for the message, and <code>From&lt;std::io::Error&gt;</code> so <code>?</code> can convert an I/O error into it automatically.</p>
+<div class="code-block"><pre><code class="hljs">average = 78.75
+error: line 2: invalid digit found in string
+error: could not read file: No such file or directory (os error 2)
+error: line 2: 150 is not between 0 and 100</code></pre></div>
+<p><code>.unwrap()</code> and <code>.expect(&quot;msg&quot;)</code> take the value or <strong>panic</strong> (crash with a message). They are fine in tests and quick experiments; real code should handle the error or pass it up with <code>?</code>. Panics are for bugs, <code>Result</code> is for expected failures like a missing file.</p>
+<h2 id="9-traits-and-generics">9. Traits and generics<a class="h-anchor" href="#9-traits-and-generics" aria-label="Link to this section">#</a></h2>
+<p>A <strong>trait</strong> is a set of methods a type promises to provide, like a Java interface or a Python protocol (<code>06_traits_generics.rs</code>):</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">trait</span> <span class="hljs-title class_">Describe</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">name</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">String</span>;
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">describe</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">String</span> { <span class="hljs-built_in">format!</span>(<span class="hljs-string">&quot;This is {}&quot;</span>, <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">name</span>()) }  <span class="hljs-comment">// default method</span>
+}
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">Describe</span> <span class="hljs-keyword">for</span> <span class="hljs-title class_">Phone</span> { <span class="hljs-keyword">fn</span> <span class="hljs-title function_">name</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">String</span> { <span class="hljs-built_in">format!</span>(<span class="hljs-string">&quot;{} phone&quot;</span>, <span class="hljs-keyword">self</span>.model) } }</code></pre></div>
+<p><strong>Generics</strong> write code once for many types. A <strong>trait bound</strong> says what the type must be able to do:</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">largest</span>&lt;T: <span class="hljs-built_in">PartialOrd</span> + <span class="hljs-built_in">Copy</span>&gt;(items: &amp;[T]) <span class="hljs-punctuation">-&gt;</span> T {
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">best</span> = items[<span class="hljs-number">0</span>];
+    <span class="hljs-keyword">for</span> &amp;item <span class="hljs-keyword">in</span> items { <span class="hljs-keyword">if</span> item &gt; best { best = item; } }
+    best
+}
+<span class="hljs-title function_ invoke__">largest</span>(&amp;[<span class="hljs-number">3</span>, <span class="hljs-number">9</span>, <span class="hljs-number">2</span>, <span class="hljs-number">7</span>]);          <span class="hljs-comment">// 9</span>
+<span class="hljs-title function_ invoke__">largest</span>(&amp;[<span class="hljs-string">&#x27;r&#x27;</span>, <span class="hljs-string">&#x27;u&#x27;</span>, <span class="hljs-string">&#x27;s&#x27;</span>, <span class="hljs-string">&#x27;t&#x27;</span>]);  <span class="hljs-comment">// &#x27;u&#x27;</span></code></pre></div>
+<p>The compiler makes a separate, fully optimised copy of <code>largest</code> for each type you use (<strong>monomorphisation</strong>), so generics cost nothing at run time. When you need a list of <em>different</em> types sharing a trait, use a <strong>trait object</strong>, <code>Vec&lt;Box&lt;dyn Describe&gt;&gt;</code>, which looks up the method at run time through a table of function pointers, just like C++ virtual functions.</p>
+<p>You also implement standard traits to plug into the language: <code>Display</code> controls how <code>{}</code> prints (<code>Rupees(149_950)</code> prints <code>Rs 1499.50</code>), <code>PartialEq</code> gives <code>==</code>, <code>Iterator</code> makes <code>for</code> loops work.</p>
+<h2 id="10-collections-iterators-and-closures">10. Collections, iterators and closures<a class="h-anchor" href="#10-collections-iterators-and-closures" aria-label="Link to this section">#</a></h2>
+<p>The main collections are <code>Vec&lt;T&gt;</code> (growable array), <code>String</code>, <code>HashMap&lt;K, V&gt;</code> and <code>HashSet&lt;T&gt;</code>. Index with <code>v[i]</code> (panics if out of range, never reads garbage) or <code>v.get(i)</code> (returns an <code>Option</code>).</p>
+<p><strong>Closures</strong> are anonymous functions that can capture variables: <code>|m| m * 2</code>. <strong>Iterators</strong> chain them, and like Python generators they are <strong>lazy</strong>: nothing runs until something like <code>collect</code>, <code>sum</code> or <code>count</code> asks for values. From <code>07_collections_iterators.rs</code>:</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">doubled</span>: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">u32</span>&gt; = marks.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">map</span>(|m| m * <span class="hljs-number">2</span>).<span class="hljs-title function_ invoke__">collect</span>();
+<span class="hljs-keyword">let</span> <span class="hljs-variable">total</span>: <span class="hljs-type">u32</span> = marks.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">sum</span>();
+<span class="hljs-keyword">let</span> <span class="hljs-variable">pass_mark</span> = <span class="hljs-number">60</span>;
+<span class="hljs-keyword">let</span> <span class="hljs-variable">count</span> = marks.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">filter</span>(|m| **m &gt;= pass_mark).<span class="hljs-title function_ invoke__">count</span>();
+
+<span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">freq</span>: HashMap&lt;&amp;<span class="hljs-type">str</span>, <span class="hljs-type">usize</span>&gt; = HashMap::<span class="hljs-title function_ invoke__">new</span>();
+<span class="hljs-keyword">for</span> <span class="hljs-variable">w</span> <span class="hljs-keyword">in</span> text.<span class="hljs-title function_ invoke__">split_whitespace</span>() {
+    *freq.<span class="hljs-title function_ invoke__">entry</span>(w).<span class="hljs-title function_ invoke__">or_insert</span>(<span class="hljs-number">0</span>) += <span class="hljs-number">1</span>;     <span class="hljs-comment">// the counting idiom</span>
+}</code></pre></div>
+<div class="code-block"><pre><code class="hljs">ನಮಸ್ಕಾರ Rust: 26 bytes but 12 chars</code></pre></div>
+<p>That line is a reminder that a Rust <code>String</code> is UTF-8 bytes: <code>len()</code> counts bytes, <code>chars().count()</code> counts characters. Iterator chains compile to the same machine code as a hand-written loop, another <strong>zero-cost abstraction</strong>.</p>
+<h2 id="11-modules-crates-and-tests">11. Modules, crates and tests<a class="h-anchor" href="#11-modules-crates-and-tests" aria-label="Link to this section">#</a></h2>
+<p>Code is organised into <strong>modules</strong> (<code>mod</code>), and <code>pub</code> makes an item visible outside its module; everything is private by default. A <strong>crate</strong> is one compilation unit: a binary (with <code>main.rs</code>) or a library (with <code>lib.rs</code>). The build-along puts its logic in <code>src/lib.rs</code> and keeps <code>src/main.rs</code> thin, so the logic is easy to test.</p>
+<p>Tests live right next to the code:</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-meta">#[cfg(test)]</span>          <span class="hljs-comment">// only compiled for `cargo test`</span>
+<span class="hljs-keyword">mod</span> tests {
+    <span class="hljs-keyword">use</span> super::*;     <span class="hljs-comment">// bring in everything from the parent module</span>
+    <span class="hljs-meta">#[test]</span>
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">top_n_sorts_by_count_then_word</span>() {
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">f</span> = <span class="hljs-title function_ invoke__">count_words</span>(<span class="hljs-string">&quot;b a b c a b d&quot;</span>, <span class="hljs-number">1</span>);
+        <span class="hljs-built_in">assert_eq!</span>(<span class="hljs-title function_ invoke__">top_n</span>(&amp;f, <span class="hljs-number">3</span>), <span class="hljs-built_in">vec!</span>[(<span class="hljs-string">&quot;b&quot;</span>, <span class="hljs-number">3</span>), (<span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-number">2</span>), (<span class="hljs-string">&quot;c&quot;</span>, <span class="hljs-number">1</span>)]);
+    }
+}</code></pre></div>
+<p>Files in a <code>tests/</code> folder are <strong>integration tests</strong>: they use the crate from outside, like a real user. Ours run the compiled program as a child process using the path Cargo provides in <code>env!(&quot;CARGO_BIN_EXE_wordfreq&quot;)</code>.</p>
+<h2 id="12-fearless-concurrency">12. Fearless concurrency<a class="h-anchor" href="#12-fearless-concurrency" aria-label="Link to this section">#</a></h2>
+<p>The same ownership rules that stop memory bugs stop <strong>data races</strong> (two threads touching the same data at once, with at least one writing). The phrase the Rust community uses is <strong>fearless concurrency</strong>. From <code>08_concurrency.rs</code>:</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">data</span> = <span class="hljs-built_in">vec!</span>[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+<span class="hljs-keyword">let</span> <span class="hljs-variable">h</span> = thread::<span class="hljs-title function_ invoke__">spawn</span>(|| <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{data:?}&quot;</span>));   <span class="hljs-comment">// borrows data</span></code></pre></div>
+<div class="code-block"><pre><code class="hljs">error[E0373]: closure may outlive the current function, but it borrows `data`, which is owned by the current function
+help: to force the closure to take ownership of `data` (and any other referenced variables), use the `move` keyword</code></pre></div>
+<p>The thread might outlive <code>main</code>&#39;s <code>data</code>, so the compiler refuses. Write <code>move ||</code> and the thread owns its data. The three main tools:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Tool</th>
+<th>What it does</th>
+<th>Like</th>
+</tr></thead>
+<tbody><tr><td><code>thread::spawn(move || ...)</code> and <code>join()</code></td>
+<td>Run code on a new OS thread and wait for it</td>
+<td><code>pthread_create</code> in C</td>
+</tr>
+<tr><td><code>mpsc::channel()</code></td>
+<td>Send values from many producer threads to one consumer; sending moves ownership</td>
+<td>a queue between threads</td>
+</tr>
+<tr><td><code>Arc&lt;Mutex&lt;T&gt;&gt;</code></td>
+<td><code>Arc</code> is a thread-safe reference-counted pointer (shared ownership); <code>Mutex</code> lets one thread at a time reach the data</td>
+<td>a lock around shared state</td>
+</tr>
+</tbody></table></div>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">counter</span> = Arc::<span class="hljs-title function_ invoke__">new</span>(Mutex::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-number">0u64</span>));
+<span class="hljs-keyword">for</span> <span class="hljs-variable">_</span> <span class="hljs-keyword">in</span> <span class="hljs-number">0</span>..<span class="hljs-number">8</span> {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">counter</span> = Arc::<span class="hljs-title function_ invoke__">clone</span>(&amp;counter);
+    hs.<span class="hljs-title function_ invoke__">push</span>(thread::<span class="hljs-title function_ invoke__">spawn</span>(<span class="hljs-keyword">move</span> || {
+        <span class="hljs-keyword">for</span> <span class="hljs-variable">_</span> <span class="hljs-keyword">in</span> <span class="hljs-number">0</span>..<span class="hljs-number">1000</span> { *counter.<span class="hljs-title function_ invoke__">lock</span>().<span class="hljs-title function_ invoke__">unwrap</span>() += <span class="hljs-number">1</span>; }
+    }));
+}</code></pre></div>
+<div class="code-block"><pre><code class="hljs">worker 0 found 5133 primes
+worker 1 found 4459 primes
+worker 2 found 4256 primes
+worker 3 found 4136 primes
+primes below 200000: 17984
+counter = 8000 (always 8000, no data race possible)</code></pre></div>
+<p>Forget the <code>Mutex</code> and try to change a shared number from several threads and the program does not compile. In C the same mistake compiles and gives a different wrong answer on each run. For async network servers, most Rust projects use the <strong>Tokio</strong> crate, which is beyond this lesson.</p>
+<h2 id="13-unsafe-and-calling-c">13. <code>unsafe</code> and calling C<a class="h-anchor" href="#13-unsafe-and-calling-c" aria-label="Link to this section">#</a></h2>
+<p>Some things cannot be checked by the compiler: talking to hardware, calling C libraries, writing the very lowest-level data structures. For these Rust has <code>unsafe</code> blocks, where you may dereference raw pointers and call foreign functions. It does not switch off the borrow checker; it lets you do a few extra things and makes you responsible for them. From <code>09_unsafe_ffi.rs</code>:</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">extern</span> <span class="hljs-string">&quot;C&quot;</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">strlen</span>(s: *<span class="hljs-keyword">const</span> c_char) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">usize</span>;      <span class="hljs-comment">// from the C library</span>
+}
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">c_strlen</span>(s: &amp;<span class="hljs-type">str</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">usize</span> {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">c</span> = CString::<span class="hljs-title function_ invoke__">new</span>(s).<span class="hljs-title function_ invoke__">expect</span>(<span class="hljs-string">&quot;no interior NUL bytes&quot;</span>);   <span class="hljs-comment">// add the &#x27;\0&#x27; C expects</span>
+    <span class="hljs-keyword">unsafe</span> { <span class="hljs-title function_ invoke__">strlen</span>(c.<span class="hljs-title function_ invoke__">as_ptr</span>()) }
+}</code></pre></div>
+<p>The pattern to copy: keep the <code>unsafe</code> part tiny and wrap it in a <strong>safe function</strong> whose checks guarantee it is used correctly. <code>#[no_mangle] pub extern &quot;C&quot; fn rust_square(...)</code> goes the other way and lets C call Rust. This <strong>FFI</strong> (foreign function interface) is how Rust code enters existing C projects such as the Linux kernel, one driver at a time. In the newer 2024 edition the declaration is written <code>unsafe extern &quot;C&quot;</code>, to make the danger visible.</p>
+<h2 id="14-where-rust-is-used">14. Where Rust is used<a class="h-anchor" href="#14-where-rust-is-used" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Area</th>
+<th>Examples</th>
+</tr></thead>
+<tbody><tr><td>Operating systems</td>
+<td>Rust drivers in Linux; Android system components; parts of Windows</td>
+</tr>
+<tr><td>Browsers and networking</td>
+<td>Firefox components; Cloudflare&#39;s proxy infrastructure; AWS Firecracker, the micro-VM behind Lambda</td>
+</tr>
+<tr><td>Developer tools</td>
+<td>ripgrep; Python&#39;s <strong>uv</strong> and <strong>ruff</strong> (fast package manager and linter); many JavaScript bundlers and linters</td>
+</tr>
+<tr><td>Data and AI</td>
+<td>Polars (DataFrames); Hugging Face&#39;s <code>tokenizers</code> library, used under Python; inference engines</td>
+</tr>
+<tr><td>Embedded and WebAssembly</td>
+<td>Microcontrollers with no operating system; code compiled to run fast inside browsers</td>
+</tr>
+</tbody></table></div>
+<p>For a Python developer the most useful trick is <strong>PyO3</strong>: write the slow inner loop in Rust and import it from Python like any module, which is how <code>tokenizers</code> and Polars work.</p>
+<h2 id="15-how-ai-is-changing-it">15. How AI is changing it<a class="h-anchor" href="#15-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>The compiler is a strict reviewer for AI-written code.</strong> Code an assistant writes in Rust either passes the borrow checker or fails with a precise message, and you can paste that message back to the assistant. A whole class of memory bugs that slip through in AI-written C cannot slip through here.</li>
+<li><strong>Translating old C.</strong> Moving C code to Rust is slow, careful work, and using AI to help translate is an active area of research and industry projects. The output still needs human review, especially around <code>unsafe</code> blocks.</li>
+<li><strong>AI infrastructure.</strong> Tokenizers, data loaders and model servers increasingly have Rust cores under Python front ends, so reading Rust is a real advantage for an ML engineer.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All code is in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/languages/G04-rust" class="ext code-link" rel="noopener"><code>code/languages/G04-rust/</code></a>. Its README lists every program and what was tested.</p>
+<ol>
+<li><code>concepts/</code>: one program per section, <code>cargo run --bin 01_variables</code> to <code>09_unsafe_ffi</code>.</li>
+<li><code>compiler-errors/</code>: five programs that fail on purpose. Compile each with <code>rustc</code> and read the error before looking at the lesson.</li>
+<li><strong>The project: <code>wordfreq/</code></strong>, a word-frequency counter using only the standard library.</li>
+</ol>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> wordfreq
+cargo run -- sample.txt --top 5 --min-len 4</code></pre></div>
+<div class="code-block"><pre><code class="hljs">37 words, 33 unique
+compile       2 ##
+memory        2 ##
+ownership     2 ##
+rust          2 ##
+become        1 #</code></pre></div>
+<p>It reads a file or standard input (<code>echo &quot;to be or not to be&quot; | cargo run -- -n 2</code>), takes <code>--top</code> and <code>--min-len</code>, prints a help text with <code>-h</code>, and exits with code 2 on bad options or a missing file instead of panicking. The design is worth copying:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>File</th>
+<th>Holds</th>
+</tr></thead>
+<tbody><tr><td><code>src/lib.rs</code></td>
+<td><code>Config</code>, an <code>ArgError</code> enum with <code>Display</code>, <code>parse_args</code> (generic over any iterator of <code>String</code>s, so tests can pass a <code>Vec</code>), <code>words</code>, <code>count_words</code> (a <code>HashMap</code>), <code>top_n</code> (sort by count, then alphabetically), <code>report</code>, and 8 unit tests</td>
+</tr>
+<tr><td><code>src/main.rs</code></td>
+<td>Reads input, calls the library, turns errors into an exit code with <code>std::process::ExitCode</code></td>
+</tr>
+<tr><td><code>tests/cli.rs</code></td>
+<td>4 integration tests that run the real binary: file input, standard input, a bad option, a missing file</td>
+</tr>
+</tbody></table></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">cargo <span class="hljs-built_in">test</span>     <span class="hljs-comment"># 12 tests, all pass</span>
+cargo clean    <span class="hljs-comment"># delete target/ when done</span></code></pre></div>
+<p>A real bug the tests caught: the first version found word characters with <code>char::is_alphanumeric</code>, and the Kannada test failed, because Kannada vowel signs are Unicode combining marks, not letters. The fix was to split on separators (whitespace and punctuation) instead. Always test with text in your own language.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Cargo</strong>, <strong>crate</strong>, <strong>rustup</strong>, <strong>clippy</strong></li>
+<li><strong>Immutable by default</strong>, <strong><code>mut</code></strong>, <strong>shadowing</strong>, <strong>expression</strong></li>
+<li><strong>Ownership</strong>, <strong>move</strong>, <strong><code>Copy</code></strong>, <strong><code>clone</code></strong>, <strong>drop</strong>, <strong>RAII</strong></li>
+<li><strong>Borrowing</strong>, <strong>shared reference <code>&amp;T</code></strong>, <strong>mutable reference <code>&amp;mut T</code></strong>, <strong>borrow checker</strong>, <strong>slice (<code>&amp;str</code>, <code>&amp;[T]</code>)</strong></li>
+<li><strong>Lifetime</strong>, <strong><code>&#39;a</code></strong>, <strong>dangling reference</strong></li>
+<li><strong>Enum with data</strong>, <strong>pattern matching</strong>, <strong>exhaustive <code>match</code></strong></li>
+<li><strong><code>Option</code></strong>, <strong><code>Result</code></strong>, <strong><code>?</code> operator</strong>, <strong>panic</strong></li>
+<li><strong>Trait</strong>, <strong>trait bound</strong>, <strong>generic</strong>, <strong>monomorphisation</strong>, <strong>trait object (<code>dyn</code>)</strong>, <strong>zero-cost abstraction</strong></li>
+<li><strong>Iterator</strong>, <strong>lazy evaluation</strong>, <strong>closure</strong></li>
+<li><strong>Data race</strong>, <strong><code>move</code> closure</strong>, <strong>channel</strong>, <strong><code>Arc</code></strong>, <strong><code>Mutex</code></strong></li>
+<li><strong><code>unsafe</code></strong>, <strong>raw pointer</strong>, <strong>FFI</strong>, <strong><code>extern &quot;C&quot;</code></strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>After <code>let s2 = s1;</code> with <code>s1</code> a <code>String</code>, why can you no longer use <code>s1</code>? Why is the same line fine when <code>s1</code> is an <code>i32</code>?</li>
+<li>State the borrowing rule in one sentence, and explain which C++ bug it prevents in the <code>list.push(4)</code> example.</li>
+<li>What does <code>?</code> do on a <code>Result</code>, and what must be true about the function it is used in?</li>
+<li>Why will Rust refuse to compile a program where eight threads add to a plain shared <code>u64</code> without a <code>Mutex</code>, when C compiles the same idea happily?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Add <code>--stopwords FILE</code></strong> to <code>wordfreq</code>: read one word per line into a <code>HashSet&lt;String&gt;</code> and skip those words when counting. Add a new <code>ArgError</code> variant for a missing value, and write the unit test first.</li>
+<li><strong>Parallel word count.</strong> Split the input lines into four chunks, count each in its own thread with <code>thread::scope</code>, then merge the four <code>HashMap</code>s. Check with <code>cargo test</code> that the result equals the single-threaded one.</li>
+<li><strong>Call Rust from C.</strong> Build a small library crate with <code>crate-type = [&quot;cdylib&quot;]</code> exporting <code>#[no_mangle] pub extern &quot;C&quot; fn add(a: i32, b: i32) -&gt; i32</code>, then write a C program from Lesson 5 that declares and calls it, and link the two with <code>gcc</code>.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><em>The Rust Programming Language</em> by Steve Klabnik and Carol Nichols (&quot;the book&quot;), free from the Rust project at <a href="https://doc.rust-lang.org/book/" class="ext" rel="noopener">https://doc.rust-lang.org/book/</a>: the complete official introduction.</li>
+<li><em>Programming Rust</em> by Jim Blandy, Jason Orendorff and Leonora Tindall: deeper treatment of ownership, traits, concurrency and <code>unsafe</code>, for systems programmers.</li>
+<li><em>Rust for Rustaceans</em> by Jon Gjengset: intermediate to advanced idioms, API design, and how the type system really works.</li>
+<li>&quot;RustBelt: Securing the Foundations of the Rust Programming Language&quot; by Ralf Jung and others (POPL 2018): the formal proof that Rust&#39;s safety rules hold, even around carefully written <code>unsafe</code> libraries.</li>
+<li><em>The Rustonomicon</em>, from the Rust project: the dark arts of <code>unsafe</code> Rust, memory layout and what &quot;undefined behaviour&quot; means in Rust.</li>
+</ul>
+<p><strong>Previous:</strong> <a href="../books/G3.html">Guide G3: JavaScript and TypeScript</a> · <strong>Next:</strong> <a href="../books/G5.html">Guide G5: Go from scratch</a></p>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="G4" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-G" href="../books/G3.html" rel="prev" data-book="G3"><small>← Previous on the Language guides wing</small><strong>G3: JavaScript and TypeScript</strong></a><a class="pn pn-next part-G" href="../books/G5.html" rel="next" data-book="G5"><small>Next → on the Language guides wing</small><strong>G5: Go from scratch</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

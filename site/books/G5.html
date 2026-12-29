@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G5: Go from scratch · Binary to LLMs</title>
+<meta name="description" content="Go from scratch. Why three famous engineers at Google designed a deliberately small language; The Go toolchain, packages and modules; Types, zero values, slices and maps (with memory pictures); Structs, methods and interfaces that need no implements; Errors as values, and defer; Goroutines and…">
+<meta property="og:title" content="G5: Go from scratch · Binary to LLMs">
+<meta property="og:description" content="Go from scratch. Why three famous engineers at Google designed a deliberately small language; The Go toolchain, packages and modules; Types, zero values, slices and maps (with memory pictures); Structs, methods and interfaces that need no implements; Errors as values, and defer; Goroutines and…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-G" data-book="G5" data-prev="books/G4.html" data-up="floors/2008.html" data-down="floors/2006.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-the-toolchain">2. The toolchain</a></li><li class="toc-2"><a href="#3-packages-and-modules">3. Packages and modules</a></li><li class="toc-2"><a href="#4-types-variables-and-zero-values">4. Types, variables and zero values</a></li><li class="toc-2"><a href="#5-control-flow-and-functions">5. Control flow and functions</a></li><li class="toc-2"><a href="#6-slices-and-maps">6. Slices and maps</a></li><li class="toc-2"><a href="#7-structs-and-methods">7. Structs and methods</a></li><li class="toc-2"><a href="#8-interfaces">8. Interfaces</a></li><li class="toc-2"><a href="#9-errors-as-values">9. Errors as values</a></li><li class="toc-2"><a href="#10-defer-panic-and-recover">10. defer, panic and recover</a></li><li class="toc-2"><a href="#11-goroutines-and-channels">11. Goroutines and channels</a></li><li class="toc-2"><a href="#12-select-waitgroup-mutex-and-context">12. select, WaitGroup, Mutex and context</a></li><li class="toc-2"><a href="#13-generics">13. Generics</a></li><li class="toc-2"><a href="#14-the-standard-library-and-nethttp">14. The standard library and net/http</a></li><li class="toc-2"><a href="#15-testing-with-go-test">15. Testing with go test</a></li><li class="toc-2"><a href="#16-where-go-is-used">16. Where Go is used</a></li><li class="toc-2"><a href="#17-how-ai-is-changing-it">17. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-G" data-book-page="G5">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/2007.html">Floor 2007</a></li><li><span aria-current="page">G5: Go from scratch</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-G">G</span> Language guides</p>
+  <h1><span class="book-head-id">G5</span> Go from scratch</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who wants the language behind Docker, Kubernetes and much of the cloud, and a simple way into concurrent servers · <strong>Before this:</strong> <a href="../books/M5.html">Lesson 5: C from scratch</a> (pointers and memory), <a href="../books/M10.html">Lesson 10: The internet and the web</a> (HTTP), <a href="../books/M12.html">Lesson 12: Choosing a language</a> · <strong>Time to read:</strong> about 65 minutes, plus an evening of building</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="G5" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/languages/G05-go-from-scratch.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Why three famous engineers at Google designed a deliberately small language</li><li>The Go toolchain, packages and modules</li><li>Types, zero values, slices and maps (with memory pictures)</li><li>Structs, methods and interfaces that need no <code>implements</code></li><li>Errors as values, and <code>defer</code></li><li><strong>Goroutines and channels</strong>, <code>select</code>, <code>sync.WaitGroup</code>, <code>Mutex</code> and <code>context</code></li><li>Generics (added in 2022)</li><li>Building web servers with the standard library&#39;s <code>net/http</code>, and testing with <code>go test</code></li><li>Build along: a concurrent URL-status checker and a JSON REST API, both with tests</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a><a class="chip part-M" href="../books/M10.html" data-book="M10" title="The internet and the web"><span class="chip-id">M10</span><span class="chip-title">The internet and the web</span></a><a class="chip part-M" href="../books/M12.html" data-book="M12" title="Choosing a language: why Python here, Java there"><span class="chip-id">M12</span><span class="chip-title">Choosing a language: why Python here, Java there</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/2007.html"><span class="chip-id">2007</span><span class="chip-title">Floor 2007</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/languages/G05-go"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/languages/G05-go</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>In <strong>2007</strong> at <strong>Google</strong>, three engineers started sketching a new language: <strong>Robert Griesemer</strong> (who had worked on the V8 JavaScript engine and Java&#39;s HotSpot VM), <strong>Rob Pike</strong> (Unix at Bell Labs, co-creator of UTF-8) and <strong>Ken Thompson</strong> (co-creator of Unix and of B, the language C grew from, Lesson 5). The often-told story is that they began while waiting for a large C++ program to compile.</p>
+<p>Their problems were Google&#39;s: huge C++ codebases that took ages to build, thousands of engineers reading each other&#39;s code, servers handling many network requests at once, and machines with many CPU cores that C++ and Java made hard to use safely. Their answer was a language that is:</p>
+<ul>
+<li><strong>Small</strong>: about 25 keywords, one loop (<code>for</code>), one obvious way to do most things</li>
+<li><strong>Fast to compile</strong>, to a single native binary with no dependencies</li>
+<li><strong>Garbage collected</strong>, so no <code>malloc</code>/<code>free</code> and no use-after-free</li>
+<li><strong>Concurrent by design</strong>, with goroutines and channels built in</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>2007</td>
+<td>Design starts at Google</td>
+</tr>
+<tr><td>2009</td>
+<td>Announced as open source (November); the gopher mascot is drawn by Renée French</td>
+</tr>
+<tr><td><strong>2012</strong></td>
+<td><strong>Go 1.0</strong> (March), with the <strong>Go 1 compatibility promise</strong>: code written for 1.0 keeps compiling on every 1.x release</td>
+</tr>
+<tr><td>2013</td>
+<td><strong>Docker</strong> is written in Go and makes containers mainstream</td>
+</tr>
+<tr><td>2014</td>
+<td><strong>Kubernetes</strong>, from Google, is written in Go; most of the cloud-native world follows</td>
+</tr>
+<tr><td>2015</td>
+<td>Go 1.5: the compiler and runtime are rewritten from C into Go, and the garbage collector gets much shorter pauses</td>
+</tr>
+<tr><td>2018</td>
+<td>Go 1.11 introduces <strong>modules</strong> (<code>go.mod</code>) for versioned dependencies</td>
+</tr>
+<tr><td><strong>2022</strong></td>
+<td><strong>Go 1.18 adds generics</strong>, the most requested feature for a decade</td>
+</tr>
+<tr><td>2024</td>
+<td>Go 1.22: each loop iteration gets a fresh variable (fixing a classic bug), <code>for i := range 10</code>, and method-and-path routing like <code>&quot;GET /todos/{id}&quot;</code> in <code>net/http</code></td>
+</tr>
+</tbody></table></div>
+<p>Go chose simplicity over cleverness on purpose. There is no inheritance, no exceptions, and (until 2022) no generics. The pay-off is that a Go codebase written by a thousand people still reads as if one person wrote it.</p>
+<h2 id="2-the-toolchain">2. The toolchain<a class="h-anchor" href="#2-the-toolchain" aria-label="Link to this section">#</a></h2>
+<p>Install Go from the official site and you get one command, <code>go</code>, that does everything:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Command</th>
+<th>What it does</th>
+</tr></thead>
+<tbody><tr><td><code>go mod init example.com/l05</code></td>
+<td>Start a module (creates <code>go.mod</code>)</td>
+</tr>
+<tr><td><code>go run ./01_basics</code></td>
+<td>Compile and run a program</td>
+</tr>
+<tr><td><code>go build ./...</code></td>
+<td>Build every package; programs become a single binary</td>
+</tr>
+<tr><td><code>go test ./...</code></td>
+<td>Run every test</td>
+</tr>
+<tr><td><code>go fmt ./...</code> (or <code>gofmt -w .</code>)</td>
+<td>Format all code in the one official style. No arguments about tabs ever again</td>
+</tr>
+<tr><td><code>go vet ./...</code></td>
+<td>Find likely bugs, such as wrong <code>Printf</code> arguments</td>
+</tr>
+<tr><td><code>go get pkg@version</code></td>
+<td>Add a dependency</td>
+</tr>
+</tbody></table></div>
+<p>Cross-compiling is one environment variable away: <code>GOOS=windows GOARCH=amd64 go build</code> makes a Windows <code>.exe</code> on your Linux laptop. Together with the single static binary, this is a big reason DevOps tools are written in Go: copy one file to a server and it runs.</p>
+<h2 id="3-packages-and-modules">3. Packages and modules<a class="h-anchor" href="#3-packages-and-modules" aria-label="Link to this section">#</a></h2>
+<p>Every Go file starts with <code>package name</code>. A folder is one <strong>package</strong>. The package <code>main</code> with a function <code>main</code> is a program; any other package is a library. A <strong>module</strong> is a tree of packages with a <code>go.mod</code> file at the root that names it and lists dependencies:</p>
+<div class="code-block"><pre><code class="hljs">G05-go/
+├── go.mod                 module example.com/l05 / go 1.22
+├── 01_basics/main.go      package main
+├── urlcheck/
+│   ├── checker.go         package urlcheck   (a library)
+│   ├── checker_test.go
+│   └── cmd/urlcheck/main.go   package main, imports &quot;example.com/l05/urlcheck&quot;
+└── todoapi/ ...</code></pre></div>
+<p><strong>Visibility is decided by the first letter.</strong> <code>Summary</code> (capital S) is exported and usable from other packages; <code>checkOne</code> (lower case) is private to its package. No <code>public</code> or <code>private</code> keywords.</p>
+<h2 id="4-types-variables-and-zero-values">4. Types, variables and zero values<a class="h-anchor" href="#4-types-variables-and-zero-values" aria-label="Link to this section">#</a></h2>
+<p>From <code>01_basics/main.go</code>:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">var</span> age <span class="hljs-type">int</span> = <span class="hljs-number">21</span>          <span class="hljs-comment">// full form</span>
+<span class="hljs-keyword">var</span> city = <span class="hljs-string">&quot;Bangalore&quot;</span>    <span class="hljs-comment">// type inferred</span>
+cgpa := <span class="hljs-number">7.6</span>               <span class="hljs-comment">// short form, only inside functions</span>
+<span class="hljs-keyword">var</span> count <span class="hljs-type">int</span>             <span class="hljs-comment">// zero value: 0</span>
+<span class="hljs-keyword">var</span> name <span class="hljs-type">string</span>           <span class="hljs-comment">// zero value: &quot;&quot;</span></code></pre></div>
+<p>Every variable starts at its <strong>zero value</strong> if you do not set it: <code>0</code>, <code>&quot;&quot;</code>, <code>false</code>, or <code>nil</code> for pointers, slices, maps, channels and interfaces. There is no uninitialised memory, unlike C.</p>
+<p>Go is statically typed and <strong>never converts types silently</strong>. <code>float64(marks) / 100</code> is required; <code>marks / 100.0</code> with an <code>int</code> is a compile error. Basic types are <code>int</code>, <code>int8</code> to <code>int64</code>, <code>uint8</code> (also called <code>byte</code>), <code>float64</code>, <code>bool</code>, <code>string</code> and <code>rune</code> (a Unicode code point, an alias for <code>int32</code>). Strings are UTF-8 bytes:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">word := <span class="hljs-string">&quot;ನಮಸ್ಕಾರ&quot;</span>
+fmt.Println(<span class="hljs-built_in">len</span>(word), <span class="hljs-string">&quot;bytes,&quot;</span>, <span class="hljs-built_in">len</span>([]<span class="hljs-type">rune</span>(word)), <span class="hljs-string">&quot;runes&quot;</span>)   <span class="hljs-comment">// 21 bytes, 7 runes</span></code></pre></div>
+<p>Unused variables and unused imports are <strong>compile errors</strong>, which keeps code tidy. Use <code>_</code> to ignore a value on purpose.</p>
+<p><strong>Constants</strong> can use <code>iota</code>, which counts 0, 1, 2 inside a <code>const</code> block, a neat way to make enums:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">type</span> Weekday <span class="hljs-type">int</span>
+<span class="hljs-keyword">const</span> (
+    Sunday Weekday = <span class="hljs-literal">iota</span>   <span class="hljs-comment">// 0</span>
+    Monday                  <span class="hljs-comment">// 1</span>
+    Tuesday                 <span class="hljs-comment">// 2</span>
+)</code></pre></div>
+<h2 id="5-control-flow-and-functions">5. Control flow and functions<a class="h-anchor" href="#5-control-flow-and-functions" aria-label="Link to this section">#</a></h2>
+<p><code>for</code> is the only loop, in three shapes: <code>for i := 0; i &lt; 3; i++</code>, <code>for n &lt; 100</code> (a while loop), and <code>for i, v := range items</code>. <code>if</code> and <code>switch</code> can start with a short statement, and <code>switch</code> cases do not fall through:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">if</span> g := grade(<span class="hljs-number">91</span>); g == <span class="hljs-string">&quot;O&quot;</span> { fmt.Println(<span class="hljs-string">&quot;outstanding&quot;</span>) }
+
+<span class="hljs-keyword">switch</span> day {
+<span class="hljs-keyword">case</span> Sunday:
+    fmt.Println(<span class="hljs-string">&quot;rest&quot;</span>)
+<span class="hljs-keyword">case</span> Monday, Tuesday:
+    fmt.Println(<span class="hljs-string">&quot;work day&quot;</span>, day)
+}</code></pre></div>
+<p>Functions can return <strong>several values</strong>, which Go uses everywhere, most of all for errors:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">divmod</span><span class="hljs-params">(a, b <span class="hljs-type">int</span>)</span></span> (<span class="hljs-type">int</span>, <span class="hljs-type">int</span>) { <span class="hljs-keyword">return</span> a / b, a % b }
+q, r := divmod(<span class="hljs-number">17</span>, <span class="hljs-number">5</span>)        <span class="hljs-comment">// 3, 2</span></code></pre></div>
+<p>Functions are values, and closures capture variables just as in JavaScript (<code>makeCounter</code> in <code>01_basics</code> is the same example as Language 3).</p>
+<h2 id="6-slices-and-maps">6. Slices and maps<a class="h-anchor" href="#6-slices-and-maps" aria-label="Link to this section">#</a></h2>
+<p>An <strong>array</strong> has a fixed length that is part of its type: <code>[4]int</code>. You rarely use arrays directly. You use <strong>slices</strong>, which are small views onto arrays. A slice is three words on the stack, a header much like a Rust <code>String</code>:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">arr := [<span class="hljs-number">4</span>]<span class="hljs-type">int</span>{<span class="hljs-number">88</span>, <span class="hljs-number">74</span>, <span class="hljs-number">95</span>, <span class="hljs-number">58</span>}
+s := arr[<span class="hljs-number">1</span>:<span class="hljs-number">3</span>]                 <span class="hljs-comment">// [74 95], len 2, cap 3</span>
+s[<span class="hljs-number">0</span>] = <span class="hljs-number">100</span>                    <span class="hljs-comment">// changes arr too!</span></code></pre></div>
+<div class="code-block"><pre><code class="hljs">slice s:  ptr ----------+     len 2   cap 3
+                        v
+array arr:  [ 88 | 100 | 95 | 58 ]
+                 &#39;--len--&#39;
+                 &#39;----cap----&#39;</code></pre></div>
+<p><code>append</code> adds to a slice. If the underlying array is full, it allocates a bigger one (roughly double) and copies, which is why you must always write <code>s = append(s, x)</code>. From <code>02_slices_maps</code>:</p>
+<div class="code-block"><pre><code class="hljs">len=4 cap=4
+len=5 cap=8      &lt;- array was full: new array, twice the size
+len=10 cap=16</code></pre></div>
+<p>This is the same growth trick as the C grade book&#39;s <code>realloc</code> in Lesson 5, done for you. Because two slices can share one array, use <code>slices.Clone</code> when you need an independent copy.</p>
+<p><strong>Maps</strong> are hash tables. Reading a missing key gives the zero value, and the <strong>comma ok</strong> idiom tells you whether it was there:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">ages := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-type">int</span>{<span class="hljs-string">&quot;Asha&quot;</span>: <span class="hljs-number">21</span>, <span class="hljs-string">&quot;Ravi&quot;</span>: <span class="hljs-number">22</span>}
+<span class="hljs-built_in">delete</span>(ages, <span class="hljs-string">&quot;Ravi&quot;</span>)
+v, found := ages[<span class="hljs-string">&quot;Ravi&quot;</span>]       <span class="hljs-comment">// 0 false</span>
+freq := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-type">int</span>{}
+<span class="hljs-keyword">for</span> _, w := <span class="hljs-keyword">range</span> strings.Fields(text) { freq[w]++ }   <span class="hljs-comment">// missing keys start at 0</span></code></pre></div>
+<p>Map iteration order is <strong>random on purpose</strong>, so programs cannot accidentally depend on it. Sort the keys when you need stable output.</p>
+<h2 id="7-structs-and-methods">7. Structs and methods<a class="h-anchor" href="#7-structs-and-methods" aria-label="Link to this section">#</a></h2>
+<p>Go has no classes. You define a <strong>struct</strong> and attach <strong>methods</strong> to it with a <strong>receiver</strong> (<code>03_structs_interfaces</code>):</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">type</span> Student <span class="hljs-keyword">struct</span> {
+    Name  <span class="hljs-type">string</span>
+    Marks <span class="hljs-type">int</span>
+}
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(s Student)</span></span> Passed() <span class="hljs-type">bool</span>       { <span class="hljs-keyword">return</span> s.Marks &gt;= <span class="hljs-number">40</span> }          <span class="hljs-comment">// value receiver: a copy</span>
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(s *Student)</span></span> AddBonus(b <span class="hljs-type">int</span>)    { s.Marks = min(s.Marks+b, <span class="hljs-number">100</span>) } <span class="hljs-comment">// pointer receiver: can change it</span>
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(s Student)</span></span> String() <span class="hljs-type">string</span>     { <span class="hljs-keyword">return</span> fmt.Sprintf(<span class="hljs-string">&quot;%s(%d)&quot;</span>, s.Name, s.Marks) }</code></pre></div>
+<p>Go has pointers like C (<code>&amp;x</code> takes an address, <code>*p</code> follows it) but <strong>no pointer arithmetic</strong>, and the garbage collector frees memory when nothing points to it, so pointers are safe. Use a pointer receiver when the method changes the struct or the struct is large. Go takes the address for you: <code>s.AddBonus(5)</code> works on a plain variable.</p>
+<p>Instead of inheritance, Go has <strong>embedding</strong>: put a type inside a struct without a field name and its fields and methods are <strong>promoted</strong>:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">type</span> Manager <span class="hljs-keyword">struct</span> {
+    Employee            <span class="hljs-comment">// embedded</span>
+    Reports []<span class="hljs-type">string</span>
+}
+m.Badge()   <span class="hljs-comment">// Employee&#x27;s method, called on a Manager</span></code></pre></div>
+<h2 id="8-interfaces">8. Interfaces<a class="h-anchor" href="#8-interfaces" aria-label="Link to this section">#</a></h2>
+<p>An <strong>interface</strong> is a list of method signatures. Any type that has those methods <strong>satisfies the interface automatically</strong>. There is no <code>implements</code> keyword:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">type</span> Shape <span class="hljs-keyword">interface</span> {
+    Area() <span class="hljs-type">float64</span>
+    Perimeter() <span class="hljs-type">float64</span>
+}
+<span class="hljs-keyword">type</span> Circle <span class="hljs-keyword">struct</span>{ R <span class="hljs-type">float64</span> }
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(c Circle)</span></span> Area() <span class="hljs-type">float64</span>      { <span class="hljs-keyword">return</span> math.Pi * c.R * c.R }
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(c Circle)</span></span> Perimeter() <span class="hljs-type">float64</span> { <span class="hljs-keyword">return</span> <span class="hljs-number">2</span> * math.Pi * c.R }
+
+shapes := []Shape{Circle{R: <span class="hljs-number">1</span>}, Rect{W: <span class="hljs-number">3</span>, H: <span class="hljs-number">4</span>}}   <span class="hljs-comment">// both satisfy Shape</span></code></pre></div>
+<p>This is called <strong>structural typing</strong>, and it means a library can define a small interface that your types already satisfy without knowing about each other. The standard library is built on tiny interfaces: <code>fmt.Stringer</code> (one method, <code>String()</code>, which is why our <code>Student</code> prints as <code>Kiran(36)</code>), <code>io.Reader</code> (one method, <code>Read</code>) and <code>io.Writer</code>. Files, network connections, HTTP bodies and compressed streams are all <code>io.Reader</code>s, so one function can read from any of them. The Go proverb: &quot;the bigger the interface, the weaker the abstraction&quot;.</p>
+<p>A <strong>type switch</strong> looks at the concrete type behind an interface value: <code>switch v := s.(type) { case Circle: ... }</code>. The empty interface <code>any</code> accepts any value.</p>
+<h2 id="9-errors-as-values">9. Errors as values<a class="h-anchor" href="#9-errors-as-values" aria-label="Link to this section">#</a></h2>
+<p>Go has no exceptions. A function that can fail returns an <code>error</code> as its last result, and the caller checks it right there:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">n, err := strconv.Atoi(line)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">nil</span>, fmt.Errorf(<span class="hljs-string">&quot;line %d: %w&quot;</span>, i+<span class="hljs-number">1</span>, err)   <span class="hljs-comment">// add context, wrap the cause</span>
+}</code></pre></div>
+<p><code>if err != nil</code> appears a lot in Go code, and people joke about it, but every failure point is visible and handled where it happens. <code>error</code> is just an interface with one method, <code>Error() string</code>, so you can make your own error types. From <code>04_errors_defer</code>:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">var</span> ErrEmpty = errors.New(<span class="hljs-string">&quot;no marks found&quot;</span>)       <span class="hljs-comment">// a sentinel error to compare against</span>
+<span class="hljs-keyword">type</span> RangeError <span class="hljs-keyword">struct</span>{ Line, Value <span class="hljs-type">int</span> }          <span class="hljs-comment">// a custom error type with details</span>
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(e *RangeError)</span></span> Error() <span class="hljs-type">string</span> { <span class="hljs-keyword">return</span> fmt.Sprintf(<span class="hljs-string">&quot;line %d: %d is not between 0 and 100&quot;</span>, e.Line, e.Value) }</code></pre></div>
+<p>Wrapping with <code>%w</code> keeps a chain of errors. <code>errors.Is</code> searches the chain for a specific value and <code>errors.As</code> for a specific type:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">var</span> rangeErr *RangeError
+<span class="hljs-keyword">switch</span> {
+<span class="hljs-keyword">case</span> errors.Is(err, ErrEmpty):          fmt.Println(<span class="hljs-string">&quot;empty file&quot;</span>)
+<span class="hljs-keyword">case</span> errors.As(err, &amp;rangeErr):         fmt.Println(<span class="hljs-string">&quot;bad value&quot;</span>, rangeErr.Value, <span class="hljs-string">&quot;on line&quot;</span>, rangeErr.Line)
+<span class="hljs-keyword">case</span> errors.Is(err, os.ErrNotExist):    fmt.Println(<span class="hljs-string">&quot;does not exist&quot;</span>)
+}</code></pre></div>
+<div class="code-block"><pre><code class="hljs">good.txt    average 78.75
+word.txt    error: average of word.txt: line 2: strconv.Atoi: parsing &quot;seventy&quot;: invalid syntax
+big.txt     bad value 150 on line 2
+empty.txt   empty file: average of empty.txt: no marks found
+missing.txt does not exist</code></pre></div>
+<p>Compare this with Rust&#39;s <code>Result</code> and <code>?</code> (Guide G4): the same idea, &quot;errors are ordinary values&quot;, with Go choosing plain <code>if</code> statements over special syntax.</p>
+<h2 id="10-defer-panic-and-recover">10. <code>defer</code>, <code>panic</code> and <code>recover</code><a class="h-anchor" href="#10-defer-panic-and-recover" aria-label="Link to this section">#</a></h2>
+<p><code>defer</code> schedules a call to run when the surrounding function returns, however it returns. It keeps cleanup next to setup:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">f, err := os.Open(path)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> { <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>, err }
+<span class="hljs-keyword">defer</span> f.Close()          <span class="hljs-comment">// runs at the end, on every return path</span></code></pre></div>
+<p>Several defers run <strong>last in, first out</strong>: the program printed <code>deferred 3</code>, <code>deferred 2</code>, <code>deferred 1</code>. <code>panic</code> is for real bugs (an index out of range, dividing by zero) and stops the program unless a deferred function calls <code>recover</code>. Servers use this so one bad request cannot crash the whole process; <code>net/http</code> does it for every handler. Normal failures use <code>error</code>, never <code>panic</code>.</p>
+<h2 id="11-goroutines-and-channels">11. Goroutines and channels<a class="h-anchor" href="#11-goroutines-and-channels" aria-label="Link to this section">#</a></h2>
+<p>A <strong>goroutine</strong> is a function running concurrently with the rest of the program. Start one by putting <code>go</code> in front of a call. Goroutines are not operating-system threads: each starts with a stack of a few kilobytes that grows as needed, and the Go <strong>scheduler</strong> runs many thousands of them on a handful of OS threads, one per CPU core.</p>
+<div class="code-block"><pre><code class="hljs">goroutines:  G G G G G G G G G G G G ... (thousands, cheap)
+               \ | /     \ | /     \ |
+Go scheduler   [ M ]     [ M ]     [ M ]     M = OS thread
+                 |         |         |
+CPU cores      core 0    core 1    core 2</code></pre></div>
+<p>When a goroutine waits for the network or a channel, the scheduler parks it and runs another, so blocking code is cheap. This is why Go servers can simply run each request in its own goroutine.</p>
+<p>Goroutines talk through <strong>channels</strong>, typed pipes. The Go proverb, from Tony Hoare&#39;s 1978 idea of Communicating Sequential Processes: <strong>&quot;Do not communicate by sharing memory; instead, share memory by communicating.&quot;</strong></p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">done := <span class="hljs-built_in">make</span>(<span class="hljs-keyword">chan</span> <span class="hljs-type">string</span>)        <span class="hljs-comment">// an unbuffered channel of strings</span>
+<span class="hljs-keyword">go</span> <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> {
+    time.Sleep(<span class="hljs-number">20</span> * time.Millisecond)
+    done &lt;- <span class="hljs-string">&quot;background work finished&quot;</span>   <span class="hljs-comment">// send: waits until someone receives</span>
+}()
+fmt.Println(&lt;-done)              <span class="hljs-comment">// receive: waits until someone sends</span></code></pre></div>
+<p>An <strong>unbuffered</strong> channel is a hand-off: sender and receiver meet. A <strong>buffered</strong> channel, <code>make(chan int, 4)</code>, holds up to 4 values before a send waits. The sender calls <code>close(ch)</code> to say &quot;no more values&quot;, and <code>for v := range ch</code> stops at the close. Chaining goroutines with channels gives a <strong>pipeline</strong>:</p>
+<div class="code-block"><pre><code class="hljs">gen(5) --1,2,3,4,5--&gt; square --1,4,9,16,25--&gt; main prints</code></pre></div>
+<h2 id="12-select-waitgroup-mutex-and-context">12. <code>select</code>, <code>WaitGroup</code>, <code>Mutex</code> and <code>context</code><a class="h-anchor" href="#12-select-waitgroup-mutex-and-context" aria-label="Link to this section">#</a></h2>
+<p><strong><code>select</code></strong> waits on several channel operations and runs whichever is ready first. With <code>time.After</code> it gives a timeout:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">select</span> {
+<span class="hljs-keyword">case</span> msg := &lt;-slow:
+    fmt.Println(msg)
+<span class="hljs-keyword">case</span> &lt;-time.After(<span class="hljs-number">50</span> * time.Millisecond):
+    fmt.Println(<span class="hljs-string">&quot;timed out waiting for the slow reply&quot;</span>)
+}</code></pre></div>
+<p><strong><code>sync.WaitGroup</code></strong> waits for a group of goroutines: <code>Add(1)</code> before starting each, <code>defer wg.Done()</code> inside it, <code>wg.Wait()</code> to block until all are done. The <strong>worker pool</strong> in <code>05_concurrency</code> combines them: four workers read ranges from a <code>jobs</code> channel, count primes, and send counts to a <code>results</code> channel (<code>primes below 200000 = 17984</code>, the same answer as the Rust version).</p>
+<p><strong><code>sync.Mutex</code></strong> protects shared data when channels would be awkward: <code>mu.Lock()</code>, change the data, <code>mu.Unlock()</code>. Go does not stop data races at compile time the way Rust does. Instead it ships a <strong>race detector</strong>: run <code>go test -race</code> or <code>go run -race</code> and it reports any two goroutines touching the same memory without synchronisation. Use it on every concurrent program.</p>
+<p><strong><code>context.Context</code></strong> carries a deadline or a cancel signal across goroutines and function calls. Every incoming HTTP request has one, and passing it down to database calls means work stops when the user goes away:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">ctx, cancel := context.WithTimeout(context.Background(), <span class="hljs-number">60</span>*time.Millisecond)
+<span class="hljs-keyword">defer</span> cancel()
+<span class="hljs-comment">// ... a loop selects on &lt;-ctx.Done() and stops: &quot;context deadline exceeded after 2 ticks&quot;</span></code></pre></div>
+<h2 id="13-generics">13. Generics<a class="h-anchor" href="#13-generics" aria-label="Link to this section">#</a></h2>
+<p>Since Go 1.18 functions and types can take <strong>type parameters</strong> in square brackets. A <strong>constraint</strong> says what the type must support (<code>06_generics</code>):</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Map</span>[<span class="hljs-title">T</span>, <span class="hljs-title">U</span> <span class="hljs-title">any</span>]<span class="hljs-params">(items []T, f <span class="hljs-keyword">func</span>(T)</span></span> U) []U { ... }
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Max</span>[<span class="hljs-title">T</span> <span class="hljs-title">cmp</span>.<span class="hljs-title">Ordered</span>]<span class="hljs-params">(items ...T)</span></span> T { ... }        <span class="hljs-comment">// any type that supports &lt; and &gt;</span>
+<span class="hljs-keyword">type</span> Number <span class="hljs-keyword">interface</span> { ~<span class="hljs-type">int</span> | ~<span class="hljs-type">int64</span> | ~<span class="hljs-type">float64</span> }  <span class="hljs-comment">// a type set as a constraint</span>
+<span class="hljs-keyword">type</span> Stack[T any] <span class="hljs-keyword">struct</span>{ items []T }
+
+Map([]<span class="hljs-type">string</span>{<span class="hljs-string">&quot;asha&quot;</span>, <span class="hljs-string">&quot;ravi&quot;</span>}, strings.ToUpper)       <span class="hljs-comment">// [ASHA RAVI]</span>
+Max(<span class="hljs-string">&quot;go&quot;</span>, <span class="hljs-string">&quot;rust&quot;</span>, <span class="hljs-string">&quot;c&quot;</span>)                               <span class="hljs-comment">// rust</span></code></pre></div>
+<p>Go culture uses generics sparingly, mostly for containers and helpers like the standard <code>slices</code> and <code>maps</code> packages. Plain code and small interfaces still come first.</p>
+<h2 id="14-the-standard-library-and-nethttp">14. The standard library and <code>net/http</code><a class="h-anchor" href="#14-the-standard-library-and-nethttp" aria-label="Link to this section">#</a></h2>
+<p>Go&#39;s standard library is big and production-quality: HTTP client and server, JSON, crypto and TLS, templates, SQL interfaces, compression and testing. Many real services use nothing else. A JSON endpoint from <code>todoapi/handlers.go</code>:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">mux := http.NewServeMux()
+mux.HandleFunc(<span class="hljs-string">&quot;GET /todos/{id}&quot;</span>, <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(w http.ResponseWriter, r *http.Request)</span></span> {
+    id, err := strconv.Atoi(r.PathValue(<span class="hljs-string">&quot;id&quot;</span>))
+    <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> || id &lt; <span class="hljs-number">1</span> {
+        writeError(w, http.StatusBadRequest, <span class="hljs-string">&quot;id must be a positive integer&quot;</span>)
+        <span class="hljs-keyword">return</span>
+    }
+    t, err := store.Get(id)
+    <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+        writeError(w, http.StatusNotFound, err.Error())
+        <span class="hljs-keyword">return</span>
+    }
+    writeJSON(w, http.StatusOK, t)
+})</code></pre></div>
+<p><strong>Struct tags</strong> control the JSON field names: <code>CreatedAt time.Time `json:&quot;created_at&quot;` </code>. <code>json.NewDecoder(r.Body).Decode(&amp;body)</code> fills a struct from the request; <code>DisallowUnknownFields</code> rejects unexpected fields and <code>http.MaxBytesReader</code> refuses huge bodies. The server runs <strong>each request in its own goroutine</strong>, so the in-memory <code>Store</code> guards its map with a <code>sync.Mutex</code>. <strong>Middleware</strong> is just a function that takes an <code>http.Handler</code> and returns one that does a bit more, like <code>logRequests</code>, which records every method, path and status.</p>
+<h2 id="15-testing-with-go-test">15. Testing with <code>go test</code><a class="h-anchor" href="#15-testing-with-go-test" aria-label="Link to this section">#</a></h2>
+<p>Tests live in files ending in <code>_test.go</code>, in functions named <code>TestXxx(t *testing.T)</code>. No framework is needed. The Go habit is the <strong>table-driven test</strong>: a list of cases and one loop, each case run as a named <strong>subtest</strong>:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">cases := []<span class="hljs-keyword">struct</span> {
+    name, method, path, body <span class="hljs-type">string</span>
+    want                     <span class="hljs-type">int</span>
+}{
+    {<span class="hljs-string">&quot;broken JSON&quot;</span>, <span class="hljs-string">&quot;POST&quot;</span>, <span class="hljs-string">&quot;/todos&quot;</span>, <span class="hljs-string">`{&quot;title&quot;:`</span>, <span class="hljs-number">400</span>},
+    {<span class="hljs-string">&quot;empty title&quot;</span>, <span class="hljs-string">&quot;POST&quot;</span>, <span class="hljs-string">&quot;/todos&quot;</span>, <span class="hljs-string">`{&quot;title&quot;:&quot;   &quot;}`</span>, <span class="hljs-number">422</span>},
+    {<span class="hljs-string">&quot;missing todo&quot;</span>, <span class="hljs-string">&quot;GET&quot;</span>, <span class="hljs-string">&quot;/todos/42&quot;</span>, <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-number">404</span>},
+    {<span class="hljs-string">&quot;wrong method&quot;</span>, <span class="hljs-string">&quot;PUT&quot;</span>, <span class="hljs-string">&quot;/todos&quot;</span>, <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-number">405</span>},
+}
+<span class="hljs-keyword">for</span> _, c := <span class="hljs-keyword">range</span> cases {
+    t.Run(c.name, <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(t *testing.T)</span></span> {
+        code, body := do(t, c.method, srv.URL+c.path, c.body)
+        <span class="hljs-keyword">if</span> code != c.want { t.Errorf(<span class="hljs-string">&quot;got %d, want %d (body %s)&quot;</span>, code, c.want, body) }
+    })
+}</code></pre></div>
+<p><code>net/http/httptest</code> starts a real server on 127.0.0.1 on a free port for each test, with <code>t.Cleanup(srv.Close)</code> to shut it down. <code>go test -race -v ./...</code> runs everything with the race detector on.</p>
+<h2 id="16-where-go-is-used">16. Where Go is used<a class="h-anchor" href="#16-where-go-is-used" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Area</th>
+<th>Examples</th>
+</tr></thead>
+<tbody><tr><td>Containers and orchestration</td>
+<td>Docker, Kubernetes, containerd, Helm</td>
+</tr>
+<tr><td>Infrastructure as code and DevOps</td>
+<td>Terraform, Prometheus (monitoring), Grafana&#39;s back end, etcd (Kubernetes&#39; database), the GitHub <code>gh</code> CLI</td>
+</tr>
+<tr><td>Back ends and networking</td>
+<td>API servers and microservices at many companies, the Caddy web server, proxies and gateways</td>
+</tr>
+<tr><td>Databases</td>
+<td>CockroachDB, InfluxDB, and many tools around PostgreSQL</td>
+</tr>
+<tr><td>Developer tools</td>
+<td>Hugo (static sites), esbuild (JavaScript bundler)</td>
+</tr>
+</tbody></table></div>
+<p>If you go into DevOps and cloud work (Track 9), you will read Go every week even if you never write it, because the tools you run are written in it.</p>
+<h2 id="17-how-ai-is-changing-it">17. How AI is changing it<a class="h-anchor" href="#17-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Go suits AI-assisted coding.</strong> One formatting style, one obvious way to do things and a small language mean generated Go code looks like human Go code and is easy to review. <code>go vet</code>, <code>go test -race</code> and the compiler&#39;s strictness about unused code catch many mistakes quickly.</li>
+<li><strong>AI infrastructure runs on Go tools.</strong> The Kubernetes clusters that train and serve models, and the monitoring around them, are Go programs. Tools for running models locally, such as Ollama, are written largely in Go (Lesson 23).</li>
+<li><strong>Rewrites for speed.</strong> In 2025 Microsoft announced it is porting the TypeScript compiler from TypeScript to Go, choosing Go because its structure is close to the existing code and it compiles to fast native binaries. You met TypeScript in Language 3.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All code is in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/languages/G05-go" class="ext code-link" rel="noopener"><code>code/languages/G05-go/</code></a>. Run everything from that folder, where <code>go.mod</code> is. Work through <code>go run ./01_basics</code> to <code>go run ./06_generics</code>, then build the two projects.</p>
+<p><strong>Project 1: <code>urlcheck/</code>, a concurrent URL-status checker.</strong> The <code>urlcheck</code> package checks a list of URLs at the same time, with a limit on how many requests run at once and a per-request timeout. The limit uses a <strong>semaphore built from a buffered channel</strong>, a classic Go trick:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">sem := <span class="hljs-built_in">make</span>(<span class="hljs-keyword">chan</span> <span class="hljs-keyword">struct</span>{}, c.Concurrency)
+<span class="hljs-keyword">for</span> i, u := <span class="hljs-keyword">range</span> urls {
+    wg.Add(<span class="hljs-number">1</span>)
+    <span class="hljs-keyword">go</span> <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> {
+        <span class="hljs-keyword">defer</span> wg.Done()
+        sem &lt;- <span class="hljs-keyword">struct</span>{}{}             <span class="hljs-comment">// take a slot; blocks when all are busy</span>
+        <span class="hljs-keyword">defer</span> <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> { &lt;-sem }()      <span class="hljs-comment">// give it back</span>
+        results[i] = c.checkOne(ctx, u)   <span class="hljs-comment">// each goroutine writes its own index, so no lock</span>
+    }()
+}
+wg.Wait()</code></pre></div>
+<p>The demo program <strong>starts its own local server</strong> on 127.0.0.1 and checks only paths on that server, so it never touches anyone else&#39;s site:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">go run ./urlcheck/cmd/urlcheck</code></pre></div>
+<div class="code-block"><pre><code class="hljs">checked 7 URLs on http://127.0.0.1:42831 in 300ms
+
+OK   /                200  1ms
+FAIL /admin           403  0s
+OK   /api/users       200  81ms
+FAIL /crash           500  0s
+FAIL /does-not-exist  404  1ms
+FAIL /hang            error (timeout after 300ms)
+OK   /health          200  0s
+
+3 ok, 4 failed</code></pre></div>
+<p>Seven checks, one of them hanging, finished in 300 ms total because they ran concurrently. The tests in <code>checker_test.go</code> check the status codes and the timeout, and one test counts how many requests the server sees at the same moment to prove the limit of 3 is respected.</p>
+<p><strong>Project 2: <code>todoapi/</code>, a JSON REST API.</strong> Create, list, read, update and delete to-do items:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Method and path</th>
+<th>Does</th>
+<th>Success</th>
+</tr></thead>
+<tbody><tr><td><code>GET /health</code></td>
+<td>Health check</td>
+<td>200</td>
+</tr>
+<tr><td><code>GET /todos</code></td>
+<td>List all, sorted by id</td>
+<td>200</td>
+</tr>
+<tr><td><code>POST /todos</code> with <code>{&quot;title&quot;: &quot;...&quot;}</code></td>
+<td>Create (title trimmed, 1 to 200 characters)</td>
+<td>201</td>
+</tr>
+<tr><td><code>GET /todos/{id}</code></td>
+<td>Read one</td>
+<td>200, or 404</td>
+</tr>
+<tr><td><code>PATCH /todos/{id}</code> with <code>{&quot;done&quot;: true}</code> and/or <code>{&quot;title&quot;: &quot;...&quot;}</code></td>
+<td>Update only the fields sent</td>
+<td>200, or 404</td>
+</tr>
+<tr><td><code>DELETE /todos/{id}</code></td>
+<td>Delete</td>
+<td>204, or 404</td>
+</tr>
+</tbody></table></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">go run ./todoapi/cmd/todoapi                                   <span class="hljs-comment"># terminal 1</span>
+curl -s -X POST localhost:8080/todos -d <span class="hljs-string">&#x27;{&quot;title&quot;:&quot;learn Go&quot;}&#x27;</span>  <span class="hljs-comment"># terminal 2</span>
+curl -s -X PATCH localhost:8080/todos/1 -d <span class="hljs-string">&#x27;{&quot;done&quot;:true}&#x27;</span>
+curl -s localhost:8080/todos</code></pre></div>
+<p><code>PATCH</code> decodes into a struct of <strong>pointers</strong> (<code>Title *string</code>, <code>Done *bool</code>) so it can tell &quot;field not sent&quot; (<code>nil</code>) from &quot;field set to false&quot;. The store takes a swappable clock function so tests get a predictable <code>created_at</code>. Three test functions cover the full create-read-update-delete flow, ten bad requests in a table, and 50 concurrent creates that must produce 50 unique ids.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">go vet ./...
+go <span class="hljs-built_in">test</span> -race -v ./...     <span class="hljs-comment"># all tests pass, no races</span></code></pre></div>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Goroutine</strong>, <strong>scheduler</strong>, <strong>channel</strong> (unbuffered, buffered, closed), <strong>pipeline</strong></li>
+<li><strong><code>select</code></strong>, <strong><code>sync.WaitGroup</code></strong>, <strong><code>sync.Mutex</code></strong>, <strong>race detector</strong>, <strong><code>context</code></strong></li>
+<li><strong>Package</strong>, <strong>module (<code>go.mod</code>)</strong>, <strong>exported (capital letter)</strong></li>
+<li><strong>Zero value</strong>, <strong><code>:=</code></strong>, <strong><code>iota</code></strong>, <strong>rune</strong></li>
+<li><strong>Slice</strong> (pointer, length, capacity), <strong><code>append</code></strong>, <strong>map</strong>, <strong>comma ok</strong></li>
+<li><strong>Struct</strong>, <strong>method</strong>, <strong>value vs pointer receiver</strong>, <strong>embedding</strong></li>
+<li><strong>Interface</strong>, <strong>structural typing</strong>, <strong><code>fmt.Stringer</code></strong>, <strong><code>io.Reader</code></strong>, <strong>type switch</strong>, <strong><code>any</code></strong></li>
+<li><strong>Error value</strong>, <strong>wrapping (<code>%w</code>)</strong>, <strong><code>errors.Is</code> / <code>errors.As</code></strong>, <strong>sentinel error</strong></li>
+<li><strong><code>defer</code></strong>, <strong><code>panic</code></strong>, <strong><code>recover</code></strong></li>
+<li><strong>Type parameter</strong>, <strong>constraint</strong>, <strong><code>cmp.Ordered</code></strong></li>
+<li><strong><code>net/http</code></strong>, <strong><code>ServeMux</code></strong>, <strong>handler</strong>, <strong>middleware</strong>, <strong>struct tag</strong>, <strong><code>httptest</code></strong>, <strong>table-driven test</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>After <code>s := arr[1:3]; s[0] = 100</code>, why does <code>arr</code> change? When does <code>append(s, x)</code> stop sharing memory with <code>arr</code>?</li>
+<li><code>Circle</code> never mentions <code>Shape</code>. How does Go know that a <code>Circle</code> can go in a <code>[]Shape</code>?</li>
+<li>What do <code>errors.Is</code> and <code>errors.As</code> each look for, and why does wrapping with <code>%w</code> instead of <code>%v</code> matter for them?</li>
+<li>Why does the to-do <code>Store</code> need a <code>Mutex</code> even though the program never starts a goroutine itself?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Retry once.</strong> Make <code>urlcheck</code> retry a request one time when it gets a 5xx status or a timeout, and add a test whose handler fails on the first call and succeeds on the second (count calls with <code>sync/atomic</code>).</li>
+<li><strong>Filter and paginate.</strong> Add <code>GET /todos?done=true&amp;limit=10&amp;offset=0</code> to the API. Parse the query with <code>r.URL.Query()</code>, return 400 for bad numbers, and add the cases to the table-driven test.</li>
+<li><strong>Persist to disk.</strong> Save the store to a JSON file after every change (write to a temporary file, then <code>os.Rename</code> it over the old one so a crash never leaves half a file) and load it at start-up. Test it with <code>t.TempDir()</code>.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><em>The Go Programming Language</em> by Alan Donovan and Brian Kernighan: the classic, thorough book, from the co-author of the C book you met in Lesson 5.</li>
+<li><em>Concurrency in Go</em> by Katherine Cox-Buday: patterns and pitfalls for goroutines, channels and <code>context</code> in real systems.</li>
+<li>&quot;Communicating Sequential Processes&quot; by C. A. R. Hoare (Communications of the ACM, 1978): the paper behind channels and <code>select</code>.</li>
+<li>The Go Memory Model, published by the Go project: the exact rules for when one goroutine is guaranteed to see another&#39;s writes.</li>
+<li>&quot;Go at Google: Language Design in the Service of Software Engineering&quot; by Rob Pike (2012): why each design decision was made, in the designers&#39; own words.</li>
+</ul>
+<p><strong>Previous:</strong> <a href="../books/G4.html">Guide G4: Rust from scratch</a></p>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="G5" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-G" href="../books/G4.html" rel="prev" data-book="G4"><small>← Previous on the Language guides wing</small><strong>G4: Rust from scratch</strong></a><span class="pn pn-next is-empty"></span></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

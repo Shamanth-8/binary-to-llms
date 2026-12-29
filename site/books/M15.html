@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M15: Deep learning: neural networks wake up · Binary to LLMs</title>
+<meta name="description" content="Deep learning: neural networks wake up. What an artificial neuron and a neural network actually compute; How a network learns: loss, gradients, backpropagation and gradient descent; Why neural networks failed for decades and then suddenly worked around 2012; The main network types (CNNs, RNNs,…">
+<meta property="og:title" content="M15: Deep learning: neural networks wake up · Binary to LLMs">
+<meta property="og:description" content="Deep learning: neural networks wake up. What an artificial neuron and a neural network actually compute; How a network learns: loss, gradients, backpropagation and gradient descent; Why neural networks failed for decades and then suddenly worked around 2012; The main network types (CNNs, RNNs,…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M15" data-next="books/M16.html" data-prev="books/M14.html" data-up="floors/1944.html" data-down="floors/1942.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-the-idea-copy-the-brain-very-loosely">1. The idea: copy the brain, very loosely</a></li><li class="toc-2"><a href="#2-from-one-neuron-to-a-network">2. From one neuron to a network</a></li><li class="toc-2"><a href="#3-how-a-network-learns">3. How a network learns</a></li><li class="toc-2"><a href="#4-why-it-didnt-work-for-30-years">4. Why it didn&#39;t work for 30 years</a></li><li class="toc-2"><a href="#5-the-2012-moment-alexnet">5. The 2012 moment: AlexNet</a></li><li class="toc-2"><a href="#6-the-main-network-shapes">6. The main network shapes</a></li><li class="toc-3"><a href="#fully-connected-networks-mlps">Fully connected networks (MLPs)</a></li><li class="toc-3"><a href="#convolutional-neural-networks-cnns-for-images">Convolutional neural networks (CNNs): for images</a></li><li class="toc-3"><a href="#recurrent-neural-networks-rnns-and-lstms-for-sequences">Recurrent neural networks (RNNs) and LSTMs: for sequences</a></li><li class="toc-2"><a href="#7-words-as-numbers-word-embeddings">7. Words as numbers: word embeddings</a></li><li class="toc-2"><a href="#8-the-toolbox-that-made-it-practical">8. The toolbox that made it practical</a></li><li class="toc-2"><a href="#9-where-deep-learning-stood-by-2016">9. Where deep learning stood by 2016</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M15">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1943.html">Floor 1943</a></li><li><span aria-current="page">M15: Deep learning: neural networks wake up</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · AI up to 2022</p>
+  <h1><span class="book-head-id">M15</span> Deep learning: neural networks wake up</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 1943 to about 2016 · <strong>Time to read:</strong> about 35 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M15" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/15-deep-learning.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>What an artificial neuron and a neural network actually compute</li><li>How a network learns: loss, gradients, backpropagation and gradient descent</li><li>Why neural networks failed for decades and then suddenly worked around 2012</li><li>The main network types (CNNs, RNNs, LSTMs) and what each was built for</li><li>Why GPUs, big datasets and open frameworks like PyTorch changed everything</li></ul></section>
+<aside class="callout callout-example real-life" aria-labelledby="example-title"><p class="callout-title" id="example-title"><span aria-hidden="true">🌍</span> Real-life example</p><p>Picture standing on a foggy hillside and wanting to reach the valley. You can&#39;t see far, but you can feel which way the ground slopes under your feet. Take a small step downhill, feel again, repeat. That is gradient descent.</p><p><a href="#real-life-example">Read it in the book</a></p></aside>
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1943.html"><span class="chip-id">1943</span><span class="chip-title">Floor 1943</span></a><a class="chip chip-floor" href="../floors/1958.html"><span class="chip-id">1958</span><span class="chip-title">Floor 1958</span></a><a class="chip chip-floor" href="../floors/1986.html"><span class="chip-id">1986</span><span class="chip-title">Floor 1986</span></a><a class="chip chip-floor" href="../floors/1997.html"><span class="chip-id">1997</span><span class="chip-title">Floor 1997</span></a><a class="chip chip-floor" href="../floors/2009.html"><span class="chip-id">2009</span><span class="chip-title">Floor 2009</span></a><a class="chip chip-floor" href="../floors/2012.html"><span class="chip-id">2012</span><span class="chip-title">Floor 2012</span></a><a class="chip chip-floor" href="../floors/2015.html"><span class="chip-id">2015</span><span class="chip-title">Floor 2015</span></a><a class="chip chip-floor" href="../floors/2016.html"><span class="chip-id">2016</span><span class="chip-title">Floor 2016</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-the-idea-copy-the-brain-very-loosely">1. The idea: copy the brain, very loosely<a class="h-anchor" href="#1-the-idea-copy-the-brain-very-loosely" aria-label="Link to this section">#</a></h2>
+<p>Your brain has about 86 billion neurons. Each one takes signals from others, adds them up, and &quot;fires&quot; if the total is strong enough. In 1943 Warren McCulloch and Walter Pitts wrote down a mathematical version of this. In 1958 Frank Rosenblatt&#39;s <strong>perceptron</strong> (Lesson 14) made it learn.</p>
+<p>An artificial neuron does three things:</p>
+<ol>
+<li>Multiply each input by a <strong>weight</strong> (how much that input matters).</li>
+<li>Add them up, plus a <strong>bias</strong>.</li>
+<li>Pass the total through an <strong>activation function</strong> that decides how strongly to &quot;fire&quot;.</li>
+</ol>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">neuron</span>(<span class="hljs-params">inputs, weights, bias</span>):
+    total = np.dot(inputs, weights) + bias
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">max</span>(<span class="hljs-number">0.0</span>, total)          <span class="hljs-comment"># ReLU activation: negative -&gt; 0</span>
+
+<span class="hljs-built_in">print</span>(neuron(np.array([<span class="hljs-number">0.5</span>, <span class="hljs-number">0.8</span>]), np.array([<span class="hljs-number">0.9</span>, -<span class="hljs-number">0.2</span>]), <span class="hljs-number">0.1</span>))   <span class="hljs-comment"># 0.39</span></code></pre></div>
+<p>That&#39;s it. A neuron is a weighted sum followed by a simple bend. All the power comes from stacking millions of them.</p>
+<h2 id="2-from-one-neuron-to-a-network">2. From one neuron to a network<a class="h-anchor" href="#2-from-one-neuron-to-a-network" aria-label="Link to this section">#</a></h2>
+<p>Put neurons side by side and you get a <strong>layer</strong>. Stack layers and you get a <strong>network</strong>:</p>
+<div class="code-block"><pre><code class="hljs">Input layer      Hidden layers           Output layer
+(pixels)    -&gt;   (learned features)  -&gt;  (&quot;cat&quot; 0.92, &quot;dog&quot; 0.08)</code></pre></div>
+<p>&quot;Deep&quot; learning simply means <strong>many hidden layers</strong>. Early layers learn simple patterns (edges, sounds, letter shapes); later layers combine them into bigger ideas (eyes, words, faces). Nobody programs those features. The network discovers them. That is the big difference from classic ML, where humans hand-designed features (Lesson 14, section 10).</p>
+<p>Without the activation &quot;bend&quot;, stacking layers would be pointless: many linear steps still add up to one linear step. The non-linearity is what lets a network draw curvy decision boundaries.</p>
+<h2 id="3-how-a-network-learns">3. How a network learns<a class="h-anchor" href="#3-how-a-network-learns" aria-label="Link to this section">#</a></h2>
+<p>Learning is a loop, repeated millions of times:</p>
+<ol>
+<li><strong>Forward pass:</strong> feed an example in, get a prediction out.</li>
+<li><strong>Loss:</strong> measure how wrong it was (for example, cross-entropy for classification, mean squared error for numbers).</li>
+<li><strong>Backward pass (backpropagation):</strong> use calculus (the chain rule) to work out how much each weight contributed to the error. These amounts are the <strong>gradients</strong>.</li>
+<li><strong>Update (gradient descent):</strong> nudge every weight a tiny step in the direction that reduces the loss. The step size is the <strong>learning rate</strong>.</li>
+</ol>
+<p id="real-life-example">Picture standing on a foggy hillside and wanting to reach the valley. You can&#39;t see far, but you can feel which way the ground slopes under your feet. Take a small step downhill, feel again, repeat. That is gradient descent.</p>
+<p>Backpropagation was described several times, but the 1986 paper by <strong>David Rumelhart, Geoffrey Hinton and Ronald Williams</strong> made it famous.</p>
+<p>Here is the whole loop in PyTorch, the framework you will most likely use at work:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> torch
+<span class="hljs-keyword">import</span> torch.nn <span class="hljs-keyword">as</span> nn
+
+model = nn.Sequential(nn.Linear(<span class="hljs-number">2</span>, <span class="hljs-number">16</span>), nn.ReLU(), nn.Linear(<span class="hljs-number">16</span>, <span class="hljs-number">1</span>))
+loss_fn = nn.MSELoss()
+opt = torch.optim.Adam(model.parameters(), lr=<span class="hljs-number">0.01</span>)
+
+X = torch.randn(<span class="hljs-number">256</span>, <span class="hljs-number">2</span>)
+y = (X[:, :<span class="hljs-number">1</span>] * <span class="hljs-number">3</span> + X[:, <span class="hljs-number">1</span>:] * -<span class="hljs-number">2</span>)      <span class="hljs-comment"># the pattern to learn</span>
+
+<span class="hljs-keyword">for</span> epoch <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">200</span>):
+    pred = model(X)                      <span class="hljs-comment"># 1. forward</span>
+    loss = loss_fn(pred, y)              <span class="hljs-comment"># 2. loss</span>
+    opt.zero_grad()
+    loss.backward()                      <span class="hljs-comment"># 3. backprop</span>
+    opt.step()                           <span class="hljs-comment"># 4. update</span>
+<span class="hljs-built_in">print</span>(loss.item())                       <span class="hljs-comment"># close to 0</span></code></pre></div>
+<h2 id="4-why-it-didnt-work-for-30-years">4. Why it didn&#39;t work for 30 years<a class="h-anchor" href="#4-why-it-didnt-work-for-30-years" aria-label="Link to this section">#</a></h2>
+<p>Neural networks existed in the 1980s. So why did &quot;deep learning&quot; only take off around 2012? Three things were missing:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Missing piece</th>
+<th>Problem</th>
+<th>What fixed it</th>
+</tr></thead>
+<tbody><tr><td><strong>Data</strong></td>
+<td>Networks need huge numbers of examples</td>
+<td>The internet, smartphones and labelled datasets like <strong>ImageNet</strong> (2009, over 14 million images)</td>
+</tr>
+<tr><td><strong>Compute</strong></td>
+<td>Training meant billions of multiplications</td>
+<td><strong>GPUs</strong>, built for video games, are great at doing many multiplications at once. NVIDIA&#39;s <strong>CUDA</strong> (2007) let programmers use them for general maths</td>
+</tr>
+<tr><td><strong>Tricks</strong></td>
+<td>Deep networks were unstable; gradients faded to nothing in early layers (&quot;vanishing gradients&quot;)</td>
+<td>ReLU activations, better weight initialisation, <strong>dropout</strong> (2012), batch normalisation (2015), residual connections (2015)</td>
+</tr>
+</tbody></table></div>
+<p>Through the 2000s a small group (Geoffrey Hinton, Yann LeCun, Yoshua Bengio and others) kept working on neural nets while most of the field preferred SVMs and random forests. The three later shared the 2018 Turing Award for it.</p>
+<h2 id="5-the-2012-moment-alexnet">5. The 2012 moment: AlexNet<a class="h-anchor" href="#5-the-2012-moment-alexnet" aria-label="Link to this section">#</a></h2>
+<p>Every year the <strong>ImageNet challenge</strong> asked programs to label images into 1,000 categories. In 2012 a network called <strong>AlexNet</strong> (Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton) trained on two gaming GPUs cut the top-5 error rate from about 26% to about 15%. The runner-up wasn&#39;t close.</p>
+<p>Almost overnight, computer vision switched to deep learning. Within a few years:</p>
+<ul>
+<li><strong>2014:</strong> GANs (Ian Goodfellow), two networks competing to generate realistic images</li>
+<li><strong>2015:</strong> <strong>ResNet</strong> (Microsoft Research) trained networks over 150 layers deep using residual &quot;shortcut&quot; connections, and its ImageNet error (about 3.6%) beat an often-quoted estimate of human error (about 5%)</li>
+<li><strong>2016:</strong> DeepMind&#39;s <strong>AlphaGo</strong> beat Lee Sedol, one of the world&#39;s best Go players, 4 to 1</li>
+</ul>
+<h2 id="6-the-main-network-shapes">6. The main network shapes<a class="h-anchor" href="#6-the-main-network-shapes" aria-label="Link to this section">#</a></h2>
+<p>Different data has different structure, so different network shapes were invented.</p>
+<h3 id="fully-connected-networks-mlps">Fully connected networks (MLPs)<a class="h-anchor" href="#fully-connected-networks-mlps" aria-label="Link to this section">#</a></h3>
+<p>Every neuron connects to every neuron in the next layer. Good for tabular data and as a building block inside bigger models.</p>
+<h3 id="convolutional-neural-networks-cnns-for-images">Convolutional neural networks (CNNs): for images<a class="h-anchor" href="#convolutional-neural-networks-cnns-for-images" aria-label="Link to this section">#</a></h3>
+<p>A CNN slides small filters (say 3×3 pixels) across an image, looking for the same pattern everywhere. One filter might detect vertical edges; deeper filters detect eyes or wheels. Because the same filter is reused across the image, CNNs need far fewer weights than a fully connected network. Yann LeCun&#39;s <strong>LeNet</strong> read handwritten cheque digits in the 1990s; AlexNet and ResNet are CNNs.</p>
+<p>Used for: photo tagging, medical scans, self-driving perception, face unlock, crop disease detection.</p>
+<h3 id="recurrent-neural-networks-rnns-and-lstms-for-sequences">Recurrent neural networks (RNNs) and LSTMs: for sequences<a class="h-anchor" href="#recurrent-neural-networks-rnns-and-lstms-for-sequences" aria-label="Link to this section">#</a></h3>
+<p>Text, speech and stock prices come in order. An RNN reads one step at a time and carries a &quot;memory&quot; (hidden state) forward. Plain RNNs forget quickly, so in 1997 Sepp Hochreiter and Jürgen Schmidhuber invented the <strong>LSTM</strong> (long short-term memory), which has gates that decide what to keep and what to forget.</p>
+<p>From about 2014 to 2017, LSTMs powered machine translation, speech recognition (Siri, Google voice typing) and phone keyboard predictions.</p>
+<p>Their big weakness: they process words <strong>one at a time</strong>, so they are slow to train and still struggle with long-range connections. Fixing that is the story of Lesson 16.</p>
+<h2 id="7-words-as-numbers-word-embeddings">7. Words as numbers: word embeddings<a class="h-anchor" href="#7-words-as-numbers-word-embeddings" aria-label="Link to this section">#</a></h2>
+<p>Networks only understand numbers. Early text systems used <strong>one-hot</strong> vectors (a giant list of zeros with one 1 for each word), which says nothing about meaning.</p>
+<p>In 2013 Google&#39;s <strong>word2vec</strong> (Tomas Mikolov and colleagues) learned a short dense vector, say 300 numbers, for each word, from which words appear near each other. Similar words ended up close together, and some relationships became arithmetic:</p>
+<div class="code-block"><pre><code class="hljs">vector(&quot;king&quot;) - vector(&quot;man&quot;) + vector(&quot;woman&quot;)  ≈  vector(&quot;queen&quot;)</code></pre></div>
+<p>Embeddings are still central today: Lesson 19 shows how they power search and RAG.</p>
+<h2 id="8-the-toolbox-that-made-it-practical">8. The toolbox that made it practical<a class="h-anchor" href="#8-the-toolbox-that-made-it-practical" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Tool</th>
+<th>Why it mattered</th>
+</tr></thead>
+<tbody><tr><td>2007</td>
+<td>CUDA</td>
+<td>General-purpose GPU programming</td>
+</tr>
+<tr><td>2007</td>
+<td>Theano</td>
+<td>Early Python deep learning library (University of Montreal)</td>
+</tr>
+<tr><td>2015</td>
+<td><strong>TensorFlow</strong> (Google), <strong>Keras</strong></td>
+<td>Production-grade framework; Keras made it friendly</td>
+</tr>
+<tr><td>2016</td>
+<td><strong>PyTorch</strong> (Meta)</td>
+<td>Felt like normal Python; became the favourite of researchers and, later, most of industry</td>
+</tr>
+<tr><td>2016 onward</td>
+<td>Hugging Face</td>
+<td>Started as a chatbot app, became the hub for sharing models (Lesson 23)</td>
+</tr>
+</tbody></table></div>
+<p>This is also why Python won AI (Lesson 12): the frameworks are C++ and CUDA underneath, with a friendly Python layer on top.</p>
+<h2 id="9-where-deep-learning-stood-by-2016">9. Where deep learning stood by 2016<a class="h-anchor" href="#9-where-deep-learning-stood-by-2016" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Vision: solved well enough for products (photo search, face unlock).</li>
+<li>Speech: voice assistants became usable.</li>
+<li>Games: AlphaGo.</li>
+<li>Language: translation improved a lot, but models still couldn&#39;t hold a real conversation or write a coherent page.</li>
+</ul>
+<p>Language was the hard one. The next lesson is about the single idea that cracked it.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Neuron / weight / bias / activation (ReLU)</strong></li>
+<li><strong>Layer / hidden layer / deep network</strong></li>
+<li><strong>Loss / gradient / backpropagation / gradient descent / learning rate / epoch</strong></li>
+<li><strong>GPU / CUDA</strong></li>
+<li><strong>Overfitting / dropout / batch normalisation / residual connection</strong></li>
+<li><strong>CNN / filter (convolution)</strong></li>
+<li><strong>RNN / LSTM / hidden state</strong></li>
+<li><strong>Embedding / word2vec</strong></li>
+<li><strong>PyTorch / TensorFlow / Keras</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Write in one sentence what a single artificial neuron computes.</li>
+<li>What are the four steps of one training iteration?</li>
+<li>Name the three things that were missing before 2012, and what supplied each.</li>
+<li>Why is a CNN a better fit for images than a fully connected network, and why is an LSTM slow to train?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M14.html">Lesson 14</a> · <strong>Next:</strong> <a href="../books/M16.html">Lesson 16: Attention is all you need: transformers and the road to 2022</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M15" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M14.html" rel="prev" data-book="M14"><small>← Previous on the Start-here path</small><strong>M14: Teaching machines to learn: classic AI and machine learning</strong></a><a class="pn pn-next part-M" href="../books/M16.html" rel="next" data-book="M16"><small>Next → on the Start-here path</small><strong>M16: Attention is all you need: transformers and the road to 2022</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

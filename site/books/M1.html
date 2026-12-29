@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M1: Binary, the language of on and off · Binary to LLMs</title>
+<meta name="description" content="Binary, the language of on and off. Why computers use only two symbols, 0 and 1; How to count in binary and convert to normal numbers; What bits and bytes are; How letters, colours, sound and pictures all become numbers">
+<meta property="og:title" content="M1: Binary, the language of on and off · Binary to LLMs">
+<meta property="og:description" content="Binary, the language of on and off. Why computers use only two symbols, 0 and 1; How to count in binary and convert to normal numbers; What bits and bytes are; How letters, colours, sound and pictures all become numbers">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M1" data-next="books/M2.html" data-prev="books/M0.html" data-up="floors/1936.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-start-with-a-light-switch">1. Start with a light switch</a></li><li class="toc-3"><a href="#why-two-states-and-not-ten">Why two states and not ten?</a></li><li class="toc-2"><a href="#2-a-short-history">2. A short history</a></li><li class="toc-2"><a href="#3-counting-in-binary">3. Counting in binary</a></li><li class="toc-3"><a href="#converting-decimal-to-binary">Converting decimal to binary</a></li><li class="toc-3"><a href="#try-it-in-python">Try it in Python</a></li><li class="toc-2"><a href="#4-bits-bytes-and-bigger-units">4. Bits, bytes and bigger units</a></li><li class="toc-2"><a href="#5-hexadecimal-binarys-shorthand">5. Hexadecimal: binary&#39;s shorthand</a></li><li class="toc-2"><a href="#6-everything-is-numbers">6. Everything is numbers</a></li><li class="toc-3"><a href="#text">Text</a></li><li class="toc-3"><a href="#numbers-with-signs-and-decimals">Numbers with signs and decimals</a></li><li class="toc-3"><a href="#images">Images</a></li><li class="toc-3"><a href="#sound">Sound</a></li><li class="toc-3"><a href="#programs">Programs</a></li><li class="toc-2"><a href="#7-why-this-matters-for-ai">7. Why this matters for AI</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M1">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/basement.html">Basement</a></li><li><span aria-current="page">M1: Binary, the language of on and off</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M1</span> Binary, the language of on and off</h1>
+  <p class="book-meta-line"><strong>Era:</strong> ideas from 1679 to 1948 · <strong>Time to read:</strong> about 20 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M1" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/01-binary-the-language-of-on-and-off.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Why computers use only two symbols, 0 and 1</li><li>How to count in binary and convert to normal numbers</li><li>What bits and bytes are</li><li>How letters, colours, sound and pictures all become numbers</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/basement.html"><span class="chip-id">B</span><span class="chip-title">Basement</span></a><a class="chip chip-floor" href="../floors/1937.html"><span class="chip-id">1937</span><span class="chip-title">Floor 1937</span></a><a class="chip chip-floor" href="../floors/1948.html"><span class="chip-id">1948</span><span class="chip-title">Floor 1948</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-start-with-a-light-switch">1. Start with a light switch<a class="h-anchor" href="#1-start-with-a-light-switch" aria-label="Link to this section">#</a></h2>
+<p>A light switch has two states: <strong>off</strong> or <strong>on</strong>. Nothing in between.</p>
+<p>Now imagine eight switches in a row. Each one can be off or on, so together they can make 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = <strong>256</strong> different patterns. If we agree that each pattern means something (a number, a letter, a colour), those eight switches can store information.</p>
+<p>That is the whole secret of a computer. Inside the chip there are billions of tiny electronic switches called <strong>transistors</strong>. Each one is either letting electricity through or not. We write &quot;not&quot; as <strong>0</strong> and &quot;yes&quot; as <strong>1</strong>.</p>
+<h3 id="why-two-states-and-not-ten">Why two states and not ten?<a class="h-anchor" href="#why-two-states-and-not-ten" aria-label="Link to this section">#</a></h3>
+<p>People count in tens because we have ten fingers. Machines could use ten voltage levels, and a few early machines tried (ENIAC, finished in 1945, worked in decimal). But two states win for practical reasons:</p>
+<ul>
+<li><strong>Reliability.</strong> Telling &quot;high voltage&quot; from &quot;low voltage&quot; is easy, even if the wire is noisy or warm. Telling ten levels apart is hard and error prone.</li>
+<li><strong>Simple parts.</strong> A switch that is only on or off is cheap and tiny to build.</li>
+<li><strong>Clean maths.</strong> Logic (true or false) maps directly onto two states, as you&#39;ll see in Lesson 2.</li>
+</ul>
+<h2 id="2-a-short-history">2. A short history<a class="h-anchor" href="#2-a-short-history" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Who</th>
+<th>What</th>
+</tr></thead>
+<tbody><tr><td>1679 (published 1703)</td>
+<td>Gottfried Leibniz</td>
+<td>Wrote down a full system of binary arithmetic</td>
+</tr>
+<tr><td>1854</td>
+<td>George Boole</td>
+<td>Showed logic (AND, OR, NOT) can be done with algebra on true/false values</td>
+</tr>
+<tr><td>1937</td>
+<td>Claude Shannon</td>
+<td>Master&#39;s thesis showing electrical switch circuits can carry out Boole&#39;s logic. This is the bridge from maths to machines</td>
+</tr>
+<tr><td>1948</td>
+<td>Claude Shannon</td>
+<td>&quot;A Mathematical Theory of Communication&quot;: defined information in <strong>bits</strong> and founded information theory</td>
+</tr>
+</tbody></table></div>
+<p>The word <strong>bit</strong> is short for &quot;binary digit&quot;. Shannon&#39;s 1948 paper credits his colleague John Tukey with the word.</p>
+<h2 id="3-counting-in-binary">3. Counting in binary<a class="h-anchor" href="#3-counting-in-binary" aria-label="Link to this section">#</a></h2>
+<p>In our normal <strong>decimal</strong> (base 10) system each position is worth ten times the one to its right:</p>
+<div class="code-block"><pre><code class="hljs">  3     4     7
+ 100s  10s   1s     → 3×100 + 4×10 + 7×1 = 347</code></pre></div>
+<p>In <strong>binary</strong> (base 2) each position is worth <strong>two</strong> times the one to its right:</p>
+<div class="code-block"><pre><code class="hljs">  1    0    1    1
+  8s   4s   2s   1s   → 1×8 + 0×4 + 1×2 + 1×1 = 11</code></pre></div>
+<p>So binary <code>1011</code> means eleven.</p>
+<p>Counting from zero:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Decimal</th>
+<th>Binary</th>
+</tr></thead>
+<tbody><tr><td>0</td>
+<td>0</td>
+</tr>
+<tr><td>1</td>
+<td>1</td>
+</tr>
+<tr><td>2</td>
+<td>10</td>
+</tr>
+<tr><td>3</td>
+<td>11</td>
+</tr>
+<tr><td>4</td>
+<td>100</td>
+</tr>
+<tr><td>5</td>
+<td>101</td>
+</tr>
+<tr><td>6</td>
+<td>110</td>
+</tr>
+<tr><td>7</td>
+<td>111</td>
+</tr>
+<tr><td>8</td>
+<td>1000</td>
+</tr>
+</tbody></table></div>
+<p>Notice the pattern: when a column is &quot;full&quot; (1), it rolls over to 0 and carries 1 to the left, exactly like 9 rolling over to 10 in decimal.</p>
+<h3 id="converting-decimal-to-binary">Converting decimal to binary<a class="h-anchor" href="#converting-decimal-to-binary" aria-label="Link to this section">#</a></h3>
+<p>Keep dividing by 2 and write down the remainders, then read them bottom to top.</p>
+<div class="code-block"><pre><code class="hljs">13 ÷ 2 = 6 remainder 1
+ 6 ÷ 2 = 3 remainder 0
+ 3 ÷ 2 = 1 remainder 1
+ 1 ÷ 2 = 0 remainder 1
+Read upward: 1101  → 13 in binary</code></pre></div>
+<h3 id="try-it-in-python">Try it in Python<a class="h-anchor" href="#try-it-in-python" aria-label="Link to this section">#</a></h3>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-built_in">bin</span>(<span class="hljs-number">13</span>)          <span class="hljs-comment"># &#x27;0b1101&#x27;</span>
+<span class="hljs-built_in">int</span>(<span class="hljs-string">&quot;1101&quot;</span>, <span class="hljs-number">2</span>)   <span class="hljs-comment"># 13</span></code></pre></div>
+<h2 id="4-bits-bytes-and-bigger-units">4. Bits, bytes and bigger units<a class="h-anchor" href="#4-bits-bytes-and-bigger-units" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Bit</strong>: one 0 or 1.</li>
+<li><strong>Byte</strong>: 8 bits. Can hold 256 values (0 to 255). The 8-bit byte became the standard with IBM&#39;s System/360 in 1964.</li>
+<li><strong>Kilobyte (KB)</strong>: about a thousand bytes. <strong>Megabyte (MB)</strong>: about a million. <strong>Gigabyte (GB)</strong>: about a billion. <strong>Terabyte (TB)</strong>: about a trillion.</li>
+</ul>
+<p>(Strictly, 1 KB = 1000 bytes and 1 KiB, &quot;kibibyte&quot;, = 1024 bytes. Many programs still say KB when they mean 1024. Don&#39;t worry about this yet.)</p>
+<p>A useful rule: <strong>n bits can represent 2ⁿ different values.</strong> 8 bits → 256. 16 bits → 65,536. 32 bits → about 4.3 billion. 64 bits → about 18 quintillion.</p>
+<h2 id="5-hexadecimal-binarys-shorthand">5. Hexadecimal: binary&#39;s shorthand<a class="h-anchor" href="#5-hexadecimal-binarys-shorthand" aria-label="Link to this section">#</a></h2>
+<p>Long strings of 0s and 1s are painful to read. Programmers group bits into fours and write each group as one <strong>hexadecimal</strong> (base 16) digit: 0–9 then A–F.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Binary</th>
+<th>Hex</th>
+<th>Decimal</th>
+</tr></thead>
+<tbody><tr><td>0000</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr><td>1001</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr><td>1010</td>
+<td>A</td>
+<td>10</td>
+</tr>
+<tr><td>1111</td>
+<td>F</td>
+<td>15</td>
+</tr>
+</tbody></table></div>
+<p>So the byte <code>1111 1111</code> is <code>FF</code> in hex (255). You&#39;ll see hex in colour codes (<code>#FF0000</code> is pure red), memory addresses and error messages.</p>
+<h2 id="6-everything-is-numbers">6. Everything is numbers<a class="h-anchor" href="#6-everything-is-numbers" aria-label="Link to this section">#</a></h2>
+<p>A computer only stores bit patterns. Meaning comes from an agreed <strong>encoding</strong>.</p>
+<h3 id="text">Text<a class="h-anchor" href="#text" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>ASCII</strong> (1963) gave each English letter, digit and symbol a number from 0 to 127. Capital <code>A</code> is 65, which is <code>01000001</code>.</li>
+<li>ASCII had no room for Kannada, Hindi, Chinese or emoji. <strong>Unicode</strong> (first version 1991) gives a number, called a <strong>code point</strong>, to over 150,000 characters across the world&#39;s scripts. Kannada <code>ಕ</code> is code point U+0C95.</li>
+<li><strong>UTF-8</strong> (1992) is the most common way to store Unicode as bytes. English letters take 1 byte, most other scripts take 2–3, emoji take 4. Nearly every web page today is UTF-8.</li>
+</ul>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;A&quot;</span>)          <span class="hljs-comment"># 65</span>
+<span class="hljs-string">&quot;ಕ&quot;</span>.encode(<span class="hljs-string">&quot;utf-8&quot;</span>)  <span class="hljs-comment"># b&#x27;\xe0\xb2\x95&#x27;  (3 bytes)</span></code></pre></div>
+<h3 id="numbers-with-signs-and-decimals">Numbers with signs and decimals<a class="h-anchor" href="#numbers-with-signs-and-decimals" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Negative whole numbers use a trick called <strong>two&#39;s complement</strong>, which lets the same adding circuit handle positives and negatives.</li>
+<li>Numbers with decimal points use <strong>floating point</strong> (standard IEEE 754, 1985). It stores a number like scientific notation: a sign, digits and an exponent. This is why <code>0.1 + 0.2</code> gives <code>0.30000000000000004</code> in Python: 0.1 can&#39;t be stored exactly in binary, just as 1/3 can&#39;t be written exactly in decimal.</li>
+</ul>
+<h3 id="images">Images<a class="h-anchor" href="#images" aria-label="Link to this section">#</a></h3>
+<p>A picture is a grid of <strong>pixels</strong>. Each pixel is usually three numbers: how much <strong>R</strong>ed, <strong>G</strong>reen and <strong>B</strong>lue, each 0–255 (one byte each). A 1920×1080 photo is about 2 million pixels × 3 bytes ≈ 6 MB before compression. Formats like JPEG and PNG shrink this.</p>
+<h3 id="sound">Sound<a class="h-anchor" href="#sound" aria-label="Link to this section">#</a></h3>
+<p>Sound is a wave. A microphone measures the wave&#39;s height many times per second (CD audio takes 44,100 samples a second) and stores each measurement as a number.</p>
+<h3 id="programs">Programs<a class="h-anchor" href="#programs" aria-label="Link to this section">#</a></h3>
+<p>Even the instructions a computer follows are bit patterns. That idea, &quot;programs are just data stored in memory&quot;, is the subject of Lessons 2 and 3.</p>
+<h2 id="7-why-this-matters-for-ai">7. Why this matters for AI<a class="h-anchor" href="#7-why-this-matters-for-ai" aria-label="Link to this section">#</a></h2>
+<p>A large language model never sees &quot;words&quot;. It sees numbers: text is split into <strong>tokens</strong>, each token gets an ID, each ID becomes a list of floating-point numbers. Everything you&#39;ll learn about LLMs in Lesson 17 sits on top of the binary ideas in this lesson.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Binary</strong>: base-2 number system using only 0 and 1</li>
+<li><strong>Bit</strong>: one binary digit</li>
+<li><strong>Byte</strong>: 8 bits</li>
+<li><strong>Hexadecimal</strong>: base-16 shorthand for binary</li>
+<li><strong>Encoding</strong>: an agreed rule for turning information into numbers (ASCII, UTF-8, RGB)</li>
+<li><strong>Floating point</strong>: the standard way computers store decimal numbers, with small rounding errors</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>What is binary <code>10110</code> in decimal? <details class="answer"><summary>Show answer</summary><span>16 + 4 + 2 = 22</span></details></li>
+<li>How many different values can 10 bits store? <details class="answer"><summary>Show answer</summary><span>2¹⁰ = 1024</span></details></li>
+<li>Why does <code>0.1 + 0.2 != 0.3</code> in most languages?</li>
+<li>What problem did Unicode solve that ASCII couldn&#39;t?</li>
+</ol>
+<p><strong>Next:</strong> <a href="../books/M2.html">Lesson 2: From switches to a thinking machine</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M1" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M0.html" rel="prev" data-book="M0"><small>← Previous on the Start-here path</small><strong>M0: Setting up your computer</strong></a><a class="pn pn-next part-M" href="../books/M2.html" rel="next" data-book="M2"><small>Next → on the Start-here path</small><strong>M2: From switches to a thinking machine (logic gates and the CPU)</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

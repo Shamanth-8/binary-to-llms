@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T13: 3D graphics, animation and Blender · Binary to LLMs</title>
+<meta name="description" content="3D graphics, animation and Blender. The 3D maths behind every engine (vectors, 4x4 matrices, quaternions), checked in NumPy; A software rasterizer that draws a shaded cube the way a GPU does; A ray tracer that renders a sphere with a shadow to an image file; Blender Python scripts that build a…">
+<meta property="og:title" content="T13: 3D graphics, animation and Blender · Binary to LLMs">
+<meta property="og:description" content="3D graphics, animation and Blender. The 3D maths behind every engine (vectors, 4x4 matrices, quaternions), checked in NumPy; A software rasterizer that draws a shaded cube the way a GPU does; A ray tracer that renders a sphere with a shadow to an image file; Blender Python scripts that build a…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-T" data-book="T13" data-prev="books/T12.html" data-up="floors/1964.html" data-down="floors/1962.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-how-ai-is-changing-it">2. How AI is changing it</a></li><li class="toc-2"><a href="#3-the-tools-today">3. The tools today</a></li><li class="toc-2"><a href="#4-the-3d-maths-you-actually-need">4. The 3D maths you actually need</a></li><li class="toc-2"><a href="#5-meshes-what-a-3d-model-really-is">5. Meshes: what a 3D model really is</a></li><li class="toc-2"><a href="#6-modelling">6. Modelling</a></li><li class="toc-2"><a href="#7-materials-and-pbr">7. Materials and PBR</a></li><li class="toc-2"><a href="#8-lighting">8. Lighting</a></li><li class="toc-2"><a href="#9-rendering-rasterization-vs-ray-and-path-tracing">9. Rendering: rasterization vs ray and path tracing</a></li><li class="toc-2"><a href="#10-build-along-a-software-rasterizer">10. Build along: a software rasterizer</a></li><li class="toc-2"><a href="#11-build-along-a-ray-tracer-that-renders-a-sphere">11. Build along: a ray tracer that renders a sphere</a></li><li class="toc-2"><a href="#12-the-gpu-pipeline-and-shaders">12. The GPU pipeline and shaders</a></li><li class="toc-2"><a href="#13-rigging-and-animation">13. Rigging and animation</a></li><li class="toc-2"><a href="#14-simulation">14. Simulation</a></li><li class="toc-2"><a href="#15-build-along-blenders-python-api-bpy">15. Build along: Blender&#39;s Python API (bpy)</a></li><li class="toc-2"><a href="#16-export-formats-and-getting-assets-into-godot-or-unity">16. Export formats and getting assets into Godot or Unity</a></li><li class="toc-2"><a href="#17-roadmap">17. Roadmap</a></li><li class="toc-2"><a href="#18-jobs-in-india">18. Jobs in India</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-T" data-book-page="T13">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1963.html">Floor 1963</a></li><li><span aria-current="page">T13: 3D graphics, animation and Blender</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-T">T</span> Build-along tracks · Build-along tracks by field</p>
+  <h1><span class="book-head-id">T13</span> 3D graphics, animation and Blender</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who wants to make 3D art, animation, VFX or game assets, or to know how triangles become pictures · <strong>Before this:</strong> <a href="../books/M6.html">Lesson 6: C++ from scratch</a>, <a href="../books/T4.html">Track 4: Game development</a>, <a href="../books/T12.html">Track 12: GPU programming and CUDA</a> · <strong>Time:</strong> about 45 minutes to read, 8 to 12 weeks for the roadmap</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="T13" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/tracks/T13-3d-graphics-animation-and-blender.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll be able to build</h2><ul><li>The 3D maths behind every engine (vectors, 4x4 matrices, quaternions), checked in NumPy</li><li>A <strong>software rasterizer</strong> that draws a shaded cube the way a GPU does</li><li>A <strong>ray tracer</strong> that renders a sphere with a shadow to an image file</li><li>Blender Python scripts that build a scene by code, animate it, render it from the command line and export it for Godot or Unity</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M6.html" data-book="M6" title="C++ from scratch: C with superpowers"><span class="chip-id">M6</span><span class="chip-title">C++ from scratch: C with superpowers</span></a><a class="chip part-T" href="../books/T4.html" data-book="T4" title="Game development"><span class="chip-id">T4</span><span class="chip-title">Game development</span></a><a class="chip part-T" href="../books/T12.html" data-book="T12" title="GPU programming and CUDA"><span class="chip-id">T12</span><span class="chip-title">GPU programming and CUDA</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1963.html"><span class="chip-id">1963</span><span class="chip-title">Floor 1963</span></a><a class="chip chip-floor" href="../floors/1975.html"><span class="chip-id">1975</span><span class="chip-title">Floor 1975</span></a><a class="chip chip-floor" href="../floors/1992.html"><span class="chip-id">1992</span><span class="chip-title">Floor 1992</span></a><a class="chip chip-floor" href="../floors/1995.html"><span class="chip-id">1995</span><span class="chip-title">Floor 1995</span></a><a class="chip chip-floor" href="../floors/1998.html"><span class="chip-id">1998</span><span class="chip-title">Floor 1998</span></a><a class="chip chip-floor" href="../floors/2002.html"><span class="chip-id">2002</span><span class="chip-title">Floor 2002</span></a><a class="chip chip-floor" href="../floors/2025.html"><span class="chip-id">2025</span><span class="chip-title">Floor 2025</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/tracks/T13-blender"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/tracks/T13-blender</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+<th>Why it matters</th>
+</tr></thead>
+<tbody><tr><td>1963</td>
+<td><strong>Sketchpad</strong> (Ivan Sutherland, MIT)</td>
+<td>Drawing on screen with a light pen: the start of interactive graphics</td>
+</tr>
+<tr><td>1970s</td>
+<td><strong>University of Utah</strong></td>
+<td>Gouraud shading (1971), Ed Catmull&#39;s texture mapping and z-buffer (1974), Phong shading (1975)</td>
+</tr>
+<tr><td>1975</td>
+<td><strong>The Utah teapot</strong></td>
+<td>Martin Newell typed in a real teapot&#39;s curves. It became the &quot;hello world&quot; object of 3D</td>
+</tr>
+<tr><td>1980</td>
+<td><strong>Whitted ray tracing</strong></td>
+<td>Turner Whitted traced rays recursively for reflections, refraction and shadows. Beautiful but slow</td>
+</tr>
+<tr><td>1986</td>
+<td><strong>Pixar</strong>, <strong>the rendering equation</strong></td>
+<td>Pixar spun out of Lucasfilm. James Kajiya wrote the equation for bouncing light that path tracers solve</td>
+</tr>
+<tr><td>1988</td>
+<td><strong>RenderMan</strong></td>
+<td>Pixar&#39;s film renderer; it later moved to path tracing</td>
+</tr>
+<tr><td>1992, 1995</td>
+<td><strong>OpenGL</strong>, <strong>DirectX</strong></td>
+<td>Silicon Graphics&#39; open graphics standard, then Microsoft&#39;s Windows game API (Direct3D followed in 1996)</td>
+</tr>
+<tr><td>1995</td>
+<td><strong>Toy Story</strong></td>
+<td>The first fully computer-animated feature film, by Pixar</td>
+</tr>
+<tr><td>1990s</td>
+<td><strong>3ds Max, Maya</strong></td>
+<td>3ds Max (1996, from 3D Studio) for games and architecture; Maya (1998) the film animation standard. Both now Autodesk</td>
+</tr>
+<tr><td>1994 to 1998</td>
+<td><strong>Blender is born</strong></td>
+<td>Ton Roosendaal built it as the in-house tool of NeoGeo, his Dutch animation studio; released as a free download in 1998</td>
+</tr>
+<tr><td>2002</td>
+<td><strong>Blender goes open source</strong></td>
+<td>Its company went bust. The <strong>&quot;Free Blender&quot; campaign</strong> raised 100,000 euros from users to buy the code, released under the GNU GPL by the new Blender Foundation</td>
+</tr>
+<tr><td>2011</td>
+<td><strong>Cycles</strong></td>
+<td>Blender&#39;s physically based path tracer</td>
+</tr>
+<tr><td>2018</td>
+<td><strong>Real-time ray tracing</strong></td>
+<td>NVIDIA RTX and DirectX Raytracing reach games</td>
+</tr>
+<tr><td>2019</td>
+<td><strong>Blender 2.8</strong></td>
+<td>New interface and <strong>Eevee</strong>, a real-time renderer; Geometry Nodes followed in 2021</td>
+</tr>
+<tr><td>2019</td>
+<td><strong>Virtual production</strong></td>
+<td>The Mandalorian was filmed in front of LED walls showing Unreal Engine scenes that move with the camera</td>
+</tr>
+<tr><td>2025</td>
+<td><strong>Flow</strong></td>
+<td>A Latvian film made in Blender and rendered in Eevee wins the Oscar for best animated feature</td>
+</tr>
+</tbody></table></div>
+<p>Rendering split into two families: <strong>offline</strong> renderers (RenderMan, Cycles, Arnold) spend minutes per frame on physically correct light, for film; <strong>real-time</strong> engines (Unreal, Unity, Godot, Eevee) finish a frame in about 16 milliseconds, for games. The two keep converging.</p>
+<h2 id="2-how-ai-is-changing-it">2. How AI is changing it<a class="h-anchor" href="#2-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>AI denoising</strong> is already everywhere: a network trained on noisy and clean pairs cleans up a path tracer&#39;s speckled low-sample image. Cycles ships Intel&#39;s <strong>Open Image Denoise (OIDN)</strong> (any CPU) and NVIDIA&#39;s <strong>OptiX</strong> (RTX GPUs). Games do it in real time, plus AI upscaling.</li>
+<li><strong>Text-to-3D and image-to-3D.</strong> DreamFusion (Google, 2022) used a 2D image diffusion model to judge views of a 3D object until it looked right from every side. Newer tools give a textured mesh in minutes; fine for props, but the topology is messy, so artists clean it up.</li>
+<li><strong>Capturing reality.</strong> NeRFs (2020) and <strong>3D Gaussian splatting</strong> (2023) rebuild a scene from photos or video.</li>
+<li><strong>AI texturing.</strong> Seamless textures or whole PBR material sets from a prompt.</li>
+<li><strong>Motion capture from video.</strong> Pose-estimation networks find a person&#39;s joints in ordinary video, giving rough character animation without a mocap suit.</li>
+<li><strong>What stays human:</strong> taste, composition, lighting, clean topology, good rigs. AI tools work best for someone who knows the basics below.</li>
+</ul>
+<h2 id="3-the-tools-today">3. The tools today<a class="h-anchor" href="#3-the-tools-today" aria-label="Link to this section">#</a></h2>
+<p>Start with <strong>Blender</strong>: free, and it does everything. Studios also use <strong>Maya</strong> (animation), <strong>Houdini</strong> (procedural VFX), <strong>ZBrush</strong> (sculpting), <strong>Substance Painter</strong> (texturing) and the engines <strong>Unreal, Unity and Godot</strong> (<a href="../books/T4.html">Track 4</a>). The concepts carry over.</p>
+<h2 id="4-the-3d-maths-you-actually-need">4. The 3D maths you actually need<a class="h-anchor" href="#4-the-3d-maths-you-actually-need" aria-label="Link to this section">#</a></h2>
+<p><strong>Vectors.</strong> Three numbers <code>(x, y, z)</code>: a <strong>point</strong> (a place) or a <strong>direction</strong> (an arrow).</p>
+<ul>
+<li><strong>Dot product</strong> <code>a · b = ax*bx + ay*by + az*bz</code>. For unit vectors it is the cosine of the angle between them: 1 same way, 0 at 90 degrees, negative facing away. Lighting is mostly dot products.</li>
+<li><strong>Cross product</strong> <code>a × b</code> is perpendicular to both. It tells you which way a triangle faces.</li>
+</ul>
+<p><strong>Matrices.</strong> Move, rotate and scale are stored as one 4x4 matrix. Moving (translation) is impossible with a 3x3 matrix, so we add a fourth coordinate <code>w</code> (<strong>homogeneous coordinates</strong>). Points get <code>w = 1</code>; directions get <code>w = 0</code>, so moves don&#39;t affect them (an arrow pointing north still points north after you walk). <strong>Order matters:</strong> <code>T @ R @ S</code> scales, then rotates, then moves (read right to left).</p>
+<p><strong>Coordinate spaces.</strong> A vertex goes from <strong>object</strong> space through the <strong>model</strong> matrix to <strong>world</strong> space, the <strong>view</strong> matrix to <strong>camera</strong> space, the <strong>projection</strong> matrix to <strong>clip</strong> space, is divided by <code>w</code> into <strong>NDC</strong> (a cube from -1 to 1), then mapped to <strong>screen</strong> pixels. Engines combine the three matrices into one <strong>MVP</strong>.</p>
+<p><strong>Quaternions, by intuition.</strong> Three angles (Euler angles) are easy to read but suffer <strong>gimbal lock</strong>: at some poses two axes line up and you lose a direction of turning, and blending between poses wobbles. A <strong>quaternion</strong> stores a rotation as four numbers from an axis and angle: <code>w = cos(angle/2)</code>, <code>(x, y, z) = axis * sin(angle/2)</code>. No need to picture 4D: they have no gimbal lock, combine by multiplying, and blend smoothly with <strong>slerp</strong>. Hamilton invented them in 1843; Ken Shoemake brought them to animation in 1985.</p>
+<p>From <code>01_vectors_matrices_quaternions.py</code>:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">model = translate(<span class="hljs-number">5</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>) @ rotate_z(<span class="hljs-number">90</span>) @ scale(<span class="hljs-number">2</span>)
+<span class="hljs-built_in">print</span>(model @ np.array([<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>]))   <span class="hljs-comment"># point -&gt; [5 2 0 1]: scaled, turned, moved</span>
+<span class="hljs-built_in">print</span>(model @ np.array([<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>]))   <span class="hljs-comment"># direction -&gt; [0 2 0 0]: not moved</span>
+
+q = quat_axis_angle([<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>], <span class="hljs-number">90</span>)
+<span class="hljs-built_in">print</span>(quat_rotate(q, [<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>]))        <span class="hljs-comment"># [0 1 0], same as the matrix</span></code></pre></div>
+<p><strong>Tested:</strong> the file asserts that quaternion and matrix agree and that slerp halfway gives exactly 45 degrees. Both passed.</p>
+<h2 id="5-meshes-what-a-3d-model-really-is">5. Meshes: what a 3D model really is<a class="h-anchor" href="#5-meshes-what-a-3d-model-really-is" aria-label="Link to this section">#</a></h2>
+<p>A <strong>mesh</strong> is just lists of numbers: <strong>vertices</strong> (points), <strong>edges</strong> (lines between two vertices) and <strong>faces</strong> (polygons). GPUs draw only triangles, so four-sided faces (quads, which artists prefer) are split at export. Each face or vertex has a <strong>normal</strong>, a unit vector saying which way the surface faces; averaging normals across neighbours is <strong>smooth shading</strong>. Listing a triangle&#39;s corners counter-clockwise from the front (<strong>winding order</strong>) lets the renderer skip back faces (<strong>back-face culling</strong>). <strong>UVs</strong> are 2D coordinates per vertex saying which point of a flat texture image lands there; <strong>UV unwrapping</strong> is like cutting a box along its edges and flattening it.</p>
+<p>A complete square in the plain-text <strong>OBJ</strong> format:</p>
+<div class="code-block"><pre><code class="hljs">v 0 0 0
+v 1 0 0
+v 1 1 0
+v 0 1 0
+vt 0 0
+vt 1 0
+vt 1 1
+vt 0 1
+f 1/1 2/2 3/3
+f 1/1 3/3 4/4</code></pre></div>
+<p><code>v</code> lines are positions, <code>vt</code> UVs, and each <code>f</code> a triangle of vertex/UV indices counted from 1. <strong>Topology</strong> is how faces flow; clean quad loops deform well when a character moves.</p>
+<h2 id="6-modelling">6. Modelling<a class="h-anchor" href="#6-modelling" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Box modelling:</strong> start from a cube and extrude, inset, bevel and add edge loops. Props, buildings, game assets.</li>
+<li><strong>Subdivision surfaces:</strong> a low-poly cage that the computer smooths by splitting faces. Products, characters.</li>
+<li><strong>Sculpting:</strong> push millions of tiny polygons like clay, then <strong>retopologise</strong> (draw a clean low-poly mesh over it) and <strong>bake</strong> the detail into a <strong>normal map</strong> image so a light game model looks detailed.</li>
+<li><strong>Procedural:</strong> Geometry Nodes or Houdini describe shapes as rules. Change a number and everything updates.</li>
+</ul>
+<p>Blender&#39;s <strong>modifiers</strong> (Mirror, Array, Bevel, Boolean) are non-destructive until applied.</p>
+<h2 id="7-materials-and-pbr">7. Materials and PBR<a class="h-anchor" href="#7-materials-and-pbr" aria-label="Link to this section">#</a></h2>
+<p><strong>Physically based rendering (PBR)</strong> uses parameters with physical meaning, so a material looks right under any light. Disney published its &quot;principled&quot; model in 2012; Blender&#39;s main shader is called <strong>Principled BSDF</strong> (a BSDF describes how light scatters off a surface).</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Input</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody><tr><td><strong>Base Color</strong></td>
+<td>Surface colour (for metals, the colour of reflections)</td>
+</tr>
+<tr><td><strong>Metallic</strong></td>
+<td>0 for plastic, wood, skin; 1 for metal. Rarely in between</td>
+</tr>
+<tr><td><strong>Roughness</strong></td>
+<td>0 is a mirror, 1 is chalk: how blurry reflections are</td>
+</tr>
+<tr><td><strong>Normal</strong></td>
+<td>A normal map fakes small bumps without extra geometry</td>
+</tr>
+</tbody></table></div>
+<p>Each input takes a value or a texture. Rule one is <strong>energy conservation</strong>: no surface reflects more light than it gets.</p>
+<h2 id="8-lighting">8. Lighting<a class="h-anchor" href="#8-lighting" aria-label="Link to this section">#</a></h2>
+<p>Lights are point, sun, spot and area (soft shadows). Try <strong>three-point lighting</strong> (key, fill, rim) first, or an <strong>HDRI</strong> (a 360 degree photo) for real-world light. <strong>Global illumination</strong> adds light bounced off walls, which is what makes renders look real. Renderers compute in linear light and a view transform (Blender&#39;s <strong>AgX</strong> since 4.0) maps it to your screen; that is why our programs raise colours to the power <code>1/2.2</code> (<strong>gamma correction</strong>) before saving.</p>
+<h2 id="9-rendering-rasterization-vs-ray-and-path-tracing">9. Rendering: rasterization vs ray and path tracing<a class="h-anchor" href="#9-rendering-rasterization-vs-ray-and-path-tracing" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th><strong>Rasterization</strong></th>
+<th><strong>Ray / path tracing</strong></th>
+</tr></thead>
+<tbody><tr><td>Question</td>
+<td>&quot;Which pixels does each triangle cover?&quot;</td>
+<td>&quot;What does a ray through each pixel hit?&quot;</td>
+</tr>
+<tr><td>Hidden surfaces</td>
+<td>Depth buffer (z-buffer) keeps the nearest</td>
+<td>First hit along the ray</td>
+</tr>
+<tr><td>Shadows, reflections</td>
+<td>Tricks: shadow maps, screen-space reflections</td>
+<td>Natural: fire another ray</td>
+</tr>
+<tr><td>Speed</td>
+<td>Very fast; what GPUs are built for</td>
+<td>Slower; many rays per pixel plus denoising</td>
+</tr>
+<tr><td>Used by</td>
+<td>Games, Eevee, viewports</td>
+<td>Film, Cycles, RenderMan, RTX effects</td>
+</tr>
+</tbody></table></div>
+<p><strong>Path tracing</strong> bounces each ray randomly by the material, many samples per pixel, and averages: a Monte Carlo solution of the rendering equation, noisy until enough samples (or a denoiser) arrive. In Blender, <strong>Eevee</strong> rasterizes and <strong>Cycles</strong> path traces.</p>
+<h2 id="10-build-along-a-software-rasterizer">10. Build along: a software rasterizer<a class="h-anchor" href="#10-build-along-a-software-rasterizer" aria-label="Link to this section">#</a></h2>
+<p><code>02_software_rasterizer.py</code> draws a rotated cube (8 vertices, 12 triangles) with no graphics library. The <strong>vertex stage</strong> multiplies every corner by <code>proj @ view @ model</code>, divides by <code>w</code> (so far things shrink) and maps NDC to pixels.</p>
+<p>The <strong>fragment stage</strong> tests each pixel in a triangle&#39;s bounding box with three <strong>edge functions</strong>, which are the <strong>barycentric weights</strong> (how close the pixel is to each corner). All three at least 0 means inside. The same weights blend the corners&#39; depths, and the <strong>depth test</strong> keeps the nearest:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">w0 = ((x2 - x1) * (gy - y1) - (y2 - y1) * (gx - x1)) / area
+w1 = ((x0 - x2) * (gy - y2) - (y0 - y2) * (gx - x2)) / area
+w2 = <span class="hljs-number">1</span> - w0 - w1
+inside = (w0 &gt;= <span class="hljs-number">0</span>) &amp; (w1 &gt;= <span class="hljs-number">0</span>) &amp; (w2 &gt;= <span class="hljs-number">0</span>)
+z = w0 * sz[i] + w1 * sz[j] + w2 * sz[k]
+win = inside &amp; (z &lt; region)               <span class="hljs-comment"># the depth test</span></code></pre></div>
+<p><strong>Tested:</strong> it draws 6 of 12 triangles (the 3 visible faces), covers 11,741 pixels, and the image shows a correctly shaded cube; all 12 normals were checked to point outward.</p>
+<h2 id="11-build-along-a-ray-tracer-that-renders-a-sphere">11. Build along: a ray tracer that renders a sphere<a class="h-anchor" href="#11-build-along-a-ray-tracer-that-renders-a-sphere" aria-label="Link to this section">#</a></h2>
+<p><code>03_ray_tracer.py</code> fires one ray per pixel. A point on a ray is <code>o + t*d</code>; it lies on the sphere when its distance to the centre equals the radius. Squaring gives a quadratic in <code>t</code>, and a negative discriminant means a miss:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">hit_sphere</span>(<span class="hljs-params">o, d</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Solve |o + t d - c|^2 = r^2 for t (a quadratic). Return t or inf.&quot;&quot;&quot;</span>
+    oc = o - CENTER
+    b = np.<span class="hljs-built_in">sum</span>(d * oc, axis=-<span class="hljs-number">1</span>)
+    c = np.<span class="hljs-built_in">sum</span>(oc * oc, axis=-<span class="hljs-number">1</span>) - RADIUS ** <span class="hljs-number">2</span>
+    disc = b * b - c                          <span class="hljs-comment"># d is unit length, so a = 1</span>
+    t = -b - np.sqrt(np.maximum(disc, <span class="hljs-number">0</span>))
+    <span class="hljs-keyword">return</span> np.where((disc &gt; <span class="hljs-number">0</span>) &amp; (t &gt; <span class="hljs-number">1e-4</span>), t, np.inf)
+
+N = normalize(P - CENTER)                     <span class="hljs-comment"># sphere normal</span>
+diffuse = np.clip(np.<span class="hljs-built_in">sum</span>(N * LIGHT_DIR, axis=-<span class="hljs-number">1</span>), <span class="hljs-number">0</span>, <span class="hljs-number">1</span>)[:, <span class="hljs-literal">None</span>]    <span class="hljs-comment"># Lambert</span>
+half = normalize(LIGHT_DIR - dirs[m])         <span class="hljs-comment"># halfway between light and eye</span>
+spec = np.clip(np.<span class="hljs-built_in">sum</span>(N * half, axis=-<span class="hljs-number">1</span>), <span class="hljs-number">0</span>, <span class="hljs-number">1</span>)[:, <span class="hljs-literal">None</span>] ** <span class="hljs-number">64</span>     <span class="hljs-comment"># Blinn-Phong</span>
+img[m] = base * (<span class="hljs-number">0.1</span> + diffuse) + spec
+
+shadow_t = hit_sphere(P, np.broadcast_to(LIGHT_DIR, P.shape))      <span class="hljs-comment"># shadow ray</span>
+lit = np.where(np.isfinite(shadow_t), <span class="hljs-number">0.3</span>, <span class="hljs-number">1.0</span>)[:, <span class="hljs-literal">None</span>]</code></pre></div>
+<p>Floor points fire a <strong>shadow ray</strong> towards the light; if it hits the sphere, the point is darkened. The output is <strong>PPM</strong>, the simplest image format: a header <code>P6 320 240 255</code> then raw RGB bytes (GIMP opens it).</p>
+<p><strong>Tested here:</strong> <code>python3 03_ray_tracer.py sphere.ppm</code> runs in under 0.1 seconds (all 76,800 rays at once), reports 6,732 sphere pixels and 35,034 floor pixels, writes a correct header, and the image shows a shiny red sphere with a highlight, a checkered floor, a sky gradient and a shadow. Add reflection rays and you have Whitted&#39;s renderer; add random bounces and many samples and you have a path tracer.</p>
+<h2 id="12-the-gpu-pipeline-and-shaders">12. The GPU pipeline and shaders<a class="h-anchor" href="#12-the-gpu-pipeline-and-shaders" aria-label="Link to this section">#</a></h2>
+<p>A GPU runs that rasterizer in hardware (<a href="../books/T12.html">Track 12</a>). You program two stages as <strong>shaders</strong>: the <strong>vertex shader</strong> (once per vertex, outputs a clip-space position) and, after fixed hardware rasterizes, the <strong>fragment shader</strong> (once per covered pixel, outputs a colour). A pair in <strong>GLSL</strong>, OpenGL&#39;s shading language (<code>shaders/</code>):</p>
+<div class="code-block" data-lang="GLSL"><pre><code class="hljs language-glsl"><span class="hljs-meta">#version 330 core                         // lambert.vert: once per VERTEX</span>
+<span class="hljs-keyword">layout</span>(<span class="hljs-keyword">location</span> = <span class="hljs-number">0</span>) <span class="hljs-keyword">in</span> <span class="hljs-type">vec3</span> aPosition;   <span class="hljs-comment">// from the mesh</span>
+<span class="hljs-keyword">layout</span>(<span class="hljs-keyword">location</span> = <span class="hljs-number">1</span>) <span class="hljs-keyword">in</span> <span class="hljs-type">vec3</span> aNormal;
+<span class="hljs-keyword">uniform</span> <span class="hljs-type">mat4</span> uModel;                      <span class="hljs-comment">// same for the whole draw call</span>
+<span class="hljs-keyword">uniform</span> <span class="hljs-type">mat4</span> uViewProj;
+<span class="hljs-keyword">out</span> <span class="hljs-type">vec3</span> vNormal;                         <span class="hljs-comment">// interpolated across the triangle</span>
+<span class="hljs-type">void</span> main() {
+    vNormal = <span class="hljs-type">mat3</span>(uModel) * aNormal;
+    <span class="hljs-built_in">gl_Position</span> = uViewProj * uModel * <span class="hljs-type">vec4</span>(aPosition, <span class="hljs-number">1.0</span>);
+}</code></pre></div>
+<div class="code-block" data-lang="GLSL"><pre><code class="hljs language-glsl"><span class="hljs-meta">#version 330 core                         // lambert.frag: once per PIXEL</span>
+<span class="hljs-keyword">in</span> <span class="hljs-type">vec3</span> vNormal;
+<span class="hljs-keyword">uniform</span> <span class="hljs-type">vec3</span> uLightDir;                   <span class="hljs-comment">// towards the light, normalised</span>
+<span class="hljs-keyword">uniform</span> <span class="hljs-type">vec3</span> uColor;
+<span class="hljs-keyword">out</span> <span class="hljs-type">vec4</span> fragColor;
+<span class="hljs-type">void</span> main() {
+    <span class="hljs-type">float</span> diffuse = <span class="hljs-built_in">max</span>(<span class="hljs-built_in">dot</span>(<span class="hljs-built_in">normalize</span>(vNormal), uLightDir), <span class="hljs-number">0.0</span>);   <span class="hljs-comment">// Lambert</span>
+    fragColor = <span class="hljs-type">vec4</span>(uColor * (<span class="hljs-number">0.1</span> + <span class="hljs-number">0.9</span> * diffuse), <span class="hljs-number">1.0</span>);
+}</code></pre></div>
+<p><code>in</code> comes from the previous stage, <code>uniform</code> is set once per draw by your engine code, <code>out</code> goes onward; <code>vNormal</code> arrives blended by barycentric weights, like <code>z</code> in our rasterizer. HLSL, Metal, WGSL, Godot shaders and Blender&#39;s shader nodes share this shape. <strong>Not tested:</strong> no GPU or GLSL compiler here; try them in a Godot shader or an online GLSL playground.</p>
+<h2 id="13-rigging-and-animation">13. Rigging and animation<a class="h-anchor" href="#13-rigging-and-animation" aria-label="Link to this section">#</a></h2>
+<p><strong>Keyframes and interpolation.</strong> Set a value at a few frames and the computer fills the frames between. The <strong>interpolation</strong> decides how: <strong>constant</strong> (jumps), <strong>linear</strong> (steady, robotic) or <strong>Bezier</strong> (eases in and out; Blender&#39;s default). Each animated value is a curve in Blender&#39;s <strong>Graph Editor</strong>. Film runs at 24 frames per second.</p>
+<p><strong>Armatures.</strong> A <strong>rig</strong> is a hierarchy of <strong>bones</strong>; move the upper arm and the forearm follows. Each vertex has <strong>weights</strong> for how much each bone pulls it (<strong>skinning</strong>), so elbows bend instead of tearing. Riggers add <strong>controls</strong> and <strong>shape keys</strong> (stored face shapes).</p>
+<p><strong>FK vs IK.</strong> <strong>Forward kinematics</strong>: rotate each joint, the hand lands somewhere. <strong>Inverse kinematics</strong>: place the hand or foot, the computer finds the angles, which keeps feet planted. For two bones the law of cosines gives the exact answer (<code>04_two_bone_ik.py</code>):</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">d = math.hypot(tx, ty)                        <span class="hljs-comment"># shoulder to target</span>
+cos_elbow = (d*d - L1*L1 - L2*L2) / (<span class="hljs-number">2</span> * L1 * L2)
+elbow = math.acos(<span class="hljs-built_in">max</span>(-<span class="hljs-number">1.0</span>, <span class="hljs-built_in">min</span>(<span class="hljs-number">1.0</span>, cos_elbow)))
+shoulder = math.atan2(ty, tx) - math.atan2(L2 * math.sin(elbow), L1 + L2 * math.cos(elbow))</code></pre></div>
+<p><strong>Tested:</strong> for targets (4, 1), (0, 3.5) and (-2, -2) the angles fed back through FK land exactly on target; an unreachable (10, 0) stretches the arm straight. Disney&#39;s twelve <strong>principles of animation</strong> (squash and stretch, timing and the rest) matter more than any software.</p>
+<h2 id="14-simulation">14. Simulation<a class="h-anchor" href="#14-simulation" aria-label="Link to this section">#</a></h2>
+<p>Blender can let physics animate: <strong>rigid bodies</strong>, <strong>cloth and soft bodies</strong>, <strong>fluids</strong> (Mantaflow: liquid, smoke, fire on a voxel grid), <strong>particles and hair</strong>, and <strong>simulation nodes</strong>. Results are <strong>cached</strong> per frame so playback doesn&#39;t redo the maths (integrating forces over small time steps, as in a game physics engine).</p>
+<h2 id="15-build-along-blenders-python-api-bpy">15. Build along: Blender&#39;s Python API (bpy)<a class="h-anchor" href="#15-build-along-blenders-python-api-bpy" aria-label="Link to this section">#</a></h2>
+<p>Every Blender button calls Python (hover to see its name), and the <strong>Scripting</strong> workspace has a console and editor. You use <code>bpy.data</code> (everything in the file), <code>bpy.context</code> (what is active) and <code>bpy.ops</code> (operators, same as menu items). Uses: repetitive jobs, procedural art, pipeline tools and labelled ML training images.</p>
+<p><strong>A grid of cubes with materials</strong> (<code>05_bpy_grid_of_cubes.py</code>, main part):</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">make_material</span>(<span class="hljs-params">name, rgb, roughness=<span class="hljs-number">0.5</span>, metallic=<span class="hljs-number">0.0</span></span>):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = <span class="hljs-literal">True</span>     <span class="hljs-comment"># needed up to Blender 4.x; 5.0 always uses nodes and only warns</span>
+    bsdf = mat.node_tree.nodes[<span class="hljs-string">&quot;Principled BSDF&quot;</span>]
+    bsdf.inputs[<span class="hljs-string">&quot;Base Color&quot;</span>].default_value = (*rgb, <span class="hljs-number">1.0</span>)
+    bsdf.inputs[<span class="hljs-string">&quot;Roughness&quot;</span>].default_value = roughness
+    bsdf.inputs[<span class="hljs-string">&quot;Metallic&quot;</span>].default_value = metallic
+    <span class="hljs-keyword">return</span> mat
+
+N, GAP = <span class="hljs-number">5</span>, <span class="hljs-number">2.5</span>
+<span class="hljs-keyword">for</span> ix <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(N):
+    <span class="hljs-keyword">for</span> iy <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(N):
+        x, y = (ix - (N - <span class="hljs-number">1</span>) / <span class="hljs-number">2</span>) * GAP, (iy - (N - <span class="hljs-number">1</span>) / <span class="hljs-number">2</span>) * GAP
+        height = <span class="hljs-number">0.5</span> + <span class="hljs-number">0.4</span> * ((ix + iy) % <span class="hljs-number">3</span>)
+        bpy.ops.mesh.primitive_cube_add(size=<span class="hljs-number">1</span>, location=(x, y, height / <span class="hljs-number">2</span>))
+        cube = bpy.context.active_object
+        cube.scale.z = height
+        cube.data.materials.append(make_material(<span class="hljs-string">f&quot;Mat_<span class="hljs-subst">{ix}</span>_<span class="hljs-subst">{iy}</span>&quot;</span>,
+            (ix / (N - <span class="hljs-number">1</span>), <span class="hljs-number">0.3</span>, <span class="hljs-number">1</span> - ix / (N - <span class="hljs-number">1</span>)),
+            roughness=iy / (N - <span class="hljs-number">1</span>), metallic=<span class="hljs-number">1.0</span> <span class="hljs-keyword">if</span> iy == <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-number">0.0</span>))</code></pre></div>
+<p>Colour changes along x, roughness along y, the front row is metal. The full file first empties the scene, then adds a floor, a sun and a camera aimed with <code>to_track_quat</code> (a quaternion turned into Euler angles).</p>
+<p><strong>A spiral</strong> (<code>06_bpy_spiral.py</code>) places 60 rainbow-coloured spheres with <code>cos</code> and <code>sin</code> as radius and height grow.</p>
+<p><strong>Keyframes</strong> (<code>07_bpy_keyframes.py</code>) make a cube jump, spin and grow over 48 frames:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">prefs.keyframe_new_interpolation_type = <span class="hljs-string">&#x27;BEZIER&#x27;</span>   <span class="hljs-comment"># or &#x27;LINEAR&#x27;, &#x27;CONSTANT&#x27;</span>
+keys = [(<span class="hljs-number">1</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1.0</span>), (<span class="hljs-number">12</span>, <span class="hljs-number">3.0</span>, <span class="hljs-number">90</span>, <span class="hljs-number">1.2</span>), (<span class="hljs-number">24</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">180</span>, <span class="hljs-number">1.0</span>),
+        (<span class="hljs-number">36</span>, <span class="hljs-number">2.0</span>, <span class="hljs-number">270</span>, <span class="hljs-number">1.5</span>), (<span class="hljs-number">48</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">360</span>, <span class="hljs-number">1.0</span>)]  <span class="hljs-comment"># frame, height, spin, size</span>
+<span class="hljs-keyword">for</span> frame, z, spin, size <span class="hljs-keyword">in</span> keys:
+    cube.location.z = z
+    cube.rotation_euler.z = math.radians(spin)
+    cube.scale = (size, size, size)
+    <span class="hljs-keyword">for</span> path <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;location&quot;</span>, <span class="hljs-string">&quot;rotation_euler&quot;</span>, <span class="hljs-string">&quot;scale&quot;</span>):
+        cube.keyframe_insert(data_path=path, frame=frame)</code></pre></div>
+<p><strong>Batch rendering</strong> (<code>08_bpy_batch_render.py</code>) sets Cycles, samples, denoising, resolution and output path, then renders a still or the whole animation. <code>-b</code> runs Blender without a window, <code>-P</code> runs a Python file, and arguments after <code>--</code> go to your script:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">blender -b -P 05_bpy_grid_of_cubes.py -- /tmp/grid.blend         <span class="hljs-comment"># build and save</span>
+blender -b /tmp/grid.blend -P 08_bpy_batch_render.py -- /tmp/grid_ 64
+blender -b /tmp/anim.blend -P 08_bpy_batch_render.py -- /tmp/f_ 32 anim</code></pre></div>
+<p><strong>What was tested.</strong> <code>check_bpy_scripts.py</code> compiles each script and runs it on a fake <code>bpy</code>. Then the real <code>bpy</code> 5.0.1 module ran them all: 25 cubes and 60 spheres built; the animation gave height 3.0 and spin 90 degrees at frame 12 and an eased 1.58 at frame 6; Cycles rendered the grid at 1280 by 720 in about 8 seconds; the export wrote all four formats below. The only message was a <code>use_nodes</code> deprecation warning.</p>
+<h2 id="16-export-formats-and-getting-assets-into-godot-or-unity">16. Export formats and getting assets into Godot or Unity<a class="h-anchor" href="#16-export-formats-and-getting-assets-into-godot-or-unity" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Format</th>
+<th>Origin</th>
+<th>Use it for</th>
+</tr></thead>
+<tbody><tr><td><strong>OBJ</strong></td>
+<td>Wavefront, 1980s</td>
+<td>Static meshes anywhere; plain text, no animation</td>
+</tr>
+<tr><td><strong>FBX</strong></td>
+<td>Kaydara, now Autodesk</td>
+<td>Rigged, animated characters for Unity and Unreal; closed format</td>
+</tr>
+<tr><td><strong>glTF / GLB</strong></td>
+<td>Khronos, 2.0 in 2017</td>
+<td><strong>Godot</strong> and the web; open, compact, PBR built in, &quot;the JPEG of 3D&quot;</td>
+</tr>
+<tr><td><strong>USD</strong></td>
+<td>Pixar, open-sourced 2016</td>
+<td>Film pipelines: whole scenes in layers that teams edit together</td>
+</tr>
+</tbody></table></div>
+<p><code>09_bpy_export_for_engines.py</code> applies rotation and scale, then calls:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">bpy.ops.export_scene.gltf(filepath=base + <span class="hljs-string">&quot;.glb&quot;</span>, export_format=<span class="hljs-string">&#x27;GLB&#x27;</span>)
+bpy.ops.export_scene.fbx(filepath=base + <span class="hljs-string">&quot;.fbx&quot;</span>, apply_unit_scale=<span class="hljs-literal">True</span>)
+bpy.ops.wm.obj_export(filepath=base + <span class="hljs-string">&quot;.obj&quot;</span>)
+bpy.ops.wm.usd_export(filepath=base + <span class="hljs-string">&quot;.usdc&quot;</span>)</code></pre></div>
+<p><strong>Before exporting:</strong> apply scale and rotation (<code>Ctrl+A</code>) and set the pivot origin. Blender is <strong>Z-up</strong>, Godot and Unity <strong>Y-up</strong>; exporters convert.</p>
+<p><strong>Into Godot:</strong> copy the <code>.glb</code> into the project folder; Godot imports it as a scene you can drag into a level. <strong>Into Unity:</strong> drag the <code>.fbx</code> into the Assets panel, pick the rig type (Humanoid for people) and split animations into clips.</p>
+<h2 id="17-roadmap">17. Roadmap<a class="h-anchor" href="#17-roadmap" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Weeks</th>
+<th>Focus</th>
+<th>Done when you can</th>
+</tr></thead>
+<tbody><tr><td>1 to 2</td>
+<td>Box modelling, modifiers</td>
+<td>Model a chair and a room</td>
+</tr>
+<tr><td>3 to 4</td>
+<td>UVs, PBR, lighting, rendering</td>
+<td>Light the room for day and night</td>
+</tr>
+<tr><td>5</td>
+<td>Sculpting, retopology, baking</td>
+<td>Make a sculpted rock game-ready</td>
+</tr>
+<tr><td>6 to 7</td>
+<td>Rigging, IK, animation</td>
+<td>A bouncing ball, then a walk cycle</td>
+</tr>
+<tr><td>8 to 9</td>
+<td>Simulation, Geometry Nodes, bpy</td>
+<td>Build and render a scene by script</td>
+</tr>
+<tr><td>10 to 12</td>
+<td>Portfolio piece in an engine</td>
+<td>An animation and a game-ready asset</td>
+</tr>
+</tbody></table></div>
+<h2 id="18-jobs-in-india">18. Jobs in India<a class="h-anchor" href="#18-jobs-in-india" aria-label="Link to this section">#</a></h2>
+<p>India has a large animation, VFX and games industry serving domestic and international work. Role types:</p>
+<ul>
+<li><strong>3D generalist</strong>: models, textures, lights and renders; small studios and ads.</li>
+<li><strong>Technical artist</strong>: bridges art and code: shaders, Python tools for Blender or Maya, engine performance. Your coding is an edge.</li>
+<li><strong>VFX roles</strong>: compositor, lighting artist, FX and simulation artist, matchmove, roto and paint, look development, pipeline TD.</li>
+<li><strong>Game artist</strong>: environment, character and prop artist, plus rigger and animator.</li>
+<li><strong>Nearby engineering</strong>: graphics programmer, rendering engineer, AR and VR developer.</li>
+</ul>
+<p>Show a reel under two minutes with breakdowns, and for technical roles a GitHub with a bpy tool and a shader.</p>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>Sections 4, 10, 11, 13 and 15 are the build-alongs: run <code>01</code> to <code>04</code> with <code>python3 &lt;file&gt;</code>, the <code>05</code> to <code>09</code> bpy scripts with <code>blender -b -P &lt;file&gt; -- &lt;args&gt;</code>, and <code>check_bpy_scripts.py</code> to check them without Blender. The code README lists every file and test result.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Homogeneous coordinates, MVP, NDC, gimbal lock, quaternion, slerp</strong></li>
+<li><strong>Normal, winding order, UV, topology, normal map, PBR, roughness</strong></li>
+<li><strong>Rasterization, z-buffer, barycentric weights, path tracing, denoising</strong></li>
+<li><strong>Vertex / fragment shader, GLSL, uniform</strong></li>
+<li><strong>Keyframe, interpolation, armature, skinning, FK, IK</strong></li>
+<li><strong>OBJ, FBX, glTF, USD, Eevee, Cycles, bpy</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why do 3D programs use 4x4 matrices for 3D points, and why does a direction get <code>w = 0</code>?</li>
+<li>What is gimbal lock, and why do animators&#39; tools use quaternions?</li>
+<li>Describe rasterization and path tracing in one sentence each. Which does Eevee use, and which Cycles?</li>
+<li>Which format would you use for an animated character going to Godot, and what do you apply in Blender first?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Add a mirror.</strong> Give <code>03_ray_tracer.py</code> a second sphere and a reflection ray <code>r = d - 2 (d · n) n</code>, mixing in half of what it sees. That is Whitted&#39;s 1980 idea.</li>
+<li><strong>Smooth the cube.</strong> In <code>02_software_rasterizer.py</code>, give each vertex a colour and blend them with the barycentric weights (Gouraud shading).</li>
+<li><strong>Render a dataset.</strong> Write a bpy script that randomises an object, camera and lights and renders 50 labelled images: synthetic training data for a vision model.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Physically Based Rendering: From Theory to Implementation</strong>, Matt Pharr, Wenzel Jakob and Greg Humphreys (free at <a href="https://pbr-book.org/" class="ext" rel="noopener">https://pbr-book.org/</a>): a full path tracer explained line by line.</li>
+<li><strong>Real-Time Rendering</strong>, Tomas Akenine-Moller, Eric Haines, Naty Hoffman and others: how games render, from shadow maps to PBR.</li>
+<li><strong>Fundamentals of Computer Graphics</strong>, Steve Marschner and Peter Shirley: the standard textbook on transforms, rasterization and ray tracing.</li>
+<li><strong>The Rendering Equation</strong>, James Kajiya (SIGGRAPH 1986): the equation every path tracer solves.</li>
+<li><strong>Animating Rotation with Quaternion Curves</strong>, Ken Shoemake (SIGGRAPH 1985): quaternions and slerp for animation.</li>
+<li><strong>3D Gaussian Splatting for Real-Time Radiance Field Rendering</strong>, Bernhard Kerbl and others (SIGGRAPH 2023): the method behind today&#39;s photo-to-3D tools.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="T13" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-T" href="../books/T12.html" rel="prev" data-book="T12"><small>← Previous on the Build-along tracks wing</small><strong>T12: GPU programming and CUDA</strong></a><span class="pn pn-next is-empty"></span></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

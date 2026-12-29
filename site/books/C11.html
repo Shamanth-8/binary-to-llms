@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C11: Mathematics for machine learning · Binary to LLMs</title>
+<meta name="description" content="Mathematics for machine learning. Linear algebra: vectors, dot products, matrices, inverses, eigenvectors, SVD and PCA; Calculus: derivatives, partial derivatives, the chain rule, gradients, and gradient descent from scratch; Probability: random variables, the main distributions, Bayes&#39; theorem,…">
+<meta property="og:title" content="C11: Mathematics for machine learning · Binary to LLMs">
+<meta property="og:description" content="Mathematics for machine learning. Linear algebra: vectors, dot products, matrices, inverses, eigenvectors, SVD and PCA; Calculus: derivatives, partial derivatives, the chain rule, gradients, and gradient descent from scratch; Probability: random variables, the main distributions, Bayes&#39; theorem,…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-C" data-book="C11" data-prev="books/C10.html" data-up="floors/1949.html" data-down="floors/1947.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-why-ml-is-mostly-maths">1. Why ML is mostly maths</a></li><li class="toc-2"><a href="#2-how-this-field-got-here">2. How this field got here</a></li><li class="toc-2"><a href="#3-vectors-and-the-dot-product">3. Vectors and the dot product</a></li><li class="toc-2"><a href="#4-matrices-and-matrix-multiplication">4. Matrices and matrix multiplication</a></li><li class="toc-2"><a href="#5-transpose-identity-inverse-and-solving-equations">5. Transpose, identity, inverse and solving equations</a></li><li class="toc-2"><a href="#6-eigenvalues-and-eigenvectors">6. Eigenvalues and eigenvectors</a></li><li class="toc-2"><a href="#7-svd-and-pca">7. SVD and PCA</a></li><li class="toc-2"><a href="#8-derivatives">8. Derivatives</a></li><li class="toc-2"><a href="#9-partial-derivatives-and-gradients">9. Partial derivatives and gradients</a></li><li class="toc-2"><a href="#10-the-chain-rule-the-heart-of-backpropagation">10. The chain rule: the heart of backpropagation</a></li><li class="toc-2"><a href="#11-gradient-descent-from-scratch">11. Gradient descent from scratch</a></li><li class="toc-2"><a href="#12-random-variables-and-distributions">12. Random variables and distributions</a></li><li class="toc-2"><a href="#13-bayes-theorem-with-a-worked-example">13. Bayes&#39; theorem, with a worked example</a></li><li class="toc-2"><a href="#14-expectation-and-variance">14. Expectation and variance</a></li><li class="toc-2"><a href="#15-maximum-likelihood-where-loss-functions-come-from">15. Maximum likelihood: where loss functions come from</a></li><li class="toc-2"><a href="#16-sampling-the-central-limit-theorem-and-confidence-intervals">16. Sampling, the central limit theorem and confidence intervals</a></li><li class="toc-2"><a href="#17-hypothesis-tests-and-ab-testing">17. Hypothesis tests and A/B testing</a></li><li class="toc-2"><a href="#18-information-theory-entropy-cross-entropy-and-kl-divergence">18. Information theory: entropy, cross-entropy and KL divergence</a></li><li class="toc-2"><a href="#19-optimization-convexity-sgd-momentum-and-adam">19. Optimization: convexity, SGD, momentum and Adam</a></li><li class="toc-2"><a href="#20-how-ai-is-changing-it">20. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-C" data-book-page="C11">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1948.html">Floor 1948</a></li><li><span aria-current="page">C11: Mathematics for machine learning</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-C">C</span> CS core · CS core (the university syllabus, explained)</p>
+  <h1><span class="book-head-id">C11</span> Mathematics for machine learning</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who can call <code>model.fit()</code> and wants to know what is happening inside, well enough to debug it and read papers · <strong>Before this:</strong> <a href="../books/M14.html">Lesson 14</a>, <a href="../books/M15.html">Lesson 15</a> · <strong>Time to read:</strong> about 60 minutes, plus 2 hours of building</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="C11" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/cs-core/C11-mathematics-for-machine-learning.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Linear algebra: vectors, dot products, matrices, inverses, eigenvectors, SVD and PCA</li><li>Calculus: derivatives, partial derivatives, the chain rule, gradients, and gradient descent from scratch</li><li>Probability: random variables, the main distributions, Bayes&#39; theorem, expectation, variance and maximum likelihood</li><li>Statistics: sampling, confidence intervals, hypothesis tests and A/B testing</li><li>Information theory: entropy, cross-entropy and KL divergence, and why they are loss functions</li><li>Optimization: convexity, SGD, momentum and Adam</li></ul></section>
+<aside class="callout callout-example real-life" aria-labelledby="example-title"><p class="callout-title" id="example-title"><span aria-hidden="true">🌍</span> Real-life example: Bayes&#39; theorem</p><p>A disease affects 1% of people. A test catches 99% of real cases (sensitivity) but also says positive for 5% of healthy people. You test positive. What&#39;s the chance you&#39;re sick? Most people guess about 99%. Take 10,000 people:</p><p><a href="#13-bayes-theorem-with-a-worked-example">Read it in the book</a></p></aside>
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M14.html" data-book="M14" title="Teaching machines to learn: classic AI and machine learning"><span class="chip-id">M14</span><span class="chip-title">Teaching machines to learn: classic AI and machine learning</span></a><a class="chip part-M" href="../books/M15.html" data-book="M15" title="Deep learning: neural networks wake up"><span class="chip-id">M15</span><span class="chip-title">Deep learning: neural networks wake up</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1948.html"><span class="chip-id">1948</span><span class="chip-title">Floor 1948</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C11-ml-math"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/cs-core/C11-ml-math</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-why-ml-is-mostly-maths">1. Why ML is mostly maths<a class="h-anchor" href="#1-why-ml-is-mostly-maths" aria-label="Link to this section">#</a></h2>
+<p>Strip away the libraries and every ML model is three things:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Part</th>
+<th>Maths behind it</th>
+<th>Example</th>
+</tr></thead>
+<tbody><tr><td><strong>The model</strong>: a function with adjustable numbers (parameters)</td>
+<td>Linear algebra</td>
+<td><code>y = W x + b</code>, stacked many times</td>
+</tr>
+<tr><td><strong>The loss</strong>: one number saying how wrong it is</td>
+<td>Probability and information theory</td>
+<td>Mean squared error, cross-entropy</td>
+</tr>
+<tr><td><strong>Training</strong>: change parameters to lower the loss</td>
+<td>Calculus and optimization</td>
+<td>Gradient descent, Adam</td>
+</tr>
+</tbody></table></div>
+<p>Judging whether a model is really better needs <strong>statistics</strong>.</p>
+<h2 id="2-how-this-field-got-here">2. How this field got here<a class="h-anchor" href="#2-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Idea</th>
+<th>Person</th>
+</tr></thead>
+<tbody><tr><td>1763</td>
+<td>Bayes&#39; theorem (published after his death)</td>
+<td>Thomas Bayes, later Pierre-Simon Laplace</td>
+</tr>
+<tr><td>1805 to 1809</td>
+<td>Least squares, fitting a line to noisy data</td>
+<td>Adrien-Marie Legendre, Carl Friedrich Gauss</td>
+</tr>
+<tr><td>1847</td>
+<td>Gradient descent</td>
+<td>Augustin-Louis Cauchy</td>
+</tr>
+<tr><td>1901, 1933</td>
+<td>Principal component analysis</td>
+<td>Karl Pearson, Harold Hotelling</td>
+</tr>
+<tr><td>1912 to 1922</td>
+<td>Maximum likelihood</td>
+<td>Ronald Fisher</td>
+</tr>
+<tr><td>1933</td>
+<td>Hypothesis testing framework</td>
+<td>Jerzy Neyman, Egon Pearson</td>
+</tr>
+<tr><td>1948</td>
+<td>Information theory and entropy</td>
+<td>Claude Shannon</td>
+</tr>
+<tr><td>1951</td>
+<td>Stochastic approximation (the root of SGD); KL divergence</td>
+<td>Herbert Robbins and Sutton Monro; Solomon Kullback and Richard Leibler</td>
+</tr>
+<tr><td>1964</td>
+<td>Momentum (&quot;heavy ball&quot; method)</td>
+<td>Boris Polyak</td>
+</tr>
+<tr><td>2014</td>
+<td>Adam optimizer</td>
+<td>Diederik Kingma, Jimmy Ba</td>
+</tr>
+</tbody></table></div>
+<p>Most of the maths inside today&#39;s language models is over 50 years old. Data, GPUs and software changed (Lesson 15).</p>
+<h2 id="3-vectors-and-the-dot-product">3. Vectors and the dot product<a class="h-anchor" href="#3-vectors-and-the-dot-product" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> A vector is a list of numbers describing one thing: a house as <code>[area, bedrooms, age]</code>, a word as a 768-number embedding (Lesson 19). Geometrically it is an arrow from the origin. The <strong>dot product</strong> asks &quot;how much do two arrows point the same way?&quot;</p>
+<p><strong>Formula.</strong></p>
+<div class="code-block"><pre><code class="hljs">a . b = a1*b1 + a2*b2 + ... + an*bn  =  |a| |b| cos(theta)
+|a|   = sqrt(a . a)                              (length, the &quot;norm&quot;)
+cosine_similarity(a, b) = (a . b) / (|a| |b|)    (1 same way, 0 unrelated, -1 opposite)</code></pre></div>
+<p><strong>Code.</strong></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+a, b = np.array([<span class="hljs-number">1.0</span>, <span class="hljs-number">2.0</span>, <span class="hljs-number">3.0</span>]), np.array([<span class="hljs-number">4.0</span>, <span class="hljs-number">5.0</span>, <span class="hljs-number">6.0</span>])
+<span class="hljs-built_in">print</span>(a @ b)                                           <span class="hljs-comment"># 32.0</span>
+<span class="hljs-built_in">print</span>(a @ b / (np.linalg.norm(a) * np.linalg.norm(b))) <span class="hljs-comment"># 0.9746</span></code></pre></div>
+<p>A neuron is a dot product plus a bias; semantic search ranks by cosine similarity.</p>
+<h2 id="4-matrices-and-matrix-multiplication">4. Matrices and matrix multiplication<a class="h-anchor" href="#4-matrices-and-matrix-multiplication" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> A matrix is a grid of numbers, best seen as a <strong>machine that transforms vectors</strong>: rotating, stretching or squashing them. A dataset is also a matrix: one row per example, one column per feature.</p>
+<p><strong>Formula.</strong> For A (n x k) and B (k x m), the product C = AB is n x m, and</p>
+<div class="code-block"><pre><code class="hljs">C[i][j] = row i of A  .  column j of B  = sum over t of A[i][t] * B[t][j]</code></pre></div>
+<p>The inner sizes must match: (n x <strong>k</strong>) times (<strong>k</strong> x m). Most shape errors in PyTorch are this rule broken. Order matters: AB is usually not BA.</p>
+<p><strong>Code.</strong></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">matmul_by_hand</span>(<span class="hljs-params">A, B</span>):
+    n, k, m = <span class="hljs-built_in">len</span>(A), <span class="hljs-built_in">len</span>(A[<span class="hljs-number">0</span>]), <span class="hljs-built_in">len</span>(B[<span class="hljs-number">0</span>])
+    <span class="hljs-keyword">return</span> [[<span class="hljs-built_in">sum</span>(A[i][t] * B[t][j] <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(k)) <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m)] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+
+A = np.array([[<span class="hljs-number">1.0</span>, <span class="hljs-number">2.0</span>], [<span class="hljs-number">3.0</span>, <span class="hljs-number">4.0</span>]]); B = np.array([[<span class="hljs-number">5.0</span>, <span class="hljs-number">6.0</span>], [<span class="hljs-number">7.0</span>, <span class="hljs-number">8.0</span>]])
+<span class="hljs-built_in">print</span>(A @ B)                  <span class="hljs-comment"># [[19. 22.] [43. 50.]], same as matmul_by_hand</span></code></pre></div>
+<p>A network layer is <code>X @ W + b</code>: a whole batch (rows of X) through all neurons (columns of W) in one multiply, which is what GPUs do fast.</p>
+<h2 id="5-transpose-identity-inverse-and-solving-equations">5. Transpose, identity, inverse and solving equations<a class="h-anchor" href="#5-transpose-identity-inverse-and-solving-equations" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> The <strong>transpose</strong> flips a matrix over its diagonal (rows become columns). The <strong>identity</strong> I does nothing, like multiplying by 1. The <strong>inverse</strong> undoes a transformation: if A stretches, A inverse un-stretches. Not every matrix has one: a matrix that squashes 2D down to a line has lost information you can&#39;t get back (it is <strong>singular</strong>, determinant 0).</p>
+<p><strong>Formula.</strong></p>
+<div class="code-block"><pre><code class="hljs">(A^T)[i][j] = A[j][i]          (AB)^T = B^T A^T
+A A^-1 = A^-1 A = I            to solve A x = b:  x = A^-1 b</code></pre></div>
+<p><strong>Code.</strong></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-built_in">print</span>(A.T)                              <span class="hljs-comment"># [[1. 3.] [2. 4.]]</span>
+<span class="hljs-built_in">print</span>(A @ np.linalg.inv(A))             <span class="hljs-comment"># identity</span>
+<span class="hljs-built_in">print</span>(np.linalg.solve(A, [<span class="hljs-number">5.0</span>, <span class="hljs-number">6.0</span>]))   <span class="hljs-comment"># [-4.   4.5]</span></code></pre></div>
+<p>Prefer <code>np.linalg.solve</code> to computing the inverse: faster and more stable. Linear regression even has a closed form, the <strong>normal equation</strong> <code>w = (X^T X)^-1 X^T y</code>, but big models use gradient descent (section 11).</p>
+<h2 id="6-eigenvalues-and-eigenvectors">6. Eigenvalues and eigenvectors<a class="h-anchor" href="#6-eigenvalues-and-eigenvectors" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> Most vectors change direction when a matrix acts on them. A few special directions only get <strong>stretched or shrunk</strong>. Those are <strong>eigenvectors</strong>, and the stretch factor is the <strong>eigenvalue</strong>. They are the &quot;natural axes&quot; of a transformation.</p>
+<p><strong>Formula.</strong></p>
+<div class="code-block"><pre><code class="hljs">A v = lambda v        (v not zero; lambda is a number)</code></pre></div>
+<p><strong>Code.</strong></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">M = np.array([[<span class="hljs-number">2.0</span>, <span class="hljs-number">1.0</span>], [<span class="hljs-number">1.0</span>, <span class="hljs-number">2.0</span>]])
+vals, vecs = np.linalg.eigh(M)          <span class="hljs-comment"># eigh: for symmetric matrices</span>
+<span class="hljs-built_in">print</span>(vals)                             <span class="hljs-comment"># [1. 3.]</span>
+v = vecs[:, <span class="hljs-number">1</span>]
+<span class="hljs-built_in">print</span>(np.allclose(M @ v, <span class="hljs-number">3</span> * v))        <span class="hljs-comment"># True: direction [1, 1] is stretched by 3</span></code></pre></div>
+<p>They power PCA (next section) and Google&#39;s original PageRank (the ranking is an eigenvector of the link matrix). For symmetric matrices, like covariance matrices, eigenvectors are perpendicular and eigenvalues real.</p>
+<h2 id="7-svd-and-pca">7. SVD and PCA<a class="h-anchor" href="#7-svd-and-pca" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> The <strong>singular value decomposition</strong> says every matrix, of any shape, is a rotation, then a stretch along the axes, then another rotation. The stretch amounts are the singular values. <strong>PCA</strong> uses this on centred data: find the directions along which the data varies most, and keep only the top few. That compresses 100 features into, say, 10 while keeping most of the information.</p>
+<p><strong>Formula.</strong></p>
+<div class="code-block"><pre><code class="hljs">X = U S V^T        U, V: orthogonal (rotations); S: diagonal, singular values s1 &gt;= s2 &gt;= ...
+PCA:  centre X, take the SVD; rows of V^T are the principal directions
+      share of variance explained by direction i = s_i^2 / sum of all s^2</code></pre></div>
+<p><strong>Code.</strong></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">pca</span>(<span class="hljs-params">X, k</span>):
+    Xc = X - X.mean(axis=<span class="hljs-number">0</span>)
+    U, S, Vt = np.linalg.svd(Xc, full_matrices=<span class="hljs-literal">False</span>)
+    explained = S**<span class="hljs-number">2</span> / (S**<span class="hljs-number">2</span>).<span class="hljs-built_in">sum</span>()
+    <span class="hljs-keyword">return</span> Xc @ Vt[:k].T, Vt[:k], explained[:k]
+
+<span class="hljs-comment"># 3 features, but really one hidden factor t: columns t, 2t + noise, tiny noise</span>
+Z, comps, expl = pca(X, <span class="hljs-number">2</span>)
+<span class="hljs-built_in">print</span>(expl)            <span class="hljs-comment"># about [0.999, 0.0005]: one direction holds almost everything</span></code></pre></div>
+<p>Low-rank ideas from SVD also power recommender systems and <strong>LoRA</strong> fine-tuning (Lesson 18).</p>
+<h2 id="8-derivatives">8. Derivatives<a class="h-anchor" href="#8-derivatives" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> A derivative is the <strong>slope</strong>: if I nudge the input a tiny bit, how much does the output change, and in which direction? Positive slope: going right goes up. Zero slope: a flat spot, possibly a minimum.</p>
+<p><strong>Formula.</strong></p>
+<div class="code-block"><pre><code class="hljs">f&#39;(x) = limit as h -&gt; 0 of (f(x + h) - f(x)) / h
+Rules: (x^n)&#39; = n x^(n-1)    (e^x)&#39; = e^x    (ln x)&#39; = 1/x    (sin x)&#39; = cos x</code></pre></div>
+<p><strong>Code.</strong> You can estimate any derivative numerically, which is also how you test a hand-written gradient:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">numerical_derivative</span>(<span class="hljs-params">f, x, h=<span class="hljs-number">1e-5</span></span>):
+    <span class="hljs-keyword">return</span> (f(x + h) - f(x - h)) / (<span class="hljs-number">2</span> * h)      <span class="hljs-comment"># central difference, more accurate</span>
+
+<span class="hljs-built_in">print</span>(numerical_derivative(<span class="hljs-keyword">lambda</span> x: x**<span class="hljs-number">3</span>, <span class="hljs-number">2.0</span>))   <span class="hljs-comment"># 12.0, and the rule gives 3 * 2^2 = 12</span></code></pre></div>
+<h2 id="9-partial-derivatives-and-gradients">9. Partial derivatives and gradients<a class="h-anchor" href="#9-partial-derivatives-and-gradients" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> A model has millions of parameters. A <strong>partial derivative</strong> asks how the output changes when you nudge <strong>one</strong> parameter and hold the rest still. Stack all the partials into a vector and you get the <strong>gradient</strong>: an arrow pointing in the direction of steepest uphill. Its negative points steepest downhill.</p>
+<p><strong>Formula.</strong> For <code>f(x, y) = (x - 3)^2 + 2(y + 1)^2</code>, a bowl with its bottom at (3, -1):</p>
+<div class="code-block"><pre><code class="hljs">df/dx = 2(x - 3)        df/dy = 4(y + 1)
+gradient = [df/dx, df/dy]          at (0, 0): [-6, 4]</code></pre></div>
+<p><strong>Code.</strong></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">bowl</span>(<span class="hljs-params">p</span>):      x, y = p; <span class="hljs-keyword">return</span> (x - <span class="hljs-number">3</span>)**<span class="hljs-number">2</span> + <span class="hljs-number">2</span>*(y + <span class="hljs-number">1</span>)**<span class="hljs-number">2</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bowl_grad</span>(<span class="hljs-params">p</span>): x, y = p; <span class="hljs-keyword">return</span> np.array([<span class="hljs-number">2</span>*(x - <span class="hljs-number">3</span>), <span class="hljs-number">4</span>*(y + <span class="hljs-number">1</span>)])
+
+<span class="hljs-built_in">print</span>(numerical_gradient(bowl, [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>]), bowl_grad([<span class="hljs-number">0</span>, <span class="hljs-number">0</span>]))   <span class="hljs-comment"># [-6. 4.] [-6 4]</span></code></pre></div>
+<h2 id="10-the-chain-rule-the-heart-of-backpropagation">10. The chain rule: the heart of backpropagation<a class="h-anchor" href="#10-the-chain-rule-the-heart-of-backpropagation" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> A neural network is functions inside functions: layer 3 of layer 2 of layer 1. If x changes y, and y changes z, then x changes z by &quot;how much x moves y&quot; times &quot;how much y moves z&quot;. Gears: if gear A turns B twice as fast, and B turns C three times as fast, A turns C six times as fast.</p>
+<p><strong>Formula.</strong></p>
+<div class="code-block"><pre><code class="hljs">if z = f(g(x)), then dz/dx = f&#39;(g(x)) * g&#39;(x)
+example: h(x) = sin(x^2)  -&gt;  h&#39;(x) = cos(x^2) * 2x</code></pre></div>
+<p><strong>Code.</strong></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">h = <span class="hljs-keyword">lambda</span> x: np.sin(x**<span class="hljs-number">2</span>)
+<span class="hljs-built_in">print</span>(numerical_derivative(h, <span class="hljs-number">1.3</span>), np.cos(<span class="hljs-number">1.3</span>**<span class="hljs-number">2</span>) * <span class="hljs-number">2</span> * <span class="hljs-number">1.3</span>)   <span class="hljs-comment"># both -0.309196</span></code></pre></div>
+<p><strong>Backpropagation</strong> is the chain rule applied from the loss backwards through every layer, reusing intermediate results so it costs about one forward pass. PyTorch&#39;s <code>loss.backward()</code> does it automatically (&quot;autograd&quot;).</p>
+<h2 id="11-gradient-descent-from-scratch">11. Gradient descent from scratch<a class="h-anchor" href="#11-gradient-descent-from-scratch" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> On a foggy hill (Lesson 15), feel the slope, step downhill, repeat. The <strong>learning rate</strong> is the step size: too small and you crawl, too big and you overshoot the valley and bounce ever higher.</p>
+<p><strong>Formula.</strong></p>
+<div class="code-block"><pre><code class="hljs">repeat:  theta  &lt;-  theta - learning_rate * gradient of loss at theta</code></pre></div>
+<p><strong>Code.</strong> First on the bowl, then fitting a real line <code>y = w x + b</code> to noisy data by minimizing mean squared error:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">gradient_descent</span>(<span class="hljs-params">grad, start, lr=<span class="hljs-number">0.1</span>, steps=<span class="hljs-number">100</span></span>):
+    p = np.asarray(start, <span class="hljs-built_in">float</span>)
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(steps):
+        p = p - lr * grad(p)
+    <span class="hljs-keyword">return</span> p
+
+<span class="hljs-built_in">print</span>(gradient_descent(bowl_grad, [<span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>]))        <span class="hljs-comment"># [ 3. -1.]  the bottom</span>
+<span class="hljs-built_in">print</span>(gradient_descent(bowl_grad, [<span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>], lr=<span class="hljs-number">0.6</span>, steps=<span class="hljs-number">10</span>))  <span class="hljs-comment"># y explodes to about 27.9</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fit_line_gd</span>(<span class="hljs-params">x, y, lr=<span class="hljs-number">0.05</span>, epochs=<span class="hljs-number">2000</span></span>):
+    w, b, n = <span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-built_in">len</span>(x)
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(epochs):
+        err = (w * x + b) - y                 <span class="hljs-comment"># prediction minus truth</span>
+        w -= lr * (<span class="hljs-number">2</span> / n) * np.<span class="hljs-built_in">sum</span>(err * x)   <span class="hljs-comment"># d(MSE)/dw</span>
+        b -= lr * (<span class="hljs-number">2</span> / n) * np.<span class="hljs-built_in">sum</span>(err)       <span class="hljs-comment"># d(MSE)/db</span>
+    <span class="hljs-keyword">return</span> w, b
+<span class="hljs-comment"># data made with w = 2.5, b = 1.0 plus noise  -&gt;  fitted about (2.501, 0.979)</span></code></pre></div>
+<p>Scale that loop to billions of parameters and you have deep learning.</p>
+<h2 id="12-random-variables-and-distributions">12. Random variables and distributions<a class="h-anchor" href="#12-random-variables-and-distributions" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> A <strong>random variable</strong> is a number decided by chance: a coin flip, today&#39;s clicks, a height. Its <strong>distribution</strong> says how likely each value is: a probability per value for discrete variables (a <strong>PMF</strong>), a density curve whose area is probability for continuous ones (a <strong>PDF</strong>).</p>
+<p><strong>Formula.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Distribution</th>
+<th>Models</th>
+<th>Formula</th>
+</tr></thead>
+<tbody><tr><td><strong>Bernoulli(p)</strong></td>
+<td>One yes/no trial: click or not, spam or not</td>
+<td>P(1) = p, P(0) = 1 - p</td>
+</tr>
+<tr><td><strong>Binomial(n, p)</strong></td>
+<td>Number of successes in n independent trials</td>
+<td>P(k) = C(n, k) p^k (1 - p)^(n - k)</td>
+</tr>
+<tr><td><strong>Normal(mu, sigma)</strong></td>
+<td>Heights, measurement noise, sums of many small effects</td>
+<td>pdf(x) = exp(-(x - mu)^2 / (2 sigma^2)) / (sigma sqrt(2 pi))</td>
+</tr>
+</tbody></table></div>
+<p><strong>Code.</strong></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> math
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">binomial_pmf</span>(<span class="hljs-params">k, n, p</span>): <span class="hljs-keyword">return</span> math.comb(n, k) * p**k * (<span class="hljs-number">1</span> - p)**(n - k)
+<span class="hljs-built_in">print</span>(binomial_pmf(<span class="hljs-number">3</span>, <span class="hljs-number">10</span>, <span class="hljs-number">0.5</span>))            <span class="hljs-comment"># 0.1172: exactly 3 heads in 10 fair flips</span>
+
+z = np.random.default_rng(<span class="hljs-number">0</span>).normal(size=<span class="hljs-number">100_000</span>)
+<span class="hljs-built_in">print</span>(np.mean(<span class="hljs-built_in">abs</span>(z) &lt; <span class="hljs-number">1</span>), np.mean(<span class="hljs-built_in">abs</span>(z) &lt; <span class="hljs-number">2</span>))   <span class="hljs-comment"># about 0.68 and 0.95</span></code></pre></div>
+<p>Memorise it: about 68% within one standard deviation, 95% within two.</p>
+<h2 id="13-bayes-theorem-with-a-worked-example">13. Bayes&#39; theorem, with a worked example<a class="h-anchor" href="#13-bayes-theorem-with-a-worked-example" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> Bayes tells you how to <strong>update a belief given new evidence</strong>, and stops you confusing &quot;how likely is the evidence if the claim is true&quot; with &quot;how likely is the claim given the evidence&quot;.</p>
+<p><strong>Formula.</strong></p>
+<div class="code-block"><pre><code class="hljs">P(A | B) = P(B | A) * P(A) / P(B)
+posterior = likelihood * prior / evidence</code></pre></div>
+<p><strong>Worked example.</strong> A disease affects 1% of people. A test catches 99% of real cases (sensitivity) but also says positive for 5% of healthy people. You test positive. What&#39;s the chance you&#39;re sick? Most people guess about 99%. Take 10,000 people:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th>Test positive</th>
+<th>Test negative</th>
+<th>Total</th>
+</tr></thead>
+<tbody><tr><td>Sick (1%)</td>
+<td>99</td>
+<td>1</td>
+<td>100</td>
+</tr>
+<tr><td>Healthy (99%)</td>
+<td>495</td>
+<td>9,405</td>
+<td>9,900</td>
+</tr>
+</tbody></table></div>
+<p>Of the 594 positives, only 99 are sick: <strong>99 / 594 = 16.7%</strong>. The disease is rare, so false alarms from the huge healthy group outnumber true cases.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">bayes_posterior</span>(<span class="hljs-params">prior, sensitivity, false_positive_rate</span>):
+    p_pos = sensitivity * prior + false_positive_rate * (<span class="hljs-number">1</span> - prior)
+    <span class="hljs-keyword">return</span> sensitivity * prior / p_pos
+
+<span class="hljs-built_in">print</span>(bayes_posterior(<span class="hljs-number">0.01</span>, <span class="hljs-number">0.99</span>, <span class="hljs-number">0.05</span>))   <span class="hljs-comment"># 0.1667</span></code></pre></div>
+<p>The same logic runs spam filters (Naive Bayes, Lesson 14) and explains why accuracy misleads on rare-event data.</p>
+<h2 id="14-expectation-and-variance">14. Expectation and variance<a class="h-anchor" href="#14-expectation-and-variance" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> The <strong>expectation</strong> (mean) is the long-run average, the balance point of the distribution. The <strong>variance</strong> measures spread: how far values typically land from the mean. Its square root, the <strong>standard deviation</strong>, is in the same units as the data.</p>
+<p><strong>Formula.</strong></p>
+<div class="code-block"><pre><code class="hljs">E[X]   = sum over values of x * P(x)
+Var[X] = E[(X - E[X])^2] = E[X^2] - (E[X])^2</code></pre></div>
+<p><strong>Code.</strong> A fair die:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">die, probs = np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">7</span>), np.full(<span class="hljs-number">6</span>, <span class="hljs-number">1</span>/<span class="hljs-number">6</span>)
+mean = die @ probs                          <span class="hljs-comment"># 3.5</span>
+var = ((die - mean)**<span class="hljs-number">2</span>) @ probs             <span class="hljs-comment"># 2.9167 (= 35/12)</span></code></pre></div>
+<p>The <strong>bias-variance trade-off</strong> (Lesson 14) uses exactly these words.</p>
+<h2 id="15-maximum-likelihood-where-loss-functions-come-from">15. Maximum likelihood: where loss functions come from<a class="h-anchor" href="#15-maximum-likelihood-where-loss-functions-come-from" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> You have data and a model with unknown parameters. <strong>Maximum likelihood estimation (MLE)</strong> picks the parameters that make the observed data <strong>most probable</strong>. Flip a coin 100 times, get 30 heads: the p that makes that most likely is 0.3.</p>
+<p><strong>Formula.</strong> Multiply the probability of each data point, and take the log so products become sums:</p>
+<div class="code-block"><pre><code class="hljs">theta_MLE = argmax over theta of  sum over i of log P(x_i | theta)
+Bernoulli: p_MLE = (number of 1s) / n
+Normal:    mu_MLE = sample mean,  sigma_MLE = sqrt(mean of (x - mu)^2)</code></pre></div>
+<p><strong>Code.</strong></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">heights = np.random.default_rng(<span class="hljs-number">0</span>).normal(<span class="hljs-number">170</span>, <span class="hljs-number">8</span>, <span class="hljs-number">5000</span>)
+<span class="hljs-built_in">print</span>(heights.mean(), heights.std())        <span class="hljs-comment"># about 170 and 8: MLE recovers the truth</span></code></pre></div>
+<p>The big payoff: <strong>training a model by minimizing a loss is usually MLE in disguise.</strong></p>
+<ul>
+<li>Assume Gaussian noise around predictions; MLE becomes minimizing <strong>mean squared error</strong>.</li>
+<li>Assume a Bernoulli (or categorical) output; MLE becomes minimizing <strong>cross-entropy</strong> (section 18).</li>
+</ul>
+<p>Minimizing &quot;negative log-likelihood&quot; is the same thing, and that&#39;s the name you&#39;ll see in papers.</p>
+<h2 id="16-sampling-the-central-limit-theorem-and-confidence-intervals">16. Sampling, the central limit theorem and confidence intervals<a class="h-anchor" href="#16-sampling-the-central-limit-theorem-and-confidence-intervals" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> You rarely see the whole population, only a <strong>sample</strong>. Different samples give different averages. The <strong>central limit theorem (CLT)</strong> says the average of a large enough sample is roughly normally distributed <strong>even if the data itself isn&#39;t</strong>, and its spread shrinks like 1 / sqrt(n). A <strong>confidence interval</strong> turns one sample into a range that captures the true value most of the time.</p>
+<p><strong>Formula.</strong></p>
+<div class="code-block"><pre><code class="hljs">standard error of the mean:  SE = s / sqrt(n)        (s = sample standard deviation)
+approximate 95% CI:          mean +/- 1.96 * SE</code></pre></div>
+<p><strong>Code.</strong></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">rng = np.random.default_rng(<span class="hljs-number">42</span>)
+skewed = rng.exponential(scale=<span class="hljs-number">2.0</span>, size=(<span class="hljs-number">10_000</span>, <span class="hljs-number">40</span>))   <span class="hljs-comment"># very lopsided data, true mean 2</span>
+means = skewed.mean(axis=<span class="hljs-number">1</span>)
+<span class="hljs-built_in">print</span>(means.std(), <span class="hljs-number">2.0</span> / np.sqrt(<span class="hljs-number">40</span>))    <span class="hljs-comment"># 0.315 vs 0.316: the CLT prediction holds</span>
+<span class="hljs-built_in">print</span>(ci_coverage())                     <span class="hljs-comment"># about 0.92: close to 0.95, a bit low for skewed data at n = 50</span></code></pre></div>
+<p>&quot;95% confidence&quot; means: repeat the experiment many times and about 95% of intervals built this way contain the true mean. The simulation shows the approximation is good but imperfect for lopsided data and small samples.</p>
+<h2 id="17-hypothesis-tests-and-ab-testing">17. Hypothesis tests and A/B testing<a class="h-anchor" href="#17-hypothesis-tests-and-ab-testing" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> You changed the &quot;Buy&quot; button and conversions went from 4.0% to 5.0%. Real improvement, or luck? A <strong>hypothesis test</strong> assumes the boring explanation (the <strong>null hypothesis</strong>: no difference) and asks how surprising your data would be if it were true. That surprise is the <strong>p-value</strong>. A small p-value (commonly below 0.05) means &quot;unlikely under the null&quot;, so you reject it.</p>
+<p><strong>Formula.</strong> Two-proportion z-test:</p>
+<div class="code-block"><pre><code class="hljs">pooled p = (conversions_A + conversions_B) / (n_A + n_B)
+SE = sqrt( p (1 - p) (1/n_A + 1/n_B) )
+z = (rate_B - rate_A) / SE        p-value = 2 * (1 - Phi(|z|))   (Phi: normal CDF)</code></pre></div>
+<p><strong>Code.</strong></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">lift, z, p = two_proportion_z_test(<span class="hljs-number">200</span>, <span class="hljs-number">5000</span>, <span class="hljs-number">250</span>, <span class="hljs-number">5000</span>)
+<span class="hljs-built_in">print</span>(lift, z, p)        <span class="hljs-comment"># 0.0100  2.412  0.0159  -&gt; significant at 0.05</span></code></pre></div>
+<p>Rules every data scientist learns, often the hard way:</p>
+<ol>
+<li><strong>Fix the sample size before you start.</strong> Stopping the moment p dips under 0.05 (&quot;peeking&quot;) produces false wins.</li>
+<li>A p-value is <strong>not</strong> the probability that B is better. Report the lift with a confidence interval.</li>
+<li><strong>Test many things and some &quot;win&quot; by chance</strong>: at 0.05, about 1 in 20 useless changes looks significant.</li>
+<li>Randomise users properly and check both groups look alike.</li>
+</ol>
+<h2 id="18-information-theory-entropy-cross-entropy-and-kl-divergence">18. Information theory: entropy, cross-entropy and KL divergence<a class="h-anchor" href="#18-information-theory-entropy-cross-entropy-and-kl-divergence" aria-label="Link to this section">#</a></h2>
+<p><strong>Intuition.</strong> Shannon asked: how many yes/no questions do you need, on average, to learn an outcome? A fair coin needs 1; a fair 8-sided die needs 3; a coin that lands heads 90% of the time needs less than 1 on average, because you&#39;re rarely surprised. That average surprise is <strong>entropy</strong>. <strong>Cross-entropy</strong> is the average surprise when reality follows p but you <strong>predicted</strong> q. <strong>KL divergence</strong> is the extra surprise caused by using q instead of the truth p.</p>
+<p><strong>Formula</strong> (log base 2 gives bits; natural log gives &quot;nats&quot;, used in ML):</p>
+<div class="code-block"><pre><code class="hljs">H(p)        = - sum p(x) log p(x)
+H(p, q)     = - sum p(x) log q(x)
+KL(p || q)  = sum p(x) log( p(x) / q(x) ) = H(p, q) - H(p)   &gt;= 0, and 0 only when q = p</code></pre></div>
+<p><strong>Code.</strong></p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-built_in">print</span>(entropy([<span class="hljs-number">0.5</span>, <span class="hljs-number">0.5</span>]), entropy([<span class="hljs-number">0.9</span>, <span class="hljs-number">0.1</span>]), entropy([<span class="hljs-number">1</span>/<span class="hljs-number">8</span>]*<span class="hljs-number">8</span>))   <span class="hljs-comment"># 1.0  0.469  3.0</span>
+p, q = [<span class="hljs-number">0.7</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.1</span>], [<span class="hljs-number">0.5</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.2</span>]
+<span class="hljs-built_in">print</span>(kl_divergence(p, q), kl_divergence(q, p))    <span class="hljs-comment"># 0.1228 vs 0.1328: not symmetric</span></code></pre></div>
+<p><strong>Why these are loss functions.</strong> For a classifier, p is the true label (one-hot: all probability on the right class) and q is the model&#39;s softmax output. Then H(p) = 0, so cross-entropy equals KL, and it reduces to <code>-log q(correct class)</code>: punish the model by how surprised it was by the truth. Its gradient with respect to the logits is beautifully simple, <code>softmax(z) - one_hot</code>:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">loss, grad = softmax_ce_loss_and_grad([<span class="hljs-number">2.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>], true_class=<span class="hljs-number">0</span>)
+<span class="hljs-built_in">print</span>(loss, grad)        <span class="hljs-comment"># 0.417  [-0.341  0.2424  0.0986]</span></code></pre></div>
+<p>Every LLM (Lessons 16 and 17) is trained by minimizing exactly this on the next token. KL also appears in RLHF (Lesson 18), keeping the tuned model close to the original.</p>
+<h2 id="19-optimization-convexity-sgd-momentum-and-adam">19. Optimization: convexity, SGD, momentum and Adam<a class="h-anchor" href="#19-optimization-convexity-sgd-momentum-and-adam" aria-label="Link to this section">#</a></h2>
+<p><strong>Convexity.</strong> <strong>Intuition:</strong> a convex function is a single bowl, so any downhill path reaches the one global minimum. Linear and logistic regression have convex losses; deep networks don&#39;t, yet gradient descent still finds good solutions in practice. <strong>Formula:</strong> f is convex if <code>f((a + b) / 2) &lt;= (f(a) + f(b)) / 2</code> for all a, b (the chord lies above the curve).</p>
+<p><strong>SGD.</strong> A gradient over millions of examples per step is slow, so <strong>stochastic gradient descent</strong> uses a small random <strong>mini-batch</strong>: noisy but cheap, and the noise can help escape flat spots.</p>
+<p><strong>Momentum.</strong> In a long narrow valley plain gradient descent zig-zags across the walls. Momentum keeps a running &quot;velocity&quot;, like a ball rolling downhill, so consistent directions speed up and the zig-zag cancels:</p>
+<div class="code-block"><pre><code class="hljs">v &lt;- beta * v + gradient          theta &lt;- theta - lr * v           (beta about 0.9)</code></pre></div>
+<p><strong>Adam</strong> keeps a running average of the gradient (m, like momentum) and of the squared gradient (v), and divides one by the square root of the other, giving every parameter its own step size. It is the default optimizer for most deep learning, including transformers (often as the AdamW variant).</p>
+<div class="code-block"><pre><code class="hljs">m &lt;- b1 m + (1 - b1) g          v &lt;- b2 v + (1 - b2) g^2
+m_hat = m / (1 - b1^t)          v_hat = v / (1 - b2^t)      (bias correction for early steps)
+theta &lt;- theta - lr * m_hat / (sqrt(v_hat) + eps)           (b1 = 0.9, b2 = 0.999)</code></pre></div>
+<p><strong>Code.</strong> All three on the narrow valley <code>f = 0.5 (x^2 + 50 y^2)</code>, starting at (10, 1):</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">adam</span>(<span class="hljs-params">lr=<span class="hljs-number">0.3</span>, b1=<span class="hljs-number">0.9</span>, b2=<span class="hljs-number">0.999</span>, eps=<span class="hljs-number">1e-8</span></span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">step</span>(<span class="hljs-params">p, g, s, t</span>):
+        s[<span class="hljs-string">&quot;m&quot;</span>] = b1 * s.get(<span class="hljs-string">&quot;m&quot;</span>, <span class="hljs-number">0.0</span>) + (<span class="hljs-number">1</span> - b1) * g
+        s[<span class="hljs-string">&quot;v&quot;</span>] = b2 * s.get(<span class="hljs-string">&quot;v&quot;</span>, <span class="hljs-number">0.0</span>) + (<span class="hljs-number">1</span> - b2) * g * g
+        m_hat, v_hat = s[<span class="hljs-string">&quot;m&quot;</span>] / (<span class="hljs-number">1</span> - b1**t), s[<span class="hljs-string">&quot;v&quot;</span>] / (<span class="hljs-number">1</span> - b2**t)
+        <span class="hljs-keyword">return</span> p - lr * m_hat / (np.sqrt(v_hat) + eps)
+    <span class="hljs-keyword">return</span> step</code></pre></div>
+<div class="code-block"><pre><code class="hljs">$ python3 optimizers.py
+SGD       after 100 steps: distance to minimum = 0.28362
+Momentum  after 100 steps: distance to minimum = 0.04525
+Adam      after 100 steps: distance to minimum = 0.05134
+logistic regression accuracy: 0.992</code></pre></div>
+<p>The same file trains logistic regression with mini-batch SGD using the section 18 gradient.</p>
+<h2 id="20-how-ai-is-changing-it">20. How AI is changing it<a class="h-anchor" href="#20-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Autodiff does the calculus.</strong> PyTorch and JAX compute gradients for you. You still need the maths to choose losses, read papers and debug NaNs or models that won&#39;t learn.</li>
+<li><strong>AI assistants</strong> explain derivations and write NumPy, but are sometimes confidently wrong: verify with a gradient check or a small simulation, as this lesson&#39;s tests do.</li>
+<li><strong>AI doing maths.</strong> DeepMind&#39;s AlphaTensor (2022) found faster ways to multiply certain matrices, and in 2024 its AlphaProof and AlphaGeometry 2 systems together reached silver-medal standard at the International Mathematical Olympiad.</li>
+<li><strong>Scale made statistics central.</strong> Evaluating LLMs means sampling, confidence intervals and significance tests on benchmarks; plenty of &quot;new model beats old&quot; claims fall inside the noise.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All files are in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C11-ml-math" class="ext code-link" rel="noopener">code/cs-core/C11-ml-math/</a>. Only NumPy is needed (plus pytest for the tests).</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> code/cs-core/C11-ml-math
+python3 calculus.py             <span class="hljs-comment"># any of the six files runs alone; see the README</span>
+python3 -m pytest -q            <span class="hljs-comment"># 24 tests</span></code></pre></div>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Vector / norm / dot product / cosine similarity</strong></li>
+<li><strong>Matrix / matrix multiply / transpose / identity / inverse / singular</strong></li>
+<li><strong>Eigenvector / eigenvalue / SVD / singular value / PCA / explained variance</strong></li>
+<li><strong>Derivative / partial derivative / gradient / chain rule / backpropagation / autograd</strong></li>
+<li><strong>Learning rate / gradient descent / mini-batch / SGD / momentum / Adam</strong></li>
+<li><strong>Random variable / PMF / PDF / Bernoulli / binomial / normal</strong></li>
+<li><strong>Prior / likelihood / posterior / expectation / variance</strong></li>
+<li><strong>Maximum likelihood / negative log-likelihood</strong></li>
+<li><strong>Sample / standard error / central limit theorem / confidence interval</strong></li>
+<li><strong>Null hypothesis / p-value / significance level / A/B test / peeking</strong></li>
+<li><strong>Entropy / cross-entropy / KL divergence / softmax / logit</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>A layer takes a batch X of shape (64, 784) and produces (64, 128). What shape must W be, and what does each entry of the output mean as a dot product?</li>
+<li>Explain in your own words why the positive test in section 13 means only a 16.7% chance of disease. What would make that number go up?</li>
+<li>Why is minimizing cross-entropy on a classifier the same as maximum likelihood, and why does it equal <code>-log q(correct class)</code> for one-hot labels?</li>
+<li>Plain gradient descent zig-zags in a narrow valley. How do momentum and Adam each fix that?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Add a gradient check to <code>calculus.py</code>: for a small 2-layer network written in NumPy, compare your hand-written backpropagation gradients with <code>numerical_gradient</code>. They should agree to about 6 decimal places.</li>
+<li>Run PCA on a real dataset such as scikit-learn&#39;s handwritten digits (64 features), plot the first two components coloured by digit, and see how many components keep 90% of the variance.</li>
+<li>Simulate peeking: run 1,000 fake A/B tests where A and B are identical, check the p-value after every 100 users, and stop at the first p &lt; 0.05. Count how many &quot;wins&quot; you get compared with testing once at the end.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>&quot;Mathematics for Machine Learning&quot;</strong> by Marc Peter Deisenroth, A. Aldo Faisal and Cheng Soon Ong: the full version of this lesson, free online at <a href="https://mml-book.github.io/" class="ext" rel="noopener">https://mml-book.github.io/</a></li>
+<li><strong>&quot;Convex Optimization&quot;</strong> by Stephen Boyd and Lieven Vandenberghe: the standard reference on optimization theory, free at <a href="https://web.stanford.edu/~boyd/cvxbook/" class="ext" rel="noopener">https://web.stanford.edu/~boyd/cvxbook/</a></li>
+<li><strong>&quot;Elements of Information Theory&quot;</strong> by Thomas Cover and Joy Thomas: entropy, KL and coding theory with proofs.</li>
+<li><strong>&quot;All of Statistics&quot;</strong> by Larry Wasserman: a fast, rigorous tour of probability and statistics for computer scientists.</li>
+<li><strong>&quot;Adam: A Method for Stochastic Optimization&quot;</strong> by Diederik Kingma and Jimmy Ba: the original paper, <a href="https://arxiv.org/abs/1412.6980" class="ext" rel="noopener">https://arxiv.org/abs/1412.6980</a></li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="C11" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-C" href="../books/C10.html" rel="prev" data-book="C10"><small>← Previous on the CS core wing</small><strong>C10: Cryptography for engineers</strong></a><span class="pn pn-next is-empty"></span></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

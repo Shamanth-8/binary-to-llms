@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6: C++ from scratch: C with superpowers · Binary to LLMs</title>
+<meta name="description" content="C++ from scratch: C with superpowers. Where C++ came from and how its standards evolved from C++98 to C++23; What C++ adds on top of C, and how to compile it; iostream, std::string, std::vector and references; Classes: constructors, destructors and RAII, C++&#39;s most important idea; Inheritance and…">
+<meta property="og:title" content="M6: C++ from scratch: C with superpowers · Binary to LLMs">
+<meta property="og:description" content="C++ from scratch: C with superpowers. Where C++ came from and how its standards evolved from C++98 to C++23; What C++ adds on top of C, and how to compile it; iostream, std::string, std::vector and references; Classes: constructors, destructors and RAII, C++&#39;s most important idea; Inheritance and…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M6" data-next="books/G2.html" data-prev="books/M5.html" data-up="floors/1980.html" data-down="floors/1978.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-a-short-history">1. A short history</a></li><li class="toc-2"><a href="#2-what-c-adds-to-c">2. What C++ adds to C</a></li><li class="toc-2"><a href="#3-hello-c">3. Hello, C++</a></li><li class="toc-2"><a href="#4-stdstring-and-stdvector">4. std::string and std::vector</a></li><li class="toc-2"><a href="#5-references">5. References</a></li><li class="toc-2"><a href="#6-classes-constructors-destructors-and-raii">6. Classes, constructors, destructors and RAII</a></li><li class="toc-2"><a href="#7-inheritance-and-virtual-functions">7. Inheritance and virtual functions</a></li><li class="toc-2"><a href="#8-templates-write-once-use-with-any-type">8. Templates: write once, use with any type</a></li><li class="toc-2"><a href="#9-the-stl-containers-and-algorithms">9. The STL: containers and algorithms</a></li><li class="toc-2"><a href="#10-smart-pointers-heap-memory-without-delete">10. Smart pointers: heap memory without delete</a></li><li class="toc-2"><a href="#11-lambdas-small-functions-you-can-pass-around">11. Lambdas: small functions you can pass around</a></li><li class="toc-2"><a href="#12-modern-c-style-in-ten-rules">12. Modern C++ style in ten rules</a></li><li class="toc-2"><a href="#13-where-c-is-used-today">13. Where C++ is used today</a></li><li class="toc-2"><a href="#14-calling-c-from-python-with-pybind11">14. Calling C++ from Python with pybind11</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M6">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1979.html">Floor 1979</a></li><li><span aria-current="page">M6: C++ from scratch: C with superpowers</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M6</span> C++ from scratch: C with superpowers</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 1979 to today · <strong>Time to read:</strong> about 60 minutes, plus a couple of hours of building</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M6" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/06-cpp-from-scratch.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Where C++ came from and how its standards evolved from C++98 to C++23</li><li>What C++ adds on top of C, and how to compile it</li><li><code>iostream</code>, <code>std::string</code>, <code>std::vector</code> and references</li><li>Classes: constructors, destructors and <strong>RAII</strong>, C++&#39;s most important idea</li><li>Inheritance and virtual functions</li><li>Templates, the STL containers and algorithms</li><li>Smart pointers (<code>unique_ptr</code>, <code>shared_ptr</code>) and lambdas</li><li>What &quot;modern C++&quot; style means, and where C++ is used today (including inside PyTorch)</li><li>Build along: a shop inventory with classes, vectors and a save file</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1979.html"><span class="chip-id">1979</span><span class="chip-title">Floor 1979</span></a><a class="chip chip-floor" href="../floors/1985.html"><span class="chip-id">1985</span><span class="chip-title">Floor 1985</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/06-cpp"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/06-cpp</span></a><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/06-cpp/inventory"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/06-cpp/inventory</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-a-short-history">1. A short history<a class="h-anchor" href="#1-a-short-history" aria-label="Link to this section">#</a></h2>
+<p>In 1979 <strong>Bjarne Stroustrup</strong>, a Danish computer scientist at Bell Labs (the same building where C was born, Lesson 5), wanted two things at once: the <em>speed</em> of C and the <em>organisation</em> of Simula, a language from Norway that had introduced classes and objects (Lesson 9). So he added classes to C and called it <strong>&quot;C with Classes&quot;</strong>.</p>
+<p>In 1983 it was renamed <strong>C++</strong>. <code>++</code> is C&#39;s &quot;add one&quot; operator, so the name is a programmer joke: &quot;one better than C&quot;. In <strong>1985</strong> it was released commercially along with Stroustrup&#39;s book <em>The C++ Programming Language</em>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Standard</th>
+<th>What it brought</th>
+</tr></thead>
+<tbody><tr><td><strong>C++98</strong></td>
+<td>First ISO standard. The STL (Standard Template Library): <code>vector</code>, <code>map</code>, <code>sort</code></td>
+</tr>
+<tr><td>C++03</td>
+<td>Bug fixes</td>
+</tr>
+<tr><td><strong>C++11</strong></td>
+<td>The big one, so different it was called &quot;modern C++&quot;: <code>auto</code>, range-based <code>for</code>, lambdas, smart pointers, move semantics, threads</td>
+</tr>
+<tr><td>C++14</td>
+<td>Polish: <code>make_unique</code>, generic lambdas</td>
+</tr>
+<tr><td><strong>C++17</strong></td>
+<td>Structured bindings, <code>std::optional</code>, <code>std::filesystem</code>, <code>if constexpr</code></td>
+</tr>
+<tr><td><strong>C++20</strong></td>
+<td>Concepts, ranges, coroutines, modules. Another large step</td>
+</tr>
+<tr><td>C++23</td>
+<td><code>std::print</code>, <code>std::expected</code>, more ranges</td>
+</tr>
+</tbody></table></div>
+<p>A new standard now arrives every three years; the next one, C++26, adds <strong>reflection</strong> (code that can inspect its own types). All examples in this lesson use <strong>C++17</strong>, which every current compiler fully supports.</p>
+<h2 id="2-what-c-adds-to-c">2. What C++ adds to C<a class="h-anchor" href="#2-what-c-adds-to-c" aria-label="Link to this section">#</a></h2>
+<p>C++ started as a superset of C, so almost everything from Lesson 5 still works. On top of it you get:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>C</th>
+<th>C++</th>
+</tr></thead>
+<tbody><tr><td><code>printf</code>, <code>scanf</code></td>
+<td><code>std::cout &lt;&lt;</code>, <code>std::cin &gt;&gt;</code> (type-safe)</td>
+</tr>
+<tr><td><code>char name[32]</code> + <code>strcpy</code></td>
+<td><code>std::string</code> that grows by itself</td>
+</tr>
+<tr><td><code>malloc</code>/<code>realloc</code> array</td>
+<td><code>std::vector</code></td>
+</tr>
+<tr><td>pointers to change arguments</td>
+<td><strong>references</strong> (<code>int&amp;</code>)</td>
+</tr>
+<tr><td><code>struct</code> + functions</td>
+<td><strong>classes</strong> with methods, constructors, destructors</td>
+</tr>
+<tr><td><code>malloc</code>/<code>free</code></td>
+<td><strong>RAII</strong> and smart pointers, so freeing is automatic</td>
+</tr>
+<tr><td>write <code>max_int</code>, <code>max_double</code> ...</td>
+<td><strong>templates</strong>: write <code>max&lt;T&gt;</code> once</td>
+</tr>
+<tr><td>write your own sort, list, hash table</td>
+<td>the <strong>STL</strong>: <code>sort</code>, <code>map</code>, <code>unordered_map</code> ...</td>
+</tr>
+<tr><td>return <code>-1</code> on error</td>
+<td><strong>exceptions</strong> (<code>throw</code>, <code>try</code>, <code>catch</code>)</td>
+</tr>
+</tbody></table></div>
+<p>Compile with <code>g++</code> instead of <code>gcc</code>, and name files <code>.cpp</code>:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">g++ -std=c++17 -Wall -Wextra -g 01_hello.cpp -o 01_hello</code></pre></div>
+<p>The same four-step pipeline from Lesson 5 runs underneath.</p>
+<h2 id="3-hello-c">3. Hello, C++<a class="h-anchor" href="#3-hello-c" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-comment">// 01_hello.cpp</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::cout &lt;&lt; <span class="hljs-string">&quot;Hello, C++!\n&quot;</span>;
+
+    std::string name = <span class="hljs-string">&quot;Sham&quot;</span>;
+    <span class="hljs-type">int</span> year = <span class="hljs-number">2026</span>;
+    std::cout &lt;&lt; <span class="hljs-string">&quot;Hi &quot;</span> &lt;&lt; name &lt;&lt; <span class="hljs-string">&quot;, welcome to &quot;</span> &lt;&lt; year &lt;&lt; <span class="hljs-string">&quot;.\n&quot;</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<ul>
+<li><code>std::cout</code> is &quot;standard output&quot;. <code>&lt;&lt;</code> pushes values into it, and it works out each value&#39;s type by itself, so no <code>%d</code> or <code>%s</code> codes to get wrong.</li>
+<li><code>std::</code> is a <strong>namespace</strong>, a family name that stops clashes. The standard library lives in <code>std</code>. You&#39;ll see <code>using namespace std;</code> in tutorials to skip typing <code>std::</code>. Avoid it in real code: it pulls hundreds of names into your program.</li>
+<li><code>//</code> starts a one-line comment.</li>
+</ul>
+<h2 id="4-stdstring-and-stdvector">4. std::string and std::vector<a class="h-anchor" href="#4-stdstring-and-stdvector" aria-label="Link to this section">#</a></h2>
+<p>These two replace most of the risky C code from Lesson 5.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp">std::string first = <span class="hljs-string">&quot;Shamanth&quot;</span>;
+std::string full = first + <span class="hljs-string">&quot; Patel&quot;</span>;            <span class="hljs-comment">// + joins strings</span>
+std::cout &lt;&lt; full &lt;&lt; <span class="hljs-string">&quot; has &quot;</span> &lt;&lt; full.<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&quot; characters\n&quot;</span>;   <span class="hljs-comment">// 14</span>
+<span class="hljs-keyword">if</span> (full.<span class="hljs-built_in">find</span>(<span class="hljs-string">&quot;Patel&quot;</span>) != std::string::npos) { <span class="hljs-comment">/* found */</span> }
+<span class="hljs-keyword">if</span> (full == <span class="hljs-string">&quot;Shamanth Patel&quot;</span>) { <span class="hljs-comment">/* == compares the text, unlike C */</span> }
+
+std::vector&lt;<span class="hljs-type">int</span>&gt; marks = {<span class="hljs-number">88</span>, <span class="hljs-number">92</span>, <span class="hljs-number">75</span>};
+marks.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">64</span>);                             <span class="hljs-comment">// like Python&#x27;s append</span>
+marks.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">99</span>);
+
+<span class="hljs-type">int</span> sum = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> m : marks) {                            <span class="hljs-comment">// like &quot;for m in marks:&quot;</span>
+    sum += m;
+}
+std::cout &lt;&lt; marks.<span class="hljs-built_in">at</span>(<span class="hljs-number">1</span>) &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;                <span class="hljs-comment">// 92, with a bounds check</span>
+std::cout &lt;&lt; marks.<span class="hljs-built_in">at</span>(<span class="hljs-number">10</span>) &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;               <span class="hljs-comment">// throws std::out_of_range</span></code></pre></div>
+<p>No <code>malloc</code>, no <code>free</code>, no <code>&#39;\0&#39;</code>, no buffer overflow. The vector manages its own heap memory and frees it when it goes out of scope (section 6 explains how). <code>marks[10]</code> still works without a check, for speed, just like C. Use <code>.at()</code> while learning.</p>
+<p><code>auto</code> lets the compiler work out a type for you: <code>for (const auto&amp; n : names)</code> saves writing <code>const std::string&amp;</code>.</p>
+<h2 id="5-references">5. References<a class="h-anchor" href="#5-references" aria-label="Link to this section">#</a></h2>
+<p>A <strong>reference</strong> is a second name for an existing variable. It does what a C pointer does for function arguments, with cleaner syntax and no NULL:</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">double_it</span><span class="hljs-params">(<span class="hljs-type">int</span>&amp; x)</span> </span>{      <span class="hljs-comment">// &amp; in a type means &quot;reference to&quot;</span>
+    x *= <span class="hljs-number">2</span>;                   <span class="hljs-comment">// no * needed</span>
+}
+
+<span class="hljs-type">int</span> score = <span class="hljs-number">30</span>;
+<span class="hljs-built_in">double_it</span>(score);             <span class="hljs-comment">// no &amp; needed at the call</span>
+<span class="hljs-comment">// score is now 60</span></code></pre></div>
+<p>Compare with C: <code>void double_it(int *x) { *x *= 2; }</code> called as <code>double_it(&amp;score)</code>. Same machine code underneath; easier to read and harder to misuse.</p>
+<p>The most common use is <strong><code>const&amp;</code></strong>: pass a big object without copying it, and promise not to change it.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">average</span><span class="hljs-params">(<span class="hljs-type">const</span> std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; v)</span> </span>{   <span class="hljs-comment">// no copy of the whole vector</span>
+    <span class="hljs-type">double</span> sum = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : v) sum += x;
+    <span class="hljs-keyword">return</span> v.<span class="hljs-built_in">empty</span>() ? <span class="hljs-number">0.0</span> : sum / v.<span class="hljs-built_in">size</span>();
+}</code></pre></div>
+<p>Rule of thumb: small things (<code>int</code>, <code>double</code>) by value; big things (<code>string</code>, <code>vector</code>, your classes) by <code>const&amp;</code>; things the function must change by <code>&amp;</code>.</p>
+<h2 id="6-classes-constructors-destructors-and-raii">6. Classes, constructors, destructors and RAII<a class="h-anchor" href="#6-classes-constructors-destructors-and-raii" aria-label="Link to this section">#</a></h2>
+<p>A <strong>class</strong> bundles data with the functions that work on it, like a Python class. The big difference: C++ lets you control <em>exactly</em> when an object is created and destroyed.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">BankAccount</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">BankAccount</span>(std::string owner, <span class="hljs-type">double</span> opening)      <span class="hljs-comment">// constructor</span>
+        : <span class="hljs-built_in">owner_</span>(std::<span class="hljs-built_in">move</span>(owner)), <span class="hljs-built_in">balance_</span>(opening) {
+        std::cout &lt;&lt; <span class="hljs-string">&quot;  [open account for &quot;</span> &lt;&lt; owner_ &lt;&lt; <span class="hljs-string">&quot;]\n&quot;</span>;
+    }
+
+    ~<span class="hljs-built_in">BankAccount</span>() {                                     <span class="hljs-comment">// destructor</span>
+        std::cout &lt;&lt; <span class="hljs-string">&quot;  [close account for &quot;</span> &lt;&lt; owner_ &lt;&lt; <span class="hljs-string">&quot;]\n&quot;</span>;
+    }
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">deposit</span><span class="hljs-params">(<span class="hljs-type">double</span> amount)</span> </span>{ <span class="hljs-keyword">if</span> (amount &gt; <span class="hljs-number">0</span>) balance_ += amount; }
+
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">withdraw</span><span class="hljs-params">(<span class="hljs-type">double</span> amount)</span> </span>{
+        <span class="hljs-keyword">if</span> (amount &lt;= <span class="hljs-number">0</span> || amount &gt; balance_) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+        balance_ -= amount;
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    }
+
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">balance</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> balance_; }         <span class="hljs-comment">// const: read-only method</span>
+
+<span class="hljs-keyword">private</span>:
+    std::string owner_;
+    <span class="hljs-type">double</span> balance_;
+};</code></pre></div>
+<ul>
+<li><strong>Constructor</strong>: same name as the class, runs when an object is created. Python&#39;s <code>__init__</code>. The <code>: owner_(...), balance_(...)</code> part is the <strong>member initialiser list</strong>, the preferred way to set fields.</li>
+<li><strong>Destructor</strong>: <code>~</code> plus the class name, runs automatically when the object is destroyed. Python has <code>__del__</code>, but you never know when it runs. In C++ you know exactly.</li>
+<li><strong><code>public</code> / <code>private</code></strong>: outside code can call <code>deposit</code> but cannot touch <code>balance_</code> directly. Python only has the <code>_name</code> convention; C++ enforces it.</li>
+<li>The trailing <code>_</code> on member names is just a common style.</li>
+</ul>
+<p>Now the key part. Objects created inside <code>{ }</code> are destroyed at the closing <code>}</code>, in reverse order:</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::cout &lt;&lt; <span class="hljs-string">&quot;start of main\n&quot;</span>;
+    {
+        <span class="hljs-function">BankAccount <span class="hljs-title">acc</span><span class="hljs-params">(<span class="hljs-string">&quot;Sham&quot;</span>, <span class="hljs-number">1000.0</span>)</span></span>;
+        acc.<span class="hljs-built_in">deposit</span>(<span class="hljs-number">500.0</span>);
+        <span class="hljs-keyword">if</span> (!acc.<span class="hljs-built_in">withdraw</span>(<span class="hljs-number">5000.0</span>)) {
+            std::cout &lt;&lt; <span class="hljs-string">&quot;withdraw 5000 refused, not enough money\n&quot;</span>;
+        }
+        acc.<span class="hljs-built_in">withdraw</span>(<span class="hljs-number">200.0</span>);
+        std::cout &lt;&lt; <span class="hljs-string">&quot;Sham has Rs &quot;</span> &lt;&lt; acc.<span class="hljs-built_in">balance</span>() &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+        <span class="hljs-function">LogFile <span class="hljs-title">log</span><span class="hljs-params">(<span class="hljs-string">&quot;bank_log.txt&quot;</span>)</span></span>;       <span class="hljs-comment">// a class that opens a file</span>
+        log.<span class="hljs-built_in">write</span>(<span class="hljs-string">&quot;balance checked&quot;</span>);
+        std::cout &lt;&lt; <span class="hljs-string">&quot;end of block\n&quot;</span>;
+    }   <span class="hljs-comment">// &lt;- both destructors run here</span>
+    std::cout &lt;&lt; <span class="hljs-string">&quot;end of main\n&quot;</span>;
+}</code></pre></div>
+<div class="code-block"><pre><code class="hljs">start of main
+  [open account for Sham]
+withdraw 5000 refused, not enough money
+Sham has Rs 1300
+  [log file opened]
+end of block
+  [log file closed]
+  [close account for Sham]
+end of main</code></pre></div>
+<p>This is <strong>RAII</strong>: <em>Resource Acquisition Is Initialisation</em>. The name is awkward but the idea is simple: <strong>tie every resource (memory, a file, a lock, a network connection) to an object. The constructor acquires it, the destructor releases it.</strong> Because destructors always run when the scope ends, even if an exception is thrown, you can&#39;t forget to clean up. <code>std::string</code>, <code>std::vector</code>, <code>std::ofstream</code> and smart pointers are all RAII classes. It&#39;s how C++ solves C&#39;s leak and use-after-free problems without a garbage collector. Python&#39;s <code>with open(...) as f:</code> is the same idea, added later.</p>
+<h2 id="7-inheritance-and-virtual-functions">7. Inheritance and virtual functions<a class="h-anchor" href="#7-inheritance-and-virtual-functions" aria-label="Link to this section">#</a></h2>
+<p>A class can <strong>inherit</strong> from another, getting its members and adding or changing behaviour.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Shape</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-keyword">virtual</span> ~<span class="hljs-built_in">Shape</span>() = <span class="hljs-keyword">default</span>;              <span class="hljs-comment">// base classes need a virtual destructor</span>
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">double</span> <span class="hljs-title">area</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>= <span class="hljs-number">0</span>;         <span class="hljs-comment">// &quot;= 0&quot;: every child MUST provide this</span>
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> std::string <span class="hljs-title">name</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;shape&quot;</span>; }
+};
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Circle</span> : <span class="hljs-keyword">public</span> Shape {                <span class="hljs-comment">// a Circle IS A Shape</span>
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-keyword">explicit</span> <span class="hljs-title">Circle</span><span class="hljs-params">(<span class="hljs-type">double</span> r)</span> : r_(r) {</span>}
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">area</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> <span class="hljs-keyword">override</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-number">3.14159</span> * r_ * r_; }
+    <span class="hljs-function">std::string <span class="hljs-title">name</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> <span class="hljs-keyword">override</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;circle&quot;</span>; }
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-type">double</span> r_;
+};</code></pre></div>
+<p>With <code>Rectangle</code> and <code>Square</code> defined the same way (see <code>05_inheritance.cpp</code>), you can keep different shapes in one list and treat them all as <code>Shape</code>:</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp">std::vector&lt;std::unique_ptr&lt;Shape&gt;&gt; shapes;
+shapes.<span class="hljs-built_in">push_back</span>(std::<span class="hljs-built_in">make_unique</span>&lt;Circle&gt;(<span class="hljs-number">1.0</span>));
+shapes.<span class="hljs-built_in">push_back</span>(std::<span class="hljs-built_in">make_unique</span>&lt;Rectangle&gt;(<span class="hljs-number">3.0</span>, <span class="hljs-number">4.0</span>));
+shapes.<span class="hljs-built_in">push_back</span>(std::<span class="hljs-built_in">make_unique</span>&lt;Square&gt;(<span class="hljs-number">2.0</span>));
+
+<span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; s : shapes) {
+    std::cout &lt;&lt; s-&gt;<span class="hljs-built_in">name</span>() &lt;&lt; <span class="hljs-string">&quot; area = &quot;</span> &lt;&lt; s-&gt;<span class="hljs-built_in">area</span>() &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+}</code></pre></div>
+<div class="code-block"><pre><code class="hljs">circle area = 3.14159
+rectangle area = 12
+square area = 4</code></pre></div>
+<p><strong><code>virtual</code></strong> tells C++ to pick the right <code>area()</code> at run time based on the <em>real</em> object, not the type of the pointer. In Python every method behaves this way automatically. C++ makes you ask for it, because the run-time lookup (through a hidden table of function pointers called the <strong>vtable</strong>) costs a tiny bit of speed. <strong><code>override</code></strong> asks the compiler to check you really are replacing a parent method, which catches typos. A class with an <code>= 0</code> method is <strong>abstract</strong>: you can&#39;t create a plain <code>Shape</code>.</p>
+<h2 id="8-templates-write-once-use-with-any-type">8. Templates: write once, use with any type<a class="h-anchor" href="#8-templates-write-once-use-with-any-type" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-function">T <span class="hljs-title">biggest</span><span class="hljs-params">(<span class="hljs-type">const</span> std::vector&lt;T&gt;&amp; items)</span> </span>{
+    T best = items.<span class="hljs-built_in">at</span>(<span class="hljs-number">0</span>);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> T&amp; x : items) {
+        <span class="hljs-keyword">if</span> (x &gt; best) best = x;
+    }
+    <span class="hljs-keyword">return</span> best;
+}
+
+<span class="hljs-built_in">biggest</span>(std::vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">72</span>, <span class="hljs-number">95</span>, <span class="hljs-number">88</span>});                     <span class="hljs-comment">// 95</span>
+<span class="hljs-built_in">biggest</span>(std::vector&lt;<span class="hljs-type">double</span>&gt;{<span class="hljs-number">19.5</span>, <span class="hljs-number">4.25</span>, <span class="hljs-number">99.99</span>});           <span class="hljs-comment">// 99.99</span>
+<span class="hljs-built_in">biggest</span>(std::vector&lt;std::string&gt;{<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-string">&quot;Meera&quot;</span>, <span class="hljs-string">&quot;Ravi&quot;</span>}); <span class="hljs-comment">// &quot;Ravi&quot;</span></code></pre></div>
+<p>Python gets this for free with duck typing, checked at run time. A C++ <strong>template</strong> is a recipe: for each type you use, the compiler writes and optimises a separate copy at compile time. So it&#39;s as fast as hand-written code, and a type without <code>&gt;</code> is caught before the program ever runs. The cost is longer compile times and, famously, very long error messages. <code>std::vector&lt;int&gt;</code> is itself a class template: <code>vector&lt;T&gt;</code> with <code>T = int</code>. C++20 <strong>concepts</strong> let you state requirements like &quot;T must support <code>&gt;</code>&quot;, which makes those errors much shorter.</p>
+<h2 id="9-the-stl-containers-and-algorithms">9. The STL: containers and algorithms<a class="h-anchor" href="#9-the-stl-containers-and-algorithms" aria-label="Link to this section">#</a></h2>
+<p>The Standard Template Library gives you tested, fast data structures. Your Python knowledge maps over directly:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>C++ container</th>
+<th>Python cousin</th>
+<th>Notes</th>
+</tr></thead>
+<tbody><tr><td><code>std::vector&lt;T&gt;</code></td>
+<td><code>list</code></td>
+<td>the default choice; items side by side in memory</td>
+</tr>
+<tr><td><code>std::array&lt;T, N&gt;</code></td>
+<td>fixed tuple</td>
+<td>size fixed at compile time</td>
+</tr>
+<tr><td><code>std::string</code></td>
+<td><code>str</code></td>
+<td>but it&#39;s changeable</td>
+</tr>
+<tr><td><code>std::unordered_map&lt;K, V&gt;</code></td>
+<td><code>dict</code></td>
+<td>hash table, fastest lookups</td>
+</tr>
+<tr><td><code>std::map&lt;K, V&gt;</code></td>
+<td><code>dict</code> kept sorted by key</td>
+<td>slower, but ordered</td>
+</tr>
+<tr><td><code>std::unordered_set&lt;T&gt;</code>, <code>std::set&lt;T&gt;</code></td>
+<td><code>set</code></td>
+<td>unordered (fast) or sorted</td>
+</tr>
+<tr><td><code>std::deque&lt;T&gt;</code></td>
+<td><code>collections.deque</code></td>
+<td>fast at both ends</td>
+</tr>
+<tr><td><code>std::priority_queue&lt;T&gt;</code></td>
+<td><code>heapq</code></td>
+<td>biggest item on top</td>
+</tr>
+</tbody></table></div>
+<p>And <code>&lt;algorithm&gt;</code> gives you functions that work on any container:</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp">std::vector&lt;<span class="hljs-type">int</span>&gt; v = {<span class="hljs-number">42</span>, <span class="hljs-number">7</span>, <span class="hljs-number">19</span>, <span class="hljs-number">88</span>, <span class="hljs-number">3</span>, <span class="hljs-number">56</span>};
+std::<span class="hljs-built_in">sort</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>());                                  <span class="hljs-comment">// 3 7 19 42 56 88</span>
+<span class="hljs-type">int</span> total = std::<span class="hljs-built_in">accumulate</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>(), <span class="hljs-number">0</span>);             <span class="hljs-comment">// 215</span>
+<span class="hljs-keyword">auto</span> big = std::<span class="hljs-built_in">count_if</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>(), [](<span class="hljs-type">int</span> x) { <span class="hljs-keyword">return</span> x &gt; <span class="hljs-number">20</span>; });   <span class="hljs-comment">// 3</span>
+
+std::map&lt;std::string, <span class="hljs-type">int</span>&gt; marks = {{<span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-number">74</span>}, {<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-number">88</span>}};
+marks[<span class="hljs-string">&quot;Meera&quot;</span>] = <span class="hljs-number">95</span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; [name, m] : marks) {        <span class="hljs-comment">// C++17 structured binding</span>
+    std::cout &lt;&lt; name &lt;&lt; <span class="hljs-string">&quot;: &quot;</span> &lt;&lt; m &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;  <span class="hljs-comment">// Asha, Meera, Ravi: sorted by key</span>
+}</code></pre></div>
+<p><code>v.begin()</code> and <code>v.end()</code> are <strong>iterators</strong>, pointer-like objects marking the start and one-past-the-end. Algorithms take a range as a pair of iterators. C++20 ranges let you write just <code>std::ranges::sort(v)</code>.</p>
+<h2 id="10-smart-pointers-heap-memory-without-delete">10. Smart pointers: heap memory without delete<a class="h-anchor" href="#10-smart-pointers-heap-memory-without-delete" aria-label="Link to this section">#</a></h2>
+<p>C++ has <code>new</code> and <code>delete</code>, its versions of <code>malloc</code> and <code>free</code>. In modern C++ you should almost never type them. Use a smart pointer, an RAII class that deletes for you.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp">{
+    <span class="hljs-keyword">auto</span> m = std::<span class="hljs-built_in">make_unique</span>&lt;Model&gt;(<span class="hljs-string">&quot;tiny-llm&quot;</span>);   <span class="hljs-comment">// allocate</span>
+    <span class="hljs-keyword">auto</span> moved = std::<span class="hljs-built_in">move</span>(m);                      <span class="hljs-comment">// hand ownership over</span>
+}                                                   <span class="hljs-comment">// freed here, automatically</span>
+
+std::shared_ptr&lt;Model&gt; keep;
+{
+    <span class="hljs-keyword">auto</span> a = std::<span class="hljs-built_in">make_shared</span>&lt;Model&gt;(<span class="hljs-string">&quot;embedder&quot;</span>);
+    <span class="hljs-keyword">auto</span> b = a;                                     <span class="hljs-comment">// owners: 2</span>
+    keep = b;                                       <span class="hljs-comment">// owners: 3</span>
+}                                                   <span class="hljs-comment">// a and b gone; owners: 1</span>
+keep.<span class="hljs-built_in">reset</span>();                                       <span class="hljs-comment">// last owner lets go: freed</span></code></pre></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Smart pointer</th>
+<th>Owners</th>
+<th>Use it when</th>
+</tr></thead>
+<tbody><tr><td><code>std::unique_ptr&lt;T&gt;</code></td>
+<td>exactly one; can be moved, not copied</td>
+<td>almost always. Zero extra cost over a raw pointer</td>
+</tr>
+<tr><td><code>std::shared_ptr&lt;T&gt;</code></td>
+<td>many; keeps a count, frees at zero</td>
+<td>several parts of a program genuinely share an object</td>
+</tr>
+<tr><td><code>std::weak_ptr&lt;T&gt;</code></td>
+<td>watches a <code>shared_ptr</code> without owning</td>
+<td>breaking cycles (A owns B, B points back to A)</td>
+</tr>
+</tbody></table></div>
+<p><code>shared_ptr</code>&#39;s counting is how Python manages memory too: every Python object carries a <strong>reference count</strong>, and CPython frees it when the count hits zero. Run <code>08_smart_pointers.cpp</code> to watch the <code>load</code> and <code>free</code> messages appear at exactly the lines you expect.</p>
+<h2 id="11-lambdas-small-functions-you-can-pass-around">11. Lambdas: small functions you can pass around<a class="h-anchor" href="#11-lambdas-small-functions-you-can-pass-around" aria-label="Link to this section">#</a></h2>
+<p>A <strong>lambda</strong> is an unnamed function written inline, like Python&#39;s <code>lambda</code>, but it can hold several statements.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-keyword">auto</span> square = [](<span class="hljs-type">int</span> x) { <span class="hljs-keyword">return</span> x * x; };       <span class="hljs-comment">// square(9) == 81</span>
+
+<span class="hljs-type">int</span> bonus = <span class="hljs-number">5</span>;
+<span class="hljs-keyword">auto</span> add_bonus = [bonus](<span class="hljs-type">int</span> m) { <span class="hljs-keyword">return</span> m + bonus; };   <span class="hljs-comment">// copies bonus in</span>
+
+<span class="hljs-type">int</span> counter = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">auto</span> tick = [&amp;counter]() { counter++; };                 <span class="hljs-comment">// uses counter by reference</span>
+
+std::<span class="hljs-built_in">sort</span>(cls.<span class="hljs-built_in">begin</span>(), cls.<span class="hljs-built_in">end</span>(),
+          [](<span class="hljs-type">const</span> Student&amp; a, <span class="hljs-type">const</span> Student&amp; b) { <span class="hljs-keyword">return</span> a.marks &gt; b.marks; });
+<span class="hljs-comment">// Python: cls.sort(key=lambda s: -s.marks)</span></code></pre></div>
+<p>The <code>[ ]</code> part is the <strong>capture list</strong>: which outside variables the lambda can see, copied (<code>[bonus]</code>) or by reference (<code>[&amp;counter]</code>). <code>[&amp;]</code> captures everything by reference, which is handy but can leave a lambda pointing at variables that no longer exist.</p>
+<h2 id="12-modern-c-style-in-ten-rules">12. Modern C++ style in ten rules<a class="h-anchor" href="#12-modern-c-style-in-ten-rules" aria-label="Link to this section">#</a></h2>
+<p>C++ is huge, with 45 years of features. Modern code uses a sensible subset:</p>
+<ol>
+<li>Use <code>std::vector</code> and <code>std::string</code>, not raw arrays and <code>char*</code>.</li>
+<li>Never write <code>new</code>/<code>delete</code>; use <code>std::make_unique</code> (or <code>make_shared</code>).</li>
+<li>Wrap every resource in an RAII class.</li>
+<li>Pass big objects by <code>const&amp;</code>.</li>
+<li>Mark methods that don&#39;t change the object <code>const</code>, and use <code>override</code>.</li>
+<li>Use <code>auto</code> when the type is obvious or very long.</li>
+<li>Use range-based <code>for</code> and STL algorithms instead of index loops where you can.</li>
+<li>Prefer <code>std::optional</code> or exceptions to magic return values like <code>-1</code>.</li>
+<li>Compile with <code>-Wall -Wextra</code>, and test with <code>-fsanitize=address</code>.</li>
+<li>Pick one standard (C++17 or C++20) and stick to it across the project.</li>
+</ol>
+<h2 id="13-where-c-is-used-today">13. Where C++ is used today<a class="h-anchor" href="#13-where-c-is-used-today" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Area</th>
+<th>Examples</th>
+</tr></thead>
+<tbody><tr><td>Game engines</td>
+<td>Unreal Engine, most AAA games; Unity&#39;s engine core</td>
+</tr>
+<tr><td>Finance and trading</td>
+<td>low-latency trading systems, where microseconds are money</td>
+</tr>
+<tr><td>Browsers</td>
+<td>Chrome (and its V8 JavaScript engine), Firefox (alongside Rust)</td>
+</tr>
+<tr><td>AI frameworks</td>
+<td>the core of <strong>PyTorch</strong> (ATen, LibTorch), TensorFlow, ONNX Runtime</td>
+</tr>
+<tr><td>Running LLMs locally</td>
+<td><strong>llama.cpp</strong>, a popular way to run open models on a laptop (Lesson 23)</td>
+</tr>
+<tr><td>Databases and infrastructure</td>
+<td>MySQL, MongoDB, ClickHouse, much of Google&#39;s and Meta&#39;s backend</td>
+</tr>
+<tr><td>Desktop apps</td>
+<td>Adobe Photoshop, Microsoft Office, Blender</td>
+</tr>
+<tr><td>Embedded and robotics</td>
+<td>cars, drones, ROS robots</td>
+</tr>
+</tbody></table></div>
+<p>Notice the AI rows. When you write <code>torch.matmul(a, b)</code> in Python, the real work happens in C++ and CUDA. Python is the friendly steering wheel; C++ is the engine.</p>
+<h2 id="14-calling-c-from-python-with-pybind11">14. Calling C++ from Python with pybind11<a class="h-anchor" href="#14-calling-c-from-python-with-pybind11" aria-label="Link to this section">#</a></h2>
+<p>So how does Python call C++? The most popular bridge is <strong>pybind11</strong> (PyTorch uses it). You write a C++ function plus a few lines describing it:</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;pybind11/pybind11.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;pybind11/stl.h&gt;</span>          <span class="hljs-comment">// converts Python lists &lt;-&gt; std::vector</span></span>
+
+<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">dot</span><span class="hljs-params">(<span class="hljs-type">const</span> std::vector&lt;<span class="hljs-type">double</span>&gt;&amp; a, <span class="hljs-type">const</span> std::vector&lt;<span class="hljs-type">double</span>&gt;&amp; b)</span> </span>{
+    <span class="hljs-type">double</span> sum = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>; i &lt; a.<span class="hljs-built_in">size</span>(); i++) sum += a[i] * b[i];
+    <span class="hljs-keyword">return</span> sum;
+}
+
+<span class="hljs-built_in">PYBIND11_MODULE</span>(fastmath, m) {
+    m.<span class="hljs-built_in">def</span>(<span class="hljs-string">&quot;dot&quot;</span>, &amp;dot, <span class="hljs-string">&quot;dot product of two lists&quot;</span>);
+}</code></pre></div>
+<p>Compile it into a shared library and Python can <code>import fastmath; fastmath.dot([1, 2, 3], [4, 5, 6])</code>. The full file with build commands is <code>code/06-cpp/pybind_example.cpp</code>. It needs <code>pip install pybind11</code>, so it isn&#39;t part of the Makefile. Newer projects also use <strong>nanobind</strong> (a lighter successor by the same author) or Cython.</p>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All examples are in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/06-cpp" class="ext code-link" rel="noopener"><code>code/06-cpp/</code></a>, with a README listing each file&#39;s expected output. Run <code>make</code> to build them all, then run each one and read its source side by side.</p>
+<p>Then build the project in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/06-cpp/inventory" class="ext code-link" rel="noopener"><code>code/06-cpp/inventory/</code></a>: a shop inventory with an <code>Item</code> class, an <code>Inventory</code> class that owns a <code>std::vector&lt;Item&gt;</code>, STL algorithms (<code>sort</code>, <code>remove_if</code>, <code>accumulate</code>), <code>std::optional</code> for safe number parsing, and RAII file streams that save to <code>inventory.txt</code>.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> code/06-cpp/inventory
+make
+./inventory add pen 50 10
+./inventory add notebook 20 45.5
+./inventory add eraser 3 5
+./inventory sell notebook 4
+./inventory sell eraser 10       <span class="hljs-comment"># refused: only 3 in stock</span>
+./inventory list
+./inventory low                  <span class="hljs-comment"># items with fewer than 5 in stock</span>
+./inventory value</code></pre></div>
+<div class="code-block"><pre><code class="hljs">Item             Qty     Price       Value
+eraser             3      5.00       15.00
+notebook          16     45.50      728.00
+pen               50     10.00      500.00
+Item             Qty     Price       Value
+eraser             3      5.00       15.00
+Total stock value: Rs 1243.00</code></pre></div>
+<p>Compare it with the C grade book from Lesson 5: no <code>malloc</code>, no <code>free</code>, no <code>strcpy</code>, no <code>fclose</code>, yet nothing leaks. Run <code>make asan</code> and <code>valgrind ./inventory list</code> to confirm.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Namespace (<code>std::</code>)</strong>, <strong><code>iostream</code></strong>, <strong><code>std::string</code></strong>, <strong><code>std::vector</code></strong></li>
+<li><strong>Reference (<code>&amp;</code>)</strong>, <strong><code>const&amp;</code></strong>, <strong><code>auto</code></strong></li>
+<li><strong>Class</strong>, <strong>constructor</strong>, <strong>destructor</strong>, <strong>member initialiser list</strong>, <strong><code>public</code> / <code>private</code></strong></li>
+<li><strong>RAII</strong> (Resource Acquisition Is Initialisation)</li>
+<li><strong>Inheritance</strong>, <strong><code>virtual</code></strong>, <strong><code>override</code></strong>, <strong>abstract class</strong>, <strong>vtable</strong></li>
+<li><strong>Template</strong>, <strong>concepts</strong></li>
+<li><strong>STL</strong>, <strong>container</strong>, <strong>iterator</strong>, <strong>algorithm</strong></li>
+<li><strong><code>unique_ptr</code></strong>, <strong><code>shared_ptr</code></strong>, <strong><code>weak_ptr</code></strong>, <strong>move</strong>, <strong>reference count</strong></li>
+<li><strong>Lambda</strong>, <strong>capture list</strong></li>
+<li><strong>pybind11</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>What is RAII, and how does it stop the memory leaks and unclosed files that are easy to create in C?</li>
+<li>When should a function take a parameter by value, by <code>&amp;</code>, and by <code>const&amp;</code>?</li>
+<li>What does <code>virtual</code> do, and what would <code>s-&gt;area()</code> print for a <code>Circle</code> stored as a <code>Shape</code> pointer if <code>area</code> were <em>not</em> virtual?</li>
+<li>What is the difference between <code>unique_ptr</code> and <code>shared_ptr</code>, and which one should be your default?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Add a <code>Triangle</code></strong> to <code>05_inheritance.cpp</code> with base and height, override <code>area()</code> and <code>name()</code>, and add one to the vector. Then misspell <code>name</code> as <code>Name</code> in Triangle: with <code>override</code> the compiler stops you; without it, the program builds and quietly prints <code>shape</code>. That silent bug is why <code>override</code> exists.</li>
+<li><strong>Add a reorder report</strong> to the inventory: <code>./inventory low 20</code> already lists items under 20; add a command <code>reorder N</code> that prints how many of each low item to buy to bring it up to N, using <code>std::for_each</code> or a range-based <code>for</code>.</li>
+<li><strong>Word counter.</strong> Read a text file with <code>std::ifstream</code>, count each word in an <code>std::unordered_map&lt;std::string, int&gt;</code>, copy the pairs into a <code>std::vector</code>, sort by count with a lambda, and print the top 10. Then do the same in five lines of Python with <code>collections.Counter</code> and compare both the code and the speed on a large file.</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M5.html">Lesson 5</a> · <strong>Next:</strong> <a href="../books/M7.html">Lesson 7: High-level languages, compilers and interpreters</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M6" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M5.html" rel="prev" data-book="M5"><small>← Previous on the Start-here path</small><strong>M5: C from scratch: the language under everything</strong></a><a class="pn pn-next part-G" href="../books/G2.html" rel="next" data-book="G2"><small>Next → on the Start-here path</small><strong>G2: Python in depth</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

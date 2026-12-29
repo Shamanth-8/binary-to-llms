@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M19: Giving models memory: embeddings, vector databases and RAG · Binary to LLMs</title>
+<meta name="description" content="Giving models memory: embeddings, vector databases and RAG. What embeddings are and how they capture meaning as numbers; How cosine similarity measures &quot;closeness&quot; of meaning; What vector databases do and which ones you&#39;ll meet; How retrieval-augmented generation (RAG) works, step by step; How to…">
+<meta property="og:title" content="M19: Giving models memory: embeddings, vector databases and RAG · Binary to LLMs">
+<meta property="og:description" content="Giving models memory: embeddings, vector databases and RAG. What embeddings are and how they capture meaning as numbers; How cosine similarity measures &quot;closeness&quot; of meaning; What vector databases do and which ones you&#39;ll meet; How retrieval-augmented generation (RAG) works, step by step; How to…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M19" data-next="books/M20.html" data-prev="books/M18.html" data-up="floors/2014.html" data-down="floors/2012.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-the-problem-models-dont-know-your-data">1. The problem: models don&#39;t know your data</a></li><li class="toc-2"><a href="#2-embeddings-meaning-as-a-list-of-numbers">2. Embeddings: meaning as a list of numbers</a></li><li class="toc-2"><a href="#3-cosine-similarity">3. Cosine similarity</a></li><li class="toc-2"><a href="#4-vector-databases">4. Vector databases</a></li><li class="toc-2"><a href="#5-rag-retrieval-augmented-generation">5. RAG: retrieval-augmented generation</a></li><li class="toc-2"><a href="#6-chunking-the-unglamorous-part-that-decides-quality">6. Chunking: the unglamorous part that decides quality</a></li><li class="toc-2"><a href="#7-evaluating-rag">7. Evaluating RAG</a></li><li class="toc-2"><a href="#8-long-context-vs-rag">8. Long context vs RAG</a></li><li class="toc-2"><a href="#9-graphrag">9. GraphRAG</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M19">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/2013.html">Floor 2013</a></li><li><span aria-current="page">M19: Giving models memory: embeddings, vector databases and RAG</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · The current AI era</p>
+  <h1><span class="book-head-id">M19</span> Giving models memory: embeddings, vector databases and RAG</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 2013 to today · <strong>Time to read:</strong> about 35 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M19" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/19-rag-embeddings-and-vector-databases.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>What embeddings are and how they capture meaning as numbers</li><li>How cosine similarity measures &quot;closeness&quot; of meaning</li><li>What vector databases do and which ones you&#39;ll meet</li><li>How retrieval-augmented generation (RAG) works, step by step</li><li>How to evaluate a RAG system</li><li>When to use a long context window instead, and what GraphRAG adds</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/2013.html"><span class="chip-id">2013</span><span class="chip-title">Floor 2013</span></a><a class="chip chip-floor" href="../floors/2020.html"><span class="chip-id">2020</span><span class="chip-title">Floor 2020</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-the-problem-models-dont-know-your-data">1. The problem: models don&#39;t know your data<a class="h-anchor" href="#1-the-problem-models-dont-know-your-data" aria-label="Link to this section">#</a></h2>
+<p>An LLM only knows what was in its training data (Lesson 17), up to a cut-off date. It knows nothing about your company&#39;s policies, last week&#39;s news, or the PDF your professor shared. It also forgets everything between chats. Retraining for every new document is far too slow and expensive.</p>
+<p>The fix: <strong>find the relevant text yourself and put it in the prompt.</strong> To find text by meaning rather than exact words, we need embeddings.</p>
+<h2 id="2-embeddings-meaning-as-a-list-of-numbers">2. Embeddings: meaning as a list of numbers<a class="h-anchor" href="#2-embeddings-meaning-as-a-list-of-numbers" aria-label="Link to this section">#</a></h2>
+<p>An <strong>embedding</strong> is a vector (a list of numbers) that represents a piece of text so that texts with similar meanings get similar vectors.</p>
+<ul>
+<li><strong>word2vec (Mikolov et al., Google, 2013)</strong> learned a vector for each word by predicting nearby words. It became famous for arithmetic like <code>king - man + woman ≈ queen</code>. <strong>GloVe</strong> (Stanford, 2014) was a popular alternative.</li>
+<li>Word vectors have a weakness: &quot;bank&quot; gets one vector whether it means a river bank or HDFC Bank. Transformer models (Lesson 16) fixed this with <strong>contextual</strong> embeddings.</li>
+<li><strong>Sentence embeddings</strong> represent a whole sentence or paragraph as one vector. <strong>Sentence-BERT</strong> (2019) made this practical, and the <code>sentence-transformers</code> library made it easy. Today most AI providers also offer embedding models through an API.</li>
+</ul>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># pip install sentence-transformers</span>
+<span class="hljs-keyword">from</span> sentence_transformers <span class="hljs-keyword">import</span> SentenceTransformer
+model = SentenceTransformer(<span class="hljs-string">&quot;all-MiniLM-L6-v2&quot;</span>)      <span class="hljs-comment"># small, free, 384 numbers per text</span>
+vecs = model.encode([<span class="hljs-string">&quot;How do I reset my password?&quot;</span>,
+                     <span class="hljs-string">&quot;I forgot my login details&quot;</span>,
+                     <span class="hljs-string">&quot;Best biryani in Bangalore&quot;</span>])
+<span class="hljs-built_in">print</span>(vecs.shape)    <span class="hljs-comment"># (3, 384)</span></code></pre></div>
+<p>The first two sentences share almost no words but will get close vectors. The third will be far away.</p>
+<h2 id="3-cosine-similarity">3. Cosine similarity<a class="h-anchor" href="#3-cosine-similarity" aria-label="Link to this section">#</a></h2>
+<p>To compare two embeddings we usually use <strong>cosine similarity</strong>: the cosine of the angle between the vectors. It ranges from 1 (same direction, same meaning) through 0 (unrelated) to -1 (opposite).</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">cosine</span>(<span class="hljs-params">a, b</span>):
+    <span class="hljs-keyword">return</span> np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
+
+password = np.array([<span class="hljs-number">0.9</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.0</span>])     <span class="hljs-comment"># toy 3-number embeddings</span>
+login    = np.array([<span class="hljs-number">0.8</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.1</span>])
+biryani  = np.array([<span class="hljs-number">0.0</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.95</span>])
+
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">round</span>(cosine(password, login), <span class="hljs-number">2</span>))    <span class="hljs-comment"># about 0.98, very similar</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">round</span>(cosine(password, biryani), <span class="hljs-number">2</span>))  <span class="hljs-comment"># about 0.01, unrelated</span></code></pre></div>
+<p>Real embeddings have hundreds or thousands of numbers, but the maths is exactly this.</p>
+<h2 id="4-vector-databases">4. Vector databases<a class="h-anchor" href="#4-vector-databases" aria-label="Link to this section">#</a></h2>
+<p>If you have a million chunks of text, comparing your question against every one is slow. A <strong>vector database</strong> stores embeddings and finds the nearest ones quickly using <strong>approximate nearest neighbour (ANN)</strong> indexes such as <strong>HNSW</strong> (a layered graph you can hop through) or <strong>IVF</strong> (group vectors into clusters, search only the closest clusters). &quot;Approximate&quot; means it may occasionally miss the exact best match in exchange for huge speed-ups.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Tool</th>
+<th>What it is</th>
+</tr></thead>
+<tbody><tr><td><strong>FAISS</strong> (Facebook AI Research, 2017)</td>
+<td>A library, not a server. Very fast; great for experiments and embedding inside apps</td>
+</tr>
+<tr><td><strong>Chroma</strong></td>
+<td>Lightweight open-source vector store, popular for prototypes</td>
+</tr>
+<tr><td><strong>Pinecone</strong></td>
+<td>Fully managed cloud vector database</td>
+</tr>
+<tr><td><strong>Weaviate</strong>, <strong>Qdrant</strong>, <strong>Milvus</strong></td>
+<td>Open-source vector databases you can self-host or use as a cloud service</td>
+</tr>
+<tr><td><strong>pgvector</strong></td>
+<td>An extension that adds vector columns and search to PostgreSQL (Lesson 11)</td>
+</tr>
+</tbody></table></div>
+<p>For a student project or a small company, pgvector or Chroma is usually enough. If you already use PostgreSQL, pgvector keeps everything in one database, with normal SQL filters next to vector search.</p>
+<h2 id="5-rag-retrieval-augmented-generation">5. RAG: retrieval-augmented generation<a class="h-anchor" href="#5-rag-retrieval-augmented-generation" aria-label="Link to this section">#</a></h2>
+<p><strong>RAG</strong> was named in a 2020 paper by Lewis et al. (Facebook AI Research with University College London and New York University). The idea: before the model answers, <strong>retrieve</strong> relevant documents and <strong>augment</strong> the prompt with them, so the model <strong>generates</strong> an answer grounded in that text.</p>
+<p>A RAG system has two phases.</p>
+<p><strong>Indexing (done once, and again when documents change):</strong></p>
+<ol>
+<li><strong>Load</strong> documents (PDFs, web pages, tickets, database rows)</li>
+<li><strong>Chunk</strong> them into pieces</li>
+<li><strong>Embed</strong> each chunk</li>
+<li><strong>Store</strong> vectors plus the original text and metadata (source, page, date)</li>
+</ol>
+<p><strong>Answering (every question):</strong></p>
+<ol>
+<li><strong>Embed</strong> the user&#39;s question</li>
+<li><strong>Retrieve</strong> the top-k most similar chunks (often k = 3 to 10)</li>
+<li>Optionally <strong>rerank</strong> them with a more accurate model</li>
+<li><strong>Build a prompt</strong> with the chunks and the question</li>
+<li><strong>Generate</strong> the answer, ideally citing the sources</li>
+</ol>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># Minimal RAG pipeline (pseudocode; swap in any embedding model, vector DB and LLM)</span>
+chunks = chunk(load_pdfs(<span class="hljs-string">&quot;policies/&quot;</span>), size=<span class="hljs-number">500</span>, overlap=<span class="hljs-number">50</span>)
+db.add(texts=chunks, vectors=embed(chunks))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">answer</span>(<span class="hljs-params">question</span>):
+    hits = db.search(embed(question), top_k=<span class="hljs-number">5</span>)
+    context = <span class="hljs-string">&quot;\n\n&quot;</span>.join(<span class="hljs-string">f&quot;[<span class="hljs-subst">{i}</span>] <span class="hljs-subst">{h.text}</span> (source: <span class="hljs-subst">{h.source}</span>)&quot;</span> <span class="hljs-keyword">for</span> i, h <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(hits))
+    prompt = <span class="hljs-string">f&quot;&quot;&quot;Answer using only the context below. Cite sources like [0].
+If the answer is not in the context, say you don&#x27;t know.
+
+Context:
+<span class="hljs-subst">{context}</span>
+
+Question: <span class="hljs-subst">{question}</span>&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> llm(prompt)</code></pre></div>
+<p>That &quot;say you don&#39;t know&quot; line matters: it is one of the simplest ways to reduce hallucination.</p>
+<h2 id="6-chunking-the-unglamorous-part-that-decides-quality">6. Chunking: the unglamorous part that decides quality<a class="h-anchor" href="#6-chunking-the-unglamorous-part-that-decides-quality" aria-label="Link to this section">#</a></h2>
+<p>How you split documents often matters more than which database you pick.</p>
+<ul>
+<li><strong>Fixed size with overlap</strong>: for example 500 tokens per chunk with 50 tokens overlap so sentences aren&#39;t cut off without context. Simple and a good default.</li>
+<li><strong>Structure-aware</strong>: split on headings, sections, paragraphs or functions in code. Keeps related ideas together.</li>
+<li><strong>Too small</strong> and a chunk loses context (&quot;it increased by 12%&quot;: what did?). <strong>Too big</strong> and the useful sentence is buried, and you waste tokens.</li>
+<li>Store <strong>metadata</strong> (title, section, date, access rights) so you can filter, cite and respect who may see what.</li>
+</ul>
+<p>Two common upgrades: <strong>hybrid search</strong> combines vector search with old-fashioned keyword search (BM25), which helps with exact names, codes and IDs; and a <strong>reranker</strong> re-scores the top results for better precision.</p>
+<h2 id="7-evaluating-rag">7. Evaluating RAG<a class="h-anchor" href="#7-evaluating-rag" aria-label="Link to this section">#</a></h2>
+<p>&quot;It looks right&quot; is not an evaluation. Build a small test set of real questions with known answers and sources, then measure two things separately:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Part</th>
+<th>Question to ask</th>
+<th>Example metrics</th>
+</tr></thead>
+<tbody><tr><td><strong>Retrieval</strong></td>
+<td>Did we fetch the right chunks?</td>
+<td>Recall@k (was the right chunk in the top k?), MRR (how high was it ranked?)</td>
+</tr>
+<tr><td><strong>Generation</strong></td>
+<td>Is the answer correct and backed by the chunks?</td>
+<td>Faithfulness (no claims beyond the context), answer relevance, correctness</td>
+</tr>
+</tbody></table></div>
+<p>Generation quality is often scored by another LLM acting as a judge, spot-checked by humans. Open-source tools such as <strong>RAGAS</strong> package these metrics. When an answer is wrong, check retrieval first: most RAG failures are &quot;the right text never reached the model&quot;.</p>
+<h2 id="8-long-context-vs-rag">8. Long context vs RAG<a class="h-anchor" href="#8-long-context-vs-rag" aria-label="Link to this section">#</a></h2>
+<p>By 2024 some models accepted hundreds of thousands to around a million tokens. So why not paste everything in?</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th>Long context</th>
+<th>RAG</th>
+</tr></thead>
+<tbody><tr><td>Setup</td>
+<td>None, just paste</td>
+<td>Needs chunking, embeddings, a database</td>
+</tr>
+<tr><td>Cost and speed</td>
+<td>Pay for every token on every call; slower</td>
+<td>Only a few relevant chunks per call</td>
+</tr>
+<tr><td>Data size</td>
+<td>Limited by the window</td>
+<td>Scales to millions of documents</td>
+</tr>
+<tr><td>Quality</td>
+<td>Models can miss details buried in the middle of long inputs (shown in a 2023 study, &quot;Lost in the Middle&quot;)</td>
+<td>Depends on retrieval finding the right chunks</td>
+</tr>
+<tr><td>Freshness and access control</td>
+<td>Re-send every time</td>
+<td>Update the index; filter by user permissions</td>
+</tr>
+</tbody></table></div>
+<p>Rule of thumb: a few documents that fit comfortably, paste them in. A large or growing collection, use RAG. Many real systems do both: retrieve generously, then let a long-context model read it all.</p>
+<h2 id="9-graphrag">9. GraphRAG<a class="h-anchor" href="#9-graphrag" aria-label="Link to this section">#</a></h2>
+<p>Plain RAG is good at &quot;find the paragraph that answers this&quot;. It struggles with questions about a whole collection, like &quot;What are the main themes across these 500 reports?&quot; or &quot;How are these companies connected?&quot;</p>
+<p><strong>GraphRAG</strong> (Microsoft Research, 2024) uses an LLM to extract entities and relationships from documents into a <strong>knowledge graph</strong>, groups related entities into communities, and writes summaries of each. Questions can then be answered from the graph and summaries, not only from isolated chunks. It costs more to build but handles big-picture and multi-hop questions better.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Embedding</strong>: a vector that represents meaning</li>
+<li><strong>Cosine similarity</strong>: closeness of two vectors by angle, from -1 to 1</li>
+<li><strong>Vector database</strong>: stores embeddings and finds nearest neighbours fast</li>
+<li><strong>ANN / HNSW</strong>: approximate nearest-neighbour search / a popular graph-based index</li>
+<li><strong>Chunking</strong>: splitting documents into retrievable pieces</li>
+<li><strong>RAG</strong>: retrieve relevant text, add it to the prompt, then generate</li>
+<li><strong>Hybrid search / reranker</strong>: keyword plus vector search / a model that re-scores results</li>
+<li><strong>Faithfulness</strong>: whether an answer sticks to its retrieved sources</li>
+<li><strong>GraphRAG</strong>: RAG over a knowledge graph built from the documents</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why can &quot;I forgot my login details&quot; match &quot;How do I reset my password?&quot; even with no shared words?</li>
+<li>List the steps of indexing and of answering in a RAG system.</li>
+<li>Your RAG bot gives a wrong answer. What should you check first, and how?</li>
+<li>When would you skip RAG and just use a long context window?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M18.html">Lesson 18</a> · <strong>Next:</strong> <a href="../books/M20.html">Lesson 20: From chatbots to agents: tool use and AI agents</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M19" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M18.html" rel="prev" data-book="M18"><small>← Previous on the Start-here path</small><strong>M18: Teaching a model to be useful: prompting, fine-tuning and RLHF</strong></a><a class="pn pn-next part-M" href="../books/M20.html" rel="next" data-book="M20"><small>Next → on the Start-here path</small><strong>M20: From chatbots to agents: tool use and AI agents</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

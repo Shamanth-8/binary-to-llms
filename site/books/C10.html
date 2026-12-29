@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C10: Cryptography for engineers · Binary to LLMs</title>
+<meta name="description" content="Cryptography for engineers. What cryptography promises (secrecy, integrity, authenticity) and what it cannot do; How the field got here, from Caesar and Enigma to AES and post-quantum standards; XOR, the one-time pad, symmetric and asymmetric keys; Block ciphers, modes of operation, why ECB is bad…">
+<meta property="og:title" content="C10: Cryptography for engineers · Binary to LLMs">
+<meta property="og:description" content="Cryptography for engineers. What cryptography promises (secrecy, integrity, authenticity) and what it cannot do; How the field got here, from Caesar and Enigma to AES and post-quantum standards; XOR, the one-time pad, symmetric and asymmetric keys; Block ciphers, modes of operation, why ECB is bad…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-C" data-book="C10" data-next="books/C11.html" data-prev="books/C9.html" data-up="floors/1977.html" data-down="floors/1975.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-what-cryptography-is-for">1. What cryptography is for</a></li><li class="toc-2"><a href="#2-how-this-field-got-here">2. How this field got here</a></li><li class="toc-2"><a href="#3-caesar-xor-and-the-one-time-pad">3. Caesar, XOR and the one-time pad</a></li><li class="toc-2"><a href="#4-symmetric-versus-asymmetric">4. Symmetric versus asymmetric</a></li><li class="toc-2"><a href="#5-block-ciphers-and-modes-why-ecb-is-bad">5. Block ciphers and modes: why ECB is bad</a></li><li class="toc-2"><a href="#6-hash-functions">6. Hash functions</a></li><li class="toc-2"><a href="#7-hmac-integrity-with-a-key">7. HMAC: integrity with a key</a></li><li class="toc-2"><a href="#8-storing-passwords">8. Storing passwords</a></li><li class="toc-2"><a href="#9-the-maths-of-public-key-crypto-modular-arithmetic">9. The maths of public-key crypto: modular arithmetic</a></li><li class="toc-2"><a href="#10-rsa-with-tiny-numbers">10. RSA with tiny numbers</a></li><li class="toc-2"><a href="#11-diffie-hellman-with-tiny-numbers">11. Diffie-Hellman with tiny numbers</a></li><li class="toc-2"><a href="#12-elliptic-curves-the-same-idea-smaller-keys">12. Elliptic curves: the same idea, smaller keys</a></li><li class="toc-2"><a href="#13-digital-signatures">13. Digital signatures</a></li><li class="toc-2"><a href="#14-certificates-and-pki">14. Certificates and PKI</a></li><li class="toc-2"><a href="#15-tls-putting-it-all-together">15. TLS: putting it all together</a></li><li class="toc-2"><a href="#16-random-numbers">16. Random numbers</a></li><li class="toc-2"><a href="#17-post-quantum-cryptography">17. Post-quantum cryptography</a></li><li class="toc-2"><a href="#18-never-roll-your-own-crypto-in-production">18. Never roll your own crypto in production</a></li><li class="toc-2"><a href="#19-how-ai-is-changing-it">19. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-C" data-book-page="C10">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1976.html">Floor 1976</a></li><li><span aria-current="page">C10: Cryptography for engineers</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-C">C</span> CS core · CS core (the university syllabus, explained)</p>
+  <h1><span class="book-head-id">C10</span> Cryptography for engineers</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who stores passwords, calls an HTTPS API or signs a release, and wants to know what is really protecting them · <strong>Before this:</strong> <a href="../books/M10.html">Lesson 10</a>, <a href="../books/C1.html">CS Core 1</a> · <strong>Time to read:</strong> about 50 minutes, plus 2 hours of building</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="C10" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/cs-core/C10-cryptography.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>What cryptography promises (secrecy, integrity, authenticity) and what it cannot do</li><li>How the field got here, from Caesar and Enigma to AES and post-quantum standards</li><li>XOR, the one-time pad, symmetric and asymmetric keys</li><li>Block ciphers, modes of operation, why ECB is bad and why AES-GCM is the default</li><li>Hash functions, HMAC, and the right way to store passwords</li><li>The maths of public-key crypto: RSA, Diffie-Hellman and elliptic curves, worked with tiny numbers</li><li>Signatures, certificates and PKI, and how TLS puts all of it together</li><li>Why &quot;never roll your own crypto&quot; is the most important rule, and which library to use instead</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M10.html" data-book="M10" title="The internet and the web"><span class="chip-id">M10</span><span class="chip-title">The internet and the web</span></a><a class="chip part-C" href="../books/C1.html" data-book="C1" title="Discrete maths and logic for programmers"><span class="chip-id">C1</span><span class="chip-title">Discrete maths and logic for programmers</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1976.html"><span class="chip-id">1976</span><span class="chip-title">Floor 1976</span></a><a class="chip chip-floor" href="../floors/1994.html"><span class="chip-id">1994</span><span class="chip-title">Floor 1994</span></a><a class="chip chip-floor" href="../floors/2001.html"><span class="chip-id">2001</span><span class="chip-title">Floor 2001</span></a><a class="chip chip-floor" href="../floors/2024.html"><span class="chip-id">2024</span><span class="chip-title">Floor 2024</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C10-crypto"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/cs-core/C10-crypto</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-what-cryptography-is-for">1. What cryptography is for<a class="h-anchor" href="#1-what-cryptography-is-for" aria-label="Link to this section">#</a></h2>
+<p>Cryptography protects information when someone hostile can see or touch it. It gives you four guarantees:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Goal</th>
+<th>Question it answers</th>
+<th>Tool</th>
+</tr></thead>
+<tbody><tr><td><strong>Confidentiality</strong></td>
+<td>Can only the right people read it?</td>
+<td>Encryption</td>
+</tr>
+<tr><td><strong>Integrity</strong></td>
+<td>Was it changed on the way?</td>
+<td>Hashes, MACs, AEAD</td>
+</tr>
+<tr><td><strong>Authenticity</strong></td>
+<td>Did it really come from who it claims?</td>
+<td>MACs, digital signatures</td>
+</tr>
+<tr><td><strong>Non-repudiation</strong></td>
+<td>Can the sender later deny sending it?</td>
+<td>Digital signatures</td>
+</tr>
+</tbody></table></div>
+<p>It does not protect a hacked laptop, a phished user or a bug in your app. Most breaches go around the crypto, not through it.</p>
+<p>One rule shapes the whole field. In 1883 Auguste Kerckhoffs wrote that a system should stay secure even if the enemy knows everything about it except the key. This is <strong>Kerckhoffs&#39;s principle</strong>. AES, RSA and TLS are all fully public. Their safety lives only in the secret key. &quot;Nobody knows how my algorithm works&quot; is not security.</p>
+<h2 id="2-how-this-field-got-here">2. How this field got here<a class="h-anchor" href="#2-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Event</th>
+<th>Why it matters</th>
+</tr></thead>
+<tbody><tr><td>about 50 BC</td>
+<td><strong>Caesar cipher</strong>: shift each letter by 3</td>
+<td>Only 25 useful keys, so try them all</td>
+</tr>
+<tr><td>1917</td>
+<td>Gilbert Vernam&#39;s XOR cipher, the basis of the one-time pad</td>
+<td>Unbreakable if used correctly</td>
+</tr>
+<tr><td>1930s to 1945</td>
+<td><strong>Enigma</strong>, the German rotor machine</td>
+<td>Broken first by Polish mathematicians led by Marian Rejewski, then at Bletchley Park, where Alan Turing helped design the Bombe machines</td>
+</tr>
+<tr><td>1949</td>
+<td>Claude Shannon&#39;s paper on secrecy systems</td>
+<td>Proved the one-time pad is perfectly secret; crypto becomes mathematics</td>
+</tr>
+<tr><td>1976</td>
+<td><strong>Diffie-Hellman</strong> key exchange (&quot;New Directions in Cryptography&quot;)</td>
+<td>Two strangers can agree a secret over a public line</td>
+</tr>
+<tr><td>1977</td>
+<td><strong>DES</strong> becomes a US federal standard; <strong>RSA</strong> invented by Rivest, Shamir and Adleman</td>
+<td>First public standard cipher; first practical public-key system</td>
+</tr>
+<tr><td>1998</td>
+<td>A purpose-built machine brute-forces a DES key in days</td>
+<td>56-bit keys are too short</td>
+</tr>
+<tr><td>2001</td>
+<td><strong>AES</strong> (Rijndael, by Joan Daemen and Vincent Rijmen) published by NIST</td>
+<td>Today&#39;s standard block cipher</td>
+</tr>
+<tr><td>2018</td>
+<td><strong>TLS 1.3</strong></td>
+<td>Faster, simpler, forward secrecy always on</td>
+</tr>
+<tr><td>August 2024</td>
+<td>NIST publishes <strong>FIPS 203, 204 and 205</strong></td>
+<td>First post-quantum standards: ML-KEM, ML-DSA, SLH-DSA</td>
+</tr>
+</tbody></table></div>
+<p>The British agency GCHQ found public-key ideas a few years before 1976 but kept them secret until 1997.</p>
+<h2 id="3-caesar-xor-and-the-one-time-pad">3. Caesar, XOR and the one-time pad<a class="h-anchor" href="#3-caesar-xor-and-the-one-time-pad" aria-label="Link to this section">#</a></h2>
+<p>A <strong>cipher</strong> turns <strong>plaintext</strong> into <strong>ciphertext</strong> using a <strong>key</strong>. Caesar&#39;s cipher shifts letters:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># toy_ciphers.py (TEACHING ONLY)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">caesar</span>(<span class="hljs-params">text, shift</span>):
+    out = []
+    <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> text:
+        <span class="hljs-keyword">if</span> ch.isalpha():
+            base = <span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;A&quot;</span>) <span class="hljs-keyword">if</span> ch.isupper() <span class="hljs-keyword">else</span> <span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;a&quot;</span>)
+            out.append(<span class="hljs-built_in">chr</span>((<span class="hljs-built_in">ord</span>(ch) - base + shift) % <span class="hljs-number">26</span> + base))
+        <span class="hljs-keyword">else</span>:
+            out.append(ch)
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;&quot;</span>.join(out)
+
+<span class="hljs-built_in">print</span>(caesar(<span class="hljs-string">&quot;Attack at dawn&quot;</span>, <span class="hljs-number">3</span>))        <span class="hljs-comment"># Dwwdfn dw gdzq</span></code></pre></div>
+<p>With 26 possible keys an attacker just tries all of them (<code>caesar_brute_force</code>). Lesson: <strong>the key space must be huge</strong>. A 128-bit key has 2^128 (about 3.4 x 10^38) possibilities; at a trillion guesses a second that takes far longer than the age of the universe.</p>
+<p><strong>XOR</strong> (exclusive or, from Lesson 2) is the workhorse of symmetric crypto. <code>a XOR b</code> is 1 when the bits differ. It has a magic property: <code>(m XOR k) XOR k = m</code>. XOR with the key to encrypt, XOR again to decrypt.</p>
+<p>The <strong>one-time pad</strong> XORs the message with a truly random key as long as the message, used once. Shannon proved the ciphertext then says nothing at all about the message. Why don&#39;t we use it everywhere? The key is as long as the data and must be shared secretly in advance. And if you reuse a pad:</p>
+<div class="code-block"><pre><code class="hljs">c1 = m1 XOR k,  c2 = m2 XOR k   =&gt;   c1 XOR c2 = m1 XOR m2</code></pre></div>
+<p>The key cancels and an attacker gets the XOR of two messages, often enough to recover both. The US Venona project broke Soviet messages because some pads were reused. This pattern returns with AES-GCM nonces.</p>
+<h2 id="4-symmetric-versus-asymmetric">4. Symmetric versus asymmetric<a class="h-anchor" href="#4-symmetric-versus-asymmetric" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th>Symmetric</th>
+<th>Asymmetric (public-key)</th>
+</tr></thead>
+<tbody><tr><td>Keys</td>
+<td>One shared secret key</td>
+<td>A key pair: public (share with anyone) and private (never share)</td>
+</tr>
+<tr><td>Speed</td>
+<td>Very fast, often built into the CPU (AES-NI on x86)</td>
+<td>Hundreds to thousands of times slower</td>
+</tr>
+<tr><td>Examples</td>
+<td>AES, ChaCha20</td>
+<td>RSA, Diffie-Hellman, elliptic curves, ML-KEM</td>
+</tr>
+</tbody></table></div>
+<p>Real systems use both: public-key crypto agrees a fresh symmetric key, which then encrypts the data. This is <strong>hybrid encryption</strong>; TLS (section 15) is the classic example.</p>
+<h2 id="5-block-ciphers-and-modes-why-ecb-is-bad">5. Block ciphers and modes: why ECB is bad<a class="h-anchor" href="#5-block-ciphers-and-modes-why-ecb-is-bad" aria-label="Link to this section">#</a></h2>
+<p>A <strong>block cipher</strong> like AES encrypts one 16-byte block with a 128, 192 or 256-bit key, using 10 to 14 rounds of substitutions, shuffles and key XORs so every output bit depends on every input bit. Longer messages need a <strong>mode of operation</strong>.</p>
+<p><strong>ECB (electronic codebook)</strong> encrypts each block on its own. Same input block, same output block, always:</p>
+<div class="code-block"><pre><code class="hljs">$ python3 block_modes.py
+8d987da8c1c6beb6de527de2bb2e90fd      &lt;- &quot;YELLOW SUBMARINE&quot;
+8d987da8c1c6beb6de527de2bb2e90fd      &lt;- same again
+8d987da8c1c6beb6de527de2bb2e90fd
+8d987da8c1c6beb6de527de2bb2e90fd
+3ab74eacf74424be46f6c30e0f6a6a21      &lt;- &quot;different block!&quot;
+ECB repeated ciphertext blocks: 3</code></pre></div>
+<p>Plaintext patterns show straight through. Encrypt a picture of Tux, the Linux penguin, with ECB and its outline stays clearly visible. Never use ECB.</p>
+<p>Better modes hide repeats by mixing in something that changes:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mode</th>
+<th>Idea</th>
+<th>Notes</th>
+</tr></thead>
+<tbody><tr><td>CBC</td>
+<td>XOR each block with the previous ciphertext block before encrypting; start with a random IV</td>
+<td>Gives secrecy only, not integrity; padding errors led to &quot;padding oracle&quot; attacks</td>
+</tr>
+<tr><td>CTR</td>
+<td>Encrypt a counter (nonce + 1, + 2, ...) to make a keystream, XOR it with the data</td>
+<td>Turns a block cipher into a stream cipher; never reuse a nonce</td>
+</tr>
+<tr><td><strong>GCM</strong></td>
+<td>CTR mode plus an authentication tag computed over the ciphertext</td>
+<td><strong>AEAD</strong>: secrecy and integrity together</td>
+</tr>
+</tbody></table></div>
+<p><strong>AEAD</strong> (authenticated encryption with associated data) encrypts the message and also protects unencrypted data you attach, like a header. Change one bit anywhere and decryption fails:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># block_modes.py</span>
+<span class="hljs-keyword">import</span> os
+<span class="hljs-keyword">from</span> cryptography.hazmat.primitives.ciphers.aead <span class="hljs-keyword">import</span> AESGCM
+
+key = AESGCM.generate_key(bit_length=<span class="hljs-number">256</span>)
+nonce = os.urandom(<span class="hljs-number">12</span>)                       <span class="hljs-comment"># 96 bits, NEVER reuse with the same key</span>
+ct = AESGCM(key).encrypt(nonce, <span class="hljs-string">b&quot;secret&quot;</span>, <span class="hljs-string">b&quot;user=42&quot;</span>)
+AESGCM(key).decrypt(nonce, ct, <span class="hljs-string">b&quot;user=42&quot;</span>)   <span class="hljs-comment"># b&quot;secret&quot;</span>
+<span class="hljs-comment"># flip one bit of ct, or change b&quot;user=42&quot;  -&gt;  raises InvalidTag</span></code></pre></div>
+<p>The one rule of GCM: a <strong>(key, nonce) pair must never repeat</strong>. Reuse leaks the XOR of two plaintexts (section 3 again) and lets an attacker forge tags. Random 96-bit nonces are fine for a moderate number of messages per key; huge systems use counters or rotate keys. <strong>ChaCha20-Poly1305</strong> is the other common AEAD, fast on phones without AES hardware.</p>
+<h2 id="6-hash-functions">6. Hash functions<a class="h-anchor" href="#6-hash-functions" aria-label="Link to this section">#</a></h2>
+<p>A <strong>cryptographic hash</strong> turns any input into a short fixed-size <strong>digest</strong> (SHA-256 gives 256 bits). Three properties matter:</p>
+<ol>
+<li><strong>Preimage resistance:</strong> given a digest, you can&#39;t find an input that produces it.</li>
+<li><strong>Second-preimage resistance:</strong> given one input, you can&#39;t find another with the same digest.</li>
+<li><strong>Collision resistance:</strong> you can&#39;t find any two inputs with the same digest.</li>
+</ol>
+<p>Plus the <strong>avalanche effect</strong>: change one character and about half the output bits flip.</p>
+<div class="code-block"><pre><code class="hljs">$ python3 hashing_and_mac.py
+b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9   hello world
+c4a8fb495a534f6cc9a0f1bbf1c683629b14aca39530b5ccd63937b1edd8eb08   hello worle
+bits that differ out of 256: 124</code></pre></div>
+<p>By the <strong>birthday paradox</strong> (among 23 people, two probably share a birthday), n-bit hash collisions appear after about 2^(n/2) tries, so SHA-256 has about 128-bit collision security.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Hash</th>
+<th>Status</th>
+</tr></thead>
+<tbody><tr><td>MD5 (1992)</td>
+<td>Broken: collisions are easy. Fine only for non-security checksums</td>
+</tr>
+<tr><td>SHA-1 (1995)</td>
+<td>Broken: public collision in 2017. Git now also supports SHA-256 repositories</td>
+</tr>
+<tr><td>SHA-256, SHA-512 (SHA-2, 2001)</td>
+<td>Safe and everywhere</td>
+</tr>
+<tr><td>SHA-3 (Keccak, standardised 2015)</td>
+<td>Safe, different internal design, a backup to SHA-2</td>
+</tr>
+<tr><td>BLAKE2, BLAKE3</td>
+<td>Safe and very fast</td>
+</tr>
+</tbody></table></div>
+<p>Uses: file integrity, Git commits, signatures (you sign the hash), deduplication.</p>
+<h2 id="7-hmac-integrity-with-a-key">7. HMAC: integrity with a key<a class="h-anchor" href="#7-hmac-integrity-with-a-key" aria-label="Link to this section">#</a></h2>
+<p>A plain hash proves nothing about who made it: an attacker who changes the message just recomputes the hash. A <strong>MAC</strong> (message authentication code) mixes in a secret key. <strong>HMAC</strong> (1996, Bellare, Canetti and Krawczyk) is the standard way to build one from a hash:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> hmac, hashlib
+tag = hmac.new(key, <span class="hljs-string">b&quot;amount=100&amp;to=ravi&quot;</span>, hashlib.sha256).hexdigest()
+ok = hmac.compare_digest(expected_tag, tag)     <span class="hljs-comment"># constant-time comparison</span></code></pre></div>
+<p>Why not just <code>sha256(key + message)</code>? With SHA-256 that is vulnerable to a <strong>length extension attack</strong>: knowing the hash of <code>key + message</code>, an attacker can compute the hash of <code>key + message + extra</code> without the key. HMAC&#39;s nested design blocks this.</p>
+<p>Why <code>compare_digest</code>? A normal <code>==</code> stops at the first different byte, so wrong guesses return slightly faster, and timing many tries can leak the tag byte by byte. That is a <strong>timing side channel</strong>. Webhooks from payment and code-hosting services are signed with HMAC and checked this way.</p>
+<h2 id="8-storing-passwords">8. Storing passwords<a class="h-anchor" href="#8-storing-passwords" aria-label="Link to this section">#</a></h2>
+<p>Never store passwords in plain text or with plain SHA-256: a GPU tries billions of guesses a second, and identical passwords give identical hashes. A password hash needs:</p>
+<ul>
+<li>A <strong>salt</strong>: random bytes per user, stored next to the hash, so identical passwords look different and precomputed &quot;rainbow tables&quot; are useless.</li>
+<li>A <strong>work factor</strong>: deliberate slowness, ideally also memory-hungry so GPUs and custom chips gain less.</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Algorithm</th>
+<th>Year</th>
+<th>Notes</th>
+</tr></thead>
+<tbody><tr><td>PBKDF2</td>
+<td>2000</td>
+<td>Many iterations of HMAC; widely available, not memory-hard</td>
+</tr>
+<tr><td>bcrypt</td>
+<td>1999</td>
+<td>Slow by design; only uses the first 72 bytes of the password</td>
+</tr>
+<tr><td>scrypt</td>
+<td>2009</td>
+<td>Memory-hard; in Python&#39;s standard library</td>
+</tr>
+<tr><td><strong>Argon2id</strong></td>
+<td>2015</td>
+<td>Winner of the Password Hashing Competition; current first choice in OWASP guidance</td>
+</tr>
+</tbody></table></div>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># hashing_and_mac.py</span>
+salt = os.urandom(<span class="hljs-number">16</span>)
+dk = hashlib.scrypt(password.encode(), salt=salt, n=<span class="hljs-number">2</span>**<span class="hljs-number">14</span>, r=<span class="hljs-number">8</span>, p=<span class="hljs-number">1</span>, dklen=<span class="hljs-number">32</span>)
+stored = <span class="hljs-string">f&quot;scrypt$<span class="hljs-subst">{n}</span>$<span class="hljs-subst">{r}</span>$<span class="hljs-subst">{p}</span>$<span class="hljs-subst">{salt.<span class="hljs-built_in">hex</span>()}</span>$<span class="hljs-subst">{dk.<span class="hljs-built_in">hex</span>()}</span>&quot;</span>   <span class="hljs-comment"># keep parameters with the hash</span></code></pre></div>
+<p>In a real app, use <code>argon2-cffi</code> or your framework&#39;s built-in password hasher.</p>
+<h2 id="9-the-maths-of-public-key-crypto-modular-arithmetic">9. The maths of public-key crypto: modular arithmetic<a class="h-anchor" href="#9-the-maths-of-public-key-crypto-modular-arithmetic" aria-label="Link to this section">#</a></h2>
+<p>Public-key crypto rests on <strong>modular arithmetic</strong>, &quot;clock maths&quot; (CS Core 1). <code>17 mod 5 = 2</code> because 17 = 3 x 5 + 2. On a 12-hour clock, 9 + 5 = 2.</p>
+<p>Three facts you need:</p>
+<ul>
+<li><strong>Fast powers:</strong> <code>pow(5, 117, 19)</code> computes 5^117 mod 19 by repeated squaring in about log2(117) steps, never building the giant number.</li>
+<li><strong>Modular inverse:</strong> <code>d</code> is the inverse of <code>e</code> mod m if <code>e * d mod m = 1</code>. It exists when <code>gcd(e, m) = 1</code>, and the extended Euclidean algorithm finds it. In Python: <code>pow(e, -1, m)</code>.</li>
+<li><strong>One-way functions:</strong> easy forwards, very hard backwards. Multiplying two 1024-bit primes is instant; factoring the product is beyond any known classical computer. Computing <code>g^a mod p</code> is fast; recovering <code>a</code> (the <strong>discrete logarithm</strong>) is very hard for large, well-chosen p.</li>
+</ul>
+<h2 id="10-rsa-with-tiny-numbers">10. RSA with tiny numbers<a class="h-anchor" href="#10-rsa-with-tiny-numbers" aria-label="Link to this section">#</a></h2>
+<p>RSA&#39;s trapdoor: anyone can compute <code>m^e mod n</code>, but undoing it needs <code>d</code>, and finding <code>d</code> needs the factors of <code>n</code>.</p>
+<ol>
+<li>Pick two primes: p = 61, q = 53.</li>
+<li>n = p x q = 3233. This is public.</li>
+<li>phi = (p - 1)(q - 1) = 3120. This is secret.</li>
+<li>Pick e = 17 (shares no factor with 3120). Public.</li>
+<li>d = inverse of 17 mod 3120 = 2753, because 17 x 2753 = 46801 = 15 x 3120 + 1. Private.</li>
+</ol>
+<p>Encrypt m = 65: <code>65^17 mod 3233 = 2790</code>. Decrypt: <code>2790^2753 mod 3233 = 65</code>. It works because of Euler&#39;s theorem: raising to <code>e*d</code> is the same as raising to 1, modulo n.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># toy_rsa.py (TEACHING ONLY)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">make_keys</span>(<span class="hljs-params">p, q, e</span>):
+    n, phi = p * q, (p - <span class="hljs-number">1</span>) * (q - <span class="hljs-number">1</span>)
+    d = <span class="hljs-built_in">pow</span>(e, -<span class="hljs-number">1</span>, phi)
+    <span class="hljs-keyword">return</span> (n, e), (n, d)
+
+pub, priv = make_keys(<span class="hljs-number">61</span>, <span class="hljs-number">53</span>, <span class="hljs-number">17</span>)       <span class="hljs-comment"># (3233, 17), (3233, 2753)</span>
+c = <span class="hljs-built_in">pow</span>(<span class="hljs-number">65</span>, <span class="hljs-number">17</span>, <span class="hljs-number">3233</span>)                   <span class="hljs-comment"># 2790</span>
+m = <span class="hljs-built_in">pow</span>(c, <span class="hljs-number">2753</span>, <span class="hljs-number">3233</span>)                  <span class="hljs-comment"># 65</span></code></pre></div>
+<p>The same file factors 3233 instantly and rebuilds the private key, so real RSA uses n of 2048 bits or more. <strong>Textbook RSA</strong> is also deterministic and malleable, so real systems add randomised padding: <strong>OAEP</strong> for encryption, <strong>PSS</strong> for signatures.</p>
+<h2 id="11-diffie-hellman-with-tiny-numbers">11. Diffie-Hellman with tiny numbers<a class="h-anchor" href="#11-diffie-hellman-with-tiny-numbers" aria-label="Link to this section">#</a></h2>
+<p>Alice and Bob want a shared secret but every message they send is public.</p>
+<ol>
+<li>Public: prime p = 23, base g = 5.</li>
+<li>Alice picks secret a = 6 and sends A = 5^6 mod 23 = <strong>8</strong>.</li>
+<li>Bob picks secret b = 15 and sends B = 5^15 mod 23 = <strong>19</strong>.</li>
+<li>Alice computes B^a = 19^6 mod 23 = <strong>2</strong>. Bob computes A^b = 8^15 mod 23 = <strong>2</strong>.</li>
+</ol>
+<p>Both get g^(ab) mod p. An eavesdropper sees 23, 5, 8 and 19, and would have to solve a discrete log to get the secret. Think of paint: mix a shared colour with your secret colour, swap mixtures, add your secret again, and both get the same colour nobody watching can unmix.</p>
+<p>The gap: plain Diffie-Hellman doesn&#39;t say <strong>who</strong> you&#39;re talking to, so an attacker in the middle can run one exchange with each side. The fix is signing the exchange (sections 13 and 14).</p>
+<h2 id="12-elliptic-curves-the-same-idea-smaller-keys">12. Elliptic curves: the same idea, smaller keys<a class="h-anchor" href="#12-elliptic-curves-the-same-idea-smaller-keys" aria-label="Link to this section">#</a></h2>
+<p>An <strong>elliptic curve</strong> is the set of points with <code>y^2 = x^3 + ax + b</code>. There is a rule for &quot;adding&quot; two points: draw a line through them, find where it hits the curve a third time, and reflect across the x-axis. Over a finite field (all arithmetic mod p) the points form a group, and:</p>
+<ul>
+<li>Computing <code>k * G</code> (adding G to itself k times) is fast with double-and-add.</li>
+<li>Recovering k from <code>k * G</code> (the elliptic-curve discrete log) is very hard.</li>
+</ul>
+<p>Our toy curve is <code>y^2 = x^3 + 2x + 2 (mod 17)</code> with generator G = (5, 1). G has order 19: adding it to itself 19 times gives the &quot;point at infinity&quot;, the group&#39;s zero.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># toy_dh_and_ecc.py (TEACHING ONLY)</span>
+a, b = <span class="hljs-number">3</span>, <span class="hljs-number">7</span>                              <span class="hljs-comment"># private scalars</span>
+QA, QB = scalar_mult(a, G), scalar_mult(b, G)
+<span class="hljs-built_in">print</span>(QA, QB)                            <span class="hljs-comment"># (10, 6) (0, 6)  public</span>
+<span class="hljs-built_in">print</span>(scalar_mult(a, QB), scalar_mult(b, QA))   <span class="hljs-comment"># (6, 3) (6, 3)  shared</span></code></pre></div>
+<p>Neal Koblitz and Victor Miller independently proposed elliptic-curve cryptography in 1985. A 256-bit curve key gives roughly the security of 3072-bit RSA, so keys are far smaller and faster. Today&#39;s defaults are <strong>X25519</strong> (key exchange) and <strong>Ed25519</strong> (signatures), built on Daniel J. Bernstein&#39;s Curve25519, plus NIST&#39;s P-256.</p>
+<h2 id="13-digital-signatures">13. Digital signatures<a class="h-anchor" href="#13-digital-signatures" aria-label="Link to this section">#</a></h2>
+<p>A signature is the reverse of encryption: only the private key can make it, anyone with the public key can check it.</p>
+<div class="code-block"><pre><code class="hljs">sign:    signature = Sign(private_key, hash(message))
+verify:  Verify(public_key, hash(message), signature) -&gt; True or False</code></pre></div>
+<p>Signatures give integrity, authenticity and non-repudiation. They protect software updates, Git tags, app packages, signed JWT tokens and every TLS certificate.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># real_crypto.py</span>
+<span class="hljs-keyword">from</span> cryptography.hazmat.primitives.asymmetric.ed25519 <span class="hljs-keyword">import</span> Ed25519PrivateKey
+sk = Ed25519PrivateKey.generate()
+sig = sk.sign(<span class="hljs-string">b&quot;release v1.2.0&quot;</span>)
+sk.public_key().verify(sig, <span class="hljs-string">b&quot;release v1.2.0&quot;</span>)    <span class="hljs-comment"># passes; raises InvalidSignature if changed</span></code></pre></div>
+<p>ECDSA needs a fresh random number per signature. In 2010 researchers showed the PlayStation 3 reused one, which revealed Sony&#39;s private signing key. Ed25519 derives it deterministically.</p>
+<h2 id="14-certificates-and-pki">14. Certificates and PKI<a class="h-anchor" href="#14-certificates-and-pki" aria-label="Link to this section">#</a></h2>
+<p>How does your browser know a public key really belongs to <code>yourbank.example</code>? A <strong>certificate</strong> (X.509) binds a name to a public key and is <strong>signed by a Certificate Authority (CA)</strong>.</p>
+<div class="code-block"><pre><code class="hljs">Root CA (its certificate ships pre-installed in your OS or browser)
+   signs -&gt; Intermediate CA
+               signs -&gt; yourbank.example certificate (public key, names, validity dates)</code></pre></div>
+<p>Your browser checks every signature, that the chain ends at a trusted root, the name, the dates and revocation. This system of CAs, rules and audits is the <strong>Public Key Infrastructure (PKI)</strong>. Let&#39;s Encrypt, a free automated CA, made HTTPS normal for small sites from 2015 onward.</p>
+<p><code>mini_pki.py</code> builds a tiny CA and a server certificate on your machine and checks it: valid for <code>shop.example</code>, rejected for <code>evil.example</code>, rejected when checked against a different CA.</p>
+<h2 id="15-tls-putting-it-all-together">15. TLS: putting it all together<a class="h-anchor" href="#15-tls-putting-it-all-together" aria-label="Link to this section">#</a></h2>
+<p>When you open an <code>https://</code> page (Lesson 10), TLS 1.3 does this in one round trip:</p>
+<ol>
+<li><strong>ClientHello:</strong> the browser sends supported ciphers and an ephemeral <strong>X25519 public key</strong> (section 12).</li>
+<li><strong>ServerHello:</strong> the server sends its own ephemeral key. Both now compute the same shared secret (Diffie-Hellman) and derive keys from it with <strong>HKDF</strong>, an HMAC-based key derivation function.</li>
+<li>The server sends its <strong>certificate</strong> (section 14) and a <strong>signature over the whole handshake so far</strong>, proving it owns the certificate&#39;s private key and that nobody tampered with the hello messages.</li>
+<li>Both send a <strong>Finished</strong> message, an HMAC over the transcript.</li>
+<li>Application data now flows encrypted with <strong>AES-GCM</strong> or <strong>ChaCha20-Poly1305</strong> (section 5).</li>
+</ol>
+<p>The Diffie-Hellman keys are thrown away after each connection, so stealing the server&#39;s long-term key later can&#39;t decrypt old recordings: <strong>forward secrecy</strong>, mandatory in TLS 1.3. <code>real_crypto.py</code> runs this pattern in miniature.</p>
+<h2 id="16-random-numbers">16. Random numbers<a class="h-anchor" href="#16-random-numbers" aria-label="Link to this section">#</a></h2>
+<p>Every key, nonce and salt needs unpredictable randomness. Python&#39;s <code>random</code> module (Mersenne Twister) is fast and great for simulations, but after seeing enough outputs anyone can predict the rest, and the same seed gives the same &quot;secrets&quot;. For anything secret use the operating system&#39;s generator: <code>secrets</code> or <code>os.urandom</code> in Python, <code>crypto.getRandomValues</code> in browsers.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> secrets
+token = secrets.token_urlsafe(<span class="hljs-number">32</span>)        <span class="hljs-comment"># password-reset links, API keys, session IDs</span></code></pre></div>
+<p>In 2008 a Debian bug cut OpenSSL&#39;s randomness so badly that only a few tens of thousands of keys were possible, and every affected key had to be replaced.</p>
+<h2 id="17-post-quantum-cryptography">17. Post-quantum cryptography<a class="h-anchor" href="#17-post-quantum-cryptography" aria-label="Link to this section">#</a></h2>
+<p>In 1994 Peter Shor showed that a large enough <strong>quantum computer</strong> could factor numbers and solve discrete logs efficiently. That would break RSA, Diffie-Hellman and elliptic curves. Symmetric crypto is much less affected: Grover&#39;s algorithm only gives a square-root speed-up, so AES-256 and SHA-256 remain comfortable.</p>
+<p>No quantum computer can do this today, but traffic recorded now could be decrypted later (&quot;<strong>harvest now, decrypt later</strong>&quot;). NIST ran an open competition from 2016 and in <strong>August 2024</strong> published three standards:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Standard</th>
+<th>Name</th>
+<th>Type</th>
+<th>Based on</th>
+</tr></thead>
+<tbody><tr><td><strong>FIPS 203</strong></td>
+<td><strong>ML-KEM</strong></td>
+<td>Key encapsulation (replaces key exchange)</td>
+<td>CRYSTALS-Kyber, lattice problems (&quot;module learning with errors&quot;)</td>
+</tr>
+<tr><td><strong>FIPS 204</strong></td>
+<td><strong>ML-DSA</strong></td>
+<td>Signatures</td>
+<td>CRYSTALS-Dilithium, lattices</td>
+</tr>
+<tr><td><strong>FIPS 205</strong></td>
+<td><strong>SLH-DSA</strong></td>
+<td>Signatures</td>
+<td>SPHINCS+, only hash functions; slower and bigger, but very conservative</td>
+</tr>
+</tbody></table></div>
+<p>The lattice idea, roughly: solving linear equations is easy, but add small random errors to each equation and recovering the secret becomes very hard, even for quantum computers as far as anyone knows. The cost is bigger keys: an ML-KEM-768 public key is about 1.2 KB, against 32 bytes for X25519. Since 2024 major browsers and services have started rolling out <strong>hybrid</strong> key exchange that combines X25519 with ML-KEM, so the connection stays safe as long as either one holds.</p>
+<h2 id="18-never-roll-your-own-crypto-in-production">18. Never roll your own crypto in production<a class="h-anchor" href="#18-never-roll-your-own-crypto-in-production" aria-label="Link to this section">#</a></h2>
+<p>Every toy here works and every one is insecure. Real crypto fails through details a test can&#39;t see: timing leaks, nonce reuse, padding checks, weak randomness, missing authentication. Experts get these wrong too, which is why designs face years of public attack before anyone trusts them.</p>
+<p>Rules for working engineers:</p>
+<ol>
+<li><strong>Use a well-reviewed library at its highest level.</strong> Python: <code>cryptography</code> (Fernet or AESGCM, Ed25519, X25519) and <code>argon2-cffi</code>. Elsewhere: libsodium or your language&#39;s standard crypto library.</li>
+<li><strong>Use TLS for data in transit.</strong> Don&#39;t invent a protocol.</li>
+<li><strong>Encrypt with AEAD only.</strong> No ECB, no unauthenticated CBC.</li>
+<li><strong>Keys live in a key manager</strong> (cloud KMS, HashiCorp Vault, an HSM), never in Git. Rotate them.</li>
+<li><strong>Prefer boring defaults:</strong> AES-256-GCM or ChaCha20-Poly1305, SHA-256, Ed25519, X25519, Argon2id, TLS 1.3.</li>
+</ol>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> cryptography.fernet <span class="hljs-keyword">import</span> Fernet
+f = Fernet(Fernet.generate_key())        <span class="hljs-comment"># AES + HMAC, versioned and timestamped</span>
+f.decrypt(f.encrypt(<span class="hljs-string">b&quot;api settings&quot;</span>))</code></pre></div>
+<h2 id="19-how-ai-is-changing-it">19. How AI is changing it<a class="h-anchor" href="#19-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Writing crypto code:</strong> AI assistants write crypto snippets fast but repeat old mistakes from their training data: ECB, fixed IVs, MD5 for passwords, <code>random</code> for tokens. Review every generated crypto line against section 18.</li>
+<li><strong>Finding bugs:</strong> AI tools help audit code, write fuzzers and spot misuse such as nonce reuse or <code>==</code> on secrets.</li>
+<li><strong>Side channels:</strong> deep learning is a well-studied way to pull keys out of a chip&#39;s power traces, pushing hardware toward stronger countermeasures.</li>
+<li><strong>Protecting AI itself:</strong> model weights and prompts are valuable data, so confidential computing and signed model files are active areas.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All files are in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C10-crypto" class="ext code-link" rel="noopener">code/cs-core/C10-crypto/</a>. Every one runs offline.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> code/cs-core/C10-crypto
+python3 -m venv /tmp/c10venv &amp;&amp; <span class="hljs-built_in">source</span> /tmp/c10venv/bin/activate
+pip install cryptography pytest
+python3 toy_rsa.py              <span class="hljs-comment"># any file runs alone; the README lists all eight</span>
+python3 -m pytest -q            <span class="hljs-comment"># 20 tests</span></code></pre></div>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Plaintext / ciphertext / key / cipher</strong></li>
+<li><strong>Symmetric / asymmetric (public-key) / hybrid encryption</strong></li>
+<li><strong>One-time pad</strong>: random key as long as the message, used once</li>
+<li><strong>Block cipher / mode of operation / ECB / CBC / CTR / GCM / nonce / IV</strong></li>
+<li><strong>AEAD</strong>: encryption plus integrity in one step</li>
+<li><strong>Hash / digest / preimage / collision / avalanche effect / birthday bound</strong></li>
+<li><strong>MAC / HMAC / length extension / timing side channel</strong></li>
+<li><strong>Salt / work factor / Argon2id / bcrypt / scrypt</strong></li>
+<li><strong>Modular inverse / discrete logarithm / RSA / OAEP / PSS / Diffie-Hellman / ECC / X25519 / Ed25519</strong></li>
+<li><strong>Digital signature / certificate / CA / PKI / chain of trust</strong></li>
+<li><strong>TLS handshake / HKDF / forward secrecy</strong></li>
+<li><strong>Post-quantum / ML-KEM / ML-DSA / SLH-DSA / harvest now, decrypt later</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why does ECB leak information even though AES itself is secure, and what does GCM add that CBC does not?</li>
+<li>Using p = 61, q = 53, e = 17, explain where d = 2753 comes from and why an attacker who can factor n can find it.</li>
+<li>Your teammate stores passwords as <code>sha256(password)</code>. List two attacks this allows and what you would replace it with.</li>
+<li>In a TLS 1.3 handshake, which step stops a man-in-the-middle, and which property means a key stolen next year can&#39;t decrypt today&#39;s traffic?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Write a Vigenere cipher (a Caesar shift that changes with each keyword letter), then break a long sample by finding the key length from repeated patterns.</li>
+<li>In <code>block_modes.py</code>, encrypt two different messages with AES-GCM using the <strong>same</strong> nonce, then XOR the two ciphertexts and compare with the XOR of the plaintexts.</li>
+<li>Build a tiny &quot;signed config&quot; tool: sign a JSON file with Ed25519, store the signature next to it, and refuse to load the config if one byte changes.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>&quot;Introduction to Modern Cryptography&quot;</strong> by Jonathan Katz and Yehuda Lindell: formal security definitions and proofs, the standard graduate textbook.</li>
+<li><strong>&quot;A Graduate Course in Applied Cryptography&quot;</strong> by Dan Boneh and Victor Shoup: rigorous and practical, from block ciphers to lattices.</li>
+<li><strong>&quot;New Directions in Cryptography&quot;</strong> by Whitfield Diffie and Martin Hellman (1976): the paper that started public-key cryptography.</li>
+<li><strong>RFC 8446, the TLS 1.3 specification</strong>: <a href="https://www.rfc-editor.org/rfc/rfc8446" class="ext" rel="noopener">https://www.rfc-editor.org/rfc/rfc8446</a> , the exact handshake and key schedule.</li>
+<li><strong>NIST FIPS 203, 204 and 205</strong> (2024): the official ML-KEM, ML-DSA and SLH-DSA specifications.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="C10" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-C" href="../books/C9.html" rel="prev" data-book="C9"><small>← Previous on the CS core wing</small><strong>C9: Distributed systems</strong></a><a class="pn pn-next part-C" href="../books/C11.html" rel="next" data-book="C11"><small>Next → on the CS core wing</small><strong>C11: Mathematics for machine learning</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

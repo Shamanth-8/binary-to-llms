@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M2: From switches to a thinking machine (logic gates and the CPU) · Binary to LLMs</title>
+<meta name="description" content="From switches to a thinking machine (logic gates and the CPU). How simple switches can make decisions (logic gates); How gates add numbers; What the CPU, memory and storage actually do; The &quot;fetch, decode, execute&quot; loop every computer runs; Why chips kept getting faster (Moore&#39;s law), and why that…">
+<meta property="og:title" content="M2: From switches to a thinking machine (logic gates and the CPU) · Binary to LLMs">
+<meta property="og:description" content="From switches to a thinking machine (logic gates and the CPU). How simple switches can make decisions (logic gates); How gates add numbers; What the CPU, memory and storage actually do; The &quot;fetch, decode, execute&quot; loop every computer runs; Why chips kept getting faster (Moore&#39;s law), and why that…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M2" data-next="books/M3.html" data-prev="books/M1.html" data-up="floors/1936.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-logic-gates-switches-that-decide">1. Logic gates: switches that decide</a></li><li class="toc-2"><a href="#2-gates-that-add">2. Gates that add</a></li><li class="toc-2"><a href="#3-gates-that-remember">3. Gates that remember</a></li><li class="toc-2"><a href="#4-the-hardware-story">4. The hardware story</a></li><li class="toc-2"><a href="#5-the-parts-of-a-computer">5. The parts of a computer</a></li><li class="toc-3"><a href="#speed-differences-matter">Speed differences matter</a></li><li class="toc-2"><a href="#6-the-von-neumann-idea-and-the-fetch-decode-execute-loop">6. The von Neumann idea and the fetch-decode-execute loop</a></li><li class="toc-2"><a href="#7-cpu-vs-gpu-and-why-ai-needed-gpus">7. CPU vs GPU, and why AI needed GPUs</a></li><li class="toc-2"><a href="#8-the-end-of-free-speed">8. The end of &quot;free speed&quot;</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M2">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/basement.html">Basement</a></li><li><span aria-current="page">M2: From switches to a thinking machine (logic gates and the CPU)</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M2</span> From switches to a thinking machine (logic gates and the CPU)</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 1936 to 1971 · <strong>Time to read:</strong> about 25 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M2" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/02-logic-gates-and-the-cpu.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>How simple switches can make decisions (logic gates)</li><li>How gates add numbers</li><li>What the CPU, memory and storage actually do</li><li>The &quot;fetch, decode, execute&quot; loop every computer runs</li><li>Why chips kept getting faster (Moore&#39;s law), and why that mattered for AI</li></ul></section>
+<aside class="callout callout-example real-life" aria-labelledby="example-title"><p class="callout-title" id="example-title"><span aria-hidden="true">🌍</span> Real-life example</p><p>Think of a kitchen. CPU (Central Processing Unit) is the cook. It does the actual work, one instruction at a time, very fast. ALU (Arithmetic Logic Unit): the part that adds, compares and does AND/OR. Built from the gates above; Control unit: reads each instruction and tells the ALU and memory what to do; Registers: the cook&#39;s hands.</p><p><a href="#real-life-example">Read it in the book</a></p></aside>
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/basement.html"><span class="chip-id">B</span><span class="chip-title">Basement</span></a><a class="chip chip-floor" href="../floors/1936.html"><span class="chip-id">1936</span><span class="chip-title">Floor 1936</span></a><a class="chip chip-floor" href="../floors/1937.html"><span class="chip-id">1937</span><span class="chip-title">Floor 1937</span></a><a class="chip chip-floor" href="../floors/1945.html"><span class="chip-id">1945</span><span class="chip-title">Floor 1945</span></a><a class="chip chip-floor" href="../floors/1947.html"><span class="chip-id">1947</span><span class="chip-title">Floor 1947</span></a><a class="chip chip-floor" href="../floors/1958.html"><span class="chip-id">1958</span><span class="chip-title">Floor 1958</span></a><a class="chip chip-floor" href="../floors/1971.html"><span class="chip-id">1971</span><span class="chip-title">Floor 1971</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-logic-gates-switches-that-decide">1. Logic gates: switches that decide<a class="h-anchor" href="#1-logic-gates-switches-that-decide" aria-label="Link to this section">#</a></h2>
+<p>A <strong>logic gate</strong> is a tiny circuit that takes one or two bits in and gives one bit out according to a fixed rule. Three gates are enough to build any computer.</p>
+<p><strong>NOT</strong> flips the input.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>In</th>
+<th>Out</th>
+</tr></thead>
+<tbody><tr><td>0</td>
+<td>1</td>
+</tr>
+<tr><td>1</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<p><strong>AND</strong> gives 1 only if <em>both</em> inputs are 1. (Think: &quot;I&#39;ll go out if it&#39;s sunny AND I&#39;m free.&quot;)</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>A</th>
+<th>B</th>
+<th>A AND B</th>
+</tr></thead>
+<tbody><tr><td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr><td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr><td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr><td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+<p><strong>OR</strong> gives 1 if <em>at least one</em> input is 1.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>A</th>
+<th>B</th>
+<th>A OR B</th>
+</tr></thead>
+<tbody><tr><td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr><td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr><td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr><td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+<p>Two more you&#39;ll meet often:</p>
+<ul>
+<li><strong>XOR</strong> (exclusive or): 1 if the inputs are <em>different</em>.</li>
+<li><strong>NAND</strong> (NOT AND): surprisingly, you can build <em>every</em> other gate from NAND gates alone. Real chips use this fact.</li>
+</ul>
+<p>These tables are George Boole&#39;s 1854 logic, and Claude Shannon showed in 1937 that relay and switch circuits could carry them out.</p>
+<h2 id="2-gates-that-add">2. Gates that add<a class="h-anchor" href="#2-gates-that-add" aria-label="Link to this section">#</a></h2>
+<p>Adding two single bits:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>A</th>
+<th>B</th>
+<th>Sum</th>
+<th>Carry</th>
+</tr></thead>
+<tbody><tr><td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr><td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr><td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr><td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+<p>Look closely: <strong>Sum is exactly XOR</strong>, and <strong>Carry is exactly AND</strong>. So one XOR gate plus one AND gate makes a <strong>half adder</strong>. Chain these (with a small extension called a full adder) and you can add 8, 32 or 64-bit numbers.</p>
+<p>Subtraction uses addition plus two&#39;s complement. Multiplication is repeated shifting and adding. So arithmetic is really just patterns of gates.</p>
+<h2 id="3-gates-that-remember">3. Gates that remember<a class="h-anchor" href="#3-gates-that-remember" aria-label="Link to this section">#</a></h2>
+<p>If you wire two gates so the output feeds back into the input, the circuit &quot;holds&quot; its value even after the input changes. This is a <strong>latch</strong> or <strong>flip-flop</strong>: one bit of memory. Group flip-flops together and you get <strong>registers</strong>, tiny super-fast storage slots inside the processor.</p>
+<p>So from gates you get both <strong>calculation</strong> and <strong>memory</strong>. That&#39;s all a computer needs.</p>
+<h2 id="4-the-hardware-story">4. The hardware story<a class="h-anchor" href="#4-the-hardware-story" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1936</td>
+<td>Alan Turing describes the &quot;Turing machine&quot;: a theoretical device that can compute anything computable by following simple rules. It defines what &quot;a computer&quot; means</td>
+</tr>
+<tr><td>1945</td>
+<td>ENIAC completed (unveiled publicly Feb 1946), built with about 18,000 vacuum tubes. Rewiring it for a new task took days</td>
+</tr>
+<tr><td>1945</td>
+<td>John von Neumann&#39;s EDVAC report describes the <strong>stored-program</strong> design: keep the program in memory alongside the data</td>
+</tr>
+<tr><td>1947</td>
+<td>The <strong>transistor</strong> is invented at Bell Labs (Bardeen, Brattain, Shockley). Smaller, cooler and more reliable than vacuum tubes</td>
+</tr>
+<tr><td>1958–59</td>
+<td>The <strong>integrated circuit</strong>: many transistors on one chip (Jack Kilby at Texas Instruments, Robert Noyce at Fairchild)</td>
+</tr>
+<tr><td>1965</td>
+<td>Gordon Moore predicts the number of transistors on a chip will keep doubling regularly (he later settled on about every two years)</td>
+</tr>
+<tr><td>1971</td>
+<td>Intel 4004, the first commercial <strong>microprocessor</strong>: a whole CPU on one chip with about 2,300 transistors</td>
+</tr>
+</tbody></table></div>
+<p>Today a phone chip has well over ten billion transistors. Each one is still just an on/off switch.</p>
+<h2 id="5-the-parts-of-a-computer">5. The parts of a computer<a class="h-anchor" href="#5-the-parts-of-a-computer" aria-label="Link to this section">#</a></h2>
+<p id="real-life-example">Think of a kitchen.</p>
+<ul>
+<li><strong>CPU (Central Processing Unit)</strong> is the cook. It does the actual work, one instruction at a time, very fast.<ul>
+<li><strong>ALU</strong> (Arithmetic Logic Unit): the part that adds, compares and does AND/OR. Built from the gates above.</li>
+<li><strong>Control unit</strong>: reads each instruction and tells the ALU and memory what to do.</li>
+<li><strong>Registers</strong>: the cook&#39;s hands. A few dozen tiny slots holding the numbers being worked on right now.</li>
+</ul>
+</li>
+<li><strong>Cache</strong>: the countertop. Small, fast memory right next to the CPU for things used often.</li>
+<li><strong>RAM (main memory)</strong>: the fridge. Holds the running programs and their data. Fast, but loses everything when power goes off.</li>
+<li><strong>Storage (SSD / hard disk)</strong>: the pantry. Huge and permanent, but much slower.</li>
+<li><strong>Input/output</strong>: keyboard, screen, network card. The doors of the kitchen.</li>
+</ul>
+<h3 id="speed-differences-matter">Speed differences matter<a class="h-anchor" href="#speed-differences-matter" aria-label="Link to this section">#</a></h3>
+<p>Rough orders of magnitude (they vary by machine):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Where data lives</th>
+<th>Rough time to reach it</th>
+</tr></thead>
+<tbody><tr><td>Register</td>
+<td>under a nanosecond</td>
+</tr>
+<tr><td>Cache</td>
+<td>a few nanoseconds</td>
+</tr>
+<tr><td>RAM</td>
+<td>~100 nanoseconds</td>
+</tr>
+<tr><td>SSD</td>
+<td>tens to hundreds of microseconds</td>
+</tr>
+<tr><td>Network across the world</td>
+<td>~100+ milliseconds</td>
+</tr>
+</tbody></table></div>
+<p>That&#39;s why programmers care about memory: a lot of making software fast is about keeping data close to the CPU. The same idea returns in AI, where moving model weights in and out of GPU memory is often the real bottleneck.</p>
+<h2 id="6-the-von-neumann-idea-and-the-fetch-decode-execute-loop">6. The von Neumann idea and the fetch-decode-execute loop<a class="h-anchor" href="#6-the-von-neumann-idea-and-the-fetch-decode-execute-loop" aria-label="Link to this section">#</a></h2>
+<p>Early machines like ENIAC were programmed by plugging cables. The stored-program idea said: <strong>instructions are just numbers, so store them in memory like any other data.</strong> To change the program, just load different numbers. Almost every computer since follows this design.</p>
+<p>The CPU then runs one loop, billions of times a second:</p>
+<ol>
+<li><strong>Fetch</strong> the next instruction from memory (its address is kept in a register called the <em>program counter</em>).</li>
+<li><strong>Decode</strong> it: work out what it means (&quot;add these two registers&quot;).</li>
+<li><strong>Execute</strong> it using the ALU.</li>
+<li>Move the program counter to the next instruction and repeat.</li>
+</ol>
+<p>A <strong>clock</strong> ticks to keep everything in step. A 3 GHz CPU ticks 3 billion times a second.</p>
+<h2 id="7-cpu-vs-gpu-and-why-ai-needed-gpus">7. CPU vs GPU, and why AI needed GPUs<a class="h-anchor" href="#7-cpu-vs-gpu-and-why-ai-needed-gpus" aria-label="Link to this section">#</a></h2>
+<p>A <strong>CPU</strong> has a few powerful cores, each very good at doing one complicated thing after another (branching, decisions, varied tasks).</p>
+<p>A <strong>GPU (Graphics Processing Unit)</strong> was designed to colour millions of screen pixels at once. It has thousands of simpler cores that all do the same small maths operation on different data at the same time.</p>
+<p>It turned out that training neural networks is mostly one operation, <strong>multiplying big grids of numbers (matrices)</strong>, repeated enormously. That is exactly what GPUs are good at. NVIDIA&#39;s CUDA (2007) let programmers use GPUs for general maths, and in 2012 a neural network trained on two GPUs (AlexNet) changed AI. You&#39;ll see that story in Lesson 15.</p>
+<h2 id="8-the-end-of-free-speed">8. The end of &quot;free speed&quot;<a class="h-anchor" href="#8-the-end-of-free-speed" aria-label="Link to this section">#</a></h2>
+<p>For decades, chips got faster every year because transistors shrank and clock speeds rose. Around the mid-2000s clock speeds stopped climbing much because chips got too hot. Instead, makers added <strong>more cores</strong>. Software had to learn to do many things in parallel to keep getting faster. This shift is one reason languages like Go and tools for concurrency became popular (Lesson 12), and why parallel hardware like GPUs became so central.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Logic gate</strong>: a circuit implementing AND, OR, NOT and friends</li>
+<li><strong>Transistor</strong>: the electronic switch everything is built from</li>
+<li><strong>CPU / ALU / register</strong>: the processor, its maths unit, and its tiny internal slots</li>
+<li><strong>RAM vs storage</strong>: fast temporary memory vs slow permanent memory</li>
+<li><strong>Stored-program (von Neumann) design</strong>: instructions live in memory as data</li>
+<li><strong>Fetch-decode-execute</strong>: the loop a CPU repeats forever</li>
+<li><strong>GPU</strong>: processor with thousands of simple cores doing the same maths in parallel</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Which two gates make a half adder?</li>
+<li>Why was storing programs in memory such a big deal compared with ENIAC&#39;s cables?</li>
+<li>Put these in order from fastest to slowest: SSD, register, RAM, cache.</li>
+<li>In one sentence, why are GPUs good for training neural networks?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M1.html">Lesson 1</a> · <strong>Next:</strong> <a href="../books/M3.html">Lesson 3: Talking to the machine (machine code and assembly)</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M2" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M1.html" rel="prev" data-book="M1"><small>← Previous on the Start-here path</small><strong>M1: Binary, the language of on and off</strong></a><a class="pn pn-next part-M" href="../books/M3.html" rel="next" data-book="M3"><small>Next → on the Start-here path</small><strong>M3: Talking to the machine (machine code and assembly)</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

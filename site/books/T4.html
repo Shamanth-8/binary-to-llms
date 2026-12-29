@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T4: Game development · Binary to LLMs</title>
+<meta name="description" content="Game development. A Snake game that runs in your terminal, using only Python&#39;s standard library; A two-player Pong in pygame, with smooth movement that runs the same on fast and slow laptops; Your first Godot scene with a moving player, as the step into a real engine; A plan for a small portfolio…">
+<meta property="og:title" content="T4: Game development · Binary to LLMs">
+<meta property="og:description" content="Game development. A Snake game that runs in your terminal, using only Python&#39;s standard library; A two-player Pong in pygame, with smooth movement that runs the same on fast and slow laptops; Your first Godot scene with a moving player, as the step into a real engine; A plan for a small portfolio…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-T" data-book="T4" data-next="books/T5.html" data-prev="books/T3.html" data-up="floors/1963.html" data-down="floors/1961.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-how-ai-changed-it">2. How AI changed it</a></li><li class="toc-2"><a href="#3-the-stack-today">3. The stack today</a></li><li class="toc-2"><a href="#4-roadmap">4. Roadmap</a></li><li class="toc-2"><a href="#5-build-along-snake-in-the-terminal">5. Build along: Snake in the terminal</a></li><li class="toc-2"><a href="#6-build-along-pong-in-pygame">6. Build along: Pong in pygame</a></li><li class="toc-2"><a href="#7-build-along-your-next-step-in-a-real-engine">7. Build along: your next step in a real engine</a></li><li class="toc-2"><a href="#8-working-with-ai-tools-in-this-field">8. Working with AI tools in this field</a></li><li class="toc-2"><a href="#9-jobs-and-next-steps">9. Jobs and next steps</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-T" data-book-page="T4">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1962.html">Floor 1962</a></li><li><span aria-current="page">T4: Game development</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-T">T</span> Build-along tracks · Build-along tracks by field</p>
+  <h1><span class="book-head-id">T4</span> Game development</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who wants to make games, or use game-dev skills (real-time loops, graphics, physics) in jobs like AR/VR and simulation · <strong>Before this:</strong> <a href="../books/M5.html">Lesson 5: C from scratch</a>, <a href="../books/M6.html">Lesson 6: C++ from scratch</a>, <a href="../books/M9.html">Lesson 9: Personal computers and OOP</a>, <a href="../books/M22.html">Lesson 22: Coding agents</a> · <strong>Time:</strong> 6 to 8 weeks for the roadmap, one weekend for the build-alongs</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="T4" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/tracks/T04-game-development.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll be able to build</h2><ul><li>A Snake game that runs in your terminal, using only Python&#39;s standard library</li><li>A two-player Pong in pygame, with smooth movement that runs the same on fast and slow laptops</li><li>Your first Godot scene with a moving player, as the step into a real engine</li><li>A plan for a small portfolio of finished games and a list of the roles to apply for</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a><a class="chip part-M" href="../books/M6.html" data-book="M6" title="C++ from scratch: C with superpowers"><span class="chip-id">M6</span><span class="chip-title">C++ from scratch: C with superpowers</span></a><a class="chip part-M" href="../books/M9.html" data-book="M9" title="Personal computers and object-oriented programming"><span class="chip-id">M9</span><span class="chip-title">Personal computers and object-oriented programming</span></a><a class="chip part-M" href="../books/M22.html" data-book="M22" title="Coding agents and vibe coding"><span class="chip-id">M22</span><span class="chip-title">Coding agents and vibe coding</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1962.html"><span class="chip-id">1962</span><span class="chip-title">Floor 1962</span></a><a class="chip chip-floor" href="../floors/1972.html"><span class="chip-id">1972</span><span class="chip-title">Floor 1972</span></a><a class="chip chip-floor" href="../floors/1993.html"><span class="chip-id">1993</span><span class="chip-title">Floor 1993</span></a><a class="chip chip-floor" href="../floors/2005.html"><span class="chip-id">2005</span><span class="chip-title">Floor 2005</span></a><a class="chip chip-floor" href="../floors/2014.html"><span class="chip-id">2014</span><span class="chip-title">Floor 2014</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/tracks/T04-games"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/tracks/T04-games</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>Every game, from Pong to a 2026 open-world game, runs the same idea: a <strong>game loop</strong> that repeats many times a second.</p>
+<div class="code-block"><pre><code class="hljs">while the game is running:
+    1. read input      (keys, mouse, touch, controller)
+    2. update the world (move things, check collisions, keep score)
+    3. draw the frame   (put pixels on the screen)</code></pre></div>
+<p>What changed over 50 years is how much work fits inside one turn of that loop.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+<th>Why it matters</th>
+</tr></thead>
+<tbody><tr><td>1972</td>
+<td>Atari&#39;s <strong>Pong</strong></td>
+<td>Two paddles and a ball; the first big arcade hit. Built from circuits, not software</td>
+</tr>
+<tr><td>1977 to early 1990s</td>
+<td>Home consoles and the <strong>8-bit era</strong> (Atari 2600, NES)</td>
+<td>Tiny memory (the NES had 2 KB of RAM), so games were written in <strong>assembly</strong> (<a href="../books/M3.html">Lesson 3</a>)</td>
+</tr>
+<tr><td>1980s to 1990s</td>
+<td><strong>C</strong> takes over on PCs and later consoles</td>
+<td>Faster to write than assembly and still close to the hardware (<a href="../books/M5.html">Lesson 5</a>)</td>
+</tr>
+<tr><td>1993</td>
+<td>id Software&#39;s <strong>Doom</strong></td>
+<td>Written mostly in C, fast pseudo-3D on ordinary PCs. Its engine was licensed to other studios; this is the start of the <strong>game engine</strong> business (id Tech)</td>
+</tr>
+<tr><td>1996</td>
+<td><strong>Quake</strong> and the 3dfx <strong>Voodoo</strong> card</td>
+<td>True 3D worlds, and add-in <strong>3D accelerator</strong> cards that took drawing work off the CPU</td>
+</tr>
+<tr><td>1999</td>
+<td>Nvidia <strong>GeForce 256</strong>, sold as the first &quot;GPU&quot;</td>
+<td>The same kind of chip later trains neural networks (<a href="../books/M15.html">Lesson 15</a>)</td>
+</tr>
+<tr><td>1998 onward</td>
+<td><strong>Unreal Engine</strong> (Epic Games)</td>
+<td>Grows into the standard engine for big 3D games, written in <strong>C++</strong> (<a href="../books/M6.html">Lesson 6</a>)</td>
+</tr>
+<tr><td>2005</td>
+<td><strong>Unity</strong> launches</td>
+<td>A cheaper, easier engine scripted in C#. Becomes the most common choice for mobile and indie games</td>
+</tr>
+<tr><td>2008</td>
+<td>iPhone <strong>App Store</strong>; Android Market the same year</td>
+<td>Phones become the largest gaming platform. India is a mobile-first market, so most Indian studios build mobile games</td>
+</tr>
+<tr><td>2014</td>
+<td><strong>Godot</strong> goes open source (MIT licence); <strong>Unreal Engine 4</strong> source code becomes available on GitHub</td>
+<td>Professional engines become free or cheap for learners</td>
+</tr>
+<tr><td>2022</td>
+<td><strong>Unreal Engine 5</strong> released</td>
+<td>Film-quality lighting and huge detailed worlds</td>
+</tr>
+<tr><td>2023</td>
+<td>Unity announces a per-install &quot;runtime fee&quot;, then cancels it in 2024 after a backlash</td>
+<td>Many indie developers try Godot, and it grows fast</td>
+</tr>
+</tbody></table></div>
+<p>The pattern: <strong>assembly</strong> to <strong>C</strong> to <strong>C++</strong> to engines with friendlier scripting (C#, GDScript, Blueprints). Each step meant less fighting the hardware. Engines themselves are still written in C++ for speed.</p>
+<p>&quot;AI&quot; in games also meant something long before LLMs: <strong>pathfinding</strong> (the A* algorithm finds a route around walls), <strong>finite state machines</strong> (a guard switches between &quot;patrol&quot;, &quot;chase&quot; and &quot;search&quot;), and <strong>behaviour trees</strong>. These are still how most enemies think today.</p>
+<h2 id="2-how-ai-changed-it">2. How AI changed it<a class="h-anchor" href="#2-how-ai-changed-it" aria-label="Link to this section">#</a></h2>
+<p><strong>What AI tools do well now</strong></p>
+<ul>
+<li><strong>Generated assets.</strong> Image models make concept art, textures and icons in seconds (<a href="../books/M21.html">Lesson 21</a>); tools for 3D models, sound, music and voices keep improving.</li>
+<li><strong>Neural rendering.</strong> Nvidia&#39;s DLSS (2018 onward) uses a neural network to upscale lower-resolution frames, so games run faster.</li>
+<li><strong>AI-driven NPCs.</strong> Characters connected to an LLM answer anything the player says, instead of following a fixed dialogue tree (Nvidia showed this with its ACE tools in 2023). Making it fun, consistent and cheap for millions of players is still hard.</li>
+<li><strong>Coding agents.</strong> A coding agent (<a href="../books/M22.html">Lesson 22</a>) can write a small 2D prototype from one paragraph in an afternoon.</li>
+</ul>
+<p><strong>What still needs a human</strong></p>
+<ul>
+<li><strong>Is it fun?</strong> Game feel comes from playtesting and tiny tweaks to numbers.</li>
+<li><strong>A consistent style.</strong> Generated pieces often don&#39;t match; art direction is a human job.</li>
+<li><strong>Rights and trust.</strong> Who owns a generated asset, and was the model trained on artists&#39; work without permission? Steam asks developers to disclose AI-generated content, and voice actors have pushed for consent rules on AI voices.</li>
+<li><strong>Performance.</strong> At 60 FPS each loop gets about 16 ms. Agents often write code that works but is too slow; profiling is your job.</li>
+</ul>
+<h2 id="3-the-stack-today">3. The stack today<a class="h-anchor" href="#3-the-stack-today" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Tool</th>
+<th>Language</th>
+<th>Best for</th>
+<th>Cost</th>
+</tr></thead>
+<tbody><tr><td><strong>pygame</strong></td>
+<td>Python</td>
+<td>Learning the game loop, tiny 2D games</td>
+<td>Free, open source</td>
+</tr>
+<tr><td><strong>Godot 4</strong></td>
+<td>GDScript (Python-like), C#</td>
+<td>2D games, small 3D games, indie</td>
+<td>Free, open source (MIT)</td>
+</tr>
+<tr><td><strong>Unity</strong></td>
+<td>C#</td>
+<td>Mobile games, AR/VR, most studio jobs in India</td>
+<td>Free tier for learners and small teams; paid plans above a revenue limit</td>
+</tr>
+<tr><td><strong>Unreal Engine 5</strong></td>
+<td>C++ and Blueprints (visual scripting)</td>
+<td>High-end 3D, PC and console, film and simulation</td>
+<td>Free to start; royalty once a game earns past a threshold</td>
+</tr>
+<tr><td><strong>Phaser</strong></td>
+<td>JavaScript</td>
+<td>Games that run in a browser</td>
+<td>Free, open source</td>
+</tr>
+<tr><td><strong>Raw C/C++ with SDL or raylib</strong></td>
+<td>C, C++</td>
+<td>Learning how engines work underneath</td>
+<td>Free</td>
+</tr>
+</tbody></table></div>
+<p><strong>Recommendation:</strong> spend one week on pygame to understand the loop (projects 1 and 2 below), then <strong>pick Unity with C#</strong> if you want a job, because Indian studios mostly make mobile games and Unity is what most of their job posts ask for. Pick <strong>Godot</strong> instead if you want to make and publish your own indie games, or you prefer fully open-source tools. Leave Unreal until you are comfortable with C++ and 3D maths.</p>
+<h2 id="4-roadmap">4. Roadmap<a class="h-anchor" href="#4-roadmap" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Stage</th>
+<th>Weeks</th>
+<th>Learn</th>
+<th>Prove it with</th>
+</tr></thead>
+<tbody><tr><td>1. The loop</td>
+<td>1</td>
+<td>Game loop, frame rate, delta time, input, collision with rectangles</td>
+<td>Snake and Pong (below)</td>
+</tr>
+<tr><td>2. Engine basics</td>
+<td>2 to 3</td>
+<td>Unity or Godot editor, scenes, game objects or nodes, components, physics bodies, prefabs or scenes as reusable pieces</td>
+<td>A platformer with one level</td>
+</tr>
+<tr><td>3. Game systems</td>
+<td>4 to 5</td>
+<td>State machines for enemies, A* pathfinding, UI and menus, saving progress, sound, animation</td>
+<td>Add enemies, a menu and save/load to the platformer</td>
+</tr>
+<tr><td>4. Maths and performance</td>
+<td>6</td>
+<td>Vectors, dot product, basic trigonometry, the profiler, object pooling, draw calls</td>
+<td>Keep your game at 60 FPS on an old phone</td>
+</tr>
+<tr><td>5. Ship it</td>
+<td>7 to 8</td>
+<td>Builds for Android and web, store listing, analytics, a game jam</td>
+<td>A published game on itch.io or the Play Store</td>
+</tr>
+</tbody></table></div>
+<p>Learn Git (<a href="../books/M13.html">Lesson 13</a>) from day one. Engines create large binary files, so also learn <strong>Git LFS</strong> (large file storage).</p>
+<hr>
+<h2 id="5-build-along-snake-in-the-terminal">5. Build along: Snake in the terminal<a class="h-anchor" href="#5-build-along-snake-in-the-terminal" aria-label="Link to this section">#</a></h2>
+<p><strong>Goal:</strong> see the game loop with nothing else in the way. Uses only <code>curses</code>, which comes with Python on Linux and Mac. On Windows, run <code>pip install windows-curses</code> first.</p>
+<p>The code keeps the <strong>game state</strong> in one dictionary and splits the loop into <code>step</code> (update) and <code>draw</code>. That split matters: you can test the rules without a screen, and engines are organised the same way.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-string">&quot;&quot;&quot;Snake in the terminal, using only Python&#x27;s standard library.
+
+Run:   python3 snake.py        (arrow keys or WASD to move, q to quit)
+Windows: pip install windows-curses first.
+&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> curses
+<span class="hljs-keyword">import</span> random
+
+WIDTH, HEIGHT = <span class="hljs-number">30</span>, <span class="hljs-number">15</span>                      <span class="hljs-comment"># size of the play area in cells</span>
+DIRS = {<span class="hljs-string">&quot;up&quot;</span>: (<span class="hljs-number">0</span>, -<span class="hljs-number">1</span>), <span class="hljs-string">&quot;down&quot;</span>: (<span class="hljs-number">0</span>, <span class="hljs-number">1</span>), <span class="hljs-string">&quot;left&quot;</span>: (-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>), <span class="hljs-string">&quot;right&quot;</span>: (<span class="hljs-number">1</span>, <span class="hljs-number">0</span>)}
+KEYS = {curses.KEY_UP: <span class="hljs-string">&quot;up&quot;</span>, curses.KEY_DOWN: <span class="hljs-string">&quot;down&quot;</span>,
+        curses.KEY_LEFT: <span class="hljs-string">&quot;left&quot;</span>, curses.KEY_RIGHT: <span class="hljs-string">&quot;right&quot;</span>,
+        <span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;w&quot;</span>): <span class="hljs-string">&quot;up&quot;</span>, <span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;s&quot;</span>): <span class="hljs-string">&quot;down&quot;</span>, <span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;a&quot;</span>): <span class="hljs-string">&quot;left&quot;</span>, <span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;d&quot;</span>): <span class="hljs-string">&quot;right&quot;</span>}
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">new_game</span>():
+    <span class="hljs-string">&quot;&quot;&quot;Return the whole game state as a plain dictionary.&quot;&quot;&quot;</span>
+    snake = [(<span class="hljs-number">5</span>, <span class="hljs-number">7</span>), (<span class="hljs-number">4</span>, <span class="hljs-number">7</span>), (<span class="hljs-number">3</span>, <span class="hljs-number">7</span>)]        <span class="hljs-comment"># head first</span>
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;snake&quot;</span>: snake, <span class="hljs-string">&quot;dir&quot;</span>: <span class="hljs-string">&quot;right&quot;</span>, <span class="hljs-string">&quot;food&quot;</span>: place_food(snake),
+            <span class="hljs-string">&quot;score&quot;</span>: <span class="hljs-number">0</span>, <span class="hljs-string">&quot;over&quot;</span>: <span class="hljs-literal">False</span>}
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">place_food</span>(<span class="hljs-params">snake</span>):
+    free = [(x, y) <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(WIDTH) <span class="hljs-keyword">for</span> y <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(HEIGHT) <span class="hljs-keyword">if</span> (x, y) <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> snake]
+    <span class="hljs-keyword">return</span> random.choice(free)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">change_dir</span>(<span class="hljs-params">state, new_dir</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Turn, but never straight back into yourself.&quot;&quot;&quot;</span>
+    dx, dy = DIRS[state[<span class="hljs-string">&quot;dir&quot;</span>]]
+    nx, ny = DIRS[new_dir]
+    <span class="hljs-keyword">if</span> (dx + nx, dy + ny) != (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>):
+        state[<span class="hljs-string">&quot;dir&quot;</span>] = new_dir
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">step</span>(<span class="hljs-params">state</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Move the snake one cell. This is the &#x27;update&#x27; part of the game loop.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> state[<span class="hljs-string">&quot;over&quot;</span>]:
+        <span class="hljs-keyword">return</span>
+    dx, dy = DIRS[state[<span class="hljs-string">&quot;dir&quot;</span>]]
+    hx, hy = state[<span class="hljs-string">&quot;snake&quot;</span>][<span class="hljs-number">0</span>]
+    head = (hx + dx, hy + dy)
+    hit_wall = <span class="hljs-keyword">not</span> (<span class="hljs-number">0</span> &lt;= head[<span class="hljs-number">0</span>] &lt; WIDTH <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= head[<span class="hljs-number">1</span>] &lt; HEIGHT)
+    <span class="hljs-keyword">if</span> hit_wall <span class="hljs-keyword">or</span> head <span class="hljs-keyword">in</span> state[<span class="hljs-string">&quot;snake&quot;</span>][:-<span class="hljs-number">1</span>]:
+        state[<span class="hljs-string">&quot;over&quot;</span>] = <span class="hljs-literal">True</span>
+        <span class="hljs-keyword">return</span>
+    state[<span class="hljs-string">&quot;snake&quot;</span>].insert(<span class="hljs-number">0</span>, head)
+    <span class="hljs-keyword">if</span> head == state[<span class="hljs-string">&quot;food&quot;</span>]:
+        state[<span class="hljs-string">&quot;score&quot;</span>] += <span class="hljs-number">1</span>
+        state[<span class="hljs-string">&quot;food&quot;</span>] = place_food(state[<span class="hljs-string">&quot;snake&quot;</span>])
+    <span class="hljs-keyword">else</span>:
+        state[<span class="hljs-string">&quot;snake&quot;</span>].pop()                <span class="hljs-comment"># no food: tail moves forward too</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">draw</span>(<span class="hljs-params">screen, state</span>):
+    <span class="hljs-string">&quot;&quot;&quot;The &#x27;draw&#x27; part of the game loop.&quot;&quot;&quot;</span>
+    screen.erase()
+    screen.addstr(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-string">&quot;+&quot;</span> + <span class="hljs-string">&quot;-&quot;</span> * WIDTH + <span class="hljs-string">&quot;+&quot;</span>)
+    <span class="hljs-keyword">for</span> y <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(HEIGHT):
+        screen.addstr(y + <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-string">&quot;|&quot;</span> + <span class="hljs-string">&quot; &quot;</span> * WIDTH + <span class="hljs-string">&quot;|&quot;</span>)
+    screen.addstr(HEIGHT + <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-string">&quot;+&quot;</span> + <span class="hljs-string">&quot;-&quot;</span> * WIDTH + <span class="hljs-string">&quot;+&quot;</span>)
+    fx, fy = state[<span class="hljs-string">&quot;food&quot;</span>]
+    screen.addstr(fy + <span class="hljs-number">1</span>, fx + <span class="hljs-number">1</span>, <span class="hljs-string">&quot;*&quot;</span>)
+    <span class="hljs-keyword">for</span> i, (x, y) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(state[<span class="hljs-string">&quot;snake&quot;</span>]):
+        screen.addstr(y + <span class="hljs-number">1</span>, x + <span class="hljs-number">1</span>, <span class="hljs-string">&quot;@&quot;</span> <span class="hljs-keyword">if</span> i == <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;o&quot;</span>)
+    msg = <span class="hljs-string">f&quot;Score: <span class="hljs-subst">{state[<span class="hljs-string">&#x27;score&#x27;</span>]}</span>   q = quit&quot;</span>
+    <span class="hljs-keyword">if</span> state[<span class="hljs-string">&quot;over&quot;</span>]:
+        msg = <span class="hljs-string">f&quot;Game over! Score: <span class="hljs-subst">{state[<span class="hljs-string">&#x27;score&#x27;</span>]}</span>   r = restart, q = quit&quot;</span>
+    screen.addstr(HEIGHT + <span class="hljs-number">2</span>, <span class="hljs-number">0</span>, msg)
+    screen.refresh()
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>(<span class="hljs-params">screen</span>):
+    curses.curs_set(<span class="hljs-number">0</span>)                      <span class="hljs-comment"># hide the cursor</span>
+    screen.timeout(<span class="hljs-number">120</span>)                     <span class="hljs-comment"># wait at most 120 ms for a key: game speed</span>
+    state = new_game()
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:                             <span class="hljs-comment"># the game loop: input -&gt; update -&gt; draw</span>
+        key = screen.getch()
+        <span class="hljs-keyword">if</span> key == <span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;q&quot;</span>):
+            <span class="hljs-keyword">break</span>
+        <span class="hljs-keyword">if</span> key == <span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;r&quot;</span>) <span class="hljs-keyword">and</span> state[<span class="hljs-string">&quot;over&quot;</span>]:
+            state = new_game()
+        <span class="hljs-keyword">elif</span> key <span class="hljs-keyword">in</span> KEYS:
+            change_dir(state, KEYS[key])
+        step(state)
+        draw(screen, state)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    curses.wrapper(main)</code></pre></div>
+<p>Run it with <code>python3 snake.py</code> in a terminal at least 40 columns wide and 20 rows tall.</p>
+<p><strong>How it works:</strong> <code>screen.timeout(120)</code> makes <code>getch()</code> wait at most 120 ms for a key, so the loop runs about 8 times a second even when you press nothing. The snake moves by adding a new head and removing the tail; when it eats, the tail stays, so it grows.</p>
+<p><strong>Try next:</strong> speed up every 5 points, or save a high score to a file.</p>
+<h2 id="6-build-along-pong-in-pygame">6. Build along: Pong in pygame<a class="h-anchor" href="#6-build-along-pong-in-pygame" aria-label="Link to this section">#</a></h2>
+<p><strong>Goal:</strong> a real window, smooth movement and collisions.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">python3 -m venv .venv
+<span class="hljs-built_in">source</span> .venv/bin/activate        <span class="hljs-comment"># Windows: .venv\Scripts\activate</span>
+pip install pygame
+python pong.py</code></pre></div>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-string">&quot;&quot;&quot;Two-player Pong. Keys: left W/S, right Up/Down, Esc quits. First to 5 wins.&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">import</span> pygame
+
+W, H = <span class="hljs-number">800</span>, <span class="hljs-number">500</span>
+PADDLE_W, PADDLE_H, PADDLE_SPEED = <span class="hljs-number">12</span>, <span class="hljs-number">90</span>, <span class="hljs-number">420</span>     <span class="hljs-comment"># speeds are pixels per second</span>
+BALL_SIZE, BALL_SPEED = <span class="hljs-number">14</span>, <span class="hljs-number">360</span>
+WIN_SCORE = <span class="hljs-number">5</span>
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Game</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.left = pygame.Rect(<span class="hljs-number">30</span>, H // <span class="hljs-number">2</span> - PADDLE_H // <span class="hljs-number">2</span>, PADDLE_W, PADDLE_H)
+        <span class="hljs-variable language_">self</span>.right = pygame.Rect(W - <span class="hljs-number">30</span> - PADDLE_W, H // <span class="hljs-number">2</span> - PADDLE_H // <span class="hljs-number">2</span>, PADDLE_W, PADDLE_H)
+        <span class="hljs-variable language_">self</span>.ball = pygame.Rect(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, BALL_SIZE, BALL_SIZE)
+        <span class="hljs-variable language_">self</span>.scores = [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>]
+        <span class="hljs-variable language_">self</span>.winner = <span class="hljs-literal">None</span>
+        <span class="hljs-variable language_">self</span>.reset_ball(direction=random.choice([-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>]))
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">reset_ball</span>(<span class="hljs-params">self, direction</span>):
+        <span class="hljs-variable language_">self</span>.ball.center = (W // <span class="hljs-number">2</span>, H // <span class="hljs-number">2</span>)
+        <span class="hljs-variable language_">self</span>.pos = pygame.Vector2(<span class="hljs-variable language_">self</span>.ball.center)   <span class="hljs-comment"># exact position as floats</span>
+        <span class="hljs-variable language_">self</span>.vel = pygame.Vector2(BALL_SPEED * direction, random.uniform(-<span class="hljs-number">200</span>, <span class="hljs-number">200</span>))
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">update</span>(<span class="hljs-params">self, dt, keys</span>):
+        <span class="hljs-string">&quot;&quot;&quot;Move everything by dt seconds. Same speed on fast and slow PCs.&quot;&quot;&quot;</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.winner:
+            <span class="hljs-keyword">return</span>
+        <span class="hljs-keyword">for</span> rect, up, down <span class="hljs-keyword">in</span> ((<span class="hljs-variable language_">self</span>.left, pygame.K_w, pygame.K_s),
+                               (<span class="hljs-variable language_">self</span>.right, pygame.K_UP, pygame.K_DOWN)):
+            <span class="hljs-keyword">if</span> keys[up]:
+                rect.y -= PADDLE_SPEED * dt
+            <span class="hljs-keyword">if</span> keys[down]:
+                rect.y += PADDLE_SPEED * dt
+            rect.clamp_ip(pygame.Rect(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, W, H))       <span class="hljs-comment"># keep paddles on screen</span>
+
+        <span class="hljs-variable language_">self</span>.pos += <span class="hljs-variable language_">self</span>.vel * dt
+        <span class="hljs-variable language_">self</span>.ball.center = (<span class="hljs-built_in">round</span>(<span class="hljs-variable language_">self</span>.pos.x), <span class="hljs-built_in">round</span>(<span class="hljs-variable language_">self</span>.pos.y))
+
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.ball.top &lt;= <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> <span class="hljs-variable language_">self</span>.ball.bottom &gt;= H:  <span class="hljs-comment"># bounce off top/bottom</span>
+            <span class="hljs-variable language_">self</span>.vel.y = -<span class="hljs-variable language_">self</span>.vel.y
+            <span class="hljs-variable language_">self</span>.ball.clamp_ip(pygame.Rect(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, W, H))
+            <span class="hljs-variable language_">self</span>.pos.y = <span class="hljs-variable language_">self</span>.ball.centery
+
+        <span class="hljs-keyword">for</span> paddle <span class="hljs-keyword">in</span> (<span class="hljs-variable language_">self</span>.left, <span class="hljs-variable language_">self</span>.right):           <span class="hljs-comment"># bounce off paddles</span>
+            moving_towards = (<span class="hljs-variable language_">self</span>.vel.x &lt; <span class="hljs-number">0</span>) == (paddle <span class="hljs-keyword">is</span> <span class="hljs-variable language_">self</span>.left)
+            <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.ball.colliderect(paddle) <span class="hljs-keyword">and</span> moving_towards:
+                offset = (<span class="hljs-variable language_">self</span>.ball.centery - paddle.centery) / (PADDLE_H / <span class="hljs-number">2</span>)
+                <span class="hljs-variable language_">self</span>.vel.x = -<span class="hljs-built_in">max</span>(-<span class="hljs-number">900</span>, <span class="hljs-built_in">min</span>(<span class="hljs-number">900</span>, <span class="hljs-variable language_">self</span>.vel.x * <span class="hljs-number">1.05</span>))  <span class="hljs-comment"># faster each hit, capped</span>
+                <span class="hljs-variable language_">self</span>.vel.y = offset * <span class="hljs-number">300</span>                  <span class="hljs-comment"># edge hits go steeper</span>
+
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.ball.right &lt; <span class="hljs-number">0</span>:                           <span class="hljs-comment"># someone scored</span>
+            <span class="hljs-variable language_">self</span>.point(scorer=<span class="hljs-number">1</span>)
+        <span class="hljs-keyword">elif</span> <span class="hljs-variable language_">self</span>.ball.left &gt; W:
+            <span class="hljs-variable language_">self</span>.point(scorer=<span class="hljs-number">0</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">point</span>(<span class="hljs-params">self, scorer</span>):
+        <span class="hljs-variable language_">self</span>.scores[scorer] += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.scores[scorer] &gt;= WIN_SCORE:
+            <span class="hljs-variable language_">self</span>.winner = <span class="hljs-string">&quot;Left&quot;</span> <span class="hljs-keyword">if</span> scorer == <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;Right&quot;</span>
+        <span class="hljs-variable language_">self</span>.reset_ball(direction=-<span class="hljs-number">1</span> <span class="hljs-keyword">if</span> scorer == <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-number">1</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">draw</span>(<span class="hljs-params">self, screen, font</span>):
+        screen.fill((<span class="hljs-number">15</span>, <span class="hljs-number">15</span>, <span class="hljs-number">25</span>))
+        <span class="hljs-keyword">for</span> y <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, H, <span class="hljs-number">30</span>):                          <span class="hljs-comment"># dashed centre line</span>
+            pygame.draw.rect(screen, (<span class="hljs-number">60</span>, <span class="hljs-number">60</span>, <span class="hljs-number">80</span>), (W // <span class="hljs-number">2</span> - <span class="hljs-number">2</span>, y, <span class="hljs-number">4</span>, <span class="hljs-number">15</span>))
+        <span class="hljs-keyword">for</span> rect <span class="hljs-keyword">in</span> (<span class="hljs-variable language_">self</span>.left, <span class="hljs-variable language_">self</span>.right, <span class="hljs-variable language_">self</span>.ball):
+            pygame.draw.rect(screen, (<span class="hljs-number">240</span>, <span class="hljs-number">240</span>, <span class="hljs-number">240</span>), rect)
+        text = font.render(<span class="hljs-string">f&quot;<span class="hljs-subst">{self.scores[<span class="hljs-number">0</span>]}</span>   <span class="hljs-subst">{self.scores[<span class="hljs-number">1</span>]}</span>&quot;</span>, <span class="hljs-literal">True</span>, (<span class="hljs-number">240</span>, <span class="hljs-number">240</span>, <span class="hljs-number">240</span>))
+        screen.blit(text, text.get_rect(midtop=(W // <span class="hljs-number">2</span>, <span class="hljs-number">15</span>)))
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.winner:
+            msg = font.render(<span class="hljs-string">f&quot;<span class="hljs-subst">{self.winner}</span> wins! R to restart&quot;</span>, <span class="hljs-literal">True</span>, (<span class="hljs-number">255</span>, <span class="hljs-number">200</span>, <span class="hljs-number">80</span>))
+            screen.blit(msg, msg.get_rect(center=(W // <span class="hljs-number">2</span>, H // <span class="hljs-number">2</span>)))
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    pygame.init()
+    screen = pygame.display.set_mode((W, H))
+    pygame.display.set_caption(<span class="hljs-string">&quot;Pong&quot;</span>)
+    font = pygame.font.Font(<span class="hljs-literal">None</span>, <span class="hljs-number">48</span>)
+    clock = pygame.time.Clock()
+    game = Game()
+    running = <span class="hljs-literal">True</span>
+    <span class="hljs-keyword">while</span> running:                                         <span class="hljs-comment"># the game loop</span>
+        dt = clock.tick(<span class="hljs-number">60</span>) / <span class="hljs-number">1000</span>                         <span class="hljs-comment"># cap at 60 FPS, dt in seconds</span>
+        <span class="hljs-keyword">for</span> event <span class="hljs-keyword">in</span> pygame.event.get():                   <span class="hljs-comment"># 1. input</span>
+            <span class="hljs-keyword">if</span> event.<span class="hljs-built_in">type</span> == pygame.QUIT:
+                running = <span class="hljs-literal">False</span>
+            <span class="hljs-keyword">elif</span> event.<span class="hljs-built_in">type</span> == pygame.KEYDOWN:
+                <span class="hljs-keyword">if</span> event.key == pygame.K_ESCAPE:
+                    running = <span class="hljs-literal">False</span>
+                <span class="hljs-keyword">elif</span> event.key == pygame.K_r <span class="hljs-keyword">and</span> game.winner:
+                    game = Game()
+        game.update(dt, pygame.key.get_pressed())          <span class="hljs-comment"># 2. update</span>
+        game.draw(screen, font)                            <span class="hljs-comment"># 3. draw</span>
+        pygame.display.flip()
+    pygame.quit()
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()</code></pre></div>
+<p><strong>Three ideas to notice:</strong></p>
+<ol>
+<li><strong>Delta time.</strong> <code>clock.tick(60)</code> returns the last frame&#39;s length. Moving by <code>speed * dt</code> gives the same speed on a fast laptop and a slow one. Engines give you this too (<code>delta</code> in Godot, <code>Time.deltaTime</code> in Unity).</li>
+<li><strong>Floats for position.</strong> <code>Rect</code> stores whole pixels, so the ball&#39;s exact position lives in a <code>Vector2</code>, or slow movement gets rounded away.</li>
+<li><strong>Collision response.</strong> Where the ball hits the paddle sets its angle. <code>moving_towards</code> stops a double bounce inside a paddle.</li>
+</ol>
+<p><strong>Try next:</strong> a computer player for the right paddle (move towards <code>ball.centery</code>, but slower than the ball so it can lose), a sound on each hit with <code>pygame.mixer</code>, or turn it into Breakout (one paddle at the bottom, a grid of <code>Rect</code> bricks that disappear when hit).</p>
+<h2 id="7-build-along-your-next-step-in-a-real-engine">7. Build along: your next step in a real engine<a class="h-anchor" href="#7-build-along-your-next-step-in-a-real-engine" aria-label="Link to this section">#</a></h2>
+<p>pygame makes you write everything. An engine gives you physics, collisions, animation, audio, UI and export to phones for free. Here is the first script most people write in <strong>Godot 4</strong>: a player that moves with the arrow keys.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># player.gd: a top-down player for Godot 4 (GDScript).</span>
+<span class="hljs-comment"># Attach to a CharacterBody2D that has a Sprite2D and a CollisionShape2D as children.</span>
+<span class="hljs-comment"># Uses Godot&#x27;s built-in input actions ui_left, ui_right, ui_up, ui_down (arrow keys).</span>
+extends CharacterBody2D
+
+<span class="hljs-meta">@export var speed: float = <span class="hljs-number">220.0</span>      </span><span class="hljs-comment"># @export shows this in the Inspector so you can tweak it</span>
+
+func _physics_process(delta: <span class="hljs-built_in">float</span>) -&gt; void:
+	var direction := Input.get_vector(<span class="hljs-string">&quot;ui_left&quot;</span>, <span class="hljs-string">&quot;ui_right&quot;</span>, <span class="hljs-string">&quot;ui_up&quot;</span>, <span class="hljs-string">&quot;ui_down&quot;</span>)
+	velocity = direction * speed       <span class="hljs-comment"># Godot multiplies by delta inside move_and_slide()</span>
+	move_and_slide()                   <span class="hljs-comment"># moves and slides along walls instead of stopping dead</span></code></pre></div>
+<p><strong>Steps (about an hour):</strong> install Godot 4 from godotengine.org; make a scene with a <code>CharacterBody2D</code> root plus <code>Sprite2D</code> and <code>CollisionShape2D</code> children; attach <code>player.gd</code> and press F6. Then add a <code>StaticBody2D</code> wall and watch <code>move_and_slide()</code> stop you. Finally, rebuild Pong in Godot to see how much code the engine saves.</p>
+<p><strong>If you chose Unity instead,</strong> do the same with a <code>Rigidbody2D</code> and a C# script, following the free pathways on Unity Learn, which Unity keeps up to date with the editor.</p>
+<p><strong>Your outline for the next month:</strong> platformer (one level) → add enemies with a state machine → menu, sound and save game → export to Android or web → publish on itch.io → enter a game jam.</p>
+<hr>
+<h2 id="8-working-with-ai-tools-in-this-field">8. Working with AI tools in this field<a class="h-anchor" href="#8-working-with-ai-tools-in-this-field" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Prototype fast, then read it.</strong> Ask an agent: &quot;Make a pygame Breakout with 5 rows of bricks, 3 lives and a score. Keep game logic separate from drawing.&quot; Then read every line before you change anything. Use Git so you can roll back.</li>
+<li><strong>Ask about engine APIs, then check the docs.</strong> Models mix up versions (Godot 3 and 4 code look alike but differ), so name the version in every prompt: &quot;Godot 4, GDScript&quot; or &quot;Unity 6, C#&quot;.</li>
+<li><strong>Placeholder art is fine; final art needs care.</strong> For a published game, check the tool&#39;s licence and the store&#39;s AI disclosure rules.</li>
+<li><strong>Let AI write the boring parts</strong> (save/load, menus, tests for game rules). Keep the parts that decide how the game feels for yourself.</li>
+<li><strong>Profile, don&#39;t guess.</strong> When it&#39;s slow, paste the profiler&#39;s numbers into your prompt.</li>
+</ul>
+<h2 id="9-jobs-and-next-steps">9. Jobs and next steps<a class="h-anchor" href="#9-jobs-and-next-steps" aria-label="Link to this section">#</a></h2>
+<p><strong>Role names freshers apply for in India:</strong></p>
+<ul>
+<li>Game Developer / Junior Game Developer (often Unity)</li>
+<li>Gameplay Programmer (junior)</li>
+<li>Unity Developer, Godot Developer</li>
+<li>AR/VR Developer (often Unity: simulators, walkthroughs, education)</li>
+<li>Game Tester / QA Tester (a common way in)</li>
+<li>Technical Artist (art plus code: shaders, tools)</li>
+<li>Tools or Engine Programmer (C++; rarer, needs strong fundamentals)</li>
+</ul>
+<p>Look on studio career pages and game-dev communities, not only general job boards.</p>
+<p><strong>Portfolio ideas:</strong></p>
+<ol>
+<li><strong>Three small finished games beat one big unfinished one.</strong> Put them on itch.io with a GIF each.</li>
+<li><strong>Enter game jams</strong> (Global Game Jam, Ludum Dare, GMTK Game Jam).</li>
+<li><strong>One game with an AI twist</strong>, which fits your AI/ML background: an NPC driven by a small local model (<a href="../books/M23.html">Lesson 23</a>), or an enemy trained with reinforcement learning.</li>
+<li><strong>Clean GitHub repos</strong> with a README, screenshots and build steps.</li>
+</ol>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Game loop</strong>: the repeat of input, update and draw that runs every frame</li>
+<li><strong>Frame rate (FPS)</strong>: frames drawn per second; 60 FPS leaves about 16 ms per frame</li>
+<li><strong>Delta time</strong>: how long the last frame took, used to make movement speed independent of FPS</li>
+<li><strong>Game engine</strong>: a ready-made framework (Unity, Unreal, Godot) for rendering, physics, audio and export</li>
+<li><strong>Collision detection / response</strong>: noticing that two things touch / deciding what happens next</li>
+<li><strong>Finite state machine</strong>: an object that is in exactly one state at a time and switches on events</li>
+<li><strong>NPC</strong>: non-player character, controlled by the game</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>What are the three steps of the game loop, and which function does each in <code>pong.py</code>?</li>
+<li>Why does Pong multiply speed by <code>dt</code> instead of moving a fixed number of pixels per frame?</li>
+<li>Why were 1980s console games written in assembly, and why are engines still written in C++ today?</li>
+<li>Name two things AI tools now do well in game development and two that still need a human.</li>
+</ol>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="T4" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-T" href="../books/T3.html" rel="prev" data-book="T3"><small>← Previous on the Build-along tracks wing</small><strong>T3: Mobile app development</strong></a><a class="pn pn-next part-T" href="../books/T5.html" rel="next" data-book="T5"><small>Next → on the Build-along tracks wing</small><strong>T5: Data analysis and business intelligence</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

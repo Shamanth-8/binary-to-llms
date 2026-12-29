@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T8: Ethical hacking and cybersecurity · Binary to LLMs</title>
+<meta name="description" content="Ethical hacking and cybersecurity. Explain the legal and ethical rules of security testing, including India&#39;s IT Act 2000; Tell the story of the field, from phone phreaks to ransomware, cloud and AI; Name the main career paths (SOC, pentest, AppSec, cloud, GRC, DFIR) and what each needs; Set up a…">
+<meta property="og:title" content="T8: Ethical hacking and cybersecurity · Binary to LLMs">
+<meta property="og:description" content="Ethical hacking and cybersecurity. Explain the legal and ethical rules of security testing, including India&#39;s IT Act 2000; Tell the story of the field, from phone phreaks to ransomware, cloud and AI; Name the main career paths (SOC, pentest, AppSec, cloud, GRC, DFIR) and what each needs; Set up a…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-T" data-book="T8" data-next="books/T9.html" data-prev="books/T7.html" data-up="floors/1971.html" data-down="floors/1969.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#0-the-rules-first">0. The rules first</a></li><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-how-ai-changed-it">2. How AI changed it</a></li><li class="toc-2"><a href="#3-the-map-of-the-field">3. The map of the field</a></li><li class="toc-2"><a href="#4-roadmap">4. Roadmap</a></li><li class="toc-2"><a href="#5-build-your-own-lab">5. Build your own lab</a></li><li class="toc-2"><a href="#6-build-along-a-a-localhost-port-checker">6. Build along (a): a localhost port checker</a></li><li class="toc-2"><a href="#7-build-along-b-a-vulnerable-app-then-the-fix">7. Build along (b): a vulnerable app, then the fix</a></li><li class="toc-3"><a href="#sql-injection">SQL injection</a></li><li class="toc-3"><a href="#cross-site-scripting-xss">Cross-site scripting (XSS)</a></li><li class="toc-2"><a href="#8-build-along-c-password-hashing-and-a-log-analyser">8. Build along (c): password hashing and a log analyser</a></li><li class="toc-3"><a href="#why-plain-sha-256-is-weak-for-passwords">Why plain SHA-256 is weak for passwords</a></li><li class="toc-3"><a href="#spotting-brute-force-in-logs">Spotting brute force in logs</a></li><li class="toc-2"><a href="#9-working-with-ai-tools-in-this-field">9. Working with AI tools in this field</a></li><li class="toc-2"><a href="#10-jobs-and-next-steps">10. Jobs and next steps</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-T" data-book-page="T8">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1970.html">Floor 1970</a></li><li><span aria-current="page">T8: Ethical hacking and cybersecurity</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-T">T</span> Build-along tracks · Build-along tracks by field</p>
+  <h1><span class="book-head-id">T8</span> Ethical hacking and cybersecurity</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who has played a CTF or a security hackathon and wants to learn the field properly, from the rules to a first job · <strong>Before this:</strong> <a href="../books/M8.html">Lesson 8</a>, <a href="../books/M10.html">Lesson 10</a>, <a href="../books/M4.html">Lesson 4</a> · <strong>Time:</strong> about 45 minutes to read, plus 3 to 4 hours for the build-alongs</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="T8" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/tracks/T08-ethical-hacking-and-cybersecurity.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll be able to do</h2><ul><li>Explain the legal and ethical rules of security testing, including India&#39;s IT Act 2000</li><li>Tell the story of the field, from phone phreaks to ransomware, cloud and AI</li><li>Name the main career paths (SOC, pentest, AppSec, cloud, GRC, DFIR) and what each needs</li><li>Set up a safe home lab with a deliberately vulnerable target</li><li>Build three small tools on your own machine: a localhost port checker, a vulnerable-then-fixed web app, and a failed-login detector</li><li>Use AI tools in security work without leaking data or trusting them blindly</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M8.html" data-book="M8" title="Operating systems, the manager in the middle"><span class="chip-id">M8</span><span class="chip-title">Operating systems, the manager in the middle</span></a><a class="chip part-M" href="../books/M10.html" data-book="M10" title="The internet and the web"><span class="chip-id">M10</span><span class="chip-title">The internet and the web</span></a><a class="chip part-M" href="../books/M4.html" data-book="M4" title="Hands-on assembly: your first x86-64 programs"><span class="chip-id">M4</span><span class="chip-title">Hands-on assembly: your first x86-64 programs</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1970.html"><span class="chip-id">1970</span><span class="chip-title">Floor 1970</span></a><a class="chip chip-floor" href="../floors/1988.html"><span class="chip-id">1988</span><span class="chip-title">Floor 1988</span></a><a class="chip chip-floor" href="../floors/2001.html"><span class="chip-id">2001</span><span class="chip-title">Floor 2001</span></a><a class="chip chip-floor" href="../floors/2003.html"><span class="chip-id">2003</span><span class="chip-title">Floor 2003</span></a><a class="chip chip-floor" href="../floors/2013.html"><span class="chip-id">2013</span><span class="chip-title">Floor 2013</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/tracks/T08-security"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/tracks/T08-security</span></a></div></div></div>
+<div class="prose">
+<h2 id="0-the-rules-first">0. The rules first<a class="h-anchor" href="#0-the-rules-first" aria-label="Link to this section">#</a></h2>
+<p>Hacking skills are the same skills whether you are protecting a system or breaking into one. The only thing that makes it <em>ethical</em> hacking is <strong>permission</strong>. Learn these rules before anything else.</p>
+<ol>
+<li><strong>Only test what you own, or what you have written permission to test.</strong> &quot;It was on the internet&quot; is not permission. A signed letter or a bug bounty programme&#39;s published rules is.</li>
+<li><strong>Stay inside the scope.</strong> A pentest contract or bounty programme lists exactly which domains, IPs and apps are in scope, what you may do (for example, no denial of service, no social engineering) and when. Anything outside it is off limits, even if it belongs to the same company.</li>
+<li><strong>Know the law.</strong> In India, the <strong>Information Technology Act, 2000</strong> covers this. Section 43 makes the person who accesses a computer without permission liable to pay compensation, and Section 66 makes doing it dishonestly or fraudulently a criminal offence that can mean prison of up to three years, a fine, or both. Most countries have similar laws (the US Computer Fraud and Abuse Act of 1986, the UK Computer Misuse Act). Even scanning a stranger&#39;s server &quot;just to see&quot; can get you into trouble.</li>
+<li><strong>So stay in labs.</strong> Your own virtual machines, intentionally vulnerable apps you run yourself, and platforms that give you permission (TryHackMe, Hack The Box, PortSwigger Academy, CTFs).</li>
+<li><strong>Report what you find, responsibly.</strong> If you stumble on a real bug, do not exploit it further, do not copy data, and do not post it publicly. Report it to the owner through their security contact (look for a <code>/.well-known/security.txt</code> file or a &quot;responsible disclosure&quot; page). In India you can also report to <strong>CERT-In</strong>, the national computer emergency response team. Give them time to fix it before you talk about it. This is called <strong>responsible</strong> or <strong>coordinated disclosure</strong>.</li>
+<li><strong>Bug bounty programmes</strong> turn this into paid work. Companies publish a scope and rules on platforms like HackerOne, Bugcrowd and Intigriti (or on their own sites) and pay for valid reports. Read every rule before you start; breaking one can void the reward and your legal cover.</li>
+</ol>
+<blockquote class="callout callout-tip"><p><strong>Rule of thumb:</strong> if you would not be comfortable showing a judge the written permission for what you are about to type, do not type it.</p>
+</blockquote>
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>When</th>
+<th>What happened</th>
+<th>Why it matters</th>
+</tr></thead>
+<tbody><tr><td>1950s to 1970s</td>
+<td><strong>Phone phreaking</strong>: people found that a 2600 Hz tone could control the US phone network. &quot;Blue boxes&quot; made the tones</td>
+<td>The first hackers explored systems out of curiosity; the network trusted signals it should not have</td>
+</tr>
+<tr><td>1960s to 1980s</td>
+<td><strong>Hacker culture</strong> at MIT and elsewhere: &quot;hacker&quot; meant a clever builder. Magazines like <em>Phrack</em> (1985) and <em>2600</em> shared knowledge</td>
+<td>The split between curious hackers and criminal &quot;crackers&quot; starts here</td>
+</tr>
+<tr><td>1988</td>
+<td><strong>Morris worm</strong>: a Cornell student&#39;s program spread across the early internet, slowing or crashing thousands of machines (often estimated at about 10% of the roughly 60,000 connected)</td>
+<td>First big internet incident. It led to <strong>CERT/CC</strong>, the first computer emergency response team</td>
+</tr>
+<tr><td>Late 1980s to 1990s</td>
+<td><strong>Firewalls</strong>: packet filters, then commercial products like Check Point FireWall-1 (1994). Antivirus becomes a business</td>
+<td>&quot;Build a wall around the network&quot; defence, the perimeter model</td>
+</tr>
+<tr><td>1995, 1996</td>
+<td>Netscape&#39;s bug bounty; DEF CON starts its <strong>CTF</strong> contest</td>
+<td>Paid bug hunting and legal hacking competitions begin</td>
+</tr>
+<tr><td>2001</td>
+<td><strong>OWASP</strong> (Open Worldwide Application Security Project) founded. First <strong>OWASP Top 10</strong> of web risks in 2003, updated regularly since (2021 and 2025 are the latest editions)</td>
+<td>A free, shared list of the most common web app bugs. Broken access control tops both recent lists</td>
+</tr>
+<tr><td>2003</td>
+<td><strong>Metasploit</strong> released by H. D. Moore</td>
+<td>A free framework that packaged known exploits for testers. Pentesting becomes a repeatable profession</td>
+</tr>
+<tr><td>2006 to 2013</td>
+<td><strong>BackTrack</strong> Linux, then <strong>Kali Linux</strong> (2013, by Offensive Security)</td>
+<td>A ready-made Linux with hundreds of security tools</td>
+</tr>
+<tr><td>2012 onwards</td>
+<td>HackerOne and Bugcrowd launch; the US &quot;Hack the Pentagon&quot; programme (2016)</td>
+<td>Bug bounties go mainstream, even for governments</td>
+</tr>
+<tr><td>2013 to today</td>
+<td><strong>Ransomware era</strong>: CryptoLocker (2013), WannaCry and NotPetya (2017), Colonial Pipeline (2021). In India, the AIIMS Delhi attack (2022) disrupted hospital systems</td>
+<td>Criminals encrypt data and demand payment. Backups, patching and incident response become board-level topics</td>
+</tr>
+<tr><td>2010s to today</td>
+<td><strong>Cloud security</strong>: most breaches now come from misconfiguration (public storage buckets, leaked keys, over-powerful accounts) rather than clever exploits</td>
+<td>The perimeter disappears. &quot;Identity is the new perimeter&quot; and <strong>zero trust</strong> (&quot;never trust, always verify&quot;) replace the castle wall</td>
+</tr>
+</tbody></table></div>
+<p>Notice the pattern: every new technology (phones, networks, the web, the cloud, now AI) arrives trusting too much, and security catches up later.</p>
+<h2 id="2-how-ai-changed-it">2. How AI changed it<a class="h-anchor" href="#2-how-ai-changed-it" aria-label="Link to this section">#</a></h2>
+<p><strong>AI for defenders</strong></p>
+<ul>
+<li><strong>Detection</strong>: machine learning has been used for spam filtering and fraud detection for twenty years (see <a href="../books/M14.html">Lesson 14</a>). Modern security tools use it to spot unusual logins, traffic and process behaviour.</li>
+<li><strong>Triage</strong>: a SOC (security operations centre) gets thousands of alerts a day. LLM assistants summarise an alert, pull related logs, and draft a first explanation so the analyst can decide faster.</li>
+<li><strong>Code review and bug finding</strong>: LLMs review pull requests for injection bugs and leaked secrets. Google&#39;s Big Sleep agent reported a real bug in SQLite in 2024, and DARPA&#39;s AI Cyber Challenge (2025) had AI systems find and patch bugs automatically.</li>
+</ul>
+<p><strong>AI-era attacks</strong></p>
+<ul>
+<li><strong>Phishing at scale</strong>: fluent, personalised scam emails in any language, including Kannada or Hindi, cost almost nothing to write. Spotting bad grammar no longer works.</li>
+<li><strong>Deepfakes</strong>: in a widely reported 2024 case, an employee in the Hong Kong office of engineering firm Arup transferred about US$25 million after a video call where the &quot;colleagues&quot; were deepfakes. Defence: verify money requests through a second, known channel.</li>
+<li><strong>Prompt injection</strong> against LLM apps: hidden instructions in a web page, email or PDF that an AI assistant reads and obeys. You met this in <a href="../books/M20.html">Lesson 20</a>. It is the number one risk in the <strong>OWASP Top 10 for LLM Applications</strong> (first published 2023, updated for 2025), alongside sensitive information disclosure, supply chain risks, excessive agency (agents with too much permission) and others.</li>
+</ul>
+<p><strong>AI agents in security testing</strong></p>
+<p>Tool-using agents now automate parts of pentesting and bug hunting: run a scanner, read the output, try the next step. Some companies report agents finding valid bounty bugs. They do best on well-known bug classes and wide, repetitive coverage.</p>
+<p><strong>What still needs a human</strong></p>
+<ul>
+<li>Deciding what is <strong>in scope</strong> and <strong>legal</strong>, and stopping when something feels wrong</li>
+<li>Understanding <strong>business logic</strong> (&quot;a user should never be able to approve their own refund&quot;) that no scanner knows about</li>
+<li><strong>Judging impact</strong>: is this a real risk to this company, or a false positive?</li>
+<li>Writing a clear report, explaining risk to a manager, handling an incident calmly</li>
+<li>Being <strong>accountable</strong>: an AI tool cannot sign a pentest report</li>
+</ul>
+<h2 id="3-the-map-of-the-field">3. The map of the field<a class="h-anchor" href="#3-the-map-of-the-field" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Area</th>
+<th>What they do</th>
+<th>First skills to build</th>
+</tr></thead>
+<tbody><tr><td><strong>Blue team / SOC</strong></td>
+<td>Watch alerts and logs, detect attacks, respond in the first minutes</td>
+<td>Networking, Linux and Windows logs, a SIEM (Splunk, Elastic, Microsoft Sentinel, Wazuh), MITRE ATT&amp;CK</td>
+</tr>
+<tr><td><strong>Red team / pentest (VAPT)</strong></td>
+<td>Attack systems <em>with permission</em> to find weaknesses before criminals do. In India, pentesting is usually called <strong>VAPT</strong> (vulnerability assessment and penetration testing)</td>
+<td>Networking, Linux, web basics, Burp Suite, nmap, scripting, report writing</td>
+</tr>
+<tr><td><strong>AppSec (application security)</strong></td>
+<td>Find and fix bugs in code; secure the build pipeline (DevSecOps)</td>
+<td>A programming language well, OWASP Top 10, code review, SAST/DAST tools, threat modelling</td>
+</tr>
+<tr><td><strong>Cloud security</strong></td>
+<td>Secure AWS, Azure and GCP accounts: identity, keys, network rules, misconfigurations</td>
+<td>One cloud provider deeply, IAM, Terraform, containers (<a href="../books/M13.html">Lesson 13</a>)</td>
+</tr>
+<tr><td><strong>GRC (governance, risk, compliance)</strong></td>
+<td>Policies, audits and standards: ISO 27001, SOC 2, India&#39;s DPDP Act 2023</td>
+<td>Clear writing, risk thinking, knowing the standards; less coding</td>
+</tr>
+<tr><td><strong>DFIR (digital forensics and incident response)</strong></td>
+<td>Investigate what happened after a breach and clean it up</td>
+<td>OS internals (<a href="../books/M8.html">Lesson 8</a>), memory and disk forensics, log analysis, calm under pressure</td>
+</tr>
+</tbody></table></div>
+<p>Your AI/ML background fits best with <strong>AppSec</strong>, <strong>detection engineering</strong> (a blue team role writing detection rules and models), and the new field of <strong>AI security</strong> (red teaming LLM apps, defending against prompt injection).</p>
+<h2 id="4-roadmap">4. Roadmap<a class="h-anchor" href="#4-roadmap" aria-label="Link to this section">#</a></h2>
+<p>Security sits on top of everything else. Skip the foundations and you will copy commands without understanding them.</p>
+<ol>
+<li><strong>Networking</strong>: IP, ports, TCP vs UDP, DNS, HTTP, TLS (<a href="../books/M10.html">Lesson 10</a>). Learn to read traffic in Wireshark.</li>
+<li><strong>Linux</strong>: the terminal, files and permissions, processes, services, logs (<a href="../books/M8.html">Lesson 8</a>). Start with <strong>OverTheWire Bandit</strong>, a free game played over SSH.</li>
+<li><strong>Python and bash</strong>: automate the boring parts. You already know Python; learn <code>socket</code>, <code>requests</code>, <code>subprocess</code> and regular expressions.</li>
+<li><strong>Web basics</strong>: HTML, JavaScript, cookies, sessions, APIs, SQL (<a href="../books/M11.html">Lesson 11</a>).</li>
+<li><strong>Low-level basics</strong> (optional at first): how memory and the stack work (<a href="../books/M4.html">Lesson 4</a>) explains buffer overflows and reverse engineering later.</li>
+<li><strong>Then security</strong>: the OWASP Top 10, common network attacks, privilege escalation, detection.</li>
+</ol>
+<p><strong>Free labs</strong> (all legal, because the owners give you permission):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Lab</th>
+<th>Good for</th>
+</tr></thead>
+<tbody><tr><td><strong>TryHackMe</strong></td>
+<td>Guided beginner paths, browser-based machines</td>
+</tr>
+<tr><td><strong>Hack The Box</strong></td>
+<td>Harder machines, closer to real pentests (Starting Point is beginner-friendly)</td>
+</tr>
+<tr><td><strong>OverTheWire Bandit</strong></td>
+<td>Linux command line basics</td>
+</tr>
+<tr><td><strong>PortSwigger Web Security Academy</strong></td>
+<td>The best free web security course, from the makers of Burp Suite</td>
+</tr>
+<tr><td><strong>picoCTF</strong></td>
+<td>Beginner CTF from Carnegie Mellon University, with a practice gym</td>
+</tr>
+</tbody></table></div>
+<p><strong>Certifications</strong> are optional but help get past HR filters in India. Common choices, roughly in order: <strong>CompTIA Security+</strong> (broad fundamentals), <strong>eJPT</strong> (entry-level practical pentest), <strong>CEH</strong> (often listed in Indian job posts), and <strong>OSCP</strong> (hard, hands-on, highly respected for pentest roles). Blue team learners look at Security Blue Team or vendor SIEM certificates. Do labs first; a certificate without skills shows in the first interview.</p>
+<h2 id="5-build-your-own-lab">5. Build your own lab<a class="h-anchor" href="#5-build-your-own-lab" aria-label="Link to this section">#</a></h2>
+<p>The goal: a target you are allowed to attack, on a network that cannot reach anyone else.</p>
+<p><strong>Option A: virtual machines (the classic lab)</strong></p>
+<ol>
+<li>Install <strong>VirtualBox</strong> (free) and the official <strong>Kali Linux</strong> VirtualBox image from kali.org: your attacking machine.</li>
+<li>Add a vulnerable target VM, such as <strong>Metasploitable 2</strong> or one from <strong>VulnHub</strong>.</li>
+<li>Set both VMs&#39; network to <strong>Host-only</strong> or <strong>Internal Network</strong>, never &quot;Bridged&quot;, which puts them on your real, shared Wi-Fi.</li>
+<li>Take a <strong>snapshot</strong> first so you can roll back.</li>
+</ol>
+<p><strong>Option B: Docker (lighter, good for web security)</strong></p>
+<p>Run a deliberately vulnerable web app bound to your own machine only:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-comment"># OWASP Juice Shop: a modern vulnerable shop with 100+ challenges</span>
+docker run --<span class="hljs-built_in">rm</span> -p 127.0.0.1:3000:3000 bkimminich/juice-shop
+<span class="hljs-comment"># open http://127.0.0.1:3000</span>
+
+<span class="hljs-comment"># DVWA (Damn Vulnerable Web Application): classic PHP bugs with difficulty levels</span>
+docker run --<span class="hljs-built_in">rm</span> -p 127.0.0.1:8080:80 vulnerables/web-dvwa
+<span class="hljs-comment"># open http://127.0.0.1:8080</span></code></pre></div>
+<p>The <code>127.0.0.1:</code> before the port matters. Without it, Docker publishes the port on every network interface, so anyone on your hostel or office Wi-Fi could reach a vulnerable app running on your laptop. Stop the containers (<code>Ctrl+C</code>) when you finish.</p>
+<p><strong>Lab rules</strong>: never expose a vulnerable app to the internet, never run it on a shared server, and keep your real files and passwords out of the lab VMs.</p>
+<h2 id="6-build-along-a-a-localhost-port-checker">6. Build along (a): a localhost port checker<a class="h-anchor" href="#6-build-along-a-a-localhost-port-checker" aria-label="Link to this section">#</a></h2>
+<p>Every networked program listens on a <strong>port</strong> (a number from 1 to 65535): SSH on 22, HTTPS on 443, a Flask dev server on 5000. A <strong>port scanner</strong> tries to connect to many ports to see which are open. On your own machine this is a useful health check: &quot;what is listening that I forgot about?&quot;</p>
+<p><code>port_checker.py</code> does a full TCP connect to each port on <strong>127.0.0.1 only</strong>:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">ALLOWED_HOSTS = {<span class="hljs-string">&quot;127.0.0.1&quot;</span>, <span class="hljs-string">&quot;::1&quot;</span>, <span class="hljs-string">&quot;localhost&quot;</span>}
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">refuse_if_not_local</span>(<span class="hljs-params">host: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-keyword">if</span> host <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> ALLOWED_HOSTS:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Refusing to check &#x27;<span class="hljs-subst">{host}</span>&#x27;. This tool only checks your own machine.&quot;</span>)
+        sys.exit(<span class="hljs-number">2</span>)
+    <span class="hljs-keyword">return</span> host
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">is_open</span>(<span class="hljs-params">host: <span class="hljs-built_in">str</span>, port: <span class="hljs-built_in">int</span>, timeout: <span class="hljs-built_in">float</span> = <span class="hljs-number">0.3</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-keyword">with</span> socket.socket(socket.AF_INET, socket.SOCK_STREAM) <span class="hljs-keyword">as</span> s:
+        s.settimeout(timeout)
+        <span class="hljs-keyword">return</span> s.connect_ex((host, port)) == <span class="hljs-number">0</span>   <span class="hljs-comment"># 0 means the handshake succeeded</span></code></pre></div>
+<p>Try it:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">python3 -m http.server 8000 --<span class="hljs-built_in">bind</span> 127.0.0.1 &amp;   <span class="hljs-comment"># start something to find</span>
+python3 port_checker.py --ports 7990-8010         <span class="hljs-comment"># finds 8000/tcp open</span>
+python3 port_checker.py --host example.com        <span class="hljs-comment"># refuses, on purpose</span>
+<span class="hljs-built_in">kill</span> %1</code></pre></div>
+<p><strong>What nmap does, conceptually.</strong> <strong>nmap</strong> (1997) is the standard scanner used by pentesters and network admins, <em>on networks they are authorised to test</em>. Compared with our script, it:</p>
+<ul>
+<li>can send only the first packet of the TCP handshake (a <strong>SYN scan</strong>), which is faster, and checks many ports in parallel</li>
+<li><strong>fingerprints services and the OS</strong> from banners and small differences in replies (&quot;this is OpenSSH 9.6 on Linux&quot;)</li>
+<li>runs scripts (the Nmap Scripting Engine) that check for known issues</li>
+</ul>
+<p>The idea is the same as our 30 lines of Python: knock on doors and note which ones answer. On your own machine, <code>ss -tlnp</code> (Linux) or <code>netstat -ano</code> (Windows) shows the same information from the inside, including which program owns each port.</p>
+<h2 id="7-build-along-b-a-vulnerable-app-then-the-fix">7. Build along (b): a vulnerable app, then the fix<a class="h-anchor" href="#7-build-along-b-a-vulnerable-app-then-the-fix" aria-label="Link to this section">#</a></h2>
+<p><code>vuln_app/</code> is a tiny Flask app that is <strong>broken on purpose</strong>. Each bug has a <code>/vuln/...</code> route and a <code>/safe/...</code> twin, so you can attack one and compare it with the fix. It listens on <code>127.0.0.1</code> only and runs with <code>debug=False</code>. Never deploy it.</p>
+<h3 id="sql-injection">SQL injection<a class="h-anchor" href="#sql-injection" aria-label="Link to this section">#</a></h3>
+<p>The vulnerable login pastes your input straight into the SQL string:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># VULNERABLE: never do this</span>
+query = (<span class="hljs-string">f&quot;SELECT username, secret_note FROM users &quot;</span>
+         <span class="hljs-string">f&quot;WHERE username = &#x27;<span class="hljs-subst">{username}</span>&#x27; AND pw_sha256 = &#x27;<span class="hljs-subst">{pw_hash}</span>&#x27;&quot;</span>)
+conn.execute(query)</code></pre></div>
+<p>Type the username <code>admin&#39; --</code> and any password. The query becomes:</p>
+<div class="code-block" data-lang="SQL"><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> username, secret_note <span class="hljs-keyword">FROM</span> users <span class="hljs-keyword">WHERE</span> username <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;admin&#x27;</span> <span class="hljs-comment">--&#x27; AND pw_sha256 = &#x27;...&#x27;</span></code></pre></div>
+<p>The quote closes the string, and <code>--</code> starts a SQL comment, so the password check disappears. You are logged in as admin. Similarly, searching for <code>&#39; OR &#39;1&#39;=&#39;1</code> makes the <code>WHERE</code> clause always true and leaks every row.</p>
+<p>The fix is a <strong>parameterised query</strong>. The <code>?</code> placeholder sends the input to the database as data, never as code:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># FIXED</span>
+row = conn.execute(<span class="hljs-string">&quot;SELECT username, secret_note, pw_salt, pw_scrypt &quot;</span>
+                   <span class="hljs-string">&quot;FROM users WHERE username = ?&quot;</span>, (username,)).fetchone()</code></pre></div>
+<p>Now <code>admin&#39; --</code> is just a strange username that does not exist. ORMs like SQLAlchemy and Django use parameters for you; the bug comes back when people build SQL with f-strings &quot;just this once&quot;. Run <code>python3 vuln_app/selftest.py</code> to see both versions side by side without a browser.</p>
+<h3 id="cross-site-scripting-xss">Cross-site scripting (XSS)<a class="h-anchor" href="#cross-site-scripting-xss" aria-label="Link to this section">#</a></h3>
+<p>The vulnerable greeting puts your input into HTML unchanged:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># VULNERABLE</span>
+name = request.args.get(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;friend&quot;</span>)
+<span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;&lt;h2&gt;Hello, <span class="hljs-subst">{name}</span>!&lt;/h2&gt;&quot;</span></code></pre></div>
+<p>Visit <code>http://127.0.0.1:5000/vuln/hello?name=&lt;script&gt;alert(&#39;XSS&#39;)&lt;/script&gt;</code> and a pop-up appears: your input ran as JavaScript in the page. A real attacker would send a victim a link that steals their session cookie or acts as them.</p>
+<p>The fix is <strong>output escaping</strong>, plus a Content Security Policy as a second layer:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># FIXED</span>
+<span class="hljs-keyword">from</span> markupsafe <span class="hljs-keyword">import</span> escape
+resp = app.make_response(<span class="hljs-string">f&quot;&lt;h2&gt;Hello, <span class="hljs-subst">{escape(name)}</span>!&lt;/h2&gt;&quot;</span>)   <span class="hljs-comment"># &lt; becomes &amp;lt; and so on</span>
+resp.headers[<span class="hljs-string">&quot;Content-Security-Policy&quot;</span>] = <span class="hljs-string">&quot;default-src &#x27;self&#x27;; script-src &#x27;self&#x27;&quot;</span></code></pre></div>
+<p>Flask&#39;s Jinja templates escape automatically; XSS sneaks in where someone builds HTML by hand.</p>
+<p><strong>The general lesson</strong>: both bugs come from mixing <strong>data</strong> and <strong>code</strong> in one string. The fix is always to keep them separate: placeholders for SQL, escaping for HTML, argument lists (not shell strings) for <code>subprocess</code>. Practise more of these on PortSwigger Academy&#39;s SQL injection and XSS labs.</p>
+<h2 id="8-build-along-c-password-hashing-and-a-log-analyser">8. Build along (c): password hashing and a log analyser<a class="h-anchor" href="#8-build-along-c-password-hashing-and-a-log-analyser" aria-label="Link to this section">#</a></h2>
+<h3 id="why-plain-sha-256-is-weak-for-passwords">Why plain SHA-256 is weak for passwords<a class="h-anchor" href="#why-plain-sha-256-is-weak-for-passwords" aria-label="Link to this section">#</a></h3>
+<p>Sites should never store passwords, only a <strong>hash</strong> (a one-way fingerprint). But not every hash is good for passwords. <code>password_hashing.py</code> shows why:</p>
+<ol>
+<li><strong>No salt</strong>: the same password always gives the same SHA-256 hash, on every site. Attackers precompute hashes of leaked password lists and look them up.</li>
+<li><strong>Too fast</strong>: SHA-256 is designed to be fast. One laptop core does millions per second and a GPU does billions, so guessing every common password takes moments.</li>
+</ol>
+<p>The fix is a <strong>salted, deliberately slow</strong> password hash:</p>
+<ul>
+<li>A <strong>salt</strong> is random bytes stored next to each hash, so two users with the same password get different hashes.</li>
+<li>A <strong>work factor</strong> makes each check take tens of milliseconds. Unnoticeable at login, crippling for someone trying billions of guesses.</li>
+<li>Use a library: <strong>argon2id</strong> (OWASP&#39;s current first choice), <strong>scrypt</strong> (in Python&#39;s standard library as <code>hashlib.scrypt</code>) or <strong>bcrypt</strong>. Never invent your own scheme, and compare hashes with <code>hmac.compare_digest</code>, not <code>==</code>.</li>
+</ul>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">python3 password_hashing.py</code></pre></div>
+<h3 id="spotting-brute-force-in-logs">Spotting brute force in logs<a class="h-anchor" href="#spotting-brute-force-in-logs" aria-label="Link to this section">#</a></h3>
+<p>A <strong>brute-force</strong> attack tries many passwords quickly. On a Linux server, every SSH login attempt is written to <code>/var/log/auth.log</code>. Detecting &quot;many failures from one IP in a short time&quot; is one of the first detection rules a SOC analyst learns, and it is what <strong>fail2ban</strong> automates.</p>
+<p><code>make_sample_log.py</code> writes a fake auth log (using IP ranges reserved for documentation, so they belong to no one). <code>log_analyser.py</code> reads it with a regular expression and a <strong>sliding time window</strong>:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">FAILED = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r&quot;... Failed password for (?:invalid user )?(?P&lt;user&gt;\S+) from (?P&lt;ip&gt;[\d.:a-fA-F]+)&quot;</span>)
+
+<span class="hljs-keyword">for</span> ts, _ <span class="hljs-keyword">in</span> events:                          <span class="hljs-comment"># failures for one IP, in time order</span>
+    recent.append(ts)
+    <span class="hljs-keyword">while</span> (ts - recent[<span class="hljs-number">0</span>]).total_seconds() &gt; window:
+        recent.popleft()                       <span class="hljs-comment"># drop failures older than the window</span>
+    worst = <span class="hljs-built_in">max</span>(worst, <span class="hljs-built_in">len</span>(recent))</code></pre></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">python3 make_sample_log.py
+python3 log_analyser.py sample_auth.log --threshold 5 --window 60</code></pre></div>
+<p>It flags both guessing IPs, and warns that one of them <strong>later logged in successfully</strong>. That is the alert a real analyst escalates first. Real SIEMs run thousands of rules like this over billions of log lines.</p>
+<h2 id="9-working-with-ai-tools-in-this-field">9. Working with AI tools in this field<a class="h-anchor" href="#9-working-with-ai-tools-in-this-field" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Great uses</strong>: explaining a tool&#39;s output (&quot;what does this nmap result mean?&quot;), reviewing your own code for injection bugs, drafting regexes and detection rules, summarising long logs, turning your lab notes into a clear report, and quizzing you before a certification exam.</li>
+<li><strong>Never paste secrets or client data</strong> into a public AI tool: passwords, API keys, real customer logs, or a client&#39;s pentest findings. Under a contract, that can be a data leak in itself. Use sample data or a tool your employer has approved.</li>
+<li><strong>Verify everything.</strong> AI tools invent flags, mix up tool versions and sometimes suggest commands that are wrong or unsafe. Run commands in your lab first and understand them before you run them anywhere that matters.</li>
+<li><strong>Permission does not change because an AI typed the command.</strong> If you point an agent at a target, you are responsible for every packet it sends. Keep agents inside the lab and the scope.</li>
+<li><strong>Build AI security skills</strong>: try prompt injection challenges designed for practice (for example, Lakera&#39;s Gandalf game) and read the OWASP Top 10 for LLM Applications. Securing LLM apps is a growing niche where an AI/ML background is a real advantage.</li>
+</ul>
+<h2 id="10-jobs-and-next-steps">10. Jobs and next steps<a class="h-anchor" href="#10-jobs-and-next-steps" aria-label="Link to this section">#</a></h2>
+<p><strong>Common entry-level titles in India</strong></p>
+<ul>
+<li><strong>SOC Analyst L1</strong> (monitoring alerts, often in shifts at MSSPs and large companies&#39; security operations centres)</li>
+<li><strong>VAPT intern / Junior Penetration Tester</strong> (at security consultancies and CERT-In empanelled auditors)</li>
+<li><strong>AppSec intern / Product Security intern</strong> (at product companies and startups)</li>
+<li><strong>Cloud Security Associate</strong>, <strong>GRC Analyst</strong>, <strong>Junior Incident Responder</strong></li>
+</ul>
+<p><strong>Build a portfolio that proves skills</strong></p>
+<ol>
+<li><strong>CTF writeups</strong> on GitHub or a blog (only for retired machines and finished CTFs, as platforms require).</li>
+<li>A <strong>home lab blog</strong>: &quot;I built a lab, attacked DVWA, then wrote detection rules for my own attacks.&quot; Showing both sides stands out.</li>
+<li><strong>Tools you wrote</strong>: extend this track&#39;s code (see the exercises in the <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/tracks/T08-security" class="ext code-link" rel="noopener">code README</a>).</li>
+<li>Responsible disclosures or bounty reports, described without sensitive details, and your hackathon projects with the security decisions you made.</li>
+</ol>
+<p><strong>Next steps</strong>: finish OverTheWire Bandit, do the PortSwigger Academy SQL injection and XSS topics, set up Juice Shop and solve ten challenges, then play a beginner CTF like picoCTF with friends.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Ethical hacking / pentest / VAPT</strong>: authorised testing of a system&#39;s security</li>
+<li><strong>Scope</strong>: the written list of what you may and may not test</li>
+<li><strong>Responsible (coordinated) disclosure</strong>: privately reporting a bug and giving the owner time to fix it</li>
+<li><strong>Bug bounty</strong>: a programme that pays for valid security reports within published rules</li>
+<li><strong>CTF</strong>: capture the flag, a legal hacking competition</li>
+<li><strong>OWASP Top 10</strong>: the most common web application security risks</li>
+<li><strong>Port / port scan</strong>: a numbered network door / checking which doors answer</li>
+<li><strong>SQL injection</strong>: input changes the meaning of a SQL query; fixed with parameterised queries</li>
+<li><strong>XSS</strong>: input runs as script in a victim&#39;s browser; fixed with output escaping and CSP</li>
+<li><strong>Salt / work factor</strong>: per-password random bytes / deliberate slowness in a password hash</li>
+<li><strong>SOC / SIEM</strong>: the team that watches for attacks / the system that collects and searches their logs</li>
+<li><strong>Prompt injection</strong>: hidden instructions that an LLM app mistakes for real ones</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Your college&#39;s website looks old and you suspect it has SQL injection. What should you do, and what should you not do? Which law applies in India?</li>
+<li>Explain in your own words why <code>f&quot;... WHERE username = &#39;{u}&#39;&quot;</code> is dangerous and what a parameterised query changes.</li>
+<li>Why is unsalted SHA-256 a poor choice for storing passwords, and what two properties make argon2id or bcrypt better?</li>
+<li>In <code>log_analyser.py</code>, an IP failed 20 times in 60 seconds and then logged in successfully. Why is that worse than 20 failures alone, and what would you do next as a SOC analyst?</li>
+</ol>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="T8" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-T" href="../books/T7.html" rel="prev" data-book="T7"><small>← Previous on the Build-along tracks wing</small><strong>T7: AI engineering: building LLM apps and agents</strong></a><a class="pn pn-next part-T" href="../books/T9.html" rel="next" data-book="T9"><small>Next → on the Build-along tracks wing</small><strong>T9: DevOps and cloud</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

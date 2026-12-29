@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T3: Mobile app development · Binary to LLMs</title>
+<meta name="description" content="Mobile app development. A one-screen notes app in Flutter that loads data from your own API and adds new notes; The same app in React Native with Expo, so you can compare the two big cross-platform options; A reading-level understanding of native Android code in Kotlin with Jetpack Compose; A clear…">
+<meta property="og:title" content="T3: Mobile app development · Binary to LLMs">
+<meta property="og:description" content="Mobile app development. A one-screen notes app in Flutter that loads data from your own API and adds new notes; The same app in React Native with Expo, so you can compare the two big cross-platform options; A reading-level understanding of native Android code in Kotlin with Jetpack Compose; A clear…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-T" data-book="T3" data-next="books/T4.html" data-prev="books/T2.html" data-up="floors/2008.html" data-down="floors/2006.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-how-ai-changed-it">2. How AI changed it</a></li><li class="toc-2"><a href="#3-the-stack-today">3. The stack today</a></li><li class="toc-2"><a href="#4-roadmap">4. Roadmap</a></li><li class="toc-2"><a href="#5-build-along-a-a-notes-app-in-flutter">5. Build along (a): a notes app in Flutter</a></li><li class="toc-2"><a href="#6-build-along-b-the-same-app-in-react-native-with-expo">6. Build along (b): the same app in React Native with Expo</a></li><li class="toc-2"><a href="#7-native-android-in-kotlin-a-reading-example">7. Native Android in Kotlin: a reading example</a></li><li class="toc-2"><a href="#8-working-with-ai-tools-in-this-field">8. Working with AI tools in this field</a></li><li class="toc-2"><a href="#9-jobs-and-next-steps">9. Jobs and next steps</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-T" data-book-page="T3">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/2007.html">Floor 2007</a></li><li><span aria-current="page">T3: Mobile app development</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-T">T</span> Build-along tracks · Build-along tracks by field</p>
+  <h1><span class="book-head-id">T3</span> Mobile app development</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who has built a little web or Python code and wants to ship apps people install on Android and iPhone · <strong>Before this:</strong> <a href="../books/M9.html">Lesson 9</a>, <a href="../books/M10.html">Lesson 10</a>, <a href="../books/M13.html">Lesson 13</a>, and the notes API from <a href="../books/T2.html">Track 2</a> · <strong>Time:</strong> about 8 to 10 weeks at 1 to 2 hours a day to reach &quot;can build and publish a simple app&quot;</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="T3" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/tracks/T03-mobile-apps.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll be able to build</h2><ul><li>A one-screen notes app in <strong>Flutter</strong> that loads data from your own API and adds new notes</li><li>The same app in <strong>React Native with Expo</strong>, so you can compare the two big cross-platform options</li><li>A reading-level understanding of native Android code in <strong>Kotlin with Jetpack Compose</strong></li><li>A clear plan for which mobile stack to learn first, and why</li><li>The judgement to review AI-generated mobile code for the mistakes that only show up on real phones</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M9.html" data-book="M9" title="Personal computers and object-oriented programming"><span class="chip-id">M9</span><span class="chip-title">Personal computers and object-oriented programming</span></a><a class="chip part-M" href="../books/M10.html" data-book="M10" title="The internet and the web"><span class="chip-id">M10</span><span class="chip-title">The internet and the web</span></a><a class="chip part-M" href="../books/M13.html" data-book="M13" title="How modern software is built and run"><span class="chip-id">M13</span><span class="chip-title">How modern software is built and run</span></a><a class="chip part-T" href="../books/T2.html" data-book="T2" title="Backend development and APIs"><span class="chip-id">T2</span><span class="chip-title">Backend development and APIs</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/2007.html"><span class="chip-id">2007</span><span class="chip-title">Floor 2007</span></a><a class="chip chip-floor" href="../floors/2008.html"><span class="chip-id">2008</span><span class="chip-title">Floor 2008</span></a><a class="chip chip-floor" href="../floors/2011.html"><span class="chip-id">2011</span><span class="chip-title">Floor 2011</span></a><a class="chip chip-floor" href="../floors/2014.html"><span class="chip-id">2014</span><span class="chip-title">Floor 2014</span></a><a class="chip chip-floor" href="../floors/2015.html"><span class="chip-id">2015</span><span class="chip-title">Floor 2015</span></a><a class="chip chip-floor" href="../floors/2017.html"><span class="chip-id">2017</span><span class="chip-title">Floor 2017</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>What happened</th>
+<th>Why it mattered</th>
+</tr></thead>
+<tbody><tr><td>Late 1990s to 2000s</td>
+<td>Nokia (Symbian), BlackBerry, Java ME apps, WAP web pages</td>
+<td>Phones ran small apps, but each maker had its own system. Hard to build for, hard to sell</td>
+</tr>
+<tr><td>2007</td>
+<td><strong>iPhone</strong></td>
+<td>A full web browser and a multi-touch screen in a pocket. At launch, Apple pointed developers to web apps</td>
+</tr>
+<tr><td>2008</td>
+<td><strong>App Store</strong> (July) and the first <strong>Android</strong> phone, the HTC Dream (also sold as the T-Mobile G1)</td>
+<td>Developers could sell native apps to millions of people. The &quot;app economy&quot; begins</td>
+</tr>
+<tr><td>2008 to 2014</td>
+<td>Native development: <strong>Objective-C</strong> for iOS, <strong>Java</strong> for Android</td>
+<td>Two separate codebases, two teams, for one product</td>
+</tr>
+<tr><td>2009 onward</td>
+<td>PhoneGap (later Apache Cordova), then Ionic (2013)</td>
+<td>Wrap a web page in an app shell. One codebase, but often slow and not quite native-feeling</td>
+</tr>
+<tr><td>2014</td>
+<td>Apple introduces <strong>Swift</strong></td>
+<td>A modern, safer language replaces Objective-C for new iOS code</td>
+</tr>
+<tr><td>2015</td>
+<td><strong>React Native</strong> (Facebook)</td>
+<td>Write in JavaScript and React, but draw real native buttons and lists. Web developers could build apps</td>
+</tr>
+<tr><td>2015</td>
+<td>The term <strong>Progressive Web App (PWA)</strong></td>
+<td>Websites that install to the home screen and work offline</td>
+</tr>
+<tr><td>2017</td>
+<td>Google makes <strong>Kotlin</strong> an official Android language; <strong>Flutter</strong> appears as an alpha (1.0 in December 2018)</td>
+<td>Kotlin replaces Java for new Android code. Flutter draws every pixel itself, so the UI looks the same everywhere</td>
+</tr>
+<tr><td>2019 to 2021</td>
+<td><strong>SwiftUI</strong> (2019) and <strong>Jetpack Compose</strong> (1.0 in 2021)</td>
+<td>Both platforms move to &quot;declarative&quot; UI: describe what the screen should look like for the current state, like React</td>
+</tr>
+</tbody></table></div>
+<p>The big pattern: <strong>native vs cross-platform</strong>. Native (Swift for iOS, Kotlin for Android) gives the best performance and the newest phone features, but means two codebases. Cross-platform (Flutter, React Native) gives one codebase for both, which is why most startups pick it. Kotlin Multiplatform, which lets Android and iOS apps share Kotlin code, is a newer middle path worth knowing about.</p>
+<h2 id="2-how-ai-changed-it">2. How AI changed it<a class="h-anchor" href="#2-how-ai-changed-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Faster screens.</strong> Copilots and agents write layouts, list screens, forms and API calls quickly in Flutter, React Native, SwiftUI and Compose.</li>
+<li><strong>Design to code.</strong> Multimodal models (<a href="../books/M21.html">Lesson 21</a>) can turn a screenshot or design mock into a first draft of a screen.</li>
+<li><strong>AI features in apps.</strong> Apps now commonly add chat, voice, image understanding, smart replies and summaries. Some run on the phone itself (Apple&#39;s on-device models, Google&#39;s Gemini Nano on some Android phones, or open models via TensorFlow Lite and similar runtimes, see <a href="../books/M23.html">Lesson 23</a>); most call a cloud API through your back end.</li>
+<li><strong>Agents and build errors.</strong> Mobile builds produce long, cryptic errors (Gradle on Android, CocoaPods and Xcode on iOS). AI tools are good at explaining them.</li>
+</ul>
+<p>What still needs a human:</p>
+<ul>
+<li><strong>Real devices.</strong> Generated code often works in the simulator and fails on a cheap Android phone with little memory, a slow network, a notch, or a different screen size. Most users in India are on mid-range Android phones, so test on one.</li>
+<li><strong>Platform rules.</strong> Permissions, background limits, battery use, and App Store and Play Store review policies change often. AI tools can be out of date on them.</li>
+<li><strong>Keys and data.</strong> Anything inside the app package can be extracted. An LLM or payment key in the app is a leaked key. It belongs on your server.</li>
+<li><strong>Product feel.</strong> Smooth scrolling, sensible loading and error states, and offline behaviour are judgement calls.</li>
+</ul>
+<h2 id="3-the-stack-today">3. The stack today<a class="h-anchor" href="#3-the-stack-today" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Layer</th>
+<th>Popular choices</th>
+<th>What a fresher should pick first</th>
+</tr></thead>
+<tbody><tr><td>Approach</td>
+<td>Cross-platform or native</td>
+<td><strong>Cross-platform</strong> first: one codebase, both stores</td>
+</tr>
+<tr><td>Cross-platform framework</td>
+<td>Flutter (Dart), React Native (JavaScript or TypeScript), Kotlin Multiplatform</td>
+<td><strong>React Native with Expo</strong> if you already do web and React; <strong>Flutter</strong> if mobile is your main goal</td>
+</tr>
+<tr><td>Native Android</td>
+<td>Kotlin, Jetpack Compose, Android Studio</td>
+<td>Learn Kotlin second if you want Android roles</td>
+</tr>
+<tr><td>Native iOS</td>
+<td>Swift, SwiftUI, Xcode (needs a Mac)</td>
+<td>Only if you have a Mac and target iOS roles</td>
+</tr>
+<tr><td>Talking to a server</td>
+<td><code>http</code> or <code>dio</code> (Flutter), <code>fetch</code> or Axios (React Native), Retrofit or Ktor (Kotlin)</td>
+<td>The simplest one for your framework</td>
+</tr>
+<tr><td>Local storage</td>
+<td>SharedPreferences, AsyncStorage, SQLite, Hive, Room</td>
+<td>Key-value storage first, SQLite when you need queries</td>
+</tr>
+<tr><td>Back end for the app</td>
+<td>Your own API, Firebase, Supabase</td>
+<td><strong>Your own FastAPI</strong> from <a href="../books/T2.html">Track 2</a>, and Firebase for quick prototypes</td>
+</tr>
+<tr><td>Testing and release</td>
+<td>Emulators, real phones, Play Console, TestFlight</td>
+<td><strong>Android emulator plus one real Android phone</strong>, then the Play Store (it accepts apps from Windows or Linux)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Our direct recommendation for you:</strong> start with <strong>React Native using Expo</strong>. Your web JavaScript carries over, React skills also count for web jobs, and Expo lets you run the app on your own phone in minutes without Android Studio. If you&#39;d rather specialise in mobile, choose <strong>Flutter</strong> instead: it&#39;s very popular with Indian startups, and its single rendering engine means fewer &quot;works on one phone, broken on another&quot; surprises. Either way, learn enough Kotlin to read native Android code.</p>
+<h2 id="4-roadmap">4. Roadmap<a class="h-anchor" href="#4-roadmap" aria-label="Link to this section">#</a></h2>
+<p><strong>Stage 1: Mobile basics (1 week).</strong> How apps differ from websites: installed packages, app lifecycle (open, background, killed), permissions, screen sizes and densities, touch targets. Install the tools and run a &quot;hello world&quot; on an emulator and on your phone.</p>
+<p><strong>Stage 2: Language and UI (2 to 3 weeks).</strong> For Expo: modern JavaScript or TypeScript, React components, <code>useState</code>, <code>useEffect</code>, <code>View</code>, <code>Text</code>, <code>FlatList</code>, <code>StyleSheet</code>, Flexbox layout. For Flutter: Dart basics, widgets, <code>StatelessWidget</code> vs <code>StatefulWidget</code>, <code>Column</code>, <code>Row</code>, <code>ListView</code>, Material components.</p>
+<p><strong>Stage 3: Data from the network (1 to 2 weeks).</strong> Calling a REST API, JSON parsing, loading, error and empty states, pull-to-refresh. Build project 1 or 2 below against your own API.</p>
+<p><strong>Stage 4: Navigation and state (2 weeks).</strong> Multiple screens (Expo Router, React Navigation, or Flutter&#39;s <code>Navigator</code> and <code>go_router</code>), passing data between screens, app-wide state (Context or Zustand; Provider or Riverpod in Flutter), forms.</p>
+<p><strong>Stage 5: Device features (1 to 2 weeks).</strong> Camera, location, notifications, local storage and offline mode, secure storage for tokens.</p>
+<p><strong>Stage 6: Ship it (1 to 2 weeks).</strong> App icons and splash screens, building a release, signing, Play Store listing, privacy policy, crash reporting, analytics. Put one app on the Play Store, even if it&#39;s small.</p>
+<hr>
+<h2 id="5-build-along-a-a-notes-app-in-flutter">5. Build along (a): a notes app in Flutter<a class="h-anchor" href="#5-build-along-a-a-notes-app-in-flutter" aria-label="Link to this section">#</a></h2>
+<p>Both apps in this track talk to the FastAPI notes API from <a href="../books/T2.html">Track 2</a>. Start it first, listening on all network interfaces so a phone can reach it:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> code/tracks/T02-backend/01-fastapi-notes
+<span class="hljs-built_in">source</span> .venv/bin/activate
+uvicorn main:app --host 0.0.0.0 --port 8000</code></pre></div>
+<p><strong>Which address the app should use:</strong> on the Android emulator, <code>10.0.2.2</code> is the emulator&#39;s name for your computer, so use <code>http://10.0.2.2:8000</code>. On a real phone, use your laptop&#39;s Wi-Fi IP address (find it with <code>ip addr</code> on Linux or <code>ipconfig</code> on Windows), with both on the same Wi-Fi. <code>localhost</code> on a phone means the phone itself, which is the most common beginner mistake.</p>
+<p><strong>Setup:</strong></p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">flutter create notes_app
+<span class="hljs-built_in">cd</span> notes_app
+flutter pub add http
+<span class="hljs-comment"># replace lib/main.dart with code/tracks/T03-mobile/01-flutter-notes/lib/main.dart</span>
+flutter run</code></pre></div>
+<p><strong>Note:</strong> this code could not be run where it was written (no Flutter SDK or phone there). It uses only standard Flutter Material widgets and the <code>http</code> package; if <code>flutter analyze</code> warns about anything on your version, fix it as a learning exercise.</p>
+<p><code>01-flutter-notes/lib/main.dart</code></p>
+<div class="code-block" data-lang="Dart"><pre><code class="hljs language-dart"><span class="hljs-comment">// One-screen Flutter app that lists and adds notes using the</span>
+<span class="hljs-comment">// FastAPI notes API from Track 2 (code/tracks/T02-backend/01-fastapi-notes).</span>
+<span class="hljs-comment">//</span>
+<span class="hljs-comment">// Setup:  flutter create notes_app &amp;&amp; cd notes_app &amp;&amp; flutter pub add http</span>
+<span class="hljs-comment">//         then replace lib/main.dart with this file and run: flutter run</span>
+<span class="hljs-keyword">import</span> <span class="hljs-string">&#x27;dart:convert&#x27;</span>;
+
+<span class="hljs-keyword">import</span> <span class="hljs-string">&#x27;package:flutter/material.dart&#x27;</span>;
+<span class="hljs-keyword">import</span> <span class="hljs-string">&#x27;package:http/http.dart&#x27;</span> <span class="hljs-keyword">as</span> http;
+
+<span class="hljs-comment">// Android emulator: 10.0.2.2 means &quot;the computer running the emulator&quot;.</span>
+<span class="hljs-comment">// iOS simulator or desktop: use http://127.0.0.1:8000</span>
+<span class="hljs-comment">// Real phone: use your laptop&#x27;s Wi-Fi IP, e.g. http://192.168.1.5:8000</span>
+<span class="hljs-keyword">const</span> <span class="hljs-built_in">String</span> apiBase = <span class="hljs-string">&#x27;http://10.0.2.2:8000&#x27;</span>;
+
+<span class="hljs-keyword">void</span> main() =&gt; runApp(<span class="hljs-keyword">const</span> NotesApp());
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Note</span> </span>{
+  <span class="hljs-keyword">final</span> <span class="hljs-built_in">int</span> id;
+  <span class="hljs-keyword">final</span> <span class="hljs-built_in">String</span> title;
+  <span class="hljs-keyword">final</span> <span class="hljs-built_in">String</span> body;
+
+  Note({<span class="hljs-keyword">required</span> <span class="hljs-keyword">this</span>.id, <span class="hljs-keyword">required</span> <span class="hljs-keyword">this</span>.title, <span class="hljs-keyword">required</span> <span class="hljs-keyword">this</span>.body});
+
+  <span class="hljs-keyword">factory</span> Note.fromJson(<span class="hljs-built_in">Map</span>&lt;<span class="hljs-built_in">String</span>, <span class="hljs-built_in">dynamic</span>&gt; json) =&gt; Note(
+        id: json[<span class="hljs-string">&#x27;id&#x27;</span>] <span class="hljs-keyword">as</span> <span class="hljs-built_in">int</span>,
+        title: json[<span class="hljs-string">&#x27;title&#x27;</span>] <span class="hljs-keyword">as</span> <span class="hljs-built_in">String</span>,
+        body: (json[<span class="hljs-string">&#x27;body&#x27;</span>] ?? <span class="hljs-string">&#x27;&#x27;</span>) <span class="hljs-keyword">as</span> <span class="hljs-built_in">String</span>,
+      );
+}
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">NotesApp</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">StatelessWidget</span> </span>{
+  <span class="hljs-keyword">const</span> NotesApp({<span class="hljs-keyword">super</span>.key});
+
+  <span class="hljs-meta">@override</span>
+  Widget build(BuildContext context) {
+    <span class="hljs-keyword">return</span> MaterialApp(
+      title: <span class="hljs-string">&#x27;Notes&#x27;</span>,
+      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: <span class="hljs-keyword">true</span>),
+      home: <span class="hljs-keyword">const</span> NotesScreen(),
+    );
+  }
+}
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">NotesScreen</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">StatefulWidget</span> </span>{
+  <span class="hljs-keyword">const</span> NotesScreen({<span class="hljs-keyword">super</span>.key});
+
+  <span class="hljs-meta">@override</span>
+  State&lt;NotesScreen&gt; createState() =&gt; _NotesScreenState();
+}
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">_NotesScreenState</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">State</span>&lt;<span class="hljs-title">NotesScreen</span>&gt; </span>{
+  <span class="hljs-keyword">late</span> Future&lt;<span class="hljs-built_in">List</span>&lt;Note&gt;&gt; _notes;
+
+  <span class="hljs-meta">@override</span>
+  <span class="hljs-keyword">void</span> initState() {
+    <span class="hljs-keyword">super</span>.initState();
+    _notes = fetchNotes();
+  }
+
+  Future&lt;<span class="hljs-built_in">List</span>&lt;Note&gt;&gt; fetchNotes() <span class="hljs-keyword">async</span> {
+    <span class="hljs-keyword">final</span> res = <span class="hljs-keyword">await</span> http.<span class="hljs-keyword">get</span>(<span class="hljs-built_in">Uri</span>.parse(<span class="hljs-string">&#x27;<span class="hljs-subst">$apiBase</span>/notes&#x27;</span>));
+    <span class="hljs-keyword">if</span> (res.statusCode != <span class="hljs-number">200</span>) {
+      <span class="hljs-keyword">throw</span> Exception(<span class="hljs-string">&#x27;Server said <span class="hljs-subst">${res.statusCode}</span>&#x27;</span>);
+    }
+    <span class="hljs-keyword">final</span> <span class="hljs-built_in">List</span>&lt;<span class="hljs-built_in">dynamic</span>&gt; data = jsonDecode(res.body);
+    <span class="hljs-keyword">return</span> data.map((j) =&gt; Note.fromJson(j <span class="hljs-keyword">as</span> <span class="hljs-built_in">Map</span>&lt;<span class="hljs-built_in">String</span>, <span class="hljs-built_in">dynamic</span>&gt;)).toList();
+  }
+
+  Future&lt;<span class="hljs-keyword">void</span>&gt; addNote(<span class="hljs-built_in">String</span> title) <span class="hljs-keyword">async</span> {
+    <span class="hljs-keyword">final</span> res = <span class="hljs-keyword">await</span> http.post(
+      <span class="hljs-built_in">Uri</span>.parse(<span class="hljs-string">&#x27;<span class="hljs-subst">$apiBase</span>/notes&#x27;</span>),
+      headers: {<span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;application/json&#x27;</span>},
+      body: jsonEncode({<span class="hljs-string">&#x27;title&#x27;</span>: title}),
+    );
+    <span class="hljs-keyword">if</span> (res.statusCode != <span class="hljs-number">201</span>) {
+      <span class="hljs-keyword">throw</span> Exception(<span class="hljs-string">&#x27;Could not save (<span class="hljs-subst">${res.statusCode}</span>)&#x27;</span>);
+    }
+    setState(() =&gt; _notes = fetchNotes()); <span class="hljs-comment">// reload the list</span>
+  }
+
+  Future&lt;<span class="hljs-keyword">void</span>&gt; showAddDialog() <span class="hljs-keyword">async</span> {
+    <span class="hljs-keyword">final</span> controller = TextEditingController();
+    <span class="hljs-keyword">final</span> title = <span class="hljs-keyword">await</span> showDialog&lt;<span class="hljs-built_in">String</span>&gt;(
+      context: context,
+      builder: (context) =&gt; AlertDialog(
+        title: <span class="hljs-keyword">const</span> Text(<span class="hljs-string">&#x27;New note&#x27;</span>),
+        content: TextField(
+          controller: controller,
+          autofocus: <span class="hljs-keyword">true</span>,
+          decoration: <span class="hljs-keyword">const</span> InputDecoration(hintText: <span class="hljs-string">&#x27;Title&#x27;</span>),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () =&gt; Navigator.pop(context),
+            child: <span class="hljs-keyword">const</span> Text(<span class="hljs-string">&#x27;Cancel&#x27;</span>),
+          ),
+          FilledButton(
+            onPressed: () =&gt; Navigator.pop(context, controller.text.trim()),
+            child: <span class="hljs-keyword">const</span> Text(<span class="hljs-string">&#x27;Save&#x27;</span>),
+          ),
+        ],
+      ),
+    );
+    <span class="hljs-keyword">if</span> (title == <span class="hljs-keyword">null</span> || title.isEmpty) <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">try</span> {
+      <span class="hljs-keyword">await</span> addNote(title);
+    } <span class="hljs-keyword">catch</span> (e) {
+      <span class="hljs-keyword">if</span> (!mounted) <span class="hljs-keyword">return</span>;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.toString())));
+    }
+  }
+
+  <span class="hljs-meta">@override</span>
+  Widget build(BuildContext context) {
+    <span class="hljs-keyword">return</span> Scaffold(
+      appBar: AppBar(title: <span class="hljs-keyword">const</span> Text(<span class="hljs-string">&#x27;My notes&#x27;</span>)),
+      body: RefreshIndicator(
+        onRefresh: () <span class="hljs-keyword">async</span> {
+          setState(() =&gt; _notes = fetchNotes());
+          <span class="hljs-keyword">try</span> {
+            <span class="hljs-keyword">await</span> _notes;
+          } <span class="hljs-keyword">catch</span> (_) {
+            <span class="hljs-comment">// FutureBuilder below shows the error message.</span>
+          }
+        },
+        child: FutureBuilder&lt;<span class="hljs-built_in">List</span>&lt;Note&gt;&gt;(
+          future: _notes,
+          builder: (context, snapshot) {
+            <span class="hljs-comment">// Spinner only on first load; on refresh keep showing old notes.</span>
+            <span class="hljs-keyword">if</span> (snapshot.connectionState == ConnectionState.waiting &amp;&amp;
+                !snapshot.hasData) {
+              <span class="hljs-keyword">return</span> <span class="hljs-keyword">const</span> Center(child: CircularProgressIndicator());
+            }
+            <span class="hljs-keyword">if</span> (snapshot.hasError) {
+              <span class="hljs-keyword">return</span> ListView(children: [
+                Padding(
+                  padding: <span class="hljs-keyword">const</span> EdgeInsets.all(<span class="hljs-number">24</span>),
+                  child: Text(<span class="hljs-string">&#x27;Could not load notes.\n<span class="hljs-subst">${snapshot.error}</span>&#x27;</span>),
+                ),
+              ]);
+            }
+            <span class="hljs-keyword">final</span> notes = snapshot.data!;
+            <span class="hljs-keyword">if</span> (notes.isEmpty) {
+              <span class="hljs-keyword">return</span> ListView(children: <span class="hljs-keyword">const</span> [
+                Padding(
+                  padding: EdgeInsets.all(<span class="hljs-number">24</span>),
+                  child: Text(<span class="hljs-string">&#x27;No notes yet. Tap + to add one.&#x27;</span>),
+                ),
+              ]);
+            }
+            <span class="hljs-keyword">return</span> ListView.builder(
+              itemCount: notes.length,
+              itemBuilder: (context, i) =&gt; ListTile(
+                leading: <span class="hljs-keyword">const</span> Icon(Icons.note_outlined),
+                title: Text(notes[i].title),
+                subtitle: notes[i].body.isEmpty ? <span class="hljs-keyword">null</span> : Text(notes[i].body),
+              ),
+            );
+          },
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: showAddDialog,
+        child: <span class="hljs-keyword">const</span> Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre></div>
+<p><strong>What to notice:</strong></p>
+<ul>
+<li><strong>Everything is a widget.</strong> The app, the screen, the list, each row and even padding are widgets nested inside each other.</li>
+<li><strong><code>StatefulWidget</code> plus <code>setState</code>.</strong> When <code>_notes</code> changes, <code>setState</code> tells Flutter to call <code>build</code> again and redraw. Same idea as <code>render()</code> in the <a href="../books/T1.html">Track 1</a> to-do app.</li>
+<li><strong><code>FutureBuilder</code></strong> handles the three states every network screen needs: loading (spinner), error (message) and data (list). Never skip the error state on mobile; networks fail all the time.</li>
+<li><strong><code>Note.fromJson</code></strong> turns loose JSON into a typed Dart object, so a typo in a field name fails loudly in one place.</li>
+<li><strong><code>if (!mounted) return;</code></strong> checks the screen still exists after an <code>await</code>, because the user may have left it while the request was running.</li>
+</ul>
+<h2 id="6-build-along-b-the-same-app-in-react-native-with-expo">6. Build along (b): the same app in React Native with Expo<a class="h-anchor" href="#6-build-along-b-the-same-app-in-react-native-with-expo" aria-label="Link to this section">#</a></h2>
+<p><strong>Setup:</strong></p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">npx create-expo-app@latest notes-app --template blank
+<span class="hljs-built_in">cd</span> notes-app
+<span class="hljs-comment"># replace App.js with code/tracks/T03-mobile/02-expo-notes/App.js and set API_BASE</span>
+npx expo start      <span class="hljs-comment"># scan the QR code with the Expo Go app on your phone</span></code></pre></div>
+<p><strong>Note:</strong> this file was syntax-checked and its logic tested with a stand-in for the phone components, but it was not run on a real phone where it was written.</p>
+<p><code>02-expo-notes/App.js</code></p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-comment">// One-screen React Native (Expo) app: list and add notes using the</span>
+<span class="hljs-comment">// FastAPI notes API from Track 2 (code/tracks/T02-backend/01-fastapi-notes).</span>
+<span class="hljs-comment">//</span>
+<span class="hljs-comment">// Setup:  npx create-expo-app@latest notes-app --template blank</span>
+<span class="hljs-comment">//         cd notes-app, replace App.js with this file, then: npx expo start</span>
+<span class="hljs-keyword">import</span> { useEffect, useState } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;react&quot;</span>;
+<span class="hljs-keyword">import</span> {
+  <span class="hljs-title class_">ActivityIndicator</span>,
+  <span class="hljs-title class_">Button</span>,
+  <span class="hljs-title class_">FlatList</span>,
+  <span class="hljs-title class_">StyleSheet</span>,
+  <span class="hljs-title class_">Text</span>,
+  <span class="hljs-title class_">TextInput</span>,
+  <span class="hljs-title class_">View</span>,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;react-native&quot;</span>;
+
+<span class="hljs-comment">// Expo Go on a real phone: use your laptop&#x27;s Wi-Fi IP, e.g. http://192.168.1.5:8000</span>
+<span class="hljs-comment">// Android emulator: http://10.0.2.2:8000   iOS simulator: http://127.0.0.1:8000</span>
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">API_BASE</span> = <span class="hljs-string">&quot;http://192.168.1.5:8000&quot;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">App</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> [notes, setNotes] = <span class="hljs-title function_">useState</span>([]);
+  <span class="hljs-keyword">const</span> [title, setTitle] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&quot;&quot;</span>);
+  <span class="hljs-keyword">const</span> [loading, setLoading] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">true</span>);
+  <span class="hljs-keyword">const</span> [error, setError] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&quot;&quot;</span>);
+
+  <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">loadNotes</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">setLoading</span>(<span class="hljs-literal">true</span>);
+    <span class="hljs-keyword">try</span> {
+      <span class="hljs-keyword">const</span> res = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`<span class="hljs-subst">${API_BASE}</span>/notes`</span>);
+      <span class="hljs-keyword">if</span> (!res.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">`Server said <span class="hljs-subst">${res.status}</span>`</span>);
+      <span class="hljs-title function_">setNotes</span>(<span class="hljs-keyword">await</span> res.<span class="hljs-title function_">json</span>());
+      <span class="hljs-title function_">setError</span>(<span class="hljs-string">&quot;&quot;</span>);
+    } <span class="hljs-keyword">catch</span> (e) {
+      <span class="hljs-title function_">setError</span>(<span class="hljs-string">`Could not load notes: <span class="hljs-subst">${e.message}</span>`</span>);
+    } <span class="hljs-keyword">finally</span> {
+      <span class="hljs-title function_">setLoading</span>(<span class="hljs-literal">false</span>);
+    }
+  }
+
+  <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">addNote</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">const</span> clean = title.<span class="hljs-title function_">trim</span>();
+    <span class="hljs-keyword">if</span> (!clean) <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">try</span> {
+      <span class="hljs-keyword">const</span> res = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`<span class="hljs-subst">${API_BASE}</span>/notes`</span>, {
+        <span class="hljs-attr">method</span>: <span class="hljs-string">&quot;POST&quot;</span>,
+        <span class="hljs-attr">headers</span>: { <span class="hljs-string">&quot;Content-Type&quot;</span>: <span class="hljs-string">&quot;application/json&quot;</span> },
+        <span class="hljs-attr">body</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({ <span class="hljs-attr">title</span>: clean }),
+      });
+      <span class="hljs-keyword">if</span> (res.<span class="hljs-property">status</span> !== <span class="hljs-number">201</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">`Server said <span class="hljs-subst">${res.status}</span>`</span>);
+      <span class="hljs-title function_">setTitle</span>(<span class="hljs-string">&quot;&quot;</span>);
+      <span class="hljs-title function_">loadNotes</span>();
+    } <span class="hljs-keyword">catch</span> (e) {
+      <span class="hljs-title function_">setError</span>(<span class="hljs-string">`Could not save: <span class="hljs-subst">${e.message}</span>`</span>);
+    }
+  }
+
+  <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title function_">loadNotes</span>(); <span class="hljs-comment">// runs once, when the screen first appears</span>
+  }, []);
+
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">View</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{styles.screen}</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Text</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{styles.heading}</span>&gt;</span>My notes<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">View</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{styles.row}</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">TextInput</span>
+          <span class="hljs-attr">style</span>=<span class="hljs-string">{styles.input}</span>
+          <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;New note title&quot;</span>
+          <span class="hljs-attr">value</span>=<span class="hljs-string">{title}</span>
+          <span class="hljs-attr">onChangeText</span>=<span class="hljs-string">{setTitle}</span>
+          <span class="hljs-attr">onSubmitEditing</span>=<span class="hljs-string">{addNote}</span>
+        /&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Add&quot;</span> <span class="hljs-attr">onPress</span>=<span class="hljs-string">{addNote}</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">View</span>&gt;</span>
+
+      {error ? <span class="hljs-tag">&lt;<span class="hljs-name">Text</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{styles.error}</span>&gt;</span>{error}<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span> : null}
+      {loading &amp;&amp; notes.length === 0 ? <span class="hljs-tag">&lt;<span class="hljs-name">ActivityIndicator</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">marginTop:</span> <span class="hljs-attr">24</span> }} /&gt;</span> : null}
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">FlatList</span>
+        <span class="hljs-attr">data</span>=<span class="hljs-string">{notes}</span>
+        <span class="hljs-attr">keyExtractor</span>=<span class="hljs-string">{(item)</span> =&gt;</span> String(item.id)}
+        refreshing={loading}
+        onRefresh={loadNotes}
+        ListEmptyComponent={!loading ? <span class="hljs-tag">&lt;<span class="hljs-name">Text</span>&gt;</span>No notes yet.<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span> : null}
+        renderItem={({ item }) =&gt; (
+          <span class="hljs-tag">&lt;<span class="hljs-name">View</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{styles.card}</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">Text</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{styles.title}</span>&gt;</span>{item.title}<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span>
+            {item.body ? <span class="hljs-tag">&lt;<span class="hljs-name">Text</span>&gt;</span>{item.body}<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span> : null}
+          <span class="hljs-tag">&lt;/<span class="hljs-name">View</span>&gt;</span>
+        )}
+      /&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">View</span>&gt;</span></span>
+  );
+}
+
+<span class="hljs-keyword">const</span> styles = <span class="hljs-title class_">StyleSheet</span>.<span class="hljs-title function_">create</span>({
+  <span class="hljs-attr">screen</span>: { <span class="hljs-attr">flex</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">padding</span>: <span class="hljs-number">16</span>, <span class="hljs-attr">paddingTop</span>: <span class="hljs-number">48</span>, <span class="hljs-attr">backgroundColor</span>: <span class="hljs-string">&quot;#f8fafc&quot;</span> },
+  <span class="hljs-attr">heading</span>: { <span class="hljs-attr">fontSize</span>: <span class="hljs-number">28</span>, <span class="hljs-attr">fontWeight</span>: <span class="hljs-string">&quot;700&quot;</span>, <span class="hljs-attr">marginBottom</span>: <span class="hljs-number">12</span> },
+  <span class="hljs-attr">row</span>: { <span class="hljs-attr">flexDirection</span>: <span class="hljs-string">&quot;row&quot;</span>, <span class="hljs-attr">gap</span>: <span class="hljs-number">8</span>, <span class="hljs-attr">alignItems</span>: <span class="hljs-string">&quot;center&quot;</span>, <span class="hljs-attr">marginBottom</span>: <span class="hljs-number">12</span> },
+  <span class="hljs-attr">input</span>: { <span class="hljs-attr">flex</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">borderWidth</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">borderColor</span>: <span class="hljs-string">&quot;#cbd5e1&quot;</span>, <span class="hljs-attr">borderRadius</span>: <span class="hljs-number">8</span>, <span class="hljs-attr">padding</span>: <span class="hljs-number">10</span> },
+  <span class="hljs-attr">error</span>: { <span class="hljs-attr">color</span>: <span class="hljs-string">&quot;#b91c1c&quot;</span>, <span class="hljs-attr">marginBottom</span>: <span class="hljs-number">8</span> },
+  <span class="hljs-attr">card</span>: { <span class="hljs-attr">backgroundColor</span>: <span class="hljs-string">&quot;white&quot;</span>, <span class="hljs-attr">padding</span>: <span class="hljs-number">14</span>, <span class="hljs-attr">borderRadius</span>: <span class="hljs-number">10</span>, <span class="hljs-attr">marginBottom</span>: <span class="hljs-number">10</span> },
+  <span class="hljs-attr">title</span>: { <span class="hljs-attr">fontWeight</span>: <span class="hljs-string">&quot;600&quot;</span>, <span class="hljs-attr">fontSize</span>: <span class="hljs-number">16</span> },
+});</code></pre></div>
+<p><strong>What to notice:</strong></p>
+<ul>
+<li><strong>It&#39;s React.</strong> <code>useState</code> and <code>useEffect</code> work exactly as on the web. The difference is the building blocks: <code>View</code> instead of <code>div</code>, <code>Text</code> instead of <code>p</code>, <code>TextInput</code> instead of <code>input</code>, and all text must sit inside <code>Text</code>.</li>
+<li><strong><code>FlatList</code></strong> only renders the rows on screen, so it stays fast with thousands of notes. Pull down to refresh comes free with <code>refreshing</code> and <code>onRefresh</code>.</li>
+<li><strong>Styles are JavaScript objects</strong> with Flexbox layout, but columns are the default direction on mobile, not rows.</li>
+<li><strong>Compare with Flutter:</strong> same screen, same API, similar length. The choice between them is about your skills and team, not about what&#39;s possible.</li>
+</ul>
+<h2 id="7-native-android-in-kotlin-a-reading-example">7. Native Android in Kotlin: a reading example<a class="h-anchor" href="#7-native-android-in-kotlin-a-reading-example" aria-label="Link to this section">#</a></h2>
+<p>You don&#39;t need to build this now, but you should be able to read it. This is the same list-and-add screen in <strong>Kotlin with Jetpack Compose</strong>, Android&#39;s modern native UI toolkit. In a real project you&#39;d create it in Android Studio and fetch notes with a library like Retrofit or Ktor inside a <code>ViewModel</code>. This snippet is for reading only; it has no project folder.</p>
+<div class="code-block" data-lang="Kotlin"><pre><code class="hljs language-kotlin"><span class="hljs-keyword">data</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Note</span>(<span class="hljs-keyword">val</span> id: <span class="hljs-built_in">Int</span>, <span class="hljs-keyword">val</span> title: String)
+
+<span class="hljs-meta">@Composable</span>
+<span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">NotesScreen</span><span class="hljs-params">(notes: <span class="hljs-type">List</span>&lt;<span class="hljs-type">Note</span>&gt;, onAdd: (<span class="hljs-type">String</span>) -&gt; <span class="hljs-type">Unit</span>)</span></span> {
+    <span class="hljs-keyword">var</span> title <span class="hljs-keyword">by</span> remember { mutableStateOf(<span class="hljs-string">&quot;&quot;</span>) }
+
+    Column(modifier = Modifier.padding(<span class="hljs-number">16.</span>dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(
+                value = title,
+                onValueChange = { title = it },
+                label = { Text(<span class="hljs-string">&quot;New note&quot;</span>) },
+                modifier = Modifier.weight(<span class="hljs-number">1f</span>)
+            )
+            Button(onClick = { <span class="hljs-keyword">if</span> (title.isNotBlank()) onAdd(title.trim()); title = <span class="hljs-string">&quot;&quot;</span> }) {
+                Text(<span class="hljs-string">&quot;Add&quot;</span>)
+            }
+        }
+        LazyColumn {
+            items(notes) { note -&gt;
+                Text(note.title, modifier = Modifier.padding(vertical = <span class="hljs-number">8.</span>dp))
+            }
+        }
+    }
+}</code></pre></div>
+<p><strong>What to notice:</strong> <code>@Composable</code> functions describe the UI for the current state, <code>remember { mutableStateOf(&quot;&quot;) }</code> holds state across redraws, and <code>LazyColumn</code> is Compose&#39;s version of <code>FlatList</code> or <code>ListView.builder</code>. Once you know one declarative UI framework, the others read almost the same. SwiftUI on iOS follows the same idea too.</p>
+<hr>
+<h2 id="8-working-with-ai-tools-in-this-field">8. Working with AI tools in this field<a class="h-anchor" href="#8-working-with-ai-tools-in-this-field" aria-label="Link to this section">#</a></h2>
+<p><strong>Prompts that get good mobile code:</strong></p>
+<ul>
+<li>Name the framework and version and the target: &quot;Flutter 3 with Material 3, Android first. Use the <code>http</code> package only.&quot;</li>
+<li>Ask for all three states: &quot;Show a loading spinner, an error message with a Retry button, and an empty state.&quot;</li>
+<li>Give real constraints: &quot;Must work on a 5.5-inch Android phone with 3 GB RAM and a slow 4G connection.&quot;</li>
+<li>Paste the full build error (Gradle, Xcode or Metro) with the command you ran.</li>
+<li>Ask it to explain platform rules: &quot;Which Android permissions does this need, and what changes on Android 13 and later?&quot; Then check the answer against the official docs, because these rules change.</li>
+</ul>
+<p><strong>Reviewing generated mobile code:</strong></p>
+<ul>
+<li>Run it on a real, ordinary Android phone, not only the emulator. Rotate the screen, turn on airplane mode, and use a large system font.</li>
+<li>Check <code>pubspec.yaml</code> or <code>package.json</code> for packages you didn&#39;t ask for. Prefer well-maintained packages with many users.</li>
+<li>Look for keys and secrets in the code. Anything in the app can be pulled out of the installed package.</li>
+<li>Check every permission it added to <code>AndroidManifest.xml</code> or <code>Info.plist</code>. Asking for more than you need hurts trust and can fail store review.</li>
+</ul>
+<p><strong>Security pitfalls:</strong></p>
+<ul>
+<li><strong>API keys in the app</strong> (LLM, maps, payments). Put them behind your own server.</li>
+<li><strong>Tokens in plain storage.</strong> Use secure storage (<code>flutter_secure_storage</code>, Expo SecureStore, Android Keystore) for login tokens.</li>
+<li><strong>Plain <code>http://</code></strong> outside local testing. Use HTTPS for anything real.</li>
+<li><strong>Trusting the app.</strong> Your server must check everything, because anyone can call your API directly or modify the app.</li>
+<li><strong>Logging personal data</strong> to the console or crash reports.</li>
+</ul>
+<p>See <a href="../books/T8.html">Track 8</a> for how attackers look at apps and APIs.</p>
+<h2 id="9-jobs-and-next-steps">9. Jobs and next steps<a class="h-anchor" href="#9-jobs-and-next-steps" aria-label="Link to this section">#</a></h2>
+<p><strong>Role names freshers apply for in India:</strong> Flutter Developer, React Native Developer, Android Developer, iOS Developer, Mobile App Developer, Software Engineer or SDE-1 (mobile), and mobile development internships. Many startups list Flutter or React Native; banks, fintech, e-commerce and big consumer companies also hire native Android (Kotlin) developers.</p>
+<p><strong>What your portfolio should show:</strong></p>
+<ul>
+<li>At least one app <strong>published on the Play Store</strong> (or a downloadable APK with a demo video), not just a GitHub repo.</li>
+<li>Clean loading, error, empty and offline states. Reviewers will turn off the Wi-Fi.</li>
+<li>An app backed by your own API (<a href="../books/T2.html">Track 2</a>) with sign-in and secure token storage.</li>
+<li>One app using a device feature (camera, location or notifications) and one with an AI feature that keeps its key on the server.</li>
+<li>A README with screenshots, a short screen recording, the stack, how to run it, and which parts were AI-assisted.</li>
+</ul>
+<p><strong>Next steps:</strong> add a second screen to your app (note details with edit and delete), add sign-in using Track 2&#39;s auth project and store the token securely, then publish to the Play Store. After that, try the other framework for a weekend, and read some Kotlin.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Native app</strong>: built with the platform&#39;s own language and tools (Swift for iOS, Kotlin for Android)</li>
+<li><strong>Cross-platform</strong>: one codebase for both platforms (Flutter, React Native)</li>
+<li><strong>Widget / component / composable</strong>: the building block of a screen in Flutter, React Native and Jetpack Compose</li>
+<li><strong>Declarative UI</strong>: describe what the screen looks like for the current state and let the framework redraw it</li>
+<li><strong>Emulator / simulator</strong>: a virtual phone on your computer for testing</li>
+<li><strong><code>10.0.2.2</code></strong>: the Android emulator&#39;s address for your computer</li>
+<li><strong>APK / AAB</strong>: Android app files; the Play Store uses the AAB format for uploads</li>
+<li><strong>Expo</strong>: tools and services that make React Native easier to start, run and build</li>
+<li><strong>Permissions</strong>: user approval an app needs for camera, location, notifications and similar</li>
+<li><strong>Secure storage</strong>: encrypted on-device storage for tokens and secrets</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Your app works on the emulator with <code>http://10.0.2.2:8000</code> but shows &quot;Could not load notes&quot; on your real phone. Give two likely causes and how to fix each.</li>
+<li>What is the main trade-off between native and cross-platform development? When would you choose native?</li>
+<li>In the Flutter app, what does <code>FutureBuilder</code> do, and why is the error state important on mobile?</li>
+<li>An AI tool put your LLM API key directly into <code>App.js</code>. Why is that a problem even if the code isn&#39;t public on GitHub, and what should you do instead?</li>
+</ol>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="T3" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-T" href="../books/T2.html" rel="prev" data-book="T2"><small>← Previous on the Build-along tracks wing</small><strong>T2: Backend development and APIs</strong></a><a class="pn pn-next part-T" href="../books/T4.html" rel="next" data-book="T4"><small>Next → on the Build-along tracks wing</small><strong>T4: Game development</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

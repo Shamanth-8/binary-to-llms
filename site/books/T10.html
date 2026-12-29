@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T10: Embedded systems and IoT · Binary to LLMs</title>
+<meta name="description" content="Embedded systems and IoT. An Arduino sketch that blinks an LED without freezing and reads a button properly (debounced); An ESP32 running MicroPython that reads a temperature sensor and sends readings over Wi-Fi with MQTT, plus a laptop script that shows them live; A state machine in C for a…">
+<meta property="og:title" content="T10: Embedded systems and IoT · Binary to LLMs">
+<meta property="og:description" content="Embedded systems and IoT. An Arduino sketch that blinks an LED without freezing and reads a button properly (debounced); An ESP32 running MicroPython that reads a temperature sensor and sends readings over Wi-Fi with MQTT, plus a laptop script that shows them live; A state machine in C for a…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-T" data-book="T10" data-next="books/T11.html" data-prev="books/T9.html" data-up="floors/2006.html" data-down="floors/2004.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-how-ai-changed-it">2. How AI changed it</a></li><li class="toc-2"><a href="#3-the-stack-today">3. The stack today</a></li><li class="toc-2"><a href="#4-roadmap">4. Roadmap</a></li><li class="toc-2"><a href="#5-build-along-blink-and-button-on-an-arduino">5. Build along: blink and button on an Arduino</a></li><li class="toc-2"><a href="#6-build-along-esp32-sensor-to-mqtt-over-wi-fi">6. Build along: ESP32 sensor to MQTT over Wi-Fi</a></li><li class="toc-2"><a href="#7-build-along-a-state-machine-in-c-runs-on-your-pc">7. Build along: a state machine in C (runs on your PC)</a></li><li class="toc-2"><a href="#8-working-with-ai-tools-in-this-field">8. Working with AI tools in this field</a></li><li class="toc-2"><a href="#9-jobs-and-next-steps">9. Jobs and next steps</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-T" data-book-page="T10">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/2005.html">Floor 2005</a></li><li><span aria-current="page">T10: Embedded systems and IoT</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-T">T</span> Build-along tracks · Build-along tracks by field</p>
+  <h1><span class="book-head-id">T10</span> Embedded systems and IoT</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who wants their code to touch the physical world (sensors, motors, cars, appliances, wearables), or an AI/ML student curious about running models on tiny chips · <strong>Before this:</strong> <a href="../books/M3.html">Lesson 3: Machine code and assembly</a>, <a href="../books/M5.html">Lesson 5: C from scratch</a>, <a href="../books/M6.html">Lesson 6: C++ from scratch</a>, <a href="../books/M8.html">Lesson 8: Operating systems</a> · <strong>Time:</strong> 8 to 10 weeks for the roadmap, one weekend for the build-alongs (plus a few days for parts to arrive)</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="T10" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/tracks/T10-embedded-and-iot.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll be able to build</h2><ul><li>An Arduino sketch that blinks an LED without freezing and reads a button properly (debounced)</li><li>An ESP32 running MicroPython that reads a temperature sensor and sends readings over Wi-Fi with MQTT, plus a laptop script that shows them live</li><li>A state machine in C for a pedestrian crossing, the pattern behind most firmware, which runs on your PC with no hardware</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M3.html" data-book="M3" title="Talking to the machine (machine code and assembly)"><span class="chip-id">M3</span><span class="chip-title">Talking to the machine (machine code and assembly)</span></a><a class="chip part-M" href="../books/M5.html" data-book="M5" title="C from scratch: the language under everything"><span class="chip-id">M5</span><span class="chip-title">C from scratch: the language under everything</span></a><a class="chip part-M" href="../books/M6.html" data-book="M6" title="C++ from scratch: C with superpowers"><span class="chip-id">M6</span><span class="chip-title">C++ from scratch: C with superpowers</span></a><a class="chip part-M" href="../books/M8.html" data-book="M8" title="Operating systems, the manager in the middle"><span class="chip-id">M8</span><span class="chip-title">Operating systems, the manager in the middle</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/2005.html"><span class="chip-id">2005</span><span class="chip-title">Floor 2005</span></a><a class="chip chip-floor" href="../floors/2012.html"><span class="chip-id">2012</span><span class="chip-title">Floor 2012</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/tracks/T10-embedded"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/tracks/T10-embedded</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>An <strong>embedded system</strong> is a computer hidden inside a product: a washing machine, a car&#39;s brakes, a smartwatch. Most run on a <strong>microcontroller (MCU)</strong>: CPU, a little memory and <strong>pins</strong> that read and drive electrical signals, all on one chip, usually with no operating system, running one program forever.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+<th>Why it matters</th>
+</tr></thead>
+<tbody><tr><td>1971</td>
+<td>Intel <strong>4004</strong>, built for a calculator</td>
+<td>The first commercial single-chip CPU, made for an embedded product (<a href="../books/M2.html">Lesson 2</a>)</td>
+</tr>
+<tr><td>1970s to 1980</td>
+<td>First microcontrollers; Intel <strong>8051</strong> (1980)</td>
+<td>CPU, memory and I/O on one chip. The 8051 family is still taught in many Indian engineering colleges</td>
+</tr>
+<tr><td>1980s to 1990s</td>
+<td>Firmware moves from <strong>assembly</strong> to <strong>C</strong></td>
+<td>C is close enough to the hardware to set single bits in registers, and portable across chips (<a href="../books/M5.html">Lesson 5</a>)</td>
+</tr>
+<tr><td>1999</td>
+<td><strong>MQTT</strong> protocol, first used to monitor oil pipelines; the phrase &quot;Internet of Things&quot; is coined</td>
+<td>A tiny messaging protocol for unreliable links, later the IoT standard</td>
+</tr>
+<tr><td>2003</td>
+<td><strong>FreeRTOS</strong></td>
+<td>A free real-time operating system for doing several jobs on one small chip</td>
+</tr>
+<tr><td>2004 onward</td>
+<td><strong>ARM Cortex-M</strong> chips (later STM32 and many more)</td>
+<td>Cheap 32-bit microcontrollers take over from 8-bit ones in industry</td>
+</tr>
+<tr><td>2005</td>
+<td><strong>Arduino</strong> (Ivrea, Italy)</td>
+<td>A cheap board and a simple IDE made microcontrollers easy for students, artists and hobbyists</td>
+</tr>
+<tr><td>2012</td>
+<td><strong>Raspberry Pi</strong></td>
+<td>A cheap credit-card-sized Linux computer (not a microcontroller) that brought hardware projects to schools</td>
+</tr>
+<tr><td>2014</td>
+<td><strong>ESP8266</strong> Wi-Fi chip becomes popular; <strong>MicroPython</strong> is released</td>
+<td>Wi-Fi on a tiny cheap chip, and Python on microcontrollers</td>
+</tr>
+<tr><td>2016</td>
+<td><strong>ESP32</strong></td>
+<td>Wi-Fi plus Bluetooth, dual-core, still cheap: the default chip for hobby IoT</td>
+</tr>
+</tbody></table></div>
+<p>In embedded, the bottom half of this guide never went away: engineers still read <strong>datasheets</strong>, set bits in <strong>registers</strong>, count bytes of RAM, and sometimes read assembly. C is still the main language; C++ is common, and Rust is growing.</p>
+<h2 id="2-how-ai-changed-it">2. How AI changed it<a class="h-anchor" href="#2-how-ai-changed-it" aria-label="Link to this section">#</a></h2>
+<p><strong>What AI tools do well now</strong></p>
+<ul>
+<li><strong>TinyML: AI on the chip itself.</strong> Small neural networks, shrunk with <strong>quantisation</strong> (storing weights as 8-bit integers), now run on microcontrollers with under a megabyte of memory. Examples: wake-word detection, gesture recognition, and spotting a failing motor from its vibration. TensorFlow Lite for Microcontrollers and Edge Impulse are well-known tools.</li>
+<li><strong>Edge AI on bigger boards.</strong> Boards like NVIDIA Jetson and phones with neural processing units run vision models locally: lower delay, no internet needed, private data stays on the device (<a href="../books/M23.html">Lesson 23</a>).</li>
+<li><strong>Coding agents for firmware.</strong> Agents write drivers and state machines, explain unfamiliar code, and answer questions about a 300-page datasheet.</li>
+</ul>
+<p><strong>What still needs a human</strong></p>
+<ul>
+<li><strong>The model can&#39;t see your board.</strong> Debugging a wrong wire or a weak power supply needs a multimeter, a logic analyser and you.</li>
+<li><strong>Hallucinated hardware details.</strong> Models invent register names, pin numbers and functions that look right. Check the datasheet.</li>
+<li><strong>Timing, memory and power.</strong> Code that works may still use too much RAM, miss a deadline, or drain a battery in a day.</li>
+<li><strong>Safety.</strong> Code in cars, medical devices and factories follows strict standards and reviews (for example ISO 26262 for cars). A human engineer signs off, not a model.</li>
+</ul>
+<h2 id="3-the-stack-today">3. The stack today<a class="h-anchor" href="#3-the-stack-today" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Board / platform</th>
+<th>Languages</th>
+<th>Best for</th>
+</tr></thead>
+<tbody><tr><td><strong>ESP32</strong> dev board</td>
+<td>C/C++ (Arduino or Espressif&#39;s ESP-IDF), MicroPython</td>
+<td>Wi-Fi and Bluetooth IoT projects; cheap and easy to find in India</td>
+</tr>
+<tr><td><strong>Arduino Uno</strong> and clones</td>
+<td>C++ (Arduino framework)</td>
+<td>First steps with pins, buttons, LEDs, sensors</td>
+</tr>
+<tr><td><strong>STM32</strong> (ARM Cortex-M)</td>
+<td>C, C++ with STM32CubeIDE</td>
+<td>What industry uses: automotive, industrial, consumer products</td>
+</tr>
+<tr><td><strong>Raspberry Pi</strong> (Linux)</td>
+<td>Python and more</td>
+<td>Cameras, edge AI, gateways</td>
+</tr>
+</tbody></table></div>
+<p>Around them: <strong>protocols</strong> (GPIO, UART, I2C, SPI on the board; MQTT, HTTP, BLE over the air), an <strong>RTOS</strong> (FreeRTOS, Zephyr), and a multimeter and cheap logic analyser.</p>
+<p><strong>Recommendation:</strong> buy an <strong>ESP32 dev board</strong>, a breadboard, jumper wires, a push button, LEDs with resistors and a DHT22 sensor. It runs both hardware projects below. Then move to <strong>STM32 with plain C</strong>, which is what most core embedded interviews test.</p>
+<h2 id="4-roadmap">4. Roadmap<a class="h-anchor" href="#4-roadmap" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Stage</th>
+<th>Weeks</th>
+<th>Learn</th>
+<th>Prove it with</th>
+</tr></thead>
+<tbody><tr><td>1. C for hardware</td>
+<td>1 to 2</td>
+<td>Pointers, bit operations (<code>&amp;</code>, <code>|</code>, <code>&lt;&lt;</code>), <code>volatile</code>, fixed-size types (<code>uint8_t</code>), structs</td>
+<td>Section 7 state machine; set and clear bits in a pretend register</td>
+</tr>
+<tr><td>2. Pins and timing</td>
+<td>3</td>
+<td>GPIO, pull-up resistors, debouncing, <code>millis()</code> instead of <code>delay()</code>, PWM, ADC</td>
+<td>Section 5 sketch; dim an LED with PWM</td>
+</tr>
+<tr><td>3. Talking to chips</td>
+<td>4 to 5</td>
+<td>UART, I2C, SPI; reading a datasheet; interrupts</td>
+<td>Read a sensor over I2C without a library</td>
+</tr>
+<tr><td>4. Connected devices</td>
+<td>6</td>
+<td>Wi-Fi, MQTT, HTTP, JSON, reconnecting, deep sleep for battery life</td>
+<td>Section 6 project, then a battery version</td>
+</tr>
+<tr><td>5. Real firmware</td>
+<td>7 to 8</td>
+<td>STM32 and its HAL, FreeRTOS tasks and queues, a debugger (breakpoints on the chip)</td>
+<td>A two-task FreeRTOS project</td>
+</tr>
+<tr><td>6. Edge AI</td>
+<td>9 to 10</td>
+<td>Collecting sensor data, training a tiny model, quantisation, deploying it</td>
+<td>Gesture or keyword detection on an ESP32</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-build-along-blink-and-button-on-an-arduino">5. Build along: blink and button on an Arduino<a class="h-anchor" href="#5-build-along-blink-and-button-on-an-arduino" aria-label="Link to this section">#</a></h2>
+<p><strong>Goal:</strong> the &quot;hello world&quot; of hardware, done properly. <code>delay(500)</code> freezes the chip so it misses presses; this version checks the time with <code>millis()</code> and handles <strong>bounce</strong> (a button&#39;s contacts flicker for a few milliseconds when pressed).</p>
+<p><strong>Wiring:</strong> a push button between pin 2 and GND. The code turns on the internal <strong>pull-up resistor</strong>, so the pin reads HIGH until you press.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-comment">// blink_button.ino: blink an LED without delay(), and use a button to turn blinking on/off.</span>
+<span class="hljs-comment">// Board: Arduino Uno (or any Arduino-compatible board).</span>
+<span class="hljs-comment">// Wiring: built-in LED (pin 13 on Uno). Button between pin 2 and GND (no resistor needed:</span>
+<span class="hljs-comment">// we switch on the chip&#x27;s internal pull-up resistor, so the pin reads HIGH until pressed).</span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> LED_PIN = LED_BUILTIN;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> BUTTON_PIN = <span class="hljs-number">2</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> BLINK_MS = <span class="hljs-number">500</span>;      <span class="hljs-comment">// LED changes every half second</span>
+<span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> DEBOUNCE_MS = <span class="hljs-number">30</span>;    <span class="hljs-comment">// ignore button &quot;bounce&quot; shorter than this</span>
+
+<span class="hljs-type">bool</span> blinking = <span class="hljs-literal">true</span>;
+<span class="hljs-type">bool</span> ledOn = <span class="hljs-literal">false</span>;
+<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> lastBlink = <span class="hljs-number">0</span>;
+
+<span class="hljs-type">int</span> lastReading = HIGH;                  <span class="hljs-comment">// raw reading last time round loop()</span>
+<span class="hljs-type">int</span> buttonState = HIGH;                  <span class="hljs-comment">// the debounced, trusted state</span>
+<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> lastChange = <span class="hljs-number">0</span>;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-built_in">pinMode</span>(LED_PIN, OUTPUT);
+  <span class="hljs-built_in">pinMode</span>(BUTTON_PIN, INPUT_PULLUP);
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);                    <span class="hljs-comment">// open Tools &gt; Serial Monitor to see messages</span>
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-string">&quot;Ready. Press the button to pause or resume blinking.&quot;</span>);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> now = <span class="hljs-built_in">millis</span>();          <span class="hljs-comment">// milliseconds since the board started</span>
+
+  <span class="hljs-comment">// 1. Read the button and debounce it</span>
+  <span class="hljs-type">int</span> reading = <span class="hljs-built_in">digitalRead</span>(BUTTON_PIN);
+  <span class="hljs-keyword">if</span> (reading != lastReading) {
+    lastChange = now;                    <span class="hljs-comment">// it moved: start the timer again</span>
+  }
+  <span class="hljs-keyword">if</span> (now - lastChange &gt; DEBOUNCE_MS &amp;&amp; reading != buttonState) {
+    buttonState = reading;               <span class="hljs-comment">// stable long enough: accept the new state</span>
+    <span class="hljs-keyword">if</span> (buttonState == LOW) {            <span class="hljs-comment">// LOW means pressed (pull-up wiring)</span>
+      blinking = !blinking;
+      Serial.<span class="hljs-built_in">println</span>(blinking ? <span class="hljs-string">&quot;Blinking ON&quot;</span> : <span class="hljs-string">&quot;Blinking OFF&quot;</span>);
+    }
+  }
+  lastReading = reading;
+
+  <span class="hljs-comment">// 2. Blink without delay(), so the button is checked thousands of times a second</span>
+  <span class="hljs-keyword">if</span> (blinking &amp;&amp; now - lastBlink &gt;= BLINK_MS) {
+    lastBlink = now;
+    ledOn = !ledOn;
+    <span class="hljs-built_in">digitalWrite</span>(LED_PIN, ledOn ? HIGH : LOW);
+  }
+  <span class="hljs-keyword">if</span> (!blinking &amp;&amp; ledOn) {
+    ledOn = <span class="hljs-literal">false</span>;
+    <span class="hljs-built_in">digitalWrite</span>(LED_PIN, LOW);
+  }
+}</code></pre></div>
+<p>In the Arduino IDE: open the file, choose <strong>Tools &gt; Board</strong> and <strong>Port</strong>, click <strong>Upload</strong>, and open the Serial Monitor at 9600 baud. On an ESP32, use a free GPIO such as 4 for the button, and LED pin 2 if <code>LED_BUILTIN</code> isn&#39;t defined.</p>
+<p><strong>Notice:</strong> <code>setup()</code> runs once and <code>loop()</code> forever. Nothing in <code>loop()</code> waits, so it watches the button and the clock at once. This is called <strong>non-blocking</strong> code.</p>
+<h2 id="6-build-along-esp32-sensor-to-mqtt-over-wi-fi">6. Build along: ESP32 sensor to MQTT over Wi-Fi<a class="h-anchor" href="#6-build-along-esp32-sensor-to-mqtt-over-wi-fi" aria-label="Link to this section">#</a></h2>
+<p><strong>Goal:</strong> a real IoT device. The ESP32 reads temperature and humidity every 10 seconds and <strong>publishes</strong> them as JSON to an MQTT <strong>broker</strong>; any program that <strong>subscribes</strong> to the same <strong>topic</strong> receives them.</p>
+<div class="code-block"><pre><code class="hljs">ESP32 + DHT22 --publish--&gt; MQTT broker --deliver--&gt; subscriber.py on your laptop
+                           (test.mosquitto.org)      (or a dashboard, a database...)</code></pre></div>
+<p><strong>Wiring (DHT22 module):</strong> VCC to 3V3, GND to GND, DATA to GPIO 4. Flash MicroPython (see micropython.org), then copy files with Thonny or <code>mpremote</code> (steps in the code README).</p>
+<p><code>config.example.py</code>: copy it to <code>config.py</code> and fill it in. Never commit <code>config.py</code>.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># Copy this file to config.py, fill it in, and upload both files to the ESP32.</span>
+<span class="hljs-comment"># Never commit config.py: it holds your Wi-Fi password. Add it to .gitignore.</span>
+WIFI_SSID = <span class="hljs-string">&quot;your-wifi-name&quot;</span>
+WIFI_PASSWORD = <span class="hljs-string">&quot;your-wifi-password&quot;</span>
+
+MQTT_BROKER = <span class="hljs-string">&quot;test.mosquitto.org&quot;</span>     <span class="hljs-comment"># free public test broker: anyone can read what you send</span>
+CLIENT_ID = <span class="hljs-string">&quot;esp32-room1-change-me&quot;</span>
+TOPIC = <span class="hljs-string">&quot;change-me-1234/esp32/room1&quot;</span>   <span class="hljs-comment"># make this unique so you don&#x27;t see other people&#x27;s data</span>
+
+SENSOR_PIN = <span class="hljs-number">4</span>                          <span class="hljs-comment"># DHT22 data pin wired to GPIO 4</span>
+INTERVAL_S = <span class="hljs-number">10</span>                         <span class="hljs-comment"># seconds between readings</span></code></pre></div>
+<p><code>main.py</code> runs automatically every time the board starts:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># main.py: read a DHT22 temperature/humidity sensor on an ESP32 and publish it over MQTT.</span>
+<span class="hljs-comment"># MicroPython runs main.py automatically after every reset.</span>
+<span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">import</span> time
+
+<span class="hljs-keyword">import</span> dht
+<span class="hljs-keyword">import</span> machine
+<span class="hljs-keyword">import</span> network
+<span class="hljs-keyword">from</span> umqtt.simple <span class="hljs-keyword">import</span> MQTTClient
+
+<span class="hljs-keyword">import</span> config
+
+sensor = dht.DHT22(machine.Pin(config.SENSOR_PIN))
+led = machine.Pin(<span class="hljs-number">2</span>, machine.Pin.OUT)           <span class="hljs-comment"># many ESP32 dev boards have an LED on GPIO 2</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">connect_wifi</span>():
+    wlan = network.WLAN(network.STA_IF)          <span class="hljs-comment"># STA = &quot;station&quot;: join an existing network</span>
+    wlan.active(<span class="hljs-literal">True</span>)
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> wlan.isconnected():
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Connecting to Wi-Fi&quot;</span>, config.WIFI_SSID)
+        wlan.connect(config.WIFI_SSID, config.WIFI_PASSWORD)
+        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">40</span>):                      <span class="hljs-comment"># wait up to 20 seconds</span>
+            <span class="hljs-keyword">if</span> wlan.isconnected():
+                <span class="hljs-keyword">break</span>
+            time.sleep(<span class="hljs-number">0.5</span>)
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> wlan.isconnected():
+        <span class="hljs-keyword">raise</span> RuntimeError(<span class="hljs-string">&quot;Wi-Fi connection failed: check name and password&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Wi-Fi connected, IP address:&quot;</span>, wlan.ifconfig()[<span class="hljs-number">0</span>])
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">connect_mqtt</span>():
+    client = MQTTClient(config.CLIENT_ID, config.MQTT_BROKER, port=<span class="hljs-number">1883</span>, keepalive=<span class="hljs-number">60</span>)
+    client.connect()
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;MQTT connected to&quot;</span>, config.MQTT_BROKER)
+    <span class="hljs-keyword">return</span> client
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">read_sensor</span>():
+    sensor.measure()                              <span class="hljs-comment"># the DHT22 needs about 2 s between reads</span>
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;temp_c&quot;</span>: sensor.temperature(), <span class="hljs-string">&quot;humidity&quot;</span>: sensor.humidity(),
+            <span class="hljs-string">&quot;uptime_s&quot;</span>: time.ticks_ms() // <span class="hljs-number">1000</span>}
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    connect_wifi()
+    client = connect_mqtt()
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+        <span class="hljs-keyword">try</span>:
+            reading = read_sensor()
+            led.value(<span class="hljs-number">1</span>)
+            client.publish(config.TOPIC, json.dumps(reading))
+            led.value(<span class="hljs-number">0</span>)
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Sent&quot;</span>, reading)
+        <span class="hljs-keyword">except</span> OSError <span class="hljs-keyword">as</span> error:                  <span class="hljs-comment"># sensor glitch or lost connection</span>
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Error:&quot;</span>, error, <span class="hljs-string">&quot;- reconnecting&quot;</span>)
+            time.sleep(<span class="hljs-number">2</span>)
+            <span class="hljs-keyword">try</span>:
+                connect_wifi()
+                client = connect_mqtt()
+            <span class="hljs-keyword">except</span> (OSError, RuntimeError) <span class="hljs-keyword">as</span> again:
+                <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Still failing:&quot;</span>, again)
+        time.sleep(config.INTERVAL_S)
+
+
+main()</code></pre></div>
+<p><code>subscriber.py</code> runs on your laptop (<code>pip install paho-mqtt</code>):</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-string">&quot;&quot;&quot;Run on your laptop to watch the ESP32&#x27;s readings arrive.
+
+Setup: pip install paho-mqtt     Run: python subscriber.py [broker]
+&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">import</span> sys
+
+<span class="hljs-keyword">import</span> paho.mqtt.client <span class="hljs-keyword">as</span> mqtt
+
+BROKER = sys.argv[<span class="hljs-number">1</span>] <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(sys.argv) &gt; <span class="hljs-number">1</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;test.mosquitto.org&quot;</span>
+TOPIC = <span class="hljs-string">&quot;change-me-1234/esp32/room1&quot;</span>            <span class="hljs-comment"># must match TOPIC in config.py</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">on_connect</span>(<span class="hljs-params">client, userdata, flags, reason_code, properties</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Connected to&quot;</span>, BROKER, <span class="hljs-string">&quot;-&quot;</span>, reason_code)
+    client.subscribe(TOPIC)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">on_message</span>(<span class="hljs-params">client, userdata, msg</span>):
+    data = json.loads(msg.payload)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{data[<span class="hljs-string">&#x27;temp_c&#x27;</span>]:<span class="hljs-number">.1</span>f}</span> C   <span class="hljs-subst">{data[<span class="hljs-string">&#x27;humidity&#x27;</span>]:<span class="hljs-number">.0</span>f}</span> % humidity   (uptime <span class="hljs-subst">{data[<span class="hljs-string">&#x27;uptime_s&#x27;</span>]}</span> s)&quot;</span>)
+
+
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+client.on_connect = on_connect
+client.on_message = on_message
+client.connect(BROKER, <span class="hljs-number">1883</span>)
+client.loop_forever()                            <span class="hljs-comment"># Ctrl+C to stop</span></code></pre></div>
+<p><strong>Why MQTT, not HTTP?</strong> One small open connection and tiny messages suit weak networks and batteries, and publishers and subscribers don&#39;t need to know about each other. HTTP is fine when one device posts to one API. The <code>try/except</code> reconnect matters: Wi-Fi drops, and devices must recover on their own.</p>
+<p><strong>Try next:</strong> store readings in the PostgreSQL from <a href="../books/T9.html">Track 9</a>, or use <code>machine.deepsleep()</code> between readings to run on batteries.</p>
+<h2 id="7-build-along-a-state-machine-in-c-runs-on-your-pc">7. Build along: a state machine in C (runs on your PC)<a class="h-anchor" href="#7-build-along-a-state-machine-in-c-runs-on-your-pc" aria-label="Link to this section">#</a></h2>
+<p><strong>Goal:</strong> learn the most important firmware pattern with no hardware. A <strong>finite state machine</strong> is always in exactly one <strong>state</strong>, and <strong>events</strong> (a button press, a timer running out) move it to the next one. Traffic lights, washing machines, chargers and network protocols are all built this way.</p>
+<div class="code-block"><pre><code class="hljs">CARS_GREEN --(button pressed and 10 s passed)--&gt; CARS_YELLOW --(3 s)--&gt; CARS_RED_WALK
+     ^                                                                       |
+     +------------------(2 s)------ CARS_RED_CLEAR &lt;-------(8 s)------------+</code></pre></div>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-comment">/* traffic_light.c: a pedestrian crossing as a finite state machine.
+ * Runs on a PC: time is simulated one second per &quot;tick&quot;. On a microcontroller
+ * you would call the same update() function from loop() using millis().
+ *
+ * Build and run:  make &amp;&amp; ./traffic_light      (or: gcc -Wall -std=c99 traffic_light.c -o traffic_light)
+ */</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdbool.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+
+<span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">enum</span> {</span> CARS_GREEN, CARS_YELLOW, CARS_RED_WALK, CARS_RED_CLEAR } State;
+
+<span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">char</span> *STATE_NAMES[] = {<span class="hljs-string">&quot;CARS_GREEN&quot;</span>, <span class="hljs-string">&quot;CARS_YELLOW&quot;</span>, <span class="hljs-string">&quot;CARS_RED_WALK&quot;</span>, <span class="hljs-string">&quot;CARS_RED_CLEAR&quot;</span>};
+
+<span class="hljs-comment">/* How long each state lasts, in seconds. Green is a minimum: it waits for a button press. */</span>
+<span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">int</span> DURATION[] = {<span class="hljs-number">10</span>, <span class="hljs-number">3</span>, <span class="hljs-number">8</span>, <span class="hljs-number">2</span>};
+
+<span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> {</span>
+    State state;
+    <span class="hljs-type">int</span> seconds_in_state;
+    <span class="hljs-type">bool</span> walk_requested;    <span class="hljs-comment">/* set by the button, cleared when people get to walk */</span>
+} Crossing;
+
+<span class="hljs-comment">/* One tick of the state machine: decide whether to move to the next state. */</span>
+<span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">update</span><span class="hljs-params">(Crossing *c, <span class="hljs-type">bool</span> button_pressed)</span> {
+    <span class="hljs-keyword">if</span> (button_pressed) {
+        c-&gt;walk_requested = <span class="hljs-literal">true</span>;
+    }
+    c-&gt;seconds_in_state++;
+
+    State next = c-&gt;state;
+    <span class="hljs-keyword">switch</span> (c-&gt;state) {
+    <span class="hljs-keyword">case</span> CARS_GREEN:
+        <span class="hljs-keyword">if</span> (c-&gt;walk_requested &amp;&amp; c-&gt;seconds_in_state &gt;= DURATION[CARS_GREEN]) next = CARS_YELLOW;
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> CARS_YELLOW:
+        <span class="hljs-keyword">if</span> (c-&gt;seconds_in_state &gt;= DURATION[CARS_YELLOW]) next = CARS_RED_WALK;
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> CARS_RED_WALK:
+        <span class="hljs-keyword">if</span> (c-&gt;seconds_in_state &gt;= DURATION[CARS_RED_WALK]) next = CARS_RED_CLEAR;
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> CARS_RED_CLEAR:
+        <span class="hljs-keyword">if</span> (c-&gt;seconds_in_state &gt;= DURATION[CARS_RED_CLEAR]) next = CARS_GREEN;
+        <span class="hljs-keyword">break</span>;
+    }
+
+    <span class="hljs-keyword">if</span> (next != c-&gt;state) {
+        <span class="hljs-keyword">if</span> (next == CARS_RED_WALK) c-&gt;walk_requested = <span class="hljs-literal">false</span>;   <span class="hljs-comment">/* request served */</span>
+        c-&gt;state = next;
+        c-&gt;seconds_in_state = <span class="hljs-number">0</span>;
+    }
+}
+
+<span class="hljs-comment">/* What the lights show in each state: the &quot;outputs&quot; of the machine. */</span>
+<span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">show</span><span class="hljs-params">(<span class="hljs-type">int</span> t, <span class="hljs-type">const</span> Crossing *c)</span> {
+    <span class="hljs-type">const</span> <span class="hljs-type">char</span> *car = <span class="hljs-string">&quot;RED&quot;</span>, *walker = <span class="hljs-string">&quot;DON&#x27;T WALK&quot;</span>;
+    <span class="hljs-keyword">if</span> (c-&gt;state == CARS_GREEN) car = <span class="hljs-string">&quot;GREEN&quot;</span>;
+    <span class="hljs-keyword">if</span> (c-&gt;state == CARS_YELLOW) car = <span class="hljs-string">&quot;YELLOW&quot;</span>;
+    <span class="hljs-keyword">if</span> (c-&gt;state == CARS_RED_WALK) walker = <span class="hljs-string">&quot;WALK&quot;</span>;
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;t=%2ds  %-14s  cars: %-6s  people: %-10s%s\n&quot;</span>, t, STATE_NAMES[c-&gt;state],
+           car, walker, c-&gt;walk_requested ? <span class="hljs-string">&quot;  (button waiting)&quot;</span> : <span class="hljs-string">&quot;&quot;</span>);
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {
+    Crossing c = {CARS_GREEN, <span class="hljs-number">0</span>, <span class="hljs-literal">false</span>};
+    <span class="hljs-type">const</span> <span class="hljs-type">int</span> presses[] = {<span class="hljs-number">4</span>, <span class="hljs-number">30</span>};           <span class="hljs-comment">/* someone presses the button at t=4 s and t=30 s */</span>
+    <span class="hljs-type">const</span> <span class="hljs-type">int</span> n_presses = <span class="hljs-keyword">sizeof</span> presses / <span class="hljs-keyword">sizeof</span> presses[<span class="hljs-number">0</span>];
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> t = <span class="hljs-number">0</span>; t &lt;= <span class="hljs-number">45</span>; t++) {
+        <span class="hljs-type">bool</span> pressed = <span class="hljs-literal">false</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n_presses; i++) {
+            <span class="hljs-keyword">if</span> (presses[i] == t) pressed = <span class="hljs-literal">true</span>;
+        }
+        <span class="hljs-keyword">if</span> (pressed) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;        --- button pressed ---\n&quot;</span>);
+        update(&amp;c, pressed);
+        show(t, &amp;c);
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<p>Run with <code>make run</code>. After the press at 4 s the light stays green until green has lasted 10 s, then goes yellow, then WALK.</p>
+<p><strong>Why this shape matters:</strong> <code>update()</code> changes the state; <code>show()</code> only displays it. On a microcontroller, keep <code>update()</code> as it is, call it once a second from <code>loop()</code> using <code>millis()</code>, pass in the real button, and make <code>show()</code> drive three LEDs. Logic that doesn&#39;t touch hardware can be tested on a PC first, as professional firmware teams do.</p>
+<p><strong>Try next:</strong> add a flashing-yellow night mode, or a C test that checks GREEN and WALK never show together.</p>
+<hr>
+<h2 id="8-working-with-ai-tools-in-this-field">8. Working with AI tools in this field<a class="h-anchor" href="#8-working-with-ai-tools-in-this-field" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Give exact part numbers</strong> (&quot;ESP32-WROOM-32, MicroPython, DHT22 on GPIO 4&quot;), not &quot;my sensor board&quot;.</li>
+<li><strong>Treat every pin, register and function as a guess</strong> until the datasheet confirms it.</li>
+<li><strong>Check wiring yourself.</strong> A wrong connection can destroy a part, so don&#39;t trust a diagram you haven&#39;t checked.</li>
+<li><strong>Ask for testable structure:</strong> logic in functions that don&#39;t touch hardware (the section 7 pattern).</li>
+<li><strong>Paste real serial output</strong> from the Serial Monitor or REPL, not your guess of what happened.</li>
+<li><strong>Keep secrets out.</strong> Wi-Fi passwords belong in a git-ignored config file, not in prompts.</li>
+</ul>
+<h2 id="9-jobs-and-next-steps">9. Jobs and next steps<a class="h-anchor" href="#9-jobs-and-next-steps" aria-label="Link to this section">#</a></h2>
+<p><strong>Role names freshers apply for in India:</strong></p>
+<ul>
+<li>Embedded Software Engineer / Trainee</li>
+<li>Firmware Engineer (junior)</li>
+<li>IoT Developer / IoT Engineer</li>
+<li>Embedded Systems Intern</li>
+<li>Automotive Embedded Engineer (often AUTOSAR-based)</li>
+<li>Validation / Test Engineer (a common way in)</li>
+<li>Edge AI Engineer (a good fit for an AI/ML graduate who knows C)</li>
+</ul>
+<p>Bangalore has many automotive and semiconductor engineering centres. Interviews test C deeply: pointers, bit manipulation, <code>volatile</code>, interrupts, and &quot;how would you debounce a button?&quot;.</p>
+<p><strong>Portfolio ideas:</strong></p>
+<ol>
+<li><strong>Room monitor with a dashboard:</strong> the ESP32 project feeding a database and a chart, with a wiring diagram.</li>
+<li><strong>TinyML gesture or keyword detector</strong> on an ESP32: your own data, trained, quantised and deployed, with accuracy, size and latency reported.</li>
+<li><strong>A bare-metal STM32 project in plain C:</strong> your own GPIO and UART drivers written from the datasheet, without the vendor&#39;s library.</li>
+<li><strong>A battery-powered sensor</strong> using deep sleep, with a measured battery life estimate.</li>
+</ol>
+<p>Record a short video of each one working.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Embedded system</strong>: a computer built into a product to do one job</li>
+<li><strong>Microcontroller (MCU)</strong>: CPU, memory and I/O pins on one chip</li>
+<li><strong>GPIO</strong>: general-purpose input/output pins you read or drive from code</li>
+<li><strong>Pull-up resistor</strong>: holds a pin HIGH until a button pulls it LOW</li>
+<li><strong>Debouncing</strong>: ignoring the flicker of a mechanical switch</li>
+<li><strong>RTOS</strong>: a small real-time operating system for running several tasks with timing guarantees</li>
+<li><strong>MQTT</strong>: a light publish/subscribe messaging protocol for IoT</li>
+<li><strong>TinyML</strong>: running small machine learning models on microcontrollers</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why is <code>delay()</code> a problem in a sketch that also needs to read a button?</li>
+<li>In MQTT, what are a broker, a topic, a publisher and a subscriber?</li>
+<li>Why does <code>traffic_light.c</code> keep <code>update()</code> separate from <code>show()</code>, and how does that help on real hardware?</li>
+<li>Name two ways AI is used in embedded systems today and two things a human engineer must still check.</li>
+</ol>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="T10" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-T" href="../books/T9.html" rel="prev" data-book="T9"><small>← Previous on the Build-along tracks wing</small><strong>T9: DevOps and cloud</strong></a><a class="pn pn-next part-T" href="../books/T11.html" rel="next" data-book="T11"><small>Next → on the Build-along tracks wing</small><strong>T11: Operating systems and kernel engineering</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

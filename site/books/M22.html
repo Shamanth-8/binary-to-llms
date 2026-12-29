@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M22: Coding agents and vibe coding · Binary to LLMs</title>
+<meta name="description" content="Coding agents and vibe coding. How AI coding went from autocomplete to agents that change whole codebases; What &quot;vibe coding&quot; means and where the term came from; The main coding agents and how they differ; What the 2026 numbers say about how fast this is spreading; What this means for a fresher,…">
+<meta property="og:title" content="M22: Coding agents and vibe coding · Binary to LLMs">
+<meta property="og:description" content="Coding agents and vibe coding. How AI coding went from autocomplete to agents that change whole codebases; What &quot;vibe coding&quot; means and where the term came from; The main coding agents and how they differ; What the 2026 numbers say about how fast this is spreading; What this means for a fresher,…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M22" data-next="books/M23.html" data-prev="books/M21.html" data-up="floors/2022.html" data-down="floors/2020.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-three-waves-of-ai-coding">1. Three waves of AI coding</a></li><li class="toc-2"><a href="#2-wave-1-codex-and-github-copilot">2. Wave 1: Codex and GitHub Copilot</a></li><li class="toc-2"><a href="#3-wave-2-chat-inside-the-ide">3. Wave 2: chat inside the IDE</a></li><li class="toc-2"><a href="#4-vibe-coding-february-2025">4. &quot;Vibe coding&quot; (February 2025)</a></li><li class="toc-2"><a href="#5-wave-3-coding-agents">5. Wave 3: coding agents</a></li><li class="toc-2"><a href="#6-what-the-2026-numbers-say">6. What the 2026 numbers say</a></li><li class="toc-2"><a href="#7-what-this-means-for-a-fresher">7. What this means for a fresher</a></li><li class="toc-2"><a href="#8-how-to-vibe-code-responsibly">8. How to vibe code responsibly</a></li><li class="toc-2"><a href="#9-a-sample-workflow">9. A sample workflow</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M22">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/2021.html">Floor 2021</a></li><li><span aria-current="page">M22: Coding agents and vibe coding</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · The current AI era</p>
+  <h1><span class="book-head-id">M22</span> Coding agents and vibe coding</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 2021 to today · <strong>Time to read:</strong> about 30 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M22" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/22-coding-agents-and-vibe-coding.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>How AI coding went from autocomplete to agents that change whole codebases</li><li>What &quot;vibe coding&quot; means and where the term came from</li><li>The main coding agents and how they differ</li><li>What the 2026 numbers say about how fast this is spreading</li><li>What this means for a fresher, and how to vibe code responsibly</li><li>A sample day-to-day workflow you can copy</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/2021.html"><span class="chip-id">2021</span><span class="chip-title">Floor 2021</span></a><a class="chip chip-floor" href="../floors/2025.html"><span class="chip-id">2025</span><span class="chip-title">Floor 2025</span></a><a class="chip chip-floor" href="../floors/2026.html"><span class="chip-id">2026</span><span class="chip-title">Floor 2026</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-three-waves-of-ai-coding">1. Three waves of AI coding<a class="h-anchor" href="#1-three-waves-of-ai-coding" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Wave</th>
+<th>When</th>
+<th>What it does</th>
+<th>Examples</th>
+</tr></thead>
+<tbody><tr><td><strong>1. Autocomplete</strong></td>
+<td>2021 onward</td>
+<td>Suggests the next line or function as you type</td>
+<td>GitHub Copilot</td>
+</tr>
+<tr><td><strong>2. Chat in the editor</strong></td>
+<td>2023 onward</td>
+<td>You ask questions about your code and get edits in a side panel</td>
+<td>Cursor, Copilot Chat</td>
+</tr>
+<tr><td><strong>3. Agents</strong></td>
+<td>2025 onward</td>
+<td>You describe a task; the agent reads files, runs commands and tests, edits many files, and reports back</td>
+<td>Claude Code, OpenAI Codex, Cursor agents, Google Antigravity</td>
+</tr>
+</tbody></table></div>
+<p>Each wave hands more of the work to the model and asks you to do more <strong>reviewing</strong> and less <strong>typing</strong>.</p>
+<h2 id="2-wave-1-codex-and-github-copilot">2. Wave 1: Codex and GitHub Copilot<a class="h-anchor" href="#2-wave-1-codex-and-github-copilot" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>In <strong>2021</strong>, OpenAI trained <strong>Codex</strong>, a GPT model fine-tuned on public code. It could turn a comment like <code># return the median of a list</code> into working Python surprisingly often. Its paper also introduced <strong>HumanEval</strong>, a benchmark of small programming problems checked by unit tests.</li>
+<li><strong>GitHub Copilot</strong>, built with OpenAI and powered by Codex, launched as a <strong>technical preview in 2021</strong> and became <strong>generally available in June 2022</strong>. It lived inside the editor (VS Code and others) and suggested code in grey &quot;ghost text&quot; you could accept with Tab.</li>
+</ul>
+<p>For the first time, millions of developers had an AI pair programmer. It was great at boilerplate and patterns, and it could also confidently suggest code that looked right but was wrong.</p>
+<h2 id="3-wave-2-chat-inside-the-ide">3. Wave 2: chat inside the IDE<a class="h-anchor" href="#3-wave-2-chat-inside-the-ide" aria-label="Link to this section">#</a></h2>
+<p>After ChatGPT (Lesson 17), people started pasting code into chat windows. Editors soon built chat in directly.</p>
+<p><strong>Cursor</strong>, a code editor built on top of VS Code, became the best-known example. You can select code and ask &quot;why does this crash?&quot;, ask for a refactor across files, or let it propose a change that you accept or reject piece by piece. Copilot and other editors added similar chat features.</p>
+<p>The big change: the model could see <strong>more of your project</strong> (several files, error messages, docs), not just the line you were typing.</p>
+<h2 id="4-vibe-coding-february-2025">4. &quot;Vibe coding&quot; (February 2025)<a class="h-anchor" href="#4-vibe-coding-february-2025" aria-label="Link to this section">#</a></h2>
+<p>In <strong>February 2025</strong>, AI researcher <strong>Andrej Karpathy</strong> (a founding member of OpenAI and former head of AI for Tesla&#39;s Autopilot) posted about a new way he was programming: describe what you want, accept the AI&#39;s changes without reading them closely, paste error messages back in, and keep going until it works. He called it <strong>&quot;vibe coding&quot;</strong>, where you &quot;forget that the code even exists.&quot;</p>
+<p>The term spread fast because it named something many people were already doing. It is now used in two ways:</p>
+<ul>
+<li><strong>Loosely:</strong> any coding where AI writes most of the code.</li>
+<li><strong>Strictly:</strong> building without really reading or understanding the code.</li>
+</ul>
+<p>The strict version is fine for a weekend toy or a quick prototype. It is risky for anything with real users, real money, or real data, because nobody understands what was built.</p>
+<h2 id="5-wave-3-coding-agents">5. Wave 3: coding agents<a class="h-anchor" href="#5-wave-3-coding-agents" aria-label="Link to this section">#</a></h2>
+<p>A <strong>coding agent</strong> is the agent loop from Lesson 20 pointed at a codebase. Its tools are things like &quot;read file&quot;, &quot;edit file&quot;, &quot;search the repo&quot;, &quot;run this shell command&quot; and &quot;run the tests&quot;.</p>
+<div class="code-block"><pre><code class="hljs">You:   &quot;Add a /health endpoint to the FastAPI app and a test for it.&quot;
+Agent: reads main.py and tests/ -&gt; edits main.py -&gt; writes tests/test_health.py
+       -&gt; runs pytest -&gt; sees a failure -&gt; fixes the import -&gt; runs pytest again -&gt; passes
+       -&gt; shows you the diff and a summary</code></pre></div>
+<p>Where they run:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Type</th>
+<th>What it means</th>
+<th>Examples</th>
+</tr></thead>
+<tbody><tr><td><strong>Terminal / CLI agent</strong></td>
+<td>Runs in your terminal, in your project folder</td>
+<td>Claude Code (Anthropic), OpenAI Codex CLI</td>
+</tr>
+<tr><td><strong>IDE agent</strong></td>
+<td>Lives inside the editor</td>
+<td>Cursor&#39;s agent mode, Copilot&#39;s agent features, Google Antigravity</td>
+</tr>
+<tr><td><strong>Cloud agent</strong></td>
+<td>Runs on a remote machine, often opening a pull request when done</td>
+<td>Cloud modes of Codex, Claude Code, Copilot and others</td>
+</tr>
+</tbody></table></div>
+<p>OpenAI reused the <strong>Codex</strong> name in 2025 for its coding agent, so &quot;Codex&quot; can mean the 2021 model or today&#39;s agent depending on context.</p>
+<h2 id="6-what-the-2026-numbers-say">6. What the 2026 numbers say<a class="h-anchor" href="#6-what-the-2026-numbers-say" aria-label="Link to this section">#</a></h2>
+<p>Each figure below was checked against its original source on 28 December 2026. Company-reported figures are claims by the company, not independent measurements.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Fact</th>
+<th>Source as given in the report</th>
+</tr></thead>
+<tbody><tr><td><strong>39%</strong> of respondents used Claude Code at work by mid-2026, up from <strong>18%</strong> in January</td>
+<td>JetBrains Developer Ecosystem Survey 2026 (May to July, more than 15,000 professional developers)</td>
+</tr>
+<tr><td>OpenAI Codex had <strong>over 5 million weekly users</strong> by June 2026</td>
+<td>OpenAI, 2 June 2026 (company-reported)</td>
+</tr>
+<tr><td><strong>SpaceX completed its acquisition of Cursor</strong>, for about $60 billion, on 14 August 2026</td>
+<td>Regulatory filing, reported by Bloomberg</td>
+</tr>
+<tr><td>Agents opened <strong>over 40% of pull requests</strong> on GitHub by September 2026, up from <strong>17%</strong> in March</td>
+<td>GitHub Octoverse 2026 (company-reported; GitHub put September&#39;s agent-started pull requests at about 110 million)</td>
+</tr>
+<tr><td>Enterprise spending on coding tools was about <strong>$34 billion a year</strong> (annualised) in September 2026, up from <strong>$4.4 billion</strong> a year earlier</td>
+<td>Menlo Ventures, State of Enterprise AI 2026 (annualised run rate as of September 2026; the report says up 7.7 times, which puts the year before at about $4.4 billion)</td>
+</tr>
+</tbody></table></div>
+<p>The direction is clear even if you discount every number: in about a year, coding agents went from an experiment to a normal part of how software is built.</p>
+<h2 id="7-what-this-means-for-a-fresher">7. What this means for a fresher<a class="h-anchor" href="#7-what-this-means-for-a-fresher" aria-label="Link to this section">#</a></h2>
+<p>If agents write a large share of first drafts, the skills that matter shift:</p>
+<ul>
+<li><strong>Reading and reviewing code.</strong> You will read far more code than you type. Can you spot a wrong edge case, a slow loop, or a security hole in someone else&#39;s (or an agent&#39;s) diff?</li>
+<li><strong>Testing.</strong> Tests are how you know the agent&#39;s work is correct. Writing good tests (Lesson 13) is now a core skill, not a chore.</li>
+<li><strong>System design.</strong> Agents are good at &quot;write this function&quot;. Deciding how the pieces fit, where data lives, and what can fail is still mostly your job.</li>
+<li><strong>Owning the outcome.</strong> &quot;The AI wrote it&quot; is not an excuse in a code review or an incident. Whoever merges it owns it.</li>
+<li><strong>Fundamentals.</strong> Data structures, SQL, how the web and operating systems work (Lessons 1 to 13 of this manual). You need these to judge what the agent did.</li>
+<li><strong>Clear writing.</strong> A precise task description gets better results from agents and from human teammates.</li>
+</ul>
+<p>In interviews, expect questions like &quot;walk me through this code&quot; or &quot;what&#39;s wrong with this function?&quot; as well as &quot;write this function&quot;.</p>
+<h2 id="8-how-to-vibe-code-responsibly">8. How to vibe code responsibly<a class="h-anchor" href="#8-how-to-vibe-code-responsibly" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Habit</th>
+<th>Why</th>
+</tr></thead>
+<tbody><tr><td><strong>Use Git, commit often</strong></td>
+<td>If the agent breaks things, <code>git diff</code> shows what changed and <code>git restore</code> or <code>git reset</code> takes you back</td>
+</tr>
+<tr><td><strong>Work on a branch</strong></td>
+<td>Keep <code>main</code> clean; merge only what you&#39;ve reviewed</td>
+</tr>
+<tr><td><strong>Small steps</strong></td>
+<td>One feature or fix per request. Big vague requests produce big messy diffs</td>
+</tr>
+<tr><td><strong>Read every diff before you accept it</strong></td>
+<td>This is the line between vibe coding and engineering</td>
+</tr>
+<tr><td><strong>Have tests, and run them</strong></td>
+<td>Ask the agent to write tests first, then make them pass</td>
+</tr>
+<tr><td><strong>Keep secrets out</strong></td>
+<td>Never paste API keys or passwords into prompts. Keep them in a <code>.env</code> file listed in <code>.gitignore</code></td>
+</tr>
+<tr><td><strong>Check new dependencies</strong></td>
+<td>Agents sometimes suggest packages that don&#39;t exist or look-alike names (Lesson 13). Verify before installing</td>
+</tr>
+<tr><td><strong>Be careful with commands</strong></td>
+<td>Read what an agent wants to run, especially anything that deletes files, touches databases, or pushes code</td>
+</tr>
+<tr><td><strong>Know when to type it yourself</strong></td>
+<td>If you&#39;ve asked three times and it still fails, read the code and fix it by hand</td>
+</tr>
+</tbody></table></div>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-comment"># .gitignore</span>
+.<span class="hljs-built_in">env</span>
+__pycache__/
+*.pyc</code></pre></div>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># Load secrets from the environment, never hard-code them</span>
+<span class="hljs-keyword">import</span> os
+api_key = os.environ[<span class="hljs-string">&quot;MY_API_KEY&quot;</span>]</code></pre></div>
+<h2 id="9-a-sample-workflow">9. A sample workflow<a class="h-anchor" href="#9-a-sample-workflow" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">git checkout -b add-csv-export        <span class="hljs-comment"># 1. new branch</span>
+<span class="hljs-comment"># 2. Ask the agent: &quot;Add a function export_to_csv(rows, path) in utils.py.</span>
+<span class="hljs-comment">#    Write pytest tests first, including an empty list and non-ASCII names.</span>
+<span class="hljs-comment">#    Don&#x27;t change other files.&quot;</span>
+pytest                                <span class="hljs-comment"># 3. run the tests yourself</span>
+git diff                              <span class="hljs-comment"># 4. read every changed line</span>
+<span class="hljs-comment"># 5. Ask follow-ups: &quot;Why did you use csv.writer instead of pandas here?&quot;</span>
+git add -p                            <span class="hljs-comment"># 6. stage only the parts you understand and want</span>
+git commit -m <span class="hljs-string">&quot;Add CSV export with tests&quot;</span>
+git push origin add-csv-export        <span class="hljs-comment"># 7. open a pull request; CI runs the tests again</span></code></pre></div>
+<p>For a portfolio project, say honestly in your README which parts were AI-assisted and what you checked. Interviewers increasingly care that you can explain and defend the code, not who typed it.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>AI autocomplete</strong>: inline code suggestions as you type (Copilot, 2021)</li>
+<li><strong>IDE chat</strong>: asking an AI about your code inside the editor (Cursor and others)</li>
+<li><strong>Coding agent</strong>: an AI that reads, edits, runs and tests code in a loop</li>
+<li><strong>Vibe coding</strong>: building by prompting and accepting AI changes, with little reading of the code (Karpathy, Feb 2025)</li>
+<li><strong>Diff</strong>: the exact lines added and removed by a change</li>
+<li><strong>HumanEval</strong>: an early benchmark of coding problems checked by tests</li>
+<li><strong>Secrets hygiene</strong>: keeping keys and passwords out of code, prompts and Git history</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>What is the difference between Copilot-style autocomplete and a coding agent?</li>
+<li>What did Karpathy mean by &quot;vibe coding&quot;, and when is the strict version a bad idea?</li>
+<li>Name three skills that matter more for a fresher now that agents write many first drafts.</li>
+<li>List four habits that keep AI-assisted coding safe.</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M21.html">Lesson 21</a> · <strong>Next:</strong> <a href="../books/M23.html">Lesson 23: Open vs closed models, and running models on your own machine</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M22" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M21.html" rel="prev" data-book="M21"><small>← Previous on the Start-here path</small><strong>M21: Beyond text: multimodal models</strong></a><a class="pn pn-next part-M" href="../books/M23.html" rel="next" data-book="M23"><small>Next → on the Start-here path</small><strong>M23: Open vs closed models, and running models on your own machine</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

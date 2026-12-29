@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C9: Distributed systems · Binary to LLMs</title>
+<meta name="description" content="Distributed systems. Why we distribute at all, and the eight fallacies that trip everyone up; Latency numbers every engineer should feel in their bones; Time without a shared clock: Lamport clocks and vector clocks; Replication, consistency models, CAP and PACELC; Consensus: the idea behind Paxos,…">
+<meta property="og:title" content="C9: Distributed systems · Binary to LLMs">
+<meta property="og:description" content="Distributed systems. Why we distribute at all, and the eight fallacies that trip everyone up; Latency numbers every engineer should feel in their bones; Time without a shared clock: Lamport clocks and vector clocks; Replication, consistency models, CAP and PACELC; Consensus: the idea behind Paxos,…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-C" data-book="C9" data-next="books/C10.html" data-prev="books/C8.html" data-up="floors/1979.html" data-down="floors/1977.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-why-distribute-and-what-it-costs">1. Why distribute, and what it costs</a></li><li class="toc-2"><a href="#2-the-eight-fallacies">2. The eight fallacies</a></li><li class="toc-2"><a href="#3-latency-numbers-to-feel">3. Latency numbers to feel</a></li><li class="toc-2"><a href="#4-time-and-clocks">4. Time and clocks</a></li><li class="toc-3"><a href="#41-why-wall-clocks-fail">4.1 Why wall clocks fail</a></li><li class="toc-3"><a href="#42-happens-before-and-lamport-clocks">4.2 Happens-before and Lamport clocks</a></li><li class="toc-3"><a href="#43-vector-clocks">4.3 Vector clocks</a></li><li class="toc-2"><a href="#5-replication-and-consistency-models">5. Replication and consistency models</a></li><li class="toc-2"><a href="#6-cap-and-pacelc">6. CAP and PACELC</a></li><li class="toc-2"><a href="#7-consensus">7. Consensus</a></li><li class="toc-3"><a href="#71-paxos-the-idea">7.1 Paxos, the idea</a></li><li class="toc-3"><a href="#72-raft-step-by-step">7.2 Raft, step by step</a></li><li class="toc-3"><a href="#73-leader-election-in-practice">7.3 Leader election in practice</a></li><li class="toc-2"><a href="#8-partitioning-and-consistent-hashing">8. Partitioning and consistent hashing</a></li><li class="toc-2"><a href="#9-message-queues-and-the-kafka-idea">9. Message queues and the Kafka idea</a></li><li class="toc-2"><a href="#10-idempotency-and-retries">10. Idempotency and retries</a></li><li class="toc-2"><a href="#11-mapreduce-and-spark">11. MapReduce and Spark</a></li><li class="toc-2"><a href="#12-microservices-at-scale">12. Microservices at scale</a></li><li class="toc-2"><a href="#13-how-this-field-got-here">13. How this field got here</a></li><li class="toc-2"><a href="#14-how-ai-is-changing-it">14. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-C" data-book-page="C9">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1978.html">Floor 1978</a></li><li><span aria-current="page">C9: Distributed systems</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-C">C</span> CS core · CS core (the university syllabus, explained)</p>
+  <h1><span class="book-head-id">C9</span> Distributed systems</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who has deployed an app and wants to understand what really happens when it runs on many machines that can fail independently · <strong>Before this:</strong> <a href="../books/M13.html">Lesson 13</a> · <strong>Time to read:</strong> about 45 minutes, plus 2 to 3 hours for the build-alongs</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="C9" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/cs-core/C09-distributed-systems.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Why we distribute at all, and the eight fallacies that trip everyone up</li><li>Latency numbers every engineer should feel in their bones</li><li>Time without a shared clock: Lamport clocks and vector clocks</li><li>Replication, consistency models, CAP and PACELC</li><li>Consensus: the idea behind Paxos, and Raft step by step; leader election</li><li>Partitioning with consistent hashing, message queues and the Kafka idea</li><li>Idempotency and retries, MapReduce and Spark, microservices at scale</li><li>Build along: a consistent-hashing ring, a Lamport and vector clock simulation, a Raft leader-election simulation, plus retries and MapReduce demos</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M13.html" data-book="M13" title="How modern software is built and run"><span class="chip-id">M13</span><span class="chip-title">How modern software is built and run</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1978.html"><span class="chip-id">1978</span><span class="chip-title">Floor 1978</span></a><a class="chip chip-floor" href="../floors/2004.html"><span class="chip-id">2004</span><span class="chip-title">Floor 2004</span></a><a class="chip chip-floor" href="../floors/2014.html"><span class="chip-id">2014</span><span class="chip-title">Floor 2014</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C09-distributed"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/cs-core/C09-distributed</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-why-distribute-and-what-it-costs">1. Why distribute, and what it costs<a class="h-anchor" href="#1-why-distribute-and-what-it-costs" aria-label="Link to this section">#</a></h2>
+<p>A <strong>distributed system</strong> is a set of computers that talk over a network and try to look like one system to the user. Leslie Lamport&#39;s joke definition: &quot;one in which the failure of a computer you didn&#39;t even know existed can render your own computer unusable.&quot;</p>
+<p>We distribute for four reasons:</p>
+<ol>
+<li><strong>Scale:</strong> one machine cannot store all of YouTube or serve every UPI payment.</li>
+<li><strong>Fault tolerance:</strong> if one machine dies, others carry on.</li>
+<li><strong>Latency:</strong> put servers near users, in Mumbai as well as Virginia.</li>
+<li><strong>Organisation:</strong> separate teams own separate services (Lesson 13).</li>
+</ol>
+<p>The price is <strong>partial failure</strong>. On one machine, a crash stops everything, which is simple. Across machines, one node can be dead, slow, or cut off while the others run, and <strong>you cannot tell these apart</strong>: a request with no reply might never have arrived, might have been processed with the reply lost, or might still be running. Almost every idea in this lesson is a way to live with that uncertainty.</p>
+<h2 id="2-the-eight-fallacies">2. The eight fallacies<a class="h-anchor" href="#2-the-eight-fallacies" aria-label="Link to this section">#</a></h2>
+<p>Engineers at Sun Microsystems (Peter Deutsch listed seven around 1994; James Gosling added the eighth) wrote down false assumptions people make about networks:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Fallacy</th>
+<th>Reality</th>
+</tr></thead>
+<tbody><tr><td>1. The network is reliable</td>
+<td>Packets drop, cables get cut, switches reboot</td>
+</tr>
+<tr><td>2. Latency is zero</td>
+<td>Every call costs time; many small calls add up</td>
+</tr>
+<tr><td>3. Bandwidth is infinite</td>
+<td>Big payloads queue and slow everything</td>
+</tr>
+<tr><td>4. The network is secure</td>
+<td>Assume eavesdroppers; encrypt (TLS) and authenticate</td>
+</tr>
+<tr><td>5. Topology doesn&#39;t change</td>
+<td>Servers come and go, IPs change, containers move</td>
+</tr>
+<tr><td>6. There is one administrator</td>
+<td>Different teams, clouds and companies run different parts</td>
+</tr>
+<tr><td>7. Transport cost is zero</td>
+<td>Serialisation costs CPU; cloud data transfer costs money</td>
+</tr>
+<tr><td>8. The network is homogeneous</td>
+<td>Different hardware, OS versions and protocols coexist</td>
+</tr>
+</tbody></table></div>
+<p>Code that assumes any of these works on a laptop and fails in production.</p>
+<h2 id="3-latency-numbers-to-feel">3. Latency numbers to feel<a class="h-anchor" href="#3-latency-numbers-to-feel" aria-label="Link to this section">#</a></h2>
+<p>Rough orders of magnitude, popularised by Jeff Dean and Peter Norvig:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Operation</th>
+<th>Rough time</th>
+<th>Scaled so 1 ns = 1 second</th>
+</tr></thead>
+<tbody><tr><td>L1 cache read</td>
+<td>1 ns</td>
+<td>1 second</td>
+</tr>
+<tr><td>Main memory read</td>
+<td>100 ns</td>
+<td>about 2 minutes</td>
+</tr>
+<tr><td>Random read, NVMe SSD</td>
+<td>20 to 100 µs</td>
+<td>6 hours to a day</td>
+</tr>
+<tr><td>Round trip inside one data centre</td>
+<td>about 0.5 ms</td>
+<td>about 6 days</td>
+</tr>
+<tr><td>Random read, hard disk</td>
+<td>about 10 ms</td>
+<td>about 4 months</td>
+</tr>
+<tr><td>Round trip Bangalore to California</td>
+<td>well over 150 ms</td>
+<td>over 5 years</td>
+</tr>
+</tbody></table></div>
+<p>The last row is physics: light in optical fibre covers about 200 km per millisecond, Bangalore to California is roughly 14,000 km, so even a perfect straight cable needs about 140 ms there and back. Lessons: avoid chatty protocols (batch requests), cache close to the user, and never put a cross-continent call inside a loop.</p>
+<h2 id="4-time-and-clocks">4. Time and clocks<a class="h-anchor" href="#4-time-and-clocks" aria-label="Link to this section">#</a></h2>
+<h3 id="41-why-wall-clocks-fail">4.1 Why wall clocks fail<a class="h-anchor" href="#41-why-wall-clocks-fail" aria-label="Link to this section">#</a></h3>
+<p>Each machine&#39;s quartz clock drifts. <strong>NTP</strong> (Network Time Protocol) corrects it, typically to within milliseconds, but clocks can still jump backwards after a correction. So &quot;event A has an earlier timestamp than B&quot; does not prove A happened first. Timestamps from different machines are hints, not truth. (Google&#39;s Spanner solves this with GPS receivers and atomic clocks that bound the uncertainty, then waits out that uncertainty before committing.)</p>
+<h3 id="42-happens-before-and-lamport-clocks">4.2 Happens-before and Lamport clocks<a class="h-anchor" href="#42-happens-before-and-lamport-clocks" aria-label="Link to this section">#</a></h3>
+<p>In 1978 Leslie Lamport defined <strong>happens-before</strong> (written A → B): A → B if A and B are on the same process and A came first, or A is sending a message and B is receiving it, or there is a chain of these. If neither A → B nor B → A, the events are <strong>concurrent</strong>: neither could have influenced the other.</p>
+<p>A <strong>Lamport clock</strong> is one counter per process:</p>
+<ol>
+<li>Before each local event or send, add 1.</li>
+<li>Attach the counter to every message.</li>
+<li>On receive, set counter = max(own, received) + 1.</li>
+</ol>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from clocks.py (simplified: the event log is left out)</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">LamportProcess</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, name</span>):
+        <span class="hljs-variable language_">self</span>.name, <span class="hljs-variable language_">self</span>.clock, <span class="hljs-variable language_">self</span>.log = name, <span class="hljs-number">0</span>, []
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">send</span>(<span class="hljs-params">self, what</span>):
+        <span class="hljs-variable language_">self</span>.clock += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> (<span class="hljs-variable language_">self</span>.clock, what)                   <span class="hljs-comment"># the timestamp travels with the message</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">receive</span>(<span class="hljs-params">self, msg</span>):
+        ts, what = msg
+        <span class="hljs-variable language_">self</span>.clock = <span class="hljs-built_in">max</span>(<span class="hljs-variable language_">self</span>.clock, ts) + <span class="hljs-number">1</span>        <span class="hljs-comment"># jump ahead of the sender</span></code></pre></div>
+<p>Guarantee: if A → B then L(A) &lt; L(B). Sorting by (counter, process name) gives a <strong>total order</strong> every node agrees on, useful for things like fair lock queues. But the reverse does not hold: L(A) &lt; L(B) does not mean A caused B.</p>
+<h3 id="43-vector-clocks">4.3 Vector clocks<a class="h-anchor" href="#43-vector-clocks" aria-label="Link to this section">#</a></h3>
+<p>A <strong>vector clock</strong> keeps one counter <em>per process</em>. Tick your own entry on each event; on receive, take the element-wise max and then tick. Now: A → B exactly when A&#39;s vector is ≤ B&#39;s in every entry and not equal. If neither is ≤ the other, they are concurrent.</p>
+<div class="code-block"><pre><code class="hljs">P: a = [1,0,0], sends [2,0,0]       Q: b = [0,1,0], receives -&gt; c = [2,2,0]
+compare(a, c) = before      compare(a, b) = concurrent</code></pre></div>
+<p>Dynamo-style databases used vector clocks to detect conflicting writes made concurrently on different replicas, then kept both versions for the application to merge.</p>
+<h2 id="5-replication-and-consistency-models">5. Replication and consistency models<a class="h-anchor" href="#5-replication-and-consistency-models" aria-label="Link to this section">#</a></h2>
+<p>Replication (CS Core 8, section 12) keeps copies of data on several nodes. The hard question is what readers may see while copies disagree. A <strong>consistency model</strong> is the contract:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Model</th>
+<th>Promise</th>
+<th>Everyday picture</th>
+</tr></thead>
+<tbody><tr><td><strong>Linearizability</strong> (strong)</td>
+<td>Every operation appears to happen at one instant between its start and end; everyone sees one up-to-date copy</td>
+<td>A single bank ledger</td>
+</tr>
+<tr><td><strong>Sequential</strong></td>
+<td>All nodes see operations in the same order, consistent with each process&#39;s own order</td>
+<td></td>
+</tr>
+<tr><td><strong>Causal</strong></td>
+<td>Effects never appear before their causes; concurrent ops may be seen in different orders</td>
+<td>A reply never shows before the comment it answers</td>
+</tr>
+<tr><td><strong>Read-your-writes</strong></td>
+<td>You always see your own updates</td>
+<td>You change your profile photo and see it at once</td>
+</tr>
+<tr><td><strong>Monotonic reads</strong></td>
+<td>You never see older data after newer data</td>
+<td>The like count never goes backwards on refresh</td>
+</tr>
+<tr><td><strong>Eventual</strong></td>
+<td>If writes stop, replicas converge eventually</td>
+<td>DNS changes spreading</td>
+</tr>
+</tbody></table></div>
+<p>Stronger models need more coordination, so they cost latency and availability. Many systems mix: strong for payments, eventual for view counts.</p>
+<h2 id="6-cap-and-pacelc">6. CAP and PACELC<a class="h-anchor" href="#6-cap-and-pacelc" aria-label="Link to this section">#</a></h2>
+<p><strong>CAP</strong> (Eric Brewer&#39;s conjecture in 2000, proved by Seth Gilbert and Nancy Lynch in 2002) says: when a <strong>network partition</strong> splits the nodes, a system must choose between</p>
+<ul>
+<li><strong>Consistency</strong> (linearizability): refuse or delay requests that cannot see the latest data, or</li>
+<li><strong>Availability:</strong> every working node answers, possibly with stale data.</li>
+</ul>
+<p>The common slogan &quot;pick two of three&quot; is misleading: partitions are not optional, so the real choice is C or A <strong>during a partition</strong>. A bank ledger picks C; a shopping cart or social feed often picks A.</p>
+<p><strong>PACELC</strong> (Daniel Abadi) completes the picture: if there is a Partition, choose Availability or Consistency; <strong>E</strong>lse, in normal operation, choose <strong>L</strong>atency or <strong>C</strong>onsistency, because waiting for replicas to agree costs time even when nothing is broken. Spanner is PC/EC; Cassandra with its default settings leans PA/EL.</p>
+<h2 id="7-consensus">7. Consensus<a class="h-anchor" href="#7-consensus" aria-label="Link to this section">#</a></h2>
+<p><strong>Consensus</strong> means getting several nodes to agree on one value (or a sequence of values, a log) even when some crash and messages are delayed. It underlies leader election, configuration stores, distributed locks and replicated databases.</p>
+<p>A key result: <strong>FLP impossibility</strong> (Fischer, Lynch and Paterson, 1985) proves that in a fully asynchronous network, where messages can be delayed without limit, no deterministic algorithm can guarantee consensus will finish if even one node may crash. Practical algorithms escape by using timeouts: they are always <strong>safe</strong> (never disagree) and finish whenever the network behaves well enough for a while.</p>
+<p><strong>Majorities</strong> are the core trick. With 2f + 1 nodes, any two majorities share at least one node, so two conflicting decisions can never both win. That is why clusters have 3 nodes (survive 1 failure) or 5 (survive 2).</p>
+<h3 id="71-paxos-the-idea">7.1 Paxos, the idea<a class="h-anchor" href="#71-paxos-the-idea" aria-label="Link to this section">#</a></h3>
+<p>Leslie Lamport&#39;s <strong>Paxos</strong> (written in 1989, published in 1998) works in two phases. A proposer picks a unique, increasing proposal number n. <strong>Phase 1:</strong> it asks a majority to promise to ignore proposals numbered below n; each replies with any value it already accepted. <strong>Phase 2:</strong> it asks the majority to accept a value, which must be the highest-numbered value reported in phase 1 if there was one, otherwise its own. Once a majority accepts, the value is chosen forever. Paxos is correct but famously hard to understand and to turn into a full system. Google&#39;s Chubby lock service used it.</p>
+<h3 id="72-raft-step-by-step">7.2 Raft, step by step<a class="h-anchor" href="#72-raft-step-by-step" aria-label="Link to this section">#</a></h3>
+<p>Diego Ongaro and John Ousterhout designed <strong>Raft</strong> (2014) to be understandable. It powers etcd (the store behind Kubernetes), Consul, CockroachDB and many more.</p>
+<p><strong>Roles.</strong> Each node is a <strong>follower</strong>, <strong>candidate</strong> or <strong>leader</strong>. Time is divided into <strong>terms</strong>, numbered 1, 2, 3, ...; each term has at most one leader.</p>
+<p><strong>Election:</strong></p>
+<ol>
+<li>Followers expect regular <strong>heartbeats</strong> from a leader. Each has a <strong>randomised election timeout</strong> (the Raft paper suggests 150 to 300 ms).</li>
+<li>If the timeout passes with no heartbeat, the follower becomes a <strong>candidate</strong>: it increments its term, votes for itself, and sends <strong>RequestVote</strong> to everyone.</li>
+<li>Each node grants <strong>at most one vote per term</strong>, to the first candidate that asks (and, in full Raft, only if the candidate&#39;s log is at least as up to date as its own).</li>
+<li>A candidate with votes from a <strong>majority</strong> becomes leader and starts sending heartbeats, which stop others from starting elections.</li>
+<li>If two candidates split the vote, nobody wins; their timeouts expire at different random moments and a new election in a higher term usually succeeds quickly. Randomness breaks the ties.</li>
+<li><strong>Any node that sees a higher term immediately steps down to follower</strong> and adopts that term. A stale leader returning from a partition learns it is no longer in charge.</li>
+</ol>
+<p><strong>Log replication:</strong> the leader appends each client command to its log and sends it to followers (in the same messages as heartbeats). Once a majority has stored an entry, it is <strong>committed</strong>, and every node applies committed entries to its state machine in order. Because the election rule only lets an up-to-date node win, a new leader always holds every committed entry.</p>
+<p>Our simulation models elections (roles, terms, random timeouts, one vote per term, majority, heartbeats, crashes, message delay and loss) but leaves out the log. The core of the vote handling:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from raft_election.py (simplified: logging and the first heartbeat are left out)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">step_down_if_stale</span>(<span class="hljs-params">self, term</span>):
+    <span class="hljs-keyword">if</span> term &gt; <span class="hljs-variable language_">self</span>.term:                 <span class="hljs-comment"># a newer term always wins</span>
+        <span class="hljs-variable language_">self</span>.term, <span class="hljs-variable language_">self</span>.voted_for, <span class="hljs-variable language_">self</span>.role = term, <span class="hljs-literal">None</span>, FOLLOWER
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">on_request_vote</span>(<span class="hljs-params">self, term, candidate</span>):
+    <span class="hljs-variable language_">self</span>.step_down_if_stale(term)
+    granted = term == <span class="hljs-variable language_">self</span>.term <span class="hljs-keyword">and</span> <span class="hljs-variable language_">self</span>.voted_for <span class="hljs-keyword">in</span> (<span class="hljs-literal">None</span>, candidate)
+    <span class="hljs-keyword">if</span> granted:
+        <span class="hljs-variable language_">self</span>.voted_for = candidate
+        <span class="hljs-variable language_">self</span>.reset_timer()
+    <span class="hljs-variable language_">self</span>.cluster.send(<span class="hljs-variable language_">self</span>.<span class="hljs-built_in">id</span>, candidate, (<span class="hljs-string">&quot;vote&quot;</span>, <span class="hljs-variable language_">self</span>.term, <span class="hljs-variable language_">self</span>.<span class="hljs-built_in">id</span>, granted))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">on_vote</span>(<span class="hljs-params">self, term, voter, granted</span>):
+    <span class="hljs-variable language_">self</span>.step_down_if_stale(term)
+    <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.role == CANDIDATE <span class="hljs-keyword">and</span> term == <span class="hljs-variable language_">self</span>.term <span class="hljs-keyword">and</span> granted:
+        <span class="hljs-variable language_">self</span>.votes.add(voter)
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.votes) &gt; <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.cluster.nodes) // <span class="hljs-number">2</span>:
+            <span class="hljs-variable language_">self</span>.role = LEADER           <span class="hljs-comment"># majority reached</span></code></pre></div>
+<p>A run with 5 nodes (fake clock, seed 4):</p>
+<div class="code-block"><pre><code class="hljs">t=  160 ms  node 4 times out, becomes candidate for term 1
+t=  165 ms  node 1 times out, becomes candidate for term 1
+t=  171 ms  node 4 wins term 1 with votes [2, 3, 4]
+t= 1000 ms  node 4 CRASHES
+t= 1142 ms  node 1 times out, becomes candidate for term 2
+t= 1158 ms  node 1 wins term 2 with votes [0, 1, 3]
+t= 2000 ms  node 4 recovers as follower in term 1</code></pre></div>
+<p>Two candidates competed in term 1 and one still won cleanly. The tests run 180 simulations (60 seeds × 0%, 10% and 30% message loss) with a leader crash and check <strong>election safety</strong>: never two leaders in one term. They also check a new leader appears after a crash, and that with only 2 of 5 nodes alive nobody can win.</p>
+<h3 id="73-leader-election-in-practice">7.3 Leader election in practice<a class="h-anchor" href="#73-leader-election-in-practice" aria-label="Link to this section">#</a></h3>
+<p>Many systems do not run Raft themselves; they ask a consensus service (etcd, ZooKeeper, Consul) for a <strong>lease</strong>: &quot;you are leader for the next 10 seconds&quot;, renewed regularly. Danger: an old leader paused by a long garbage collection may wake up still believing it leads. The fix is a <strong>fencing token</strong>, an increasing number issued with each lease (Raft&#39;s term plays this role); storage rejects writes carrying an older token.</p>
+<h2 id="8-partitioning-and-consistent-hashing">8. Partitioning and consistent hashing<a class="h-anchor" href="#8-partitioning-and-consistent-hashing" aria-label="Link to this section">#</a></h2>
+<p>To spread keys over N servers, the naive rule is <code>server = hash(key) % N</code>. Add one server and N changes, so almost every key moves. Measured in <code>consistent_hash.py</code> with 100,000 keys, going from 4 to 5 servers: <strong>79.9% of keys move</strong> under <code>% N</code>.</p>
+<p><strong>Consistent hashing</strong> (Karger and colleagues, 1997) places servers and keys on a ring of hash values. A key belongs to the first server clockwise from it. Adding a server only takes keys from its clockwise neighbour; same experiment: <strong>19.6% move</strong>, close to the ideal 1/5. Each server is placed at many points (<strong>virtual nodes</strong>, 100 each here) so load evens out.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from consistent_hash.py</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">self, node</span>):
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-variable language_">self</span>.vnodes):
+        p = h(<span class="hljs-string">f&quot;<span class="hljs-subst">{node}</span>#<span class="hljs-subst">{i}</span>&quot;</span>)                <span class="hljs-comment"># many points per server smooth the load</span>
+        bisect.insort(<span class="hljs-variable language_">self</span>.points, p)
+        <span class="hljs-variable language_">self</span>.owner[p] = node
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">lookup</span>(<span class="hljs-params">self, key</span>):
+    i = bisect.bisect_right(<span class="hljs-variable language_">self</span>.points, h(key)) % <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.points)   <span class="hljs-comment"># first point clockwise</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.owner[<span class="hljs-variable language_">self</span>.points[i]]</code></pre></div>
+<p><code>lookup_n(key, 3)</code> returns the next 3 distinct servers clockwise, which is how Dynamo-style stores choose replicas. Note that <code>h</code> uses MD5 rather than Python&#39;s <code>hash()</code>, which changes between runs. Amazon&#39;s Dynamo (the ancestor of DynamoDB), Cassandra and many caches and load balancers use this idea.</p>
+<h2 id="9-message-queues-and-the-kafka-idea">9. Message queues and the Kafka idea<a class="h-anchor" href="#9-message-queues-and-the-kafka-idea" aria-label="Link to this section">#</a></h2>
+<p>Instead of service A calling service B directly (both must be up, A waits), A can drop a message into a <strong>queue</strong> and move on. Queues absorb traffic spikes, decouple teams and let work be retried.</p>
+<p><strong>Apache Kafka</strong> (built at LinkedIn, open-sourced in 2011) reframed the queue as a <strong>distributed append-only log</strong>, the same idea as the write-ahead log in CS Core 8:</p>
+<ul>
+<li>A <strong>topic</strong> is split into <strong>partitions</strong>; each partition is an ordered, replicated log on disk.</li>
+<li>Producers append; messages get increasing <strong>offsets</strong>. Messages with the same key go to the same partition, so their order is kept.</li>
+<li>Consumers track their own offset, so many independent consumers can read the same data, and a new one can replay history.</li>
+<li>A <strong>consumer group</strong> splits partitions among its members for parallel processing.</li>
+</ul>
+<p><strong>Delivery guarantees:</strong> <strong>at-most-once</strong> (may lose messages), <strong>at-least-once</strong> (may duplicate, the usual default), and <strong>exactly-once</strong>, which in practice means at-least-once delivery plus idempotent or transactional processing. That leads to the next section.</p>
+<h2 id="10-idempotency-and-retries">10. Idempotency and retries<a class="h-anchor" href="#10-idempotency-and-retries" aria-label="Link to this section">#</a></h2>
+<p>Timeouts force retries, and retries cause duplicates when only the reply was lost. An operation is <strong>idempotent</strong> if doing it twice has the same effect as once: &quot;set balance to 500&quot; is, &quot;add 100&quot; is not.</p>
+<p>The standard fix is an <strong>idempotency key</strong>: the client generates a unique id per logical operation and sends it with every retry; the server stores the result under that key and replays it for repeats. Payment APIs work this way.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from idempotency.py</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">handle</span>(<span class="hljs-params">self, amount, key</span>):
+    <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.use_keys <span class="hljs-keyword">and</span> key <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.seen:
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.seen[key]              <span class="hljs-comment"># replay the saved answer, do no new work</span>
+    <span class="hljs-variable language_">self</span>.balance_charged += amount
+    response = <span class="hljs-string">f&quot;charged <span class="hljs-subst">{amount}</span>&quot;</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.use_keys:
+        <span class="hljs-variable language_">self</span>.seen[key] = response
+    <span class="hljs-keyword">return</span> response</code></pre></div>
+<p>Simulating 1000 payments of 100 over a network losing 20% of requests and 20% of replies:</p>
+<div class="code-block"><pre><code class="hljs">idempotency keys=False: charged 127,100 for 100,000 of real payments (+27,100 extra)
+idempotency keys=True : charged 100,000 for 100,000 of real payments (+0 extra)</code></pre></div>
+<p>Retry etiquette: retry only safe or idempotent operations, use <strong>exponential backoff</strong> (wait 100 ms, 200, 400, ...) with random <strong>jitter</strong> so thousands of clients don&#39;t retry in lockstep, cap the attempts, and always set <strong>timeouts</strong>.</p>
+<h2 id="11-mapreduce-and-spark">11. MapReduce and Spark<a class="h-anchor" href="#11-mapreduce-and-spark" aria-label="Link to this section">#</a></h2>
+<p>In 2004 Jeffrey Dean and Sanjay Ghemawat at Google published <strong>MapReduce</strong>: write two small functions and the framework runs them over thousands of machines, handling distribution and failures.</p>
+<ol>
+<li><strong>Map:</strong> turn each input record into (key, value) pairs.</li>
+<li><strong>Shuffle:</strong> group all values by key, moving data across the network.</li>
+<li><strong>Reduce:</strong> combine each key&#39;s values.</li>
+</ol>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># from mapreduce.py</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">map_fn</span>(<span class="hljs-params">line</span>):
+    <span class="hljs-keyword">return</span> [(word.strip(<span class="hljs-string">&quot;.,!?&quot;</span>).lower(), <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> word <span class="hljs-keyword">in</span> line.split() <span class="hljs-keyword">if</span> word.strip(<span class="hljs-string">&quot;.,!?&quot;</span>)]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">reduce_fn</span>(<span class="hljs-params">item</span>):
+    key, values = item
+    <span class="hljs-keyword">return</span> key, <span class="hljs-built_in">sum</span>(values)
+<span class="hljs-comment"># word_count runs map_fn in a pool of worker processes, shuffles, then reduces</span></code></pre></div>
+<p>If a worker dies, the framework re-runs its piece, which is safe because map and reduce are deterministic functions of their input. Hadoop was the open-source version.</p>
+<p>MapReduce wrote intermediate results to disk between steps, which was slow for iterative jobs like ML training. <strong>Apache Spark</strong> (Matei Zaharia and colleagues, UC Berkeley&#39;s AMPLab, around 2010) kept data in memory as <strong>resilient distributed datasets</strong>: each dataset remembers the steps that built it (its <strong>lineage</strong>), so a lost partition is recomputed instead of restored from a copy. Spark&#39;s DataFrame API now looks much like pandas or SQL (Lesson 11, Track 5).</p>
+<h2 id="12-microservices-at-scale">12. Microservices at scale<a class="h-anchor" href="#12-microservices-at-scale" aria-label="Link to this section">#</a></h2>
+<p>Lesson 13 introduced microservices. At scale, the distributed-systems problems above show up as patterns:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Problem</th>
+<th>Pattern</th>
+</tr></thead>
+<tbody><tr><td>Where is service B right now?</td>
+<td><strong>Service discovery</strong> (DNS, Kubernetes services, Consul) and load balancers</td>
+</tr>
+<tr><td>B is slow, and A&#39;s threads pile up waiting</td>
+<td><strong>Timeouts</strong>, <strong>circuit breakers</strong> (stop calling a failing service for a while), <strong>bulkheads</strong> (separate resource pools)</td>
+</tr>
+<tr><td>One user request touches 20 services</td>
+<td><strong>Distributed tracing</strong> (OpenTelemetry) with a trace id passed along every call</td>
+</tr>
+<tr><td>An order must update payments and stock atomically</td>
+<td><strong>Sagas</strong>: a sequence of local transactions with compensating actions on failure, instead of distributed locks</td>
+</tr>
+<tr><td>Write to the database and publish an event atomically</td>
+<td><strong>Outbox pattern</strong>: write the event to a table in the same transaction, a relay publishes it</td>
+</tr>
+<tr><td>Deployments break things</td>
+<td>Rolling and canary deploys, feature flags, autoscaling on Kubernetes (Track 9)</td>
+</tr>
+</tbody></table></div>
+<p>A widely shared lesson: don&#39;t start with microservices. A well-structured single service is far easier until team size or scale forces the split.</p>
+<h2 id="13-how-this-field-got-here">13. How this field got here<a class="h-anchor" href="#13-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1978</td>
+<td>Lamport&#39;s &quot;Time, Clocks, and the Ordering of Events in a Distributed System&quot;</td>
+</tr>
+<tr><td>1982</td>
+<td>The Byzantine Generals Problem (Lamport, Shostak, Pease): agreement when nodes may lie</td>
+</tr>
+<tr><td>1985</td>
+<td>FLP impossibility result</td>
+</tr>
+<tr><td>1989 to 1998</td>
+<td>Paxos written, then published</td>
+</tr>
+<tr><td>1994</td>
+<td>The fallacies of distributed computing</td>
+</tr>
+<tr><td>1997</td>
+<td>Consistent hashing</td>
+</tr>
+<tr><td>2000 to 2002</td>
+<td>CAP conjecture and proof</td>
+</tr>
+<tr><td>2003 to 2007</td>
+<td>Google File System, MapReduce, Bigtable, Chubby; Amazon Dynamo</td>
+</tr>
+<tr><td>2008</td>
+<td>Bitcoin: consensus among strangers using proof of work</td>
+</tr>
+<tr><td>2010 to 2014</td>
+<td>Spark, Kafka, Spanner, Raft, Kubernetes (2014)</td>
+</tr>
+</tbody></table></div>
+<h2 id="14-how-ai-is-changing-it">14. How AI is changing it<a class="h-anchor" href="#14-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Training is a distributed system.</strong> Large models train on thousands of GPUs using data parallelism (each GPU trains on different data, gradients are averaged with an <strong>all-reduce</strong> operation), plus tensor and pipeline parallelism to split the model itself. Checkpointing, stragglers and failed GPUs are this lesson&#39;s problems at enormous scale.</li>
+<li><strong>Serving models</strong> relies on load balancing, batching, caching and queues, exactly sections 8 to 10.</li>
+<li><strong>AI for operations:</strong> models help sift logs and traces to find the cause of an incident. They suggest; humans confirm.</li>
+<li><strong>Agents as distributed systems:</strong> multi-agent systems face the same issues: timeouts, retries, duplicate actions and the need for idempotency when an agent&#39;s tool call might run twice.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All files are in <code>code/cs-core/C09-distributed/</code>, Python 3 standard library only.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>File</th>
+<th>What it does</th>
+</tr></thead>
+<tbody><tr><td><code>consistent_hash.py</code></td>
+<td>Ring with virtual nodes, replica lookup, comparison with <code>hash % N</code></td>
+</tr>
+<tr><td><code>clocks.py</code></td>
+<td>Lamport clocks across three processes; vector clocks and the before/after/concurrent test</td>
+</tr>
+<tr><td><code>raft_election.py</code></td>
+<td>Simplified Raft leader election with a fake clock, crashes, delay and loss</td>
+</tr>
+<tr><td><code>idempotency.py</code></td>
+<td>Payments over a lossy network, with and without idempotency keys</td>
+</tr>
+<tr><td><code>mapreduce.py</code></td>
+<td>Word count with map, shuffle and reduce on a process pool</td>
+</tr>
+<tr><td><code>test_distributed.py</code></td>
+<td>9 tests: <code>python3 -m unittest -v test_distributed.py</code></td>
+</tr>
+</tbody></table></div>
+<p>Everything runs in one process, so it is a model of distribution rather than the real thing. That is deliberate: a fake clock and seeded randomness make every run repeatable, which is how real systems are tested too (deterministic simulation testing).</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Partial failure / partition / eight fallacies</strong></li>
+<li><strong>Happens-before / Lamport clock / vector clock / concurrent events</strong></li>
+<li><strong>Linearizability / causal / read-your-writes / eventual consistency</strong></li>
+<li><strong>CAP / PACELC</strong></li>
+<li><strong>Consensus / FLP / majority quorum / Paxos / Raft / term / heartbeat / election timeout</strong></li>
+<li><strong>Lease / fencing token</strong></li>
+<li><strong>Consistent hashing / virtual node</strong></li>
+<li><strong>Topic / partition / offset / consumer group / at-least-once / exactly-once</strong></li>
+<li><strong>Idempotency key / exponential backoff / jitter</strong></li>
+<li><strong>MapReduce / shuffle / Spark / lineage</strong></li>
+<li><strong>Service discovery / circuit breaker / saga / outbox / distributed tracing</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>A request to another service timed out. List the three things that might have happened, and explain why retrying is safe only for idempotent operations.</li>
+<li>Events A and B have Lamport timestamps 3 and 7. Can you conclude A caused B? What would vector clocks let you conclude?</li>
+<li>Explain why Raft uses randomised election timeouts and why a 5-node cluster survives 2 failures but not 3.</li>
+<li>Why does <code>hash(key) % N</code> move about 80% of keys when going from 4 to 5 servers, while consistent hashing moves about 20%?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Add <strong>log replication</strong> to <code>raft_election.py</code>: the leader appends commands, followers store them, and an entry is committed once a majority has it. Add the &quot;candidate&#39;s log must be at least as up to date&quot; vote rule and a test that no committed entry is ever lost after leader crashes.</li>
+<li>Add weights to <code>consistent_hash.py</code> so a server with twice the capacity gets twice the virtual nodes, and test that its share of keys roughly doubles.</li>
+<li>Add exponential backoff with jitter to <code>idempotency.py</code> (simulated time, not real sleeps) and measure how many attempts the slowest payment needed.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><em>Designing Data-Intensive Applications</em> by Martin Kleppmann: replication, partitioning, consistency and consensus, explained for working engineers.</li>
+<li><em>Distributed Systems</em> by Maarten van Steen and Andrew Tanenbaum: a complete textbook, free from the authors&#39; site.</li>
+<li>Diego Ongaro and John Ousterhout, &quot;In Search of an Understandable Consensus Algorithm&quot; (2014): the Raft paper, with the full rules on one page.</li>
+<li>Leslie Lamport, &quot;Time, Clocks, and the Ordering of Events in a Distributed System&quot; (1978) and &quot;Paxos Made Simple&quot; (2001): the foundations, in his own clear words.</li>
+<li>MIT&#39;s 6.824 (now 6.5840) Distributed Systems course: lectures plus labs where you implement Raft and a sharded key-value store in Go.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="C9" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-C" href="../books/C8.html" rel="prev" data-book="C8"><small>← Previous on the CS core wing</small><strong>C8: How databases work inside</strong></a><a class="pn pn-next part-C" href="../books/C10.html" rel="next" data-book="C10"><small>Next → on the CS core wing</small><strong>C10: Cryptography for engineers</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

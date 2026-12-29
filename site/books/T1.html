@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T1: Web development (front end to full stack) · Binary to LLMs</title>
+<meta name="description" content="Web development (front end to full stack). A responsive portfolio page with plain HTML and CSS that looks good on a phone and a laptop; A to-do app in plain JavaScript that remembers your tasks after a refresh; A full-stack notes app: a web page that talks to your own JSON API on a Node.js server;…">
+<meta property="og:title" content="T1: Web development (front end to full stack) · Binary to LLMs">
+<meta property="og:description" content="Web development (front end to full stack). A responsive portfolio page with plain HTML and CSS that looks good on a phone and a laptop; A to-do app in plain JavaScript that remembers your tasks after a refresh; A full-stack notes app: a web page that talks to your own JSON API on a Node.js server;…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-T" data-book="T1" data-next="books/T2.html" data-up="floors/1990.html" data-down="floors/1988.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-how-ai-changed-it">2. How AI changed it</a></li><li class="toc-2"><a href="#3-the-stack-today">3. The stack today</a></li><li class="toc-2"><a href="#4-roadmap">4. Roadmap</a></li><li class="toc-2"><a href="#5-build-along-a-a-portfolio-page-with-html-and-css">5. Build along (a): a portfolio page with HTML and CSS</a></li><li class="toc-2"><a href="#6-build-along-b-a-to-do-app-in-plain-javascript">6. Build along (b): a to-do app in plain JavaScript</a></li><li class="toc-2"><a href="#7-build-along-c-a-full-stack-notes-app">7. Build along (c): a full-stack notes app</a></li><li class="toc-2"><a href="#8-working-with-ai-tools-in-this-field">8. Working with AI tools in this field</a></li><li class="toc-2"><a href="#9-jobs-and-next-steps">9. Jobs and next steps</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-T" data-book-page="T1">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1989.html">Floor 1989</a></li><li><span aria-current="page">T1: Web development (front end to full stack)</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-T">T</span> Build-along tracks · Build-along tracks by field</p>
+  <h1><span class="book-head-id">T1</span> Web development (front end to full stack)</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who knows a little Python or HTML and wants to build real websites and web apps, from a single page to a full-stack app · <strong>Before this:</strong> <a href="../books/M10.html">Lesson 10</a>, <a href="../books/M13.html">Lesson 13</a>, and ideally <a href="../books/M22.html">Lesson 22</a> · <strong>Time:</strong> about 8 to 12 weeks at 1 to 2 hours a day to reach &quot;can build and deploy a full-stack app&quot;</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="T1" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/tracks/T01-web-development.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll be able to build</h2><ul><li>A responsive portfolio page with plain HTML and CSS that looks good on a phone and a laptop</li><li>A to-do app in plain JavaScript that remembers your tasks after a refresh</li><li>A full-stack notes app: a web page that talks to your own JSON API on a Node.js server</li><li>A clear picture of where React, TypeScript and Next.js fit, so you know what to learn next</li><li>A habit of reviewing AI-generated front-end code instead of pasting it blind</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M10.html" data-book="M10" title="The internet and the web"><span class="chip-id">M10</span><span class="chip-title">The internet and the web</span></a><a class="chip part-M" href="../books/M13.html" data-book="M13" title="How modern software is built and run"><span class="chip-id">M13</span><span class="chip-title">How modern software is built and run</span></a><a class="chip part-M" href="../books/M22.html" data-book="M22" title="Coding agents and vibe coding"><span class="chip-id">M22</span><span class="chip-title">Coding agents and vibe coding</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1989.html"><span class="chip-id">1989</span><span class="chip-title">Floor 1989</span></a><a class="chip chip-floor" href="../floors/2005.html"><span class="chip-id">2005</span><span class="chip-title">Floor 2005</span></a><a class="chip chip-floor" href="../floors/2013.html"><span class="chip-id">2013</span><span class="chip-title">Floor 2013</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<p>Web development has changed shape about every five years. Each change solved a pain from the step before.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>What happened</th>
+<th>Why it mattered</th>
+</tr></thead>
+<tbody><tr><td>1991</td>
+<td>Tim Berners-Lee puts the first website online at CERN</td>
+<td>Pages were plain HTML documents with links. No styling, no scripts</td>
+</tr>
+<tr><td>1993</td>
+<td>Mosaic browser; CGI lets a server run a program to build a page</td>
+<td>The first &quot;dynamic&quot; pages: a form could send data to a Perl or C script</td>
+</tr>
+<tr><td>1995</td>
+<td>JavaScript (Netscape) and PHP</td>
+<td>JavaScript ran small scripts in the browser. PHP let you mix code into HTML on the server</td>
+</tr>
+<tr><td>1996</td>
+<td>CSS</td>
+<td>Style moved out of HTML, so one file could theme a whole site</td>
+</tr>
+<tr><td>Late 1990s</td>
+<td>LAMP (Linux, Apache, MySQL, PHP)</td>
+<td>The cheap, standard way to run a website. WordPress later grew from it</td>
+</tr>
+<tr><td>2004 to 2005</td>
+<td>Gmail and Google Maps; the term <strong>AJAX</strong> (2005)</td>
+<td>Pages could fetch data in the background and update without a full reload</td>
+</tr>
+<tr><td>2006</td>
+<td>jQuery</td>
+<td>Smoothed over differences between browsers. For years, &quot;knowing JavaScript&quot; meant knowing jQuery</td>
+</tr>
+<tr><td>2008</td>
+<td>Google Chrome and its fast V8 JavaScript engine</td>
+<td>JavaScript became fast enough for big apps</td>
+</tr>
+<tr><td>2009</td>
+<td>Node.js</td>
+<td>JavaScript on the server. One language for both sides</td>
+</tr>
+<tr><td>2010 to 2014</td>
+<td>AngularJS (2010), Bootstrap (2011), TypeScript (2012), React (2013), Vue (2014)</td>
+<td><strong>Single-page apps (SPAs)</strong>: the browser loads one page, then JavaScript draws every screen</td>
+</tr>
+<tr><td>2014</td>
+<td>HTML5 becomes a W3C Recommendation</td>
+<td>Video, audio, canvas and local storage built into the browser, no plugins</td>
+</tr>
+<tr><td>2016 onward</td>
+<td>Next.js and other &quot;meta-frameworks&quot;</td>
+<td>Back to rendering on the server for speed and search engines, but with React components</td>
+</tr>
+<tr><td>2020s</td>
+<td>Vite, Tailwind CSS, serverless hosting on platforms like Vercel and Netlify</td>
+<td>Fast tooling and deploys in a minute from a Git push</td>
+</tr>
+</tbody></table></div>
+<p>Notice the swing: first the server built every page (CGI, PHP), then the browser built every screen (SPAs), and now frameworks mix both. When someone says &quot;server-side rendering&quot; or &quot;hydration&quot;, this swing is what they mean.</p>
+<h2 id="2-how-ai-changed-it">2. How AI changed it<a class="h-anchor" href="#2-how-ai-changed-it" aria-label="Link to this section">#</a></h2>
+<p>Web development is the area AI coding tools are best at, because there is a huge amount of public HTML, CSS and JavaScript to learn from.</p>
+<ul>
+<li><strong>Copilots (2021 onward).</strong> GitHub Copilot and similar tools autocomplete components, CSS and fetch calls. Boring code got much faster to write (see <a href="../books/M22.html">Lesson 22</a>).</li>
+<li><strong>Generated UIs.</strong> Tools like v0, Bolt and Lovable turn a sentence or a screenshot into a working React page. Multimodal models (<a href="../books/M21.html">Lesson 21</a>) can read a design image and write the layout.</li>
+<li><strong>Coding agents.</strong> Claude Code, Cursor agents and others can add a feature across front end and back end, run the dev server and fix their own errors.</li>
+<li><strong>AI features inside apps.</strong> A modern web app often calls an LLM API for search, summaries or a chat box. Streaming a model&#39;s answer into a page is now a normal front-end task.</li>
+</ul>
+<p>What still needs you:</p>
+<ul>
+<li><strong>Judging the result.</strong> Does it work on a small phone screen? With a slow network? With a screen reader?</li>
+<li><strong>Security.</strong> Generated code often puts API keys in front-end files, trusts user input, or uses <code>innerHTML</code> with user text. A browser shows everything you ship to anyone who opens developer tools.</li>
+<li><strong>Architecture.</strong> Where data lives, what happens when two users edit at once, how the app is deployed. AI tools follow your lead here, so you need to lead.</li>
+<li><strong>Debugging.</strong> When the generated app breaks in a way the model can&#39;t see, you need to read the browser console, the network tab and the server logs yourself.</li>
+</ul>
+<h2 id="3-the-stack-today">3. The stack today<a class="h-anchor" href="#3-the-stack-today" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Layer</th>
+<th>Popular choices</th>
+<th>What a fresher should pick first</th>
+</tr></thead>
+<tbody><tr><td>Structure and style</td>
+<td>HTML, CSS, Tailwind CSS, Sass</td>
+<td><strong>Plain HTML and CSS</strong> first (Flexbox and Grid), then Tailwind</td>
+</tr>
+<tr><td>Language</td>
+<td>JavaScript, TypeScript</td>
+<td><strong>JavaScript</strong>, then <strong>TypeScript</strong> within a month or two</td>
+</tr>
+<tr><td>UI framework</td>
+<td>React, Vue, Angular, Svelte</td>
+<td><strong>React</strong>: by far the most job posts in India and the most AI training data</td>
+</tr>
+<tr><td>Meta-framework</td>
+<td>Next.js, Remix, Nuxt, SvelteKit</td>
+<td><strong>Next.js</strong> once React feels comfortable</td>
+</tr>
+<tr><td>Build tool</td>
+<td>Vite, webpack</td>
+<td><strong>Vite</strong> (fast, simple)</td>
+</tr>
+<tr><td>Back end</td>
+<td>Node.js with Express, Python with FastAPI or Django</td>
+<td><strong>Express</strong> to stay in one language, or <strong>FastAPI</strong> since you know Python (<a href="../books/T2.html">Track 2</a>)</td>
+</tr>
+<tr><td>Database</td>
+<td>PostgreSQL, MongoDB, SQLite, Firebase, Supabase</td>
+<td><strong>PostgreSQL</strong> (you already know SQL from <a href="../books/M11.html">Lesson 11</a>)</td>
+</tr>
+<tr><td>Hosting</td>
+<td>Vercel, Netlify, Render, Railway, cloud VMs</td>
+<td><strong>Vercel or Netlify</strong> for the front end, <strong>Render or Railway</strong> for a small back end</td>
+</tr>
+</tbody></table></div>
+<p><strong>Our direct recommendation:</strong> HTML and CSS, then JavaScript, then React with Vite, then TypeScript, then Next.js with PostgreSQL. This &quot;React plus TypeScript plus Node or Python&quot; combination covers most fresher web job descriptions.</p>
+<h2 id="4-roadmap">4. Roadmap<a class="h-anchor" href="#4-roadmap" aria-label="Link to this section">#</a></h2>
+<p><strong>Stage 1: The page (1 to 2 weeks).</strong> Semantic HTML (<code>header</code>, <code>main</code>, <code>section</code>, <code>article</code>), forms, links, images with <code>alt</code> text. CSS box model, Flexbox, Grid, media queries, CSS variables. Build project 1 below.</p>
+<p><strong>Stage 2: JavaScript in the browser (2 to 3 weeks).</strong> Variables, functions, arrays and objects, <code>map</code> and <code>filter</code>, the DOM (<code>querySelector</code>, <code>createElement</code>, events), <code>localStorage</code>, <code>fetch</code>, <code>async</code> and <code>await</code>, promises, JSON. Browser developer tools: Console, Elements, Network. Build project 2.</p>
+<p><strong>Stage 3: Talk to a server (1 to 2 weeks).</strong> HTTP methods and status codes (<a href="../books/M10.html">Lesson 10</a>), REST APIs, Node.js and npm, Express, CORS, environment variables. Build project 3.</p>
+<p><strong>Stage 4: React (2 to 3 weeks).</strong> Components, props, state with <code>useState</code>, effects with <code>useEffect</code>, lists and keys, forms, React Router. Rebuild project 2 in React with Vite.</p>
+<p><strong>Stage 5: Professional habits (ongoing).</strong> TypeScript, Git branches and pull requests, ESLint and Prettier, testing (Vitest, Playwright), accessibility basics, performance (Lighthouse).</p>
+<p><strong>Stage 6: Full stack and deploy (2 weeks).</strong> Next.js, a PostgreSQL database, sign-in (with a library or a service, not hand-rolled), deploy with a custom domain, an <code>.env</code> file that is never committed.</p>
+<hr>
+<h2 id="5-build-along-a-a-portfolio-page-with-html-and-css">5. Build along (a): a portfolio page with HTML and CSS<a class="h-anchor" href="#5-build-along-a-a-portfolio-page-with-html-and-css" aria-label="Link to this section">#</a></h2>
+<p>Every web developer needs one, and it teaches layout. No JavaScript at all.</p>
+<p><strong>Files:</strong> <code>code/tracks/T01-web/01-portfolio/</code> (<code>index.html</code>, <code>style.css</code>). Open <code>index.html</code> in a browser.</p>
+<p><code>01-portfolio/index.html</code></p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;en&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Your Name · Developer<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;description&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;Portfolio of Your Name, AI/ML student and developer.&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">header</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;site-header&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;logo&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#top&quot;</span>&gt;</span>YN<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#projects&quot;</span>&gt;</span>Projects<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#skills&quot;</span>&gt;</span>Skills<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#contact&quot;</span>&gt;</span>Contact<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;top&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hero&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Hi, I&#x27;m <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;accent&quot;</span>&gt;</span>Your Name<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>.<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Final-year AI/ML student in Bangalore. I build web apps and ML tools.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#projects&quot;</span>&gt;</span>See my work<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;projects&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Projects<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;cards&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;card&quot;</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Notes app<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Full-stack notes app with a REST API and a plain JavaScript front end.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tags&quot;</span>&gt;</span>JavaScript · Express · REST<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://github.com/your-username&quot;</span>&gt;</span>Code on GitHub<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;card&quot;</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>To-do app<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Tasks that survive a page refresh, saved in the browser with localStorage.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tags&quot;</span>&gt;</span>HTML · CSS · JavaScript<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://github.com/your-username&quot;</span>&gt;</span>Code on GitHub<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;skills&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Skills<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;skills&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Python<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>SQL<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>JavaScript<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>HTML and CSS<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Git<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>FastAPI<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;contact&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Contact<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Email: <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;mailto:you@example.com&quot;</span>&gt;</span>you@example.com<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>GitHub: <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://github.com/your-username&quot;</span>&gt;</span>github.com/your-username<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">footer</span>&gt;</span>Built by hand with HTML and CSS.<span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<p><code>01-portfolio/style.css</code></p>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-comment">/* CSS variables: change the theme in one place */</span>
+<span class="hljs-selector-pseudo">:root</span> {
+  <span class="hljs-attr">--bg</span>: <span class="hljs-number">#0f172a</span>;
+  <span class="hljs-attr">--card</span>: <span class="hljs-number">#1e293b</span>;
+  <span class="hljs-attr">--text</span>: <span class="hljs-number">#e2e8f0</span>;
+  <span class="hljs-attr">--muted</span>: <span class="hljs-number">#94a3b8</span>;
+  <span class="hljs-attr">--accent</span>: <span class="hljs-number">#38bdf8</span>;
+}
+
+* { <span class="hljs-attribute">box-sizing</span>: border-box; }
+
+<span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">font-family</span>: system-ui, -apple-system, <span class="hljs-string">&quot;Segoe UI&quot;</span>, sans-serif;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--bg);
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--text);
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.6</span>;
+}
+
+<span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--accent); }
+
+<span class="hljs-selector-class">.site-header</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">justify-content</span>: space-between;
+  <span class="hljs-attribute">align-items</span>: center;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">1rem</span> <span class="hljs-number">2rem</span>;
+  <span class="hljs-attribute">position</span>: sticky;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--bg);
+}
+<span class="hljs-selector-class">.site-header</span> <span class="hljs-selector-tag">nav</span> <span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">margin-left</span>: <span class="hljs-number">1.5rem</span>; <span class="hljs-attribute">text-decoration</span>: none; <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--text); }
+<span class="hljs-selector-class">.logo</span> { <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">700</span>; <span class="hljs-attribute">text-decoration</span>: none; }
+
+<span class="hljs-selector-tag">main</span> { <span class="hljs-attribute">max-width</span>: <span class="hljs-number">960px</span>; <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> auto; <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span> <span class="hljs-number">1.5rem</span>; }
+<span class="hljs-selector-tag">section</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-number">3rem</span> <span class="hljs-number">0</span>; }
+
+<span class="hljs-selector-class">.hero</span> <span class="hljs-selector-tag">h1</span> { <span class="hljs-attribute">font-size</span>: <span class="hljs-built_in">clamp</span>(<span class="hljs-number">2rem</span>, <span class="hljs-number">6vw</span>, <span class="hljs-number">3.5rem</span>); <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">0.5rem</span>; }
+<span class="hljs-selector-class">.hero</span> <span class="hljs-selector-tag">p</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--muted); <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.2rem</span>; }
+<span class="hljs-selector-class">.accent</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--accent); }
+
+<span class="hljs-selector-class">.button</span> {
+  <span class="hljs-attribute">display</span>: inline-block;
+  <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.7rem</span> <span class="hljs-number">1.4rem</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">8px</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--accent);
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--bg);
+  <span class="hljs-attribute">text-decoration</span>: none;
+  <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>;
+}
+
+<span class="hljs-comment">/* CSS Grid: as many 250px-wide cards per row as fit the screen */</span>
+<span class="hljs-selector-class">.cards</span> {
+  <span class="hljs-attribute">display</span>: grid;
+  <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(auto-fit, <span class="hljs-built_in">minmax</span>(<span class="hljs-number">250px</span>, <span class="hljs-number">1</span>fr));
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">1.5rem</span>;
+}
+<span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--card); <span class="hljs-attribute">padding</span>: <span class="hljs-number">1.5rem</span>; <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">12px</span>; }
+<span class="hljs-selector-class">.card</span> <span class="hljs-selector-tag">h3</span> { <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">0</span>; }
+<span class="hljs-selector-class">.tags</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--muted); <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.9rem</span>; }
+
+<span class="hljs-comment">/* Flexbox: skill &quot;chips&quot; that wrap onto new lines */</span>
+<span class="hljs-selector-class">.skills</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">flex-wrap</span>: wrap; <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.6rem</span>; <span class="hljs-attribute">list-style</span>: none; <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>; }
+<span class="hljs-selector-class">.skills</span> <span class="hljs-selector-tag">li</span> { <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--card); <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.4rem</span> <span class="hljs-number">0.9rem</span>; <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">999px</span>; }
+
+<span class="hljs-selector-tag">footer</span> { <span class="hljs-attribute">text-align</span>: center; <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--muted); <span class="hljs-attribute">padding</span>: <span class="hljs-number">2rem</span>; }
+
+<span class="hljs-comment">/* Phones: stack the header */</span>
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">max-width</span>: <span class="hljs-number">600px</span>) {
+  <span class="hljs-selector-class">.site-header</span> { <span class="hljs-attribute">flex-direction</span>: column; <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.5rem</span>; }
+  <span class="hljs-selector-class">.site-header</span> <span class="hljs-selector-tag">nav</span> <span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> <span class="hljs-number">0.6rem</span>; }
+}</code></pre></div>
+<p><strong>What to notice:</strong></p>
+<ul>
+<li><strong>Semantic tags</strong> (<code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>footer</code>) tell browsers, screen readers and search engines what each part is.</li>
+<li>The <code>viewport</code> meta tag is what makes the page fit a phone screen. Delete it and look at the page on your phone to see why it matters.</li>
+<li><code>grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))</code> gives you a responsive card grid with zero media queries.</li>
+<li><strong>CSS variables</strong> in <code>:root</code> let you change the whole colour theme by editing five lines.</li>
+</ul>
+<p><strong>Try next:</strong> replace the placeholder text with your real projects, add a dark/light toggle, then deploy it free on GitHub Pages, Netlify or Vercel.</p>
+<h2 id="6-build-along-b-a-to-do-app-in-plain-javascript">6. Build along (b): a to-do app in plain JavaScript<a class="h-anchor" href="#6-build-along-b-a-to-do-app-in-plain-javascript" aria-label="Link to this section">#</a></h2>
+<p>This is the classic first app because it has everything: input, state, rendering, events and saving.</p>
+<p><strong>Files:</strong> <code>code/tracks/T01-web/02-todo/</code> (<code>index.html</code>, <code>app.js</code>, and a small <code>style.css</code> you can read in the folder).</p>
+<p><code>02-todo/index.html</code></p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;en&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>To-do<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;app&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>To-do<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;new-task&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;task-input&quot;</span> <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;What needs doing?&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;off&quot;</span> <span class="hljs-attr">required</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span>&gt;</span>Add<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;filters&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">data-filter</span>=<span class="hljs-string">&quot;all&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;active&quot;</span>&gt;</span>All<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">data-filter</span>=<span class="hljs-string">&quot;active&quot;</span>&gt;</span>Active<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">data-filter</span>=<span class="hljs-string">&quot;done&quot;</span>&gt;</span>Done<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;task-list&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;counter&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;app.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<p><code>02-todo/app.js</code></p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-comment">// A to-do app in plain JavaScript. Tasks are saved in localStorage,</span>
+<span class="hljs-comment">// so they survive a page refresh (but live only in this browser).</span>
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">STORAGE_KEY</span> = <span class="hljs-string">&quot;todo-tasks&quot;</span>;
+
+<span class="hljs-comment">// 1. State: one array is the single source of truth</span>
+<span class="hljs-keyword">let</span> tasks = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-variable constant_">STORAGE_KEY</span>) || <span class="hljs-string">&quot;[]&quot;</span>);
+<span class="hljs-keyword">let</span> filter = <span class="hljs-string">&quot;all&quot;</span>;
+
+<span class="hljs-keyword">const</span> form = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;new-task&quot;</span>);
+<span class="hljs-keyword">const</span> input = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;task-input&quot;</span>);
+<span class="hljs-keyword">const</span> list = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;task-list&quot;</span>);
+<span class="hljs-keyword">const</span> counter = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;counter&quot;</span>);
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">save</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-variable constant_">STORAGE_KEY</span>, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(tasks));
+}
+
+<span class="hljs-comment">// 2. Render: draw the page from the state, every time it changes</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">render</span>(<span class="hljs-params"></span>) {
+  list.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&quot;</span>;
+  <span class="hljs-keyword">const</span> visible = tasks.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">t</span>) =&gt;</span>
+    filter === <span class="hljs-string">&quot;all&quot;</span> ? <span class="hljs-literal">true</span> : filter === <span class="hljs-string">&quot;done&quot;</span> ? t.<span class="hljs-property">done</span> : !t.<span class="hljs-property">done</span>
+  );
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> task <span class="hljs-keyword">of</span> visible) {
+    <span class="hljs-keyword">const</span> li = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;li&quot;</span>);
+    li.<span class="hljs-property">className</span> = task.<span class="hljs-property">done</span> ? <span class="hljs-string">&quot;done&quot;</span> : <span class="hljs-string">&quot;&quot;</span>;
+
+    <span class="hljs-keyword">const</span> checkbox = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;input&quot;</span>);
+    checkbox.<span class="hljs-property">type</span> = <span class="hljs-string">&quot;checkbox&quot;</span>;
+    checkbox.<span class="hljs-property">checked</span> = task.<span class="hljs-property">done</span>;
+    checkbox.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;change&quot;</span>, <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">toggleTask</span>(task.<span class="hljs-property">id</span>));
+
+    <span class="hljs-keyword">const</span> label = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;span&quot;</span>);
+    label.<span class="hljs-property">textContent</span> = task.<span class="hljs-property">text</span>; <span class="hljs-comment">// textContent, not innerHTML: blocks injected HTML</span>
+
+    <span class="hljs-keyword">const</span> del = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;button&quot;</span>);
+    del.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;×&quot;</span>;
+    del.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&quot;aria-label&quot;</span>, <span class="hljs-string">&quot;Delete task&quot;</span>);
+    del.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">deleteTask</span>(task.<span class="hljs-property">id</span>));
+
+    li.<span class="hljs-title function_">append</span>(checkbox, label, del);
+    list.<span class="hljs-title function_">append</span>(li);
+  }
+
+  <span class="hljs-keyword">const</span> left = tasks.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">t</span>) =&gt;</span> !t.<span class="hljs-property">done</span>).<span class="hljs-property">length</span>;
+  counter.<span class="hljs-property">textContent</span> = <span class="hljs-string">`<span class="hljs-subst">${left}</span> task<span class="hljs-subst">${left === <span class="hljs-number">1</span> ? <span class="hljs-string">&quot;&quot;</span> : <span class="hljs-string">&quot;s&quot;</span>}</span> left`</span>;
+}
+
+<span class="hljs-comment">// 3. Actions: change the state, save, re-render</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">addTask</span>(<span class="hljs-params">text</span>) {
+  <span class="hljs-keyword">const</span> id = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>().<span class="hljs-title function_">toString</span>(<span class="hljs-number">36</span>) + <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">random</span>().<span class="hljs-title function_">toString</span>(<span class="hljs-number">36</span>).<span class="hljs-title function_">slice</span>(<span class="hljs-number">2</span>); <span class="hljs-comment">// unique enough</span>
+  tasks.<span class="hljs-title function_">push</span>({ id, text, <span class="hljs-attr">done</span>: <span class="hljs-literal">false</span> });
+  <span class="hljs-title function_">save</span>();
+  <span class="hljs-title function_">render</span>();
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">toggleTask</span>(<span class="hljs-params">id</span>) {
+  tasks = tasks.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">t</span>) =&gt;</span> (t.<span class="hljs-property">id</span> === id ? { ...t, <span class="hljs-attr">done</span>: !t.<span class="hljs-property">done</span> } : t));
+  <span class="hljs-title function_">save</span>();
+  <span class="hljs-title function_">render</span>();
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">deleteTask</span>(<span class="hljs-params">id</span>) {
+  tasks = tasks.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">t</span>) =&gt;</span> t.<span class="hljs-property">id</span> !== id);
+  <span class="hljs-title function_">save</span>();
+  <span class="hljs-title function_">render</span>();
+}
+
+<span class="hljs-comment">// 4. Events</span>
+form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;submit&quot;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+  event.<span class="hljs-title function_">preventDefault</span>(); <span class="hljs-comment">// stop the browser reloading the page</span>
+  <span class="hljs-keyword">const</span> text = input.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>();
+  <span class="hljs-keyword">if</span> (text) <span class="hljs-title function_">addTask</span>(text);
+  input.<span class="hljs-property">value</span> = <span class="hljs-string">&quot;&quot;</span>;
+  input.<span class="hljs-title function_">focus</span>();
+});
+
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&quot;[data-filter]&quot;</span>).<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">button</span>) =&gt;</span> {
+  button.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    filter = button.<span class="hljs-property">dataset</span>.<span class="hljs-property">filter</span>;
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&quot;[data-filter]&quot;</span>).<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">b</span>) =&gt;</span> b.<span class="hljs-property">classList</span>.<span class="hljs-title function_">remove</span>(<span class="hljs-string">&quot;active&quot;</span>));
+    button.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;active&quot;</span>);
+    <span class="hljs-title function_">render</span>();
+  });
+});
+
+<span class="hljs-title function_">render</span>();</code></pre></div>
+<p><strong>What to notice:</strong></p>
+<ul>
+<li><strong>State, render, actions.</strong> The <code>tasks</code> array is the only truth. Every action changes the array, saves it and calls <code>render()</code> to redraw the list from scratch. This is exactly the idea React automates, so learning it by hand makes React click later.</li>
+<li><code>localStorage</code> only stores strings, so we save with <code>JSON.stringify</code> and load with <code>JSON.parse</code>.</li>
+<li><code>event.preventDefault()</code> stops the form from reloading the page (the browser&#39;s default since the 1990s).</li>
+<li><code>label.textContent = task.text</code> instead of <code>innerHTML</code>. If someone types <code>&lt;img src=x onerror=alert(1)&gt;</code>, it shows as text instead of running. This is your first defence against <strong>cross-site scripting (XSS)</strong>.</li>
+</ul>
+<p><strong>Try next:</strong> edit a task on double-click, add a &quot;clear done&quot; button, then rebuild the same app in React with <code>npm create vite@latest</code> and compare.</p>
+<h2 id="7-build-along-c-a-full-stack-notes-app">7. Build along (c): a full-stack notes app<a class="h-anchor" href="#7-build-along-c-a-full-stack-notes-app" aria-label="Link to this section">#</a></h2>
+<p>Now the data lives on a server, so any browser sees the same notes. One small Express server does two jobs: it serves the web page from <code>public/</code>, and it answers JSON requests under <code>/api</code>.</p>
+<p><strong>Files:</strong> <code>code/tracks/T01-web/03-notes-fullstack/</code>. Run with <code>npm install</code> then <code>npm start</code>, and open <code>http://localhost:3000</code>.</p>
+<p><code>03-notes-fullstack/package.json</code></p>
+<div class="code-block" data-lang="JSON"><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;notes-fullstack&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;private&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;main&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;server.js&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;scripts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;start&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;node server.js&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;dependencies&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;express&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;^5.1.0&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p><code>03-notes-fullstack/server.js</code></p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-comment">// Full-stack notes: one Express server serves the web page AND a small JSON API.</span>
+<span class="hljs-comment">// Run:  npm install  then  npm start  and open http://localhost:3000</span>
+<span class="hljs-keyword">const</span> express = <span class="hljs-built_in">require</span>(<span class="hljs-string">&quot;express&quot;</span>);
+<span class="hljs-keyword">const</span> fs = <span class="hljs-built_in">require</span>(<span class="hljs-string">&quot;fs&quot;</span>);
+<span class="hljs-keyword">const</span> path = <span class="hljs-built_in">require</span>(<span class="hljs-string">&quot;path&quot;</span>);
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">DATA_FILE</span> = process.<span class="hljs-property">env</span>.<span class="hljs-property">NOTES_FILE</span> || path.<span class="hljs-title function_">join</span>(__dirname, <span class="hljs-string">&quot;notes.json&quot;</span>);
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">load</span> = (<span class="hljs-params"></span>) =&gt;
+  fs.<span class="hljs-title function_">existsSync</span>(<span class="hljs-variable constant_">DATA_FILE</span>) ? <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(fs.<span class="hljs-title function_">readFileSync</span>(<span class="hljs-variable constant_">DATA_FILE</span>, <span class="hljs-string">&quot;utf8&quot;</span>)) : [];
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">save</span> = (<span class="hljs-params">notes</span>) =&gt; fs.<span class="hljs-title function_">writeFileSync</span>(<span class="hljs-variable constant_">DATA_FILE</span>, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(notes, <span class="hljs-literal">null</span>, <span class="hljs-number">2</span>));
+
+<span class="hljs-keyword">const</span> app = <span class="hljs-title function_">express</span>();
+app.<span class="hljs-title function_">use</span>(express.<span class="hljs-title function_">json</span>());
+app.<span class="hljs-title function_">use</span>(express.<span class="hljs-title function_">static</span>(path.<span class="hljs-title function_">join</span>(__dirname, <span class="hljs-string">&quot;public&quot;</span>))); <span class="hljs-comment">// the front end</span>
+
+<span class="hljs-comment">// The API: everything under /api returns JSON, never HTML</span>
+app.<span class="hljs-title function_">get</span>(<span class="hljs-string">&quot;/api/notes&quot;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> res.<span class="hljs-title function_">json</span>(<span class="hljs-title function_">load</span>()));
+
+app.<span class="hljs-title function_">post</span>(<span class="hljs-string">&quot;/api/notes&quot;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> text = <span class="hljs-title class_">String</span>(req.<span class="hljs-property">body</span>?.<span class="hljs-property">text</span> ?? <span class="hljs-string">&quot;&quot;</span>).<span class="hljs-title function_">trim</span>();
+  <span class="hljs-keyword">if</span> (!text || text.<span class="hljs-property">length</span> &gt; <span class="hljs-number">500</span>) {
+    <span class="hljs-keyword">return</span> res.<span class="hljs-title function_">status</span>(<span class="hljs-number">400</span>).<span class="hljs-title function_">json</span>({ <span class="hljs-attr">error</span>: <span class="hljs-string">&quot;Note must be 1 to 500 characters&quot;</span> });
+  }
+  <span class="hljs-keyword">const</span> notes = <span class="hljs-title function_">load</span>();
+  <span class="hljs-keyword">const</span> id = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">max</span>(<span class="hljs-number">0</span>, ...notes.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">n</span>) =&gt;</span> n.<span class="hljs-property">id</span>)) + <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">const</span> note = { id, text, <span class="hljs-attr">created</span>: <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>().<span class="hljs-title function_">toISOString</span>() };
+  notes.<span class="hljs-title function_">unshift</span>(note); <span class="hljs-comment">// newest first</span>
+  <span class="hljs-title function_">save</span>(notes);
+  res.<span class="hljs-title function_">status</span>(<span class="hljs-number">201</span>).<span class="hljs-title function_">json</span>(note);
+});
+
+app.<span class="hljs-title function_">delete</span>(<span class="hljs-string">&quot;/api/notes/:id&quot;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> notes = <span class="hljs-title function_">load</span>();
+  <span class="hljs-keyword">const</span> kept = notes.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">n</span>) =&gt;</span> n.<span class="hljs-property">id</span> !== <span class="hljs-title class_">Number</span>(req.<span class="hljs-property">params</span>.<span class="hljs-property">id</span>));
+  <span class="hljs-keyword">if</span> (kept.<span class="hljs-property">length</span> === notes.<span class="hljs-property">length</span>) <span class="hljs-keyword">return</span> res.<span class="hljs-title function_">status</span>(<span class="hljs-number">404</span>).<span class="hljs-title function_">json</span>({ <span class="hljs-attr">error</span>: <span class="hljs-string">&quot;Not found&quot;</span> });
+  <span class="hljs-title function_">save</span>(kept);
+  res.<span class="hljs-title function_">status</span>(<span class="hljs-number">204</span>).<span class="hljs-title function_">end</span>();
+});
+
+<span class="hljs-variable language_">module</span>.<span class="hljs-property">exports</span> = app;
+
+<span class="hljs-keyword">if</span> (<span class="hljs-built_in">require</span>.<span class="hljs-property">main</span> === <span class="hljs-variable language_">module</span>) {
+  <span class="hljs-keyword">const</span> port = process.<span class="hljs-property">env</span>.<span class="hljs-property">PORT</span> || <span class="hljs-number">3000</span>;
+  app.<span class="hljs-title function_">listen</span>(port, <span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Open http://localhost:<span class="hljs-subst">${port}</span>`</span>));
+}</code></pre></div>
+<p><code>03-notes-fullstack/public/index.html</code></p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;en&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Notes<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+    <span class="hljs-selector-tag">body</span> { <span class="hljs-attribute">font-family</span>: system-ui, sans-serif; <span class="hljs-attribute">max-width</span>: <span class="hljs-number">560px</span>; <span class="hljs-attribute">margin</span>: <span class="hljs-number">3rem</span> auto; <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span> <span class="hljs-number">1rem</span>; }
+    <span class="hljs-selector-tag">form</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.5rem</span>; }
+    <span class="hljs-selector-tag">textarea</span> { <span class="hljs-attribute">flex</span>: <span class="hljs-number">1</span>; <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.6rem</span>; <span class="hljs-attribute">font</span>: inherit; <span class="hljs-attribute">min-height</span>: <span class="hljs-number">3rem</span>; }
+    <span class="hljs-selector-tag">button</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.6rem</span> <span class="hljs-number">1rem</span>; <span class="hljs-attribute">cursor</span>: pointer; }
+    <span class="hljs-selector-class">.note</span> { <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#ddd</span>; <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">8px</span>; <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.8rem</span>; <span class="hljs-attribute">margin</span>: <span class="hljs-number">0.8rem</span> <span class="hljs-number">0</span>;
+            <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">justify-content</span>: space-between; <span class="hljs-attribute">gap</span>: <span class="hljs-number">1rem</span>; <span class="hljs-attribute">white-space</span>: pre-wrap; }
+    <span class="hljs-selector-class">.note</span> small { <span class="hljs-attribute">color</span>: <span class="hljs-number">#888</span>; <span class="hljs-attribute">display</span>: block; <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">0.3rem</span>; }
+    <span class="hljs-selector-id">#status</span> { <span class="hljs-attribute">color</span>: <span class="hljs-number">#b91c1c</span>; <span class="hljs-attribute">min-height</span>: <span class="hljs-number">1.2rem</span>; }
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Notes<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;note-form&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;note-text&quot;</span> <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;Write a note...&quot;</span> <span class="hljs-attr">required</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span>&gt;</span>Save<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;status&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;notes&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;app.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<p><code>03-notes-fullstack/public/app.js</code></p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-comment">// Front end: talks to the API with fetch() and redraws the list.</span>
+<span class="hljs-keyword">const</span> form = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;note-form&quot;</span>);
+<span class="hljs-keyword">const</span> textBox = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;note-text&quot;</span>);
+<span class="hljs-keyword">const</span> notesDiv = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;notes&quot;</span>);
+<span class="hljs-keyword">const</span> statusLine = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;status&quot;</span>);
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">api</span>(<span class="hljs-params">method, url, body</span>) {
+  <span class="hljs-keyword">const</span> res = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(url, {
+    method,
+    <span class="hljs-attr">headers</span>: { <span class="hljs-string">&quot;Content-Type&quot;</span>: <span class="hljs-string">&quot;application/json&quot;</span> },
+    <span class="hljs-attr">body</span>: body ? <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(body) : <span class="hljs-literal">undefined</span>,
+  });
+  <span class="hljs-keyword">if</span> (!res.<span class="hljs-property">ok</span>) {
+    <span class="hljs-keyword">const</span> err = <span class="hljs-keyword">await</span> res.<span class="hljs-title function_">json</span>().<span class="hljs-title function_">catch</span>(<span class="hljs-function">() =&gt;</span> ({}));
+    <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(err.<span class="hljs-property">error</span> || <span class="hljs-string">`Request failed (<span class="hljs-subst">${res.status}</span>)`</span>);
+  }
+  <span class="hljs-keyword">return</span> res.<span class="hljs-property">status</span> === <span class="hljs-number">204</span> ? <span class="hljs-literal">null</span> : res.<span class="hljs-title function_">json</span>();
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">showNotes</span>(<span class="hljs-params">notes</span>) {
+  notesDiv.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&quot;</span>;
+  <span class="hljs-keyword">if</span> (notes.<span class="hljs-property">length</span> === <span class="hljs-number">0</span>) notesDiv.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;No notes yet.&quot;</span>;
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> note <span class="hljs-keyword">of</span> notes) {
+    <span class="hljs-keyword">const</span> div = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;div&quot;</span>);
+    div.<span class="hljs-property">className</span> = <span class="hljs-string">&quot;note&quot;</span>;
+
+    <span class="hljs-keyword">const</span> text = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;div&quot;</span>);
+    text.<span class="hljs-property">textContent</span> = note.<span class="hljs-property">text</span>; <span class="hljs-comment">// safe: user text is never parsed as HTML</span>
+    <span class="hljs-keyword">const</span> when = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;small&quot;</span>);
+    when.<span class="hljs-property">textContent</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(note.<span class="hljs-property">created</span>).<span class="hljs-title function_">toLocaleString</span>();
+    text.<span class="hljs-title function_">append</span>(when);
+
+    <span class="hljs-keyword">const</span> del = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;button&quot;</span>);
+    del.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;Delete&quot;</span>;
+    del.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">removeNote</span>(note.<span class="hljs-property">id</span>));
+
+    div.<span class="hljs-title function_">append</span>(text, del);
+    notesDiv.<span class="hljs-title function_">append</span>(div);
+  }
+}
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">refresh</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-title function_">showNotes</span>(<span class="hljs-keyword">await</span> <span class="hljs-title function_">api</span>(<span class="hljs-string">&quot;GET&quot;</span>, <span class="hljs-string">&quot;/api/notes&quot;</span>));
+    statusLine.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;&quot;</span>;
+  } <span class="hljs-keyword">catch</span> (e) {
+    statusLine.<span class="hljs-property">textContent</span> = e.<span class="hljs-property">message</span>;
+  }
+}
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">removeNote</span>(<span class="hljs-params">id</span>) {
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">await</span> <span class="hljs-title function_">api</span>(<span class="hljs-string">&quot;DELETE&quot;</span>, <span class="hljs-string">`/api/notes/<span class="hljs-subst">${id}</span>`</span>);
+    <span class="hljs-title function_">refresh</span>();
+  } <span class="hljs-keyword">catch</span> (e) {
+    statusLine.<span class="hljs-property">textContent</span> = e.<span class="hljs-property">message</span>;
+  }
+}
+
+form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;submit&quot;</span>, <span class="hljs-title function_">async</span> (event) =&gt; {
+  event.<span class="hljs-title function_">preventDefault</span>();
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">await</span> <span class="hljs-title function_">api</span>(<span class="hljs-string">&quot;POST&quot;</span>, <span class="hljs-string">&quot;/api/notes&quot;</span>, { <span class="hljs-attr">text</span>: textBox.<span class="hljs-property">value</span> });
+    textBox.<span class="hljs-property">value</span> = <span class="hljs-string">&quot;&quot;</span>;
+    <span class="hljs-title function_">refresh</span>();
+  } <span class="hljs-keyword">catch</span> (e) {
+    statusLine.<span class="hljs-property">textContent</span> = e.<span class="hljs-property">message</span>;
+  }
+});
+
+<span class="hljs-title function_">refresh</span>();</code></pre></div>
+<p><strong>What to notice:</strong></p>
+<ul>
+<li><strong>The request cycle.</strong> Click Save, and the browser sends <code>POST /api/notes</code> with JSON. The server checks the text, saves it, and replies <code>201 Created</code> with the new note. The page then calls <code>GET /api/notes</code> and redraws. Open the browser&#39;s Network tab and watch this happen.</li>
+<li><strong>Validate on the server.</strong> The <code>required</code> attribute in the HTML is only a convenience. Anyone can send a request with <code>curl</code> and skip your page entirely, so the server checks length again and replies <code>400</code> for bad input.</li>
+<li><strong>Errors reach the user.</strong> The <code>api()</code> helper turns a failed response into a readable message in the status line, instead of failing silently.</li>
+<li><strong>A JSON file is not a database.</strong> If two requests write at the same moment, one can be lost. That&#39;s fine for learning. For real use, swap in SQLite or PostgreSQL (<a href="../books/T2.html">Track 2</a> shows how).</li>
+</ul>
+<p><strong>Try next:</strong> add editing, add a search box that filters notes, move the API to the FastAPI version from Track 2 (you&#39;ll meet <strong>CORS</strong> when the page and API run on different ports), then deploy it.</p>
+<hr>
+<h2 id="8-working-with-ai-tools-in-this-field">8. Working with AI tools in this field<a class="h-anchor" href="#8-working-with-ai-tools-in-this-field" aria-label="Link to this section">#</a></h2>
+<p><strong>Prompts that get good front-end code:</strong></p>
+<ul>
+<li>Give the stack and limits up front: &quot;Plain HTML, CSS and vanilla JavaScript, no frameworks, no CDN links, must work when opened as a file.&quot;</li>
+<li>Describe behaviour, not just looks: &quot;When the list is empty show &#39;No notes yet&#39;. On a network error show the message in a red line under the form.&quot;</li>
+<li>Ask for accessibility: &quot;Use semantic HTML, labels for every input, and make it keyboard-usable.&quot;</li>
+<li>For a design, attach a screenshot and say which parts matter: &quot;Match the layout and spacing; colours can differ.&quot;</li>
+<li>Ask for small steps: &quot;First only the HTML structure. I&#39;ll ask for CSS after.&quot;</li>
+</ul>
+<p><strong>Reviewing generated code:</strong></p>
+<ul>
+<li>Run it and open the browser console. Red errors are the first thing to fix.</li>
+<li>Resize to phone width (developer tools, device toolbar).</li>
+<li>Search the code for <code>innerHTML</code>, <code>eval</code>, <code>dangerouslySetInnerHTML</code> and <code>document.write</code>, and check each one is safe.</li>
+<li>Check every package it added to <code>package.json</code>. Is it real, well known and needed? Fake or look-alike package names are a known attack.</li>
+<li>Read the diff before you commit, as in <a href="../books/M22.html">Lesson 22</a>.</li>
+</ul>
+<p><strong>Security pitfalls AI tools often create:</strong></p>
+<ul>
+<li><strong>Secrets in front-end code.</strong> An API key in a React file or a <code>NEXT_PUBLIC_</code> variable is visible to every visitor. Keys belong on the server.</li>
+<li><strong>Trusting the client.</strong> Prices, roles or &quot;isAdmin&quot; flags sent from the browser can be edited by anyone. The server must decide.</li>
+<li><strong>XSS.</strong> User text inserted as HTML.</li>
+<li><strong>Wide-open CORS</strong> (<code>*</code>) left in production.</li>
+<li><strong>Outdated packages.</strong> Run <code>npm audit</code> and keep dependencies current.</li>
+</ul>
+<p>For a deeper look at how attackers think about web apps, see <a href="../books/T8.html">Track 8</a>.</p>
+<h2 id="9-jobs-and-next-steps">9. Jobs and next steps<a class="h-anchor" href="#9-jobs-and-next-steps" aria-label="Link to this section">#</a></h2>
+<p><strong>Role names freshers apply for in India:</strong> Frontend Developer, React Developer, Web Developer, Full Stack Developer (often &quot;MERN Stack Developer&quot;), UI Developer, Software Engineer or SDE-1 (web), Associate Software Engineer, and web development internships. Service companies, product companies and startups all hire for these, with startups leaning towards React, Next.js and Node.</p>
+<p><strong>What your portfolio should show:</strong></p>
+<ul>
+<li>Two or three deployed projects with a live link, not just code. At least one full-stack app with a real database and sign-in.</li>
+<li>Clean GitHub repos: a README with a screenshot, how to run it, the stack, and which parts were AI-assisted and what you checked.</li>
+<li>Responsive design and basic accessibility (try your site with only the keyboard).</li>
+<li>One project with an AI feature that you built carefully, such as a chat box over your own notes using the RAG ideas from <a href="../books/M19.html">Lesson 19</a>, with the API key kept on the server.</li>
+<li>Commits over weeks, not one giant commit, so reviewers can see how you work.</li>
+</ul>
+<p><strong>Next steps:</strong> rebuild project 2 in React and TypeScript, rebuild project 3 with Next.js and PostgreSQL, then go deeper on the server side with <a href="../books/T2.html">Track 2</a> or take your web skills to phones with <a href="../books/T3.html">Track 3</a>.</p>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>HTML / CSS / JavaScript</strong>: structure, style and behaviour of a page</li>
+<li><strong>Semantic HTML</strong>: tags that describe meaning (<code>nav</code>, <code>article</code>) rather than only looks</li>
+<li><strong>Responsive design</strong>: one page that adapts to any screen size, using media queries, Flexbox and Grid</li>
+<li><strong>DOM</strong>: the browser&#39;s live tree of the page that JavaScript can change</li>
+<li><strong>localStorage</strong>: small key-value storage inside the browser, kept between visits</li>
+<li><strong>AJAX / fetch</strong>: getting data from a server in the background without reloading the page</li>
+<li><strong>SPA</strong>: single-page app, where JavaScript draws every screen after one page load</li>
+<li><strong>Framework / meta-framework</strong>: React for building UIs; Next.js for routing, server rendering and deploy on top of React</li>
+<li><strong>XSS</strong>: cross-site scripting, when user input runs as code in other users&#39; browsers</li>
+<li><strong>CORS</strong>: browser rules on which other sites a page&#39;s JavaScript may call</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>In the to-do app, why do we redraw the whole list in <code>render()</code> instead of adding one <code>&lt;li&gt;</code> at a time, and what library does this idea lead to?</li>
+<li>The notes form has <code>required</code> on the textarea. Why does the server still check the text length?</li>
+<li>What could go wrong if <code>showNotes()</code> used <code>div.innerHTML = note.text</code>? Give an example input.</li>
+<li>An AI tool generated a React app with <code>const API_KEY = &quot;sk-...&quot;</code> at the top of <code>App.jsx</code>. What is the problem, and where should the key go instead?</li>
+</ol>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="T1" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><span class="pn pn-prev is-empty"></span><a class="pn pn-next part-T" href="../books/T2.html" rel="next" data-book="T2"><small>Next → on the Build-along tracks wing</small><strong>T2: Backend development and APIs</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

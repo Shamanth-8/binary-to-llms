@@ -1,0 +1,32 @@
+{
+  "name": "binary-to-llms-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "From binary to LLMs: a free computing library with one floor per year and one book per idea, built from Markdown into plain HTML.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Shamanth-8/binary-to-llms.git"
+  },
+  "homepage": "https://github.com/Shamanth-8/binary-to-llms",
+  "library": {
+    "repo": "Shamanth-8/binary-to-llms",
+    "branch": "main",
+    "siteUrl": ""
+  },
+  "scripts": {
+    "catalogue": "python3 library/build_library.py",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-site.mjs",
+    "test": "node scripts/build.mjs && node scripts/check-site.mjs",
+    "serve": "python3 -m http.server 8000 -d site"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "highlight.js": "11.11.1",
+    "marked": "18.4.5"
+  }
+}

@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C5: Computer networks · Binary to LLMs</title>
+<meta name="description" content="Computer networks. The OSI and TCP/IP layer models; Ethernet, MAC addresses and ARP; IP addressing and subnetting with worked examples, and routing; DNS step by step, down to the bytes; TCP (handshake, reliability, flow and congestion control) versus UDP, and ports and sockets; HTTP/1.1 vs 2 vs 3,…">
+<meta property="og:title" content="C5: Computer networks · Binary to LLMs">
+<meta property="og:description" content="Computer networks. The OSI and TCP/IP layer models; Ethernet, MAC addresses and ARP; IP addressing and subnetting with worked examples, and routing; DNS step by step, down to the bytes; TCP (handshake, reliability, flow and congestion control) versus UDP, and ports and sockets; HTTP/1.1 vs 2 vs 3,…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-C" data-book="C5" data-next="books/C6.html" data-prev="books/C4.html" data-up="floors/1975.html" data-down="floors/1973.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#2-layers">2. Layers</a></li><li class="toc-2"><a href="#3-ethernet-mac-addresses-and-arp">3. Ethernet, MAC addresses and ARP</a></li><li class="toc-2"><a href="#4-ip-addresses-and-subnetting">4. IP addresses and subnetting</a></li><li class="toc-2"><a href="#5-routing">5. Routing</a></li><li class="toc-2"><a href="#6-dns-step-by-step">6. DNS, step by step</a></li><li class="toc-2"><a href="#7-ports-and-sockets">7. Ports and sockets</a></li><li class="toc-2"><a href="#8-tcp-reliable-streams-over-an-unreliable-network">8. TCP: reliable streams over an unreliable network</a></li><li class="toc-2"><a href="#9-udp">9. UDP</a></li><li class="toc-2"><a href="#10-http-11-2-and-3">10. HTTP: 1.1, 2 and 3</a></li><li class="toc-2"><a href="#11-tls-the-s-in-https">11. TLS: the S in HTTPS</a></li><li class="toc-2"><a href="#12-nat-load-balancers-and-cdns">12. NAT, load balancers and CDNs</a></li><li class="toc-2"><a href="#13-tools-of-the-trade">13. Tools of the trade</a></li><li class="toc-2"><a href="#14-how-ai-is-changing-it">14. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-C" data-book-page="C5">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1974.html">Floor 1974</a></li><li><span aria-current="page">C5: Computer networks</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-C">C</span> CS core · CS core (the university syllabus, explained)</p>
+  <h1><span class="book-head-id">C5</span> Computer networks</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who has called an API or deployed a web app and wants to know what happens between &quot;send&quot; and &quot;200 OK&quot; · <strong>Before this:</strong> <a href="../books/M10.html">Lesson 10</a> · <strong>Time to read:</strong> about 65 minutes, plus an hour of building</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="C5" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/cs-core/C05-computer-networks.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>The <strong>OSI</strong> and <strong>TCP/IP</strong> layer models</li><li><strong>Ethernet</strong>, <strong>MAC</strong> addresses and <strong>ARP</strong></li><li><strong>IP addressing</strong> and <strong>subnetting</strong> with worked examples, and <strong>routing</strong></li><li><strong>DNS</strong> step by step, down to the bytes</li><li><strong>TCP</strong> (handshake, reliability, flow and congestion control) versus <strong>UDP</strong>, and <strong>ports</strong> and <strong>sockets</strong></li><li><strong>HTTP/1.1 vs 2 vs 3</strong>, <strong>QUIC</strong>, and the <strong>TLS</strong> handshake</li><li><strong>NAT</strong>, <strong>load balancers</strong> and <strong>CDNs</strong>, and the everyday tools</li><li>Build along: TCP echo servers and clients in Python and C, a UDP demo, and an HTTP server from raw sockets</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-M" href="../books/M10.html" data-book="M10" title="The internet and the web"><span class="chip-id">M10</span><span class="chip-title">The internet and the web</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1974.html"><span class="chip-id">1974</span><span class="chip-title">Floor 1974</span></a><a class="chip chip-floor" href="../floors/1983.html"><span class="chip-id">1983</span><span class="chip-title">Floor 1983</span></a><a class="chip chip-floor" href="../floors/2015.html"><span class="chip-id">2015</span><span class="chip-title">Floor 2015</span></a><a class="chip chip-floor" href="../floors/2022.html"><span class="chip-id">2022</span><span class="chip-title">Floor 2022</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C05-networks"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/cs-core/C05-networks</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1969</td>
+<td><strong>ARPANET</strong> links its first four sites</td>
+</tr>
+<tr><td>1973</td>
+<td><strong>Ethernet</strong> invented at Xerox PARC (Robert Metcalfe and colleagues)</td>
+</tr>
+<tr><td>1974</td>
+<td>Vint Cerf and Bob Kahn publish the design that became <strong>TCP/IP</strong></td>
+</tr>
+<tr><td>1983</td>
+<td>ARPANET switches to TCP/IP on 1 January; <strong>DNS</strong> designed by Paul Mockapetris</td>
+</tr>
+<tr><td>1984</td>
+<td>ISO publishes the <strong>OSI</strong> model</td>
+</tr>
+<tr><td>1989 to 1991</td>
+<td>Tim Berners-Lee creates the <strong>Web</strong> at CERN</td>
+</tr>
+<tr><td>1993 to 1994</td>
+<td>CIDR addressing, and <strong>NAT</strong> as a stopgap for the IPv4 shortage</td>
+</tr>
+<tr><td>1997</td>
+<td><strong>HTTP/1.1</strong></td>
+</tr>
+<tr><td>1998</td>
+<td><strong>IPv6</strong> standardised</td>
+</tr>
+<tr><td>2015</td>
+<td><strong>HTTP/2</strong></td>
+</tr>
+<tr><td>2018</td>
+<td><strong>TLS 1.3</strong></td>
+</tr>
+<tr><td>2021 to 2022</td>
+<td><strong>QUIC</strong> and <strong>HTTP/3</strong></td>
+</tr>
+</tbody></table></div>
+<p>The design idea has held since the 1970s: a simple network that just moves packets, with the intelligence (reliability, encryption, applications) in the computers at the edges.</p>
+<h2 id="2-layers">2. Layers<a class="h-anchor" href="#2-layers" aria-label="Link to this section">#</a></h2>
+<p>Sending a photo across the world involves signals, local delivery, global addressing, reliability and meaning. Each is a separate problem, so networks are built in <strong>layers</strong>. Each layer adds its own <strong>header</strong> in front of the data (<strong>encapsulation</strong>).</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>OSI layer</th>
+<th>TCP/IP layer</th>
+<th>Job</th>
+<th>Examples</th>
+<th>Data unit</th>
+</tr></thead>
+<tbody><tr><td>7 Application, 6 Presentation, 5 Session</td>
+<td>Application</td>
+<td>meaning, encoding, encryption</td>
+<td>HTTP, DNS, SSH, TLS</td>
+<td>message</td>
+</tr>
+<tr><td>4 Transport</td>
+<td>Transport</td>
+<td>process to process delivery</td>
+<td><strong>TCP</strong>, <strong>UDP</strong>, QUIC</td>
+<td>segment / datagram</td>
+</tr>
+<tr><td>3 Network</td>
+<td>Internet</td>
+<td>host to host across networks</td>
+<td><strong>IP</strong>, ICMP</td>
+<td>packet</td>
+</tr>
+<tr><td>2 Data link, 1 Physical</td>
+<td>Link</td>
+<td>one local network; bits as signals</td>
+<td><strong>Ethernet</strong>, Wi-Fi, fibre</td>
+<td>frame</td>
+</tr>
+</tbody></table></div>
+<p>OSI&#39;s 7 layers are the vocabulary (&quot;a layer 7 load balancer&quot;); TCP/IP&#39;s 4 match what runs. A web request is nested envelopes:</p>
+<div class="code-block"><pre><code class="hljs">[ Ethernet header | IP header | TCP header | &quot;GET / HTTP/1.1 ...&quot; | Ethernet trailer ]
+   who on this LAN   which host   which program   what you want</code></pre></div>
+<p>Routers open only the Ethernet and IP envelopes; only the destination opens TCP and HTTP.</p>
+<h2 id="3-ethernet-mac-addresses-and-arp">3. Ethernet, MAC addresses and ARP<a class="h-anchor" href="#3-ethernet-mac-addresses-and-arp" aria-label="Link to this section">#</a></h2>
+<p>On one local network, devices exchange <strong>frames</strong>. Every network card has a 48-bit <strong>MAC address</strong> like <code>3c:22:fb:9a:10:4e</code> (the first half identifies the maker).</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Frame field</th>
+<th>Size</th>
+<th>Purpose</th>
+</tr></thead>
+<tbody><tr><td>Destination MAC</td>
+<td>6 bytes</td>
+<td>receiver (<code>ff:ff:ff:ff:ff:ff</code> = everyone, a <strong>broadcast</strong>)</td>
+</tr>
+<tr><td>Source MAC</td>
+<td>6 bytes</td>
+<td>sender</td>
+</tr>
+<tr><td>EtherType</td>
+<td>2 bytes</td>
+<td>what&#39;s inside: 0x0800 IPv4, 0x86DD IPv6, 0x0806 ARP</td>
+</tr>
+<tr><td>Payload</td>
+<td>46 to 1500 bytes</td>
+<td>the IP packet; 1500 is the <strong>MTU</strong></td>
+</tr>
+<tr><td>Frame check sequence</td>
+<td>4 bytes</td>
+<td>CRC to detect corrupted bits</td>
+</tr>
+</tbody></table></div>
+<p>A <strong>switch</strong> learns which MAC is on which port and forwards frames only where needed. MAC addresses never cross the internet; IP does that.</p>
+<p>To send to the router at <code>192.168.1.1</code>, your laptop needs its MAC. <strong>ARP</strong> broadcasts &quot;Who has 192.168.1.1? Tell 192.168.1.130&quot;, the router replies with its MAC, and the answer is cached for a few minutes (<code>ip neigh</code> on Linux). ARP has no authentication, so a malicious device can answer for someone else (<strong>ARP spoofing</strong>), one reason sensitive traffic should use TLS. IPv6 uses Neighbor Discovery instead.</p>
+<h2 id="4-ip-addresses-and-subnetting">4. IP addresses and subnetting<a class="h-anchor" href="#4-ip-addresses-and-subnetting" aria-label="Link to this section">#</a></h2>
+<p>An <strong>IPv4 address</strong> is 32 bits written as four decimal bytes: <code>192.168.1.130</code>. It has a <strong>network</strong> part and a <strong>host</strong> part, split by the <strong>prefix length</strong> in <strong>CIDR</strong> notation (<code>/24</code> = first 24 bits are network), or equivalently a <strong>subnet mask</strong>:</p>
+<div class="code-block"><pre><code class="hljs">/24  mask 255.255.255.0    11111111 11111111 11111111 00000000
+/26  mask 255.255.255.192  11111111 11111111 11111111 11000000</code></pre></div>
+<ul>
+<li><strong>Network address</strong> = address AND mask</li>
+<li><strong>Broadcast address</strong> = network address with all host bits set to 1</li>
+<li><strong>Usable hosts</strong> = 2^(host bits) minus 2 (network and broadcast are reserved)</li>
+</ul>
+<p><strong>Example 1: 192.168.1.130/24.</strong> 8 host bits. Network 192.168.1.0, broadcast 192.168.1.255, hosts .1 to .254: <strong>254</strong> usable. A typical home network.</p>
+<p><strong>Example 2: 192.168.1.130/26.</strong> 6 host bits. Last byte 130 = <code>10000010</code>, mask byte 192 = <code>11000000</code>, AND = <code>10000000</code> = 128. Network <strong>192.168.1.128</strong>; set the 6 host bits: <code>10111111</code> = 191, broadcast <strong>192.168.1.191</strong>; hosts .129 to .190: <strong>62</strong> usable. A /24 splits into four /26s starting at .0, .64, .128 and .192, one per college lab, say.</p>
+<p><strong>Example 3: 10.20.30.40/22.</strong> Mask 255.255.252.0, so the split falls inside the third byte: 30 = <code>00011110</code> AND 252 = <code>11111100</code> gives <code>00011100</code> = 28. Network <strong>10.20.28.0</strong>, broadcast <strong>10.20.31.255</strong>, 2^10 minus 2 = <strong>1022</strong> hosts.</p>
+<p><code>subnet.py</code> does exactly this with bit operators and checks against Python&#39;s <code>ipaddress</code> module:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">mask = (<span class="hljs-number">0xFFFFFFFF</span> &lt;&lt; (<span class="hljs-number">32</span> - prefix)) &amp; <span class="hljs-number">0xFFFFFFFF</span>   <span class="hljs-comment"># prefix ones, then zeros</span>
+network = to_int(ip) &amp; mask                         <span class="hljs-comment"># keep the network bits</span>
+broadcast = network | (~mask &amp; <span class="hljs-number">0xFFFFFFFF</span>)          <span class="hljs-comment"># set all host bits to 1</span></code></pre></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Special range</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody><tr><td><code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code></td>
+<td><strong>private</strong>: inside homes, offices and clouds, never routed publicly</td>
+</tr>
+<tr><td><code>127.0.0.0/8</code></td>
+<td><strong>loopback</strong>: <code>127.0.0.1</code> is &quot;this machine&quot; (all our code uses it)</td>
+</tr>
+<tr><td><code>169.254.0.0/16</code></td>
+<td>link-local: self-assigned when no address is available</td>
+</tr>
+</tbody></table></div>
+<p>IPv4 has only about 4.3 billion addresses. <strong>IPv6</strong> uses 128 bits written in hex (<code>2001:db8::1</code>), enough never to run out; many Indian mobile networks give phones IPv6 addresses today. Devices usually get their address, router and DNS server from <strong>DHCP</strong>.</p>
+<h2 id="5-routing">5. Routing<a class="h-anchor" href="#5-routing" aria-label="Link to this section">#</a></h2>
+<p>Your computer asks one question: is the destination on my subnet? If yes, deliver directly; if no, send it to the <strong>default gateway</strong> (your router). Every router has a <strong>routing table</strong> and picks the <strong>longest prefix match</strong>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Destination</th>
+<th>Next hop</th>
+</tr></thead>
+<tbody><tr><td>10.20.0.0/16</td>
+<td>interface eth1</td>
+</tr>
+<tr><td>10.20.28.0/22</td>
+<td>router 10.0.0.2</td>
+</tr>
+<tr><td>0.0.0.0/0 (default)</td>
+<td>the internet provider</td>
+</tr>
+</tbody></table></div>
+<p>A packet for 10.20.30.40 matches the first two; /22 is more specific, so it goes to 10.0.0.2. Each packet carries a <strong>TTL</strong> that every router decreases; at zero it is dropped, which stops loops (and powers <code>traceroute</code>). Inside an organisation routers share routes with protocols like <strong>OSPF</strong>; between the tens of thousands of separate networks (<strong>autonomous systems</strong>: providers, clouds, big companies) routes travel by <strong>BGP</strong>, which runs on trust, so one bad BGP announcement can knock big sites offline.</p>
+<h2 id="6-dns-step-by-step">6. DNS, step by step<a class="h-anchor" href="#6-dns-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>The <strong>domain name system</strong> maps names to addresses. Typing <code>www.example.com</code>:</p>
+<ol>
+<li><strong>Caches.</strong> The browser and OS check for a recent, unexpired answer.</li>
+<li><strong>Recursive resolver.</strong> Otherwise your computer sends one query (usually a UDP packet to port 53) to a resolver run by your provider or a public service.</li>
+<li><strong>Root.</strong> If the resolver has nothing cached it asks a <strong>root server</strong>, which replies &quot;ask the <code>.com</code> servers&quot;. There are 13 named root server identities, each copied in many places worldwide.</li>
+<li><strong>TLD.</strong> The <code>.com</code> servers reply &quot;ask <code>example.com</code>&#39;s name servers&quot;.</li>
+<li><strong>Authoritative.</strong> <code>example.com</code>&#39;s name server answers with an <strong>A record</strong> (IPv4) or <strong>AAAA record</strong> (IPv6).</li>
+<li>The resolver returns it and caches it for the record&#39;s <strong>TTL</strong> (say 300 seconds).</li>
+</ol>
+<p>Other records: <strong>CNAME</strong> (alias), <strong>MX</strong> (mail server), <strong>TXT</strong> (text, used for verification), <strong>NS</strong> (which servers are authoritative).</p>
+<p><code>dns_packet.py</code> builds the real query bytes without sending them. For <code>example.com</code> it is 29 bytes:</p>
+<div class="code-block"><pre><code class="hljs">  0000  12 34 01 00 00 01 00 00 00 00 00 00 07 65 78 61  .4...........exa
+  0010  6d 70 6c 65 03 63 6f 6d 00 00 01 00 01           mple.com.....</code></pre></div>
+<p><code>12 34</code> is an ID to match the reply, <code>01 00</code> asks for recursion, <code>00 01</code> means one question. The name is length-prefixed labels: <code>07</code> &quot;example&quot;, <code>03</code> &quot;com&quot;, <code>00</code> end. Then type A (<code>00 01</code>) and class IN (<code>00 01</code>). Classic DNS is unencrypted, so anyone on the path sees what you look up; <strong>DNS over HTTPS</strong> and <strong>DNS over TLS</strong> fix that.</p>
+<h2 id="7-ports-and-sockets">7. Ports and sockets<a class="h-anchor" href="#7-ports-and-sockets" aria-label="Link to this section">#</a></h2>
+<p>An IP address reaches a <em>computer</em>; a 16-bit <strong>port</strong> reaches a <em>program</em>. A connection is identified by protocol, source IP and port, destination IP and port. Well-known ports: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS (also HTTP/3 over UDP), 5432 PostgreSQL, 6379 Redis. Ports below 1024 need admin rights to bind on Linux. A client&#39;s side gets a temporary <strong>ephemeral port</strong>; our echo client printed <code>127.0.0.1:46638</code>.</p>
+<p>A <strong>socket</strong> is the OS handle you read and write like a file:</p>
+<div class="code-block"><pre><code class="hljs">server:  socket() -&gt; bind(addr, port) -&gt; listen() -&gt; accept() -&gt; recv()/send() -&gt; close()
+client:  socket() -&gt; connect(addr, port) ------------------------&gt; send()/recv() -&gt; close()</code></pre></div>
+<p>The kernel does the TCP work; your program reads and writes bytes. Python&#39;s <code>socket</code> module wraps the same C calls, so the Python and C build-alongs look almost identical.</p>
+<h2 id="8-tcp-reliable-streams-over-an-unreliable-network">8. TCP: reliable streams over an unreliable network<a class="h-anchor" href="#8-tcp-reliable-streams-over-an-unreliable-network" aria-label="Link to this section">#</a></h2>
+<p>IP is <strong>best effort</strong>: packets can be lost, duplicated or reordered. <strong>TCP</strong> builds a reliable, ordered <strong>byte stream</strong> on top.</p>
+<p><strong>The three-way handshake:</strong></p>
+<div class="code-block"><pre><code class="hljs">client                                  server
+  | -- SYN, seq=1000 -------------------&gt;  |   &quot;my bytes start at 1000&quot;
+  | &lt;-- SYN-ACK, seq=5000, ack=1001 -----  |   &quot;mine start at 5000; I expect your 1001&quot;
+  | -- ACK, ack=5001 -------------------&gt;  |   connection established</code></pre></div>
+<p>Starting numbers are random, making fake packets hard to inject. The handshake costs one round trip before data flows. Closing uses FIN from each side; the side that closes first waits in <strong>TIME_WAIT</strong> so stray old packets can&#39;t confuse a new connection, which is why our servers set <code>SO_REUSEADDR</code> to restart without &quot;address already in use&quot;.</p>
+<p><strong>Reliability.</strong> Every byte has a <strong>sequence number</strong>; the receiver <strong>ACKs</strong> &quot;everything up to byte N&quot;. Missing ACK after a timeout (estimated from measured round-trip times) means <strong>retransmit</strong>. Three duplicate ACKs suggest one lost segment, so it is resent at once (<strong>fast retransmit</strong>). The receiver reorders, drops duplicates, and checksums catch corruption.</p>
+<p><strong>Flow control</strong> protects the receiver: each ACK carries a <strong>receive window</strong> (&quot;room for this many more bytes&quot;), and the sender never has more unacknowledged data in flight. This is the <strong>sliding window</strong>.</p>
+<p><strong>Congestion control</strong> protects the routers in between. The sender also keeps a <strong>congestion window</strong> and sends no more than the smaller window allows:</p>
+<ol>
+<li><strong>Slow start</strong>: double the window every round trip (exponential, despite the name).</li>
+<li><strong>Congestion avoidance</strong>: past a threshold, grow by about one segment per round trip.</li>
+<li><strong>On loss</strong>: cut the window, roughly in half. This &quot;additive increase, multiplicative decrease&quot; (AIMD) shares links fairly.</li>
+</ol>
+<p>Linux uses <strong>CUBIC</strong> by default; Google&#39;s <strong>BBR</strong> (2016) estimates bottleneck bandwidth and round-trip time directly instead of waiting for loss.</p>
+<p><strong>A stream, not messages.</strong> Send &quot;hello&quot; and &quot;world&quot; and the other side may read &quot;hellowor&quot; then &quot;ld&quot;. Your protocol must mark message ends: a newline, a length prefix, or HTTP&#39;s <code>Content-Length</code>. This is the classic beginner bug, and why our client loops:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">got = <span class="hljs-string">b&quot;&quot;</span>
+<span class="hljs-keyword">while</span> <span class="hljs-built_in">len</span>(got) &lt; <span class="hljs-built_in">len</span>(data):
+    chunk = s.recv(<span class="hljs-number">4096</span>)
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> chunk:
+        <span class="hljs-keyword">raise</span> ConnectionError(<span class="hljs-string">&quot;server closed early&quot;</span>)
+    got += chunk</code></pre></div>
+<h2 id="9-udp">9. UDP<a class="h-anchor" href="#9-udp" aria-label="Link to this section">#</a></h2>
+<p><strong>UDP</strong> adds just ports and a checksum to IP, in an 8-byte header (TCP&#39;s is at least 20). No handshake, ACKs, retransmission, ordering or congestion control; each <code>sendto</code> is one <strong>datagram</strong> that arrives whole or not at all.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th></th>
+<th>TCP</th>
+<th>UDP</th>
+</tr></thead>
+<tbody><tr><td>Connection</td>
+<td>handshake first</td>
+<td>none</td>
+</tr>
+<tr><td>Reliable and ordered</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr><td>Message boundaries</td>
+<td>no, a byte stream</td>
+<td>yes</td>
+</tr>
+<tr><td>Used for</td>
+<td>web, APIs, email, SSH, databases</td>
+<td>DNS, video calls, games, live streams, QUIC</td>
+</tr>
+</tbody></table></div>
+<p>For a video call a late packet is useless, so skipping beats waiting. <code>udp_echo.py</code> shows the API: no <code>listen</code>, <code>accept</code> or <code>connect</code>, just <code>sendto</code>, <code>recvfrom</code> and a timeout because a reply may never come.</p>
+<h2 id="10-http-11-2-and-3">10. HTTP: 1.1, 2 and 3<a class="h-anchor" href="#10-http-11-2-and-3" aria-label="Link to this section">#</a></h2>
+<p>An HTTP/1.1 request is text with <code>\r\n</code> line endings and a blank line before any body:</p>
+<div class="code-block"><pre><code class="hljs">GET /api/time HTTP/1.1
+Host: 127.0.0.1:8080
+Accept: */*
+
+</code></pre></div>
+<div class="code-block"><pre><code class="hljs">HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 26
+Connection: close
+
+{&quot;unix_time&quot;: 1798356916}</code></pre></div>
+<p>Methods: GET, POST, PUT, PATCH, DELETE. Status: 2xx success, 3xx redirect, 4xx client error (404 not found, 429 too many requests), 5xx server error.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Version</th>
+<th>Transport</th>
+<th>Key change</th>
+<th>Remaining problem</th>
+</tr></thead>
+<tbody><tr><td><strong>HTTP/1.1</strong> (1997)</td>
+<td>TCP</td>
+<td>text; <strong>keep-alive</strong> reuses connections</td>
+<td>one request at a time per connection, so browsers open about 6 per site; a slow response blocks those behind it (<strong>head-of-line blocking</strong>)</td>
+</tr>
+<tr><td><strong>HTTP/2</strong> (2015)</td>
+<td>TCP</td>
+<td>binary <strong>frames</strong>, many <strong>streams</strong> multiplexed on one connection, compressed headers</td>
+<td>one lost TCP packet stalls <em>every</em> stream, since TCP delivers bytes in order</td>
+</tr>
+<tr><td><strong>HTTP/3</strong> (2022)</td>
+<td><strong>QUIC</strong> over UDP</td>
+<td>streams independent at transport level; TLS 1.3 built in</td>
+<td>UDP is sometimes blocked, so browsers fall back to HTTP/2</td>
+</tr>
+</tbody></table></div>
+<p><strong>QUIC</strong>, begun at Google and standardised in 2021, rebuilds TCP&#39;s reliability and congestion control over UDP, plus: transport and encryption set up together in one round trip (zero when resuming), a lost packet delays only its own stream, connections identified by an ID so switching from Wi-Fi to mobile data doesn&#39;t break them, and encryption of almost everything. It sits on UDP because middleboxes across the internet only pass TCP and UDP.</p>
+<h2 id="11-tls-the-s-in-https">11. TLS: the S in HTTPS<a class="h-anchor" href="#11-tls-the-s-in-https" aria-label="Link to this section">#</a></h2>
+<p><strong>TLS</strong> gives <strong>confidentiality</strong>, <strong>integrity</strong> and <strong>authentication</strong> (you really are talking to <code>example.com</code>). TLS 1.3 needs one round trip:</p>
+<ol>
+<li><strong>ClientHello</strong>: supported cipher suites, a random number, and a <strong>key share</strong>: the client&#39;s half of an elliptic-curve Diffie-Hellman exchange.</li>
+<li><strong>ServerHello</strong>: the chosen cipher and the server&#39;s key share. Both sides now compute the same secret, which never crossed the wire. Everything after is encrypted.</li>
+<li>The server sends its <strong>certificate</strong> (public key and domain name, signed by a <strong>certificate authority</strong>), a <strong>CertificateVerify</strong> signature proving it holds the private key, and <strong>Finished</strong>.</li>
+<li>The client checks the chain up to a root CA its OS trusts and that the name matches, then sends <strong>Finished</strong>. Data flows.</li>
+</ol>
+<p>Public-key maths is slow but lets strangers agree on a secret; that secret drives a fast <strong>symmetric</strong> cipher (AES-GCM or ChaCha20-Poly1305) for the data. Fresh Diffie-Hellman keys per connection give <strong>forward secrecy</strong>: stealing the server&#39;s key later doesn&#39;t decrypt recorded traffic. A new HTTPS connection over TCP costs one round trip for TCP and one for TLS before the first request; QUIC folds them into one.</p>
+<h2 id="12-nat-load-balancers-and-cdns">12. NAT, load balancers and CDNs<a class="h-anchor" href="#12-nat-load-balancers-and-cdns" aria-label="Link to this section">#</a></h2>
+<p><strong>NAT.</strong> Your home has one public IPv4 address and many private ones. When your phone sends from <code>192.168.1.20:51000</code>, the router rewrites the source to <code>&lt;public IP&gt;:40001</code>, records the mapping, and rewrites replies back. NAT stretched IPv4 for decades but stops outsiders reaching devices directly, so video calls and games use tricks (STUN, TURN) to connect. Many mobile networks add <strong>carrier-grade NAT</strong> shared by thousands of customers.</p>
+<p><strong>Load balancers</strong> spread connections over many servers behind one address. <strong>Layer 4</strong> balancers forward whole TCP connections by IP and port; <strong>layer 7</strong> balancers understand HTTP, route <code>/api</code> and <code>/images</code> differently, end TLS and retry failures. Methods include <strong>round robin</strong>, <strong>least connections</strong> and <strong>consistent hashing</strong> (the same user lands on the same server, and adding a server moves only a small share). <strong>Health checks</strong> drop dead servers.</p>
+<p><strong>CDNs.</strong> Light in fibre needs tens of milliseconds to cross continents. A <strong>content delivery network</strong> keeps copies on <strong>edge servers</strong> in hundreds of cities, so a user in Bangalore fetches from nearby. CDNs often use <strong>anycast</strong> (one IP announced from many places, BGP picks the nearest), and origins control freshness with headers like <code>Cache-Control: max-age=3600</code>.</p>
+<h2 id="13-tools-of-the-trade">13. Tools of the trade<a class="h-anchor" href="#13-tools-of-the-trade" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Tool</th>
+<th>What it does</th>
+<th>Try</th>
+</tr></thead>
+<tbody><tr><td><code>ping</code></td>
+<td>ICMP echo: reachable? round-trip time?</td>
+<td><code>ping -c 3 127.0.0.1</code></td>
+</tr>
+<tr><td><code>traceroute</code></td>
+<td>sends packets with TTL 1, 2, 3 ...; each router that drops one reports back, revealing the path</td>
+<td><code>traceroute example.com</code></td>
+</tr>
+<tr><td><code>dig</code></td>
+<td>queries DNS directly, with TTLs</td>
+<td><code>dig example.com A</code>, <code>dig +trace example.com</code></td>
+</tr>
+<tr><td><code>curl</code></td>
+<td>HTTP from the terminal; <code>-v</code> shows headers and TLS summary</td>
+<td><code>curl -v http://127.0.0.1:8080/</code></td>
+</tr>
+<tr><td><code>ss</code></td>
+<td>lists sockets and listening ports</td>
+<td><code>ss -tlnp</code></td>
+</tr>
+<tr><td><code>tcpdump</code></td>
+<td>captures packets, one line each</td>
+<td><code>sudo tcpdump -i lo -n port 9000</code></td>
+</tr>
+<tr><td>Wireshark</td>
+<td>the same captures with every layer decoded and &quot;follow TCP stream&quot;</td>
+<td>filter <code>tcp.port == 9000</code></td>
+</tr>
+</tbody></table></div>
+<p>Under <code>tcpdump</code>, the echo demo shows section 8 live: <code>[S]</code> (SYN), <code>[S.]</code> (SYN-ACK), <code>[.]</code> (ACK), data as <code>[P.]</code>, then <code>[F.]</code> (FIN). A line looks roughly like <code>IP 127.0.0.1.46638 &gt; 127.0.0.1.9000: Flags [S], seq 1234567, win 65495, length 0</code>. (Illustrative only: <code>tcpdump</code> wasn&#39;t available on the test machine and needs admin rights.)</p>
+<h2 id="14-how-ai-is-changing-it">14. How AI is changing it<a class="h-anchor" href="#14-how-ai-is-changing-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Traffic shape.</strong> LLM APIs stream tokens over long-lived HTTP responses, often as <strong>server-sent events</strong>, so timeouts and load balancers tuned for quick requests need adjusting.</li>
+<li><strong>Inside data centres.</strong> Training on thousands of GPUs is limited as much by the network as by the chips; high-bandwidth, low-latency GPU fabrics are now core AI infrastructure.</li>
+<li><strong>Operations.</strong> Assistants help read packet captures, failing TLS handshakes and logs, but can be confidently wrong; the tools above are how you verify.</li>
+<li><strong>Security.</strong> Defenders use machine learning to spot unusual traffic; attackers use AI for better phishing. Knowing the protocols lets you tell a real anomaly from noise.</li>
+</ul>
+<hr>
+<h2 id="build-along">Build along<a class="h-anchor" href="#build-along" aria-label="Link to this section">#</a></h2>
+<p>All code is in <a href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/cs-core/C05-networks" class="ext code-link" rel="noopener">code/cs-core/C05-networks/</a>. Everything binds and connects to <code>127.0.0.1</code> only.</p>
+<p><strong>1. TCP echo in Python</strong> (two terminals):</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">python3 echo_server.py                       <span class="hljs-comment"># terminal 1</span>
+python3 echo_client.py <span class="hljs-string">&quot;hello&quot;</span> <span class="hljs-string">&quot;namaskara&quot;</span>   <span class="hljs-comment"># terminal 2</span></code></pre></div>
+<div class="code-block"><pre><code class="hljs">connected: my side is 127.0.0.1:46638 (an ephemeral port)
+echo: hello
+echo: namaskara</code></pre></div>
+<p>The server&#39;s core (condensed; the file adds comments and logging):</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">with</span> socket.socket(socket.AF_INET, socket.SOCK_STREAM) <span class="hljs-keyword">as</span> srv:   <span class="hljs-comment"># IPv4, TCP</span>
+    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, <span class="hljs-number">1</span>)
+    srv.bind((<span class="hljs-string">&quot;127.0.0.1&quot;</span>, <span class="hljs-number">9000</span>))
+    srv.listen()
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+        conn, addr = srv.accept()          <span class="hljs-comment"># a finished three-way handshake</span>
+        <span class="hljs-keyword">with</span> conn:
+            <span class="hljs-keyword">while</span> data := conn.recv(<span class="hljs-number">4096</span>): <span class="hljs-comment"># b&quot;&quot; means the client closed</span>
+                conn.sendall(data)</code></pre></div>
+<p><strong>2. The same in C.</strong> <code>make</code>, then <code>./echo_server</code> (port 9001) and <code>./echo_client 9001 hello namaskara</code>. Same calls, <code>socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>, <code>recv</code>, <code>send</code>, <code>close</code>, plus what Python hides: filling a <code>struct sockaddr_in</code>, <code>htons</code> for network byte order (big-endian, Lesson 1), and looping because <code>send</code> may send fewer bytes than asked. They interoperate: <code>./echo_client 9000 hi</code> talks to the Python server.</p>
+<p><strong>3. UDP:</strong> <code>python3 udp_echo.py</code>.</p>
+<p><strong>4. HTTP from raw sockets:</strong> <code>python3 tiny_http_server.py</code>, then:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">curl -v http://127.0.0.1:8080/
+curl http://127.0.0.1:8080/api/time
+curl <span class="hljs-string">&quot;http://127.0.0.1:8080/echo?x=1&quot;</span>        <span class="hljs-comment"># shows the exact request curl sent</span>
+<span class="hljs-built_in">printf</span> <span class="hljs-string">&#x27;GET / HTTP/1.1\r\nHost: localhost\r\n\r\n&#x27;</span> | nc -q1 127.0.0.1 8080   <span class="hljs-comment"># HTTP by hand</span></code></pre></div>
+<p>It reads until the blank line ending the headers, splits the request line into method, path and version, and replies:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">response</span>(<span class="hljs-params">status: <span class="hljs-built_in">str</span>, body: <span class="hljs-built_in">bytes</span>, content_type: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bytes</span>:
+    headers = [<span class="hljs-string">f&quot;HTTP/1.1 <span class="hljs-subst">{status}</span>&quot;</span>, <span class="hljs-string">f&quot;Content-Type: <span class="hljs-subst">{content_type}</span>&quot;</span>,
+               <span class="hljs-string">f&quot;Content-Length: <span class="hljs-subst">{<span class="hljs-built_in">len</span>(body)}</span>&quot;</span>, <span class="hljs-string">&quot;Connection: close&quot;</span>]
+    <span class="hljs-keyword">return</span> (<span class="hljs-string">&quot;\r\n&quot;</span>.join(headers) + <span class="hljs-string">&quot;\r\n\r\n&quot;</span>).encode() + body</code></pre></div>
+<p>Flask, FastAPI and Express do this at the bottom, plus routing, concurrency, hardening and years of edge cases.</p>
+<p><strong>5. Subnets and DNS bytes:</strong> <code>python3 subnet.py</code>, <code>python3 dns_packet.py</code>.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Layer / encapsulation / OSI / TCP/IP</strong></li>
+<li><strong>Ethernet frame / MAC address / switch / MTU / ARP</strong></li>
+<li><strong>IPv4 / IPv6 / CIDR / subnet mask / network and broadcast address / private range / loopback / DHCP</strong></li>
+<li><strong>Default gateway / routing table / longest prefix match / TTL / OSPF / BGP</strong></li>
+<li><strong>DNS / recursive resolver / root / TLD / authoritative / A, AAAA, CNAME, MX</strong></li>
+<li><strong>Port / ephemeral port / socket</strong></li>
+<li><strong>TCP / handshake / sequence number / ACK / retransmission / TIME_WAIT / flow control / congestion control / slow start / AIMD</strong></li>
+<li><strong>UDP / datagram</strong></li>
+<li><strong>HTTP / keep-alive / head-of-line blocking / multiplexing / QUIC</strong></li>
+<li><strong>TLS / certificate / certificate authority / key exchange / forward secrecy</strong></li>
+<li><strong>NAT / load balancer (L4, L7) / consistent hashing / CDN / anycast</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>For <code>172.16.5.77/27</code>, give the mask, network, broadcast and usable hosts. Check with <code>python3 subnet.py 172.16.5.77/27</code>.</li>
+<li>Your laptop has never visited <code>example.org</code>. List every lookup and handshake before the first byte of HTML arrives over HTTPS on HTTP/1.1.</li>
+<li>What is the difference between flow control and congestion control, and whom does each protect?</li>
+<li>Why didn&#39;t HTTP/2 fully fix head-of-line blocking, and how does HTTP/3 fix it?</li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Many clients.</strong> Our servers handle one client at a time; prove it with two open clients. Fix the Python server with a thread per connection, then with <code>asyncio</code> so one thread serves many.</li>
+<li><strong>A message protocol.</strong> Prefix each message with a 4-byte big-endian length (<code>struct.pack(&quot;!I&quot;, n)</code>), write <code>recv_exact(sock, n)</code>, and test 100 messages sent in a tight loop.</li>
+<li><strong>Grow the HTTP server.</strong> Serve files from a folder with the right <code>Content-Type</code> and a check that <code>..</code> cannot escape it, add keep-alive, and add <code>POST /api/echo</code>. Test each with <code>curl -v</code>.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Computer Networking: A Top-Down Approach</strong> by James Kurose and Keith Ross: the most widely used course text, with Wireshark labs.</li>
+<li><strong>Computer Networks: A Systems Approach</strong> by Larry Peterson and Bruce Davie: why protocols are designed as they are, including congestion control and data-centre networks.</li>
+<li><strong>TCP/IP Illustrated, Volume 1</strong> by W. Richard Stevens (second edition with Kevin Fall): every protocol shown through real packet traces.</li>
+<li><strong>UNIX Network Programming, Volume 1</strong> by W. Richard Stevens, Bill Fenner and Andrew Rudoff: the reference for the C socket API and server concurrency models.</li>
+<li><strong>&quot;Congestion Avoidance and Control&quot;</strong> by Van Jacobson (1988): the paper behind TCP congestion control, written after the early internet&#39;s congestion collapses.</li>
+</ul>
+<p><strong>Back to:</strong> <a href="../contents.html">README</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="C5" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-C" href="../books/C4.html" rel="prev" data-book="C4"><small>← Previous on the CS core wing</small><strong>C4: Computer architecture</strong></a><a class="pn pn-next part-C" href="../books/C6.html" rel="next" data-book="C6"><small>Next → on the CS core wing</small><strong>C6: How compilers and interpreters work</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

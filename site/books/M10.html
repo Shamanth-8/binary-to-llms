@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M10: The internet and the web · Binary to LLMs</title>
+<meta name="description" content="The internet and the web. The difference between the internet and the web; How data travels: packets, IP addresses, TCP, DNS; What actually happens when you open a website; HTML, CSS and JavaScript, and why JavaScript runs in every browser; Frontend vs backend, and what an API is">
+<meta property="og:title" content="M10: The internet and the web · Binary to LLMs">
+<meta property="og:description" content="The internet and the web. The difference between the internet and the web; How data travels: packets, IP addresses, TCP, DNS; What actually happens when you open a website; HTML, CSS and JavaScript, and why JavaScript runs in every browser; Frontend vs backend, and what an API is">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=4d3fd7cd04">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=f227ca6c4e"></script>
+</head>
+<body class="page-book part-M" data-book="M10" data-next="books/M11.html" data-prev="books/M9.html" data-up="floors/1970.html" data-down="floors/1968.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-internet-vs-web">1. Internet vs web</a></li><li class="toc-2"><a href="#2-a-short-history">2. A short history</a></li><li class="toc-2"><a href="#3-how-data-travels">3. How data travels</a></li><li class="toc-3"><a href="#packets">Packets</a></li><li class="toc-3"><a href="#ip-addresses">IP addresses</a></li><li class="toc-3"><a href="#tcp-and-udp">TCP and UDP</a></li><li class="toc-3"><a href="#dns-the-internets-phone-book">DNS: the internet&#39;s phone book</a></li><li class="toc-3"><a href="#layers-again">Layers again</a></li><li class="toc-2"><a href="#4-what-happens-when-you-open-a-website">4. What happens when you open a website</a></li><li class="toc-2"><a href="#5-the-three-languages-of-the-browser">5. The three languages of the browser</a></li><li class="toc-3"><a href="#why-javascript-is-everywhere">Why JavaScript is everywhere</a></li><li class="toc-2"><a href="#6-frontend-backend-full-stack">6. Frontend, backend, full-stack</a></li><li class="toc-2"><a href="#7-apis-programs-talking-to-programs">7. APIs: programs talking to programs</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<article class="book-page part-M" data-book-page="M10">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors/1969.html">Floor 1969</a></li><li><span aria-current="page">M10: The internet and the web</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
+  <h1><span class="book-head-id">M10</span> The internet and the web</h1>
+  <p class="book-meta-line"><strong>Era:</strong> 1969 to 2010s · <strong>Time to read:</strong> about 30 minutes</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="M10" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/10-the-internet-and-the-web.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>The difference between the <strong>internet</strong> and the <strong>web</strong></li><li>How data travels: packets, IP addresses, TCP, DNS</li><li>What actually happens when you open a website</li><li>HTML, CSS and JavaScript, and why JavaScript runs in every browser</li><li>Frontend vs backend, and what an API is</li></ul></section>
+
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1969.html"><span class="chip-id">1969</span><span class="chip-title">Floor 1969</span></a><a class="chip chip-floor" href="../floors/1983.html"><span class="chip-id">1983</span><span class="chip-title">Floor 1983</span></a><a class="chip chip-floor" href="../floors/1989.html"><span class="chip-id">1989</span><span class="chip-title">Floor 1989</span></a><a class="chip chip-floor" href="../floors/1991.html"><span class="chip-id">1991</span><span class="chip-title">Floor 1991</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-internet-vs-web">1. Internet vs web<a class="h-anchor" href="#1-internet-vs-web" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The <strong>internet</strong> is the global network of connected computers and the rules (protocols) they use to send data. It&#39;s the roads.</li>
+<li>The <strong>World Wide Web</strong> is one service running on top of the internet: pages linked together, viewed in a browser. It&#39;s one kind of traffic on those roads. Email, video calls and online games are others.</li>
+</ul>
+<h2 id="2-a-short-history">2. A short history<a class="h-anchor" href="#2-a-short-history" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+</tr></thead>
+<tbody><tr><td>1969</td>
+<td><strong>ARPANET</strong> (US research network) sends its first message between UCLA and Stanford Research Institute</td>
+</tr>
+<tr><td>1971</td>
+<td>First network email (Ray Tomlinson picks the <code>@</code> sign)</td>
+</tr>
+<tr><td>1974</td>
+<td>Vint Cerf and Bob Kahn publish the design of <strong>TCP/IP</strong></td>
+</tr>
+<tr><td>1 Jan 1983</td>
+<td>ARPANET switches to TCP/IP. Often called the birth of the modern internet</td>
+</tr>
+<tr><td>1983</td>
+<td><strong>DNS</strong> (Domain Name System) designed</td>
+</tr>
+<tr><td>1989</td>
+<td>Tim Berners-Lee, at CERN, proposes the <strong>World Wide Web</strong></td>
+</tr>
+<tr><td>1991</td>
+<td>The web is opened to the public; first website goes live</td>
+</tr>
+<tr><td>1993</td>
+<td><strong>Mosaic</strong> browser makes the web graphical and popular</td>
+</tr>
+<tr><td>1995</td>
+<td><strong>JavaScript</strong> (Brendan Eich, Netscape), Amazon and eBay launch</td>
+</tr>
+<tr><td>1998</td>
+<td>Google founded</td>
+</tr>
+<tr><td>2004–06</td>
+<td>&quot;Web 2.0&quot;: Gmail, Facebook, YouTube; pages that update without reloading (AJAX)</td>
+</tr>
+<tr><td>2007–08</td>
+<td>Smartphones put the web in everyone&#39;s pocket</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-how-data-travels">3. How data travels<a class="h-anchor" href="#3-how-data-travels" aria-label="Link to this section">#</a></h2>
+<h3 id="packets">Packets<a class="h-anchor" href="#packets" aria-label="Link to this section">#</a></h3>
+<p>Data isn&#39;t sent as one big stream. It&#39;s chopped into small <strong>packets</strong>, each labelled with where it&#39;s going. Packets may take different routes and arrive out of order; the receiver puts them back together. This is called <strong>packet switching</strong>, and it makes the network robust: if one route breaks, packets go another way.</p>
+<h3 id="ip-addresses">IP addresses<a class="h-anchor" href="#ip-addresses" aria-label="Link to this section">#</a></h3>
+<p>Every device on the internet has an <strong>IP address</strong>, like a postal address.</p>
+<ul>
+<li><strong>IPv4</strong>: four numbers, e.g. <code>142.250.183.14</code>. Only about 4.3 billion possible (2³², remember Lesson 1), which ran out.</li>
+<li><strong>IPv6</strong>: much longer addresses with 2¹²⁸ possibilities, slowly replacing IPv4.</li>
+</ul>
+<h3 id="tcp-and-udp">TCP and UDP<a class="h-anchor" href="#tcp-and-udp" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>TCP</strong> guarantees delivery: it numbers packets, resends lost ones, and puts them in order. Used for web pages, email, file downloads.</li>
+<li><strong>UDP</strong> just sends and hopes: faster, no guarantees. Used for live video calls and games, where a late packet is useless anyway.</li>
+</ul>
+<h3 id="dns-the-internets-phone-book">DNS: the internet&#39;s phone book<a class="h-anchor" href="#dns-the-internets-phone-book" aria-label="Link to this section">#</a></h3>
+<p>Humans remember <code>google.com</code>; computers need an IP address. <strong>DNS</strong> translates names into addresses.</p>
+<h3 id="layers-again">Layers again<a class="h-anchor" href="#layers-again" aria-label="Link to this section">#</a></h3>
+<p>Networking is built in layers, just like the computer stack:</p>
+<div class="code-block"><pre><code class="hljs">Application   HTTP, email, DNS      ← what apps speak
+Transport     TCP / UDP             ← reliable or fast delivery
+Internet      IP                    ← addressing and routing
+Link          Wi-Fi, Ethernet, 4G/5G ← the physical hop</code></pre></div>
+<h2 id="4-what-happens-when-you-open-a-website">4. What happens when you open a website<a class="h-anchor" href="#4-what-happens-when-you-open-a-website" aria-label="Link to this section">#</a></h2>
+<p>You type <code>https://example.com</code> and press Enter:</p>
+<ol>
+<li>Your browser asks <strong>DNS</strong> for example.com&#39;s IP address.</li>
+<li>It opens a <strong>TCP</strong> connection to that address and sets up <strong>TLS</strong> encryption (that&#39;s the &quot;S&quot; in HTTPS and the padlock icon).</li>
+<li>It sends an <strong>HTTP request</strong>: <code>GET / HTTP/1.1</code> (&quot;please give me the home page&quot;).</li>
+<li>The <strong>server</strong> (a computer running web server software) processes the request, maybe looks things up in a <strong>database</strong>, and sends back an <strong>HTTP response</strong>: a status code (<code>200 OK</code>, <code>404 Not Found</code>, <code>500 Internal Server Error</code>) plus content.</li>
+<li>The browser reads the <strong>HTML</strong>, fetches the <strong>CSS</strong> and <strong>JavaScript</strong> and images it mentions, and draws the page.</li>
+</ol>
+<p>That request/response pattern is called the <strong>client-server model</strong>: your browser is the client; the remote machine is the server.</p>
+<h2 id="5-the-three-languages-of-the-browser">5. The three languages of the browser<a class="h-anchor" href="#5-the-three-languages-of-the-browser" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Language</th>
+<th>Role</th>
+<th>Analogy</th>
+</tr></thead>
+<tbody><tr><td><strong>HTML</strong> (1991)</td>
+<td>Structure and content: headings, paragraphs, links, buttons</td>
+<td>The skeleton</td>
+</tr>
+<tr><td><strong>CSS</strong> (1996)</td>
+<td>Style: colours, fonts, layout, mobile vs desktop</td>
+<td>The clothes</td>
+</tr>
+<tr><td><strong>JavaScript</strong> (1995)</td>
+<td>Behaviour: react to clicks, fetch data, update the page</td>
+<td>The muscles</td>
+</tr>
+</tbody></table></div>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;hi&quot;</span>&gt;</span>Say hi<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;hi&quot;</span>).<span class="hljs-property">onclick</span> = <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Hi Sham!&quot;</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h3 id="why-javascript-is-everywhere">Why JavaScript is everywhere<a class="h-anchor" href="#why-javascript-is-everywhere" aria-label="Link to this section">#</a></h3>
+<p>Here&#39;s an important &quot;why this language&quot; lesson: <strong>JavaScript is the only programming language every web browser runs natively.</strong> It wasn&#39;t chosen for being the best-designed language (it was famously created in about ten days). It won because it was in the browser. If you want code to run inside a web page, you write JavaScript, or something that turns into JavaScript, like <strong>TypeScript</strong> (2012, adds static types). <strong>WebAssembly</strong> (2017) now also lets other languages like C++ and Rust run in browsers for heavy tasks.</p>
+<p>Then in 2009 <strong>Node.js</strong> let JavaScript run on servers too. Suddenly one language could cover both sides of a web app, which is why JavaScript/TypeScript dominates &quot;full-stack&quot; web development.</p>
+<h2 id="6-frontend-backend-full-stack">6. Frontend, backend, full-stack<a class="h-anchor" href="#6-frontend-backend-full-stack" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Frontend</strong>: what runs in the user&#39;s browser or phone: HTML, CSS, JavaScript, frameworks like <strong>React</strong> (2013), Vue, Angular, Next.js.</li>
+<li><strong>Backend</strong>: what runs on the server: handling requests, business rules, security, databases. Written in almost anything: Python (Django, Flask, FastAPI), JavaScript (Node/Express), Java (Spring), Go, C#, PHP, Ruby (Rails).</li>
+<li><strong>Full-stack</strong>: someone who works on both.</li>
+</ul>
+<h2 id="7-apis-programs-talking-to-programs">7. APIs: programs talking to programs<a class="h-anchor" href="#7-apis-programs-talking-to-programs" aria-label="Link to this section">#</a></h2>
+<p>An <strong>API (Application Programming Interface)</strong> is a set of rules for how one program can ask another for something. On the web, APIs usually mean a server URL that returns data instead of a page, often in <strong>JSON</strong> format:</p>
+<div class="code-block"><pre><code class="hljs">GET https://api.weather.example/today?city=Bangalore</code></pre></div>
+<div class="code-block" data-lang="JSON"><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;city&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Bangalore&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;temp_c&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">24</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;sky&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cloudy&quot;</span><span class="hljs-punctuation">}</span></code></pre></div>
+<ul>
+<li><strong>REST</strong> is the most common style: URLs for things, HTTP verbs for actions (<code>GET</code> read, <code>POST</code> create, <code>PUT/PATCH</code> update, <code>DELETE</code> remove).</li>
+<li><strong>GraphQL</strong> (Facebook, open-sourced 2015) lets the client ask for exactly the fields it wants.</li>
+</ul>
+<p>APIs are how a phone app talks to its server, how your app gets payments from a payment service, and how you send prompts to an LLM (the OpenAI and Anthropic APIs are just HTTP APIs that take text in and return text out).</p>
+<p>In Python, calling an API takes a few lines:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> requests
+r = requests.get(<span class="hljs-string">&quot;https://api.github.com/users/Shamanth-8&quot;</span>)
+<span class="hljs-built_in">print</span>(r.json()[<span class="hljs-string">&quot;public_repos&quot;</span>])</code></pre></div>
+<hr>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Internet vs web</strong>: the network vs one service on it</li>
+<li><strong>Packet / IP address / TCP / UDP / DNS</strong>: the basics of moving data</li>
+<li><strong>HTTP / HTTPS / TLS</strong>: how browsers and servers talk, securely</li>
+<li><strong>Client-server</strong>: requester and responder</li>
+<li><strong>HTML / CSS / JavaScript</strong>: structure, style, behaviour</li>
+<li><strong>Frontend / backend / full-stack</strong></li>
+<li><strong>API / REST / JSON</strong>: how programs request data from each other</li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Is email part of the web? Why or why not?</li>
+<li>Why would a video call use UDP instead of TCP?</li>
+<li>List the steps between typing a URL and seeing a page.</li>
+<li>Why did JavaScript, not Python, become the language of the browser?</li>
+</ol>
+<p><strong>Previous:</strong> <a href="../books/M9.html">Lesson 9</a> · <strong>Next:</strong> <a href="../books/M11.html">Lesson 11: Data, databases and SQL</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="M10" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-M" href="../books/M9.html" rel="prev" data-book="M9"><small>← Previous on the Start-here path</small><strong>M9: Personal computers and object-oriented programming</strong></a><a class="pn pn-next part-M" href="../books/M11.html" rel="next" data-book="M11"><small>Next → on the Start-here path</small><strong>M11: Data, databases and SQL</strong></a></nav>
+</footer>
+</article>
+</div>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
+    Years where nothing has been written yet are <em>landings</em>.</p>
+    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>
