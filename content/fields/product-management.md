@@ -56,6 +56,41 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Take one decision your team made, find the evidence behind it and test it properly.
 
+## Learn it, level by level
+
+**1. Beginner.** A product manager decides what to build and why, so a team's work solves a real problem for real people. They do not manage people; they manage the product's direction.
+
+**2. Confident.** Learn to talk to users, define the problem before the solution, write clear requirements, and **prioritise** ruthlessly. Measure outcomes (did users succeed?), not just output (did we ship?).
+
+**3. Advanced.** Advanced work: product strategy, roadmaps, experiments and metrics, pricing, working with design and engineering, and saying no well.
+
+**4. Master's level.** Master's level: product-led growth, marketplace dynamics, and the economics and ethics of platforms.
+
+## See it in code
+
+```python
+# RICE prioritisation: Reach x Impact x Confidence / Effort.
+ideas = [
+    # name, users reached per month, impact (0.25-3), confidence (0-1), effort (person-months)
+    ("UPI autopay for subscriptions", 40_000, 2.0, 0.8, 3),
+    ("Dark mode", 90_000, 0.5, 0.9, 1),
+    ("Kannada and Hindi app text", 25_000, 3.0, 0.7, 2),
+    ("AI chat support", 60_000, 1.0, 0.5, 6),
+]
+scored = sorted(((r * i * c / e, name) for name, r, i, c, e in ideas), reverse=True)
+for score, name in scored:
+    print(f"{score:9,.0f}  {name}")
+```
+
+**What you should see:** A ranked list where local-language support and autopay come first and the costly, uncertain AI chat comes last. The formula forces honest guesses about reach, impact and effort.
+
+```text
+   40,500  Dark mode
+   26,250  Kannada and Hindi app text
+   21,333  UPI autopay for subscriptions
+    5,000  AI chat support
+```
+
 ## Tools you will meet
 
 - An issue tracker

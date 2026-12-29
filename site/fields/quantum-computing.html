@@ -87,6 +87,27 @@
 <li>Simulating nature</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Run one circuit on a simulator and on a real machine, model the noise and correct for it.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Quantum computers use <strong>qubits</strong>, which can be in a mix of 0 and 1 (<strong>superposition</strong>) and linked to each other (<strong>entanglement</strong>). Measuring a qubit gives 0 or 1 with set probabilities.</p>
+<p><strong>2. Confident.</strong> Programs are <strong>circuits</strong> of gates. The Hadamard gate makes a superposition; CNOT links two qubits. Try Qiskit or Cirq on a simulator, then on real cloud hardware. Quantum speed-ups only exist for special problems.</p>
+<p><strong>3. Advanced.</strong> Advanced work: Grover&#39;s search, the quantum Fourier transform and Shor&#39;s algorithm, noise and error correction, and variational algorithms for chemistry and optimisation.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: quantum complexity, fault-tolerant architectures, quantum algorithms for finance and risk, and the cryptographic impact (see T14).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> math, random
+random.seed(<span class="hljs-number">1</span>)
+
+<span class="hljs-comment"># Simulate two qubits: Hadamard on qubit 0, then CNOT -&gt; a Bell state.</span>
+h = <span class="hljs-number">1</span> / math.sqrt(<span class="hljs-number">2</span>)
+state = {<span class="hljs-string">&quot;00&quot;</span>: <span class="hljs-number">1.0</span>, <span class="hljs-string">&quot;01&quot;</span>: <span class="hljs-number">0.0</span>, <span class="hljs-string">&quot;10&quot;</span>: <span class="hljs-number">0.0</span>, <span class="hljs-string">&quot;11&quot;</span>: <span class="hljs-number">0.0</span>}        <span class="hljs-comment"># amplitudes, written as q0 q1</span>
+state = {<span class="hljs-string">&quot;00&quot;</span>: h * state[<span class="hljs-string">&quot;00&quot;</span>], <span class="hljs-string">&quot;10&quot;</span>: h * state[<span class="hljs-string">&quot;00&quot;</span>], <span class="hljs-string">&quot;01&quot;</span>: <span class="hljs-number">0.0</span>, <span class="hljs-string">&quot;11&quot;</span>: <span class="hljs-number">0.0</span>}   <span class="hljs-comment"># H on q0</span>
+state = {k <span class="hljs-keyword">if</span> k[<span class="hljs-number">0</span>] == <span class="hljs-string">&quot;0&quot;</span> <span class="hljs-keyword">else</span> k[<span class="hljs-number">0</span>] + <span class="hljs-built_in">str</span>(<span class="hljs-number">1</span> - <span class="hljs-built_in">int</span>(k[<span class="hljs-number">1</span>])): v <span class="hljs-keyword">for</span> k, v <span class="hljs-keyword">in</span> state.items()}   <span class="hljs-comment"># CNOT q0 -&gt; q1</span>
+probs = {k: <span class="hljs-built_in">round</span>(v * v, <span class="hljs-number">2</span>) <span class="hljs-keyword">for</span> k, v <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(state.items())}
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;probabilities:&quot;</span>, probs)
+shots = random.choices(<span class="hljs-built_in">list</span>(state), weights=[v * v <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> state.values()], k=<span class="hljs-number">1000</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;1000 measurements:&quot;</span>, {k: shots.count(k) <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(<span class="hljs-built_in">set</span>(shots))})</code></pre></div>
+<p><strong>What you should see:</strong> Only 00 and 11 ever appear, about half each: the two qubits are entangled, so measuring one tells you the other. This Bell state is the &quot;hello world&quot; of quantum computing.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">probabilities: {&#39;00&#39;: 0.5, &#39;01&#39;: 0.0, &#39;10&#39;: 0.0, &#39;11&#39;: 0.5}
+1000 measurements: {&#39;00&#39;: 473, &#39;11&#39;: 527}</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Qiskit</li>

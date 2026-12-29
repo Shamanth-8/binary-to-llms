@@ -87,6 +87,24 @@
 <li>Sustainability</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Interview maintainers of five projects about why newcomers leave and compare it with the data.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Open-source software can be read, used, changed and shared by anyone, under a <strong>licence</strong> that sets the rules. Linux, Python, React and most of the internet run on it.</p>
+<p><strong>2. Confident.</strong> Start by using open-source tools, reading their documentation and issues, then fix a typo, improve docs, or take an issue labelled &quot;good first issue&quot;. Learn Git, pull requests and how to ask good questions.</p>
+<p><strong>3. Advanced.</strong> Advanced work: maintaining a project, reviewing others&#39; code, release management, community and governance, security of dependencies, and choosing licences (MIT, Apache, GPL).</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: open-source economics and sustainability, software supply-chain research, and governance of large foundations.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># What can I do with code under each licence? (Simplified; read the full text for real decisions.)</span>
+licences = {
+    <span class="hljs-string">&quot;MIT&quot;</span>:        {<span class="hljs-string">&quot;use commercially&quot;</span>: <span class="hljs-literal">True</span>, <span class="hljs-string">&quot;modify&quot;</span>: <span class="hljs-literal">True</span>, <span class="hljs-string">&quot;must share changes&quot;</span>: <span class="hljs-literal">False</span>, <span class="hljs-string">&quot;keep notice&quot;</span>: <span class="hljs-literal">True</span>},
+    <span class="hljs-string">&quot;Apache-2.0&quot;</span>: {<span class="hljs-string">&quot;use commercially&quot;</span>: <span class="hljs-literal">True</span>, <span class="hljs-string">&quot;modify&quot;</span>: <span class="hljs-literal">True</span>, <span class="hljs-string">&quot;must share changes&quot;</span>: <span class="hljs-literal">False</span>, <span class="hljs-string">&quot;keep notice&quot;</span>: <span class="hljs-literal">True</span>},
+    <span class="hljs-string">&quot;GPL-3.0&quot;</span>:    {<span class="hljs-string">&quot;use commercially&quot;</span>: <span class="hljs-literal">True</span>, <span class="hljs-string">&quot;modify&quot;</span>: <span class="hljs-literal">True</span>, <span class="hljs-string">&quot;must share changes&quot;</span>: <span class="hljs-literal">True</span>,  <span class="hljs-string">&quot;keep notice&quot;</span>: <span class="hljs-literal">True</span>},
+}
+<span class="hljs-keyword">for</span> name, rules <span class="hljs-keyword">in</span> licences.items():
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name:<span class="hljs-number">11</span>}</span>&quot;</span>, <span class="hljs-string">&quot;, &quot;</span>.join(<span class="hljs-string">f&quot;<span class="hljs-subst">{k}</span>: <span class="hljs-subst">{<span class="hljs-string">&#x27;yes&#x27;</span> <span class="hljs-keyword">if</span> v <span class="hljs-keyword">else</span> <span class="hljs-string">&#x27;no&#x27;</span>}</span>&quot;</span> <span class="hljs-keyword">for</span> k, v <span class="hljs-keyword">in</span> rules.items()))</code></pre></div>
+<p><strong>What you should see:</strong> All three allow commercial use and changes; the GPL also requires sharing your changes when you distribute the software. This library itself uses the MIT licence.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">MIT         use commercially: yes, modify: yes, must share changes: no, keep notice: yes
+Apache-2.0  use commercially: yes, modify: yes, must share changes: no, keep notice: yes
+GPL-3.0     use commercially: yes, modify: yes, must share changes: yes, keep notice: yes</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>GitHub</li>

@@ -56,6 +56,40 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Run one circuit on a simulator and on a real machine, model the noise and correct for it.
 
+## Learn it, level by level
+
+**1. Beginner.** Quantum computers use **qubits**, which can be in a mix of 0 and 1 (**superposition**) and linked to each other (**entanglement**). Measuring a qubit gives 0 or 1 with set probabilities.
+
+**2. Confident.** Programs are **circuits** of gates. The Hadamard gate makes a superposition; CNOT links two qubits. Try Qiskit or Cirq on a simulator, then on real cloud hardware. Quantum speed-ups only exist for special problems.
+
+**3. Advanced.** Advanced work: Grover's search, the quantum Fourier transform and Shor's algorithm, noise and error correction, and variational algorithms for chemistry and optimisation.
+
+**4. Master's level.** Master's level: quantum complexity, fault-tolerant architectures, quantum algorithms for finance and risk, and the cryptographic impact (see T14).
+
+## See it in code
+
+```python
+import math, random
+random.seed(1)
+
+# Simulate two qubits: Hadamard on qubit 0, then CNOT -> a Bell state.
+h = 1 / math.sqrt(2)
+state = {"00": 1.0, "01": 0.0, "10": 0.0, "11": 0.0}        # amplitudes, written as q0 q1
+state = {"00": h * state["00"], "10": h * state["00"], "01": 0.0, "11": 0.0}   # H on q0
+state = {k if k[0] == "0" else k[0] + str(1 - int(k[1])): v for k, v in state.items()}   # CNOT q0 -> q1
+probs = {k: round(v * v, 2) for k, v in sorted(state.items())}
+print("probabilities:", probs)
+shots = random.choices(list(state), weights=[v * v for v in state.values()], k=1000)
+print("1000 measurements:", {k: shots.count(k) for k in sorted(set(shots))})
+```
+
+**What you should see:** Only 00 and 11 ever appear, about half each: the two qubits are entangled, so measuring one tells you the other. This Bell state is the "hello world" of quantum computing.
+
+```text
+probabilities: {'00': 0.5, '01': 0.0, '10': 0.0, '11': 0.5}
+1000 measurements: {'00': 473, '11': 527}
+```
+
 ## Tools you will meet
 
 - Qiskit

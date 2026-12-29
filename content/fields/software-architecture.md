@@ -56,6 +56,42 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Recover the architecture of an open-source system from its code and compare it with its documents.
 
+## Learn it, level by level
+
+**1. Beginner.** Architecture is the set of big decisions that are hard to change later: how a system is split into parts, how the parts talk, and where data lives.
+
+**2. Confident.** Common shapes: a well-structured **monolith**, layered architecture, **microservices**, and event-driven systems. Every choice is a trade-off between simplicity, speed, cost and how teams work. Write decisions down with their reasons.
+
+**3. Advanced.** Advanced work: system design (load balancers, caches, queues, databases), scalability and reliability patterns, API design, and evolving a system without stopping it.
+
+**4. Master's level.** Master's level: formal modelling of architectures, large-scale distributed design and the link between team structure and system structure.
+
+## See it in code
+
+```python
+# A back-of-the-envelope system design estimate, the first step of any architecture.
+daily_users = 2_000_000
+requests_per_user = 30
+peak_factor = 4                                      # evening peak vs average
+avg_rps = daily_users * requests_per_user / 86_400
+peak_rps = avg_rps * peak_factor
+per_server_rps = 800
+servers = -(-peak_rps // per_server_rps)             # ceiling division
+cache_hit = 0.9
+db_rps = peak_rps * (1 - cache_hit)
+print(f"average {avg_rps:,.0f} req/s, peak {peak_rps:,.0f} req/s")
+print(f"app servers needed at peak: {servers:.0f} (+1 spare each zone)")
+print(f"with a 90% cache hit rate the database sees {db_rps:,.0f} req/s")
+```
+
+**What you should see:** Two million users means a few thousand requests a second at peak, a handful of servers, and a database protected by a cache. Numbers like these decide the architecture before any code is written.
+
+```text
+average 694 req/s, peak 2,778 req/s
+app servers needed at peak: 4 (+1 spare each zone)
+with a 90% cache hit rate the database sees 278 req/s
+```
+
 ## Tools you will meet
 
 - C4 diagrams

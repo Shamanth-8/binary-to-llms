@@ -56,6 +56,39 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Check a published medical prediction model on a different public data set and report how well it travels.
 
+## Learn it, level by level
+
+**1. Beginner.** Health technology is software that helps people get well: hospital records, telemedicine, wearables, diagnostic AI. It must be accurate, private and safe, because mistakes can harm patients.
+
+**2. Confident.** Learn health data basics (records, lab results, images), privacy rules, and standards such as FHIR for exchanging records. In India, the Ayushman Bharat Digital Mission links health records with patient consent.
+
+**3. Advanced.** Advanced work: clinical decision support, medical imaging AI and how to evaluate it (sensitivity, specificity), regulation of software as a medical device, and interoperability.
+
+**4. Master's level.** Master's level: clinical trials for AI, causal inference from health records, fairness across populations and federated learning across hospitals.
+
+## See it in code
+
+```python
+# Evaluate a screening test: why a "95% accurate" test can still mislead.
+population = 100_000
+prevalence = 0.01                                   # 1 in 100 people have the condition
+sensitivity, specificity = 0.95, 0.95
+
+sick = population * prevalence
+true_pos = sick * sensitivity
+false_pos = (population - sick) * (1 - specificity)
+ppv = true_pos / (true_pos + false_pos)
+print(f"positive results: {true_pos + false_pos:,.0f}, of which truly sick: {true_pos:,.0f}")
+print(f"chance a positive person is really sick: {ppv:.0%}")
+```
+
+**What you should see:** With a rare condition, most positive results are false alarms: only about 16% of positives are truly sick. This is why screening is followed by a second test, and why health AI must be judged on the right numbers.
+
+```text
+positive results: 5,900, of which truly sick: 950
+chance a positive person is really sick: 16%
+```
+
 ## Tools you will meet
 
 - FHIR test servers

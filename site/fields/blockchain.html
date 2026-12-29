@@ -87,6 +87,30 @@
 <li>Formal checks of contracts</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Measure one claimed benefit of a blockchain against an ordinary database for the same job.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> A blockchain is a shared record (a ledger) that many computers keep together, where each block of entries is linked to the previous one by a hash. Changing an old entry breaks every link after it, so tampering is easy to spot.</p>
+<p><strong>2. Confident.</strong> Learn hashes, digital signatures, and <strong>consensus</strong>: how strangers agree on the next block (proof of work, proof of stake). <strong>Smart contracts</strong> are programs stored on the chain. Know the risks: scams, bugs that cannot be patched and price swings.</p>
+<p><strong>3. Advanced.</strong> Advanced work: smart contract security, scaling (layer 2), token standards, and when a normal database is the better choice (often).</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: consensus protocol theory, zero-knowledge proofs, cryptoeconomics, and the quantum threat to blockchain signatures (see T14).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> hashlib, json
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">block_hash</span>(<span class="hljs-params">block</span>):
+    <span class="hljs-keyword">return</span> hashlib.sha256(json.dumps(block, sort_keys=<span class="hljs-literal">True</span>).encode()).hexdigest()
+
+chain = [{<span class="hljs-string">&quot;index&quot;</span>: <span class="hljs-number">0</span>, <span class="hljs-string">&quot;data&quot;</span>: <span class="hljs-string">&quot;genesis&quot;</span>, <span class="hljs-string">&quot;prev&quot;</span>: <span class="hljs-string">&quot;0&quot;</span> * <span class="hljs-number">64</span>}]
+<span class="hljs-keyword">for</span> i, entry <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>([<span class="hljs-string">&quot;Asha pays Ravi 50&quot;</span>, <span class="hljs-string">&quot;Ravi pays Meera 20&quot;</span>], <span class="hljs-number">1</span>):
+    chain.append({<span class="hljs-string">&quot;index&quot;</span>: i, <span class="hljs-string">&quot;data&quot;</span>: entry, <span class="hljs-string">&quot;prev&quot;</span>: block_hash(chain[-<span class="hljs-number">1</span>])})
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">valid</span>(<span class="hljs-params">chain</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">all</span>(chain[i][<span class="hljs-string">&quot;prev&quot;</span>] == block_hash(chain[i - <span class="hljs-number">1</span>]) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(chain)))
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;chain valid:&quot;</span>, valid(chain))
+chain[<span class="hljs-number">1</span>][<span class="hljs-string">&quot;data&quot;</span>] = <span class="hljs-string">&quot;Asha pays Ravi 5000&quot;</span>            <span class="hljs-comment"># tamper with history</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;after tampering, chain valid:&quot;</span>, valid(chain))</code></pre></div>
+<p><strong>What you should see:</strong> The chain checks out, then one edited entry breaks the link to the next block and the whole chain fails validation. Real blockchains add signatures and consensus on top.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">chain valid: True
+after tampering, chain valid: False</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Remix</li>

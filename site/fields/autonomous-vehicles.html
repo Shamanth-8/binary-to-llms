@@ -87,6 +87,46 @@
 <li>Rare events</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Build ten rare scenarios in a simulator and find which part of your system fails first.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Autonomous vehicles (self-driving cars, drones, delivery robots) sense their surroundings, work out where they are, plan a path and control their motors, many times a second.</p>
+<p><strong>2. Confident.</strong> Learn the pipeline: <strong>perception</strong> (cameras, lidar, radar), <strong>localisation</strong> (GPS plus sensors), <strong>planning</strong> (a safe path) and <strong>control</strong> (steering, speed). Simulators such as CARLA let you try it safely.</p>
+<p><strong>3. Advanced.</strong> Advanced work: sensor fusion with Kalman filters, path-planning algorithms (A*, sampling-based planners), predicting what other road users will do, and testing for rare situations.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: end-to-end learning, safety verification, and the ethics and regulation of autonomy.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> heapq
+
+<span class="hljs-comment"># A* path-finding on a small map: S = start, G = goal, # = obstacle.</span>
+grid = [<span class="hljs-string">&quot;S..#....&quot;</span>,
+        <span class="hljs-string">&quot;.#.#.##.&quot;</span>,
+        <span class="hljs-string">&quot;.#...#..&quot;</span>,
+        <span class="hljs-string">&quot;.####.#.&quot;</span>,
+        <span class="hljs-string">&quot;......#G&quot;</span>]
+rows, cols = <span class="hljs-built_in">len</span>(grid), <span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>])
+start, goal = (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">4</span>, <span class="hljs-number">7</span>)
+h = <span class="hljs-keyword">lambda</span> p: <span class="hljs-built_in">abs</span>(p[<span class="hljs-number">0</span>] - goal[<span class="hljs-number">0</span>]) + <span class="hljs-built_in">abs</span>(p[<span class="hljs-number">1</span>] - goal[<span class="hljs-number">1</span>])
+frontier, came, cost = [(h(start), start)], {start: <span class="hljs-literal">None</span>}, {start: <span class="hljs-number">0</span>}
+<span class="hljs-keyword">while</span> frontier:
+    _, cur = heapq.heappop(frontier)
+    <span class="hljs-keyword">if</span> cur == goal:
+        <span class="hljs-keyword">break</span>
+    <span class="hljs-keyword">for</span> dr, dc <span class="hljs-keyword">in</span> ((<span class="hljs-number">1</span>, <span class="hljs-number">0</span>), (-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">0</span>, <span class="hljs-number">1</span>), (<span class="hljs-number">0</span>, -<span class="hljs-number">1</span>)):
+        nxt = (cur[<span class="hljs-number">0</span>] + dr, cur[<span class="hljs-number">1</span>] + dc)
+        <span class="hljs-keyword">if</span> <span class="hljs-number">0</span> &lt;= nxt[<span class="hljs-number">0</span>] &lt; rows <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= nxt[<span class="hljs-number">1</span>] &lt; cols <span class="hljs-keyword">and</span> grid[nxt[<span class="hljs-number">0</span>]][nxt[<span class="hljs-number">1</span>]] != <span class="hljs-string">&quot;#&quot;</span> <span class="hljs-keyword">and</span> cost[cur] + <span class="hljs-number">1</span> &lt; cost.get(nxt, <span class="hljs-number">99</span>):
+            cost[nxt], came[nxt] = cost[cur] + <span class="hljs-number">1</span>, cur
+            heapq.heappush(frontier, (cost[nxt] + h(nxt), nxt))
+path, p = <span class="hljs-built_in">set</span>(), goal
+<span class="hljs-keyword">while</span> p:
+    path.add(p); p = came[p]
+<span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(rows):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;&quot;</span>.join(<span class="hljs-string">&quot;*&quot;</span> <span class="hljs-keyword">if</span> (r, c) <span class="hljs-keyword">in</span> path <span class="hljs-keyword">and</span> grid[r][c] == <span class="hljs-string">&quot;.&quot;</span> <span class="hljs-keyword">else</span> grid[r][c] <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(cols)))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;steps:&quot;</span>, cost[goal])</code></pre></div>
+<p><strong>What you should see:</strong> The shortest route from S to G, drawn with stars, avoiding every obstacle. Robot and game path-finding both start from A*.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">S**#****
+.#*#*##*
+.#***#.*
+.####.#*
+......#G
+steps: 15</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>CARLA</li>

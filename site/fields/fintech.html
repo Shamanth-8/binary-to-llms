@@ -87,6 +87,30 @@
 <li>Backtests that do not fool you</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Test one published trading idea on new data with realistic costs. This is study, not advice.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Fintech is software that moves, counts and protects money: UPI apps, digital banks, lending, insurance and trading platforms. Correctness and security matter more than anywhere else, because mistakes cost real money.</p>
+<p><strong>2. Confident.</strong> Basics: never store money as floating-point numbers (use integer paise or decimals), make every payment <strong>idempotent</strong> so a retry cannot charge twice, keep an audit trail, and <strong>reconcile</strong> your records with the bank&#39;s every day.</p>
+<p><strong>3. Advanced.</strong> Advanced work: payment rails and APIs, ledgers with double-entry bookkeeping, fraud detection, KYC and regulation, low-latency trading systems, and high availability.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: market microstructure, risk models (see T15), and the security of financial infrastructure, including post-quantum migration (see T14).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> decimal <span class="hljs-keyword">import</span> Decimal
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;float:&quot;</span>, <span class="hljs-number">0.1</span> + <span class="hljs-number">0.2</span>, <span class="hljs-string">&quot;| Decimal:&quot;</span>, Decimal(<span class="hljs-string">&quot;0.1&quot;</span>) + Decimal(<span class="hljs-string">&quot;0.2&quot;</span>))
+
+processed = {}
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">pay</span>(<span class="hljs-params">idempotency_key, amount_paise, to</span>):
+    <span class="hljs-string">&quot;&quot;&quot;A retry with the same key returns the first result instead of paying again.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> idempotency_key <span class="hljs-keyword">in</span> processed:
+        <span class="hljs-keyword">return</span> processed[idempotency_key] + <span class="hljs-string">&quot; (duplicate ignored)&quot;</span>
+    processed[idempotency_key] = <span class="hljs-string">f&quot;paid Rs <span class="hljs-subst">{amount_paise / <span class="hljs-number">100</span>:<span class="hljs-number">.2</span>f}</span> to <span class="hljs-subst">{to}</span>&quot;</span>
+    <span class="hljs-keyword">return</span> processed[idempotency_key]
+
+<span class="hljs-built_in">print</span>(pay(<span class="hljs-string">&quot;order-7781&quot;</span>, <span class="hljs-number">49_900</span>, <span class="hljs-string">&quot;BookStore&quot;</span>))
+<span class="hljs-built_in">print</span>(pay(<span class="hljs-string">&quot;order-7781&quot;</span>, <span class="hljs-number">49_900</span>, <span class="hljs-string">&quot;BookStore&quot;</span>))      <span class="hljs-comment"># the app retried after a timeout</span></code></pre></div>
+<p><strong>What you should see:</strong> Floats give 0.30000000000000004 while Decimal gives exactly 0.3, and the retried payment is ignored instead of charging twice. Every payment system needs both habits.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">float: 0.30000000000000004 | Decimal: 0.3
+paid Rs 499.00 to BookStore
+paid Rs 499.00 to BookStore (duplicate ignored)</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>PostgreSQL</li>

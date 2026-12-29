@@ -56,6 +56,44 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Write a tiny Git that can commit, branch and merge, and read real repositories with it.
 
+## Learn it, level by level
+
+**1. Beginner.** Version control records every change to your files, who made it and why, so you can go back, compare and work in parallel. **Git** is the standard; GitHub and GitLab host Git projects online.
+
+**2. Confident.** Learn the daily loop: `git status`, `add`, `commit` with a clear message, `push`, `pull`. Then **branches** for separate work and **pull requests** for review before merging.
+
+**3. Advanced.** Advanced work: resolving merge conflicts, rebasing, tags and releases, bisect to find the commit that broke something, hooks, and workflows for large teams.
+
+**4. Master's level.** Master's level: how Git stores data (a content-addressed graph of hashes), distributed version control theory, and large monorepo tooling.
+
+## See it in code
+
+```python
+import hashlib
+
+# Git stores content by its hash, and each commit points to its parent.
+def blob_id(text):
+    data = text.encode()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+commits, parent = [], None
+for message, content in [("add menu", "chai 40"), ("add coffee", "chai 40\ncoffee 35"), ("raise chai price", "chai 45\ncoffee 35")]:
+    cid = hashlib.sha1(f"{parent}{blob_id(content)}{message}".encode()).hexdigest()[:7]
+    commits.append((cid, parent, message)); parent = cid
+for cid, par, msg in reversed(commits):
+    print(f"{cid} (parent {par}) {msg}")
+print("same content, same id:", blob_id("chai 40") == blob_id("chai 40"))
+```
+
+**What you should see:** A chain of commits, each pointing to its parent, like `git log`. The blob id is computed the same way Git does, so identical content always gets the same id.
+
+```text
+07bc693 (parent d8f0e3a) raise chai price
+d8f0e3a (parent 3b43f3a) add coffee
+3b43f3a (parent None) add menu
+same content, same id: True
+```
+
 ## Tools you will meet
 
 - Git

@@ -87,6 +87,33 @@
 <li>Program comprehension</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Test one common belief about good code using data from open-source projects.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Software engineering is building software with other people that still works years later. Code is read far more often than it is written, so clarity beats cleverness.</p>
+<p><strong>2. Confident.</strong> Core habits: version control, small focused functions, meaningful names, <strong>automated tests</strong>, code review, and writing down decisions. Learn to break a big task into small changes that each keep the program working.</p>
+<p><strong>3. Advanced.</strong> Advanced work: design principles (cohesion, coupling, SOLID), refactoring safely, managing technical debt, estimation, and working in a team process such as Scrum or Kanban.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: empirical software engineering research, large-scale codebases, and how AI coding tools change the work.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> unittest
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">gst_inclusive</span>(<span class="hljs-params">price, rate=<span class="hljs-number">0.18</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;Price including GST, rounded to the paisa.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> price &lt; <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;price cannot be negative&quot;</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">round</span>(price * (<span class="hljs-number">1</span> + rate), <span class="hljs-number">2</span>)
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TestGst</span>(unittest.TestCase):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_standard_rate</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.assertEqual(gst_inclusive(<span class="hljs-number">100</span>), <span class="hljs-number">118.0</span>)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_other_rate</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.assertEqual(gst_inclusive(<span class="hljs-number">200</span>, rate=<span class="hljs-number">0.05</span>), <span class="hljs-number">210.0</span>)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_negative_rejected</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">with</span> <span class="hljs-variable language_">self</span>.assertRaises(ValueError):
+            gst_inclusive(-<span class="hljs-number">1</span>)
+
+result = unittest.TextTestRunner(verbosity=<span class="hljs-number">0</span>).run(unittest.defaultTestLoader.loadTestsFromTestCase(TestGst))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;all tests passed&quot;</span> <span class="hljs-keyword">if</span> result.wasSuccessful() <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;some tests failed&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Three tests run and pass. When someone changes <code>gst_inclusive</code> later, these tests say at once whether they broke it. That safety net is what lets teams change code with confidence.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">all tests passed</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Git</li>

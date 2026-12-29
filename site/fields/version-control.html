@@ -87,6 +87,31 @@
 <li>Mining histories</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Write a tiny Git that can commit, branch and merge, and read real repositories with it.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Version control records every change to your files, who made it and why, so you can go back, compare and work in parallel. <strong>Git</strong> is the standard; GitHub and GitLab host Git projects online.</p>
+<p><strong>2. Confident.</strong> Learn the daily loop: <code>git status</code>, <code>add</code>, <code>commit</code> with a clear message, <code>push</code>, <code>pull</code>. Then <strong>branches</strong> for separate work and <strong>pull requests</strong> for review before merging.</p>
+<p><strong>3. Advanced.</strong> Advanced work: resolving merge conflicts, rebasing, tags and releases, bisect to find the commit that broke something, hooks, and workflows for large teams.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: how Git stores data (a content-addressed graph of hashes), distributed version control theory, and large monorepo tooling.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> hashlib
+
+<span class="hljs-comment"># Git stores content by its hash, and each commit points to its parent.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">blob_id</span>(<span class="hljs-params">text</span>):
+    data = text.encode()
+    <span class="hljs-keyword">return</span> hashlib.sha1(<span class="hljs-string">b&quot;blob %d\0&quot;</span> % <span class="hljs-built_in">len</span>(data) + data).hexdigest()
+
+commits, parent = [], <span class="hljs-literal">None</span>
+<span class="hljs-keyword">for</span> message, content <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;add menu&quot;</span>, <span class="hljs-string">&quot;chai 40&quot;</span>), (<span class="hljs-string">&quot;add coffee&quot;</span>, <span class="hljs-string">&quot;chai 40\ncoffee 35&quot;</span>), (<span class="hljs-string">&quot;raise chai price&quot;</span>, <span class="hljs-string">&quot;chai 45\ncoffee 35&quot;</span>)]:
+    cid = hashlib.sha1(<span class="hljs-string">f&quot;<span class="hljs-subst">{parent}</span><span class="hljs-subst">{blob_id(content)}</span><span class="hljs-subst">{message}</span>&quot;</span>.encode()).hexdigest()[:<span class="hljs-number">7</span>]
+    commits.append((cid, parent, message)); parent = cid
+<span class="hljs-keyword">for</span> cid, par, msg <span class="hljs-keyword">in</span> <span class="hljs-built_in">reversed</span>(commits):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{cid}</span> (parent <span class="hljs-subst">{par}</span>) <span class="hljs-subst">{msg}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;same content, same id:&quot;</span>, blob_id(<span class="hljs-string">&quot;chai 40&quot;</span>) == blob_id(<span class="hljs-string">&quot;chai 40&quot;</span>))</code></pre></div>
+<p><strong>What you should see:</strong> A chain of commits, each pointing to its parent, like <code>git log</code>. The blob id is computed the same way Git does, so identical content always gets the same id.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">07bc693 (parent d8f0e3a) raise chai price
+d8f0e3a (parent 3b43f3a) add coffee
+3b43f3a (parent None) add menu
+same content, same id: True</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Git</li>

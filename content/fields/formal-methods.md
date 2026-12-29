@@ -54,6 +54,48 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Specify and check a real open-source protocol, and tell its authors what you learn.
 
+## Learn it, level by level
+
+**1. Beginner.** Formal methods use maths to prove that software or hardware is correct, instead of only testing some cases. They are used where failure is very costly: chips, aircraft, cryptography, operating system kernels.
+
+**2. Confident.** Start with writing **specifications**: precise statements of what code must do (pre-conditions, post-conditions, invariants). **Model checkers** explore every possible state of a small model to find bugs tests miss.
+
+**3. Advanced.** Advanced work: tools such as TLA+, Alloy, Dafny and Lean; proving loop invariants; checking concurrent protocols; and SMT solvers that answer logic questions automatically.
+
+**4. Master's level.** Master's level: interactive theorem proving, verified compilers and kernels, and automated reasoning research.
+
+## See it in code
+
+```python
+from itertools import product
+
+# Model checking: explore every interleaving of two threads doing "count = count + 1"
+# without a lock (read, then write). Is the final count always 2?
+def run(order):
+    count, local = 0, {}
+    for thread, step in order:
+        if step == "read":
+            local[thread] = count
+        else:
+            count = local[thread] + 1
+    return count
+
+steps = [("A", "read"), ("A", "write"), ("B", "read"), ("B", "write")]
+results = {}
+for picks in product("AB", repeat=4):
+    if picks.count("A") == 2:
+        queue = {"A": [s for s in steps if s[0] == "A"], "B": [s for s in steps if s[0] == "B"]}
+        order = [queue[p].pop(0) for p in picks]
+        results.setdefault(run(order), []).append("".join(picks))
+print({k: len(v) for k, v in results.items()}, "e.g. bad order:", results.get(1, ["none"])[0])
+```
+
+**What you should see:** Of the six possible orders, four end with count 1: a lost update. Exhaustively checking every state found the race that a quick test run might never show.
+
+```text
+{2: 2, 1: 4} e.g. bad order: ABAB
+```
+
 ## Tools you will meet
 
 - TLA+

@@ -56,6 +56,44 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Solve one equation with three methods and show how error shrinks as the step gets smaller.
 
+## Learn it, level by level
+
+**1. Beginner.** Scientific computing runs experiments inside a computer: weather, epidemics, bridges, molecules. It turns equations from science into numbers a computer can step through.
+
+**2. Confident.** Learn NumPy and plotting, how to turn a rate of change into small time steps (**numerical integration**), and why step size matters for accuracy and stability. Always check results against a case you can solve by hand.
+
+**3. Advanced.** Advanced work: solving differential equations, linear algebra at scale, Monte Carlo methods, uncertainty, and making simulations fast with vectorisation, compiled code or GPUs.
+
+**4. Master's level.** Master's level: numerical analysis, finite elements, high-performance simulation and machine learning surrogates for expensive models.
+
+## See it in code
+
+```python
+# An epidemic model (SIR) stepped through time: Susceptible, Infected, Recovered.
+N, I, R = 1_000_000, 10, 0
+S = N - I
+beta, gamma, dt = 0.3, 0.1, 1.0                    # infection and recovery rates per day
+peak = (0, 0)
+for day in range(1, 161):
+    new_inf = beta * S * I / N * dt
+    new_rec = gamma * I * dt
+    S, I, R = S - new_inf, I + new_inf - new_rec, R + new_rec
+    peak = max(peak, (I, day))
+    if day % 40 == 0:
+        print(f"day {day:3}: infected {I:9,.0f}  recovered {R:9,.0f}")
+print(f"peak of {peak[0]:,.0f} infected on day {peak[1]}; R0 = beta / gamma = {beta / gamma:.1f}")
+```
+
+**What you should see:** Infections rise, peak around day 66 and fall as people recover. Change `beta` (for example with masks or distancing) and watch the peak move and shrink.
+
+```text
+day  40: infected    14,303  recovered     7,253
+day  80: infected   169,079  recovered   726,840
+day 120: infected     5,987  recovered   939,529
+day 160: infected       180  recovered   946,457
+peak of 312,358 infected on day 66; R0 = beta / gamma = 3.0
+```
+
 ## Tools you will meet
 
 - NumPy and SciPy

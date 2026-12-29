@@ -87,6 +87,29 @@
 <li>Controlled language</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Write two versions of one guide and test which lets people finish a task faster and with fewer mistakes.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Technical writers explain complex things so people can use them: documentation, tutorials, API references, release notes. Good docs often matter more to users than extra features.</p>
+<p><strong>2. Confident.</strong> Know your reader and their goal. Put the answer first, use short sentences, one idea per paragraph, numbered steps for tasks, and examples that really run. Test your instructions by following them yourself.</p>
+<p><strong>3. Advanced.</strong> Advanced work: information architecture for large doc sites, docs-as-code (Markdown in Git, built automatically), style guides, API documentation from specs, and measuring whether docs help.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: research on readability and comprehension, documentation for AI systems, and localisation for many languages.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> re
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">readability</span>(<span class="hljs-params">text</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Flesch reading ease: higher is easier (60 to 70 is plain English).&quot;&quot;&quot;</span>
+    sentences = <span class="hljs-built_in">max</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(re.findall(<span class="hljs-string">r&quot;[.!?]&quot;</span>, text)))
+    words = re.findall(<span class="hljs-string">r&quot;[A-Za-z]+&quot;</span>, text)
+    syllables = <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">max</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(re.findall(<span class="hljs-string">r&quot;[aeiouy]+&quot;</span>, w.lower()))) <span class="hljs-keyword">for</span> w <span class="hljs-keyword">in</span> words)
+    <span class="hljs-keyword">return</span> <span class="hljs-number">206.835</span> - <span class="hljs-number">1.015</span> * <span class="hljs-built_in">len</span>(words) / sentences - <span class="hljs-number">84.6</span> * syllables / <span class="hljs-built_in">len</span>(words)
+
+before = (<span class="hljs-string">&quot;The utilisation of the aforementioned configuration parameter facilitates &quot;</span>
+          <span class="hljs-string">&quot;the optimisation of synchronisation performance characteristics.&quot;</span>)
+after = <span class="hljs-string">&quot;Set this option to make syncing faster.&quot;</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;before: <span class="hljs-subst">{readability(before):<span class="hljs-number">6.1</span>f}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;after:  <span class="hljs-subst">{readability(after):<span class="hljs-number">6.1</span>f}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The plain sentence scores far higher than the jargon version while saying the same thing. Scores are rough guides; reading your text aloud is the best test.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">before: -103.5
+after:    66.8</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Markdown</li>
