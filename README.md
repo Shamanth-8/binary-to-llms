@@ -24,11 +24,10 @@ binary-to-llms/
 ├── code/                 runnable examples, one folder per book
 ├── web/theme/            the website's look and behaviour (CSS, JavaScript, icon)
 ├── scripts/              the build: catalogue, page builder, link checker
-├── site/                 the built website (plain HTML, made by npm run build)
+├── site/                 the built website (plain HTML, made by npm run build; Vercel serves this folder)
 ├── docs/                 how to contribute, how the site is built, how to deploy
 ├── CHANGELOG.md          what was added, by date
 ├── package.json          build commands
-├── vercel.json           Vercel settings
 └── amplify.yml           AWS Amplify settings
 ```
 

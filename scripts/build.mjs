@@ -1194,6 +1194,23 @@ function writeAll() {
   const urls = [...new Set(sitemap)].sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a < b ? -1 : 1));
   const loc = (u) => `${SITE_URL}/${publicPath(u)}`;
   files.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n${SITE_URL ? "" : "<!-- Set library.siteUrl in package.json (or the SITE_URL variable) to make these addresses absolute. Vercel and Amplify builds fill it in by themselves. -->\n"}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(loc(u))}</loc></url>`).join("\n")}\n</urlset>\n`);
+  // Vercel settings. The Vercel project's Root Directory is site/, so its vercel.json lives here.
+  files.set("vercel.json", JSON.stringify({
+    $schema: "https://openapi.vercel.sh/vercel.json",
+    framework: null,
+    installCommand: "echo 'prebuilt site, nothing to install'",
+    buildCommand: "echo 'prebuilt site, nothing to build'",
+    outputDirectory: ".",
+    cleanUrls: true,
+    trailingSlash: false,
+    headers: [
+      { source: "/(.*)", headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      ] },
+      { source: "/assets/(.*)\\.(css|js)", headers: [{ key: "Cache-Control", value: "public, max-age=3600" }] },
+    ],
+  }, null, 2) + "\n");
   files.set("robots.txt", `User-agent: *\nAllow: /\n${SITE_URL ? `Sitemap: ${SITE_URL}/sitemap.xml\n` : ""}`);
 
   let written = 0, unchanged = 0, removed = 0;

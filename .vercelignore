@@ -1,7 +1,0 @@
-# Vercel only needs the prebuilt website in site/ (plus vercel.json).
-code/
-content/
-scripts/
-web/
-docs/
-node_modules/

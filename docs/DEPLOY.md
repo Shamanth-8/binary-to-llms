@@ -7,8 +7,8 @@ No keys, secrets or environment variables are needed.
 ## Recommended: Vercel
 
 Vercel is the simpler choice for this repository: it serves the `site/` folder as plain files, gives each pull request
-its own preview address, and its free Hobby plan covers a site like this. (The root [vercel.json](../vercel.json) is only
-used if you deploy from the repository root instead of `site`.)
+its own preview address, and its free Hobby plan covers a site like this. Its settings live in
+[site/vercel.json](../site/vercel.json), so they apply once the Root Directory is `site`.
 
 1. Sign in at vercel.com with your GitHub account and choose **Add New → Project**.
 2. Pick the `binary-to-llms` repository and press **Import**. If it is not listed, choose **Adjust GitHub App Permissions** and allow Vercel to see it.

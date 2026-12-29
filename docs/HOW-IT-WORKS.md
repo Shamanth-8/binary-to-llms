@@ -54,7 +54,7 @@ shows the pages that really changed.
 | [`web/theme/app.js`](../web/theme/app.js) | Small extras on top of working HTML: read marks, search, keyboard shortcuts, theme switch, reading progress, copy buttons. |
 | [`web/theme/lift.js`](../web/theme/lift.js) | The lift ride: the cabin moves, the display counts the years, the doors close, then the floor opens. |
 | [`site/`](../site/) | The built website. **Generated and committed**, so the HTML pages are in the repository. Don't edit it by hand. |
-| [`vercel.json`](../vercel.json), [`amplify.yml`](../amplify.yml) | Hosting settings for Vercel and AWS Amplify (see [DEPLOY.md](DEPLOY.md)). |
+| [`site/vercel.json`](../site/vercel.json), [`amplify.yml`](../amplify.yml) | Hosting settings for Vercel and AWS Amplify (see [DEPLOY.md](DEPLOY.md)). |
 | [`.github/workflows/build.yml`](../.github/workflows/build.yml) | On every push and pull request: install, catalogue check, build, link check, and a check that the committed `site/` matches the Markdown. |
 
 The build bundles every `.css` file in `web/theme/` into `site/assets/style.css` (`style.css` first) and every `.js` file into

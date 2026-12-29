@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "echo 'site/ is prebuilt and committed; nothing to install'",
-  "buildCommand": "echo 'site/ is prebuilt and committed; nothing to build'",
-  "outputDirectory": "site",
+  "installCommand": "echo 'prebuilt site, nothing to install'",
+  "buildCommand": "echo 'prebuilt site, nothing to build'",
+  "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
