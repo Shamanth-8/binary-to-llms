@@ -97,7 +97,7 @@ print("evidence unchanged:", sha256(evidence) == recorded)
 
 ```text
 hash recorded at collection: e18e7dd03b5d130b7d1e ...
-modified time: Tue Dec 29 12:31:45 2026
+modified time: Tue Dec 29 12:33:59 2026
 09:01 asha login ok 
 09:07 admin login FAILED 
 09:08 admin login FAILED 

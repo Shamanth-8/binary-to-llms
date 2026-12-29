@@ -54,6 +54,39 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Speed up one real program, predict the gain with a performance model first and explain the gap.
 
+## Learn it, level by level
+
+**1. Beginner.** A CPU has a few strong cores; a GPU has thousands of small ones. GPUs win when the same small job must be done on millions of items at once: pixels, matrix cells, neural-network weights.
+
+**2. Confident.** In CUDA you write a **kernel** that one thread runs, and launch it on a **grid** of thousands of threads, each picking its own item by index. Moving data between CPU and GPU memory is slow, so copy once and compute a lot.
+
+**3. Advanced.** Advanced topics: shared memory and tiling, memory coalescing, reductions, streams, profiling with Nsight, and writing kernels in Triton from Python.
+
+**4. Master's level.** Master's level: roofline analysis, kernel fusion and compilers, FlashAttention-style IO-aware algorithms, and multi-GPU training (see T12).
+
+## See it in code
+
+```python
+# What a GPU kernel looks like, simulated on the CPU: every "thread" runs the same tiny function.
+def vector_add_kernel(thread_id, a, b, out):
+    if thread_id < len(out):          # the same bounds check a real CUDA kernel needs
+        out[thread_id] = a[thread_id] + b[thread_id]
+
+n = 10
+a, b, out = list(range(n)), [10 * x for x in range(n)], [0] * n
+threads_per_block, blocks = 4, (n + 3) // 4
+for block in range(blocks):           # on a GPU these all run at the same time
+    for t in range(threads_per_block):
+        vector_add_kernel(block * threads_per_block + t, a, b, out)
+print(f"{blocks} blocks x {threads_per_block} threads -> {out}")
+```
+
+**What you should see:** Three blocks of four threads add ten pairs; two spare threads do nothing thanks to the bounds check. On a real GPU the loops disappear and all threads run at once (T12 has the CUDA version).
+
+```text
+3 blocks x 4 threads -> [0, 11, 22, 33, 44, 55, 66, 77, 88, 99]
+```
+
 ## Tools you will meet
 
 - CUDA

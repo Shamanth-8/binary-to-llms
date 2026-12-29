@@ -89,8 +89,8 @@ print(f"true average age {true_mean:.2f}, published with privacy {true_mean + no
 **What you should see:** Records with codes instead of phone numbers, and an average age published with a little random noise: close to the truth, but no single person can be singled out from it.
 
 ```text
-pseudonymised record: {'id': '4fda593e8c76', 'age': 28}
-true average age 43.94, published with privacy 43.83
+pseudonymised record: {'id': 'ec01f7c16a4c', 'age': 53}
+true average age 43.96, published with privacy 43.96
 ```
 
 ## Tools you will meet

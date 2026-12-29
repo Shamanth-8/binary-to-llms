@@ -85,6 +85,37 @@
 <li>Platform economics</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Study how one platform change affects a team, using both numbers and interviews.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Platform engineers build the internal tools that let other developers ship faster: a paved road for creating services, deploying, getting a database or seeing logs, without opening tickets.</p>
+<p><strong>2. Confident.</strong> Start with what developers repeat: project templates, a standard CI pipeline, one-command environments, and a service catalogue (such as Backstage). Treat the platform as a product with users and feedback.</p>
+<p><strong>3. Advanced.</strong> Advanced work: self-service infrastructure on Kubernetes, golden paths with built-in security, policy as code, cost visibility per team, and measuring developer experience.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: socio-technical design of large engineering organisations, and research on developer productivity.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A &quot;golden path&quot; generator: one command creates a service with the company&#x27;s standards built in.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">new_service</span>(<span class="hljs-params">name, language=<span class="hljs-string">&quot;python&quot;</span>, team=<span class="hljs-string">&quot;payments&quot;</span></span>):
+    files = {
+        <span class="hljs-string">&quot;README.md&quot;</span>: <span class="hljs-string">f&quot;# <span class="hljs-subst">{name}</span>\nOwned by <span class="hljs-subst">{team}</span>.&quot;</span>,
+        <span class="hljs-string">&quot;Dockerfile&quot;</span>: <span class="hljs-string">f&quot;FROM <span class="hljs-subst">{language}</span>:3.12-slim&quot;</span> <span class="hljs-keyword">if</span> language == <span class="hljs-string">&quot;python&quot;</span> <span class="hljs-keyword">else</span> <span class="hljs-string">f&quot;FROM <span class="hljs-subst">{language}</span>&quot;</span>,
+        <span class="hljs-string">&quot;.ci.yml&quot;</span>: <span class="hljs-string">&quot;stages: [lint, test, build, deploy]&quot;</span>,
+        <span class="hljs-string">&quot;service.yaml&quot;</span>: <span class="hljs-string">f&quot;name: <span class="hljs-subst">{name}</span>\nteam: <span class="hljs-subst">{team}</span>\nalerts: on\nlogs: structured&quot;</span>,
+    }
+    <span class="hljs-keyword">return</span> files
+
+<span class="hljs-keyword">for</span> path, content <span class="hljs-keyword">in</span> new_service(<span class="hljs-string">&quot;refund-api&quot;</span>).items():
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;--- <span class="hljs-subst">{path}</span>\n<span class="hljs-subst">{content}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Four files appear with CI, logging and ownership already set up. Teams start from the standard instead of copying an old project and its mistakes.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">--- README.md
+# refund-api
+Owned by payments.
+--- Dockerfile
+FROM python:3.12-slim
+--- .ci.yml
+stages: [lint, test, build, deploy]
+--- service.yaml
+name: refund-api
+team: payments
+alerts: on
+logs: structured</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Backstage</li>

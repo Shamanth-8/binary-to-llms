@@ -87,6 +87,36 @@
 <li>Physical design and power</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Design a small matrix multiplier, put it on an FPGA and compare energy and speed with a CPU.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Hardware designers build chips from logic gates. Everything digital is made of AND, OR and NOT gates plus <strong>flip-flops</strong> that remember a bit between clock ticks.</p>
+<p><strong>2. Confident.</strong> You describe hardware in a <strong>hardware description language</strong> (Verilog, VHDL) and <strong>simulate</strong> it before building. Combinational logic computes from inputs; sequential logic adds memory and a clock. FPGAs let you try designs on real, reprogrammable chips.</p>
+<p><strong>3. Advanced.</strong> Advanced topics: pipelined datapaths, timing closure, finite-state machines, testbenches and verification, RISC-V cores and buses.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: chip architecture, physical design, formal verification, and accelerators for AI and cryptography.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A 4-bit adder built only from logic gates, the way a chip does it.</span>
+AND = <span class="hljs-keyword">lambda</span> a, b: a &amp; b
+OR = <span class="hljs-keyword">lambda</span> a, b: a | b
+XOR = <span class="hljs-keyword">lambda</span> a, b: a ^ b
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">full_adder</span>(<span class="hljs-params">a, b, carry_in</span>):
+    s = XOR(XOR(a, b), carry_in)
+    carry_out = OR(AND(a, b), AND(carry_in, XOR(a, b)))
+    <span class="hljs-keyword">return</span> s, carry_out
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">add4</span>(<span class="hljs-params">x, y</span>):
+    carry, bits = <span class="hljs-number">0</span>, []
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>):                               <span class="hljs-comment"># ripple the carry from bit 0 upwards</span>
+        s, carry = full_adder((x &gt;&gt; i) &amp; <span class="hljs-number">1</span>, (y &gt;&gt; i) &amp; <span class="hljs-number">1</span>, carry)
+        bits.append(s)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(b &lt;&lt; i <span class="hljs-keyword">for</span> i, b <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(bits)), carry
+
+<span class="hljs-keyword">for</span> x, y <span class="hljs-keyword">in</span> [(<span class="hljs-number">5</span>, <span class="hljs-number">6</span>), (<span class="hljs-number">9</span>, <span class="hljs-number">9</span>), (<span class="hljs-number">15</span>, <span class="hljs-number">1</span>)]:
+    total, overflow = add4(x, y)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{x:<span class="hljs-number">2</span>}</span> + <span class="hljs-subst">{y:<span class="hljs-number">2</span>}</span> = <span class="hljs-subst">{total:<span class="hljs-number">2</span>}</span> (overflow <span class="hljs-subst">{overflow}</span>)&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> 5 + 6 = 11 works; 9 + 9 and 15 + 1 overflow because 4 bits can only hold 0 to 15. Every CPU&#39;s adder is this circuit, just wider and faster.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext"> 5 +  6 = 11 (overflow 0)
+ 9 +  9 =  2 (overflow 1)
+15 +  1 =  0 (overflow 1)</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Verilator</li>

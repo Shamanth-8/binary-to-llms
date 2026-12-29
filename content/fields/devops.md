@@ -56,6 +56,47 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Measure four delivery numbers for a real project, change one practice and measure again.
 
+## Learn it, level by level
+
+**1. Beginner.** DevOps is the set of habits that get code from a laptop to users quickly and safely. Developers and operations work as one team, and everything repeatable is automated.
+
+**2. Confident.** Learn **Git**, then **continuous integration** (every change is built and tested automatically), **containers** (Docker packages an app with everything it needs), and **continuous delivery** (every passing change can be released).
+
+**3. Advanced.** Advanced work: infrastructure as code, Kubernetes, blue-green and canary releases, secrets management, monitoring and alerting, and measuring delivery with the DORA metrics.
+
+**4. Master's level.** Master's level: platform design, large-scale release engineering, and research on software delivery performance (see T9).
+
+## See it in code
+
+```python
+import subprocess, sys
+
+# A tiny CI pipeline: run each stage; stop at the first failure, as real CI does.
+stages = [
+    ("lint", [sys.executable, "-c", "import ast; ast.parse('x = 1 + 2')"]),
+    ("unit tests", [sys.executable, "-c", "assert sum([1, 2, 3]) == 6"]),
+    ("build", [sys.executable, "-c", "print('built app v1.4.2')"]),
+    ("smoke test", [sys.executable, "-c", "assert 'v1' in 'app v1.4.2'"]),
+]
+for name, cmd in stages:
+    ok = subprocess.run(cmd, capture_output=True).returncode == 0
+    print(f"{name:10} {'passed' if ok else 'FAILED'}")
+    if not ok:
+        print("pipeline stopped: nothing is deployed"); break
+else:
+    print("all stages passed: ready to deploy")
+```
+
+**What you should see:** Four stages pass one after another and the pipeline reports it is ready to deploy. Break the unit test (change 6 to 7) and watch it stop before deploying.
+
+```text
+lint       passed
+unit tests passed
+build      passed
+smoke test passed
+all stages passed: ready to deploy
+```
+
 ## Tools you will meet
 
 - Git

@@ -109,8 +109,8 @@ epsilon, sensitivity = <span class="hljs-number">1.0</span>, (<span class="hljs-
 noise = random.expovariate(epsilon / sensitivity) - random.expovariate(epsilon / sensitivity)   <span class="hljs-comment"># Laplace noise</span>
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;true average age <span class="hljs-subst">{true_mean:<span class="hljs-number">.2</span>f}</span>, published with privacy <span class="hljs-subst">{true_mean + noise:<span class="hljs-number">.2</span>f}</span>&quot;</span>)</code></pre></div>
 <p><strong>What you should see:</strong> Records with codes instead of phone numbers, and an average age published with a little random noise: close to the truth, but no single person can be singled out from it.</p>
-<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">pseudonymised record: {&#39;id&#39;: &#39;4fda593e8c76&#39;, &#39;age&#39;: 28}
-true average age 43.94, published with privacy 43.83</code></pre></div>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">pseudonymised record: {&#39;id&#39;: &#39;ec01f7c16a4c&#39;, &#39;age&#39;: 53}
+true average age 43.96, published with privacy 43.96</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Data maps</li>

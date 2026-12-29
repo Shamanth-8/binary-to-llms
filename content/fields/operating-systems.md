@@ -56,6 +56,49 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Change the scheduler in a teaching kernel and measure fairness and speed against the original.
 
+## Learn it, level by level
+
+**1. Beginner.** The operating system shares one computer between many programs. It decides which program runs on the CPU next, gives each its own memory, and hides the details of disks, keyboards and networks behind simple calls such as "open this file".
+
+**2. Confident.** Key ideas: **processes** (running programs) and **threads**, **scheduling** (who runs next), **virtual memory** (each program thinks it has the whole memory), **file systems** and **system calls**. On Linux, try `ps`, `top` and `strace` to watch them.
+
+**3. Advanced.** Advanced topics: synchronisation (locks, deadlocks), memory allocators, I/O and interrupts, containers (namespaces and cgroups) and writing simple kernel modules.
+
+**4. Master's level.** Master's level: kernel design trade-offs, verified kernels, scheduling research for many cores, and OS security (see T11).
+
+## See it in code
+
+```python
+from collections import deque
+
+# Round-robin scheduling: each process gets a time slice of 3 units in turn.
+jobs = deque([("browser", 7), ("music", 3), ("compiler", 9)])
+clock, slice_len, done = 0, 3, {}
+while jobs:
+    name, left = jobs.popleft()
+    run = min(slice_len, left)
+    clock += run
+    print(f"t={clock:2}: ran {name:8} for {run}")
+    if left - run:
+        jobs.append((name, left - run))     # back of the queue
+    else:
+        done[name] = clock
+print("finish times:", done)
+```
+
+**What you should see:** The three programs take turns, which is why your music keeps playing while a long compile runs. Real schedulers also weigh priority and how interactive each program is.
+
+```text
+t= 3: ran browser  for 3
+t= 6: ran music    for 3
+t= 9: ran compiler for 3
+t=12: ran browser  for 3
+t=15: ran compiler for 3
+t=16: ran browser  for 1
+t=19: ran compiler for 3
+finish times: {'music': 6, 'browser': 16, 'compiler': 19}
+```
+
 ## Tools you will meet
 
 - QEMU

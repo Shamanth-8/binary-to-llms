@@ -54,6 +54,41 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Decide by experiment which part of one task belongs on the device and which in the cloud.
 
+## Learn it, level by level
+
+**1. Beginner.** Edge computing runs work close to where data is made, on a phone, a camera, a factory gateway or a nearby mini data centre, instead of sending everything to a far-away cloud.
+
+**2. Confident.** Reasons: lower **latency** (a self-driving car cannot wait for a server), less **bandwidth** (send summaries, not raw video), **privacy** (data stays local) and working **offline**. Learn small devices, containers on gateways and lightweight messaging (MQTT).
+
+**3. Advanced.** Advanced work: running compressed ML models on devices, syncing edge and cloud, fleet management and updates for thousands of devices, and edge security.
+
+**4. Master's level.** Master's level: placement and scheduling across edge and cloud, federated learning, and energy-aware edge AI.
+
+## See it in code
+
+```python
+# A camera sends every frame to the cloud, or filters at the edge and sends only events.
+fps, hours, frame_kb = 15, 24, 80
+frames = fps * 3600 * hours
+events = 300                                           # frames where something moved
+cloud_gb = frames * frame_kb / 1e6
+edge_gb = events * frame_kb / 1e6
+print(f"send everything: {cloud_gb:,.1f} GB a day per camera")
+print(f"filter at edge:  {edge_gb:,.3f} GB a day per camera ({cloud_gb / edge_gb:,.0f}x less)")
+for where, ms in [("on the device", 8), ("nearby edge server", 15), ("far cloud region", 120)]:
+    print(f"decision {where:18}: about {ms} ms round trip")
+```
+
+**What you should see:** Filtering on the camera cuts a day's upload from about 100 GB to a few megabytes, and local decisions are many times faster. The latencies are typical figures, not measurements.
+
+```text
+send everything: 103.7 GB a day per camera
+filter at edge:  0.024 GB a day per camera (4,320x less)
+decision on the device     : about 8 ms round trip
+decision nearby edge server: about 15 ms round trip
+decision far cloud region  : about 120 ms round trip
+```
+
 ## Tools you will meet
 
 - Cloudflare Workers

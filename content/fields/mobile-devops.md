@@ -55,6 +55,47 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Study the release notes and ratings of thirty apps and test whether faster releases hurt quality.
 
+## Learn it, level by level
+
+**1. Beginner.** Mobile DevOps is the build and release side of phone apps. Unlike a website, you cannot fix a phone app instantly: every release goes through app stores, and users update when they choose.
+
+**2. Confident.** Learn automated builds for Android and iOS, **code signing**, running tests on emulators and real devices, and staged releases to a small percentage of users first. Version numbers and changelogs matter.
+
+**3. Advanced.** Advanced work: CI on cloud device farms, crash reporting and analytics, feature flags to switch features without a new release, over-the-air updates where allowed, and app-size budgets.
+
+**4. Master's level.** Master's level: large-scale release engineering for apps with millions of users, experimentation platforms and reliability measurement.
+
+## See it in code
+
+```python
+import random
+random.seed(9)
+
+# A staged rollout: release to more users only while the crash rate stays low.
+stages, limit = [1, 5, 20, 50, 100], 0.5          # percent of users, max crash rate in percent
+true_crash_rate = 0.3                              # unknown to the team in real life
+for pct in stages:
+    users = pct * 2_000
+    crashes = sum(random.random() < true_crash_rate / 100 for _ in range(users))
+    rate = 100 * crashes / users
+    print(f"{pct:3}% of users: crash rate {rate:.2f}%")
+    if rate > limit:
+        print("halt the rollout and fix"); break
+else:
+    print("fully released")
+```
+
+**What you should see:** The release widens step by step while crashes stay under the limit. Raise `true_crash_rate` to 0.8 and watch the rollout stop early, protecting most users.
+
+```text
+  1% of users: crash rate 0.30%
+  5% of users: crash rate 0.36%
+ 20% of users: crash rate 0.31%
+ 50% of users: crash rate 0.28%
+100% of users: crash rate 0.32%
+fully released
+```
+
 ## Tools you will meet
 
 - fastlane

@@ -85,6 +85,26 @@
 <li>Sparse and irregular problems</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Speed up one real program, predict the gain with a performance model first and explain the gap.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> A CPU has a few strong cores; a GPU has thousands of small ones. GPUs win when the same small job must be done on millions of items at once: pixels, matrix cells, neural-network weights.</p>
+<p><strong>2. Confident.</strong> In CUDA you write a <strong>kernel</strong> that one thread runs, and launch it on a <strong>grid</strong> of thousands of threads, each picking its own item by index. Moving data between CPU and GPU memory is slow, so copy once and compute a lot.</p>
+<p><strong>3. Advanced.</strong> Advanced topics: shared memory and tiling, memory coalescing, reductions, streams, profiling with Nsight, and writing kernels in Triton from Python.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: roofline analysis, kernel fusion and compilers, FlashAttention-style IO-aware algorithms, and multi-GPU training (see T12).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># What a GPU kernel looks like, simulated on the CPU: every &quot;thread&quot; runs the same tiny function.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">vector_add_kernel</span>(<span class="hljs-params">thread_id, a, b, out</span>):
+    <span class="hljs-keyword">if</span> thread_id &lt; <span class="hljs-built_in">len</span>(out):          <span class="hljs-comment"># the same bounds check a real CUDA kernel needs</span>
+        out[thread_id] = a[thread_id] + b[thread_id]
+
+n = <span class="hljs-number">10</span>
+a, b, out = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(n)), [<span class="hljs-number">10</span> * x <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)], [<span class="hljs-number">0</span>] * n
+threads_per_block, blocks = <span class="hljs-number">4</span>, (n + <span class="hljs-number">3</span>) // <span class="hljs-number">4</span>
+<span class="hljs-keyword">for</span> block <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(blocks):           <span class="hljs-comment"># on a GPU these all run at the same time</span>
+    <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(threads_per_block):
+        vector_add_kernel(block * threads_per_block + t, a, b, out)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{blocks}</span> blocks x <span class="hljs-subst">{threads_per_block}</span> threads -&gt; <span class="hljs-subst">{out}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Three blocks of four threads add ten pairs; two spare threads do nothing thanks to the bounds check. On a real GPU the loops disappear and all threads run at once (T12 has the CUDA version).</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">3 blocks x 4 threads -&gt; [0, 11, 22, 33, 44, 55, 66, 77, 88, 99]</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>CUDA</li>

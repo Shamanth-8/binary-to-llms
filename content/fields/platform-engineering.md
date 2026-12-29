@@ -54,6 +54,50 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Study how one platform change affects a team, using both numbers and interviews.
 
+## Learn it, level by level
+
+**1. Beginner.** Platform engineers build the internal tools that let other developers ship faster: a paved road for creating services, deploying, getting a database or seeing logs, without opening tickets.
+
+**2. Confident.** Start with what developers repeat: project templates, a standard CI pipeline, one-command environments, and a service catalogue (such as Backstage). Treat the platform as a product with users and feedback.
+
+**3. Advanced.** Advanced work: self-service infrastructure on Kubernetes, golden paths with built-in security, policy as code, cost visibility per team, and measuring developer experience.
+
+**4. Master's level.** Master's level: socio-technical design of large engineering organisations, and research on developer productivity.
+
+## See it in code
+
+```python
+# A "golden path" generator: one command creates a service with the company's standards built in.
+def new_service(name, language="python", team="payments"):
+    files = {
+        "README.md": f"# {name}\nOwned by {team}.",
+        "Dockerfile": f"FROM {language}:3.12-slim" if language == "python" else f"FROM {language}",
+        ".ci.yml": "stages: [lint, test, build, deploy]",
+        "service.yaml": f"name: {name}\nteam: {team}\nalerts: on\nlogs: structured",
+    }
+    return files
+
+for path, content in new_service("refund-api").items():
+    print(f"--- {path}\n{content}")
+```
+
+**What you should see:** Four files appear with CI, logging and ownership already set up. Teams start from the standard instead of copying an old project and its mistakes.
+
+```text
+--- README.md
+# refund-api
+Owned by payments.
+--- Dockerfile
+FROM python:3.12-slim
+--- .ci.yml
+stages: [lint, test, build, deploy]
+--- service.yaml
+name: refund-api
+team: payments
+alerts: on
+logs: structured
+```
+
 ## Tools you will meet
 
 - Backstage

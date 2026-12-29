@@ -87,6 +87,37 @@
 <li>Security of tiny devices</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Make a sensor node run for a year on one battery, on paper first, then measure how close you are.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Embedded systems are computers inside things: washing machines, cars, smart meters. They are small, cheap and often battery-powered, and many must react within a fixed time.</p>
+<p><strong>2. Confident.</strong> Start with a board such as Arduino or ESP32: read a <strong>sensor</strong>, drive an <strong>actuator</strong> (LED, motor), and talk over serial, I2C or SPI. Code is usually C or C++, sometimes MicroPython. Learn to read a datasheet.</p>
+<p><strong>3. Advanced.</strong> Advanced topics: interrupts and timers, real-time operating systems (FreeRTOS), low-power design, debugging with an oscilloscope, firmware updates over the air, and IoT security.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: hard real-time scheduling analysis, safety standards for cars and medical devices, and TinyML on microcontrollers (see T10).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> random
+random.seed(<span class="hljs-number">4</span>)
+
+<span class="hljs-comment"># A thermostat control loop, as firmware would run it: read sensor, decide, act.</span>
+temp, heater, target, band = <span class="hljs-number">18.0</span>, <span class="hljs-literal">False</span>, <span class="hljs-number">22.0</span>, <span class="hljs-number">0.5</span>
+<span class="hljs-keyword">for</span> second <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-number">60</span>, <span class="hljs-number">5</span>):
+    temp += (<span class="hljs-number">0.6</span> <span class="hljs-keyword">if</span> heater <span class="hljs-keyword">else</span> -<span class="hljs-number">0.3</span>) + random.uniform(-<span class="hljs-number">0.1</span>, <span class="hljs-number">0.1</span>)    <span class="hljs-comment"># the room responds</span>
+    <span class="hljs-keyword">if</span> temp &lt; target - band:
+        heater = <span class="hljs-literal">True</span>                                              <span class="hljs-comment"># hysteresis stops rapid on-off</span>
+    <span class="hljs-keyword">elif</span> temp &gt; target + band:
+        heater = <span class="hljs-literal">False</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;t=<span class="hljs-subst">{second:<span class="hljs-number">2</span>}</span>s  temp <span class="hljs-subst">{temp:<span class="hljs-number">5.2</span>f}</span> C  heater <span class="hljs-subst">{<span class="hljs-string">&#x27;ON &#x27;</span> <span class="hljs-keyword">if</span> heater <span class="hljs-keyword">else</span> <span class="hljs-string">&#x27;off&#x27;</span>}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The heater switches on, the room warms past 22.5 C, then it switches off and the temperature hovers in the band. The dead band (hysteresis) protects the relay from switching every second.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">t= 0s  temp 17.65 C  heater ON 
+t= 5s  temp 18.17 C  heater ON 
+t=10s  temp 18.75 C  heater ON 
+t=15s  temp 19.28 C  heater ON 
+t=20s  temp 19.79 C  heater ON 
+t=25s  temp 20.37 C  heater ON 
+t=30s  temp 21.06 C  heater ON 
+t=35s  temp 21.72 C  heater ON 
+t=40s  temp 22.37 C  heater ON 
+t=45s  temp 22.91 C  heater off
+t=50s  temp 22.62 C  heater off
+t=55s  temp 22.28 C  heater off</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Arduino</li>

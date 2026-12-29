@@ -55,6 +55,46 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Implement a consensus protocol, model it in TLA+ and inject failures until something breaks.
 
+## Learn it, level by level
+
+**1. Beginner.** A distributed system is many computers working as one: a bank, a messaging app, a search engine. They must keep working when some machines crash and messages arrive late or never.
+
+**2. Confident.** Key ideas: **replication** (copies of data on several machines), **partitioning** (splitting data), **consistency** (do all copies agree?), and the **CAP** trade-off when the network splits. Clocks on different machines disagree, so order is hard.
+
+**3. Advanced.** Advanced topics: consensus (Raft, Paxos), quorums, leader election, idempotent retries, event logs (Kafka), and designing for partial failure.
+
+**4. Master's level.** Master's level: formal models and proofs, Byzantine fault tolerance, geo-distributed databases and verification of distributed protocols (see C9).
+
+## See it in code
+
+```python
+import random
+random.seed(2)
+
+# Quorum replication: 5 replicas, write to W, read from R. If W + R > N, reads see the latest write.
+N, W, R = 5, 3, 3
+replicas = [{"value": "v1", "version": 1} for _ in range(N)]
+
+def write(value, version):
+    for i in random.sample(range(N), W):           # only W replicas get it (others are slow or down)
+        replicas[i] = {"value": value, "version": version}
+
+def read():
+    answers = [replicas[i] for i in random.sample(range(N), R)]
+    return max(answers, key=lambda r: r["version"])["value"]
+
+write("v2", 2)
+print("replicas:", [r["value"] for r in replicas])
+print("10 reads:", [read() for _ in range(10)])
+```
+
+**What you should see:** Only three replicas hold the new value, yet every read returns v2, because any 3 readers must overlap the 3 writers. That overlap rule (W + R > N) is used in databases such as Cassandra.
+
+```text
+replicas: ['v2', 'v1', 'v1', 'v2', 'v2']
+10 reads: ['v2', 'v2', 'v2', 'v2', 'v2', 'v2', 'v2', 'v2', 'v2', 'v2']
+```
+
 ## Tools you will meet
 
 - etcd

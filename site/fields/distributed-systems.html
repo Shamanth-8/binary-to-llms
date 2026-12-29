@@ -86,6 +86,33 @@
 <li>Formal models of protocols</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Implement a consensus protocol, model it in TLA+ and inject failures until something breaks.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> A distributed system is many computers working as one: a bank, a messaging app, a search engine. They must keep working when some machines crash and messages arrive late or never.</p>
+<p><strong>2. Confident.</strong> Key ideas: <strong>replication</strong> (copies of data on several machines), <strong>partitioning</strong> (splitting data), <strong>consistency</strong> (do all copies agree?), and the <strong>CAP</strong> trade-off when the network splits. Clocks on different machines disagree, so order is hard.</p>
+<p><strong>3. Advanced.</strong> Advanced topics: consensus (Raft, Paxos), quorums, leader election, idempotent retries, event logs (Kafka), and designing for partial failure.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: formal models and proofs, Byzantine fault tolerance, geo-distributed databases and verification of distributed protocols (see C9).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> random
+random.seed(<span class="hljs-number">2</span>)
+
+<span class="hljs-comment"># Quorum replication: 5 replicas, write to W, read from R. If W + R &gt; N, reads see the latest write.</span>
+N, W, R = <span class="hljs-number">5</span>, <span class="hljs-number">3</span>, <span class="hljs-number">3</span>
+replicas = [{<span class="hljs-string">&quot;value&quot;</span>: <span class="hljs-string">&quot;v1&quot;</span>, <span class="hljs-string">&quot;version&quot;</span>: <span class="hljs-number">1</span>} <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(N)]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">write</span>(<span class="hljs-params">value, version</span>):
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> random.sample(<span class="hljs-built_in">range</span>(N), W):           <span class="hljs-comment"># only W replicas get it (others are slow or down)</span>
+        replicas[i] = {<span class="hljs-string">&quot;value&quot;</span>: value, <span class="hljs-string">&quot;version&quot;</span>: version}
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">read</span>():
+    answers = [replicas[i] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> random.sample(<span class="hljs-built_in">range</span>(N), R)]
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">max</span>(answers, key=<span class="hljs-keyword">lambda</span> r: r[<span class="hljs-string">&quot;version&quot;</span>])[<span class="hljs-string">&quot;value&quot;</span>]
+
+write(<span class="hljs-string">&quot;v2&quot;</span>, <span class="hljs-number">2</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;replicas:&quot;</span>, [r[<span class="hljs-string">&quot;value&quot;</span>] <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> replicas])
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;10 reads:&quot;</span>, [read() <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">10</span>)])</code></pre></div>
+<p><strong>What you should see:</strong> Only three replicas hold the new value, yet every read returns v2, because any 3 readers must overlap the 3 writers. That overlap rule (W + R &gt; N) is used in databases such as Cassandra.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">replicas: [&#39;v2&#39;, &#39;v1&#39;, &#39;v1&#39;, &#39;v2&#39;, &#39;v2&#39;]
+10 reads: [&#39;v2&#39;, &#39;v2&#39;, &#39;v2&#39;, &#39;v2&#39;, &#39;v2&#39;, &#39;v2&#39;, &#39;v2&#39;, &#39;v2&#39;, &#39;v2&#39;, &#39;v2&#39;]</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>etcd</li>

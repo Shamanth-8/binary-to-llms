@@ -56,6 +56,50 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Make a sensor node run for a year on one battery, on paper first, then measure how close you are.
 
+## Learn it, level by level
+
+**1. Beginner.** Embedded systems are computers inside things: washing machines, cars, smart meters. They are small, cheap and often battery-powered, and many must react within a fixed time.
+
+**2. Confident.** Start with a board such as Arduino or ESP32: read a **sensor**, drive an **actuator** (LED, motor), and talk over serial, I2C or SPI. Code is usually C or C++, sometimes MicroPython. Learn to read a datasheet.
+
+**3. Advanced.** Advanced topics: interrupts and timers, real-time operating systems (FreeRTOS), low-power design, debugging with an oscilloscope, firmware updates over the air, and IoT security.
+
+**4. Master's level.** Master's level: hard real-time scheduling analysis, safety standards for cars and medical devices, and TinyML on microcontrollers (see T10).
+
+## See it in code
+
+```python
+import random
+random.seed(4)
+
+# A thermostat control loop, as firmware would run it: read sensor, decide, act.
+temp, heater, target, band = 18.0, False, 22.0, 0.5
+for second in range(0, 60, 5):
+    temp += (0.6 if heater else -0.3) + random.uniform(-0.1, 0.1)    # the room responds
+    if temp < target - band:
+        heater = True                                              # hysteresis stops rapid on-off
+    elif temp > target + band:
+        heater = False
+    print(f"t={second:2}s  temp {temp:5.2f} C  heater {'ON ' if heater else 'off'}")
+```
+
+**What you should see:** The heater switches on, the room warms past 22.5 C, then it switches off and the temperature hovers in the band. The dead band (hysteresis) protects the relay from switching every second.
+
+```text
+t= 0s  temp 17.65 C  heater ON 
+t= 5s  temp 18.17 C  heater ON 
+t=10s  temp 18.75 C  heater ON 
+t=15s  temp 19.28 C  heater ON 
+t=20s  temp 19.79 C  heater ON 
+t=25s  temp 20.37 C  heater ON 
+t=30s  temp 21.06 C  heater ON 
+t=35s  temp 21.72 C  heater ON 
+t=40s  temp 22.37 C  heater ON 
+t=45s  temp 22.91 C  heater off
+t=50s  temp 22.62 C  heater off
+t=55s  temp 22.28 C  heater off
+```
+
 ## Tools you will meet
 
 - Arduino

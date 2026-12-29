@@ -89,7 +89,7 @@ server.shutdown()
 **What you should see:** The scanner finds the one port the test server opened. This is the idea behind tools like Nmap. Use it only on machines you own or have written permission to test.
 
 ```text
-open ports on 127.0.0.1 near 38769: [38769]
+open ports on 127.0.0.1 near 32801: [32801]
 ```
 
 ## Tools you will meet

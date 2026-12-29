@@ -56,6 +56,46 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Compare two congestion control methods in a simulator and on your own network.
 
+## Learn it, level by level
+
+**1. Beginner.** Networks move data between machines as small **packets**. Every machine has an **IP address**, every program a **port**. **DNS** turns names like example.com into addresses, much like a phone book.
+
+**2. Confident.** The **layers**: physical links, IP for routing across networks, TCP for reliable ordered delivery (or UDP for fast, lossy delivery), and applications such as HTTP on top. Learn `ping`, `traceroute` and Wireshark to see this happen.
+
+**3. Advanced.** Advanced topics: routing (BGP), congestion control, TLS, load balancing, NAT and firewalls, and network programming with sockets and async I/O.
+
+**4. Master's level.** Master's level: software-defined networking, data-centre networks, network measurement and security research (see C5).
+
+## See it in code
+
+```python
+import socket, threading
+
+# A tiny TCP echo server and a client, both on your own machine.
+srv = socket.socket()
+srv.bind(("127.0.0.1", 0)); srv.listen()
+port = srv.getsockname()[1]
+
+def serve():
+    conn, addr = srv.accept()
+    with conn:
+        data = conn.recv(1024)
+        conn.sendall(b"echo: " + data.upper())
+
+threading.Thread(target=serve, daemon=True).start()
+with socket.create_connection(("127.0.0.1", port)) as c:
+    c.sendall(b"hello from the client")
+    print(c.recv(1024).decode())
+print("the name localhost resolves to", socket.gethostbyname("localhost"))
+```
+
+**What you should see:** The client's message comes back in capitals through a real TCP connection. Every web request uses this same connect, send, receive pattern underneath.
+
+```text
+echo: HELLO FROM THE CLIENT
+the name localhost resolves to 127.0.0.1
+```
+
 ## Tools you will meet
 
 - Wireshark

@@ -94,7 +94,7 @@ print(f"with index:    {lookup():.2f} ms")
 
 ```text
 plan: SCAN customers
-without index: 7.48 ms
+without index: 8.53 ms
 plan: SEARCH customers USING INDEX idx_phone (phone=?)
 with index:    0.02 ms
 ```

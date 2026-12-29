@@ -86,6 +86,34 @@
 <li>Update security</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Study the release notes and ratings of thirty apps and test whether faster releases hurt quality.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Mobile DevOps is the build and release side of phone apps. Unlike a website, you cannot fix a phone app instantly: every release goes through app stores, and users update when they choose.</p>
+<p><strong>2. Confident.</strong> Learn automated builds for Android and iOS, <strong>code signing</strong>, running tests on emulators and real devices, and staged releases to a small percentage of users first. Version numbers and changelogs matter.</p>
+<p><strong>3. Advanced.</strong> Advanced work: CI on cloud device farms, crash reporting and analytics, feature flags to switch features without a new release, over-the-air updates where allowed, and app-size budgets.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: large-scale release engineering for apps with millions of users, experimentation platforms and reliability measurement.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> random
+random.seed(<span class="hljs-number">9</span>)
+
+<span class="hljs-comment"># A staged rollout: release to more users only while the crash rate stays low.</span>
+stages, limit = [<span class="hljs-number">1</span>, <span class="hljs-number">5</span>, <span class="hljs-number">20</span>, <span class="hljs-number">50</span>, <span class="hljs-number">100</span>], <span class="hljs-number">0.5</span>          <span class="hljs-comment"># percent of users, max crash rate in percent</span>
+true_crash_rate = <span class="hljs-number">0.3</span>                              <span class="hljs-comment"># unknown to the team in real life</span>
+<span class="hljs-keyword">for</span> pct <span class="hljs-keyword">in</span> stages:
+    users = pct * <span class="hljs-number">2_000</span>
+    crashes = <span class="hljs-built_in">sum</span>(random.random() &lt; true_crash_rate / <span class="hljs-number">100</span> <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(users))
+    rate = <span class="hljs-number">100</span> * crashes / users
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{pct:<span class="hljs-number">3</span>}</span>% of users: crash rate <span class="hljs-subst">{rate:<span class="hljs-number">.2</span>f}</span>%&quot;</span>)
+    <span class="hljs-keyword">if</span> rate &gt; limit:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;halt the rollout and fix&quot;</span>); <span class="hljs-keyword">break</span>
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;fully released&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The release widens step by step while crashes stay under the limit. Raise <code>true_crash_rate</code> to 0.8 and watch the rollout stop early, protecting most users.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">  1% of users: crash rate 0.30%
+  5% of users: crash rate 0.36%
+ 20% of users: crash rate 0.31%
+ 50% of users: crash rate 0.28%
+100% of users: crash rate 0.32%
+fully released</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>fastlane</li>

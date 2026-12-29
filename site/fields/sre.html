@@ -87,6 +87,26 @@
 <li>Human factors on call</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Collect fifty public outage reports, sort their causes and test one common belief against them.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Site reliability engineering keeps large services running using engineering instead of heroics. Reliability is a feature, and too much of it costs speed, so SREs agree on how reliable is reliable enough.</p>
+<p><strong>2. Confident.</strong> The key tools are <strong>SLIs</strong> (what you measure, such as successful requests), <strong>SLOs</strong> (the target, such as 99.9%) and the <strong>error budget</strong> (the failures you are allowed). When the budget runs out, releases slow down and fixing comes first.</p>
+<p><strong>3. Advanced.</strong> Advanced work: on-call practices, blameless post-mortems, capacity planning, load testing, chaos engineering and automating away repetitive work (toil).</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: reliability modelling, large-scale incident analysis and the design of resilient distributed systems.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">slo = <span class="hljs-number">0.999</span>                                   <span class="hljs-comment"># 99.9% of requests must succeed</span>
+minutes_in_month = <span class="hljs-number">30</span> * <span class="hljs-number">24</span> * <span class="hljs-number">60</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;99.9% allows <span class="hljs-subst">{minutes_in_month * (<span class="hljs-number">1</span> - slo):<span class="hljs-number">.0</span>f}</span> minutes of downtime a month&quot;</span>)
+<span class="hljs-keyword">for</span> target <span class="hljs-keyword">in</span> (<span class="hljs-number">0.99</span>, <span class="hljs-number">0.9999</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{target:<span class="hljs-number">.2</span>%}</span> allows <span class="hljs-subst">{minutes_in_month * (<span class="hljs-number">1</span> - target):<span class="hljs-number">.1</span>f}</span> minutes&quot;</span>)
+
+requests, failed = <span class="hljs-number">4_200_000</span>, <span class="hljs-number">3_100</span>
+budget = requests * (<span class="hljs-number">1</span> - slo)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;this month: <span class="hljs-subst">{failed:,}</span> failures of <span class="hljs-subst">{budget:,<span class="hljs-number">.0</span>f}</span> allowed -&gt; <span class="hljs-subst">{failed / budget:<span class="hljs-number">.0</span>%}</span> of the error budget used&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Each extra nine cuts the allowed downtime tenfold, and this month has used about three quarters of its error budget: time to slow risky releases.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">99.9% allows 43 minutes of downtime a month
+99.00% allows 432.0 minutes
+99.99% allows 4.3 minutes
+this month: 3,100 failures of 4,200 allowed -&gt; 74% of the error budget used</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Prometheus</li>

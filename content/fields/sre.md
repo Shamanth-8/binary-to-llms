@@ -56,6 +56,39 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Collect fifty public outage reports, sort their causes and test one common belief against them.
 
+## Learn it, level by level
+
+**1. Beginner.** Site reliability engineering keeps large services running using engineering instead of heroics. Reliability is a feature, and too much of it costs speed, so SREs agree on how reliable is reliable enough.
+
+**2. Confident.** The key tools are **SLIs** (what you measure, such as successful requests), **SLOs** (the target, such as 99.9%) and the **error budget** (the failures you are allowed). When the budget runs out, releases slow down and fixing comes first.
+
+**3. Advanced.** Advanced work: on-call practices, blameless post-mortems, capacity planning, load testing, chaos engineering and automating away repetitive work (toil).
+
+**4. Master's level.** Master's level: reliability modelling, large-scale incident analysis and the design of resilient distributed systems.
+
+## See it in code
+
+```python
+slo = 0.999                                   # 99.9% of requests must succeed
+minutes_in_month = 30 * 24 * 60
+print(f"99.9% allows {minutes_in_month * (1 - slo):.0f} minutes of downtime a month")
+for target in (0.99, 0.9999):
+    print(f"{target:.2%} allows {minutes_in_month * (1 - target):.1f} minutes")
+
+requests, failed = 4_200_000, 3_100
+budget = requests * (1 - slo)
+print(f"this month: {failed:,} failures of {budget:,.0f} allowed -> {failed / budget:.0%} of the error budget used")
+```
+
+**What you should see:** Each extra nine cuts the allowed downtime tenfold, and this month has used about three quarters of its error budget: time to slow risky releases.
+
+```text
+99.9% allows 43 minutes of downtime a month
+99.00% allows 432.0 minutes
+99.99% allows 4.3 minutes
+this month: 3,100 failures of 4,200 allowed -> 74% of the error budget used
+```
+
 ## Tools you will meet
 
 - Prometheus

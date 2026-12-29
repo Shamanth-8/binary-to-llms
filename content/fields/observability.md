@@ -55,6 +55,44 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Break a small system in twenty known ways and score how often your signals point to the true cause.
 
+## Learn it, level by level
+
+**1. Beginner.** Observability means being able to see what your software is doing while it runs, so you can answer new questions about it without shipping new code. It rests on three signals: **logs**, **metrics** and **traces**.
+
+**2. Confident.** Logs record events, metrics count and time things (requests per second, error rate, latency), and traces follow one request across many services. Watch **percentiles**, not averages: the slowest 1% of users are often the ones who complain.
+
+**3. Advanced.** Advanced work: structured logging, OpenTelemetry, dashboards that answer real questions, alerts on symptoms users feel, and service level objectives.
+
+**4. Master's level.** Master's level: high-cardinality data at scale, automatic anomaly detection, and causal analysis of incidents.
+
+## See it in code
+
+```python
+import random
+random.seed(5)
+
+# Request times in ms: most are quick, a few are very slow.
+times = [random.gauss(80, 15) for _ in range(980)] + [random.uniform(800, 2000) for _ in range(20)]
+times.sort()
+pct = lambda p: times[int(p / 100 * len(times)) - 1]
+print(f"average {sum(times) / len(times):6.0f} ms")
+print(f"p50     {pct(50):6.0f} ms   (typical user)")
+print(f"p95     {pct(95):6.0f} ms")
+print(f"p99     {pct(99):6.0f} ms   (1 in 100 users waits this long)")
+errors, total = 12, 1000
+print(f"error rate {errors / total:.1%}: alert if above 1%")
+```
+
+**What you should see:** The average looks fine, but p99 shows one user in a hundred waiting over a second. This is why dashboards track percentiles and error rates.
+
+```text
+average    105 ms
+p50         81 ms   (typical user)
+p95        108 ms
+p99       1326 ms   (1 in 100 users waits this long)
+error rate 1.2%: alert if above 1%
+```
+
 ## Tools you will meet
 
 - OpenTelemetry

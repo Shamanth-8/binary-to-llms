@@ -114,7 +114,7 @@ db.execute(<span class="hljs-string">&quot;CREATE INDEX idx_phone ON customers(p
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;with index:    <span class="hljs-subst">{lookup():<span class="hljs-number">.2</span>f}</span> ms&quot;</span>)</code></pre></div>
 <p><strong>What you should see:</strong> The query plan changes from SCAN (read every row) to SEARCH using the index, and the lookup gets many times faster.</p>
 <div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">plan: SCAN customers
-without index: 7.48 ms
+without index: 8.53 ms
 plan: SEARCH customers USING INDEX idx_phone (phone=?)
 with index:    0.02 ms</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
