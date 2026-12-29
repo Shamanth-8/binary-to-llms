@@ -70,7 +70,8 @@ Keep a book's file name once it is published: other books and the website link t
 
 ## Upgrade a page
 
-Every topic climbs from beginner to advanced, with theory, runnable code and a real-life example. Progress is tracked in
+Every topic climbs from beginner to advanced, with theory, runnable code and a real-life example. The full standard for a
+deep page, and how much the daily update does, is in [DAILY-PLAN.md](DAILY-PLAN.md). Progress is tracked in
 [upgrade-progress.md](../content/reference/upgrade-progress.md).
 
 - **Fields and languages:** add `## Learn it, level by level` before `## Tools you will meet` (fields) or before

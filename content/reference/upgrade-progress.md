@@ -1,32 +1,173 @@
-# Upgrade progress: beginner to advanced, with theory, code and real-life examples
+# Daily deep-content queue
 
-Sham asked on 2026-12-29 for every topic to climb from beginner to advanced, with theory, runnable code and real-life examples.
-The daily update works down these lists in order and ticks each item when it is upgraded. See docs/CONTRIBUTING.md, "Upgrade a page".
+Sham asked on 29 December 2026 for every concept, language, topic and field to grow into full content at four levels (beginner, confident, advanced, master's and PhD), with more theory, more examples and code. [DAILY-PLAN.md](../../docs/DAILY-PLAN.md) says what "deep" means and how much each run does: 2 fields, 2 languages and 1 full book every morning, taken from the top of each list.
 
-## Fields (all 77 done on 2026-12-29)
+Tick an item only when it meets the definition, and add the date, like `- [x] python (2027-01-02)`.
 
-Every page in content/fields/ has "Learn it, level by level" and "See it in code".
+## Fields (77, 2 a day)
 
-## Full books (2 per day)
+All 77 already have a short paragraph per level and one tested example (29 December 2026). Deep means the full set of parts under every level.
 
-Done means: at least one `> **Real-life example:**` callout in every major section, the book's sections climb from beginner to advanced (add a short "Level" signpost before each part if missing), and its code is tested.
+- [ ] programming-basics
+- [ ] computer-architecture
+- [ ] algorithms
+- [ ] discrete-maths
+- [ ] theory-of-computation
+- [ ] machine-learning
+- [ ] deep-learning
+- [ ] llm-engineering
+- [ ] computer-vision
+- [ ] nlp
+- [ ] speech
+- [ ] reinforcement-learning
+- [ ] mlops
+- [ ] recommender-systems
+- [ ] ai-safety
+- [ ] databases
+- [ ] data-engineering
+- [ ] data-analysis
+- [ ] data-science
+- [ ] search-engines
+- [ ] big-data
+- [ ] gis
+- [ ] application-security
+- [ ] ethical-hacking
+- [ ] cryptography
+- [ ] digital-forensics
+- [ ] malware-analysis
+- [ ] cloud-security
+- [ ] privacy
+- [ ] post-quantum-cryptography
+- [ ] quantum-computing
+- [ ] blockchain
+- [ ] bioinformatics
+- [ ] scientific-computing
+- [ ] fintech
+- [ ] autonomous-vehicles
+- [ ] space-software
+- [ ] health-tech
+- [ ] financial-engineering
+- [ ] frontend
+- [ ] backend
+- [ ] full-stack
+- [ ] mobile
+- [ ] desktop
+- [ ] ui-ux
+- [ ] accessibility
+- [ ] cloud
+- [ ] devops
+- [ ] sre
+- [ ] distributed-systems
+- [ ] platform-engineering
+- [ ] observability
+- [ ] mobile-devops
+- [ ] edge-computing
+- [ ] operating-systems
+- [ ] embedded
+- [ ] compilers
+- [ ] networking
+- [ ] gpu-programming
+- [ ] hpc
+- [ ] robotics
+- [ ] hardware-design
+- [ ] software-engineering
+- [ ] software-architecture
+- [ ] testing-qa
+- [ ] version-control
+- [ ] open-source
+- [ ] technical-writing
+- [ ] product-management
+- [ ] formal-methods
+- [ ] game-development
+- [ ] game-engines
+- [ ] computer-graphics
+- [ ] animation-vfx
+- [ ] ar-vr
+- [ ] audio-programming
+- [ ] creative-coding
 
-- [ ] cs-core/C01-discrete-math-and-logic.md
-- [ ] cs-core/C02-data-structures.md
-- [ ] cs-core/C03-algorithms-and-complexity.md
-- [ ] cs-core/C04-computer-architecture.md
-- [ ] cs-core/C05-computer-networks.md
-- [ ] cs-core/C06-compilers-and-interpreters.md
-- [ ] cs-core/C07-theory-of-computation.md
-- [ ] cs-core/C08-database-internals.md
-- [ ] cs-core/C09-distributed-systems.md
-- [ ] cs-core/C10-cryptography.md
-- [ ] cs-core/C11-mathematics-for-machine-learning.md
-- [ ] languages/G01-java-from-scratch.md
-- [ ] languages/G02-python-in-depth.md
-- [ ] languages/G03-javascript-and-typescript.md
-- [ ] languages/G04-rust-from-scratch.md
-- [ ] languages/G05-go-from-scratch.md
+## Languages (73, 2 a day)
+
+Python, JavaScript, TypeScript, Java, C, C++, Rust, Go and SQL already have a short paragraph per level and one tested example (29 December 2026). Deep means the full set of parts under every level.
+
+- [ ] python
+- [ ] sql
+- [ ] javascript
+- [ ] java
+- [ ] c
+- [ ] cpp
+- [ ] typescript
+- [ ] go
+- [ ] rust
+- [ ] bash
+- [ ] r
+- [ ] kotlin
+- [ ] swift
+- [ ] csharp
+- [ ] php
+- [ ] dart
+- [ ] scala
+- [ ] matlab
+- [ ] julia
+- [ ] html
+- [ ] css
+- [ ] solidity
+- [ ] haskell
+- [ ] assembly
+- [ ] cuda
+- [ ] ruby
+- [ ] lua
+- [ ] elixir
+- [ ] zig
+- [ ] ocaml
+- [ ] fsharp
+- [ ] perl
+- [ ] powershell
+- [ ] sas
+- [ ] verilog
+- [ ] vhdl
+- [ ] qsharp
+- [ ] latex
+- [ ] regex
+- [ ] json-yaml
+- [ ] graphql
+- [ ] terraform
+- [ ] markdown
+- [ ] abap
+- [ ] ada
+- [ ] apex
+- [ ] apl
+- [ ] awk
+- [ ] basic
+- [ ] clojure
+- [ ] cobol
+- [ ] crystal
+- [ ] d
+- [ ] elm
+- [ ] erlang
+- [ ] forth
+- [ ] fortran
+- [ ] gdscript
+- [ ] gleam
+- [ ] glsl
+- [ ] groovy
+- [ ] lisp
+- [ ] logo
+- [ ] nim
+- [ ] objective-c
+- [ ] pascal
+- [ ] prolog
+- [ ] scheme
+- [ ] scratch
+- [ ] smalltalk
+- [ ] tcl
+- [ ] visual-basic
+- [ ] webassembly
+
+## Full books (56, 1 a day)
+
+T14 and T15 were written to the new standard on 29 December 2026; check them last.
+
 - [ ] main-path/00-setting-up-your-computer.md
 - [ ] main-path/01-binary-the-language-of-on-and-off.md
 - [ ] main-path/02-logic-gates-and-the-cpu.md
@@ -52,6 +193,22 @@ Done means: at least one `> **Real-life example:**` callout in every major secti
 - [ ] main-path/22-coding-agents-and-vibe-coding.md
 - [ ] main-path/23-open-vs-closed-models-and-running-locally.md
 - [ ] main-path/24-where-things-stand-now.md
+- [ ] cs-core/C01-discrete-math-and-logic.md
+- [ ] cs-core/C02-data-structures.md
+- [ ] cs-core/C03-algorithms-and-complexity.md
+- [ ] cs-core/C04-computer-architecture.md
+- [ ] cs-core/C05-computer-networks.md
+- [ ] cs-core/C06-compilers-and-interpreters.md
+- [ ] cs-core/C07-theory-of-computation.md
+- [ ] cs-core/C08-database-internals.md
+- [ ] cs-core/C09-distributed-systems.md
+- [ ] cs-core/C10-cryptography.md
+- [ ] cs-core/C11-mathematics-for-machine-learning.md
+- [ ] languages/G01-java-from-scratch.md
+- [ ] languages/G02-python-in-depth.md
+- [ ] languages/G03-javascript-and-typescript.md
+- [ ] languages/G04-rust-from-scratch.md
+- [ ] languages/G05-go-from-scratch.md
 - [ ] tracks/T01-web-development.md
 - [ ] tracks/T02-backend-and-apis.md
 - [ ] tracks/T03-mobile-apps.md
@@ -65,83 +222,5 @@ Done means: at least one `> **Real-life example:**` callout in every major secti
 - [ ] tracks/T11-operating-systems-and-kernel-engineering.md
 - [ ] tracks/T12-gpu-programming-and-cuda.md
 - [ ] tracks/T13-3d-graphics-animation-and-blender.md
-- [x] tracks/T14-post-quantum-cryptography.md
-- [x] tracks/T15-financial-engineering.md
-
-## Languages (6 per day)
-
-Done means: "Learn it, level by level" (one paragraph each for Beginner, Confident, Advanced, Master's level) and a second, more advanced example under "See it in code" with its real output. If the language's compiler or interpreter is not available in the run, say "not run here" under the example.
-
-- [ ] abap
-- [ ] ada
-- [ ] apex
-- [ ] apl
-- [ ] assembly
-- [ ] awk
-- [ ] bash
-- [ ] basic
-- [x] c
-- [ ] clojure
-- [ ] cobol
-- [x] cpp
-- [ ] crystal
-- [ ] csharp
-- [ ] css
-- [ ] cuda
-- [ ] d
-- [ ] dart
-- [ ] elixir
-- [ ] elm
-- [ ] erlang
-- [ ] forth
-- [ ] fortran
-- [ ] fsharp
-- [ ] gdscript
-- [ ] gleam
-- [ ] glsl
-- [x] go
-- [ ] graphql
-- [ ] groovy
-- [ ] haskell
-- [ ] html
-- [x] java
-- [x] javascript
-- [ ] json-yaml
-- [ ] julia
-- [ ] kotlin
-- [ ] latex
-- [ ] lisp
-- [ ] logo
-- [ ] lua
-- [ ] markdown
-- [ ] matlab
-- [ ] nim
-- [ ] objective-c
-- [ ] ocaml
-- [ ] pascal
-- [ ] perl
-- [ ] php
-- [ ] powershell
-- [ ] prolog
-- [x] python
-- [ ] qsharp
-- [ ] r
-- [ ] regex
-- [ ] ruby
-- [x] rust
-- [ ] sas
-- [ ] scala
-- [ ] scheme
-- [ ] scratch
-- [ ] smalltalk
-- [ ] solidity
-- [x] sql
-- [ ] swift
-- [ ] tcl
-- [ ] terraform
-- [x] typescript
-- [ ] verilog
-- [ ] vhdl
-- [ ] visual-basic
-- [ ] webassembly
-- [ ] zig
+- [ ] tracks/T14-post-quantum-cryptography.md
+- [ ] tracks/T15-financial-engineering.md
