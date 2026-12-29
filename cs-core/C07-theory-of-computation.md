@@ -1,4 +1,4 @@
-# CS Core 7: Theory of computation
+# CS Core C7: Theory of computation
 
 **For:** anyone who wants to know what computers can and cannot do, and why some problems stay slow on any hardware · **Before this:** [Lesson 2](../02-logic-gates-and-the-cpu.md), [CS Core 1](C01-discrete-math-and-logic.md) · **Time to read:** about 45 minutes, plus 2 hours for the build-alongs
 

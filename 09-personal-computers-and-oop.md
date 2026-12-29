@@ -1,4 +1,4 @@
-# Lesson 9: Personal computers and object-oriented programming
+# Lesson M9: Personal computers and object-oriented programming
 
 **Era:** 1970s to 2000s · **Time to read:** about 25 minutes
 

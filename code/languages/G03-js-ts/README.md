@@ -1,4 +1,4 @@
-# Code for Language 3: JavaScript and TypeScript
+# Code for Guide G3: JavaScript and TypeScript
 
 Needs Node.js 20 or newer (tested with Node 22.24 and TypeScript 6.0.3). No `npm install` is needed for anything here.
 

@@ -1,4 +1,4 @@
-# CS Core 2: Data structures, built from scratch
+# CS Core C2: Data structures, built from scratch
 
 **For:** anyone who uses Python lists and dicts every day and wants to know what is inside them, and anyone preparing for DSA interview rounds · **Before this:** [Lesson 1: Binary](../01-binary-the-language-of-on-and-off.md), [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 12: Choosing a language](../12-choosing-a-language.md), [CS Core 1: Discrete maths](C01-discrete-math-and-logic.md) · **Time to read:** about 60 minutes, plus a weekend of building
 

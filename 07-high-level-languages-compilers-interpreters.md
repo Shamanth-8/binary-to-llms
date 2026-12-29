@@ -1,4 +1,4 @@
-# Lesson 7: High-level languages, compilers and interpreters
+# Lesson M7: High-level languages, compilers and interpreters
 
 **Era:** 1952 to 1991 · **Time to read:** about 30 minutes
 

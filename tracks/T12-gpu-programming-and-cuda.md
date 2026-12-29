@@ -1,4 +1,4 @@
-# Track 12: GPU programming and CUDA
+# Track T12: GPU programming and CUDA
 
 **For:** AI/ML students who want to know why their model trains on a GPU and how to make it faster, and anyone curious about ML performance, inference or HPC roles · **Before this:** [Lesson 2: Logic gates and the CPU](../02-logic-gates-and-the-cpu.md), [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 6: C++ from scratch](../06-cpp-from-scratch.md), [Lesson 15: Deep learning](../15-deep-learning.md) · **Time:** about 55 minutes to read, 8 to 10 weeks for the roadmap
 

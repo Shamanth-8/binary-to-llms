@@ -1,4 +1,4 @@
-# Code for Language 5: Go from scratch
+# Code for Guide G5: Go from scratch
 
 Needs Go 1.22 or newer (tested with Go 1.27.5). Standard library only. Run everything from this folder (where `go.mod` is).
 

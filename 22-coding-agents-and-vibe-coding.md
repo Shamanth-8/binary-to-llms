@@ -1,4 +1,4 @@
-# Lesson 22: Coding agents and vibe coding
+# Lesson M22: Coding agents and vibe coding
 
 **Era:** 2021 to today · **Time to read:** about 30 minutes
 
@@ -72,15 +72,15 @@ OpenAI reused the **Codex** name in 2025 for its coding agent, so "Codex" can me
 
 ## 6. What the 2026 numbers say
 
-These figures come from the amplifying.ai report **"Coding Agents in 2026"**, which collects company-reported and survey numbers. Treat company-reported figures as claims, not independent measurements.
+Each figure below was checked against its original source on 28 December 2026. Company-reported figures are claims by the company, not independent measurements.
 
 | Fact | Source as given in the report |
 |---|---|
-| **39%** of respondents used Claude Code at work by mid-2026, up from **18%** in January | JetBrains developer survey |
-| OpenAI Codex had **over 5 million weekly users** by June 2026 | Reported by OpenAI (company-reported) |
-| **SpaceX completed its acquisition of Cursor** on 14 August 2026 | As reported |
-| Agents opened **over 40% of pull requests** on GitHub by September 2026, up from **17%** in March | GitHub Octoverse (company-reported) |
-| Enterprise spending on coding tools was about **$34 billion a year** (annualised) in September 2026, up from **$4.4 billion** a year earlier | Menlo Ventures estimate |
+| **39%** of respondents used Claude Code at work by mid-2026, up from **18%** in January | JetBrains Developer Ecosystem Survey 2026 (May to July, more than 15,000 professional developers) |
+| OpenAI Codex had **over 5 million weekly users** by June 2026 | OpenAI, 2 June 2026 (company-reported) |
+| **SpaceX completed its acquisition of Cursor**, for about $60 billion, on 14 August 2026 | Regulatory filing, reported by Bloomberg |
+| Agents opened **over 40% of pull requests** on GitHub by September 2026, up from **17%** in March | GitHub Octoverse 2026 (company-reported; GitHub put September's agent-started pull requests at about 110 million) |
+| Enterprise spending on coding tools was about **$34 billion a year** (annualised) in September 2026, up from **$4.4 billion** a year earlier | Menlo Ventures, State of Enterprise AI 2026 (annualised run rate as of September 2026; the report says up 7.7 times, which puts the year before at about $4.4 billion) |
 
 The direction is clear even if you discount every number: in about a year, coding agents went from an experiment to a normal part of how software is built.
 
@@ -92,7 +92,7 @@ If agents write a large share of first drafts, the skills that matter shift:
 - **Testing.** Tests are how you know the agent's work is correct. Writing good tests (Lesson 13) is now a core skill, not a chore.
 - **System design.** Agents are good at "write this function". Deciding how the pieces fit, where data lives, and what can fail is still mostly your job.
 - **Owning the outcome.** "The AI wrote it" is not an excuse in a code review or an incident. Whoever merges it owns it.
-- **Fundamentals.** Data structures, SQL, how the web and operating systems work (Part A of this guide). You need these to judge what the agent did.
+- **Fundamentals.** Data structures, SQL, how the web and operating systems work (Lessons 1 to 13 of this manual). You need these to judge what the agent did.
 - **Clear writing.** A precise task description gets better results from agents and from human teammates.
 
 In interviews, expect questions like "walk me through this code" or "what's wrong with this function?" as well as "write this function".

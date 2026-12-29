@@ -1,4 +1,4 @@
-# Language 5: Go from scratch
+# Guide G5: Go from scratch
 
 **For:** anyone who wants the language behind Docker, Kubernetes and much of the cloud, and a simple way into concurrent servers · **Before this:** [Lesson 5: C from scratch](../05-c-from-scratch.md) (pointers and memory), [Lesson 10: The internet and the web](../10-the-internet-and-the-web.md) (HTTP), [Lesson 12: Choosing a language](../12-choosing-a-language.md) · **Time to read:** about 65 minutes, plus an evening of building
 
@@ -62,7 +62,7 @@ Cross-compiling is one environment variable away: `GOOS=windows GOARCH=amd64 go 
 Every Go file starts with `package name`. A folder is one **package**. The package `main` with a function `main` is a program; any other package is a library. A **module** is a tree of packages with a `go.mod` file at the root that names it and lists dependencies:
 
 ```
-L05-go/
+G05-go/
 ├── go.mod                 module example.com/l05 / go 1.22
 ├── 01_basics/main.go      package main
 ├── urlcheck/
@@ -256,7 +256,7 @@ empty.txt   empty file: average of empty.txt: no marks found
 missing.txt does not exist
 ```
 
-Compare this with Rust's `Result` and `?` (Language 4): the same idea, "errors are ordinary values", with Go choosing plain `if` statements over special syntax.
+Compare this with Rust's `Result` and `?` (Guide G4): the same idea, "errors are ordinary values", with Go choosing plain `if` statements over special syntax.
 
 ## 10. `defer`, `panic` and `recover`
 
@@ -411,7 +411,7 @@ If you go into DevOps and cloud work (Track 9), you will read Go every week even
 
 ## Build along
 
-All code is in [`code/languages/L05-go/`](../code/languages/L05-go/). Run everything from that folder, where `go.mod` is. Work through `go run ./01_basics` to `go run ./06_generics`, then build the two projects.
+All code is in [`code/languages/G05-go/`](../code/languages/G05-go/). Run everything from that folder, where `go.mod` is. Work through `go run ./01_basics` to `go run ./06_generics`, then build the two projects.
 
 **Project 1: `urlcheck/`, a concurrent URL-status checker.** The `urlcheck` package checks a list of URLs at the same time, with a limit on how many requests run at once and a per-request timeout. The limit uses a **semaphore built from a buffered channel**, a classic Go trick:
 
@@ -511,6 +511,6 @@ go test -race -v ./...     # all tests pass, no races
 - The Go Memory Model, published by the Go project: the exact rules for when one goroutine is guaranteed to see another's writes.
 - "Go at Google: Language Design in the Service of Software Engineering" by Rob Pike (2012): why each design decision was made, in the designers' own words.
 
-**Previous:** [Language 4: Rust from scratch](L04-rust-from-scratch.md)
+**Previous:** [Guide G4: Rust from scratch](G04-rust-from-scratch.md)
 
 **Back to:** [README](../README.md)

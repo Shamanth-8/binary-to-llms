@@ -1,4 +1,4 @@
-# Lesson 2: From switches to a thinking machine (logic gates and the CPU)
+# Lesson M2: From switches to a thinking machine (logic gates and the CPU)
 
 **Era:** 1936 to 1971 · **Time to read:** about 25 minutes
 

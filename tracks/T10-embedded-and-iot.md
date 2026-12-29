@@ -1,4 +1,4 @@
-# Track 10: Embedded systems and IoT
+# Track T10: Embedded systems and IoT
 
 **For:** anyone who wants their code to touch the physical world (sensors, motors, cars, appliances, wearables), or an AI/ML student curious about running models on tiny chips · **Before this:** [Lesson 3: Machine code and assembly](../03-machine-code-and-assembly.md), [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 6: C++ from scratch](../06-cpp-from-scratch.md), [Lesson 8: Operating systems](../08-operating-systems.md) · **Time:** 8 to 10 weeks for the roadmap, one weekend for the build-alongs (plus a few days for parts to arrive)
 

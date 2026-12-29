@@ -1,4 +1,4 @@
-# Track 6: Machine learning engineering
+# Track T6: Machine learning engineering
 
 **For:** students who can train a model in a notebook and want to ship one that other software can use; aiming at data scientist, ML engineer or MLOps roles · **Before this:** [Lesson 14](../14-classic-ai-and-machine-learning.md), [Lesson 15](../15-deep-learning.md), [Lesson 13](../13-how-modern-software-is-built.md), and ideally [Track 5](T05-data-analysis-and-bi.md) · **Time:** 6 to 8 weeks at a few hours a day
 

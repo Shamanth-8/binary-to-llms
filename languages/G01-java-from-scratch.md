@@ -1,4 +1,4 @@
-# Language 1: Java from scratch, and where it's used
+# Guide G1: Java from scratch, and where it's used
 
 **For:** anyone who knows a little Python and wants the language that runs most bank, enterprise and Android backends · **Before this:** [Lesson 6: C++ from scratch](../06-cpp-from-scratch.md), [Lesson 9: Personal computers and OOP](../09-personal-computers-and-oop.md), [Lesson 12: Choosing a language](../12-choosing-a-language.md) · **Time to read:** about 70 minutes, plus an evening of building
 
@@ -12,7 +12,7 @@
 - Where Java is used today, from Indian banking backends to Minecraft
 - Build along: a console bank with transfers, file save and tests
 
-All code is in [code/languages/L01-java/](../code/languages/L01-java/README.md).
+All code is in [code/languages/G01-java/](../code/languages/G01-java/README.md).
 
 ---
 
@@ -326,7 +326,7 @@ atomic        4000000
 
 The fixes: mark a method `synchronized` so only one thread runs it at a time (a lock), or use `AtomicLong`, which uses a single atomic CPU instruction. In real code, don't create threads by hand; give tasks to a **thread pool** (`ExecutorService`) and collect results through `Future`s.
 
-Java 21's **virtual threads** are a big deal for servers. A normal thread maps to an OS thread and costs real memory, so a server might manage a few thousand. Virtual threads are managed by the JVM and are cheap enough to start one per request: `Threads.java` starts 10,000 that each sleep 10 ms and finishes almost instantly. Unlike Python (Language 2), Java has no global lock, so threads give real parallel speed-ups for CPU work too.
+Java 21's **virtual threads** are a big deal for servers. A normal thread maps to an OS thread and costs real memory, so a server might manage a few thousand. Virtual threads are managed by the JVM and are cheap enough to start one per request: `Threads.java` starts 10,000 that each sleep 10 ms and finishes almost instantly. Unlike Python (Guide G2), Java has no global lock, so threads give real parallel speed-ups for CPU work too.
 
 ## 12. Packages, Maven and Gradle
 
@@ -438,12 +438,12 @@ What still needs you: understanding the JVM when production slows down (GC pause
 
 ## Build along
 
-All code is in [code/languages/L01-java/](../code/languages/L01-java/README.md). Run each example with `java File.java` in this order: `Hello`, `Basics`, `Oop`, `Exceptions`, `GenericsCollections`, `StreamsRecords`, `Threads`. Then run `javap -c` on `Hello` and match each instruction to section 2.
+All code is in [code/languages/G01-java/](../code/languages/G01-java/README.md). Run each example with `java File.java` in this order: `Hello`, `Basics`, `Oop`, `Exceptions`, `GenericsCollections`, `StreamsRecords`, `Threads`. Then run `javap -c` on `Hello` and match each instruction to section 2.
 
 Then build the project in `bank/`, which uses almost everything above: `private` fields guarding a balance kept in **paise** as a `long` (so money never rounds), a `Transaction` **record** with an **enum**, a **checked** `InsufficientFundsException`, a `LinkedHashMap` of accounts, **streams** for totals, an all-or-nothing `transfer`, a **file save** that writes a temp file and then swaps it in (so a crash mid-save can't destroy data), and 8 JUnit-style tests.
 
 ```bash
-cd code/languages/L01-java/bank
+cd code/languages/G01-java/bank
 javac -d out $(find src -name "*.java")
 java -cp out bank.BankTest
 java -cp out bank.BankApp

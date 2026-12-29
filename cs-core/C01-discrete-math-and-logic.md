@@ -1,4 +1,4 @@
-# CS Core 1: Discrete maths and logic for programmers
+# CS Core C1: Discrete maths and logic for programmers
 
 **For:** anyone who can write a Python loop and wants the maths that sits under every data structure, algorithm, database query and crypto library · **Before this:** [Lesson 1: Binary](../01-binary-the-language-of-on-and-off.md), [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 12: Choosing a language](../12-choosing-a-language.md) · **Time to read:** about 50 minutes, plus an evening of running the code
 

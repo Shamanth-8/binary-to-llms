@@ -1,4 +1,4 @@
-# Lesson 1: Binary, the language of on and off
+# Lesson M1: Binary, the language of on and off
 
 **Era:** ideas from 1679 to 1948 · **Time to read:** about 20 minutes
 

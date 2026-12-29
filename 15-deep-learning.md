@@ -1,4 +1,4 @@
-# Lesson 15: Deep learning: neural networks wake up
+# Lesson M15: Deep learning: neural networks wake up
 
 **Era:** 1943 to about 2016 · **Time to read:** about 35 minutes
 

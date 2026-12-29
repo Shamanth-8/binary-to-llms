@@ -1,4 +1,4 @@
-# CS Core 5: Computer networks
+# CS Core C5: Computer networks
 
 **For:** anyone who has called an API or deployed a web app and wants to know what happens between "send" and "200 OK" · **Before this:** [Lesson 10](../10-the-internet-and-the-web.md) · **Time to read:** about 65 minutes, plus an hour of building
 

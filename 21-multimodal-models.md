@@ -1,4 +1,4 @@
-# Lesson 21: Beyond text: multimodal models
+# Lesson M21: Beyond text: multimodal models
 
 **Era:** 2021 to today · **Time to read:** about 30 minutes
 

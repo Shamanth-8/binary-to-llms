@@ -1,4 +1,4 @@
-# Lesson 18: Teaching a model to be useful: prompting, fine-tuning and RLHF
+# Lesson M18: Teaching a model to be useful: prompting, fine-tuning and RLHF
 
 **Era:** 2017 to today · **Time to read:** about 35 minutes
 

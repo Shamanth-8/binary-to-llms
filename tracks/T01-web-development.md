@@ -1,4 +1,4 @@
-# Track 1: Web development (front end to full stack)
+# Track T1: Web development (front end to full stack)
 
 **For:** anyone who knows a little Python or HTML and wants to build real websites and web apps, from a single page to a full-stack app · **Before this:** [Lesson 10](../10-the-internet-and-the-web.md), [Lesson 13](../13-how-modern-software-is-built.md), and ideally [Lesson 22](../22-coding-agents-and-vibe-coding.md) · **Time:** about 8 to 12 weeks at 1 to 2 hours a day to reach "can build and deploy a full-stack app"
 

@@ -1,4 +1,4 @@
-# Code for Language 2: Python in depth
+# Code for Guide G2: Python in depth
 
 You need Python 3.10 or newer (tested here with CPython 3.13.18 on Linux). The numbered scripts use only the standard library, except `08_performance.py`, which uses NumPy if it is installed and skips that part if not, and `09_call_c.py`, which needs a C compiler (Lesson 5).
 

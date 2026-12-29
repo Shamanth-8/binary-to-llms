@@ -2,6 +2,12 @@
 
 One line per change, newest first.
 
+- 2026-12-29: New labels across the manual, chosen by Sham: M (main path), C (CS core), G (language guides, renamed from L01 to L05), T (tracks). Titles, timeline, README, glossary, topic list and code folders updated.
+
+- 2026-12-28: Added Lesson 0: Setting up your computer (terminal, paths, 15 core commands, installs for Ubuntu, Fedora, Windows WSL2 and Mac, VS Code, venv, Git, reading errors) with check_setup.sh and check_setup.py in code/00-setup/.
+
+- 2026-12-28: Checked the 2026 figures in lessons 20, 22 and 24 against their original sources (JetBrains, OpenAI, Bloomberg, GitHub Octoverse, Menlo Ventures, Epoch AI, Anthropic); corrected the MCP download figure, replaced the open-model ranking with Epoch's four-month gap, and dropped an unverified connector count.
+
 - 2026-12-27: Expanded into a full CS manual: hands-on assembly, C and C++ (lessons 4 to 6, main path renumbered), CS core 1 to 11, language guides 1 to 5 (Java, Python, JS/TS, Rust, Go), tracks 1 to 13 (web to kernel, CUDA, ethical hacking, Blender), all with tested code in code/. README rebuilt; TOPICS.md backlog added.
 
 - 2026-12-27: Guide completed: lessons 12 to 21 written (deep learning through the current AI era), README, timeline, glossary and PDFs added; cross-references in lessons 8 and 11 fixed.

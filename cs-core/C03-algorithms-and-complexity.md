@@ -1,4 +1,4 @@
-# CS Core 3: Algorithms and complexity
+# CS Core C3: Algorithms and complexity
 
 **For:** anyone who wants to write code that stays fast as data grows, and anyone facing DSA rounds in placements · **Before this:** [Lesson 1: Binary](../01-binary-the-language-of-on-and-off.md), [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 12: Choosing a language](../12-choosing-a-language.md), [CS Core 1](C01-discrete-math-and-logic.md), [CS Core 2](C02-data-structures.md) · **Time to read:** about 70 minutes, then 8 to 12 weeks of practice
 

@@ -1,4 +1,4 @@
-# CS Core 9: Distributed systems
+# CS Core C9: Distributed systems
 
 **For:** anyone who has deployed an app and wants to understand what really happens when it runs on many machines that can fail independently · **Before this:** [Lesson 13](../13-how-modern-software-is-built.md) · **Time to read:** about 45 minutes, plus 2 to 3 hours for the build-alongs
 

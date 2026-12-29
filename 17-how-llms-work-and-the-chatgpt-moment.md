@@ -1,4 +1,4 @@
-# Lesson 17: How LLMs work and the ChatGPT moment
+# Lesson M17: How LLMs work and the ChatGPT moment
 
 **Era:** 2018 to 2023 · **Time to read:** about 35 minutes
 

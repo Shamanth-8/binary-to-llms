@@ -1,6 +1,6 @@
 # logscope
 
-A small command-line log analyser, the build-along for Language 2 (Python in depth).
+A small command-line log analyser, the build-along for Guide G2 (Python in depth).
 
 ```
 logscope summary samples/*.log

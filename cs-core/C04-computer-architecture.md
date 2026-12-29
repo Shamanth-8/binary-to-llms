@@ -1,4 +1,4 @@
-# CS Core 4: Computer architecture
+# CS Core C4: Computer architecture
 
 **For:** anyone who can write a loop in C and wants to know why the same loop can run ten times faster or slower depending on how it touches memory · **Before this:** [Lesson 2](../02-logic-gates-and-the-cpu.md), [Lesson 4](../04-hands-on-assembly.md), [Lesson 5](../05-c-from-scratch.md) · **Time to read:** about 60 minutes, plus an hour of experiments
 

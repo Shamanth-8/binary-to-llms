@@ -1,4 +1,4 @@
-# Lesson 19: Giving models memory: embeddings, vector databases and RAG
+# Lesson M19: Giving models memory: embeddings, vector databases and RAG
 
 **Era:** 2013 to today · **Time to read:** about 35 minutes
 

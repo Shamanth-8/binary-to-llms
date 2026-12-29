@@ -1,4 +1,4 @@
-# Lesson 23: Open vs closed models, and running models on your own machine
+# Lesson M23: Open vs closed models, and running models on your own machine
 
 **Era:** 2023 to today · **Time to read:** about 30 minutes
 

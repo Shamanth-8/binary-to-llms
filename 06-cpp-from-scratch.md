@@ -1,4 +1,4 @@
-# Lesson 6: C++ from scratch: C with superpowers
+# Lesson M6: C++ from scratch: C with superpowers
 
 **Era:** 1979 to today · **Time to read:** about 60 minutes, plus a couple of hours of building
 

@@ -1,4 +1,4 @@
-# Track 7: AI engineering: building LLM apps and agents
+# Track T7: AI engineering: building LLM apps and agents
 
 **For:** students who want to build products on top of LLMs (chatbots over company documents, assistants, agents) and apply for AI engineer or GenAI roles · **Before this:** [Lesson 17](../17-how-llms-work-and-the-chatgpt-moment.md), [Lesson 18](../18-prompting-fine-tuning-and-rlhf.md), [Lesson 19](../19-rag-embeddings-and-vector-databases.md), [Lesson 20](../20-tool-use-and-agents.md), [Lesson 23](../23-open-vs-closed-models-and-running-locally.md); [Track 6](T06-machine-learning-engineering.md) helps · **Time:** 5 to 7 weeks at a few hours a day
 

@@ -1,4 +1,4 @@
-# Lesson 14: Teaching machines to learn: classic AI and machine learning
+# Lesson M14: Teaching machines to learn: classic AI and machine learning
 
 **Era:** 1950 to about 2011 · **Time to read:** about 35 minutes
 

@@ -1,0 +1,5040 @@
+{
+ "schema": 1,
+ "title": "From binary to LLMs: the computing library",
+ "first_year": 1936,
+ "last_year": 2026,
+ "parts": {
+  "M": {
+   "name": "Main path",
+   "short": "Main path",
+   "order": 0,
+   "blurb": "The story from binary to today's AI, one lesson at a time."
+  },
+  "C": {
+   "name": "CS core",
+   "short": "CS core",
+   "order": 1,
+   "blurb": "The university computer science syllabus, explained from zero."
+  },
+  "G": {
+   "name": "Language guides",
+   "short": "Languages",
+   "order": 2,
+   "blurb": "One programming language per guide, from first line to real projects."
+  },
+  "T": {
+   "name": "Build-along tracks",
+   "short": "Tracks",
+   "order": 3,
+   "blurb": "A whole field per track (web, games, security, AI...), built step by step."
+  }
+ },
+ "eras": [
+  {
+   "n": 1,
+   "name": "Foundations of logic and computation",
+   "start": 1679,
+   "end": 1945
+  },
+  {
+   "n": 2,
+   "name": "Hardware, machine code and the first languages",
+   "start": 1947,
+   "end": 1969
+  },
+  {
+   "n": 3,
+   "name": "Unix, C and the personal computer",
+   "start": 1970,
+   "end": 1989
+  },
+  {
+   "n": 4,
+   "name": "The internet, Linux, Java and the web",
+   "start": 1990,
+   "end": 2005
+  },
+  {
+   "n": 5,
+   "name": "Cloud, smartphones and GPUs",
+   "start": 2006,
+   "end": 2016
+  },
+  {
+   "n": 6,
+   "name": "The transformer era",
+   "start": 2017,
+   "end": 2022
+  },
+  {
+   "n": 7,
+   "name": "The current AI era",
+   "start": 2023,
+   "end": 2026
+  }
+ ],
+ "floors": [
+  {
+   "key": "basement",
+   "year": null,
+   "label": "Basement",
+   "title": "Ideas before 1936",
+   "era": null,
+   "events": [
+    {
+     "label": "1679 / 1703",
+     "year": 1679,
+     "text": "Leibniz works out binary arithmetic (published 1703)",
+     "highlight": false,
+     "books": [
+      "M1"
+     ],
+     "planned": []
+    },
+    {
+     "label": "1843",
+     "year": 1843,
+     "text": "Ada Lovelace writes the first published algorithm for Babbage's Analytical Engine",
+     "highlight": false,
+     "books": [
+      "M2"
+     ],
+     "planned": []
+    },
+    {
+     "label": "1854",
+     "year": 1854,
+     "text": "George Boole's algebra of true and false",
+     "highlight": false,
+     "books": [
+      "M1",
+      "C1"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M1",
+    "M2",
+    "C1"
+   ],
+   "new_books": [
+    "M1",
+    "M2",
+    "C1"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1936",
+   "year": 1936,
+   "label": "1936",
+   "title": "",
+   "era": 1,
+   "events": [
+    {
+     "label": "1936",
+     "year": 1936,
+     "text": "Turing machines and the limits of computation (Turing, Church)",
+     "highlight": false,
+     "books": [
+      "M2",
+      "C7"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M2",
+    "C7"
+   ],
+   "new_books": [
+    "C7"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1937",
+   "year": 1937,
+   "label": "1937",
+   "title": "",
+   "era": 1,
+   "events": [
+    {
+     "label": "1937",
+     "year": 1937,
+     "text": "Shannon shows switching circuits can do Boolean logic",
+     "highlight": false,
+     "books": [
+      "M1",
+      "M2"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M1",
+    "M2"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1938",
+   "year": 1938,
+   "label": "1938",
+   "title": "",
+   "era": 1,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1939",
+   "year": 1939,
+   "label": "1939",
+   "title": "",
+   "era": 1,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1940",
+   "year": 1940,
+   "label": "1940",
+   "title": "",
+   "era": 1,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1941",
+   "year": 1941,
+   "label": "1941",
+   "title": "",
+   "era": 1,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1942",
+   "year": 1942,
+   "label": "1942",
+   "title": "",
+   "era": 1,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1943",
+   "year": 1943,
+   "label": "1943",
+   "title": "",
+   "era": 1,
+   "events": [
+    {
+     "label": "1943",
+     "year": 1943,
+     "text": "McCulloch and Pitts describe a mathematical neuron",
+     "highlight": false,
+     "books": [
+      "M15"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M15"
+   ],
+   "new_books": [
+    "M15"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1944",
+   "year": 1944,
+   "label": "1944",
+   "title": "",
+   "era": 1,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1945",
+   "year": 1945,
+   "label": "1945",
+   "title": "",
+   "era": 1,
+   "events": [
+    {
+     "label": "1945",
+     "year": 1945,
+     "text": "ENIAC; von Neumann's stored-program design",
+     "highlight": false,
+     "books": [
+      "M2",
+      "M3",
+      "C4"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M2",
+    "M3",
+    "C4"
+   ],
+   "new_books": [
+    "M3",
+    "C4"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1946",
+   "year": 1946,
+   "label": "1946",
+   "title": "",
+   "era": 1,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1947",
+   "year": 1947,
+   "label": "1947",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1947",
+     "year": 1947,
+     "text": "The transistor (Bell Labs)",
+     "highlight": false,
+     "books": [
+      "M2"
+     ],
+     "planned": []
+    },
+    {
+     "label": "Late 1940s",
+     "year": 1947,
+     "text": "First assemblers: human-readable names for machine instructions",
+     "highlight": false,
+     "books": [
+      "M3",
+      "M4"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "new_books": [
+    "M4"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1948",
+   "year": 1948,
+   "label": "1948",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1948",
+     "year": 1948,
+     "text": "Shannon's information theory: the \"bit\"",
+     "highlight": false,
+     "books": [
+      "M1",
+      "C11"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M1",
+    "C11"
+   ],
+   "new_books": [
+    "C11"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1949",
+   "year": 1949,
+   "label": "1949",
+   "title": "",
+   "era": 2,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1950",
+   "year": 1950,
+   "label": "1950",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1950",
+     "year": 1950,
+     "text": "Turing's \"Computing Machinery and Intelligence\"",
+     "highlight": false,
+     "books": [
+      "M14"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M14"
+   ],
+   "new_books": [
+    "M14"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1951",
+   "year": 1951,
+   "label": "1951",
+   "title": "",
+   "era": 2,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1952",
+   "year": 1952,
+   "label": "1952",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1952",
+     "year": 1952,
+     "text": "Grace Hopper's A-0, an early compiler",
+     "highlight": false,
+     "books": [
+      "M7",
+      "C6"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M7",
+    "C6"
+   ],
+   "new_books": [
+    "M7",
+    "C6"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1953",
+   "year": 1953,
+   "label": "1953",
+   "title": "",
+   "era": 2,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1954",
+   "year": 1954,
+   "label": "1954",
+   "title": "",
+   "era": 2,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1955",
+   "year": 1955,
+   "label": "1955",
+   "title": "",
+   "era": 2,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1956",
+   "year": 1956,
+   "label": "1956",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1956",
+     "year": 1956,
+     "text": "The Dartmouth workshop names \"artificial intelligence\"",
+     "highlight": false,
+     "books": [
+      "M14"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M14"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1957",
+   "year": 1957,
+   "label": "1957",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1957",
+     "year": 1957,
+     "text": "FORTRAN, the first widely used high-level language",
+     "highlight": false,
+     "books": [
+      "M7"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M7"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1958",
+   "year": 1958,
+   "label": "1958",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1958",
+     "year": 1958,
+     "text": "Rosenblatt's perceptron; LISP",
+     "highlight": false,
+     "books": [
+      "M14",
+      "M15"
+     ],
+     "planned": []
+    },
+    {
+     "label": "1958 / 1959",
+     "year": 1958,
+     "text": "The integrated circuit",
+     "highlight": false,
+     "books": [
+      "M2",
+      "C4"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M2",
+    "M14",
+    "M15",
+    "C4"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1959",
+   "year": 1959,
+   "label": "1959",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1959",
+     "year": 1959,
+     "text": "COBOL, for business data processing; Dijkstra's shortest-path algorithm",
+     "highlight": false,
+     "books": [
+      "M7",
+      "C3"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M7",
+    "C3"
+   ],
+   "new_books": [
+    "C3"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1960",
+   "year": 1960,
+   "label": "1960",
+   "title": "",
+   "era": 2,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1961",
+   "year": 1961,
+   "label": "1961",
+   "title": "",
+   "era": 2,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1962",
+   "year": 1962,
+   "label": "1962",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1962",
+     "year": 1962,
+     "text": "Spacewar!, one of the first computer games",
+     "highlight": false,
+     "books": [
+      "T4"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T4"
+   ],
+   "new_books": [
+    "T4"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1963",
+   "year": 1963,
+   "label": "1963",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1963",
+     "year": 1963,
+     "text": "Sketchpad: the first interactive computer graphics",
+     "highlight": false,
+     "books": [
+      "T13"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T13"
+   ],
+   "new_books": [
+    "T13"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1964",
+   "year": 1964,
+   "label": "1964",
+   "title": "",
+   "era": 2,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1965",
+   "year": 1965,
+   "label": "1965",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1965",
+     "year": 1965,
+     "text": "Moore's observation on transistor counts",
+     "highlight": false,
+     "books": [
+      "C4"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "C4"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1966",
+   "year": 1966,
+   "label": "1966",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1966",
+     "year": 1966,
+     "text": "ELIZA chatbot",
+     "highlight": false,
+     "books": [
+      "M14"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M14"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1967",
+   "year": 1967,
+   "label": "1967",
+   "title": "",
+   "era": 2,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1968",
+   "year": 1968,
+   "label": "1968",
+   "title": "",
+   "era": 2,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1969",
+   "year": 1969,
+   "label": "1969",
+   "title": "",
+   "era": 2,
+   "events": [
+    {
+     "label": "1969",
+     "year": 1969,
+     "text": "ARPANET's first link; Unix begins at Bell Labs, and with it the shell you still type into today",
+     "highlight": false,
+     "books": [
+      "M8",
+      "M10",
+      "T11",
+      "M0"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M0",
+    "M8",
+    "M10",
+    "T11"
+   ],
+   "new_books": [
+    "M0",
+    "M8",
+    "M10",
+    "T11"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1970",
+   "year": 1970,
+   "label": "1970",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1970",
+     "year": 1970,
+     "text": "Codd's relational model of data",
+     "highlight": false,
+     "books": [
+      "M11",
+      "C8"
+     ],
+     "planned": []
+    },
+    {
+     "label": "1970s to 1980s",
+     "year": 1970,
+     "text": "Phone phreaking and early hacker culture",
+     "highlight": false,
+     "books": [
+      "T8"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M11",
+    "C8",
+    "T8"
+   ],
+   "new_books": [
+    "M11",
+    "C8",
+    "T8"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1971",
+   "year": 1971,
+   "label": "1971",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1971",
+     "year": 1971,
+     "text": "Intel 4004, the first commercial microprocessor; NP-completeness (Cook)",
+     "highlight": false,
+     "books": [
+      "M2",
+      "C7"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M2",
+    "C7"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1972",
+   "year": 1972,
+   "label": "1972",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1972",
+     "year": 1972,
+     "text": "The C language; Pong",
+     "highlight": false,
+     "books": [
+      "M5",
+      "T4"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M5",
+    "T4"
+   ],
+   "new_books": [
+    "M5"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1973",
+   "year": 1973,
+   "label": "1973",
+   "title": "",
+   "era": 3,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1974",
+   "year": 1974,
+   "label": "1974",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1974",
+     "year": 1974,
+     "text": "SQL (as SEQUEL) at IBM; TCP described by Cerf and Kahn",
+     "highlight": false,
+     "books": [
+      "M11",
+      "C5"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M11",
+    "C5"
+   ],
+   "new_books": [
+    "C5"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1975",
+   "year": 1975,
+   "label": "1975",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1975",
+     "year": 1975,
+     "text": "The Utah teapot becomes graphics' test object",
+     "highlight": false,
+     "books": [
+      "T13"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T13"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1976",
+   "year": 1976,
+   "label": "1976",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1976 / 1977",
+     "year": 1976,
+     "text": "Diffie-Hellman key exchange; RSA; DES",
+     "highlight": false,
+     "books": [
+      "C10"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "C10"
+   ],
+   "new_books": [
+    "C10"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1977",
+   "year": 1977,
+   "label": "1977",
+   "title": "",
+   "era": 3,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1978",
+   "year": 1978,
+   "label": "1978",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1978",
+     "year": 1978,
+     "text": "Lamport's logical clocks; Kernighan and Ritchie's C book",
+     "highlight": false,
+     "books": [
+      "C9",
+      "M5"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M5",
+    "C9"
+   ],
+   "new_books": [
+    "C9"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1979",
+   "year": 1979,
+   "label": "1979",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1979",
+     "year": 1979,
+     "text": "\"C with Classes\", which becomes C++; VisiCalc spreadsheet",
+     "highlight": false,
+     "books": [
+      "M6",
+      "T5"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M6",
+    "T5"
+   ],
+   "new_books": [
+    "M6",
+    "T5"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1980",
+   "year": 1980,
+   "label": "1980",
+   "title": "",
+   "era": 3,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1981",
+   "year": 1981,
+   "label": "1981",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1981",
+     "year": 1981,
+     "text": "IBM PC",
+     "highlight": false,
+     "books": [
+      "M9"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M9"
+   ],
+   "new_books": [
+    "M9"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1982",
+   "year": 1982,
+   "label": "1982",
+   "title": "",
+   "era": 3,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1983",
+   "year": 1983,
+   "label": "1983",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1 Jan 1983",
+     "year": 1983,
+     "text": "ARPANET switches to TCP/IP",
+     "highlight": false,
+     "books": [
+      "M10",
+      "C5"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M10",
+    "C5"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1984",
+   "year": 1984,
+   "label": "1984",
+   "title": "",
+   "era": 3,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1985",
+   "year": 1985,
+   "label": "1985",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1985",
+     "year": 1985,
+     "text": "C++ released; Microsoft Excel; Windows 1.0",
+     "highlight": false,
+     "books": [
+      "M6",
+      "M9"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M6",
+    "M9"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1986",
+   "year": 1986,
+   "label": "1986",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1986",
+     "year": 1986,
+     "text": "Backpropagation popularised",
+     "highlight": false,
+     "books": [
+      "M15"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M15"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1987",
+   "year": 1987,
+   "label": "1987",
+   "title": "",
+   "era": 3,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1988",
+   "year": 1988,
+   "label": "1988",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1988",
+     "year": 1988,
+     "text": "The Morris worm, the first famous internet worm",
+     "highlight": false,
+     "books": [
+      "T8"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T8"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1989",
+   "year": 1989,
+   "label": "1989",
+   "title": "",
+   "era": 3,
+   "events": [
+    {
+     "label": "1989",
+     "year": 1989,
+     "text": "Tim Berners-Lee proposes the World Wide Web",
+     "highlight": false,
+     "books": [
+      "M10",
+      "T1"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M10",
+    "T1"
+   ],
+   "new_books": [
+    "T1"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1990",
+   "year": 1990,
+   "label": "1990",
+   "title": "",
+   "era": 4,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1991",
+   "year": 1991,
+   "label": "1991",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "1991",
+     "year": 1991,
+     "text": "Linux and Python released; the first website goes live",
+     "highlight": false,
+     "books": [
+      "T11",
+      "G2",
+      "M10"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M10",
+    "G2",
+    "T11"
+   ],
+   "new_books": [
+    "G2"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1992",
+   "year": 1992,
+   "label": "1992",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "1992",
+     "year": 1992,
+     "text": "OpenGL",
+     "highlight": false,
+     "books": [
+      "T13"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T13"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1993",
+   "year": 1993,
+   "label": "1993",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "1993",
+     "year": 1993,
+     "text": "Doom popularises 3D games on PCs",
+     "highlight": false,
+     "books": [
+      "T4"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T4"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1994",
+   "year": 1994,
+   "label": "1994",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "1994",
+     "year": 1994,
+     "text": "Shor's algorithm shows a quantum computer could break RSA",
+     "highlight": false,
+     "books": [
+      "C10"
+     ],
+     "planned": [
+      "quantum computing"
+     ]
+    }
+   ],
+   "books": [
+    "C10"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1995",
+   "year": 1995,
+   "label": "1995",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "1995",
+     "year": 1995,
+     "text": "Java (\"write once, run anywhere\") and JavaScript; Toy Story, the first fully computer-animated feature",
+     "highlight": true,
+     "books": [
+      "G1",
+      "G3",
+      "T13"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "G1",
+    "G3",
+    "T13"
+   ],
+   "new_books": [
+    "G1",
+    "G3"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1996",
+   "year": 1996,
+   "label": "1996",
+   "title": "",
+   "era": 4,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "1997",
+   "year": 1997,
+   "label": "1997",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "1997",
+     "year": 1997,
+     "text": "LSTM; Deep Blue beats Kasparov at chess",
+     "highlight": false,
+     "books": [
+      "M14",
+      "M15"
+     ],
+     "planned": []
+    },
+    {
+     "label": "Late 1990s to 2000s",
+     "year": 1997,
+     "text": "Java takes over enterprise backends: banks, insurance, e-commerce and Indian IT services projects (J2EE, later Spring)",
+     "highlight": true,
+     "books": [
+      "G1",
+      "T2"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M14",
+    "M15",
+    "G1",
+    "T2"
+   ],
+   "new_books": [
+    "T2"
+   ],
+   "landing": false
+  },
+  {
+   "key": "1998",
+   "year": 1998,
+   "label": "1998",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "1998",
+     "year": 1998,
+     "text": "Blender first released as a free download",
+     "highlight": false,
+     "books": [
+      "T13"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T13"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "1999",
+   "year": 1999,
+   "label": "1999",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "1999",
+     "year": 1999,
+     "text": "NVIDIA markets the GeForce 256 as a \"GPU\"",
+     "highlight": false,
+     "books": [
+      "T12"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T12"
+   ],
+   "new_books": [
+    "T12"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2000",
+   "year": 2000,
+   "label": "2000",
+   "title": "",
+   "era": 4,
+   "events": [],
+   "books": [],
+   "new_books": [],
+   "landing": true
+  },
+  {
+   "key": "2001",
+   "year": 2001,
+   "label": "2001",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "2001",
+     "year": 2001,
+     "text": "AES becomes the encryption standard; OWASP founded",
+     "highlight": false,
+     "books": [
+      "C10",
+      "T8"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "C10",
+    "T8"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2002",
+   "year": 2002,
+   "label": "2002",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "2002",
+     "year": 2002,
+     "text": "Blender made open source",
+     "highlight": false,
+     "books": [
+      "T13"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T13"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2003",
+   "year": 2003,
+   "label": "2003",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "2003",
+     "year": 2003,
+     "text": "Metasploit; Tableau",
+     "highlight": false,
+     "books": [
+      "T8",
+      "T5"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T5",
+    "T8"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2004",
+   "year": 2004,
+   "label": "2004",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "2004",
+     "year": 2004,
+     "text": "MapReduce paper; Ruby on Rails",
+     "highlight": false,
+     "books": [
+      "C9",
+      "T2"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "C9",
+    "T2"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2005",
+   "year": 2005,
+   "label": "2005",
+   "title": "",
+   "era": 4,
+   "events": [
+    {
+     "label": "2005",
+     "year": 2005,
+     "text": "Git (you set it up in Lesson 0); Arduino; Unity engine; Django; AJAX named",
+     "highlight": false,
+     "books": [
+      "M13",
+      "T10",
+      "T4",
+      "T1"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M13",
+    "T1",
+    "T4",
+    "T10"
+   ],
+   "new_books": [
+    "M13",
+    "T10"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2006",
+   "year": 2006,
+   "label": "2006",
+   "title": "",
+   "era": 5,
+   "events": [
+    {
+     "label": "2006",
+     "year": 2006,
+     "text": "AWS launches cloud computing",
+     "highlight": false,
+     "books": [
+      "M13",
+      "T9"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M13",
+    "T9"
+   ],
+   "new_books": [
+    "T9"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2007",
+   "year": 2007,
+   "label": "2007",
+   "title": "",
+   "era": 5,
+   "events": [
+    {
+     "label": "2007",
+     "year": 2007,
+     "text": "iPhone; NVIDIA CUDA; Go started at Google",
+     "highlight": true,
+     "books": [
+      "T3",
+      "T12",
+      "G5"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "G5",
+    "T3",
+    "T12"
+   ],
+   "new_books": [
+    "G5",
+    "T3"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2008",
+   "year": 2008,
+   "label": "2008",
+   "title": "",
+   "era": 5,
+   "events": [
+    {
+     "label": "2008",
+     "year": 2008,
+     "text": "App Store and Android: mobile development becomes its own field; pandas; Chrome's V8 engine",
+     "highlight": true,
+     "books": [
+      "T3",
+      "T5",
+      "G3"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "G3",
+    "T3",
+    "T5"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2009",
+   "year": 2009,
+   "label": "2009",
+   "title": "",
+   "era": 5,
+   "events": [
+    {
+     "label": "2009",
+     "year": 2009,
+     "text": "Node.js; the DevOps movement begins; ImageNet",
+     "highlight": false,
+     "books": [
+      "T2",
+      "T9",
+      "M15"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M15",
+    "T2",
+    "T9"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2010",
+   "year": 2010,
+   "label": "2010",
+   "title": "",
+   "era": 5,
+   "events": [
+    {
+     "label": "2010",
+     "year": 2010,
+     "text": "Oracle buys Sun, and with it Java; Kaggle",
+     "highlight": false,
+     "books": [
+      "G1",
+      "T6"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "G1",
+    "T6"
+   ],
+   "new_books": [
+    "T6"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2011",
+   "year": 2011,
+   "label": "2011",
+   "title": "",
+   "era": 5,
+   "events": [
+    {
+     "label": "2011",
+     "year": 2011,
+     "text": "Kotlin announced",
+     "highlight": false,
+     "books": [
+      "T3"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T3"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2012",
+   "year": 2012,
+   "label": "2012",
+   "title": "",
+   "era": 5,
+   "events": [
+    {
+     "label": "2012",
+     "year": 2012,
+     "text": "AlexNet: the deep learning era starts; Raspberry Pi; TypeScript",
+     "highlight": false,
+     "books": [
+      "M15",
+      "T10",
+      "G3"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M15",
+    "G3",
+    "T10"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2013",
+   "year": 2013,
+   "label": "2013",
+   "title": "",
+   "era": 5,
+   "events": [
+    {
+     "label": "2013",
+     "year": 2013,
+     "text": "Docker; React; word2vec; Kali Linux",
+     "highlight": false,
+     "books": [
+      "T9",
+      "T1",
+      "M19",
+      "T8"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M19",
+    "T1",
+    "T8",
+    "T9"
+   ],
+   "new_books": [
+    "M19"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2014",
+   "year": 2014,
+   "label": "2014",
+   "title": "",
+   "era": 5,
+   "events": [
+    {
+     "label": "2014",
+     "year": 2014,
+     "text": "Kubernetes; Swift; Raft consensus; GANs; attention; Godot open-sourced",
+     "highlight": false,
+     "books": [
+      "T9",
+      "T3",
+      "C9",
+      "M16",
+      "T4"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M16",
+    "C9",
+    "T3",
+    "T4",
+    "T9"
+   ],
+   "new_books": [
+    "M16"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2015",
+   "year": 2015,
+   "label": "2015",
+   "title": "",
+   "era": 5,
+   "events": [
+    {
+     "label": "2015",
+     "year": 2015,
+     "text": "Rust 1.0; TensorFlow; ResNet; React Native; HTTP/2",
+     "highlight": false,
+     "books": [
+      "G4",
+      "M15",
+      "T3",
+      "C5"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M15",
+    "C5",
+    "G4",
+    "T3"
+   ],
+   "new_books": [
+    "G4"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2016",
+   "year": 2016,
+   "label": "2016",
+   "title": "",
+   "era": 5,
+   "events": [
+    {
+     "label": "2016",
+     "year": 2016,
+     "text": "AlphaGo beats Lee Sedol; PyTorch",
+     "highlight": false,
+     "books": [
+      "M15",
+      "T6"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M15",
+    "T6"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2017",
+   "year": 2017,
+   "label": "2017",
+   "title": "",
+   "era": 6,
+   "events": [
+    {
+     "label": "2017",
+     "year": 2017,
+     "text": "\"Attention Is All You Need\": the transformer; Flutter; tensor cores in GPUs",
+     "highlight": false,
+     "books": [
+      "M16",
+      "T3",
+      "T12"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M16",
+    "T3",
+    "T12"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2018",
+   "year": 2018,
+   "label": "2018",
+   "title": "",
+   "era": 6,
+   "events": [
+    {
+     "label": "2018",
+     "year": 2018,
+     "text": "BERT; GPT-1",
+     "highlight": false,
+     "books": [
+      "M16",
+      "M17"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M16",
+    "M17"
+   ],
+   "new_books": [
+    "M17"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2019",
+   "year": 2019,
+   "label": "2019",
+   "title": "",
+   "era": 6,
+   "events": [
+    {
+     "label": "2019",
+     "year": 2019,
+     "text": "GPT-2; Google reports \"quantum supremacy\" on a narrow task",
+     "highlight": false,
+     "books": [
+      "M17"
+     ],
+     "planned": [
+      "quantum computing"
+     ]
+    }
+   ],
+   "books": [
+    "M17"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2020",
+   "year": 2020,
+   "label": "2020",
+   "title": "",
+   "era": 6,
+   "events": [
+    {
+     "label": "2020",
+     "year": 2020,
+     "text": "GPT-3 and scaling laws; RAG paper; AlphaFold 2; ViT",
+     "highlight": false,
+     "books": [
+      "M17",
+      "M19",
+      "M21"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M17",
+    "M19",
+    "M21"
+   ],
+   "new_books": [
+    "M21"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2021",
+   "year": 2021,
+   "label": "2021",
+   "title": "",
+   "era": 6,
+   "events": [
+    {
+     "label": "2021",
+     "year": 2021,
+     "text": "GitHub Copilot preview; CLIP and DALL-E; LoRA",
+     "highlight": false,
+     "books": [
+      "M22",
+      "M21",
+      "M18"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M18",
+    "M21",
+    "M22"
+   ],
+   "new_books": [
+    "M18",
+    "M22"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2022",
+   "year": 2022,
+   "label": "2022",
+   "title": "",
+   "era": 6,
+   "events": [
+    {
+     "label": "2022",
+     "year": 2022,
+     "text": "InstructGPT; chain-of-thought; Stable Diffusion; Whisper; HTTP/3; Rust enters the Linux kernel (6.1)",
+     "highlight": false,
+     "books": [
+      "M18",
+      "M21",
+      "C5",
+      "T11"
+     ],
+     "planned": []
+    },
+    {
+     "label": "30 Nov 2022",
+     "year": 2022,
+     "text": "ChatGPT launches",
+     "highlight": true,
+     "books": [
+      "M17"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M17",
+    "M18",
+    "M21",
+    "C5",
+    "T11"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2023",
+   "year": 2023,
+   "label": "2023",
+   "title": "",
+   "era": 7,
+   "events": [
+    {
+     "label": "2023",
+     "year": 2023,
+     "text": "GPT-4; Meta's LLaMA and open-weight models; llama.cpp; function calling; Gemini",
+     "highlight": false,
+     "books": [
+      "M17",
+      "M23",
+      "M20"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M17",
+    "M20",
+    "M23"
+   ],
+   "new_books": [
+    "M20",
+    "M23"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2024",
+   "year": 2024,
+   "label": "2024",
+   "title": "",
+   "era": 7,
+   "events": [
+    {
+     "label": "2024",
+     "year": 2024,
+     "text": "EU AI Act in force; reasoning models; computer use; Model Context Protocol; NIST post-quantum standards (August)",
+     "highlight": false,
+     "books": [
+      "M24",
+      "M18",
+      "M20",
+      "C10"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M18",
+    "M20",
+    "M24",
+    "C10"
+   ],
+   "new_books": [
+    "M24"
+   ],
+   "landing": false
+  },
+  {
+   "key": "2025",
+   "year": 2025,
+   "label": "2025",
+   "title": "",
+   "era": 7,
+   "events": [
+    {
+     "label": "2025",
+     "year": 2025,
+     "text": "DeepSeek-R1; \"vibe coding\"; terminal coding agents go mainstream; Flow (made in Blender) wins the animated feature Oscar",
+     "highlight": false,
+     "books": [
+      "M23",
+      "M22",
+      "T13"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M22",
+    "M23",
+    "T13"
+   ],
+   "new_books": [],
+   "landing": false
+  },
+  {
+   "key": "2026",
+   "year": 2026,
+   "label": "2026",
+   "title": "",
+   "era": 7,
+   "events": [
+    {
+     "label": "Feb 2026",
+     "year": 2026,
+     "text": "India AI Impact Summit: Sarvam, BharatGen and Gnani.ai models",
+     "highlight": false,
+     "books": [
+      "M23",
+      "M24"
+     ],
+     "planned": []
+    },
+    {
+     "label": "2026",
+     "year": 2026,
+     "text": "Agents open a large share of GitHub pull requests; coding-agent spending rises sharply",
+     "highlight": false,
+     "books": [
+      "M22",
+      "M24"
+     ],
+     "planned": []
+    },
+    {
+     "label": "Dec 2026",
+     "year": 2026,
+     "text": "OpenAI, Anthropic and Google trade the top spot within days; open-weight models close behind",
+     "highlight": false,
+     "books": [
+      "M24"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M22",
+    "M23",
+    "M24"
+   ],
+   "new_books": [],
+   "landing": false
+  }
+ ],
+ "reference_wing": [
+  "M12",
+  "C2",
+  "T7"
+ ],
+ "books": [
+  {
+   "id": "M0",
+   "part": "M",
+   "title": "Setting up your computer",
+   "path": "00-setting-up-your-computer.md",
+   "era": "",
+   "reading_time": "about 45 minutes (plus install time)",
+   "reading_short": "about 45 minutes",
+   "minutes": 25,
+   "audience": "complete beginners",
+   "summary": [
+    "What a terminal and a shell are, and why programmers still type commands",
+    "The 15 commands you need on day one, with a short practice session",
+    "How paths work: absolute and relative, ~, . and ..",
+    "How to install the toolchain this manual uses on Linux (Ubuntu, Debian, Fedora), Windows (WSL2 with Ubuntu) and Mac (Homebrew)",
+    "VS Code and a few useful extensions",
+    "Python with venv and pip, and why you never pip install into the system",
+    "Git: set your name, make your first repository, commit and read the log",
+    "How to read an error message and search for it",
+    "How the manual's code/ folder is laid out, and how to run an example",
+    "Build along: a script that checks your whole setup and tells you what is missing"
+   ],
+   "sections": 21,
+   "code_examples": 16,
+   "code_dirs": [
+    "code/00-setup"
+   ],
+   "has_check_yourself": true,
+   "words": 4771,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    1969
+   ],
+   "floor": "1969",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M1",
+   "part": "M",
+   "title": "Binary, the language of on and off",
+   "path": "01-binary-the-language-of-on-and-off.md",
+   "era": "ideas from 1679 to 1948",
+   "reading_time": "about 20 minutes",
+   "reading_short": "about 20 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "Why computers use only two symbols, 0 and 1",
+    "How to count in binary and convert to normal numbers",
+    "What bits and bytes are",
+    "How letters, colours, sound and pictures all become numbers"
+   ],
+   "sections": 10,
+   "code_examples": 2,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1119,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    1679,
+    1854,
+    1937,
+    1948
+   ],
+   "floor": "basement",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M2",
+   "part": "M",
+   "title": "From switches to a thinking machine (logic gates and the CPU)",
+   "path": "02-logic-gates-and-the-cpu.md",
+   "era": "1936 to 1971",
+   "reading_time": "about 25 minutes",
+   "reading_short": "about 25 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "How simple switches can make decisions (logic gates)",
+    "How gates add numbers",
+    "What the CPU, memory and storage actually do",
+    "The \"fetch, decode, execute\" loop every computer runs",
+    "Why chips kept getting faster (Moore's law), and why that mattered for AI"
+   ],
+   "sections": 11,
+   "code_examples": 0,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1266,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    1843,
+    1936,
+    1937,
+    1945,
+    1947,
+    1958,
+    1971
+   ],
+   "floor": "basement",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M3",
+   "part": "M",
+   "title": "Talking to the machine (machine code and assembly)",
+   "path": "03-machine-code-and-assembly.md",
+   "era": "late 1940s to 1950s",
+   "reading_time": "about 20 minutes",
+   "reading_short": "about 20 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "What \"machine code\" is",
+    "What an instruction set is, and why your phone and laptop speak different ones",
+    "What assembly language is and what it looks like",
+    "Why almost nobody writes assembly today, and the few places people still do"
+   ],
+   "sections": 9,
+   "code_examples": 3,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 877,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    1945,
+    1947
+   ],
+   "floor": "1945",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M4",
+   "part": "M",
+   "title": "Hands-on assembly: your first x86-64 programs",
+   "path": "04-hands-on-assembly.md",
+   "era": "x86 since 1978, x86-64 since 2003, still running your laptop today",
+   "reading_time": "about 45 minutes, plus an hour of building",
+   "reading_short": "about 45 minutes",
+   "minutes": 15,
+   "audience": "",
+   "summary": [
+    "The three things every assembly program works with: registers, memory and the stack",
+    "How a program asks Linux to do things for it (system calls)",
+    "How to write, assemble, link and run real x86-64 programs with NASM",
+    "How loops, if/else and functions look when there is no for, if or def",
+    "How to call your own assembly function from C",
+    "How to step through a program one instruction at a time with gdb",
+    "How to see the assembly that C turns into, with gcc -S and objdump -d"
+   ],
+   "sections": 17,
+   "code_examples": 20,
+   "code_dirs": [
+    "code/04-assembly"
+   ],
+   "has_check_yourself": true,
+   "words": 2592,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    1947
+   ],
+   "floor": "1947",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M5",
+   "part": "M",
+   "title": "C from scratch: the language under everything",
+   "path": "05-c-from-scratch.md",
+   "era": "1972 to today",
+   "reading_time": "about 60 minutes, plus a couple of hours of building",
+   "reading_short": "about 60 minutes",
+   "minutes": 15,
+   "audience": "",
+   "summary": [
+    "Where C came from and why it still runs most of the world's software",
+    "What really happens when you compile: preprocess, compile, assemble, link",
+    "Types and their sizes, printf and scanf, control flow and functions",
+    "Arrays, and why a C string is just an array of characters",
+    "Pointers, explained slowly with memory pictures",
+    "Asking for memory with malloc and giving it back with free",
+    "Structs, file I/O, header files, multi-file projects and Makefiles",
+    "The classic C bugs, and the tools that catch them",
+    "Build along: a command-line grade book that saves to a file"
+   ],
+   "sections": 19,
+   "code_examples": 21,
+   "code_dirs": [
+    "code/05-c",
+    "code/05-c/grades"
+   ],
+   "has_check_yourself": true,
+   "words": 2761,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    1972,
+    1978
+   ],
+   "floor": "1972",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M6",
+   "part": "M",
+   "title": "C++ from scratch: C with superpowers",
+   "path": "06-cpp-from-scratch.md",
+   "era": "1979 to today",
+   "reading_time": "about 60 minutes, plus a couple of hours of building",
+   "reading_short": "about 60 minutes",
+   "minutes": 10,
+   "audience": "",
+   "summary": [
+    "Where C++ came from and how its standards evolved from C++98 to C++23",
+    "What C++ adds on top of C, and how to compile it",
+    "iostream, std::string, std::vector and references",
+    "Classes: constructors, destructors and RAII, C++'s most important idea",
+    "Inheritance and virtual functions",
+    "Templates, the STL containers and algorithms",
+    "Smart pointers (unique_ptr, shared_ptr) and lambdas",
+    "What \"modern C++\" style means, and where C++ is used today (including inside PyTorch)",
+    "Build along: a shop inventory with classes, vectors and a save file"
+   ],
+   "sections": 19,
+   "code_examples": 15,
+   "code_dirs": [
+    "code/06-cpp",
+    "code/06-cpp/inventory"
+   ],
+   "has_check_yourself": true,
+   "words": 2331,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    1979,
+    1985
+   ],
+   "floor": "1979",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M7",
+   "part": "M",
+   "title": "High-level languages, compilers and interpreters",
+   "path": "07-high-level-languages-compilers-interpreters.md",
+   "era": "1952 to 1991",
+   "reading_time": "about 30 minutes",
+   "reading_short": "about 30 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "How the first \"real\" programming languages appeared",
+    "The difference between a compiler and an interpreter (the single most useful idea for comparing languages)",
+    "Static vs dynamic typing",
+    "Manual memory management vs garbage collection",
+    "Why C became the foundation of modern software"
+   ],
+   "sections": 9,
+   "code_examples": 2,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1341,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    1952,
+    1957,
+    1959
+   ],
+   "floor": "1952",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M8",
+   "part": "M",
+   "title": "Operating systems, the manager in the middle",
+   "path": "08-operating-systems.md",
+   "era": "1960s to 2000s",
+   "reading_time": "about 20 minutes",
+   "reading_short": "about 20 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "What an operating system (OS) does and why every computer needs one",
+    "Processes, threads, files and permissions in plain words",
+    "The Unix family tree (Linux, macOS, Android) and Windows",
+    "Why developers love the terminal and why servers run Linux"
+   ],
+   "sections": 9,
+   "code_examples": 2,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 870,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    1969
+   ],
+   "floor": "1969",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M9",
+   "part": "M",
+   "title": "Personal computers and object-oriented programming",
+   "path": "09-personal-computers-and-oop.md",
+   "era": "1970s to 2000s",
+   "reading_time": "about 25 minutes",
+   "reading_short": "about 25 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "How computers moved from labs to homes",
+    "What object-oriented programming (OOP) is, with a simple example",
+    "Why C++ and then Java took over big software",
+    "Why Java is still the backbone of banks and large companies"
+   ],
+   "sections": 9,
+   "code_examples": 3,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 932,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    1981,
+    1985
+   ],
+   "floor": "1981",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M10",
+   "part": "M",
+   "title": "The internet and the web",
+   "path": "10-the-internet-and-the-web.md",
+   "era": "1969 to 2010s",
+   "reading_time": "about 30 minutes",
+   "reading_short": "about 30 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "The difference between the internet and the web",
+    "How data travels: packets, IP addresses, TCP, DNS",
+    "What actually happens when you open a website",
+    "HTML, CSS and JavaScript, and why JavaScript runs in every browser",
+    "Frontend vs backend, and what an API is"
+   ],
+   "sections": 10,
+   "code_examples": 3,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1071,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    1969,
+    1983,
+    1989,
+    1991
+   ],
+   "floor": "1969",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M11",
+   "part": "M",
+   "title": "Data, databases and SQL",
+   "path": "11-data-databases-and-sql.md",
+   "era": "1960s to 2010s",
+   "reading_time": "about 25 minutes",
+   "reading_short": "about 25 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "Why we need databases instead of just files",
+    "The relational model: tables, rows, keys",
+    "SQL basics you'll use forever",
+    "NoSQL, data warehouses and \"big data\", and when each fits",
+    "How data became the fuel for machine learning"
+   ],
+   "sections": 9,
+   "code_examples": 1,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1053,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    1970,
+    1974
+   ],
+   "floor": "1970",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M12",
+   "part": "M",
+   "title": "Choosing a language: why Python here, Java there",
+   "path": "12-choosing-a-language.md",
+   "era": "",
+   "reading_time": "about 35 minutes",
+   "reading_short": "about 35 minutes",
+   "minutes": 10,
+   "audience": "",
+   "summary": [
+    "The handful of questions that decide which language fits a job",
+    "An honest profile of each major language: what it's good at, what it costs, and who uses it",
+    "Why \"the best language\" is the wrong question",
+    "A quick decision guide"
+   ],
+   "sections": 8,
+   "code_examples": 0,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1664,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [],
+   "floor": "reference",
+   "placed_by": "reference"
+  },
+  {
+   "id": "M13",
+   "part": "M",
+   "title": "How modern software is built and run",
+   "path": "13-how-modern-software-is-built.md",
+   "era": "2000s to 2022",
+   "reading_time": "about 30 minutes",
+   "reading_short": "about 30 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "Common \"stacks\" (LAMP, MERN and friends) and what the letters mean",
+    "Version control with Git and GitHub",
+    "Open source and package managers",
+    "Cloud computing, containers and Kubernetes",
+    "DevOps, CI/CD, testing, and monoliths vs microservices",
+    "Mobile apps and the app economy"
+   ],
+   "sections": 12,
+   "code_examples": 4,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1154,
+   "prereqs": [],
+   "section": "How computers work",
+   "timeline_years": [
+    2005,
+    2006
+   ],
+   "floor": "2005",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M14",
+   "part": "M",
+   "title": "Teaching machines to learn: classic AI and machine learning",
+   "path": "14-classic-ai-and-machine-learning.md",
+   "era": "1950 to about 2011",
+   "reading_time": "about 35 minutes",
+   "reading_short": "about 35 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "The difference between AI, machine learning and deep learning",
+    "Rule-based AI vs learning from data, and why the second won",
+    "The \"AI winters\" and what caused them",
+    "The main types of machine learning, with plain examples",
+    "The core workflow and vocabulary every ML job uses"
+   ],
+   "sections": 12,
+   "code_examples": 1,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1281,
+   "prereqs": [],
+   "section": "AI up to 2022",
+   "timeline_years": [
+    1950,
+    1956,
+    1958,
+    1966,
+    1997
+   ],
+   "floor": "1950",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M15",
+   "part": "M",
+   "title": "Deep learning: neural networks wake up",
+   "path": "15-deep-learning.md",
+   "era": "1943 to about 2016",
+   "reading_time": "about 35 minutes",
+   "reading_short": "about 35 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "What an artificial neuron and a neural network actually compute",
+    "How a network learns: loss, gradients, backpropagation and gradient descent",
+    "Why neural networks failed for decades and then suddenly worked around 2012",
+    "The main network types (CNNs, RNNs, LSTMs) and what each was built for",
+    "Why GPUs, big datasets and open frameworks like PyTorch changed everything"
+   ],
+   "sections": 12,
+   "code_examples": 2,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1349,
+   "prereqs": [],
+   "section": "AI up to 2022",
+   "timeline_years": [
+    1943,
+    1958,
+    1986,
+    1997,
+    2009,
+    2012,
+    2015,
+    2016
+   ],
+   "floor": "1943",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M16",
+   "part": "M",
+   "title": "Attention is all you need: transformers and the road to 2022",
+   "path": "16-transformers-the-road-to-2022.md",
+   "era": "2014 to 2022",
+   "reading_time": "about 35 minutes",
+   "reading_short": "about 35 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "The problem with reading text one word at a time",
+    "What \"attention\" means, with a tiny worked example",
+    "How the transformer (2017) is built, block by block",
+    "The split into BERT-style and GPT-style models",
+    "Why \"pretrain once, adapt everywhere\" changed how AI is built",
+    "The milestones from 2017 to 2022 that set up ChatGPT"
+   ],
+   "sections": 12,
+   "code_examples": 2,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1288,
+   "prereqs": [],
+   "section": "AI up to 2022",
+   "timeline_years": [
+    2014,
+    2017,
+    2018
+   ],
+   "floor": "2014",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M17",
+   "part": "M",
+   "title": "How LLMs work and the ChatGPT moment",
+   "path": "17-how-llms-work-and-the-chatgpt-moment.md",
+   "era": "2018 to 2023",
+   "reading_time": "about 35 minutes",
+   "reading_short": "about 35 minutes",
+   "minutes": 10,
+   "audience": "",
+   "summary": [
+    "What tokens are and how a tokenizer turns text into numbers",
+    "The one trick behind every LLM: predicting the next token",
+    "What pretraining, parameters and the context window mean",
+    "How temperature and sampling change a model's answers",
+    "Scaling laws, and why bigger models kept getting better",
+    "The path from GPT-1 to ChatGPT, and the race that followed",
+    "Why LLMs \"hallucinate\""
+   ],
+   "sections": 12,
+   "code_examples": 2,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1508,
+   "prereqs": [],
+   "section": "The current AI era",
+   "timeline_years": [
+    2018,
+    2019,
+    2020,
+    2022,
+    2023
+   ],
+   "floor": "2018",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M18",
+   "part": "M",
+   "title": "Teaching a model to be useful: prompting, fine-tuning and RLHF",
+   "path": "18-prompting-fine-tuning-and-rlhf.md",
+   "era": "2017 to today",
+   "reading_time": "about 35 minutes",
+   "reading_short": "about 35 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "How to steer a model with prompts: few-shot, chain-of-thought and system prompts",
+    "What fine-tuning, instruction tuning and LoRA are, and when to use them",
+    "How RLHF turns a base model into a helpful assistant",
+    "Newer alignment methods: DPO and Constitutional AI",
+    "How \"reasoning models\" learned to think before answering"
+   ],
+   "sections": 10,
+   "code_examples": 3,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1399,
+   "prereqs": [],
+   "section": "The current AI era",
+   "timeline_years": [
+    2021,
+    2022,
+    2024
+   ],
+   "floor": "2021",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M19",
+   "part": "M",
+   "title": "Giving models memory: embeddings, vector databases and RAG",
+   "path": "19-rag-embeddings-and-vector-databases.md",
+   "era": "2013 to today",
+   "reading_time": "about 35 minutes",
+   "reading_short": "about 35 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "What embeddings are and how they capture meaning as numbers",
+    "How cosine similarity measures \"closeness\" of meaning",
+    "What vector databases do and which ones you'll meet",
+    "How retrieval-augmented generation (RAG) works, step by step",
+    "How to evaluate a RAG system",
+    "When to use a long context window instead, and what GraphRAG adds"
+   ],
+   "sections": 12,
+   "code_examples": 3,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1364,
+   "prereqs": [],
+   "section": "The current AI era",
+   "timeline_years": [
+    2013,
+    2020
+   ],
+   "floor": "2013",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M20",
+   "part": "M",
+   "title": "From chatbots to agents: tool use and AI agents",
+   "path": "20-tool-use-and-agents.md",
+   "era": "2022 to today",
+   "reading_time": "about 35 minutes",
+   "reading_short": "about 35 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "How an LLM \"uses a tool\" when all it can do is write text",
+    "The ReAct idea and the agent loop: think, act, observe",
+    "Memory, planning and multi-agent systems",
+    "The Model Context Protocol (MCP) and why it became the common standard",
+    "Computer use, agent-to-agent protocols and agent skills",
+    "The real risks: prompt injection, too much permission, and cost"
+   ],
+   "sections": 10,
+   "code_examples": 3,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1321,
+   "prereqs": [],
+   "section": "The current AI era",
+   "timeline_years": [
+    2023,
+    2024
+   ],
+   "floor": "2023",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M21",
+   "part": "M",
+   "title": "Beyond text: multimodal models",
+   "path": "21-multimodal-models.md",
+   "era": "2021 to today",
+   "reading_time": "about 30 minutes",
+   "reading_short": "about 30 minutes",
+   "minutes": 10,
+   "audience": "",
+   "summary": [
+    "What \"multimodal\" means and why it matters",
+    "How an image becomes tokens a transformer can read (Vision Transformers)",
+    "CLIP and DALL-E, and how diffusion models generate images",
+    "Vision-language models that can \"see\" and answer questions about pictures",
+    "Speech: Whisper, voice assistants, and talking to AI in real time",
+    "Video generation, deepfakes, and how watermarking tries to help"
+   ],
+   "sections": 12,
+   "code_examples": 3,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1507,
+   "prereqs": [],
+   "section": "The current AI era",
+   "timeline_years": [
+    2020,
+    2021,
+    2022
+   ],
+   "floor": "2020",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M22",
+   "part": "M",
+   "title": "Coding agents and vibe coding",
+   "path": "22-coding-agents-and-vibe-coding.md",
+   "era": "2021 to today",
+   "reading_time": "about 30 minutes",
+   "reading_short": "about 30 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "How AI coding went from autocomplete to agents that change whole codebases",
+    "What \"vibe coding\" means and where the term came from",
+    "The main coding agents and how they differ",
+    "What the 2026 numbers say about how fast this is spreading",
+    "What this means for a fresher, and how to vibe code responsibly",
+    "A sample day-to-day workflow you can copy"
+   ],
+   "sections": 12,
+   "code_examples": 3,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1476,
+   "prereqs": [],
+   "section": "The current AI era",
+   "timeline_years": [
+    2021,
+    2025,
+    2026
+   ],
+   "floor": "2021",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M23",
+   "part": "M",
+   "title": "Open vs closed models, and running models on your own machine",
+   "path": "23-open-vs-closed-models-and-running-locally.md",
+   "era": "2023 to today",
+   "reading_time": "about 30 minutes",
+   "reading_short": "about 30 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "The difference between closed (API-only) models and open-weight models",
+    "Why \"open weights\" is not the same as \"open source\", and what licences mean",
+    "The main open-weight families, including India's Sarvam",
+    "Quantization, GGUF, llama.cpp, Ollama and Hugging Face",
+    "Roughly how much memory a model needs, and how to run one locally",
+    "What \"mixture of experts\" and names like \"35B-A3B\" mean",
+    "How to choose between a closed API and an open model"
+   ],
+   "sections": 12,
+   "code_examples": 3,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1429,
+   "prereqs": [],
+   "section": "The current AI era",
+   "timeline_years": [
+    2023,
+    2025,
+    2026
+   ],
+   "floor": "2023",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "M24",
+   "part": "M",
+   "title": "Where things stand now",
+   "path": "24-where-things-stand-now.md",
+   "era": "late 2026",
+   "reading_time": "about 25 minutes",
+   "reading_short": "about 25 minutes",
+   "minutes": 5,
+   "audience": "",
+   "summary": [
+    "Who leads the frontier, and how close open-weight models are",
+    "The big trends: reasoning models, agents, coding agents, multimodal",
+    "India's sovereign AI push",
+    "The problems nobody has solved yet",
+    "Where regulation stands",
+    "What a fresher in data science or ML should learn next, and how to keep up"
+   ],
+   "sections": 11,
+   "code_examples": 0,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 1441,
+   "prereqs": [],
+   "section": "The current AI era",
+   "timeline_years": [
+    2024,
+    2026
+   ],
+   "floor": "2024",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "C1",
+   "part": "C",
+   "title": "Discrete maths and logic for programmers",
+   "path": "cs-core/C01-discrete-math-and-logic.md",
+   "era": "",
+   "reading_time": "about 50 minutes, plus an evening of running the code",
+   "reading_short": "about 50 minutes",
+   "minutes": 15,
+   "audience": "anyone who can write a Python loop and wants the maths that sits under every data structure, algorithm, database query and crypto library",
+   "summary": [
+    "Why \"discrete\" maths (whole things you can count) is the maths of computers",
+    "Sets, and how Python's set type is the same idea",
+    "Logic: AND, OR, NOT, implication, truth tables and De Morgan's laws",
+    "How to read and write a proof, including proof by induction and by contradiction",
+    "Functions and relations, and why \"one-to-one\" matters for hashing and databases",
+    "Counting: the product rule, permutations, combinations and Pascal's triangle",
+    "Modular arithmetic, GCD, fast powers and a toy version of RSA encryption",
+    "Graph basics: vertices, edges, degrees and Euler's bridges puzzle",
+    "Big-O notation: a first, gentle look (CS Core 3 goes further)"
+   ],
+   "sections": 16,
+   "code_examples": 10,
+   "code_dirs": [
+    "code/cs-core/C01-math"
+   ],
+   "has_check_yourself": true,
+   "words": 3452,
+   "prereqs": [
+    "M1",
+    "M5",
+    "M12"
+   ],
+   "section": "CS core (the university syllabus, explained)",
+   "timeline_years": [
+    1854
+   ],
+   "floor": "basement",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "C2",
+   "part": "C",
+   "title": "Data structures, built from scratch",
+   "path": "cs-core/C02-data-structures.md",
+   "era": "",
+   "reading_time": "about 60 minutes, plus a weekend of building",
+   "reading_short": "about 60 minutes",
+   "minutes": 15,
+   "audience": "anyone who uses Python lists and dicts every day and wants to know what is inside them, and anyone preparing for DSA interview rounds",
+   "summary": [
+    "Why the way data sits in memory decides how fast your code runs",
+    "Arrays and dynamic arrays (what Python's list really is)",
+    "Linked lists, stacks, queues and deques",
+    "Hash tables, and the two classic ways to handle collisions",
+    "Trees, binary search trees, heaps and priority queues",
+    "Tries for prefix search and autocomplete",
+    "Graphs as adjacency lists and adjacency matrices",
+    "Union-find for \"are these two in the same group?\"",
+    "A complexity table to keep next to your desk"
+   ],
+   "sections": 19,
+   "code_examples": 11,
+   "code_dirs": [
+    "code/cs-core/C02-ds"
+   ],
+   "has_check_yourself": true,
+   "words": 3407,
+   "prereqs": [
+    "M1",
+    "M5",
+    "M12",
+    "C1"
+   ],
+   "section": "CS core (the university syllabus, explained)",
+   "timeline_years": [],
+   "floor": "reference",
+   "placed_by": "reference"
+  },
+  {
+   "id": "C3",
+   "part": "C",
+   "title": "Algorithms and complexity",
+   "path": "cs-core/C03-algorithms-and-complexity.md",
+   "era": "",
+   "reading_time": "about 70 minutes, then 8 to 12 weeks of practice",
+   "reading_short": "about 70 minutes",
+   "minutes": 20,
+   "audience": "anyone who wants to write code that stays fast as data grows, and anyone facing DSA rounds in placements",
+   "summary": [
+    "Big-O, Big-Theta and Big-Omega, and how to read the complexity of a loop",
+    "Recursion, and how to trust it",
+    "Six sorting algorithms and when each one wins",
+    "Binary search (also \"on the answer\"), two pointers and sliding window",
+    "BFS, DFS, Dijkstra, topological sort, and minimum spanning trees",
+    "Greedy algorithms, and how to tell when greedy is wrong",
+    "Dynamic programming, step by step, on four classic problems",
+    "Backtracking, amortized analysis, and a 10-week plan for Indian DSA interview rounds"
+   ],
+   "sections": 19,
+   "code_examples": 10,
+   "code_dirs": [
+    "code/cs-core/C03-algo"
+   ],
+   "has_check_yourself": true,
+   "words": 3529,
+   "prereqs": [
+    "M1",
+    "M5",
+    "M12",
+    "C1",
+    "C2"
+   ],
+   "section": "CS core (the university syllabus, explained)",
+   "timeline_years": [
+    1959
+   ],
+   "floor": "1959",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "C4",
+   "part": "C",
+   "title": "Computer architecture",
+   "path": "cs-core/C04-computer-architecture.md",
+   "era": "",
+   "reading_time": "about 60 minutes, plus an hour of experiments",
+   "reading_short": "about 60 minutes",
+   "minutes": 15,
+   "audience": "anyone who can write a loop in C and wants to know why the same loop can run ten times faster or slower depending on how it touches memory",
+   "summary": [
+    "What an instruction set architecture (ISA) is, and how x86, ARM and RISC-V differ",
+    "The datapath, pipelining, hazards and branch prediction",
+    "Superscalar and out-of-order execution",
+    "The memory hierarchy and caches: lines, associativity, hits and misses, and a C program that is 12x slower for one swapped loop",
+    "Virtual memory and the TLB, multicore and cache coherence",
+    "SIMD, Amdahl's law, why Moore's law slowed, and why GPUs, TPUs and NPUs exist",
+    "Build along: five experiments that let you see each idea on your own machine"
+   ],
+   "sections": 19,
+   "code_examples": 4,
+   "code_dirs": [
+    "code/cs-core/C04-arch"
+   ],
+   "has_check_yourself": true,
+   "words": 3217,
+   "prereqs": [
+    "M2",
+    "M4",
+    "M5"
+   ],
+   "section": "CS core (the university syllabus, explained)",
+   "timeline_years": [
+    1945,
+    1958,
+    1965
+   ],
+   "floor": "1945",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "C5",
+   "part": "C",
+   "title": "Computer networks",
+   "path": "cs-core/C05-computer-networks.md",
+   "era": "",
+   "reading_time": "about 65 minutes, plus an hour of building",
+   "reading_short": "about 65 minutes",
+   "minutes": 15,
+   "audience": "anyone who has called an API or deployed a web app and wants to know what happens between \"send\" and \"200 OK\"",
+   "summary": [
+    "The OSI and TCP/IP layer models",
+    "Ethernet, MAC addresses and ARP",
+    "IP addressing and subnetting with worked examples, and routing",
+    "DNS step by step, down to the bytes",
+    "TCP (handshake, reliability, flow and congestion control) versus UDP, and ports and sockets",
+    "HTTP/1.1 vs 2 vs 3, QUIC, and the TLS handshake",
+    "NAT, load balancers and CDNs, and the everyday tools",
+    "Build along: TCP echo servers and clients in Python and C, a UDP demo, and an HTTP server from raw sockets"
+   ],
+   "sections": 20,
+   "code_examples": 6,
+   "code_dirs": [
+    "code/cs-core/C05-networks"
+   ],
+   "has_check_yourself": true,
+   "words": 3333,
+   "prereqs": [
+    "M10"
+   ],
+   "section": "CS core (the university syllabus, explained)",
+   "timeline_years": [
+    1974,
+    1983,
+    2015,
+    2022
+   ],
+   "floor": "1974",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "C6",
+   "part": "C",
+   "title": "How compilers and interpreters work",
+   "path": "cs-core/C06-compilers-and-interpreters.md",
+   "era": "",
+   "reading_time": "about 70 minutes, plus two hours to build your own language",
+   "reading_short": "about 70 minutes",
+   "minutes": 15,
+   "audience": "anyone who has used Python, C and maybe a bit of JavaScript and now wants to know what happens between typing code and the computer running it",
+   "summary": [
+    "The pipeline every language implementation follows: lex, parse, analyse, then interpret or generate code",
+    "Lexing: turning characters into tokens",
+    "Grammars, precedence and associativity, and recursive-descent parsing",
+    "Abstract syntax trees (ASTs) and semantic analysis",
+    "Tree-walking interpreters",
+    "Bytecode and virtual machines, including how CPython runs your code and how to read it with dis",
+    "Code generation, optimization passes, LLVM and JIT compilers",
+    "Build along: a complete calculator language (lexer, parser, AST, interpreter, optimizer, bytecode compiler, stack VM) in about 500 lines of Python"
+   ],
+   "sections": 18,
+   "code_examples": 9,
+   "code_dirs": [
+    "code/cs-core/C06-compilers"
+   ],
+   "has_check_yourself": true,
+   "words": 2809,
+   "prereqs": [
+    "M7"
+   ],
+   "section": "CS core (the university syllabus, explained)",
+   "timeline_years": [
+    1952
+   ],
+   "floor": "1952",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "C7",
+   "part": "C",
+   "title": "Theory of computation",
+   "path": "cs-core/C07-theory-of-computation.md",
+   "era": "",
+   "reading_time": "about 45 minutes, plus 2 hours for the build-alongs",
+   "reading_short": "about 45 minutes",
+   "minutes": 15,
+   "audience": "anyone who wants to know what computers can and cannot do, and why some problems stay slow on any hardware",
+   "summary": [
+    "Alphabets, strings and languages in the formal sense",
+    "Finite automata (DFA and NFA), with a Python simulator",
+    "How regular expressions turn into automata, with a working mini regex engine",
+    "Context-free grammars and pushdown automata, the theory behind every parser",
+    "Turing machines, with a small simulator",
+    "The Church-Turing thesis, decidability and the halting problem, explained carefully",
+    "P, NP, NP-complete, reductions and the P vs NP question",
+    "Why all of this matters to a working programmer"
+   ],
+   "sections": 18,
+   "code_examples": 7,
+   "code_dirs": [
+    "code/cs-core/C07-theory"
+   ],
+   "has_check_yourself": true,
+   "words": 3468,
+   "prereqs": [
+    "M2",
+    "C1"
+   ],
+   "section": "CS core (the university syllabus, explained)",
+   "timeline_years": [
+    1936,
+    1971
+   ],
+   "floor": "1936",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "C8",
+   "part": "C",
+   "title": "How databases work inside",
+   "path": "cs-core/C08-database-internals.md",
+   "era": "",
+   "reading_time": "about 45 minutes, plus 2 to 3 hours for the build-alongs",
+   "reading_short": "about 45 minutes",
+   "minutes": 20,
+   "audience": "anyone who can write SQL and now wants to know what the database does with it, so queries stop being magic and slow queries stop being a mystery",
+   "summary": [
+    "How a database lays data out on disk in pages, and row stores vs column stores",
+    "B-trees and B+ trees, and why almost every index is one",
+    "LSM trees, the write-optimised alternative",
+    "Indexes, query plans and EXPLAIN in SQLite, and the basics of query optimisation",
+    "Transactions, ACID, isolation levels and the anomalies they prevent",
+    "Locking vs MVCC, write-ahead logging and crash recovery",
+    "Replication, sharding, OLTP vs OLAP, and the NoSQL families",
+    "Build along: a crash-safe key-value store with compaction, a mini B-tree, a toy LSM tree and a toy MVCC store"
+   ],
+   "sections": 22,
+   "code_examples": 6,
+   "code_dirs": [
+    "code/cs-core/C08-db-internals"
+   ],
+   "has_check_yourself": true,
+   "words": 3536,
+   "prereqs": [
+    "M11"
+   ],
+   "section": "CS core (the university syllabus, explained)",
+   "timeline_years": [
+    1970
+   ],
+   "floor": "1970",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "C9",
+   "part": "C",
+   "title": "Distributed systems",
+   "path": "cs-core/C09-distributed-systems.md",
+   "era": "",
+   "reading_time": "about 45 minutes, plus 2 to 3 hours for the build-alongs",
+   "reading_short": "about 45 minutes",
+   "minutes": 15,
+   "audience": "anyone who has deployed an app and wants to understand what really happens when it runs on many machines that can fail independently",
+   "summary": [
+    "Why we distribute at all, and the eight fallacies that trip everyone up",
+    "Latency numbers every engineer should feel in their bones",
+    "Time without a shared clock: Lamport clocks and vector clocks",
+    "Replication, consistency models, CAP and PACELC",
+    "Consensus: the idea behind Paxos, and Raft step by step; leader election",
+    "Partitioning with consistent hashing, message queues and the Kafka idea",
+    "Idempotency and retries, MapReduce and Spark, microservices at scale",
+    "Build along: a consistent-hashing ring, a Lamport and vector clock simulation, a Raft leader-election simulation, plus retries and MapReduce demos"
+   ],
+   "sections": 20,
+   "code_examples": 5,
+   "code_dirs": [
+    "code/cs-core/C09-distributed"
+   ],
+   "has_check_yourself": true,
+   "words": 3474,
+   "prereqs": [
+    "M13"
+   ],
+   "section": "CS core (the university syllabus, explained)",
+   "timeline_years": [
+    1978,
+    2004,
+    2014
+   ],
+   "floor": "1978",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "C10",
+   "part": "C",
+   "title": "Cryptography for engineers",
+   "path": "cs-core/C10-cryptography.md",
+   "era": "",
+   "reading_time": "about 50 minutes, plus 2 hours of building",
+   "reading_short": "about 50 minutes",
+   "minutes": 20,
+   "audience": "anyone who stores passwords, calls an HTTPS API or signs a release, and wants to know what is really protecting them",
+   "summary": [
+    "What cryptography promises (secrecy, integrity, authenticity) and what it cannot do",
+    "How the field got here, from Caesar and Enigma to AES and post-quantum standards",
+    "XOR, the one-time pad, symmetric and asymmetric keys",
+    "Block ciphers, modes of operation, why ECB is bad and why AES-GCM is the default",
+    "Hash functions, HMAC, and the right way to store passwords",
+    "The maths of public-key crypto: RSA, Diffie-Hellman and elliptic curves, worked with tiny numbers",
+    "Signatures, certificates and PKI, and how TLS puts all of it together",
+    "Why \"never roll your own crypto\" is the most important rule, and which library to use instead"
+   ],
+   "sections": 25,
+   "code_examples": 10,
+   "code_dirs": [
+    "code/cs-core/C10-crypto"
+   ],
+   "has_check_yourself": true,
+   "words": 3553,
+   "prereqs": [
+    "M10",
+    "C1"
+   ],
+   "section": "CS core (the university syllabus, explained)",
+   "timeline_years": [
+    1976,
+    1994,
+    2001,
+    2024
+   ],
+   "floor": "1976",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "C11",
+   "part": "C",
+   "title": "Mathematics for machine learning",
+   "path": "cs-core/C11-mathematics-for-machine-learning.md",
+   "era": "",
+   "reading_time": "about 60 minutes, plus 2 hours of building",
+   "reading_short": "about 60 minutes",
+   "minutes": 15,
+   "audience": "anyone who can call model.fit() and wants to know what is happening inside, well enough to debug it and read papers",
+   "summary": [
+    "Linear algebra: vectors, dot products, matrices, inverses, eigenvectors, SVD and PCA",
+    "Calculus: derivatives, partial derivatives, the chain rule, gradients, and gradient descent from scratch",
+    "Probability: random variables, the main distributions, Bayes' theorem, expectation, variance and maximum likelihood",
+    "Statistics: sampling, confidence intervals, hypothesis tests and A/B testing",
+    "Information theory: entropy, cross-entropy and KL divergence, and why they are loss functions",
+    "Optimization: convexity, SGD, momentum and Adam"
+   ],
+   "sections": 26,
+   "code_examples": 19,
+   "code_dirs": [
+    "code/cs-core/C11-ml-math"
+   ],
+   "has_check_yourself": true,
+   "words": 2857,
+   "prereqs": [
+    "M14",
+    "M15"
+   ],
+   "section": "CS core (the university syllabus, explained)",
+   "timeline_years": [
+    1948
+   ],
+   "floor": "1948",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "G1",
+   "part": "G",
+   "title": "Java from scratch, and where it's used",
+   "path": "languages/G01-java-from-scratch.md",
+   "era": "",
+   "reading_time": "about 70 minutes, plus an evening of building",
+   "reading_short": "about 70 minutes",
+   "minutes": 20,
+   "audience": "anyone who knows a little Python and wants the language that runs most bank, enterprise and Android backends",
+   "summary": [
+    "Where Java came from, and why \"write once, run anywhere\" mattered in 1995",
+    "The JVM, bytecode (a real javap -c dump), the JIT and garbage collection",
+    "Syntax from zero: classes, main, types, control flow, methods, arrays, Strings",
+    "OOP, exceptions, generics, collections, lambdas, streams, records and threads",
+    "Maven and Gradle project layout, JUnit tests, and a minimal Spring Boot REST controller",
+    "Where Java is used today, from Indian banking backends to Minecraft",
+    "Build along: a console bank with transfers, file save and tests"
+   ],
+   "sections": 21,
+   "code_examples": 17,
+   "code_dirs": [
+    "code/languages/G01-java"
+   ],
+   "has_check_yourself": true,
+   "words": 3644,
+   "prereqs": [
+    "M6",
+    "M9",
+    "M12"
+   ],
+   "section": "Language guides",
+   "timeline_years": [
+    1995,
+    1997,
+    2010
+   ],
+   "floor": "1995",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "G2",
+   "part": "G",
+   "title": "Python in depth",
+   "path": "languages/G02-python-in-depth.md",
+   "era": "",
+   "reading_time": "about 70 minutes, plus an evening of building",
+   "reading_short": "about 70 minutes",
+   "minutes": 15,
+   "audience": "anyone who already writes everyday Python (loops, functions, lists, dicts) and wants to understand how it really works and write it like a professional",
+   "summary": [
+    "Where Python came from, the Python 2 to 3 split, and why Python won data science and AI",
+    "How CPython runs your code: source, bytecode (seen with dis) and the interpreter loop",
+    "The data model: everything is an object, names are labels, and mutability",
+    "Closures, decorators, generators, comprehensions, context managers and dunder methods",
+    "Dataclasses, type hints and mypy, modules, packages, virtual environments, pip and uv",
+    "The GIL, and when to use threads, processes or asyncio (plus the new free-threaded build)",
+    "Profiling, NumPy vectorisation and dropping to C; testing with pytest; packaging with pyproject.toml",
+    "Build along: logscope, a typed, tested, installable log analyser with an asyncio part"
+   ],
+   "sections": 21,
+   "code_examples": 17,
+   "code_dirs": [
+    "code/languages/G02-python"
+   ],
+   "has_check_yourself": true,
+   "words": 3357,
+   "prereqs": [
+    "M5",
+    "M7",
+    "M9",
+    "M12"
+   ],
+   "section": "Language guides",
+   "timeline_years": [
+    1991
+   ],
+   "floor": "1991",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "G3",
+   "part": "G",
+   "title": "JavaScript and TypeScript",
+   "path": "languages/G03-javascript-and-typescript.md",
+   "era": "",
+   "reading_time": "about 70 minutes, plus an evening of building",
+   "reading_short": "about 70 minutes",
+   "minutes": 15,
+   "audience": "anyone who knows some Python and wants the language of every web browser, plus the typed version most teams now use",
+   "summary": [
+    "How a language written in 10 days in 1995 ended up running on billions of devices",
+    "JavaScript syntax from zero: values, types, let and const, functions and arrow functions",
+    "Objects, arrays and the big three array methods: map, filter, reduce",
+    "Closures, prototypes and classes, and how they connect",
+    "The event loop, explained with diagrams, and why JavaScript never blocks",
+    "Callbacks, promises and async/await",
+    "Modules, the DOM in the browser, and Node.js on the server (fs, http)",
+    "TypeScript: types, interfaces, generics, narrowing and tsconfig.json",
+    "Build along: a Node command-line tool and a typed TypeScript module, both with tests"
+   ],
+   "sections": 19,
+   "code_examples": 25,
+   "code_dirs": [
+    "code/languages/G03-js-ts"
+   ],
+   "has_check_yourself": true,
+   "words": 3072,
+   "prereqs": [
+    "M10",
+    "M12",
+    "M5"
+   ],
+   "section": "Language guides",
+   "timeline_years": [
+    1995,
+    2008,
+    2012
+   ],
+   "floor": "1995",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "G4",
+   "part": "G",
+   "title": "Rust from scratch",
+   "path": "languages/G04-rust-from-scratch.md",
+   "era": "",
+   "reading_time": "about 75 minutes, plus an evening of building",
+   "reading_short": "about 75 minutes",
+   "minutes": 15,
+   "audience": "anyone who has met pointers in C and wants C's speed without its memory bugs",
+   "summary": [
+    "Why a Mozilla side project became the first new language accepted into the Linux kernel",
+    "Cargo, variables, mutability and Rust's types",
+    "Ownership, borrowing and lifetimes, slowly, with memory pictures and the real compiler errors",
+    "Structs, enums and pattern matching, Option and Result, and error handling with ?",
+    "Traits and generics, collections, iterators and closures",
+    "Modules and testing with cargo test",
+    "Fearless concurrency with threads, channels, Arc and Mutex",
+    "unsafe and calling C, and where Rust is used today",
+    "Build along: a word-frequency command-line tool with unit and integration tests"
+   ],
+   "sections": 21,
+   "code_examples": 23,
+   "code_dirs": [
+    "code/languages/G04-rust"
+   ],
+   "has_check_yourself": true,
+   "words": 3264,
+   "prereqs": [
+    "M5",
+    "M6",
+    "M12"
+   ],
+   "section": "Language guides",
+   "timeline_years": [
+    2015
+   ],
+   "floor": "2015",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "G5",
+   "part": "G",
+   "title": "Go from scratch",
+   "path": "languages/G05-go-from-scratch.md",
+   "era": "",
+   "reading_time": "about 65 minutes, plus an evening of building",
+   "reading_short": "about 65 minutes",
+   "minutes": 15,
+   "audience": "anyone who wants the language behind Docker, Kubernetes and much of the cloud, and a simple way into concurrent servers",
+   "summary": [
+    "Why three famous engineers at Google designed a deliberately small language",
+    "The Go toolchain, packages and modules",
+    "Types, zero values, slices and maps (with memory pictures)",
+    "Structs, methods and interfaces that need no implements",
+    "Errors as values, and defer",
+    "Goroutines and channels, select, sync.WaitGroup, Mutex and context",
+    "Generics (added in 2022)",
+    "Building web servers with the standard library's net/http, and testing with go test",
+    "Build along: a concurrent URL-status checker and a JSON REST API, both with tests"
+   ],
+   "sections": 23,
+   "code_examples": 24,
+   "code_dirs": [
+    "code/languages/G05-go"
+   ],
+   "has_check_yourself": true,
+   "words": 3162,
+   "prereqs": [
+    "M5",
+    "M10",
+    "M12"
+   ],
+   "section": "Language guides",
+   "timeline_years": [
+    2007
+   ],
+   "floor": "2007",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T1",
+   "part": "T",
+   "title": "Web development (front end to full stack)",
+   "path": "tracks/T01-web-development.md",
+   "era": "",
+   "reading_time": "about 8 to 12 weeks at 1 to 2 hours a day to reach \"can build and deploy a full-stack app\"",
+   "reading_short": "about 8 to 12 weeks",
+   "minutes": 15,
+   "audience": "anyone who knows a little Python or HTML and wants to build real websites and web apps, from a single page to a full-stack app",
+   "summary": [
+    "A responsive portfolio page with plain HTML and CSS that looks good on a phone and a laptop",
+    "A to-do app in plain JavaScript that remembers your tasks after a refresh",
+    "A full-stack notes app: a web page that talks to your own JSON API on a Node.js server",
+    "A clear picture of where React, TypeScript and Next.js fit, so you know what to learn next",
+    "A habit of reviewing AI-generated front-end code instead of pasting it blind"
+   ],
+   "sections": 12,
+   "code_examples": 8,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 2548,
+   "prereqs": [
+    "M10",
+    "M13",
+    "M22"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    1989,
+    2005,
+    2013
+   ],
+   "floor": "1989",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T2",
+   "part": "T",
+   "title": "Backend development and APIs",
+   "path": "tracks/T02-backend-and-apis.md",
+   "era": "",
+   "reading_time": "about 8 to 10 weeks at 1 to 2 hours a day to reach \"can build, test and deploy a real API\"",
+   "reading_short": "about 8 to 10 weeks",
+   "minutes": 15,
+   "audience": "anyone who knows some Python or JavaScript and SQL and wants to build the server side of apps: APIs, databases, sign-in and tests",
+   "summary": [
+    "A REST API for notes in Python with FastAPI and SQLite, with automatic docs and a pytest test suite",
+    "The same API in Node.js with Express, so you can see what a framework does for you and what it doesn't",
+    "Sign-up, log-in and a protected route with properly salted and hashed passwords",
+    "An API that the web app in Track 1 and the phone apps in Track 3 can call",
+    "A habit of testing and security-reviewing server code, especially code an AI tool wrote"
+   ],
+   "sections": 12,
+   "code_examples": 8,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 2724,
+   "prereqs": [
+    "M10",
+    "M11",
+    "M13",
+    "M22"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    1997,
+    2004,
+    2009
+   ],
+   "floor": "1997",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T3",
+   "part": "T",
+   "title": "Mobile app development",
+   "path": "tracks/T03-mobile-apps.md",
+   "era": "",
+   "reading_time": "about 8 to 10 weeks at 1 to 2 hours a day to reach \"can build and publish a simple app\"",
+   "reading_short": "about 8 to 10 weeks",
+   "minutes": 15,
+   "audience": "anyone who has built a little web or Python code and wants to ship apps people install on Android and iPhone",
+   "summary": [
+    "A one-screen notes app in Flutter that loads data from your own API and adds new notes",
+    "The same app in React Native with Expo, so you can compare the two big cross-platform options",
+    "A reading-level understanding of native Android code in Kotlin with Jetpack Compose",
+    "A clear plan for which mobile stack to learn first, and why",
+    "The judgement to review AI-generated mobile code for the mistakes that only show up on real phones"
+   ],
+   "sections": 12,
+   "code_examples": 6,
+   "code_dirs": [],
+   "has_check_yourself": true,
+   "words": 2540,
+   "prereqs": [
+    "M9",
+    "M10",
+    "M13",
+    "T2"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    2007,
+    2008,
+    2011,
+    2014,
+    2015,
+    2017
+   ],
+   "floor": "2007",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T4",
+   "part": "T",
+   "title": "Game development",
+   "path": "tracks/T04-game-development.md",
+   "era": "",
+   "reading_time": "6 to 8 weeks for the roadmap, one weekend for the build-alongs",
+   "reading_short": "6 to 8 weeks",
+   "minutes": 10,
+   "audience": "anyone who wants to make games, or use game-dev skills (real-time loops, graphics, physics) in jobs like AR/VR and simulation",
+   "summary": [
+    "A Snake game that runs in your terminal, using only Python's standard library",
+    "A two-player Pong in pygame, with smooth movement that runs the same on fast and slow laptops",
+    "Your first Godot scene with a moving player, as the step into a real engine",
+    "A plan for a small portfolio of finished games and a list of the roles to apply for"
+   ],
+   "sections": 12,
+   "code_examples": 4,
+   "code_dirs": [
+    "code/tracks/T04-games"
+   ],
+   "has_check_yourself": true,
+   "words": 2114,
+   "prereqs": [
+    "M5",
+    "M6",
+    "M9",
+    "M22"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    1962,
+    1972,
+    1993,
+    2005,
+    2014
+   ],
+   "floor": "1962",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T5",
+   "part": "T",
+   "title": "Data analysis and business intelligence",
+   "path": "tracks/T05-data-analysis-and-bi.md",
+   "era": "",
+   "reading_time": "4 to 6 weeks at a few hours a day",
+   "reading_short": "4 to 6 weeks",
+   "minutes": 10,
+   "audience": "students aiming at data analyst, business analyst or BI roles, or anyone who wants to turn raw data into decisions",
+   "summary": [
+    "SQL queries that answer real business questions, including CTEs and window functions",
+    "A pandas script that cleans a messy export and checks itself before drawing charts",
+    "A one-page KPI summary that compares this month with last month",
+    "The same analysis as an interactive dashboard in Power BI or Looker Studio",
+    "A portfolio project you can explain line by line in an interview"
+   ],
+   "sections": 12,
+   "code_examples": 8,
+   "code_dirs": [
+    "code/tracks/T05-data"
+   ],
+   "has_check_yourself": true,
+   "words": 2385,
+   "prereqs": [
+    "M11",
+    "M12",
+    "M14"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    1979,
+    2003,
+    2008
+   ],
+   "floor": "1979",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T6",
+   "part": "T",
+   "title": "Machine learning engineering",
+   "path": "tracks/T06-machine-learning-engineering.md",
+   "era": "",
+   "reading_time": "6 to 8 weeks at a few hours a day",
+   "reading_short": "6 to 8 weeks",
+   "minutes": 10,
+   "audience": "students who can train a model in a notebook and want to ship one that other software can use; aiming at data scientist, ML engineer or MLOps roles",
+   "summary": [
+    "An end-to-end churn model with an honest train/test split and a scikit-learn pipeline",
+    "An evaluation that goes beyond accuracy: baseline, cross-validation, ROC AUC, precision and recall",
+    "A saved model file that serving code loads without retraining",
+    "A web API that returns predictions, with input validation and tests",
+    "A simple experiment log, and the path to MLflow and Docker"
+   ],
+   "sections": 11,
+   "code_examples": 9,
+   "code_dirs": [
+    "code/tracks/T06-ml"
+   ],
+   "has_check_yourself": true,
+   "words": 2198,
+   "prereqs": [
+    "M14",
+    "M15",
+    "M13",
+    "T5"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    2010,
+    2016
+   ],
+   "floor": "2010",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T7",
+   "part": "T",
+   "title": "AI engineering: building LLM apps and agents",
+   "path": "tracks/T07-ai-engineering-llm-apps-and-agents.md",
+   "era": "",
+   "reading_time": "5 to 7 weeks at a few hours a day",
+   "reading_short": "5 to 7 weeks",
+   "minutes": 15,
+   "audience": "students who want to build products on top of LLMs (chatbots over company documents, assistants, agents) and apply for AI engineer or GenAI roles",
+   "summary": [
+    "A RAG app that answers questions over a folder of markdown files, with citations",
+    "A small test set that measures whether retrieval finds the right text",
+    "A tool-calling agent loop written by hand, with a step limit and a human approval step",
+    "A minimal MCP server that plugs your tool into any MCP-capable AI app",
+    "All of it running on your own laptop with a free local model, no paid API"
+   ],
+   "sections": 12,
+   "code_examples": 10,
+   "code_dirs": [
+    "code/tracks/T07-ai"
+   ],
+   "has_check_yourself": true,
+   "words": 2534,
+   "prereqs": [
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M23",
+    "T6"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [],
+   "floor": "reference",
+   "placed_by": "reference"
+  },
+  {
+   "id": "T8",
+   "part": "T",
+   "title": "Ethical hacking and cybersecurity",
+   "path": "tracks/T08-ethical-hacking-and-cybersecurity.md",
+   "era": "",
+   "reading_time": "about 45 minutes to read, plus 3 to 4 hours for the build-alongs",
+   "reading_short": "about 45 minutes",
+   "minutes": 20,
+   "audience": "anyone who has played a CTF or a security hackathon and wants to learn the field properly, from the rules to a first job",
+   "summary": [
+    "Explain the legal and ethical rules of security testing, including India's IT Act 2000",
+    "Tell the story of the field, from phone phreaks to ransomware, cloud and AI",
+    "Name the main career paths (SOC, pentest, AppSec, cloud, GRC, DFIR) and what each needs",
+    "Set up a safe home lab with a deliberately vulnerable target",
+    "Build three small tools on your own machine: a localhost port checker, a vulnerable-then-fixed web app, and a failed-login detector",
+    "Use AI tools in security work without leaking data or trusting them blindly"
+   ],
+   "sections": 14,
+   "code_examples": 11,
+   "code_dirs": [
+    "code/tracks/T08-security"
+   ],
+   "has_check_yourself": true,
+   "words": 3505,
+   "prereqs": [
+    "M8",
+    "M10",
+    "M4"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    1970,
+    1988,
+    2001,
+    2003,
+    2013
+   ],
+   "floor": "1970",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T9",
+   "part": "T",
+   "title": "DevOps and cloud",
+   "path": "tracks/T09-devops-and-cloud.md",
+   "era": "",
+   "reading_time": "8 to 10 weeks for the roadmap, one weekend for the build-alongs",
+   "reading_short": "8 to 10 weeks",
+   "minutes": 10,
+   "audience": "anyone who wants to be the person who gets code running reliably for real users, or an ML engineer who wants to deploy their own models",
+   "summary": [
+    "A Linux health-check script using the commands every DevOps engineer types daily",
+    "A small Python web app packed into a Docker image that runs the same everywhere",
+    "A GitHub Actions pipeline that tests your code and builds the image on every push",
+    "A docker-compose setup that runs the app and a PostgreSQL database together, with data that survives restarts"
+   ],
+   "sections": 12,
+   "code_examples": 9,
+   "code_dirs": [
+    "code/tracks/T09-devops"
+   ],
+   "has_check_yourself": true,
+   "words": 2270,
+   "prereqs": [
+    "M8",
+    "M13",
+    "M22",
+    "M5"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    2006,
+    2009,
+    2013,
+    2014
+   ],
+   "floor": "2006",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T10",
+   "part": "T",
+   "title": "Embedded systems and IoT",
+   "path": "tracks/T10-embedded-and-iot.md",
+   "era": "",
+   "reading_time": "8 to 10 weeks for the roadmap, one weekend for the build-alongs (plus a few days for parts to arrive)",
+   "reading_short": "8 to 10 weeks",
+   "minutes": 10,
+   "audience": "anyone who wants their code to touch the physical world (sensors, motors, cars, appliances, wearables), or an AI/ML student curious about running models on tiny chips",
+   "summary": [
+    "An Arduino sketch that blinks an LED without freezing and reads a button properly (debounced)",
+    "An ESP32 running MicroPython that reads a temperature sensor and sends readings over Wi-Fi with MQTT, plus a laptop script that shows them live",
+    "A state machine in C for a pedestrian crossing, the pattern behind most firmware, which runs on your PC with no hardware"
+   ],
+   "sections": 12,
+   "code_examples": 5,
+   "code_dirs": [
+    "code/tracks/T10-embedded"
+   ],
+   "has_check_yourself": true,
+   "words": 1964,
+   "prereqs": [
+    "M3",
+    "M5",
+    "M6",
+    "M8"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    2005,
+    2012
+   ],
+   "floor": "2005",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T11",
+   "part": "T",
+   "title": "Operating systems and kernel engineering",
+   "path": "tracks/T11-operating-systems-and-kernel-engineering.md",
+   "era": "",
+   "reading_time": "about 60 minutes to read, 10 to 14 weeks for the roadmap",
+   "reading_short": "about 60 minutes",
+   "minutes": 20,
+   "audience": "anyone who wants to know what really happens below print(), and anyone aiming for kernel, systems, embedded Linux or performance roles",
+   "summary": [
+    "C programs that make system calls directly, start processes with fork and exec, and show virtual memory and inodes in action",
+    "A race condition you can see with your own eyes, and two correct fixes",
+    "A \"hello world\" Linux kernel module with its Makefile",
+    "A 512-byte boot sector that switches an x86 PC into 32-bit protected mode and writes straight to the screen"
+   ],
+   "sections": 22,
+   "code_examples": 8,
+   "code_dirs": [
+    "code/tracks/T11-kernel"
+   ],
+   "has_check_yourself": true,
+   "words": 3509,
+   "prereqs": [
+    "M3",
+    "M4",
+    "M5",
+    "M8"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    1969,
+    1991,
+    2022
+   ],
+   "floor": "1969",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T12",
+   "part": "T",
+   "title": "GPU programming and CUDA",
+   "path": "tracks/T12-gpu-programming-and-cuda.md",
+   "era": "",
+   "reading_time": "about 55 minutes to read, 8 to 10 weeks for the roadmap",
+   "reading_short": "about 55 minutes",
+   "minutes": 15,
+   "audience": "AI/ML students who want to know why their model trains on a GPU and how to make it faster, and anyone curious about ML performance, inference or HPC roles",
+   "summary": [
+    "A CUDA C vector add: your first kernel, launched on a million threads",
+    "A matrix multiply that uses fast shared memory in tiles, timed against a naive version",
+    "A parallel sum (reduction) and a program that overlaps copies and compute with streams",
+    "The same ideas in Python with Numba and Triton, and a correct way to time PyTorch on a GPU"
+   ],
+   "sections": 21,
+   "code_examples": 8,
+   "code_dirs": [
+    "code/tracks/T12-cuda"
+   ],
+   "has_check_yourself": true,
+   "words": 3174,
+   "prereqs": [
+    "M2",
+    "M5",
+    "M6",
+    "M15"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    1999,
+    2007,
+    2017
+   ],
+   "floor": "1999",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T13",
+   "part": "T",
+   "title": "3D graphics, animation and Blender",
+   "path": "tracks/T13-3d-graphics-animation-and-blender.md",
+   "era": "",
+   "reading_time": "about 45 minutes to read, 8 to 12 weeks for the roadmap",
+   "reading_short": "about 45 minutes",
+   "minutes": 15,
+   "audience": "anyone who wants to make 3D art, animation, VFX or game assets, or to know how triangles become pictures",
+   "summary": [
+    "The 3D maths behind every engine (vectors, 4x4 matrices, quaternions), checked in NumPy",
+    "A software rasterizer that draws a shaded cube the way a GPU does",
+    "A ray tracer that renders a sphere with a shadow to an image file",
+    "Blender Python scripts that build a scene by code, animate it, render it from the command line and export it for Godot or Unity"
+   ],
+   "sections": 24,
+   "code_examples": 10,
+   "code_dirs": [
+    "code/tracks/T13-blender"
+   ],
+   "has_check_yourself": true,
+   "words": 3278,
+   "prereqs": [
+    "M6",
+    "T4",
+    "T12"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    1963,
+    1975,
+    1992,
+    1995,
+    1998,
+    2002,
+    2025
+   ],
+   "floor": "1963",
+   "placed_by": "timeline"
+  }
+ ],
+ "start_here": [
+  "M0",
+  "M1",
+  "M2",
+  "M3",
+  "M7",
+  "M4",
+  "M5",
+  "M6",
+  "G2",
+  "M8",
+  "M9",
+  "M10",
+  "M11",
+  "M12",
+  "M13",
+  "M14",
+  "M15",
+  "M16",
+  "M17",
+  "M18",
+  "M19",
+  "M20",
+  "M21",
+  "M22",
+  "M23",
+  "M24"
+ ],
+ "routes": [
+  {
+   "name": "Data analyst",
+   "text": "M0, M1, M7, M11, M12 → G2 → T5 → C11",
+   "books": [
+    "M0",
+    "M1",
+    "M7",
+    "M11",
+    "M12",
+    "G2",
+    "T5",
+    "C11"
+   ]
+  },
+  {
+   "name": "Data scientist / ML engineer",
+   "text": "M11 to M19 → G2 → C2, C3, C11 → T5, T6",
+   "books": [
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "G2",
+    "C2",
+    "C3",
+    "C11",
+    "T5",
+    "T6"
+   ]
+  },
+  {
+   "name": "AI engineer (LLM apps and agents)",
+   "text": "M16 to M24 → T7 → T12",
+   "books": [
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "T7",
+    "T12"
+   ]
+  },
+  {
+   "name": "Backend / full stack",
+   "text": "M7 to M13 → G1, G3 → C5, C8, C9 → T1, T2, T9",
+   "books": [
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "G1",
+    "G3",
+    "C5",
+    "C8",
+    "C9",
+    "T1",
+    "T2",
+    "T9"
+   ]
+  },
+  {
+   "name": "Systems, kernel and GPU",
+   "text": "M1 to M8 → C4, C6 → G4 → T11, T12, T10",
+   "books": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "C4",
+    "C6",
+    "G4",
+    "T11",
+    "T12",
+    "T10"
+   ]
+  },
+  {
+   "name": "Security",
+   "text": "M4, M8, M10 → C5, C10 → T8",
+   "books": [
+    "M4",
+    "M8",
+    "M10",
+    "C5",
+    "C10",
+    "T8"
+   ]
+  },
+  {
+   "name": "Games and 3D",
+   "text": "M5, M6 → C11 → T4, T13",
+   "books": [
+    "M5",
+    "M6",
+    "C11",
+    "T4",
+    "T13"
+   ]
+  },
+  {
+   "name": "Placements (DSA rounds)",
+   "text": "C1, C2, C3 every day, plus one language guide",
+   "books": [
+    "C1",
+    "C2",
+    "C3"
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Activation function",
+   "definition": "the simple \"bend\" after a neuron's weighted sum, such as ReLU.",
+   "books": [
+    "M15"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Agent",
+   "definition": "an AI system that loops through thinking, using tools and checking results to finish a task.",
+   "books": [
+    "M20"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "AI winter",
+   "definition": "a period when funding and interest in AI collapsed after hype outran results.",
+   "books": [
+    "M14"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "API",
+   "definition": "a defined way for one program to ask another for data or actions.",
+   "books": [
+    "M10",
+    "M13"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Assembly language",
+   "definition": "human-readable names for a CPU's machine instructions.",
+   "books": [
+    "M3"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Attention",
+   "definition": "a way for each token to weigh how much every other token matters to it.",
+   "books": [
+    "M16"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Backpropagation",
+   "definition": "the method for working out how much each weight contributed to the error.",
+   "books": [
+    "M15"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "BERT",
+   "definition": "Google's 2018 encoder-only transformer, good at understanding text.",
+   "books": [
+    "M16"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Bit / byte",
+   "definition": "one binary digit (0 or 1); a byte is 8 bits.",
+   "books": [
+    "M1"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Chain of thought",
+   "definition": "getting a model to work through steps before giving an answer.",
+   "books": [
+    "M16",
+    "M18"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "CI/CD",
+   "definition": "automatically testing and deploying code on every change.",
+   "books": [
+    "M13"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Classification / regression / clustering",
+   "definition": "predicting a category / a number / finding groups.",
+   "books": [
+    "M14"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "CNN",
+   "definition": "convolutional neural network, built for images.",
+   "books": [
+    "M15"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Compiler / interpreter",
+   "definition": "turns source code into machine code ahead of time / runs it line by line.",
+   "books": [
+    "M7"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Container (Docker)",
+   "definition": "a package holding an app and everything it needs to run anywhere.",
+   "books": [
+    "M13"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Context window",
+   "definition": "how many tokens a model can look at in one go.",
+   "books": [
+    "M17"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "CPU / GPU",
+   "definition": "general-purpose processor / processor that does many simple maths operations at once.",
+   "books": [
+    "M2",
+    "M15"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "CUDA",
+   "definition": "NVIDIA's platform for running general maths on GPUs.",
+   "books": [
+    "M15"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Deep learning",
+   "definition": "machine learning with many-layered neural networks.",
+   "books": [
+    "M15"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Diffusion model",
+   "definition": "generates images by learning to remove noise step by step.",
+   "books": [
+    "M21"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "DPO",
+   "definition": "a simpler alternative to RLHF that learns directly from preferred vs rejected answers.",
+   "books": [
+    "M18"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Embedding",
+   "definition": "a list of numbers that captures meaning, so similar things sit close together.",
+   "books": [
+    "M15",
+    "M19"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Fine-tuning",
+   "definition": "further training a pretrained model on a smaller, task-specific dataset.",
+   "books": [
+    "M16",
+    "M18"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Foundation model",
+   "definition": "a large pretrained model that many tasks are built on.",
+   "books": [
+    "M16"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Function calling / tool use",
+   "definition": "a model asking your code to run a function and give it the result.",
+   "books": [
+    "M20"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "GPT",
+   "definition": "\"generative pre-trained transformer\"; decoder-only models that predict the next token.",
+   "books": [
+    "M16",
+    "M17"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Gradient descent",
+   "definition": "repeatedly nudging weights in the direction that reduces the error.",
+   "books": [
+    "M15"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Hallucination",
+   "definition": "a model stating something false with confidence.",
+   "books": [
+    "M17",
+    "M24"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Inference",
+   "definition": "running a trained model to get answers, as opposed to training it.",
+   "books": [
+    "M17",
+    "M23"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Kubernetes",
+   "definition": "software that runs and manages many containers across many machines.",
+   "books": [
+    "M13"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "LLM",
+   "definition": "large language model; a big transformer trained to predict text.",
+   "books": [
+    "M17"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "LoRA",
+   "definition": "fine-tuning by training small add-on matrices instead of all the weights.",
+   "books": [
+    "M18"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Loss",
+   "definition": "a number measuring how wrong a model's prediction was.",
+   "books": [
+    "M14",
+    "M15"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "LSTM",
+   "definition": "a recurrent network with gates that help it remember over longer sequences.",
+   "books": [
+    "M15"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Machine code",
+   "definition": "the binary instructions a CPU actually runs.",
+   "books": [
+    "M3"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "MCP (Model Context Protocol)",
+   "definition": "an open standard for connecting AI models to tools and data.",
+   "books": [
+    "M20"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Microservices / monolith",
+   "definition": "an app split into many small services / built as one unit.",
+   "books": [
+    "M13"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Mixture of experts (MoE)",
+   "definition": "a model where only some of its parts run for each token, saving compute.",
+   "books": [
+    "M23"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Multimodal",
+   "definition": "handling more than one kind of input or output, such as text, images and audio.",
+   "books": [
+    "M21"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Neural network / neuron",
+   "definition": "layers of weighted sums and activations that learn from data.",
+   "books": [
+    "M15"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Next-token prediction",
+   "definition": "the single training task behind every GPT-style model.",
+   "books": [
+    "M17"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "OOP",
+   "definition": "object-oriented programming; organising code into objects with data and behaviour.",
+   "books": [
+    "M9"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Open weights / open source",
+   "definition": "a model whose weights you can download / one whose code, weights and licence meet an open-source definition.",
+   "books": [
+    "M23"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Operating system",
+   "definition": "the software that manages hardware and runs programs for you.",
+   "books": [
+    "M8"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Overfitting",
+   "definition": "a model memorising its training data and doing badly on new data.",
+   "books": [
+    "M14"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Parameter",
+   "definition": "one learned number (weight or bias) inside a model.",
+   "books": [
+    "M15",
+    "M17"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Pretraining",
+   "definition": "the first, expensive training phase on a huge amount of unlabelled data.",
+   "books": [
+    "M16",
+    "M17"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Prompt / system prompt",
+   "definition": "the text you give a model / the standing instructions set before the conversation.",
+   "books": [
+    "M18"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Prompt injection",
+   "definition": "hidden instructions in content a model reads, trying to hijack it.",
+   "books": [
+    "M20",
+    "M24"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Quantization",
+   "definition": "storing model weights with fewer bits so it runs on smaller hardware.",
+   "books": [
+    "M23"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "RAG",
+   "definition": "retrieval-augmented generation; finding relevant documents and giving them to the model.",
+   "books": [
+    "M19"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Reasoning model",
+   "definition": "a model trained to think through a problem before answering.",
+   "books": [
+    "M18"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Reinforcement learning",
+   "definition": "learning by trying actions and getting rewards.",
+   "books": [
+    "M14",
+    "M18"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "RLHF",
+   "definition": "reinforcement learning from human feedback; tuning a model on what people prefer.",
+   "books": [
+    "M18"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "RNN",
+   "definition": "recurrent neural network; reads a sequence one step at a time.",
+   "books": [
+    "M15"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Scaling laws",
+   "definition": "the finding that loss falls predictably with more parameters, data and compute.",
+   "books": [
+    "M16",
+    "M17"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Self-attention",
+   "definition": "attention where a sequence looks at itself.",
+   "books": [
+    "M16"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "SQL",
+   "definition": "the standard language for asking questions of relational databases.",
+   "books": [
+    "M11"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Stack",
+   "definition": "the set of technologies an app is built with.",
+   "books": [
+    "M12",
+    "M13"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Temperature",
+   "definition": "a setting that makes a model's word choices more predictable (low) or more varied (high).",
+   "books": [
+    "M17"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Token / tokenizer",
+   "definition": "a chunk of text (often part of a word) / the tool that splits text into tokens.",
+   "books": [
+    "M1",
+    "M17"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Transformer",
+   "definition": "the 2017 architecture built from attention, behind almost all modern AI.",
+   "books": [
+    "M16"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Transistor",
+   "definition": "a tiny electronic switch; billions of them make up a chip.",
+   "books": [
+    "M2"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Vector database",
+   "definition": "a database that finds items by closeness of their embeddings.",
+   "books": [
+    "M11",
+    "M19"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Vibe coding",
+   "definition": "building software by describing what you want to an AI and steering the result.",
+   "books": [
+    "M22"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "ViT",
+   "definition": "vision transformer; treats image patches like words.",
+   "books": [
+    "M16",
+    "M21"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "word2vec",
+   "definition": "a 2013 method that learned word embeddings from text.",
+   "books": [
+    "M15",
+    "M19"
+   ],
+   "group": "S to Z"
+  }
+ ],
+ "docs": [
+  {
+   "path": "README.md",
+   "title": "Welcome and table of contents"
+  },
+  {
+   "path": "timeline.md",
+   "title": "The whole story on one page"
+  },
+  {
+   "path": "glossary.md",
+   "title": "Plain-English definitions"
+  },
+  {
+   "path": "TOPICS.md",
+   "title": "Books still to be written"
+  },
+  {
+   "path": "CHANGELOG.md",
+   "title": "What was added, by date"
+  },
+  {
+   "path": "updates/README.md",
+   "title": "About the daily notes"
+  }
+ ],
+ "updates": [],
+ "code_readmes": [
+  "code/00-setup/README.md",
+  "code/04-assembly/README.md",
+  "code/05-c/README.md",
+  "code/06-cpp/README.md",
+  "code/cs-core/C01-math/README.md",
+  "code/cs-core/C02-ds/README.md",
+  "code/cs-core/C03-algo/README.md",
+  "code/cs-core/C04-arch/README.md",
+  "code/cs-core/C05-networks/README.md",
+  "code/cs-core/C06-compilers/README.md",
+  "code/cs-core/C07-theory/README.md",
+  "code/cs-core/C08-db-internals/README.md",
+  "code/cs-core/C09-distributed/README.md",
+  "code/cs-core/C10-crypto/README.md",
+  "code/cs-core/C11-ml-math/README.md",
+  "code/languages/G01-java/README.md",
+  "code/languages/G02-python/README.md",
+  "code/languages/G02-python/logscope/README.md",
+  "code/languages/G03-js-ts/README.md",
+  "code/languages/G04-rust/README.md",
+  "code/languages/G05-go/README.md",
+  "code/tracks/T01-web/README.md",
+  "code/tracks/T02-backend/README.md",
+  "code/tracks/T03-mobile/README.md",
+  "code/tracks/T04-games/README.md",
+  "code/tracks/T05-data/README.md",
+  "code/tracks/T06-ml/README.md",
+  "code/tracks/T07-ai/README.md",
+  "code/tracks/T08-security/README.md",
+  "code/tracks/T09-devops/README.md",
+  "code/tracks/T10-embedded/README.md",
+  "code/tracks/T11-kernel/README.md",
+  "code/tracks/T12-cuda/README.md",
+  "code/tracks/T13-blender/README.md"
+ ],
+ "stats": {
+  "floors": 92,
+  "landings": 26,
+  "events": 75,
+  "books": 54,
+  "books_by_part": {
+   "M": 25,
+   "C": 11,
+   "G": 5,
+   "T": 13
+  },
+  "books_placed_by_era": 0,
+  "books_in_reference_wing": 3,
+  "glossary_terms": 67
+ },
+ "warnings": []
+}

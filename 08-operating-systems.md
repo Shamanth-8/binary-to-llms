@@ -1,4 +1,4 @@
-# Lesson 8: Operating systems, the manager in the middle
+# Lesson M8: Operating systems, the manager in the middle
 
 **Era:** 1960s to 2000s · **Time to read:** about 20 minutes
 

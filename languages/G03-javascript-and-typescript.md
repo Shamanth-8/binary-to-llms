@@ -1,4 +1,4 @@
-# Language 3: JavaScript and TypeScript
+# Guide G3: JavaScript and TypeScript
 
 **For:** anyone who knows some Python and wants the language of every web browser, plus the typed version most teams now use · **Before this:** [Lesson 10: The internet and the web](../10-the-internet-and-the-web.md), [Lesson 12: Choosing a language](../12-choosing-a-language.md), and [Lesson 5: C from scratch](../05-c-from-scratch.md) for what "compiled" and "memory" mean · **Time to read:** about 70 minutes, plus an evening of building
 
@@ -480,7 +480,7 @@ Remember that types are erased: TypeScript checks your code, not your data. Data
 
 ## Build along
 
-All code is in [`code/languages/L03-js-ts/`](../code/languages/L03-js-ts/). Its README lists every file, how to run it and what was tested. Work through `01_basics.js` to `07_http_server.js` in order, then open `08_dom/index.html` in a browser.
+All code is in [`code/languages/G03-js-ts/`](../code/languages/G03-js-ts/). Its README lists every file, how to run it and what was tested. Work through `01_basics.js` to `07_http_server.js` in order, then open `08_dom/index.html` in a browser.
 
 **Project 1: `cli/textstats.js`, a command-line tool.** It counts lines, words and characters like Unix `wc`, and shows the most common words with a bar chart. It reads a file or standard input, takes `--top N`, `--skip-common` and `--json`, and exits with code 2 on bad options. The logic lives in `textstats-lib.js` so it can be tested without running the CLI.
 
@@ -543,6 +543,6 @@ The test file imports `node:test`, which needs type information, normally from `
 - *Programming TypeScript* by Boris Cherny: types, generics and the type system's theory, aimed at engineers building large codebases.
 - "JavaScript: The First 20 Years" by Allen Wirfs-Brock and Brendan Eich (HOPL IV, 2020): the detailed history of the language written by two people who shaped it.
 
-**Next:** [Language 4: Rust from scratch](L04-rust-from-scratch.md)
+**Next:** [Guide G4: Rust from scratch](G04-rust-from-scratch.md)
 
 **Back to:** [README](../README.md)

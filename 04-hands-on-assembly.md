@@ -1,4 +1,4 @@
-# Lesson 4: Hands-on assembly: your first x86-64 programs
+# Lesson M4: Hands-on assembly: your first x86-64 programs
 
 **Era:** x86 since 1978, x86-64 since 2003, still running your laptop today · **Time to read:** about 45 minutes, plus an hour of building
 

@@ -1,4 +1,4 @@
-# Lesson 3: Talking to the machine (machine code and assembly)
+# Lesson M3: Talking to the machine (machine code and assembly)
 
 **Era:** late 1940s to 1950s · **Time to read:** about 20 minutes
 
@@ -81,7 +81,7 @@ Even if you never write it, assembly explains things you'll meet in every langua
 - **Registers and memory addresses.** Variables are really just named places in memory.
 - **Jumps.** `if`, `for` and `while` in every language become compare-and-jump instructions underneath.
 - **The stack.** When one function calls another, the CPU saves where to come back to on a region of memory called the **stack**. A "stack overflow" error means a program called functions so deeply (often by endless recursion) that this region ran out.
-- **Pointers.** A value can be the *address* of other data. C (Lesson 7) exposes this directly; Python and Java hide it.
+- **Pointers.** A value can be the *address* of other data. C (Lesson 5) exposes this directly; Python and Java hide it.
 
 ## 5. Where assembly is still used
 

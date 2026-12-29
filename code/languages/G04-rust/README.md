@@ -1,4 +1,4 @@
-# Code for Language 4: Rust from scratch
+# Code for Guide G4: Rust from scratch
 
 Needs Rust 1.70 or newer from rustup (tested with rustc 1.100.1). Standard library only, no crates are downloaded.
 

@@ -1,4 +1,4 @@
-# Language 2: Python in depth
+# Guide G2: Python in depth
 
 **For:** anyone who already writes everyday Python (loops, functions, lists, dicts) and wants to understand how it really works and write it like a professional · **Before this:** [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 7: High-level languages, compilers and interpreters](../07-high-level-languages-compilers-interpreters.md), [Lesson 9: Personal computers and OOP](../09-personal-computers-and-oop.md), [Lesson 12: Choosing a language](../12-choosing-a-language.md) · **Time to read:** about 70 minutes, plus an evening of building
 
@@ -13,7 +13,7 @@
 - Profiling, NumPy vectorisation and dropping to C; testing with pytest; packaging with `pyproject.toml`
 - Build along: `logscope`, a typed, tested, installable log analyser with an asyncio part
 
-All code is in [code/languages/L02-python/](../code/languages/L02-python/README.md).
+All code is in [code/languages/G02-python/](../code/languages/G02-python/README.md).
 
 ---
 
@@ -77,7 +77,7 @@ Real output on Python 3.13:
               RETURN_VALUE
 ```
 
-Like Java's bytecode (Language 1), this is a **stack machine**: push `price`, push `1`, push `rate`, add the top two, multiply, store. The big difference from Java is that CPython has traditionally **interpreted** this forever instead of JIT-compiling it, and it must check types at run time on every `BINARY_OP` because `+` could mean adding ints, joining strings or calling your own `__add__`. That is why a pure Python loop is roughly 10 to 100 times slower than the same loop in C. Since 3.11, CPython **specialises** instructions it has seen with the same types many times (an add that always gets two ints gets a faster int-only version), which is a big part of the 3.11 speed-up. Exact instruction names change between versions, so your output may differ a little.
+Like Java's bytecode (Guide G1), this is a **stack machine**: push `price`, push `1`, push `rate`, add the top two, multiply, store. The big difference from Java is that CPython has traditionally **interpreted** this forever instead of JIT-compiling it, and it must check types at run time on every `BINARY_OP` because `+` could mean adding ints, joining strings or calling your own `__add__`. That is why a pure Python loop is roughly 10 to 100 times slower than the same loop in C. Since 3.11, CPython **specialises** instructions it has seen with the same types many times (an add that always gets two ints gets a faster int-only version), which is a big part of the 3.11 speed-up. Exact instruction names change between versions, so your output may differ a little.
 
 ## 3. The data model: everything is an object
 
@@ -117,7 +117,7 @@ def add_item_good(item, basket=None):
 
 `add_item_bad("apple")` then `add_item_bad("mango")` gives `['apple', 'mango']` the second time. Functions receive references, so a function can **mutate** an object you pass in, but **rebinding** the parameter (`lst = [...]`) only moves its local label.
 
-CPython frees memory mainly by **reference counting**: each object counts how many labels point to it and is freed the moment that count hits zero. A separate **cycle collector** finds groups of objects that only point at each other. Compare Java's tracing GC (Language 1) and C's manual `free` (Lesson 5).
+CPython frees memory mainly by **reference counting**: each object counts how many labels point to it and is freed the moment that count hits zero. A separate **cycle collector** finds groups of objects that only point at each other. Compare Java's tracing GC (Guide G1) and C's manual `free` (Lesson 5).
 
 ## 4. Functions, closures and decorators
 
@@ -247,7 +247,7 @@ def summarize(records: Iterable[LogRecord]) -> Summary: ...
 def parse_line(line: str) -> LogRecord | None: ...
 ```
 
-Python itself **ignores** hints at run time. Separate tools read them: **mypy** (the first big one, started by Jukka Lehtosalo), Pyright (which powers VS Code's Pylance) and others check your whole program before it runs, catching mistakes like passing a `str` where an `int` is expected or forgetting that a function can return `None`. It is static typing (Language 1) that you add gradually. A **Protocol** describes "anything with an `area()` method" so duck typing stays checkable. In strict mode, mypy requires hints everywhere; our build-along passes `mypy --strict`. Libraries such as Pydantic and FastAPI also read hints at run time to validate data.
+Python itself **ignores** hints at run time. Separate tools read them: **mypy** (the first big one, started by Jukka Lehtosalo), Pyright (which powers VS Code's Pylance) and others check your whole program before it runs, catching mistakes like passing a `str` where an `int` is expected or forgetting that a function can return `None`. It is static typing (Guide G1) that you add gradually. A **Protocol** describes "anything with an `area()` method" so duck typing stays checkable. In strict mode, mypy requires hints everywhere; our build-along passes `mypy --strict`. Libraries such as Pydantic and FastAPI also read hints at run time to validate data.
 
 ## 9. Modules, packages and environments
 
@@ -286,7 +286,7 @@ class InsufficientFunds(Exception):  # your own exception type
 raise RuntimeError("upload failed") from err    # chain: keeps the original cause
 ```
 
-Rules of thumb: catch the narrowest exception you can; never write a bare `except:` that hides every bug; and prefer **"easier to ask forgiveness than permission"** (try it and catch the error) over checking everything first, which is the usual Python style. Unlike Java (Language 1), Python has no checked exceptions.
+Rules of thumb: catch the narrowest exception you can; never write a bare `except:` that hides every bug; and prefer **"easier to ask forgiveness than permission"** (try it and catch the error) over checking everything first, which is the usual Python style. Unlike Java (Guide G1), Python has no checked exceptions.
 
 ## 11. The GIL and concurrency
 
@@ -413,7 +413,7 @@ What still needs you: knowing why a data pipeline is slow (section 12), choosing
 
 ## Build along
 
-All code is in [code/languages/L02-python/](../code/languages/L02-python/README.md). Run `01_bytecode.py` to `09_call_c.py` in order; each matches a section above.
+All code is in [code/languages/G02-python/](../code/languages/G02-python/README.md). Run `01_bytecode.py` to `09_call_c.py` in order; each matches a section above.
 
 Then build `logscope/`, a log analyser that pulls the whole lesson together:
 
@@ -424,7 +424,7 @@ Then build `logscope/`, a log analyser that pulls the whole lesson together:
 - Full **type hints** (passes `mypy --strict`) and **16 pytest tests** using fixtures, `parametrize`, `capsys` and `tmp_path`
 
 ```bash
-cd code/languages/L02-python/logscope
+cd code/languages/G02-python/logscope
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest

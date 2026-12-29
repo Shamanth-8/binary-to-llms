@@ -1,4 +1,4 @@
-# CS Core 6: How compilers and interpreters work
+# CS Core C6: How compilers and interpreters work
 
 **For:** anyone who has used Python, C and maybe a bit of JavaScript and now wants to know what happens between typing code and the computer running it · **Before this:** [Lesson 7](../07-high-level-languages-compilers-interpreters.md) · **Time to read:** about 70 minutes, plus two hours to build your own language
 

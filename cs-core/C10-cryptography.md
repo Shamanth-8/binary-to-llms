@@ -1,4 +1,4 @@
-# CS Core 10: Cryptography for engineers
+# CS Core C10: Cryptography for engineers
 
 **For:** anyone who stores passwords, calls an HTTPS API or signs a release, and wants to know what is really protecting them · **Before this:** [Lesson 10](../10-the-internet-and-the-web.md), [CS Core 1](C01-discrete-math-and-logic.md) · **Time to read:** about 50 minutes, plus 2 hours of building
 

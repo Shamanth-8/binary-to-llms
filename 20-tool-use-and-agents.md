@@ -1,4 +1,4 @@
-# Lesson 20: From chatbots to agents: tool use and AI agents
+# Lesson M20: From chatbots to agents: tool use and AI agents
 
 **Era:** 2022 to today · **Time to read:** about 35 minutes
 
@@ -99,7 +99,7 @@ if __name__ == "__main__":
     mcp.run()
 ```
 
-MCP spread fast. OpenAI, Google and Microsoft added support during 2025, and in **December 2025** MCP was donated to the **Agentic AI Foundation** under the Linux Foundation, so no single company controls it. By November 2026 the official MCP SDKs were reported at about **722 million downloads per month**, and Anthropic reports **10,000+ MCP connectors** (company-reported figures, cited in amplifying.ai's "Coding Agents in 2026" report).
+MCP spread fast. OpenAI, Google and Microsoft added support during 2025, and in **December 2025** MCP was donated to the **Agentic AI Foundation** under the Linux Foundation, so no single company controls it. In November 2026 Anthropic reported that the official MCP SDKs were downloaded **more than 700 million times a month** (a company-reported count of package downloads, not of separate developers).
 
 ## 6. Other building blocks
 

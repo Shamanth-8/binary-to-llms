@@ -1,4 +1,4 @@
-# Lesson 24: Where things stand now
+# Lesson M24: Where things stand now
 
 **Era:** late 2026 · **Time to read:** about 25 minutes
 
@@ -19,7 +19,7 @@
 
 At the very top, three companies keep leapfrogging each other: **OpenAI**, **Anthropic** and **Google** (Google DeepMind). A new release from one often takes first place on benchmarks, and another takes it back weeks or even days later.
 
-One example: a December 2026 ranking based on **Epoch AI's Capabilities Index** (as summarised in Qualiteg's 21 December edition) had **all of the top ten models from these three companies**, with the lead changing hands within days.
+One example: on **Epoch AI's Capabilities Index**, a score that combines many benchmarks, the top ten places in late December 2026 all belonged to these three companies, and first place changed hands within days (this ranking comes from Qualiteg's 21 December summary of the index; the live index changes often).
 
 What this means in practice:
 
@@ -28,7 +28,7 @@ What this means in practice:
 
 ## 2. Open-weight models: close behind
 
-Open-weight models (Lesson 23) trail the frontier, but not by much. In that same December ranking, the **best open model came in at about 21st**. Recent open releases have come from **Moonshot AI**, **Mistral** (working with **NVIDIA**), **Tencent**, **Alibaba's Qwen** team, and **Amazon**, alongside other labs such as DeepSeek and Meta.
+Open-weight models (Lesson 23) trail the frontier, but not by much. Epoch AI's own analysis (May 2026) found that the best open-weight models have trailed the best closed models by **about four months** on average during 2026. Recent open releases have come from **Moonshot AI**, **Mistral** (working with **NVIDIA**), **Tencent**, **Alibaba's Qwen** team, and **Amazon**, alongside other labs such as DeepSeek and Meta.
 
 For many everyday tasks (summaries, extraction, classification, RAG over your documents), a good open model is now more than enough, and it can run on your own hardware.
 
@@ -36,12 +36,12 @@ For many everyday tasks (summaries, extraction, classification, RAG over your do
 
 | Trend | Where it stands | Lesson |
 |---|---|---|
-| **Reasoning models** | Models that "think" step by step before answering are now standard across the leading labs, usually with a setting for how long to think | [15](18-prompting-fine-tuning-and-rlhf.md) |
-| **Agents** | Models that use tools, browse, and carry out multi-step tasks are the main growth area | [17](20-tool-use-and-agents.md) |
-| **Coding agents** | The fastest-moving agent category; agents now write and open a large share of code changes | [19](22-coding-agents-and-vibe-coding.md) |
-| **Multimodal** | Reading images and documents, voice conversation, and image and video generation are normal features | [18](21-multimodal-models.md) |
-| **Long context and RAG** | Models can read very long inputs, but retrieval (RAG) is still used to ground answers in your own data | [16](19-rag-embeddings-and-vector-databases.md) |
-| **Small and local models** | Capable models run on laptops and phones | [20](23-open-vs-closed-models-and-running-locally.md) |
+| **Reasoning models** | Models that "think" step by step before answering are now standard across the leading labs, usually with a setting for how long to think | [18](18-prompting-fine-tuning-and-rlhf.md) |
+| **Agents** | Models that use tools, browse, and carry out multi-step tasks are the main growth area | [20](20-tool-use-and-agents.md) |
+| **Coding agents** | The fastest-moving agent category; agents now write and open a large share of code changes | [22](22-coding-agents-and-vibe-coding.md) |
+| **Multimodal** | Reading images and documents, voice conversation, and image and video generation are normal features | [21](21-multimodal-models.md) |
+| **Long context and RAG** | Models can read very long inputs, but retrieval (RAG) is still used to ground answers in your own data | [19](19-rag-embeddings-and-vector-databases.md) |
+| **Small and local models** | Capable models run on laptops and phones | [23](23-open-vs-closed-models-and-running-locally.md) |
 
 ## 4. India's sovereign AI push
 
@@ -78,7 +78,7 @@ If you build ML systems that affect people (credit, hiring, health), expect ques
 
 A short, practical list, in roughly this order:
 
-1. **Solid Python and SQL.** Still the base of almost every data and AI job (Lessons 11 and 12).
+1. **Solid Python and SQL.** Still the base of almost every data and AI job (Guide G2 and Lesson M11).
 2. **Classic ML done properly.** Train/test splits, metrics, feature engineering, gradient boosting on tabular data (Lesson 14). Many company problems are still tables, not chatbots.
 3. **Build with LLM APIs.** Prompting, structured output (JSON), tool calls, and handling errors and costs.
 4. **RAG end to end.** Chunking, embeddings, a vector store, and measuring answer quality (Lesson 19).
@@ -116,8 +116,8 @@ A useful habit: for any big claim, ask "who measured this, and could they be bia
 ## Check yourself
 
 1. Why is "which model is best?" a question with a short shelf life?
-2. Roughly how far behind the frontier were the best open-weight models in December 2026?
+2. Roughly how far behind the frontier were the best open-weight models during 2026?
 3. Name two Indian organisations that showed AI models at the February 2026 summit.
 4. Pick three items from the "learn next" list and say why each matters for a data science job.
 
-**Previous:** [Lesson 23](23-open-vs-closed-models-and-running-locally.md) · **Next:** [Lesson 25: Where coding is heading](25-where-coding-is-heading.md)
+**Previous:** [Lesson 23](23-open-vs-closed-models-and-running-locally.md) · **Next:** [Back to the start: README](README.md)

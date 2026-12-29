@@ -1,4 +1,4 @@
-# CS Core 8: How databases work inside
+# CS Core C8: How databases work inside
 
 **For:** anyone who can write SQL and now wants to know what the database does with it, so queries stop being magic and slow queries stop being a mystery · **Before this:** [Lesson 11](../11-data-databases-and-sql.md) · **Time to read:** about 45 minutes, plus 2 to 3 hours for the build-alongs
 

@@ -1,4 +1,4 @@
-# CS Core 11: Mathematics for machine learning
+# CS Core C11: Mathematics for machine learning
 
 **For:** anyone who can call `model.fit()` and wants to know what is happening inside, well enough to debug it and read papers · **Before this:** [Lesson 14](../14-classic-ai-and-machine-learning.md), [Lesson 15](../15-deep-learning.md) · **Time to read:** about 60 minutes, plus 2 hours of building
 

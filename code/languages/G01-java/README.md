@@ -1,4 +1,4 @@
-# Code for Language 1: Java from scratch
+# Code for Guide G1: Java from scratch
 
 You need a JDK, version 21 or newer (on Ubuntu: `sudo apt install openjdk-21-jdk`; on Windows or macOS, any OpenJDK build such as Eclipse Temurin). Check with `java -version` and `javac -version`. Everything here builds with plain `javac` and `java`: no Maven, Gradle or internet needed.
 
