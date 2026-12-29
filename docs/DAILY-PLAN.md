@@ -1,7 +1,9 @@
 # The daily plan: from short summaries to full content
 
 Sham's request (29 December 2026): every concept, language, topic and field in the library grows, day by day, from a short
-summary into full content at four levels, with more theory, more and better examples, and code, all on the website. This page
+summary into full content at four levels, with more theory, more and better examples, and code, all on the website. He added:
+any concept or topic the library is missing gets added; the year-by-year history tower keeps growing day by day until every
+floor is complete; and concepts that need a picture get diagrams and flowcharts. This page
 is the plan the 8:59 AM daily update follows. The queue and progress live in
 [upgrade-progress.md](../content/reference/upgrade-progress.md).
 
@@ -12,8 +14,9 @@ is the plan the 8:59 AM daily update follows. The queue and progress live in
 | Software fields | 77 | `content/fields/*.md` |
 | Programming languages | 73 | `content/languages/*.md` |
 | Full books (M, C, G, T) | 56 | `content/books/*/*.md` |
+| History floors (basement, 1936 to today) | 92 | `content/floors/*.md` |
 
-That is 206 pages. Guides, topic floors and the history tower keep growing through the daily floor and timeline work.
+That is 298 pages, plus any new concept pages the runs add along the way.
 
 ## How much each run does
 
@@ -22,10 +25,12 @@ Every morning, in this order:
 1. **2 field pages** from the queue, made **deep** (definition below).
 2. **2 language pages** from the queue, made **deep**.
 3. **1 full book** from the queue, **deepened** (definition below).
-4. The usual small jobs: one history floor enriched, timeline and glossary, the daily news note, the changelog.
+4. **2 history floors** from the queue, made **complete** (definition below).
+5. **At most 1 missing concept** added as a new page (definition below), if the run found one.
+6. The usual small jobs: timeline and glossary, the daily news note, the changelog.
 
-At this pace the fields and languages finish in about 38 days and the full books in about 56, so by late February 2027 every
-page is deep. Quality beats speed: if a run cannot finish a page properly, it finishes fewer pages and leaves the rest for the
+At this pace the fields and languages finish in about 38 days, the history floors in about 46 and the full books in about 56,
+so by late February 2027 every existing page is deep. New concept pages join the queues and are made deep after that. Quality beats speed: if a run cannot finish a page properly, it finishes fewer pages and leaves the rest for the
 next morning. Nothing is ticked until it meets the definition.
 
 ## The queue order
@@ -37,6 +42,7 @@ Most useful first: the pages a beginner and a working student reach for most, th
 - **Languages:** Python, SQL, JavaScript, Java, C, C++, TypeScript, Go, Rust, Bash, R, Kotlin, Swift, C#, then the rest by how
   widely they are used today.
 - **Full books:** the main path M0 to M24 first (it is the spine), then CS core C1 to C11, then the language guides, then the tracks.
+- **History floors:** floors with an empty shelf first, in year order, then all the others in year order.
 
 ## What a deep field or language page contains
 
@@ -57,6 +63,10 @@ Under each level, after its existing checklist, add these parts as `####` headin
 4. **Try it yourself.** One or two exercises, with the answer folded in `*(Answer: ...)*`.
 5. **Common mistakes.** Two or three bullets: what beginners at this level get wrong, and how to spot it.
 
+6. **Diagram** (where the idea is a process, a structure, a flow of data or a set of states). A `mermaid` code block: a
+   flowchart, sequence diagram, state diagram, class diagram or timeline. Put one plain sentence before it that says what it
+   shows, so the page still makes sense without the picture. Every deep page has at least one diagram somewhere.
+
 **Level 4** (Master's and PhD level) also gets **Research questions**: two or three open problems or active research
 directions in plain words, each tied to an item in the Go deeper list. Every paper's title, authors and year must be checked
 at its source before it is added.
@@ -76,14 +86,60 @@ Full books are already long tutorials. A deepened book:
 - has a `> **Real-life example:**` callout in every major section;
 - has at least one more worked example and one more exercise with a folded answer in each part that had none;
 - has every code block run, with its output checked;
+- has a diagram (Mermaid) for each process, architecture or flow that the text describes, with a sentence before it;
 - ends with Key terms, Check yourself, Try this next and Go deeper.
+
+## Diagrams and flowcharts
+
+Diagrams are written as Mermaid code blocks, which GitHub draws and the website draws in the browser:
+
+````markdown
+```mermaid
+flowchart TD
+    A[Data arrives] --> B{Clean?}
+    B -- yes --> C[Load into the warehouse]
+    B -- no --> D[Fix or drop the row] --> B
+```
+````
+
+Use them for flows, pipelines, protocols (sequence diagrams), state machines, class and data models, and timelines. Keep each
+to about 12 boxes; split bigger ideas into two diagrams. Labels are short plain words. Before pushing, check that every new
+diagram parses: in `/tmp`, `npm i mermaid@11 jsdom` and call `mermaid.parse()` on each block (T14 and T15 show working
+examples). A diagram that does not parse is fixed or removed, never pushed broken.
+
+## A complete history floor
+
+Each floor in `content/floors/` is complete when it has:
+
+- a story of five to eight short paragraphs: the machines, the software, the people, what changed for ordinary people, and,
+  where there is something true to say, what was happening in India that year;
+- every key event of that year in [timeline.md](../content/reference/timeline.md), with links to the books and fields that explain it;
+- a shelf: at least one book label in `books:`, and "On this floor" lines that also link the field and language pages that
+  started or changed that year (for example `[Python](../languages/python.md)` on 1991);
+- a diagram where it helps (a timeline of the year, or how that year's key machine or idea worked);
+- a "Try this" with a small program that runs, and its output.
+
+Facts are checked at a reputable source before they are written; a floor stays honest about years where little happened.
+
+## Missing concepts
+
+While working, a run notes any concept, topic or language that readers would expect and the library lacks (for example,
+something named in a page, the glossary, the topic list or today's news that has no page of its own). It adds **at most one
+a day**:
+
+- a **field** or **language** page, copied from a neighbour, with the full ladder, a real-life example and a first tested
+  example, so the build accepts it; or
+- for a big subject, an unticked line in [topics.md](../content/reference/topics.md) for a future full book.
+
+The new page is listed under "New concepts found and added" in the queue, put at the bottom of its list there, and becomes deep in
+a later run. It is shelved on the right topic floor and the history floor of the year it began.
 
 ## Every run, before it pushes
 
 - `python3 scripts/build_library.py`, `npm run build` and `npm run check` must pass.
 - Tick the finished items in [upgrade-progress.md](../content/reference/upgrade-progress.md) and add the date.
 - One commit with content, code, `scripts/library.json` and `site/`, pushed to `main`. Vercel publishes it within a minute.
-- Post one line in the main chat: which pages became deep, and how many are left.
+- Post one line in the main chat: which pages became deep, which floors are complete, any new concept added, and how many are left.
 
 ## Rules that never change
 

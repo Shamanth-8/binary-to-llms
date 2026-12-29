@@ -1,6 +1,6 @@
 # Daily deep-content queue
 
-Sham asked on 29 December 2026 for every concept, language, topic and field to grow into full content at four levels (beginner, confident, advanced, master's and PhD), with more theory, more examples and code. [DAILY-PLAN.md](../../docs/DAILY-PLAN.md) says what "deep" means and how much each run does: 2 fields, 2 languages and 1 full book every morning, taken from the top of each list.
+Sham asked on 29 December 2026 for every concept, language, topic and field to grow into full content at four levels (beginner, confident, advanced, master's and PhD), with more theory, more examples and code. [DAILY-PLAN.md](../../docs/DAILY-PLAN.md) says what "deep" means and how much each run does: 2 fields, 2 languages, 1 full book and 2 history floors every morning, taken from the top of each list, plus at most one missing concept added as a new page.
 
 Tick an item only when it meets the definition, and add the date, like `- [x] python (2027-01-02)`.
 
@@ -224,3 +224,106 @@ T14 and T15 were written to the new standard on 29 December 2026; check them las
 - [ ] tracks/T13-3d-graphics-animation-and-blender.md
 - [ ] tracks/T14-post-quantum-cryptography.md
 - [ ] tracks/T15-financial-engineering.md
+
+## History floors (92, 2 a day)
+
+Empty shelves first, then the rest in year order. Complete means what DAILY-PLAN.md says under "A complete history floor".
+
+- [ ] 1938
+- [ ] 1939
+- [ ] 1940
+- [ ] 1941
+- [ ] 1942
+- [ ] 1944
+- [ ] 1946
+- [ ] 1951
+- [ ] 1953
+- [ ] 1954
+- [ ] 1955
+- [ ] 1960
+- [ ] 1961
+- [ ] 1964
+- [ ] 1967
+- [ ] 1968
+- [ ] 1980
+- [ ] 1982
+- [ ] 1984
+- [ ] 1987
+- [ ] 1990
+- [ ] 1996
+- [ ] 2000
+- [ ] 1936
+- [ ] 1937
+- [ ] 1943
+- [ ] 1945
+- [ ] 1947
+- [ ] 1948
+- [ ] 1949
+- [ ] 1950
+- [ ] 1952
+- [ ] 1956
+- [ ] 1957
+- [ ] 1958
+- [ ] 1959
+- [ ] 1962
+- [ ] 1963
+- [ ] 1965
+- [ ] 1966
+- [ ] 1969
+- [ ] 1970
+- [ ] 1971
+- [ ] 1972
+- [ ] 1973
+- [ ] 1974
+- [ ] 1975
+- [ ] 1976
+- [ ] 1977
+- [ ] 1978
+- [ ] 1979
+- [ ] 1981
+- [ ] 1983
+- [ ] 1985
+- [ ] 1986
+- [ ] 1988
+- [ ] 1989
+- [ ] 1991
+- [ ] 1992
+- [ ] 1993
+- [ ] 1994
+- [ ] 1995
+- [ ] 1997
+- [ ] 1998
+- [ ] 1999
+- [ ] 2001
+- [ ] 2002
+- [ ] 2003
+- [ ] 2004
+- [ ] 2005
+- [ ] 2006
+- [ ] 2007
+- [ ] 2008
+- [ ] 2009
+- [ ] 2010
+- [ ] 2011
+- [ ] 2012
+- [ ] 2013
+- [ ] 2014
+- [ ] 2015
+- [ ] 2016
+- [ ] 2017
+- [ ] 2018
+- [ ] 2019
+- [ ] 2020
+- [ ] 2021
+- [ ] 2022
+- [ ] 2023
+- [ ] 2024
+- [ ] 2025
+- [ ] 2026
+- [ ] basement
+
+## New concepts found and added
+
+When a run finds a concept, topic or language the library has no page for, it adds one (at most one a day) and lists it here with the date. New pages join the bottom of their queue above to be made deep.
+
+- (none yet)

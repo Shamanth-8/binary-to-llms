@@ -13,9 +13,11 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=66dc10cdb4">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-book part-T" data-book="T14" data-floor="1994" data-pos="60" data-next="books/T15.html" data-prev="books/T13.html" data-up="floors/1995.html" data-down="floors/1993.html">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -180,6 +182,16 @@ message&quot;, it does one job: give both sides the same random 32-byte secret.<
 <li><strong>Encaps:</strong> Bob uses Alice&#39;s public key to make a ciphertext and a shared secret.</li>
 <li><strong>Decaps:</strong> Alice opens the ciphertext with her private key and gets the same secret.</li>
 </ol>
+<p>The diagram shows who sends what. Only the public key and the ciphertext cross the network; the shared secret never does.</p>
+<figure class="diagram"><pre class="mermaid">sequenceDiagram
+    participant A as Alice (phone)
+    participant B as Bob (bank server)
+    A-&gt;&gt;A: KeyGen: public key + private key
+    A-&gt;&gt;B: public key (1,184 bytes)
+    B-&gt;&gt;B: Encaps: ciphertext + shared secret
+    B-&gt;&gt;A: ciphertext (1,088 bytes)
+    A-&gt;&gt;A: Decaps with private key: same shared secret
+    Note over A,B: Both now encrypt with AES-256 using the shared secret</pre></figure>
 <p>Its engine is <strong>module-LWE</strong>: LWE where the numbers are replaced by polynomials, which makes keys smaller and the maths
 faster. The modulus is <code>q = 3329</code>, the same one our toy uses.</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -244,6 +256,18 @@ Health records                25   7    100.00%               150.0</code></pre>
 point: rank systems by expected loss and migrate the worst first. If you study financial engineering, this is the same toolkit
 as <a href="../books/T15.html">Track T15</a>: distributions, Monte Carlo, expected loss and stress scenarios.</p>
 <h2 id="11-migrating-a-real-organisation">11. Migrating a real organisation<a class="h-anchor" href="#11-migrating-a-real-organisation" aria-label="Link to this section">#</a></h2>
+<p>The whole migration at a glance, with the loop that keeps it going as standards change:</p>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+    A[Inventory: find RSA, ECC and DH in code, certificates, VPNs, devices] --&gt; B[Rank systems by quantum risk: Mosca x + y vs z]
+    B --&gt; C{Data must stay secret for years?}
+    C -- yes --&gt; D[Hybrid key exchange first: X25519 + ML-KEM]
+    C -- no --&gt; E[Schedule with normal upgrades]
+    D --&gt; F[Build crypto-agility: one setting picks the algorithm]
+    E --&gt; F
+    F --&gt; G[Test key sizes and speed on old network gear]
+    G --&gt; H[Replace signatures and certificate chains]
+    H --&gt; I[Monitor new standards and attacks]
+    I --&gt; A</pre></figure>
 <ol>
 <li><strong>Inventory.</strong> Find every place that uses RSA, elliptic curves or Diffie-Hellman: code, libraries, TLS settings,
 certificates, VPNs, hardware security modules, smart cards. <code>05_crypto_inventory.py</code> does the code part for a folder.</li>

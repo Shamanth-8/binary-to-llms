@@ -349,6 +349,8 @@ marked.use({
     },
     code({ text, lang }) {
       const raw = (lang || "").trim().split(/\s+/)[0].toLowerCase();
+      // Diagrams: a ```mermaid block is drawn by Mermaid in the browser (and by GitHub).
+      if (raw === "mermaid") return `<figure class="diagram"><pre class="mermaid">${esc(text)}</pre></figure>\n`;
       const name = LANG_ALIAS[raw] || raw;
       let body;
       if (name && name !== "plaintext" && hljs.getLanguage(name)) {
@@ -494,6 +496,10 @@ const themeFiles = (ext, first) => [first, ...fs.readdirSync(THEME).filter((f) =
   .filter((f) => fs.existsSync(path.join(THEME, f)));
 const CSS = themeFiles(".css", "style.css").map((f) => fs.readFileSync(path.join(THEME, f), "utf8")).join("\n");
 const JS = themeFiles(".js", "app.js").map((f) => fs.readFileSync(path.join(THEME, f), "utf8")).join("\n");
+// Pages with diagrams load Mermaid from a CDN; without it the diagram's text still shows.
+const MERMAID_LOADER = `<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
+`;
 const FAVICON = fs.readFileSync(path.join(THEME, "favicon.svg"), "utf8");
 // The 3D hall, bundled with three.js into one file that only the pages with a hall load.
 const HALL = buildSync({
@@ -536,7 +542,7 @@ ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ""}${noindex
 <link rel="stylesheet" href="${root}assets/style.css?v=${V_CSS}">
 <script>${THEME_BOOT}</script>
 <script defer src="${root}assets/app.js?v=${V_JS}"></script>
-</head>
+${main.includes('class="mermaid"') ? MERMAID_LOADER : ""}</head>
 <body class="${esc(bodyClass)}"${attrs}>
 <a class="skip-link" href="#main">Skip to the content</a>
 <div class="read-progress" aria-hidden="true"><span></span></div>

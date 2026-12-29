@@ -172,6 +172,18 @@ Put K=110: European 12.81, American 14.50 (early exercise is worth 1.69)
 
 ## 8. Monte Carlo
 
+Three ways to price an option, and when to use each:
+
+```mermaid
+flowchart LR
+    Q{Is there a closed-form formula?} -- "yes: European option" --> BS[Black-Scholes: instant, exact]
+    Q -- "no, but early exercise matters" --> BT[Binomial tree: American options]
+    Q -- "no: path-dependent or many assets" --> MC[Monte Carlo: simulate many futures]
+    BS --> CHECK[Check every method against the others on a case all can price]
+    BT --> CHECK
+    MC --> CHECK
+```
+
 When there is no formula, simulate. Generate thousands of possible futures, compute the payoff in each, discount, and
 average. The error shrinks like `1/√n`: 100 times more paths for 10 times more accuracy. Always report a confidence
 interval. `05_monte_carlo.py` checks itself against Black-Scholes, then prices an **Asian option** (paid on the average

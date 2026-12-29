@@ -63,10 +63,11 @@ Keep a book's file name once it is published: other books and the website link t
 
    A section heading with "worked example", "real-life" or "everyday example", or a paragraph that starts with
    "Imagine", "Picture" or "Think of", also works. Other labels become coloured callouts: `> **Tip:**`, `> **Warning:**`, `> **Note:**`.
-3. Put "Check yourself" answers in `*(Answer: ...)*` so they stay folded until clicked.
-4. End with "Key terms", "Check yourself", "Try this next" and "Go deeper (MTech / PhD level)".
-5. Put it on a floor: add its label to the `books:` list of the floor where its story starts (see below), and link it from that year's row in the timeline.
-6. Add it to the right table in [contents.md](../content/reference/contents.md) and tick it off in [topics.md](../content/reference/topics.md).
+3. Draw processes and structures as a `mermaid` code block (flowchart, sequence or state diagram), with one sentence before it saying what it shows. See [DAILY-PLAN.md](DAILY-PLAN.md#diagrams-and-flowcharts).
+4. Put "Check yourself" answers in `*(Answer: ...)*` so they stay folded until clicked.
+5. End with "Key terms", "Check yourself", "Try this next" and "Go deeper (MTech / PhD level)".
+6. Put it on a floor: add its label to the `books:` list of the floor where its story starts (see below), and link it from that year's row in the timeline.
+7. Add it to the right table in [contents.md](../content/reference/contents.md) and tick it off in [topics.md](../content/reference/topics.md).
 
 ## Upgrade a page
 

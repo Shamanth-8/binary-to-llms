@@ -13,9 +13,11 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=66dc10cdb4">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-book part-T" data-book="T15" data-floor="1952" data-pos="18" data-prev="books/T14.html" data-up="floors/1953.html" data-down="floors/1951.html">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -216,6 +218,14 @@ Put K=110: European 12.81, American 14.50 (early exercise is worth 1.69)</code><
 <hr>
 <h2 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h2>
 <h2 id="8-monte-carlo">8. Monte Carlo<a class="h-anchor" href="#8-monte-carlo" aria-label="Link to this section">#</a></h2>
+<p>Three ways to price an option, and when to use each:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    Q{Is there a closed-form formula?} -- &quot;yes: European option&quot; --&gt; BS[Black-Scholes: instant, exact]
+    Q -- &quot;no, but early exercise matters&quot; --&gt; BT[Binomial tree: American options]
+    Q -- &quot;no: path-dependent or many assets&quot; --&gt; MC[Monte Carlo: simulate many futures]
+    BS --&gt; CHECK[Check every method against the others on a case all can price]
+    BT --&gt; CHECK
+    MC --&gt; CHECK</pre></figure>
 <p>When there is no formula, simulate. Generate thousands of possible futures, compute the payoff in each, discount, and
 average. The error shrinks like <code>1/√n</code>: 100 times more paths for 10 times more accuracy. Always report a confidence
 interval. <code>05_monte_carlo.py</code> checks itself against Black-Scholes, then prices an <strong>Asian option</strong> (paid on the average

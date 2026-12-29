@@ -4633,12 +4633,12 @@
     "A scanner that finds quantum-vulnerable crypto in a code base, the first step of a real migration"
    ],
    "sections": 25,
-   "code_examples": 3,
+   "code_examples": 5,
    "code_dirs": [
     "code/tracks/T14-pqc"
    ],
    "has_check_yourself": true,
-   "words": 3222,
+   "words": 3259,
    "prereqs": [
     "C10"
    ],
@@ -4671,12 +4671,12 @@
     "A credit and bond desk: expected loss on a loan book, bond duration and convexity"
    ],
    "sections": 25,
-   "code_examples": 4,
+   "code_examples": 5,
    "code_dirs": [
     "code/tracks/T15-fin-eng"
    ],
    "has_check_yourself": true,
-   "words": 3422,
+   "words": 3433,
    "prereqs": [
     "C11"
    ],

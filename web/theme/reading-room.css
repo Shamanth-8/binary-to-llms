@@ -346,3 +346,24 @@ html.arriving body::after { right: 0; animation: part-right 0.8s 0.25s cubic-bez
 }
 @media print { .walk-view, .spines, .open-cover, .hall-steps, .finder, .topic-side, .cut-shaft { display: none !important; } }
 @media (forced-colors: active) { .spine, .cut-room { border: 1px solid CanvasText; } }
+
+/* Diagrams (```mermaid blocks): a light card so the drawing reads well in light and dark themes. */
+.diagram {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: #fbf6ec;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  overflow-x: auto;
+  text-align: center;
+}
+.diagram pre.mermaid {
+  margin: 0;
+  background: transparent;
+  color: #2a2118;
+  font-size: 0.85rem;
+  white-space: pre;
+  text-align: left;
+}
+.diagram pre.mermaid[data-processed] { text-align: center; white-space: normal; }
+.diagram svg { max-width: 100%; height: auto; }

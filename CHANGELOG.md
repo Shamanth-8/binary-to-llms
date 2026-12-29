@@ -2,6 +2,8 @@
 
 One line per change, newest first.
 
+- 2026-12-29: Diagrams: Mermaid flowcharts and sequence diagrams now draw on the website (first ones in T14 and T15). The daily plan now also completes 2 history floors a day, adds missing concepts as new pages (at most one a day), and puts diagrams on every deep page.
+
 - 2026-12-29: New daily plan (docs/DAILY-PLAN.md): every morning 2 fields, 2 languages and 1 full book become deep, with theory, a worked real-life example, tested code, exercises and common mistakes at each of four levels (beginner, confident, advanced, master's and PhD). The ordered queue for all 206 pages is in content/reference/upgrade-progress.md.
 
 - 2026-12-29: Every one of the 77 field pages now climbs from beginner to master's level with a paragraph of theory per level, a real-life example and a tested code example with its real output. The first nine language pages (Python, JavaScript, TypeScript, Java, C, C++, Rust, Go, SQL) got the same, with code run in each language. The rest are tracked in content/reference/upgrade-progress.md and upgraded a few each day.

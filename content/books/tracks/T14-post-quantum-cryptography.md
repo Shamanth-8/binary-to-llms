@@ -129,6 +129,20 @@ message", it does one job: give both sides the same random 32-byte secret.
 2. **Encaps:** Bob uses Alice's public key to make a ciphertext and a shared secret.
 3. **Decaps:** Alice opens the ciphertext with her private key and gets the same secret.
 
+The diagram shows who sends what. Only the public key and the ciphertext cross the network; the shared secret never does.
+
+```mermaid
+sequenceDiagram
+    participant A as Alice (phone)
+    participant B as Bob (bank server)
+    A->>A: KeyGen: public key + private key
+    A->>B: public key (1,184 bytes)
+    B->>B: Encaps: ciphertext + shared secret
+    B->>A: ciphertext (1,088 bytes)
+    A->>A: Decaps with private key: same shared secret
+    Note over A,B: Both now encrypt with AES-256 using the shared secret
+```
+
 Its engine is **module-LWE**: LWE where the numbers are replaced by polynomials, which makes keys smaller and the maths
 faster. The modulus is `q = 3329`, the same one our toy uses.
 
@@ -191,6 +205,22 @@ point: rank systems by expected loss and migrate the worst first. If you study f
 as [Track T15](T15-financial-engineering.md): distributions, Monte Carlo, expected loss and stress scenarios.
 
 ## 11. Migrating a real organisation
+
+The whole migration at a glance, with the loop that keeps it going as standards change:
+
+```mermaid
+flowchart TD
+    A[Inventory: find RSA, ECC and DH in code, certificates, VPNs, devices] --> B[Rank systems by quantum risk: Mosca x + y vs z]
+    B --> C{Data must stay secret for years?}
+    C -- yes --> D[Hybrid key exchange first: X25519 + ML-KEM]
+    C -- no --> E[Schedule with normal upgrades]
+    D --> F[Build crypto-agility: one setting picks the algorithm]
+    E --> F
+    F --> G[Test key sizes and speed on old network gear]
+    G --> H[Replace signatures and certificate chains]
+    H --> I[Monitor new standards and attacks]
+    I --> A
+```
 
 1. **Inventory.** Find every place that uses RSA, elliptic curves or Diffie-Hellman: code, libraries, TLS settings,
    certificates, VPNs, hardware security modules, smart cards. `05_crypto_inventory.py` does the code part for a folder.
