@@ -6,16 +6,16 @@ No keys, secrets or environment variables are needed.
 
 ## Recommended: Vercel
 
-Vercel is the simpler choice for this repository: [vercel.json](../vercel.json) already holds every setting, so importing
-the repository is all it takes. It also gives each pull request its own preview address, serves clean addresses
-(`/floors/1972` as well as `/floors/1972.html`) and its free Hobby plan covers a site like this.
+Vercel is the simpler choice for this repository: it serves the `site/` folder as plain files, gives each pull request
+its own preview address, and its free Hobby plan covers a site like this. (The root [vercel.json](../vercel.json) is only
+used if you deploy from the repository root instead of `site`.)
 
 1. Sign in at vercel.com with your GitHub account and choose **Add New → Project**.
 2. Pick the `binary-to-llms` repository and press **Import**. If it is not listed, choose **Adjust GitHub App Permissions** and allow Vercel to see it.
-3. Vercel may say "Multiple applications detected" and offer **Services**, because the `code/` folder holds small example apps (FastAPI, Flask). Ignore that: set **Application Preset** to **Other** and leave **Root Directory** as `./`. Do not press any "Import single project" button under `code/`.
-4. Leave Build and Output settings and Environment Variables untouched; vercel.json says to serve `site/` with no build.
+3. Next to **Root Directory**, press **Edit** and choose the `site` folder. This matters: the `code/` folder holds small example apps (FastAPI, Flask), and with the repository root Vercel offers to deploy those as "Services". With `site` as the root it sees only the finished HTML.
+4. Set **Application Preset** to **Other** and leave every other setting untouched. Do not press any "Import single project" button.
 5. Press **Deploy**. The address appears in under a minute.
-5. Optional: add your own domain under **Settings → Domains**.
+6. Optional: add your own domain under **Settings → Domains**.
 
 ## Alternative: AWS Amplify Hosting
 
