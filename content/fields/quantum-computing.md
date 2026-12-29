@@ -2,7 +2,7 @@
 name: "Quantum computing"
 floor: frontier
 languages: [qsharp, python]
-books: [C11, C10]
+books: [C11, C10, T14]
 order: 68
 ---
 

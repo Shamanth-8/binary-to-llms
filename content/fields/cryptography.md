@@ -2,7 +2,7 @@
 name: "Cryptography"
 floor: security
 languages: [python, rust, c, haskell]
-books: [C10]
+books: [C10, T14]
 order: 55
 ---
 

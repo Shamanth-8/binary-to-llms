@@ -48,6 +48,8 @@
   <url><loc>/books/T11.html</loc></url>
   <url><loc>/books/T12.html</loc></url>
   <url><loc>/books/T13.html</loc></url>
+  <url><loc>/books/T14.html</loc></url>
+  <url><loc>/books/T15.html</loc></url>
   <url><loc>/books/T2.html</loc></url>
   <url><loc>/books/T3.html</loc></url>
   <url><loc>/books/T4.html</loc></url>
@@ -93,6 +95,7 @@
   <url><loc>/fields/edge-computing.html</loc></url>
   <url><loc>/fields/embedded.html</loc></url>
   <url><loc>/fields/ethical-hacking.html</loc></url>
+  <url><loc>/fields/financial-engineering.html</loc></url>
   <url><loc>/fields/fintech.html</loc></url>
   <url><loc>/fields/formal-methods.html</loc></url>
   <url><loc>/fields/frontend.html</loc></url>
@@ -116,6 +119,7 @@
   <url><loc>/fields/open-source.html</loc></url>
   <url><loc>/fields/operating-systems.html</loc></url>
   <url><loc>/fields/platform-engineering.html</loc></url>
+  <url><loc>/fields/post-quantum-cryptography.html</loc></url>
   <url><loc>/fields/privacy.html</loc></url>
   <url><loc>/fields/product-management.html</loc></url>
   <url><loc>/fields/programming-basics.html</loc></url>

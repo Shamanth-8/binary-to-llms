@@ -46,6 +46,8 @@ Order: top to bottom. Besides one new topic, each daily run also adds missed det
 - [ ] G15: Solidity and smart contracts (with risks)
 
 ## Tracks
+- [x] T14: Post-quantum cryptography
+- [x] T15: Financial engineering
 - [ ] T17: Computer vision engineering
 - [ ] T18: NLP and speech engineering
 - [ ] T19: Reinforcement learning

@@ -553,22 +553,25 @@
     {
      "label": "1952",
      "year": 1952,
-     "text": "Grace Hopper's A-0, an early compiler",
+     "text": "Grace Hopper's A-0, an early compiler; Markowitz's portfolio theory",
      "highlight": false,
      "books": [
       "M7",
-      "C6"
+      "C6",
+      "T15"
      ],
      "planned": []
     }
    ],
    "books": [
     "M7",
-    "C6"
+    "C6",
+    "T15"
    ],
    "new_books": [
     "M7",
-    "C6"
+    "C6",
+    "T15"
    ],
    "landing": false
   },
@@ -1077,8 +1080,21 @@
    "story": "content/floors/1973.md",
    "short": "The Alto and Ethernet",
    "file": "content/floors/1973.md",
-   "events": [],
-   "books": [],
+   "events": [
+    {
+     "label": "1973",
+     "year": 1973,
+     "text": "Black-Scholes option pricing; the Chicago Board Options Exchange opens",
+     "highlight": false,
+     "books": [
+      "T15"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T15"
+   ],
    "new_books": [],
    "landing": false
   },
@@ -1593,17 +1609,19 @@
      "text": "Shor's algorithm shows a quantum computer could break RSA",
      "highlight": false,
      "books": [
-      "C10"
+      "C10",
+      "T14"
      ],
-     "planned": [
-      "quantum computing"
-     ]
+     "planned": []
     }
    ],
    "books": [
-    "C10"
+    "C10",
+    "T14"
    ],
-   "new_books": [],
+   "new_books": [
+    "T14"
+   ],
    "landing": false
   },
   {
@@ -1897,13 +1915,14 @@
     {
      "label": "2005",
      "year": 2005,
-     "text": "Git (you set it up in Lesson 0); Arduino; Unity engine; Django; AJAX named",
+     "text": "Git (you set it up in Lesson 0); Arduino; Unity engine; Django; AJAX named; Regev's learning with errors",
      "highlight": false,
      "books": [
       "M13",
       "T10",
       "T4",
-      "T1"
+      "T1",
+      "T14"
      ],
      "planned": []
     }
@@ -1912,7 +1931,8 @@
     "M13",
     "T10",
     "T4",
-    "T1"
+    "T1",
+    "T14"
    ],
    "new_books": [
     "M13",
@@ -1998,12 +2018,13 @@
     {
      "label": "2008",
      "year": 2008,
-     "text": "App Store and Android: mobile development becomes its own field; pandas; Chrome's V8 engine",
+     "text": "App Store and Android: mobile development becomes its own field; pandas; Chrome's V8 engine; the global financial crisis",
      "highlight": true,
      "books": [
       "T3",
       "T5",
-      "G3"
+      "G3",
+      "T15"
      ],
      "planned": []
     }
@@ -2011,7 +2032,8 @@
    "books": [
     "T3",
     "T5",
-    "G3"
+    "G3",
+    "T15"
    ],
    "new_books": [],
    "landing": false
@@ -2527,7 +2549,8 @@
       "M24",
       "M18",
       "M20",
-      "C10"
+      "C10",
+      "T14"
      ],
      "planned": []
     }
@@ -2536,7 +2559,8 @@
     "M24",
     "M18",
     "M20",
-    "C10"
+    "C10",
+    "T14"
    ],
    "new_books": [
     "M24"
@@ -2598,11 +2622,12 @@
     {
      "label": "2026",
      "year": 2026,
-     "text": "Agents open a large share of GitHub pull requests; coding-agent spending rises sharply",
+     "text": "Agents open a large share of GitHub pull requests; coding-agent spending rises sharply; NIST sets 2030 and 2035 end dates for RSA and elliptic-curve crypto",
      "highlight": false,
      "books": [
       "M22",
-      "M24"
+      "M24",
+      "T14"
      ],
      "planned": []
     },
@@ -2620,7 +2645,8 @@
    "books": [
     "M23",
     "M24",
-    "M22"
+    "M22",
+    "T14"
    ],
    "new_books": [],
    "landing": false
@@ -4588,6 +4614,80 @@
    ],
    "floor": "1963",
    "placed_by": "timeline"
+  },
+  {
+   "id": "T14",
+   "part": "T",
+   "title": "Post-quantum cryptography",
+   "path": "content/books/tracks/T14-post-quantum-cryptography.md",
+   "era": "1976 to today",
+   "reading_time": "about 60 minutes to read, 8 to 10 weeks for the roadmap",
+   "reading_short": "about 60 minutes",
+   "minutes": 15,
+   "audience": "anyone who wants to know how the internet's locks will survive quantum computers, from a curious beginner to a security or quantitative-finance student who needs the risk side",
+   "summary": [
+    "A toy RSA key, broken with the same recipe Shor's quantum algorithm uses",
+    "A tiny learning-with-errors (LWE) encryption, the idea inside the new ML-KEM standard",
+    "A hash-based one-time signature, the idea inside SLH-DSA",
+    "A quantum risk model: the chance that today's data is read later, and the expected loss, by Monte Carlo",
+    "A scanner that finds quantum-vulnerable crypto in a code base, the first step of a real migration"
+   ],
+   "sections": 25,
+   "code_examples": 3,
+   "code_dirs": [
+    "code/tracks/T14-pqc"
+   ],
+   "has_check_yourself": true,
+   "words": 3222,
+   "prereqs": [
+    "C10"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    1994,
+    2005,
+    2024,
+    2026
+   ],
+   "floor": "1994",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T15",
+   "part": "T",
+   "title": "Financial engineering",
+   "path": "content/books/tracks/T15-financial-engineering.md",
+   "era": "1900 to today",
+   "reading_time": "about 70 minutes to read, 10 to 12 weeks for the roadmap",
+   "reading_short": "about 70 minutes",
+   "minutes": 15,
+   "audience": "anyone who wants to understand how money is priced, protected and put at risk, from a complete beginner to a student preparing for a master's in financial engineering or a quant, risk or data role in finance",
+   "summary": [
+    "A loan and investment calculator: compounding, present value, NPV, IRR and a home-loan EMI",
+    "A returns and volatility report for any price series, with a test of how \"normal\" it really is",
+    "A portfolio tool: risk with correlation, the Sharpe ratio, the minimum-risk mix and a crisis stress test",
+    "An option pricer three ways (Black-Scholes, binomial tree, Monte Carlo) that agree with each other",
+    "A risk report: value at risk and expected shortfall three ways, with a backtest",
+    "A credit and bond desk: expected loss on a loan book, bond duration and convexity"
+   ],
+   "sections": 25,
+   "code_examples": 4,
+   "code_dirs": [
+    "code/tracks/T15-fin-eng"
+   ],
+   "has_check_yourself": true,
+   "words": 3422,
+   "prereqs": [
+    "C11"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    1952,
+    1973,
+    2008
+   ],
+   "floor": "1952",
+   "placed_by": "timeline"
   }
  ],
  "start_here": [
@@ -4714,14 +4814,29 @@
   },
   {
    "name": "Security",
-   "text": "M4, M8, M10 → C5, C10 → T8",
+   "text": "M4, M8, M10 → C5, C10 → T8 → T14",
    "books": [
     "M4",
     "M8",
     "M10",
     "C5",
     "C10",
-    "T8"
+    "T8",
+    "T14"
+   ]
+  },
+  {
+   "name": "Quant, risk and fintech",
+   "text": "M0, M11, M12 → G2 → C11 → T15 → T5 → T14 (sections 10 and 14)",
+   "books": [
+    "M0",
+    "M11",
+    "M12",
+    "G2",
+    "C11",
+    "T15",
+    "T5",
+    "T14"
    ]
   },
   {
@@ -4820,6 +4935,14 @@
    "group": "A to C"
   },
   {
+   "term": "Black-Scholes formula",
+   "definition": "a formula for the fair price of an option from the share price, strike, time, interest rate and volatility.",
+   "books": [
+    "T15"
+   ],
+   "group": "A to C"
+  },
+  {
    "term": "Chain of thought",
    "definition": "getting a model to work through steps before giving an answer.",
    "books": [
@@ -4877,6 +5000,14 @@
    "group": "A to C"
   },
   {
+   "term": "Correlation",
+   "definition": "a number from -1 to +1 saying whether two things move together; it decides how much mixing assets lowers risk.",
+   "books": [
+    "T15"
+   ],
+   "group": "A to C"
+  },
+  {
    "term": "CPU / GPU",
    "definition": "general-purpose processor / processor that does many simple maths operations at once.",
    "books": [
@@ -4923,6 +5054,14 @@
    "books": [
     "M15",
     "M19"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Expected shortfall",
+   "definition": "the average loss on the worst days beyond the value at risk.",
+   "books": [
+    "T15"
    ],
    "group": "D to L"
   },
@@ -4978,6 +5117,14 @@
    "group": "D to L"
   },
   {
+   "term": "Harvest now, decrypt later",
+   "definition": "recording encrypted data today to read it once a quantum computer exists.",
+   "books": [
+    "T14"
+   ],
+   "group": "D to L"
+  },
+  {
    "term": "Inference",
    "definition": "running a trained model to get answers, as opposed to training it.",
    "books": [
@@ -4991,6 +5138,14 @@
    "definition": "software that runs and manages many containers across many machines.",
    "books": [
     "M13"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Learning with errors (LWE)",
+   "definition": "a hard problem of solving equations hidden by small noise; the base of ML-KEM and ML-DSA.",
+   "books": [
+    "T14"
    ],
    "group": "D to L"
   },
@@ -5060,6 +5215,22 @@
    "group": "M to R"
   },
   {
+   "term": "ML-KEM",
+   "definition": "the post-quantum key exchange standard (FIPS 203, 2024), built on module learning with errors.",
+   "books": [
+    "T14"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Mosca's inequality",
+   "definition": "if data lifetime plus migration time is longer than the time until a quantum computer, you are already at risk.",
+   "books": [
+    "T14"
+   ],
+   "group": "M to R"
+  },
+  {
    "term": "Multimodal",
    "definition": "handling more than one kind of input or output, such as text, images and audio.",
    "books": [
@@ -5108,6 +5279,14 @@
    "group": "M to R"
   },
   {
+   "term": "Option",
+   "definition": "a contract giving the right, not the duty, to buy (call) or sell (put) at a set price.",
+   "books": [
+    "T15"
+   ],
+   "group": "M to R"
+  },
+  {
    "term": "Overfitting",
    "definition": "a model memorising its training data and doing badly on new data.",
    "books": [
@@ -5121,6 +5300,22 @@
    "books": [
     "M15",
     "M17"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Post-quantum cryptography",
+   "definition": "public-key methods designed to resist attacks by quantum computers.",
+   "books": [
+    "T14"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Present value",
+   "definition": "what a future amount of money is worth today, after discounting.",
+   "books": [
+    "T15"
    ],
    "group": "M to R"
   },
@@ -5217,6 +5412,22 @@
    "group": "S to Z"
   },
   {
+   "term": "Sharpe ratio",
+   "definition": "extra return over the risk-free rate, divided by volatility: return per unit of risk.",
+   "books": [
+    "T15"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Shor's algorithm",
+   "definition": "a quantum algorithm that factors large numbers quickly, which would break RSA and elliptic curves.",
+   "books": [
+    "T14"
+   ],
+   "group": "S to Z"
+  },
+  {
    "term": "SQL",
    "definition": "the standard language for asking questions of relational databases.",
    "books": [
@@ -5267,6 +5478,14 @@
    "group": "S to Z"
   },
   {
+   "term": "Value at risk (VaR)",
+   "definition": "the loss you expect to exceed on only a small share of days, for example 1 day in 100.",
+   "books": [
+    "T15"
+   ],
+   "group": "S to Z"
+  },
+  {
    "term": "Vector database",
    "definition": "a database that finds items by closeness of their embeddings.",
    "books": [
@@ -5289,6 +5508,14 @@
    "books": [
     "M16",
     "M21"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Volatility",
+   "definition": "how much returns jump around, measured as their standard deviation.",
+   "books": [
+    "T15"
    ],
    "group": "S to Z"
   },
@@ -5372,24 +5599,26 @@
   "code/tracks/T10-embedded/README.md",
   "code/tracks/T11-kernel/README.md",
   "code/tracks/T12-cuda/README.md",
-  "code/tracks/T13-blender/README.md"
+  "code/tracks/T13-blender/README.md",
+  "code/tracks/T14-pqc/README.md",
+  "code/tracks/T15-fin-eng/README.md"
  ],
  "stats": {
   "floors": 92,
   "landings": 0,
   "floors_with_story": 92,
-  "floors_with_books": 68,
-  "events": 75,
-  "books": 54,
+  "floors_with_books": 69,
+  "events": 76,
+  "books": 56,
   "books_by_part": {
    "M": 25,
    "C": 11,
    "G": 5,
-   "T": 13
+   "T": 15
   },
   "books_placed_by_era": 0,
   "books_in_reference_wing": 3,
-  "glossary_terms": 67
+  "glossary_terms": 81
  },
  "warnings": []
 }

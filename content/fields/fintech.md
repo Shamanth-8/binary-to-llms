@@ -2,7 +2,7 @@
 name: "Finance and trading technology"
 floor: frontier
 languages: [python, cpp, java, csharp, ocaml, sql]
-books: [T5, T2]
+books: [T5, T2, T15]
 order: 72
 ---
 

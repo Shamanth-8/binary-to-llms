@@ -101,6 +101,8 @@ A Python-from-zero guide is next on the [topic list](topics.md).
 | T11 | [Operating systems and kernel engineering](../books/tracks/T11-operating-systems-and-kernel-engineering.md) |
 | T12 | [GPU programming and CUDA](../books/tracks/T12-gpu-programming-and-cuda.md) |
 | T13 | [3D graphics, animation and Blender](../books/tracks/T13-3d-graphics-animation-and-blender.md) |
+| T14 | [Post-quantum cryptography](../books/tracks/T14-post-quantum-cryptography.md) |
+| T15 | [Financial engineering](../books/tracks/T15-financial-engineering.md) |
 
 ## Suggested routes
 
@@ -109,7 +111,8 @@ A Python-from-zero guide is next on the [topic list](topics.md).
 - **AI engineer (LLM apps and agents):** M16 to M24 → T7 → T12
 - **Backend / full stack:** M7 to M13 → G1, G3 → C5, C8, C9 → T1, T2, T9
 - **Systems, kernel and GPU:** M1 to M8 → C4, C6 → G4 → T11, T12, T10
-- **Security:** M4, M8, M10 → C5, C10 → T8
+- **Security:** M4, M8, M10 → C5, C10 → T8 → T14
+- **Quant, risk and fintech:** M0, M11, M12 → G2 → C11 → T15 → T5 → T14 (sections 10 and 14)
 - **Games and 3D:** M5, M6 → C11 → T4, T13
 - **Placements (DSA rounds):** C1, C2, C3 every day, plus one language guide
 

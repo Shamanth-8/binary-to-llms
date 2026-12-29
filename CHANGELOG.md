@@ -2,6 +2,8 @@
 
 One line per change, newest first.
 
+- 2026-12-29: Two new tracks, each climbing from beginner to master's level with tested code: T14 Post-quantum cryptography (Shor's recipe on toy RSA, learning with errors, hash-based signatures, a Monte Carlo quantum-risk model, a crypto inventory scanner) and T15 Financial engineering (time value of money, returns and volatility, portfolios, Black-Scholes and binomial pricing, Monte Carlo, VaR and expected shortfall, credit risk and bonds). New field pages for both; shelved on the 1952, 1973, 1994, 2005, 2008, 2024 and 2026 floors and on the security, data and frontier floors.
+
 - 2026-12-29: The website is now a library you walk into. The entrance explains the project in 3D, and a working lift serves eleven topic floors. New: 73 language pages, 75 software field pages, and three guides (Start from zero, From zero to master's level, How to read a research paper). Every language and field climbs from beginner to master's level and ends with an ordered reading list; the papers were checked against Crossref and arXiv. The year-by-year tower moved to the History page.
 
 - 2026-12-29: The library became a building you can walk into: a 3D tower with a lift in the lobby (one button per floor, showing its title and books), a room with a bookcase on every floor, and a story file for every year in content/floors/. The repository was tidied into content/, code/, web/, scripts/, site/ and docs/, with every link updated.
