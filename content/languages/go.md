@@ -82,6 +82,62 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Write a small work-stealing scheduler in Go and compare it with plain goroutines.
 
+## Learn it, level by level
+
+**1. Beginner.** Go is a small, simple language from Google for servers and tools. It compiles fast to a single file you can copy anywhere. Learn variables, functions, `if` and `for` (Go's only loop), slices and maps.
+
+**2. Confident.** Learn structs and methods, interfaces, error values (`if err != nil`), packages and modules, and the standard library for HTTP and JSON. `go fmt` formats every file the same way.
+
+**3. Advanced.** Advanced Go: **goroutines** (very cheap threads) and **channels** for passing data between them, `select`, context for timeouts, testing and benchmarks, and building production web services.
+
+**4. Master's level.** Master's level: the Go scheduler and garbage collector, memory model, profiling with pprof, and designing large distributed systems in Go (see G5).
+
+## See it in code
+
+```go
+package main
+
+import (
+	"fmt"
+	"sort"
+	"sync"
+	"time"
+)
+
+func check(site string, results chan<- string, wg *sync.WaitGroup) {
+	defer wg.Done()
+	time.Sleep(50 * time.Millisecond) // pretend to call the site
+	results <- fmt.Sprintf("%s: ok", site)
+}
+
+func main() {
+	sites := []string{"bank", "shop", "news", "maps"}
+	results := make(chan string, len(sites))
+	var wg sync.WaitGroup
+	start := time.Now()
+	for _, s := range sites {
+		wg.Add(1)
+		go check(s, results, &wg) // each check runs in its own goroutine
+	}
+	wg.Wait()
+	close(results)
+	var lines []string
+	for r := range results {
+		lines = append(lines, r)
+	}
+	sort.Strings(lines)
+	fmt.Println(lines)
+	fmt.Printf("4 checks in about %d ms, not 200\n", time.Since(start).Round(50*time.Millisecond).Milliseconds())
+}
+```
+
+**What you should see:** Four checks run at the same time in goroutines and report back through a channel, so they finish in about the time of one.
+
+```text
+[bank: ok maps: ok news: ok shop: ok]
+4 checks in about 50 ms, not 200
+```
+
 ## Go deeper (MTech / PhD level)
 
 Follow this list in order. For each paper, use the three passes in [How to read a research paper](../guides/how-to-read-a-paper.md).

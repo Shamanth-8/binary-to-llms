@@ -101,6 +101,49 @@
 <li>Program checking</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Write a small work-stealing scheduler in Go and compare it with plain goroutines.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Go is a small, simple language from Google for servers and tools. It compiles fast to a single file you can copy anywhere. Learn variables, functions, <code>if</code> and <code>for</code> (Go&#39;s only loop), slices and maps.</p>
+<p><strong>2. Confident.</strong> Learn structs and methods, interfaces, error values (<code>if err != nil</code>), packages and modules, and the standard library for HTTP and JSON. <code>go fmt</code> formats every file the same way.</p>
+<p><strong>3. Advanced.</strong> Advanced Go: <strong>goroutines</strong> (very cheap threads) and <strong>channels</strong> for passing data between them, <code>select</code>, context for timeouts, testing and benchmarks, and building production web services.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: the Go scheduler and garbage collector, memory model, profiling with pprof, and designing large distributed systems in Go (see G5).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> (
+	<span class="hljs-string">&quot;fmt&quot;</span>
+	<span class="hljs-string">&quot;sort&quot;</span>
+	<span class="hljs-string">&quot;sync&quot;</span>
+	<span class="hljs-string">&quot;time&quot;</span>
+)
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">check</span><span class="hljs-params">(site <span class="hljs-type">string</span>, results <span class="hljs-keyword">chan</span>&lt;- <span class="hljs-type">string</span>, wg *sync.WaitGroup)</span></span> {
+	<span class="hljs-keyword">defer</span> wg.Done()
+	time.Sleep(<span class="hljs-number">50</span> * time.Millisecond) <span class="hljs-comment">// pretend to call the site</span>
+	results &lt;- fmt.Sprintf(<span class="hljs-string">&quot;%s: ok&quot;</span>, site)
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	sites := []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;bank&quot;</span>, <span class="hljs-string">&quot;shop&quot;</span>, <span class="hljs-string">&quot;news&quot;</span>, <span class="hljs-string">&quot;maps&quot;</span>}
+	results := <span class="hljs-built_in">make</span>(<span class="hljs-keyword">chan</span> <span class="hljs-type">string</span>, <span class="hljs-built_in">len</span>(sites))
+	<span class="hljs-keyword">var</span> wg sync.WaitGroup
+	start := time.Now()
+	<span class="hljs-keyword">for</span> _, s := <span class="hljs-keyword">range</span> sites {
+		wg.Add(<span class="hljs-number">1</span>)
+		<span class="hljs-keyword">go</span> check(s, results, &amp;wg) <span class="hljs-comment">// each check runs in its own goroutine</span>
+	}
+	wg.Wait()
+	<span class="hljs-built_in">close</span>(results)
+	<span class="hljs-keyword">var</span> lines []<span class="hljs-type">string</span>
+	<span class="hljs-keyword">for</span> r := <span class="hljs-keyword">range</span> results {
+		lines = <span class="hljs-built_in">append</span>(lines, r)
+	}
+	sort.Strings(lines)
+	fmt.Println(lines)
+	fmt.Printf(<span class="hljs-string">&quot;4 checks in about %d ms, not 200\n&quot;</span>, time.Since(start).Round(<span class="hljs-number">50</span>*time.Millisecond).Milliseconds())
+}</code></pre></div>
+<p><strong>What you should see:</strong> Four checks run at the same time in goroutines and report back through a channel, so they finish in about the time of one.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">[bank: ok maps: ok news: ok shop: ok]
+4 checks in about 50 ms, not 200</code></pre></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>

@@ -95,6 +95,36 @@
 <li>Program analysis of dynamic code</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Write a small promise library that passes a public test suite, then explain the event loop with it.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> JavaScript runs in every web browser and, with Node.js, on servers. Learn variables (<code>let</code>, <code>const</code>), functions, <code>if</code> and loops, arrays and objects, then how to change a web page when a button is clicked.</p>
+<p><strong>2. Confident.</strong> Learn array methods (<code>map</code>, <code>filter</code>, <code>reduce</code>), arrow functions, modules, JSON, and fetching data from an API. Understand that JavaScript does slow work (network, timers) <strong>asynchronously</strong>, using promises and <code>async</code> and <code>await</code>.</p>
+<p><strong>3. Advanced.</strong> Advanced JavaScript: closures, the event loop, <code>this</code>, classes and prototypes, error handling in async code, a framework such as React, testing, and TypeScript for safety in big projects.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: how engines like V8 compile and optimise code, memory and garbage collection, the language specification, and performance on the web.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-comment">// Pretend network calls that take time, handled with async/await.</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">wait</span> = (<span class="hljs-params">ms, value</span>) =&gt; <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function"><span class="hljs-params">resolve</span> =&gt;</span> <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">resolve</span>(value), ms));
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getPrice</span>(<span class="hljs-params">city</span>) {
+  <span class="hljs-keyword">const</span> prices = { <span class="hljs-title class_">Bengaluru</span>: <span class="hljs-number">42</span>, <span class="hljs-title class_">Mumbai</span>: <span class="hljs-number">48</span>, <span class="hljs-title class_">Delhi</span>: <span class="hljs-number">45</span> };
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">wait</span>(<span class="hljs-number">50</span>, prices[city]);          <span class="hljs-comment">// like fetch() returning later</span>
+}
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">main</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> cities = [<span class="hljs-string">&quot;Bengaluru&quot;</span>, <span class="hljs-string">&quot;Mumbai&quot;</span>, <span class="hljs-string">&quot;Delhi&quot;</span>];
+  <span class="hljs-keyword">const</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+  <span class="hljs-keyword">const</span> prices = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">all</span>(cities.<span class="hljs-title function_">map</span>(getPrice));   <span class="hljs-comment">// all requests at once</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(cities.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">c, i</span>) =&gt;</span> <span class="hljs-string">`<span class="hljs-subst">${c}</span>: Rs <span class="hljs-subst">${prices[i]}</span>`</span>).<span class="hljs-title function_">join</span>(<span class="hljs-string">&quot;, &quot;</span>));
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`three requests took about <span class="hljs-subst">${<span class="hljs-built_in">Math</span>.round((<span class="hljs-built_in">Date</span>.now() - start) / <span class="hljs-number">50</span>) * <span class="hljs-number">50</span>}</span> ms, not 150`</span>);
+
+  <span class="hljs-keyword">const</span> cheap = prices.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">p</span> =&gt;</span> p &lt; <span class="hljs-number">46</span>).<span class="hljs-property">length</span>;
+  <span class="hljs-keyword">const</span> avg = prices.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a + b, <span class="hljs-number">0</span>) / prices.<span class="hljs-property">length</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`cheaper than Rs 46: <span class="hljs-subst">${cheap}</span>, average Rs <span class="hljs-subst">${avg.toFixed(<span class="hljs-number">1</span>)}</span>`</span>);
+}
+<span class="hljs-title function_">main</span>();</code></pre></div>
+<p><strong>What you should see:</strong> Three slow lookups finish together in about the time of one, because <code>Promise.all</code> waits for them in parallel. Then <code>filter</code> and <code>reduce</code> summarise the results.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Bengaluru: Rs 42, Mumbai: Rs 48, Delhi: Rs 45
+three requests took about 50 ms, not 150
+cheaper than Rs 46: 2, average Rs 45.0</code></pre></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>

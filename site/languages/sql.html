@@ -96,6 +96,34 @@
 <li>Queries that recurse</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Take ten slow queries, predict the best plan for each and check your predictions.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> SQL is the language for asking questions of databases. Start with <code>SELECT ... FROM ... WHERE</code> to pick rows, <code>ORDER BY</code> to sort, and <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code> to change data.</p>
+<p><strong>2. Confident.</strong> Learn <code>GROUP BY</code> with <code>COUNT</code>, <code>SUM</code> and <code>AVG</code>, <code>JOIN</code> to combine tables, <code>NULL</code> and how it behaves, and creating tables with keys. Practise on SQLite or PostgreSQL with real-looking data.</p>
+<p><strong>3. Advanced.</strong> Advanced SQL: subqueries and common table expressions (<code>WITH</code>), <strong>window functions</strong> (running totals, ranks), indexes and reading query plans, transactions, and views.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: query optimisation, isolation levels, the relational algebra underneath, and SQL on distributed engines (see M11 and C8).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="SQL"><pre><code class="hljs language-sql"><span class="hljs-keyword">CREATE TABLE</span> sales (<span class="hljs-keyword">day</span> TEXT, city TEXT, amount <span class="hljs-type">INTEGER</span>);
+<span class="hljs-keyword">INSERT INTO</span> sales <span class="hljs-keyword">VALUES</span>
+  (<span class="hljs-string">&#x27;2026-12-01&#x27;</span>, <span class="hljs-string">&#x27;Bengaluru&#x27;</span>, <span class="hljs-number">1200</span>), (<span class="hljs-string">&#x27;2026-12-01&#x27;</span>, <span class="hljs-string">&#x27;Mysuru&#x27;</span>, <span class="hljs-number">800</span>),
+  (<span class="hljs-string">&#x27;2026-12-02&#x27;</span>, <span class="hljs-string">&#x27;Bengaluru&#x27;</span>, <span class="hljs-number">1500</span>), (<span class="hljs-string">&#x27;2026-12-02&#x27;</span>, <span class="hljs-string">&#x27;Mysuru&#x27;</span>, <span class="hljs-number">650</span>),
+  (<span class="hljs-string">&#x27;2026-12-03&#x27;</span>, <span class="hljs-string">&#x27;Bengaluru&#x27;</span>, <span class="hljs-number">1100</span>), (<span class="hljs-string">&#x27;2026-12-03&#x27;</span>, <span class="hljs-string">&#x27;Mysuru&#x27;</span>, <span class="hljs-number">900</span>);
+
+<span class="hljs-keyword">SELECT</span> city, <span class="hljs-built_in">SUM</span>(amount) <span class="hljs-keyword">AS</span> total, ROUND(<span class="hljs-built_in">AVG</span>(amount)) <span class="hljs-keyword">AS</span> average
+<span class="hljs-keyword">FROM</span> sales <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> city <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> total <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">day</span>, city, amount,
+       <span class="hljs-built_in">SUM</span>(amount) <span class="hljs-keyword">OVER</span> (<span class="hljs-keyword">PARTITION</span> <span class="hljs-keyword">BY</span> city <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> <span class="hljs-keyword">day</span>) <span class="hljs-keyword">AS</span> running_total,
+       <span class="hljs-built_in">RANK</span>() <span class="hljs-keyword">OVER</span> (<span class="hljs-keyword">PARTITION</span> <span class="hljs-keyword">BY</span> <span class="hljs-keyword">day</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> amount <span class="hljs-keyword">DESC</span>) <span class="hljs-keyword">AS</span> rank_that_day
+<span class="hljs-keyword">FROM</span> sales <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> city, <span class="hljs-keyword">day</span>;</code></pre></div>
+<p><strong>What you should see:</strong> First a total and average per city, then a window-function table with a running total per city and each city&#39;s rank on each day, all without changing the original rows.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Bengaluru | 3800 | 1267.0
+Mysuru | 2350 | 783.0
+2026-12-01 | Bengaluru | 1200 | 1200 | 1
+2026-12-02 | Bengaluru | 1500 | 2700 | 1
+2026-12-03 | Bengaluru | 1100 | 3800 | 1
+2026-12-01 | Mysuru | 800 | 800 | 2
+2026-12-02 | Mysuru | 650 | 1450 | 2
+2026-12-03 | Mysuru | 900 | 2350 | 2</code></pre></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>

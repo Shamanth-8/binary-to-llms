@@ -76,6 +76,49 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Write a small promise library that passes a public test suite, then explain the event loop with it.
 
+## Learn it, level by level
+
+**1. Beginner.** JavaScript runs in every web browser and, with Node.js, on servers. Learn variables (`let`, `const`), functions, `if` and loops, arrays and objects, then how to change a web page when a button is clicked.
+
+**2. Confident.** Learn array methods (`map`, `filter`, `reduce`), arrow functions, modules, JSON, and fetching data from an API. Understand that JavaScript does slow work (network, timers) **asynchronously**, using promises and `async` and `await`.
+
+**3. Advanced.** Advanced JavaScript: closures, the event loop, `this`, classes and prototypes, error handling in async code, a framework such as React, testing, and TypeScript for safety in big projects.
+
+**4. Master's level.** Master's level: how engines like V8 compile and optimise code, memory and garbage collection, the language specification, and performance on the web.
+
+## See it in code
+
+```javascript
+// Pretend network calls that take time, handled with async/await.
+const wait = (ms, value) => new Promise(resolve => setTimeout(() => resolve(value), ms));
+
+async function getPrice(city) {
+  const prices = { Bengaluru: 42, Mumbai: 48, Delhi: 45 };
+  return wait(50, prices[city]);          // like fetch() returning later
+}
+
+async function main() {
+  const cities = ["Bengaluru", "Mumbai", "Delhi"];
+  const start = Date.now();
+  const prices = await Promise.all(cities.map(getPrice));   // all requests at once
+  console.log(cities.map((c, i) => `${c}: Rs ${prices[i]}`).join(", "));
+  console.log(`three requests took about ${Math.round((Date.now() - start) / 50) * 50} ms, not 150`);
+
+  const cheap = prices.filter(p => p < 46).length;
+  const avg = prices.reduce((a, b) => a + b, 0) / prices.length;
+  console.log(`cheaper than Rs 46: ${cheap}, average Rs ${avg.toFixed(1)}`);
+}
+main();
+```
+
+**What you should see:** Three slow lookups finish together in about the time of one, because `Promise.all` waits for them in parallel. Then `filter` and `reduce` summarise the results.
+
+```text
+Bengaluru: Rs 42, Mumbai: Rs 48, Delhi: Rs 45
+three requests took about 50 ms, not 150
+cheaper than Rs 46: 2, average Rs 45.0
+```
+
 ## Go deeper (MTech / PhD level)
 
 Follow this list in order. For each paper, use the three passes in [How to read a research paper](../guides/how-to-read-a-paper.md).

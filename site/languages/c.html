@@ -103,6 +103,51 @@
 <li>Safer designs for old C code</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Rewrite one part of a small C program in a safer style and measure bugs found, speed and size.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> C is small and close to the machine: you control memory directly. Operating systems, databases and embedded devices are written in it. Learn types, <code>printf</code>, <code>if</code> and loops, functions and arrays first.</p>
+<p><strong>2. Confident.</strong> Learn <strong>pointers</strong> (variables that hold memory addresses), strings as arrays of characters, <code>struct</code>, header files, and compiling with <code>gcc -Wall</code>. Allocate memory with <code>malloc</code> and always <code>free</code> it.</p>
+<p><strong>3. Advanced.</strong> Advanced C: dynamic data structures, function pointers, the preprocessor, undefined behaviour and how to avoid it, debugging with gdb and sanitizers, and build systems (make).</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: memory models and concurrency, writing kernels and drivers, compiler optimisation effects and secure C (see M5).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+
+<span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Node</span> {</span>            <span class="hljs-comment">/* a linked list node */</span>
+    <span class="hljs-type">char</span> name[<span class="hljs-number">16</span>];
+    <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Node</span> *<span class="hljs-title">next</span>;</span>
+} Node;
+
+Node *<span class="hljs-title function_">push</span><span class="hljs-params">(Node *head, <span class="hljs-type">const</span> <span class="hljs-type">char</span> *name)</span> {
+    Node *n = <span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span> *n);           <span class="hljs-comment">/* ask for memory */</span>
+    <span class="hljs-keyword">if</span> (!n) { perror(<span class="hljs-string">&quot;malloc&quot;</span>); <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>); }
+    <span class="hljs-built_in">strncpy</span>(n-&gt;name, name, <span class="hljs-keyword">sizeof</span> n-&gt;name - <span class="hljs-number">1</span>);
+    n-&gt;name[<span class="hljs-keyword">sizeof</span> n-&gt;name - <span class="hljs-number">1</span>] = <span class="hljs-string">&#x27;\0&#x27;</span>;
+    n-&gt;next = head;
+    <span class="hljs-keyword">return</span> n;
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {
+    <span class="hljs-type">const</span> <span class="hljs-type">char</span> *stops[] = {<span class="hljs-string">&quot;Majestic&quot;</span>, <span class="hljs-string">&quot;Indiranagar&quot;</span>, <span class="hljs-string">&quot;Whitefield&quot;</span>};
+    Node *head = <span class="hljs-literal">NULL</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">3</span>; i++) head = push(head, stops[i]);
+
+    <span class="hljs-keyword">for</span> (Node *p = head; p; p = p-&gt;next)
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%s at address %p\n&quot;</span>, p-&gt;name, (<span class="hljs-type">void</span> *)p);
+
+    <span class="hljs-keyword">while</span> (head) {                          <span class="hljs-comment">/* give every byte back */</span>
+        Node *next = head-&gt;next;
+        <span class="hljs-built_in">free</span>(head);
+        head = next;
+    }
+    <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;all memory freed&quot;</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<p><strong>What you should see:</strong> Three stops printed in reverse order with the memory address where each lives, then every node freed. Pointers and manual memory are what make C fast and what make it dangerous.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Whitefield at address 0x555a2a64b2e0
+Indiranagar at address 0x555a2a64b2c0
+Majestic at address 0x555a2a64b2a0
+all memory freed</code></pre></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>

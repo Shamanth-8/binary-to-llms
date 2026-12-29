@@ -81,6 +81,51 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Take bugs from an open-source JavaScript project and count how many types would have caught.
 
+## Learn it, level by level
+
+**1. Beginner.** TypeScript is JavaScript with **types**: labels that say what kind of value a variable holds. The compiler checks them before the code runs, so many bugs are caught while you type.
+
+**2. Confident.** Learn basic types, interfaces and type aliases for objects, union types (`string | number`), optional fields, and generics for reusable functions. Turn on `strict` mode from day one.
+
+**3. Advanced.** Advanced TypeScript: discriminated unions for safe state handling, utility types (`Partial`, `Pick`, `Record`), type narrowing, typing React components and APIs, and configuring builds.
+
+**4. Master's level.** Master's level: the type system's design (structural typing, conditional and mapped types), type-level programming and compiler internals.
+
+## See it in code
+
+```typescript
+type Payment =
+  | { kind: "upi"; vpa: string; amount: number }
+  | { kind: "card"; last4: string; amount: number }
+  | { kind: "cash"; amount: number };
+
+function describe(p: Payment): string {
+  switch (p.kind) {                       // TypeScript knows which fields exist in each branch
+    case "upi":  return `UPI to ${p.vpa}: Rs ${p.amount}`;
+    case "card": return `Card ending ${p.last4}: Rs ${p.amount}`;
+    case "cash": return `Cash: Rs ${p.amount}`;
+  }
+}
+
+const payments: Payment[] = [
+  { kind: "upi", vpa: "asha@bank", amount: 250 },
+  { kind: "card", last4: "4242", amount: 1200 },
+  { kind: "cash", amount: 80 },
+];
+payments.forEach(p => console.log(describe(p)));
+const total: number = payments.reduce((sum, p) => sum + p.amount, 0);
+console.log(`total Rs ${total}`);
+```
+
+**What you should see:** Each payment is described correctly. If you wrote `p.vpa` in the card branch, TypeScript would refuse to compile, catching the bug before it runs.
+
+```text
+UPI to asha@bank: Rs 250
+Card ending 4242: Rs 1200
+Cash: Rs 80
+total Rs 1530
+```
+
 ## Go deeper (MTech / PhD level)
 
 Follow this list in order. For each paper, use the three passes in [How to read a research paper](../guides/how-to-read-a-paper.md).

@@ -79,6 +79,64 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Build a small container library and compare it with the standard one for speed and error messages.
 
+## Learn it, level by level
+
+**1. Beginner.** C++ adds classes, templates and a big standard library to C, while staying fast. Games, browsers, trading systems and engines use it. Start with types, loops, functions, `std::string` and `std::vector`.
+
+**2. Confident.** Learn classes, references, the standard containers (`vector`, `map`, `unordered_map`) and algorithms (`sort`, `find_if`), and **RAII**: objects that clean up after themselves when they go out of scope.
+
+**3. Advanced.** Advanced C++: smart pointers (`unique_ptr`, `shared_ptr`), move semantics, templates and concepts, lambdas, concurrency, and modern C++17 and C++20 style.
+
+**4. Master's level.** Master's level: the memory model, template metaprogramming, compiler behaviour and high-performance design (see M6).
+
+## See it in code
+
+```cpp
+#include <algorithm>
+#include <iostream>
+#include <memory>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+struct Train {
+    std::string name;
+    int minutes;
+    ~Train() { std::cout << "  (freed " << name << ")\n"; }   // RAII: cleanup is automatic
+};
+
+int main() {
+    std::vector<std::unique_ptr<Train>> trains;
+    trains.push_back(std::make_unique<Train>(Train{"Shatabdi", 300}));
+    trains.push_back(std::make_unique<Train>(Train{"Vande Bharat", 270}));
+    trains.push_back(std::make_unique<Train>(Train{"Express", 420}));
+
+    std::sort(trains.begin(), trains.end(),
+              [](const auto& a, const auto& b) { return a->minutes < b->minutes; });
+    for (const auto& t : trains) std::cout << t->name << ": " << t->minutes << " min\n";
+
+    std::unordered_map<std::string, int> fares{{"sleeper", 450}, {"AC 3-tier", 1150}};
+    std::cout << "AC 3-tier fare: Rs " << fares["AC 3-tier"] << "\n";
+    std::cout << "leaving main...\n";
+}
+```
+
+**What you should see:** Trains sorted by travel time with a lambda, a quick map lookup, and then each train freed automatically when the program ends: no `delete` anywhere.
+
+```text
+  (freed Shatabdi)
+  (freed Vande Bharat)
+  (freed Express)
+Vande Bharat: 270 min
+Shatabdi: 300 min
+Express: 420 min
+AC 3-tier fare: Rs 1150
+leaving main...
+  (freed Vande Bharat)
+  (freed Shatabdi)
+  (freed Express)
+```
+
 ## Go deeper (MTech / PhD level)
 
 Follow this list in order. For each paper, use the three passes in [How to read a research paper](../guides/how-to-read-a-paper.md).

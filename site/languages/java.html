@@ -102,6 +102,38 @@
 <li>Collector research</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Compare two garbage collectors on a realistic service and explain the pauses you see.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Java is a typed, object-oriented language that runs on the Java Virtual Machine (JVM), so the same program works on any computer. It powers Android, banks and huge business systems.</p>
+<p><strong>2. Confident.</strong> Learn classes and objects, methods, <code>if</code> and loops, arrays and the collections (<code>List</code>, <code>Map</code>), exceptions, and how to build with Maven or Gradle. Interfaces describe what an object can do.</p>
+<p><strong>3. Advanced.</strong> Advanced Java: generics, streams and lambdas, records, concurrency (threads, executors, virtual threads), testing with JUnit, and frameworks such as Spring Boot.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: the JVM&#39;s garbage collectors and JIT compiler, memory models for concurrency, performance tuning and language design (see G1).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-keyword">import</span> java.util.*;
+<span class="hljs-keyword">import</span> java.util.stream.*;
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Main</span> {
+    <span class="hljs-keyword">record</span> <span class="hljs-title class_">Student</span><span class="hljs-params">(String name, String city, <span class="hljs-type">int</span> marks)</span> {}
+
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> {
+        List&lt;Student&gt; students = List.of(
+            <span class="hljs-keyword">new</span> <span class="hljs-title class_">Student</span>(<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-string">&quot;Mysuru&quot;</span>, <span class="hljs-number">88</span>), <span class="hljs-keyword">new</span> <span class="hljs-title class_">Student</span>(<span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-string">&quot;Bengaluru&quot;</span>, <span class="hljs-number">72</span>),
+            <span class="hljs-keyword">new</span> <span class="hljs-title class_">Student</span>(<span class="hljs-string">&quot;Meera&quot;</span>, <span class="hljs-string">&quot;Bengaluru&quot;</span>, <span class="hljs-number">95</span>), <span class="hljs-keyword">new</span> <span class="hljs-title class_">Student</span>(<span class="hljs-string">&quot;Kiran&quot;</span>, <span class="hljs-string">&quot;Mysuru&quot;</span>, <span class="hljs-number">64</span>));
+
+        Map&lt;String, Double&gt; avgByCity = students.stream()
+            .collect(Collectors.groupingBy(Student::city, TreeMap::<span class="hljs-keyword">new</span>, Collectors.averagingInt(Student::marks)));
+        System.out.println(<span class="hljs-string">&quot;average by city: &quot;</span> + avgByCity);
+
+        <span class="hljs-type">String</span> <span class="hljs-variable">toppers</span> <span class="hljs-operator">=</span> students.stream()
+            .filter(s -&gt; s.marks() &gt;= <span class="hljs-number">85</span>)
+            .map(Student::name)
+            .sorted()
+            .collect(Collectors.joining(<span class="hljs-string">&quot;, &quot;</span>));
+        System.out.println(<span class="hljs-string">&quot;85 and above: &quot;</span> + toppers);
+    }
+}</code></pre></div>
+<p><strong>What you should see:</strong> Averages grouped by city and a sorted list of toppers, written as a stream pipeline over records. Run it directly with <code>java Main.java</code>.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">average by city: {Bengaluru=83.5, Mysuru=76.0}
+85 and above: Asha, Meera</code></pre></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>

@@ -98,6 +98,41 @@
 <li>Macros and compiler internals</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Wrap an unsafe data structure in a safe interface and argue carefully why it can never be misused.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Rust is as fast as C but its compiler refuses programs that would misuse memory. Learn variables (immutable by default), functions, <code>if</code>, <code>match</code> and loops, and <code>cargo</code>, which builds and runs projects.</p>
+<p><strong>2. Confident.</strong> Learn <strong>ownership</strong> (every value has one owner), <strong>borrowing</strong> (<code>&amp;</code> to look, <code>&amp;mut</code> to change), structs, enums, <code>Option</code> and <code>Result</code> instead of null and exceptions, and the standard collections.</p>
+<p><strong>3. Advanced.</strong> Advanced Rust: traits and generics, lifetimes, iterators, error handling with <code>?</code>, smart pointers, fearless concurrency with threads and channels, and async Rust.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: unsafe Rust and FFI, the borrow checker&#39;s theory, embedded and kernel Rust, and performance engineering (see G4).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">use</span> std::collections::HashMap;
+
+<span class="hljs-meta">#[derive(Debug)]</span>
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Reading</span> { <span class="hljs-title function_ invoke__">Temp</span>(<span class="hljs-type">f64</span>), Offline }
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">average</span>(readings: &amp;[Reading]) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">Option</span>&lt;<span class="hljs-type">f64</span>&gt; {        <span class="hljs-comment">// borrow the slice, do not take it</span>
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">temps</span>: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">f64</span>&gt; = readings.<span class="hljs-title function_ invoke__">iter</span>()
+        .<span class="hljs-title function_ invoke__">filter_map</span>(|r| <span class="hljs-keyword">match</span> r { Reading::<span class="hljs-title function_ invoke__">Temp</span>(t) =&gt; <span class="hljs-title function_ invoke__">Some</span>(*t), Reading::Offline =&gt; <span class="hljs-literal">None</span> })
+        .<span class="hljs-title function_ invoke__">collect</span>();
+    <span class="hljs-keyword">if</span> temps.<span class="hljs-title function_ invoke__">is_empty</span>() { <span class="hljs-literal">None</span> } <span class="hljs-keyword">else</span> { <span class="hljs-title function_ invoke__">Some</span>(temps.<span class="hljs-title function_ invoke__">iter</span>().sum::&lt;<span class="hljs-type">f64</span>&gt;() / temps.<span class="hljs-title function_ invoke__">len</span>() <span class="hljs-keyword">as</span> <span class="hljs-type">f64</span>) }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">sensors</span>: HashMap&lt;&amp;<span class="hljs-type">str</span>, <span class="hljs-type">Vec</span>&lt;Reading&gt;&gt; = HashMap::<span class="hljs-title function_ invoke__">new</span>();
+    sensors.<span class="hljs-title function_ invoke__">insert</span>(<span class="hljs-string">&quot;kitchen&quot;</span>, <span class="hljs-built_in">vec!</span>[Reading::<span class="hljs-title function_ invoke__">Temp</span>(<span class="hljs-number">29.5</span>), Reading::Offline, Reading::<span class="hljs-title function_ invoke__">Temp</span>(<span class="hljs-number">30.1</span>)]);
+    sensors.<span class="hljs-title function_ invoke__">insert</span>(<span class="hljs-string">&quot;garage&quot;</span>, <span class="hljs-built_in">vec!</span>[Reading::Offline, Reading::Offline]);
+
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">names</span>: <span class="hljs-type">Vec</span>&lt;_&gt; = sensors.<span class="hljs-title function_ invoke__">keys</span>().<span class="hljs-title function_ invoke__">collect</span>();
+    names.<span class="hljs-title function_ invoke__">sort</span>();
+    <span class="hljs-keyword">for</span> <span class="hljs-variable">name</span> <span class="hljs-keyword">in</span> names {
+        <span class="hljs-keyword">match</span> <span class="hljs-title function_ invoke__">average</span>(&amp;sensors[name]) {
+            <span class="hljs-title function_ invoke__">Some</span>(avg) =&gt; <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{name}: average {avg:.1} C&quot;</span>),
+            <span class="hljs-literal">None</span> =&gt; <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{name}: no readings, check the sensor&quot;</span>),
+        }
+    }
+}</code></pre></div>
+<p><strong>What you should see:</strong> The kitchen gets an average and the garage gets a warning instead of a crash, because <code>Option</code> forces the code to handle the &quot;no data&quot; case. The compiler checks all of it before the program runs.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">garage: no readings, check the sensor
+kitchen: average 29.8 C</code></pre></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>

@@ -80,10 +80,10 @@ Done means: "Learn it, level by level" (one paragraph each for Beginner, Confide
 - [ ] awk
 - [ ] bash
 - [ ] basic
-- [ ] c
+- [x] c
 - [ ] clojure
 - [ ] cobol
-- [ ] cpp
+- [x] cpp
 - [ ] crystal
 - [ ] csharp
 - [ ] css
@@ -99,13 +99,13 @@ Done means: "Learn it, level by level" (one paragraph each for Beginner, Confide
 - [ ] gdscript
 - [ ] gleam
 - [ ] glsl
-- [ ] go
+- [x] go
 - [ ] graphql
 - [ ] groovy
 - [ ] haskell
 - [ ] html
-- [ ] java
-- [ ] javascript
+- [x] java
+- [x] javascript
 - [ ] json-yaml
 - [ ] julia
 - [ ] kotlin
@@ -123,23 +123,23 @@ Done means: "Learn it, level by level" (one paragraph each for Beginner, Confide
 - [ ] php
 - [ ] powershell
 - [ ] prolog
-- [ ] python
+- [x] python
 - [ ] qsharp
 - [ ] r
 - [ ] regex
 - [ ] ruby
-- [ ] rust
+- [x] rust
 - [ ] sas
 - [ ] scala
 - [ ] scheme
 - [ ] scratch
 - [ ] smalltalk
 - [ ] solidity
-- [ ] sql
+- [x] sql
 - [ ] swift
 - [ ] tcl
 - [ ] terraform
-- [ ] typescript
+- [x] typescript
 - [ ] verilog
 - [ ] vhdl
 - [ ] visual-basic

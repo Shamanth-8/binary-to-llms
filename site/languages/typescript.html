@@ -100,6 +100,38 @@
 <li>Compiler internals</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Take bugs from an open-source JavaScript project and count how many types would have caught.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> TypeScript is JavaScript with <strong>types</strong>: labels that say what kind of value a variable holds. The compiler checks them before the code runs, so many bugs are caught while you type.</p>
+<p><strong>2. Confident.</strong> Learn basic types, interfaces and type aliases for objects, union types (<code>string | number</code>), optional fields, and generics for reusable functions. Turn on <code>strict</code> mode from day one.</p>
+<p><strong>3. Advanced.</strong> Advanced TypeScript: discriminated unions for safe state handling, utility types (<code>Partial</code>, <code>Pick</code>, <code>Record</code>), type narrowing, typing React components and APIs, and configuring builds.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: the type system&#39;s design (structural typing, conditional and mapped types), type-level programming and compiler internals.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Payment</span> =
+  | { <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;upi&quot;</span>; <span class="hljs-attr">vpa</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">amount</span>: <span class="hljs-built_in">number</span> }
+  | { <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;card&quot;</span>; <span class="hljs-attr">last4</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">amount</span>: <span class="hljs-built_in">number</span> }
+  | { <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;cash&quot;</span>; <span class="hljs-attr">amount</span>: <span class="hljs-built_in">number</span> };
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">describe</span>(<span class="hljs-params"><span class="hljs-attr">p</span>: <span class="hljs-title class_">Payment</span></span>): <span class="hljs-built_in">string</span> {
+  <span class="hljs-keyword">switch</span> (p.<span class="hljs-property">kind</span>) {                       <span class="hljs-comment">// TypeScript knows which fields exist in each branch</span>
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;upi&quot;</span>:  <span class="hljs-keyword">return</span> <span class="hljs-string">`UPI to <span class="hljs-subst">${p.vpa}</span>: Rs <span class="hljs-subst">${p.amount}</span>`</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;card&quot;</span>: <span class="hljs-keyword">return</span> <span class="hljs-string">`Card ending <span class="hljs-subst">${p.last4}</span>: Rs <span class="hljs-subst">${p.amount}</span>`</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;cash&quot;</span>: <span class="hljs-keyword">return</span> <span class="hljs-string">`Cash: Rs <span class="hljs-subst">${p.amount}</span>`</span>;
+  }
+}
+
+<span class="hljs-keyword">const</span> <span class="hljs-attr">payments</span>: <span class="hljs-title class_">Payment</span>[] = [
+  { <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;upi&quot;</span>, <span class="hljs-attr">vpa</span>: <span class="hljs-string">&quot;asha@bank&quot;</span>, <span class="hljs-attr">amount</span>: <span class="hljs-number">250</span> },
+  { <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;card&quot;</span>, <span class="hljs-attr">last4</span>: <span class="hljs-string">&quot;4242&quot;</span>, <span class="hljs-attr">amount</span>: <span class="hljs-number">1200</span> },
+  { <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;cash&quot;</span>, <span class="hljs-attr">amount</span>: <span class="hljs-number">80</span> },
+];
+payments.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">p</span> =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">describe</span>(p)));
+<span class="hljs-keyword">const</span> <span class="hljs-attr">total</span>: <span class="hljs-built_in">number</span> = payments.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, p</span>) =&gt;</span> sum + p.<span class="hljs-property">amount</span>, <span class="hljs-number">0</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`total Rs <span class="hljs-subst">${total}</span>`</span>);</code></pre></div>
+<p><strong>What you should see:</strong> Each payment is described correctly. If you wrote <code>p.vpa</code> in the card branch, TypeScript would refuse to compile, catching the bug before it runs.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">UPI to asha@bank: Rs 250
+Card ending 4242: Rs 1200
+Cash: Rs 80
+total Rs 1530</code></pre></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>

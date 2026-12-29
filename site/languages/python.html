@@ -96,6 +96,43 @@
 <li>Reproducible research code</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Speed up one real script in three ways, such as better algorithms, NumPy and compiled code, and explain each gain.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Python reads almost like English, so it is the usual first language. Learn variables, numbers and strings, <code>if</code>, <code>for</code> and <code>while</code>, and lists and dictionaries. Indentation (spaces at the start of a line) shows which lines belong together.</p>
+<p><strong>2. Confident.</strong> Write functions, read and write files, handle errors with <code>try</code> and <code>except</code>, and use modules from the standard library. Learn virtual environments and <code>pip</code>, then a few key libraries for your field (pandas for data, requests for the web).</p>
+<p><strong>3. Advanced.</strong> Advanced Python: classes and dataclasses, generators and iterators, decorators, context managers (<code>with</code>), type hints checked by a tool, testing with pytest, and <code>asyncio</code> for many network tasks at once. Know when to reach for NumPy because pure loops are slow.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: how CPython runs code (bytecode, reference counting, the GIL and its removal in newer versions), writing C or Rust extensions, packaging, and profiling large programs.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> dataclasses <span class="hljs-keyword">import</span> dataclass
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
+<span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> lru_cache
+
+<span class="hljs-meta">@dataclass</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Order</span>:
+    dish: <span class="hljs-built_in">str</span>
+    price: <span class="hljs-built_in">int</span>
+
+orders = [Order(<span class="hljs-string">&quot;dosa&quot;</span>, <span class="hljs-number">60</span>), Order(<span class="hljs-string">&quot;idli&quot;</span>, <span class="hljs-number">40</span>), Order(<span class="hljs-string">&quot;dosa&quot;</span>, <span class="hljs-number">60</span>), Order(<span class="hljs-string">&quot;vada&quot;</span>, <span class="hljs-number">30</span>)]
+popular = Counter(o.dish <span class="hljs-keyword">for</span> o <span class="hljs-keyword">in</span> orders)                      <span class="hljs-comment"># count with one line</span>
+total = <span class="hljs-built_in">sum</span>(o.price <span class="hljs-keyword">for</span> o <span class="hljs-keyword">in</span> orders)                           <span class="hljs-comment"># a generator expression</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;most ordered: <span class="hljs-subst">{popular.most_common(<span class="hljs-number">1</span>)[<span class="hljs-number">0</span>]}</span>, takings Rs <span class="hljs-subst">{total}</span>&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">squares</span>():                                                 <span class="hljs-comment"># a generator: values on demand</span>
+    n = <span class="hljs-number">1</span>
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+        <span class="hljs-keyword">yield</span> n * n
+        n += <span class="hljs-number">1</span>
+
+gen = squares()
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;first five squares:&quot;</span>, [<span class="hljs-built_in">next</span>(gen) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">5</span>)])
+
+<span class="hljs-meta">@lru_cache(<span class="hljs-params">maxsize=<span class="hljs-literal">None</span></span>)                                       </span><span class="hljs-comment"># a decorator that remembers answers</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fib</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">return</span> n <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span> <span class="hljs-keyword">else</span> fib(n - <span class="hljs-number">1</span>) + fib(n - <span class="hljs-number">2</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;fib(90) =&quot;</span>, fib(<span class="hljs-number">90</span>))</code></pre></div>
+<p><strong>What you should see:</strong> A dataclass with counting in one line, a generator that makes squares only when asked, and a decorator that makes a slow recursive function instant.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">most ordered: (&#39;dosa&#39;, 2), takings Rs 190
+first five squares: [1, 4, 9, 16, 25]
+fib(90) = 2880067194370816120</code></pre></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>

@@ -101,6 +101,51 @@
 <li>Language evolution</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Build a small container library and compare it with the standard one for speed and error messages.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> C++ adds classes, templates and a big standard library to C, while staying fast. Games, browsers, trading systems and engines use it. Start with types, loops, functions, <code>std::string</code> and <code>std::vector</code>.</p>
+<p><strong>2. Confident.</strong> Learn classes, references, the standard containers (<code>vector</code>, <code>map</code>, <code>unordered_map</code>) and algorithms (<code>sort</code>, <code>find_if</code>), and <strong>RAII</strong>: objects that clean up after themselves when they go out of scope.</p>
+<p><strong>3. Advanced.</strong> Advanced C++: smart pointers (<code>unique_ptr</code>, <code>shared_ptr</code>), move semantics, templates and concepts, lambdas, concurrency, and modern C++17 and C++20 style.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: the memory model, template metaprogramming, compiler behaviour and high-performance design (see M6).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;memory&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unordered_map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Train</span> {
+    std::string name;
+    <span class="hljs-type">int</span> minutes;
+    ~<span class="hljs-built_in">Train</span>() { std::cout &lt;&lt; <span class="hljs-string">&quot;  (freed &quot;</span> &lt;&lt; name &lt;&lt; <span class="hljs-string">&quot;)\n&quot;</span>; }   <span class="hljs-comment">// RAII: cleanup is automatic</span>
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::vector&lt;std::unique_ptr&lt;Train&gt;&gt; trains;
+    trains.<span class="hljs-built_in">push_back</span>(std::<span class="hljs-built_in">make_unique</span>&lt;Train&gt;(Train{<span class="hljs-string">&quot;Shatabdi&quot;</span>, <span class="hljs-number">300</span>}));
+    trains.<span class="hljs-built_in">push_back</span>(std::<span class="hljs-built_in">make_unique</span>&lt;Train&gt;(Train{<span class="hljs-string">&quot;Vande Bharat&quot;</span>, <span class="hljs-number">270</span>}));
+    trains.<span class="hljs-built_in">push_back</span>(std::<span class="hljs-built_in">make_unique</span>&lt;Train&gt;(Train{<span class="hljs-string">&quot;Express&quot;</span>, <span class="hljs-number">420</span>}));
+
+    std::<span class="hljs-built_in">sort</span>(trains.<span class="hljs-built_in">begin</span>(), trains.<span class="hljs-built_in">end</span>(),
+              [](<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; a, <span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; b) { <span class="hljs-keyword">return</span> a-&gt;minutes &lt; b-&gt;minutes; });
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; t : trains) std::cout &lt;&lt; t-&gt;name &lt;&lt; <span class="hljs-string">&quot;: &quot;</span> &lt;&lt; t-&gt;minutes &lt;&lt; <span class="hljs-string">&quot; min\n&quot;</span>;
+
+    std::unordered_map&lt;std::string, <span class="hljs-type">int</span>&gt; fares{{<span class="hljs-string">&quot;sleeper&quot;</span>, <span class="hljs-number">450</span>}, {<span class="hljs-string">&quot;AC 3-tier&quot;</span>, <span class="hljs-number">1150</span>}};
+    std::cout &lt;&lt; <span class="hljs-string">&quot;AC 3-tier fare: Rs &quot;</span> &lt;&lt; fares[<span class="hljs-string">&quot;AC 3-tier&quot;</span>] &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; <span class="hljs-string">&quot;leaving main...\n&quot;</span>;
+}</code></pre></div>
+<p><strong>What you should see:</strong> Trains sorted by travel time with a lambda, a quick map lookup, and then each train freed automatically when the program ends: no <code>delete</code> anywhere.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">  (freed Shatabdi)
+  (freed Vande Bharat)
+  (freed Express)
+Vande Bharat: 270 min
+Shatabdi: 300 min
+Express: 420 min
+AC 3-tier fare: Rs 1150
+leaving main...
+  (freed Vande Bharat)
+  (freed Shatabdi)
+  (freed Express)</code></pre></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>

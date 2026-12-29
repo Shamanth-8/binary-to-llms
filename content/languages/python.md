@@ -77,6 +77,56 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Speed up one real script in three ways, such as better algorithms, NumPy and compiled code, and explain each gain.
 
+## Learn it, level by level
+
+**1. Beginner.** Python reads almost like English, so it is the usual first language. Learn variables, numbers and strings, `if`, `for` and `while`, and lists and dictionaries. Indentation (spaces at the start of a line) shows which lines belong together.
+
+**2. Confident.** Write functions, read and write files, handle errors with `try` and `except`, and use modules from the standard library. Learn virtual environments and `pip`, then a few key libraries for your field (pandas for data, requests for the web).
+
+**3. Advanced.** Advanced Python: classes and dataclasses, generators and iterators, decorators, context managers (`with`), type hints checked by a tool, testing with pytest, and `asyncio` for many network tasks at once. Know when to reach for NumPy because pure loops are slow.
+
+**4. Master's level.** Master's level: how CPython runs code (bytecode, reference counting, the GIL and its removal in newer versions), writing C or Rust extensions, packaging, and profiling large programs.
+
+## See it in code
+
+```python
+from dataclasses import dataclass
+from collections import Counter
+from functools import lru_cache
+
+@dataclass
+class Order:
+    dish: str
+    price: int
+
+orders = [Order("dosa", 60), Order("idli", 40), Order("dosa", 60), Order("vada", 30)]
+popular = Counter(o.dish for o in orders)                      # count with one line
+total = sum(o.price for o in orders)                           # a generator expression
+print(f"most ordered: {popular.most_common(1)[0]}, takings Rs {total}")
+
+def squares():                                                 # a generator: values on demand
+    n = 1
+    while True:
+        yield n * n
+        n += 1
+
+gen = squares()
+print("first five squares:", [next(gen) for _ in range(5)])
+
+@lru_cache(maxsize=None)                                       # a decorator that remembers answers
+def fib(n):
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+print("fib(90) =", fib(90))
+```
+
+**What you should see:** A dataclass with counting in one line, a generator that makes squares only when asked, and a decorator that makes a slow recursive function instant.
+
+```text
+most ordered: ('dosa', 2), takings Rs 190
+first five squares: [1, 4, 9, 16, 25]
+fib(90) = 2880067194370816120
+```
+
 ## Go deeper (MTech / PhD level)
 
 Follow this list in order. For each paper, use the three passes in [How to read a research paper](../guides/how-to-read-a-paper.md).

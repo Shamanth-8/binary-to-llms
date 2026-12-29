@@ -83,6 +83,51 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Compare two garbage collectors on a realistic service and explain the pauses you see.
 
+## Learn it, level by level
+
+**1. Beginner.** Java is a typed, object-oriented language that runs on the Java Virtual Machine (JVM), so the same program works on any computer. It powers Android, banks and huge business systems.
+
+**2. Confident.** Learn classes and objects, methods, `if` and loops, arrays and the collections (`List`, `Map`), exceptions, and how to build with Maven or Gradle. Interfaces describe what an object can do.
+
+**3. Advanced.** Advanced Java: generics, streams and lambdas, records, concurrency (threads, executors, virtual threads), testing with JUnit, and frameworks such as Spring Boot.
+
+**4. Master's level.** Master's level: the JVM's garbage collectors and JIT compiler, memory models for concurrency, performance tuning and language design (see G1).
+
+## See it in code
+
+```java
+import java.util.*;
+import java.util.stream.*;
+
+public class Main {
+    record Student(String name, String city, int marks) {}
+
+    public static void main(String[] args) {
+        List<Student> students = List.of(
+            new Student("Asha", "Mysuru", 88), new Student("Ravi", "Bengaluru", 72),
+            new Student("Meera", "Bengaluru", 95), new Student("Kiran", "Mysuru", 64));
+
+        Map<String, Double> avgByCity = students.stream()
+            .collect(Collectors.groupingBy(Student::city, TreeMap::new, Collectors.averagingInt(Student::marks)));
+        System.out.println("average by city: " + avgByCity);
+
+        String toppers = students.stream()
+            .filter(s -> s.marks() >= 85)
+            .map(Student::name)
+            .sorted()
+            .collect(Collectors.joining(", "));
+        System.out.println("85 and above: " + toppers);
+    }
+}
+```
+
+**What you should see:** Averages grouped by city and a sorted list of toppers, written as a stream pipeline over records. Run it directly with `java Main.java`.
+
+```text
+average by city: {Bengaluru=83.5, Mysuru=76.0}
+85 and above: Asha, Meera
+```
+
 ## Go deeper (MTech / PhD level)
 
 Follow this list in order. For each paper, use the three passes in [How to read a research paper](../guides/how-to-read-a-paper.md).

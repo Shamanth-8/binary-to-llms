@@ -79,6 +79,54 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Wrap an unsafe data structure in a safe interface and argue carefully why it can never be misused.
 
+## Learn it, level by level
+
+**1. Beginner.** Rust is as fast as C but its compiler refuses programs that would misuse memory. Learn variables (immutable by default), functions, `if`, `match` and loops, and `cargo`, which builds and runs projects.
+
+**2. Confident.** Learn **ownership** (every value has one owner), **borrowing** (`&` to look, `&mut` to change), structs, enums, `Option` and `Result` instead of null and exceptions, and the standard collections.
+
+**3. Advanced.** Advanced Rust: traits and generics, lifetimes, iterators, error handling with `?`, smart pointers, fearless concurrency with threads and channels, and async Rust.
+
+**4. Master's level.** Master's level: unsafe Rust and FFI, the borrow checker's theory, embedded and kernel Rust, and performance engineering (see G4).
+
+## See it in code
+
+```rust
+use std::collections::HashMap;
+
+#[derive(Debug)]
+enum Reading { Temp(f64), Offline }
+
+fn average(readings: &[Reading]) -> Option<f64> {        // borrow the slice, do not take it
+    let temps: Vec<f64> = readings.iter()
+        .filter_map(|r| match r { Reading::Temp(t) => Some(*t), Reading::Offline => None })
+        .collect();
+    if temps.is_empty() { None } else { Some(temps.iter().sum::<f64>() / temps.len() as f64) }
+}
+
+fn main() {
+    let mut sensors: HashMap<&str, Vec<Reading>> = HashMap::new();
+    sensors.insert("kitchen", vec![Reading::Temp(29.5), Reading::Offline, Reading::Temp(30.1)]);
+    sensors.insert("garage", vec![Reading::Offline, Reading::Offline]);
+
+    let mut names: Vec<_> = sensors.keys().collect();
+    names.sort();
+    for name in names {
+        match average(&sensors[name]) {
+            Some(avg) => println!("{name}: average {avg:.1} C"),
+            None => println!("{name}: no readings, check the sensor"),
+        }
+    }
+}
+```
+
+**What you should see:** The kitchen gets an average and the garage gets a warning instead of a crash, because `Option` forces the code to handle the "no data" case. The compiler checks all of it before the program runs.
+
+```text
+garage: no readings, check the sensor
+kitchen: average 29.8 C
+```
+
 ## Go deeper (MTech / PhD level)
 
 Follow this list in order. For each paper, use the three passes in [How to read a research paper](../guides/how-to-read-a-paper.md).
