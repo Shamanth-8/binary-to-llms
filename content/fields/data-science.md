@@ -56,6 +56,52 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Estimate a cause from observational data in two ways, state every assumption and test how fragile the answer is.
 
+## Learn it, level by level
+
+**1. Beginner.** Data science uses statistics and code to find patterns and test ideas. The first tools are **descriptive statistics** (mean, spread), **probability**, and plots that let you look before you model.
+
+**2. Confident.** A **model** learns a rule from examples. Always keep a **test set** the model never sees while learning, and judge it only there; otherwise you measure memory, not skill. Start with simple models such as linear regression, and compare against a baseline.
+
+**3. Advanced.** Advanced work means feature engineering, cross-validation, handling imbalanced data, explaining models (feature importance, SHAP), and running experiments whose results hold up when repeated.
+
+**4. Master's level.** Master's level: statistical learning theory, Bayesian methods, causal inference, and reproducing research results from papers.
+
+## See it in code
+
+```python
+import random
+random.seed(1)
+
+# Made-up data: flat size (sq ft) -> rent (Rs), with noise.
+sizes = [random.randint(400, 1600) for _ in range(60)]
+rents = [8000 + 18 * s + random.gauss(0, 2500) for s in sizes]
+train, test = list(zip(sizes, rents))[:45], list(zip(sizes, rents))[45:]
+
+# Least-squares line, fitted on the training set only.
+xs, ys = zip(*train)
+mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+slope = sum((x - mx) * (y - my) for x, y in train) / sum((x - mx) ** 2 for x in xs)
+intercept = my - slope * mx
+
+def r2(data):
+    m = sum(y for _, y in data) / len(data)
+    ss_res = sum((y - (intercept + slope * x)) ** 2 for x, y in data)
+    ss_tot = sum((y - m) ** 2 for _, y in data)
+    return 1 - ss_res / ss_tot
+
+print(f"rent = {intercept:,.0f} + {slope:.1f} x size")
+print(f"R^2 on training data {r2(train):.2f}, on unseen test data {r2(test):.2f}")
+print(f"predicted rent for 1,000 sq ft: Rs {intercept + slope * 1000:,.0f}")
+```
+
+**What you should see:** A fitted line close to the true rule (about 8,000 + 18 x size), and an R-squared on the test set. The test number is the honest one.
+
+```text
+rent = 8,095 + 17.3 x size
+R^2 on training data 0.86, on unseen test data 0.89
+predicted rent for 1,000 sq ft: Rs 25,394
+```
+
 ## Tools you will meet
 
 - Jupyter

@@ -55,6 +55,52 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Take one hard problem, such as delivery routes, and compare an exact, an approximate and a quick-guess solution on the same data.
 
+## Learn it, level by level
+
+**1. Beginner.** An **algorithm** is a recipe that always finishes with the right answer. A **data structure** is a way of arranging data so that some jobs are fast: a list keeps order, a dictionary (hash table) finds things by name almost instantly.
+
+**2. Confident.** **Big-O** describes how the work grows with the input. Looking through every item is O(n). Binary search on sorted data halves the search each step, O(log n): a million items take about 20 looks. Sorting well takes O(n log n).
+
+**3. Advanced.** Families of techniques solve most problems: divide and conquer, greedy choices, dynamic programming (remember answers to sub-problems), and graph searches (BFS, DFS, Dijkstra). Picking the right structure, such as a heap or a trie, often matters more than clever code.
+
+**4. Master's level.** Master's level means proofs of correctness and running time, amortised and randomised analysis, approximation algorithms for hard problems, and reading research on algorithms for massive data.
+
+## See it in code
+
+```python
+import bisect
+
+def linear_steps(items, target):
+    for steps, x in enumerate(items, 1):
+        if x == target:
+            return steps
+    return len(items)
+
+def binary_steps(items, target):
+    lo, hi, steps = 0, len(items) - 1, 0
+    while lo <= hi:
+        steps += 1
+        mid = (lo + hi) // 2
+        if items[mid] == target:
+            return steps
+        lo, hi = (mid + 1, hi) if items[mid] < target else (lo, mid - 1)
+    return steps
+
+phone_book = list(range(0, 2_000_000, 2))      # one million sorted numbers
+target = 1_999_998
+print("linear search looks:", linear_steps(phone_book, target))
+print("binary search looks:", binary_steps(phone_book, target))
+print("Python's bisect finds index", bisect.bisect_left(phone_book, target))
+```
+
+**What you should see:** Linear search needs a million looks; binary search needs about 20. That gap is what Big-O measures.
+
+```text
+linear search looks: 1000000
+binary search looks: 20
+Python's bisect finds index 999999
+```
+
 ## Tools you will meet
 
 - Python

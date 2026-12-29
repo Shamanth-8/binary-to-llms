@@ -87,6 +87,37 @@
 <li>Data quality as a research problem</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Compare a nightly and a streaming version of one pipeline for cost, delay and correctness.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Data engineers build the pipes that bring clean data to analysts and models. The basic pattern is <strong>ETL</strong>: extract data from a source, transform (clean, join, reshape) it, and load it into a database or warehouse.</p>
+<p><strong>2. Confident.</strong> Pipelines must be <strong>repeatable</strong>: running one twice should not double the data (this is called <strong>idempotent</strong>). Learn SQL deeply, file formats such as CSV, JSON and Parquet, and a scheduler that runs jobs in order (Airflow, Dagster).</p>
+<p><strong>3. Advanced.</strong> At scale, you process data in batches or streams with tools like Spark and Kafka, model warehouses for fast queries, track data quality with tests, and record where every column came from (lineage).</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s-level topics: distributed query engines, exactly-once streaming, lakehouse table formats, and the cost and governance trade-offs of large data platforms.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> csv, io, sqlite3
+
+raw = <span class="hljs-string">&quot;&quot;&quot;order_id,city,amount
+101, Bengaluru ,1200
+102,bangalore,
+103,Mysuru,850
+101, Bengaluru ,1200
+104,MUMBAI,2300&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">transform</span>(<span class="hljs-params">rows</span>):
+    fix = {<span class="hljs-string">&quot;bangalore&quot;</span>: <span class="hljs-string">&quot;Bengaluru&quot;</span>, <span class="hljs-string">&quot;bengaluru&quot;</span>: <span class="hljs-string">&quot;Bengaluru&quot;</span>}
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> rows:
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> r[<span class="hljs-string">&quot;amount&quot;</span>].strip():
+            <span class="hljs-keyword">continue</span>                                    <span class="hljs-comment"># drop rows with no amount</span>
+        city = r[<span class="hljs-string">&quot;city&quot;</span>].strip().lower()
+        <span class="hljs-keyword">yield</span> <span class="hljs-built_in">int</span>(r[<span class="hljs-string">&quot;order_id&quot;</span>]), fix.get(city, city.title()), <span class="hljs-built_in">int</span>(r[<span class="hljs-string">&quot;amount&quot;</span>])
+
+db = sqlite3.connect(<span class="hljs-string">&quot;:memory:&quot;</span>)
+db.execute(<span class="hljs-string">&quot;CREATE TABLE orders (order_id INTEGER PRIMARY KEY, city TEXT, amount INTEGER)&quot;</span>)
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>):                                      <span class="hljs-comment"># run the pipeline twice</span>
+    rows = transform(csv.DictReader(io.StringIO(raw)))
+    db.executemany(<span class="hljs-string">&quot;INSERT OR REPLACE INTO orders VALUES (?, ?, ?)&quot;</span>, rows)
+<span class="hljs-built_in">print</span>(db.execute(<span class="hljs-string">&quot;SELECT city, COUNT(*), SUM(amount) FROM orders GROUP BY city&quot;</span>).fetchall())</code></pre></div>
+<p><strong>What you should see:</strong> Three clean cities with one row each, even though the pipeline ran twice and the input had a duplicate, a blank and messy spellings. That is idempotent loading.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">[(&#39;Bengaluru&#39;, 1, 1200), (&#39;Mumbai&#39;, 1, 2300), (&#39;Mysuru&#39;, 1, 850)]</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Apache Spark</li>

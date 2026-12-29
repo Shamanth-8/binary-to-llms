@@ -85,6 +85,35 @@
 <li>Scheduling</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Answer the same question exactly and with a sketch, and chart error against memory.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Big data means data too large or too fast for one computer. The answer is to split the work across many machines that each handle a piece, then combine the results.</p>
+<p><strong>2. Confident.</strong> The classic pattern is <strong>MapReduce</strong>: <strong>map</strong> turns each record into key-value pairs, <strong>shuffle</strong> groups pairs with the same key, and <strong>reduce</strong> combines each group. Word counts, page views per city and error counts per server all fit it. Spark does the same in memory, much faster.</p>
+<p><strong>3. Advanced.</strong> <strong>Streaming</strong> handles data as it arrives (payments, clicks, sensor readings) with tools like Kafka and Flink, using time windows. You learn partitioning, skew (one key with far too much data) and how to recover when a machine fails.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: distributed systems theory, exactly-once processing, approximate algorithms for huge data (HyperLogLog, count-min sketch) and the economics of large clusters.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> defaultdict
+<span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> chain
+
+logs = [<span class="hljs-string">&quot;GET /home 200&quot;</span>, <span class="hljs-string">&quot;GET /pay 500&quot;</span>, <span class="hljs-string">&quot;POST /pay 200&quot;</span>,
+        <span class="hljs-string">&quot;GET /home 200&quot;</span>, <span class="hljs-string">&quot;GET /pay 500&quot;</span>, <span class="hljs-string">&quot;GET /about 404&quot;</span>]
+chunks = [logs[<span class="hljs-number">0</span>:<span class="hljs-number">2</span>], logs[<span class="hljs-number">2</span>:<span class="hljs-number">4</span>], logs[<span class="hljs-number">4</span>:<span class="hljs-number">6</span>]]          <span class="hljs-comment"># pretend each chunk is on a different machine</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">map_chunk</span>(<span class="hljs-params">lines</span>):                               <span class="hljs-comment"># runs on each machine</span>
+    <span class="hljs-keyword">return</span> [(line.split()[<span class="hljs-number">2</span>], <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> lines]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">shuffle</span>(<span class="hljs-params">pairs</span>):                                 <span class="hljs-comment"># the network groups pairs by key</span>
+    groups = defaultdict(<span class="hljs-built_in">list</span>)
+    <span class="hljs-keyword">for</span> key, value <span class="hljs-keyword">in</span> pairs:
+        groups[key].append(value)
+    <span class="hljs-keyword">return</span> groups
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">reduce_group</span>(<span class="hljs-params">key, values</span>):                      <span class="hljs-comment"># runs once per key</span>
+    <span class="hljs-keyword">return</span> key, <span class="hljs-built_in">sum</span>(values)
+
+mapped = chain.from_iterable(map_chunk(c) <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> chunks)
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">sorted</span>(reduce_group(k, v) <span class="hljs-keyword">for</span> k, v <span class="hljs-keyword">in</span> shuffle(mapped).items()))</code></pre></div>
+<p><strong>What you should see:</strong> <code>[(&#39;200&#39;, 3), (&#39;404&#39;, 1), (&#39;500&#39;, 2)]</code>: status-code counts built from three separate chunks, the way Hadoop and Spark do it across thousands of machines.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">[(&#39;200&#39;, 3), (&#39;404&#39;, 1), (&#39;500&#39;, 2)]</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Apache Spark</li>

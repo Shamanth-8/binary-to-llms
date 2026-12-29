@@ -86,6 +86,39 @@
 <li>Lower bounds, streaming and online algorithms</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Take one hard problem, such as delivery routes, and compare an exact, an approximate and a quick-guess solution on the same data.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> An <strong>algorithm</strong> is a recipe that always finishes with the right answer. A <strong>data structure</strong> is a way of arranging data so that some jobs are fast: a list keeps order, a dictionary (hash table) finds things by name almost instantly.</p>
+<p><strong>2. Confident.</strong> <strong>Big-O</strong> describes how the work grows with the input. Looking through every item is O(n). Binary search on sorted data halves the search each step, O(log n): a million items take about 20 looks. Sorting well takes O(n log n).</p>
+<p><strong>3. Advanced.</strong> Families of techniques solve most problems: divide and conquer, greedy choices, dynamic programming (remember answers to sub-problems), and graph searches (BFS, DFS, Dijkstra). Picking the right structure, such as a heap or a trie, often matters more than clever code.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level means proofs of correctness and running time, amortised and randomised analysis, approximation algorithms for hard problems, and reading research on algorithms for massive data.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> bisect
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">linear_steps</span>(<span class="hljs-params">items, target</span>):
+    <span class="hljs-keyword">for</span> steps, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(items, <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">if</span> x == target:
+            <span class="hljs-keyword">return</span> steps
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(items)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">binary_steps</span>(<span class="hljs-params">items, target</span>):
+    lo, hi, steps = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(items) - <span class="hljs-number">1</span>, <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> lo &lt;= hi:
+        steps += <span class="hljs-number">1</span>
+        mid = (lo + hi) // <span class="hljs-number">2</span>
+        <span class="hljs-keyword">if</span> items[mid] == target:
+            <span class="hljs-keyword">return</span> steps
+        lo, hi = (mid + <span class="hljs-number">1</span>, hi) <span class="hljs-keyword">if</span> items[mid] &lt; target <span class="hljs-keyword">else</span> (lo, mid - <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> steps
+
+phone_book = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-number">2_000_000</span>, <span class="hljs-number">2</span>))      <span class="hljs-comment"># one million sorted numbers</span>
+target = <span class="hljs-number">1_999_998</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;linear search looks:&quot;</span>, linear_steps(phone_book, target))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;binary search looks:&quot;</span>, binary_steps(phone_book, target))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Python&#x27;s bisect finds index&quot;</span>, bisect.bisect_left(phone_book, target))</code></pre></div>
+<p><strong>What you should see:</strong> Linear search needs a million looks; binary search needs about 20. That gap is what Big-O measures.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">linear search looks: 1000000
+binary search looks: 20
+Python&#39;s bisect finds index 999999</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Python</li>

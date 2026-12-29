@@ -86,6 +86,31 @@
 <li>Information theory</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Reproduce one classic random-graph result in code and explain where the theory and your numbers part ways.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Discrete maths is the maths of separate things: true and false, whole numbers, sets and connections. <strong>Logic</strong> gives you AND, OR, NOT and &quot;if ... then&quot;, the same rules inside every <code>if</code> statement and every chip.</p>
+<p><strong>2. Confident.</strong> <strong>Sets</strong> and <strong>functions</strong> describe collections and mappings. <strong>Counting</strong> (permutations and combinations) tells you how many passwords or test cases exist. <strong>Modular arithmetic</strong>, clock arithmetic, runs hashing and cryptography.</p>
+<p><strong>3. Advanced.</strong> <strong>Proof</strong> turns a hunch into a certainty: by induction, by contradiction, or by construction. <strong>Graphs</strong> (dots and lines) model maps, networks and dependencies. <strong>Probability</strong> on discrete outcomes underpins randomised algorithms.</p>
+<p><strong>4. Master&#39;s level.</strong> At master&#39;s level you meet generating functions, recurrences, combinatorial designs, and the number theory behind modern cryptography, with every claim proved.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> product
+<span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> comb
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;p     q     p -&gt; q&quot;</span>)
+<span class="hljs-keyword">for</span> p, q <span class="hljs-keyword">in</span> product([<span class="hljs-literal">True</span>, <span class="hljs-literal">False</span>], repeat=<span class="hljs-number">2</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{p!s:<span class="hljs-number">5</span>}</span> <span class="hljs-subst">{q!s:<span class="hljs-number">5</span>}</span> <span class="hljs-subst">{(<span class="hljs-keyword">not</span> p) <span class="hljs-keyword">or</span> q}</span>&quot;</span>)     <span class="hljs-comment"># &#x27;if p then q&#x27; is false only when p is true and q is false</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Ways to pick 3 test cases from 10:&quot;</span>, comb(<span class="hljs-number">10</span>, <span class="hljs-number">3</span>))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;4-digit PINs:&quot;</span>, <span class="hljs-number">10</span> ** <span class="hljs-number">4</span>, <span class="hljs-string">&quot;| 8-letter lowercase passwords:&quot;</span>, <span class="hljs-number">26</span> ** <span class="hljs-number">8</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Clock arithmetic: 9 o&#x27;clock + 5 hours =&quot;</span>, (<span class="hljs-number">9</span> + <span class="hljs-number">5</span>) % <span class="hljs-number">12</span>, <span class="hljs-string">&quot;o&#x27;clock&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> A truth table where <code>p -&gt; q</code> is false in only one row, then counts of test cases and passwords, then clock arithmetic giving 2.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">p     q     p -&gt; q
+True  True  True
+True  False False
+False True  True
+False False True
+Ways to pick 3 test cases from 10: 120
+4-digit PINs: 10000 | 8-letter lowercase passwords: 208827064576
+Clock arithmetic: 9 o&#39;clock + 5 hours = 2 o&#39;clock</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Python</li>

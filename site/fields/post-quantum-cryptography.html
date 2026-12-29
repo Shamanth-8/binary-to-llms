@@ -90,6 +90,29 @@
 <li>Quantum amplitude estimation for risk analysis</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Implement ML-KEM from FIPS 203 for learning only, pass the official test vectors, then measure whether decapsulation time leaks anything about the secret.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Today&#39;s public-key locks (RSA, elliptic curves) rest on factoring and discrete logarithms. Shor&#39;s algorithm solves both on a large quantum computer. Symmetric ciphers and hashes only lose half their strength to Grover&#39;s algorithm, so AES-256 stays safe.</p>
+<p><strong>2. Confident.</strong> The replacements rest on other hard problems. <strong>Learning with errors</strong> hides a secret behind slightly noisy equations; ML-KEM (key exchange) and ML-DSA (signatures) use it. <strong>Hash-based</strong> signatures (SLH-DSA) need only a hash function. Keys and signatures are larger than before, but practical.</p>
+<p><strong>3. Advanced.</strong> Real migration starts with an <strong>inventory</strong> of where vulnerable crypto lives, ranks systems by <strong>quantum risk</strong> (data lifetime plus migration time against the time to a quantum computer), deploys <strong>hybrid</strong> key exchange, and builds <strong>crypto-agility</strong> so the next change is easy.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: security reductions, concrete parameter estimates with lattice reduction, constant-time implementation and side channels, and the open question of how fast large fault-tolerant quantum computers will arrive.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># How many guesses does brute force need? Classical vs Grover (about the square root).</span>
+<span class="hljs-keyword">for</span> name, bits <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;AES-128&quot;</span>, <span class="hljs-number">128</span>), (<span class="hljs-string">&quot;AES-256&quot;</span>, <span class="hljs-number">256</span>)]:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name}</span>: classical 2^<span class="hljs-subst">{bits}</span> guesses, Grover about 2^<span class="hljs-subst">{bits // <span class="hljs-number">2</span>}</span>&quot;</span>)
+
+<span class="hljs-comment"># Shor breaks RSA and elliptic curves outright, so key size does not save them.</span>
+sizes = {<span class="hljs-string">&quot;RSA-2048 public key&quot;</span>: <span class="hljs-number">256</span>, <span class="hljs-string">&quot;X25519 public key&quot;</span>: <span class="hljs-number">32</span>,
+         <span class="hljs-string">&quot;ML-KEM-768 public key&quot;</span>: <span class="hljs-number">1184</span>, <span class="hljs-string">&quot;ML-DSA-65 signature&quot;</span>: <span class="hljs-number">3309</span>, <span class="hljs-string">&quot;SLH-DSA-128s signature&quot;</span>: <span class="hljs-number">7856</span>}
+<span class="hljs-keyword">for</span> name, nbytes <span class="hljs-keyword">in</span> sizes.items():
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name:<span class="hljs-number">24</span>}</span> <span class="hljs-subst">{nbytes:<span class="hljs-number">5</span>}</span> bytes&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> AES-256 still needs about 2^128 quantum guesses, which is why it survives. The table shows the price of post-quantum safety: bigger keys and signatures. Track T14 has the full working code.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">AES-128: classical 2^128 guesses, Grover about 2^64
+AES-256: classical 2^256 guesses, Grover about 2^128
+RSA-2048 public key        256 bytes
+X25519 public key           32 bytes
+ML-KEM-768 public key     1184 bytes
+ML-DSA-65 signature       3309 bytes
+SLH-DSA-128s signature    7856 bytes</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Open Quantum Safe (liboqs)</li>

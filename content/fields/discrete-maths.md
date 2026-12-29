@@ -55,6 +55,44 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Reproduce one classic random-graph result in code and explain where the theory and your numbers part ways.
 
+## Learn it, level by level
+
+**1. Beginner.** Discrete maths is the maths of separate things: true and false, whole numbers, sets and connections. **Logic** gives you AND, OR, NOT and "if ... then", the same rules inside every `if` statement and every chip.
+
+**2. Confident.** **Sets** and **functions** describe collections and mappings. **Counting** (permutations and combinations) tells you how many passwords or test cases exist. **Modular arithmetic**, clock arithmetic, runs hashing and cryptography.
+
+**3. Advanced.** **Proof** turns a hunch into a certainty: by induction, by contradiction, or by construction. **Graphs** (dots and lines) model maps, networks and dependencies. **Probability** on discrete outcomes underpins randomised algorithms.
+
+**4. Master's level.** At master's level you meet generating functions, recurrences, combinatorial designs, and the number theory behind modern cryptography, with every claim proved.
+
+## See it in code
+
+```python
+from itertools import product
+from math import comb
+
+print("p     q     p -> q")
+for p, q in product([True, False], repeat=2):
+    print(f"{p!s:5} {q!s:5} {(not p) or q}")     # 'if p then q' is false only when p is true and q is false
+
+print("Ways to pick 3 test cases from 10:", comb(10, 3))
+print("4-digit PINs:", 10 ** 4, "| 8-letter lowercase passwords:", 26 ** 8)
+print("Clock arithmetic: 9 o'clock + 5 hours =", (9 + 5) % 12, "o'clock")
+```
+
+**What you should see:** A truth table where `p -> q` is false in only one row, then counts of test cases and passwords, then clock arithmetic giving 2.
+
+```text
+p     q     p -> q
+True  True  True
+True  False False
+False True  True
+False False True
+Ways to pick 3 test cases from 10: 120
+4-digit PINs: 10000 | 8-letter lowercase passwords: 208827064576
+Clock arithmetic: 9 o'clock + 5 hours = 2 o'clock
+```
+
 ## Tools you will meet
 
 - Python

@@ -87,6 +87,28 @@
 <li>Teach a beginner and note what confuses them</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Watch five beginners solve the same task, write down their mistakes and suggest one better way to teach it.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> A program is a list of exact steps. Three building blocks cover almost everything: <strong>sequence</strong> (do this, then that), <strong>choice</strong> (<code>if</code> something is true, do this) and <strong>repetition</strong> (a loop). <strong>Variables</strong> are labelled boxes that hold values while the program runs.</p>
+<p><strong>2. Confident.</strong> <strong>Functions</strong> give a name to a group of steps so you can reuse them, and they take inputs and return outputs. <strong>Data structures</strong> such as lists and dictionaries hold many values. Reading error messages calmly is a skill of its own: the last line usually names the problem and the line number shows where.</p>
+<p><strong>3. Advanced.</strong> Good programs are split into small pieces that each do one job, are tested automatically, and handle bad input without crashing. You start thinking about how long code takes (see Algorithms) and how others will read it.</p>
+<p><strong>4. Master&#39;s level.</strong> At this level you study why languages are designed as they are: types, scope, recursion, closures, and how code becomes machine instructions. Reading the source of a well-known open-source project teaches as much as any course.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">split_bill</span>(<span class="hljs-params">total, people, tip_percent=<span class="hljs-number">10</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;Share a restaurant bill, with tip, between friends.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> people &lt;= <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;need at least one person&quot;</span>)
+    with_tip = total * (<span class="hljs-number">1</span> + tip_percent / <span class="hljs-number">100</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">round</span>(with_tip / people, <span class="hljs-number">2</span>)
+
+bills = [(<span class="hljs-number">1200</span>, <span class="hljs-number">4</span>), (<span class="hljs-number">850</span>, <span class="hljs-number">3</span>), (<span class="hljs-number">2000</span>, <span class="hljs-number">5</span>)]
+<span class="hljs-keyword">for</span> total, people <span class="hljs-keyword">in</span> bills:                 <span class="hljs-comment"># repetition</span>
+    share = split_bill(total, people)       <span class="hljs-comment"># a function call</span>
+    label = <span class="hljs-string">&quot;costly&quot;</span> <span class="hljs-keyword">if</span> share &gt; <span class="hljs-number">350</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;fine&quot;</span>   <span class="hljs-comment"># a choice</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Rs <span class="hljs-subst">{total}</span> for <span class="hljs-subst">{people}</span>: Rs <span class="hljs-subst">{share}</span> each (<span class="hljs-subst">{label}</span>)&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Three lines, one per bill, each showing the share with a 10% tip and whether it is costly. Try <code>split_bill(500, 0)</code> to see a clear error instead of a crash later.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Rs 1200 for 4: Rs 330.0 each (fine)
+Rs 850 for 3: Rs 311.67 each (fine)
+Rs 2000 for 5: Rs 440.0 each (costly)</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>VS Code</li>

@@ -90,6 +90,29 @@
 <li>Quantum algorithms for pricing and risk</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> A small risk engine for a multi-asset portfolio: daily VaR and ES by three methods, a two-year backtest with a formal test, and a model-risk report.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Money has a time value: Rs 100 today beats Rs 100 next year, because today&#39;s money can earn interest. <strong>Present value</strong> brings future cash back to today, and every price in finance is built from it.</p>
+<p><strong>2. Confident.</strong> Risk is measured as <strong>volatility</strong>, and mixing assets that do not move together lowers it (<strong>diversification</strong>). <strong>Options</strong> give the right, not the duty, to buy or sell later; they are priced with Black-Scholes or a binomial tree.</p>
+<p><strong>3. Advanced.</strong> Risk teams measure how much could be lost on a bad day (<strong>value at risk</strong>, <strong>expected shortfall</strong>), how likely borrowers are to default (<strong>expected credit loss</strong>), and how bond prices move with rates (<strong>duration</strong>). Monte Carlo simulation handles anything without a formula.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: stochastic calculus and risk-neutral pricing, interest-rate and volatility models, careful machine learning on financial data, and model risk.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> log, sqrt, exp, erf
+
+N = <span class="hljs-keyword">lambda</span> x: <span class="hljs-number">0.5</span> * (<span class="hljs-number">1</span> + erf(x / sqrt(<span class="hljs-number">2</span>)))          <span class="hljs-comment"># normal distribution</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">black_scholes_call</span>(<span class="hljs-params">S, K, T, r, sigma</span>):
+    d1 = (log(S / K) + (r + sigma ** <span class="hljs-number">2</span> / <span class="hljs-number">2</span>) * T) / (sigma * sqrt(T))
+    <span class="hljs-keyword">return</span> S * N(d1) - K * exp(-r * T) * N(d1 - sigma * sqrt(T))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">emi</span>(<span class="hljs-params">principal, annual_rate, months</span>):
+    m = annual_rate / <span class="hljs-number">12</span>
+    <span class="hljs-keyword">return</span> principal * m * (<span class="hljs-number">1</span> + m) ** months / ((<span class="hljs-number">1</span> + m) ** months - <span class="hljs-number">1</span>)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Rs 10 lakh car loan, 9%, 5 years: EMI Rs <span class="hljs-subst">{emi(<span class="hljs-number">10e5</span>, <span class="hljs-number">0.09</span>, <span class="hljs-number">60</span>):,<span class="hljs-number">.0</span>f}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;One-year call, share Rs 100, strike Rs 110, 25% volatility, 6.5% rate: Rs <span class="hljs-subst">{black_scholes_call(<span class="hljs-number">100</span>, <span class="hljs-number">110</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0.065</span>, <span class="hljs-number">0.25</span>):<span class="hljs-number">.2</span>f}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> A monthly EMI and a fair option price in a few lines. Track T15 builds these up step by step, then adds portfolios, Monte Carlo and risk.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Rs 10 lakh car loan, 9%, 5 years: EMI Rs 20,758
+One-year call, share Rs 100, strike Rs 110, 25% volatility, 6.5% rate: Rs 8.64</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Python with pandas, NumPy and SciPy</li>

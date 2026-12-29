@@ -59,6 +59,42 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Implement ML-KEM from FIPS 203 for learning only, pass the official test vectors, then measure whether decapsulation time leaks anything about the secret.
 
+## Learn it, level by level
+
+**1. Beginner.** Today's public-key locks (RSA, elliptic curves) rest on factoring and discrete logarithms. Shor's algorithm solves both on a large quantum computer. Symmetric ciphers and hashes only lose half their strength to Grover's algorithm, so AES-256 stays safe.
+
+**2. Confident.** The replacements rest on other hard problems. **Learning with errors** hides a secret behind slightly noisy equations; ML-KEM (key exchange) and ML-DSA (signatures) use it. **Hash-based** signatures (SLH-DSA) need only a hash function. Keys and signatures are larger than before, but practical.
+
+**3. Advanced.** Real migration starts with an **inventory** of where vulnerable crypto lives, ranks systems by **quantum risk** (data lifetime plus migration time against the time to a quantum computer), deploys **hybrid** key exchange, and builds **crypto-agility** so the next change is easy.
+
+**4. Master's level.** Master's level: security reductions, concrete parameter estimates with lattice reduction, constant-time implementation and side channels, and the open question of how fast large fault-tolerant quantum computers will arrive.
+
+## See it in code
+
+```python
+# How many guesses does brute force need? Classical vs Grover (about the square root).
+for name, bits in [("AES-128", 128), ("AES-256", 256)]:
+    print(f"{name}: classical 2^{bits} guesses, Grover about 2^{bits // 2}")
+
+# Shor breaks RSA and elliptic curves outright, so key size does not save them.
+sizes = {"RSA-2048 public key": 256, "X25519 public key": 32,
+         "ML-KEM-768 public key": 1184, "ML-DSA-65 signature": 3309, "SLH-DSA-128s signature": 7856}
+for name, nbytes in sizes.items():
+    print(f"{name:24} {nbytes:5} bytes")
+```
+
+**What you should see:** AES-256 still needs about 2^128 quantum guesses, which is why it survives. The table shows the price of post-quantum safety: bigger keys and signatures. Track T14 has the full working code.
+
+```text
+AES-128: classical 2^128 guesses, Grover about 2^64
+AES-256: classical 2^256 guesses, Grover about 2^128
+RSA-2048 public key        256 bytes
+X25519 public key           32 bytes
+ML-KEM-768 public key     1184 bytes
+ML-DSA-65 signature       3309 bytes
+SLH-DSA-128s signature    7856 bytes
+```
+
 ## Tools you will meet
 
 - Open Quantum Safe (liboqs)

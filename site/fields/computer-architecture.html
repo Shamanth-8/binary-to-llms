@@ -85,6 +85,34 @@
 <li>Study memory consistency models and speculative execution attacks</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Build a small cache simulator, replay real program traces and test one replacement policy of your own.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> A computer is a <strong>CPU</strong> that follows instructions, <strong>memory</strong> that holds instructions and data, and <strong>input and output</strong>. The CPU repeats one loop forever: <strong>fetch</strong> an instruction, <strong>decode</strong> it, <strong>execute</strong> it.</p>
+<p><strong>2. Confident.</strong> Instructions are tiny: load a number, add two registers, jump if zero. <strong>Registers</strong> are the CPU&#39;s own fast boxes. Memory is far slower, so CPUs keep recently used data in <strong>caches</strong>. A <strong>clock</strong> ticks billions of times a second to keep every part in step.</p>
+<p><strong>3. Advanced.</strong> Modern CPUs overlap work with <strong>pipelining</strong>, guess the path of <code>if</code> statements (<strong>branch prediction</strong>) and run instructions out of order. Many cores, plus GPUs with thousands of small cores, do work in parallel. Speed now depends mostly on moving data, not on doing maths.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s-level topics: memory consistency models, cache coherence, speculative execution and its security bugs (Spectre), and designing processors in hardware languages for FPGAs.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A tiny CPU with 2 registers and 5 instructions: it adds 1+2+...+5.</span>
+program = [
+    (<span class="hljs-string">&quot;SET&quot;</span>, <span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-number">0</span>),      <span class="hljs-comment"># A = running total</span>
+    (<span class="hljs-string">&quot;SET&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-number">5</span>),      <span class="hljs-comment"># B = counter</span>
+    (<span class="hljs-string">&quot;ADD&quot;</span>, <span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>),    <span class="hljs-comment"># A = A + B          &lt;- address 2</span>
+    (<span class="hljs-string">&quot;DEC&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-literal">None</span>),   <span class="hljs-comment"># B = B - 1</span>
+    (<span class="hljs-string">&quot;JNZ&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-number">2</span>),      <span class="hljs-comment"># if B != 0 jump back to address 2</span>
+    (<span class="hljs-string">&quot;HALT&quot;</span>, <span class="hljs-literal">None</span>, <span class="hljs-literal">None</span>),
+]
+reg, pc, cycles = {<span class="hljs-string">&quot;A&quot;</span>: <span class="hljs-number">0</span>, <span class="hljs-string">&quot;B&quot;</span>: <span class="hljs-number">0</span>}, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+<span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+    op, x, y = program[pc]            <span class="hljs-comment"># fetch and decode</span>
+    cycles += <span class="hljs-number">1</span>
+    pc += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">if</span> op == <span class="hljs-string">&quot;SET&quot;</span>: reg[x] = y        <span class="hljs-comment"># execute</span>
+    <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;ADD&quot;</span>: reg[x] += reg[y]
+    <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;DEC&quot;</span>: reg[x] -= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;JNZ&quot;</span> <span class="hljs-keyword">and</span> reg[x] != <span class="hljs-number">0</span>: pc = y
+    <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;HALT&quot;</span>: <span class="hljs-keyword">break</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;A = <span class="hljs-subst">{reg[<span class="hljs-string">&#x27;A&#x27;</span>]}</span> after <span class="hljs-subst">{cycles}</span> instructions&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> <code>A = 15 after 18 instructions</code>: the fetch, decode, execute loop that every real CPU runs, billions of times a second.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">A = 15 after 18 instructions</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Logisim</li>

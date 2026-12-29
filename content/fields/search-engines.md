@@ -56,6 +56,53 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Compare BM25, embeddings and a mix of both on a public test collection.
 
+## Learn it, level by level
+
+**1. Beginner.** A search engine answers "which documents match these words?" in milliseconds. It does the slow work in advance: it builds an **inverted index**, a list for every word of the documents that contain it, like the index at the back of a book.
+
+**2. Confident.** Matching is not enough; results must be **ranked**. **TF-IDF** scores a word higher when it appears often in a document (term frequency) but rarely across all documents (inverse document frequency). BM25 is its improved, standard cousin.
+
+**3. Advanced.** Advanced search adds stemming and synonyms, typo tolerance, link and click signals, and **semantic search** with embeddings, which finds documents with the same meaning even when the words differ. Evaluation uses precision, recall and NDCG.
+
+**4. Master's level.** Master's level: learning to rank, approximate nearest-neighbour indexes for vectors, retrieval-augmented generation for LLMs, and large-scale crawling and indexing.
+
+## See it in code
+
+```python
+import math, re
+from collections import Counter, defaultdict
+
+docs = {1: "cheap flights from bengaluru to delhi",
+        2: "bengaluru weather today and this week",
+        3: "cheap hotels in delhi near the airport",
+        4: "how to book cheap train tickets"}
+
+index = defaultdict(set)                       # word -> documents containing it
+tokens = {d: re.findall(r"\w+", text) for d, text in docs.items()}
+for d, words in tokens.items():
+    for w in words:
+        index[w].add(d)
+
+def search(query):
+    scores = Counter()
+    for w in query.split():
+        idf = math.log(len(docs) / len(index[w])) if index[w] else 0
+        for d in index[w]:
+            scores[d] += tokens[d].count(w) / len(tokens[d]) * idf
+    return scores.most_common()
+
+for d, score in search("cheap delhi"):
+    print(f"{score:.3f}  {docs[d]}")
+```
+
+**What you should see:** Documents with both "cheap" and "delhi" rank first. "cheap" counts for less than "delhi" because it appears in more documents.
+
+```text
+0.163  cheap flights from bengaluru to delhi
+0.140  cheap hotels in delhi near the airport
+0.048  how to book cheap train tickets
+```
+
 ## Tools you will meet
 
 - Elasticsearch

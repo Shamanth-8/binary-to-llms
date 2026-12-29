@@ -54,6 +54,48 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Answer the same question exactly and with a sketch, and chart error against memory.
 
+## Learn it, level by level
+
+**1. Beginner.** Big data means data too large or too fast for one computer. The answer is to split the work across many machines that each handle a piece, then combine the results.
+
+**2. Confident.** The classic pattern is **MapReduce**: **map** turns each record into key-value pairs, **shuffle** groups pairs with the same key, and **reduce** combines each group. Word counts, page views per city and error counts per server all fit it. Spark does the same in memory, much faster.
+
+**3. Advanced.** **Streaming** handles data as it arrives (payments, clicks, sensor readings) with tools like Kafka and Flink, using time windows. You learn partitioning, skew (one key with far too much data) and how to recover when a machine fails.
+
+**4. Master's level.** Master's level: distributed systems theory, exactly-once processing, approximate algorithms for huge data (HyperLogLog, count-min sketch) and the economics of large clusters.
+
+## See it in code
+
+```python
+from collections import defaultdict
+from itertools import chain
+
+logs = ["GET /home 200", "GET /pay 500", "POST /pay 200",
+        "GET /home 200", "GET /pay 500", "GET /about 404"]
+chunks = [logs[0:2], logs[2:4], logs[4:6]]          # pretend each chunk is on a different machine
+
+def map_chunk(lines):                               # runs on each machine
+    return [(line.split()[2], 1) for line in lines]
+
+def shuffle(pairs):                                 # the network groups pairs by key
+    groups = defaultdict(list)
+    for key, value in pairs:
+        groups[key].append(value)
+    return groups
+
+def reduce_group(key, values):                      # runs once per key
+    return key, sum(values)
+
+mapped = chain.from_iterable(map_chunk(c) for c in chunks)
+print(sorted(reduce_group(k, v) for k, v in shuffle(mapped).items()))
+```
+
+**What you should see:** `[('200', 3), ('404', 1), ('500', 2)]`: status-code counts built from three separate chunks, the way Hadoop and Spark do it across thousands of machines.
+
+```text
+[('200', 3), ('404', 1), ('500', 2)]
+```
+
 ## Tools you will meet
 
 - Apache Spark

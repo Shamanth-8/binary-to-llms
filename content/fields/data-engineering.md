@@ -56,6 +56,50 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Compare a nightly and a streaming version of one pipeline for cost, delay and correctness.
 
+## Learn it, level by level
+
+**1. Beginner.** Data engineers build the pipes that bring clean data to analysts and models. The basic pattern is **ETL**: extract data from a source, transform (clean, join, reshape) it, and load it into a database or warehouse.
+
+**2. Confident.** Pipelines must be **repeatable**: running one twice should not double the data (this is called **idempotent**). Learn SQL deeply, file formats such as CSV, JSON and Parquet, and a scheduler that runs jobs in order (Airflow, Dagster).
+
+**3. Advanced.** At scale, you process data in batches or streams with tools like Spark and Kafka, model warehouses for fast queries, track data quality with tests, and record where every column came from (lineage).
+
+**4. Master's level.** Master's-level topics: distributed query engines, exactly-once streaming, lakehouse table formats, and the cost and governance trade-offs of large data platforms.
+
+## See it in code
+
+```python
+import csv, io, sqlite3
+
+raw = """order_id,city,amount
+101, Bengaluru ,1200
+102,bangalore,
+103,Mysuru,850
+101, Bengaluru ,1200
+104,MUMBAI,2300"""
+
+def transform(rows):
+    fix = {"bangalore": "Bengaluru", "bengaluru": "Bengaluru"}
+    for r in rows:
+        if not r["amount"].strip():
+            continue                                    # drop rows with no amount
+        city = r["city"].strip().lower()
+        yield int(r["order_id"]), fix.get(city, city.title()), int(r["amount"])
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE orders (order_id INTEGER PRIMARY KEY, city TEXT, amount INTEGER)")
+for _ in range(2):                                      # run the pipeline twice
+    rows = transform(csv.DictReader(io.StringIO(raw)))
+    db.executemany("INSERT OR REPLACE INTO orders VALUES (?, ?, ?)", rows)
+print(db.execute("SELECT city, COUNT(*), SUM(amount) FROM orders GROUP BY city").fetchall())
+```
+
+**What you should see:** Three clean cities with one row each, even though the pipeline ran twice and the input had a duplicate, a blank and messy spellings. That is idempotent loading.
+
+```text
+[('Bengaluru', 1, 1200), ('Mumbai', 1, 2300), ('Mysuru', 1, 850)]
+```
+
 ## Tools you will meet
 
 - Apache Spark

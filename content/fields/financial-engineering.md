@@ -59,6 +59,42 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** A small risk engine for a multi-asset portfolio: daily VaR and ES by three methods, a two-year backtest with a formal test, and a model-risk report.
 
+## Learn it, level by level
+
+**1. Beginner.** Money has a time value: Rs 100 today beats Rs 100 next year, because today's money can earn interest. **Present value** brings future cash back to today, and every price in finance is built from it.
+
+**2. Confident.** Risk is measured as **volatility**, and mixing assets that do not move together lowers it (**diversification**). **Options** give the right, not the duty, to buy or sell later; they are priced with Black-Scholes or a binomial tree.
+
+**3. Advanced.** Risk teams measure how much could be lost on a bad day (**value at risk**, **expected shortfall**), how likely borrowers are to default (**expected credit loss**), and how bond prices move with rates (**duration**). Monte Carlo simulation handles anything without a formula.
+
+**4. Master's level.** Master's level: stochastic calculus and risk-neutral pricing, interest-rate and volatility models, careful machine learning on financial data, and model risk.
+
+## See it in code
+
+```python
+from math import log, sqrt, exp, erf
+
+N = lambda x: 0.5 * (1 + erf(x / sqrt(2)))          # normal distribution
+
+def black_scholes_call(S, K, T, r, sigma):
+    d1 = (log(S / K) + (r + sigma ** 2 / 2) * T) / (sigma * sqrt(T))
+    return S * N(d1) - K * exp(-r * T) * N(d1 - sigma * sqrt(T))
+
+def emi(principal, annual_rate, months):
+    m = annual_rate / 12
+    return principal * m * (1 + m) ** months / ((1 + m) ** months - 1)
+
+print(f"Rs 10 lakh car loan, 9%, 5 years: EMI Rs {emi(10e5, 0.09, 60):,.0f}")
+print(f"One-year call, share Rs 100, strike Rs 110, 25% volatility, 6.5% rate: Rs {black_scholes_call(100, 110, 1, 0.065, 0.25):.2f}")
+```
+
+**What you should see:** A monthly EMI and a fair option price in a few lines. Track T15 builds these up step by step, then adds portfolios, Monte Carlo and risk.
+
+```text
+Rs 10 lakh car loan, 9%, 5 years: EMI Rs 20,758
+One-year call, share Rs 100, strike Rs 110, 25% volatility, 6.5% rate: Rs 8.64
+```
+
 ## Tools you will meet
 
 - Python with pandas, NumPy and SciPy

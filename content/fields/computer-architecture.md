@@ -54,6 +54,47 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Build a small cache simulator, replay real program traces and test one replacement policy of your own.
 
+## Learn it, level by level
+
+**1. Beginner.** A computer is a **CPU** that follows instructions, **memory** that holds instructions and data, and **input and output**. The CPU repeats one loop forever: **fetch** an instruction, **decode** it, **execute** it.
+
+**2. Confident.** Instructions are tiny: load a number, add two registers, jump if zero. **Registers** are the CPU's own fast boxes. Memory is far slower, so CPUs keep recently used data in **caches**. A **clock** ticks billions of times a second to keep every part in step.
+
+**3. Advanced.** Modern CPUs overlap work with **pipelining**, guess the path of `if` statements (**branch prediction**) and run instructions out of order. Many cores, plus GPUs with thousands of small cores, do work in parallel. Speed now depends mostly on moving data, not on doing maths.
+
+**4. Master's level.** Master's-level topics: memory consistency models, cache coherence, speculative execution and its security bugs (Spectre), and designing processors in hardware languages for FPGAs.
+
+## See it in code
+
+```python
+# A tiny CPU with 2 registers and 5 instructions: it adds 1+2+...+5.
+program = [
+    ("SET", "A", 0),      # A = running total
+    ("SET", "B", 5),      # B = counter
+    ("ADD", "A", "B"),    # A = A + B          <- address 2
+    ("DEC", "B", None),   # B = B - 1
+    ("JNZ", "B", 2),      # if B != 0 jump back to address 2
+    ("HALT", None, None),
+]
+reg, pc, cycles = {"A": 0, "B": 0}, 0, 0
+while True:
+    op, x, y = program[pc]            # fetch and decode
+    cycles += 1
+    pc += 1
+    if op == "SET": reg[x] = y        # execute
+    elif op == "ADD": reg[x] += reg[y]
+    elif op == "DEC": reg[x] -= 1
+    elif op == "JNZ" and reg[x] != 0: pc = y
+    elif op == "HALT": break
+print(f"A = {reg['A']} after {cycles} instructions")
+```
+
+**What you should see:** `A = 15 after 18 instructions`: the fetch, decode, execute loop that every real CPU runs, billions of times a second.
+
+```text
+A = 15 after 18 instructions
+```
+
 ## Tools you will meet
 
 - Logisim
