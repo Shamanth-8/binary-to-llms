@@ -20,7 +20,8 @@ That is 298 pages, plus any new concept pages the runs add along the way.
 
 ## How much each run does
 
-Every morning, in this order:
+Every morning, in this order. Steps 1 to 3 always come first: new concepts and history floors are added alongside the
+deepening of the current topics, never instead of it, until every current topic is complete.
 
 1. **2 field pages** from the queue, made **deep** (definition below).
 2. **2 language pages** from the queue, made **deep**.
