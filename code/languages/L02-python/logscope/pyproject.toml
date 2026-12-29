@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logscope"
+version = "0.1.0"
+description = "A small log analyser: summaries, error filters and concurrent multi-file reading"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []            # standard library only
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.8"]
+
+[project.scripts]
+logscope = "logscope.cli:main"   # pip install creates a `logscope` command that calls main()
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]             # lets pytest import logscope without installing it
+
+[tool.mypy]
+strict = true
+files = ["src"]

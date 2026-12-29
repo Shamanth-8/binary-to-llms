@@ -1,0 +1,4 @@
+numpy
+sentence-transformers   # optional but recommended: real semantic embeddings (pulls in PyTorch, large download)
+mcp                     # only for mcp_server.py; check the current SDK docs if the API has moved
+# chromadb              # optional vector store (see the track); in Dec 2026 it also needed: tokenizers<1

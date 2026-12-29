@@ -1,0 +1,10 @@
+{
+  "name": "l03-typed-gradebook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test dist/*.test.js"
+  }
+}

@@ -1,0 +1,10 @@
+# example.calc: a small program in our calculator language
+let r = 7
+let area = 3.14159 * r ^ 2
+print area
+let seconds_per_day = 60 * 60 * 24      # constant folding turns this into 86400
+print seconds_per_day
+print -2 ^ 2                            # -(2^2) = -4, like in maths and Python
+print 2 ^ 3 ^ 2                         # right-associative: 2^(3^2) = 512
+print sqrt(16) + abs(-3) * max(2, 5)    # 4 + 3*5 = 19
+print 17 % 5; print (1 + 2) * (3 + 4)

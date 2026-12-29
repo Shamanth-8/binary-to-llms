@@ -1,0 +1,8 @@
+[package]
+name = "concepts"
+version = "0.1.0"
+edition = "2021"
+
+# Each file in src/bin/ is its own small program:
+#   cargo run --bin 01_variables
+[dependencies]

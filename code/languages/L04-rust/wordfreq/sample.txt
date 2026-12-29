@@ -1,0 +1,4 @@
+Rust is a language empowering everyone to build reliable and efficient software.
+Ownership is Rust's most unique feature, and it enables Rust to make memory safety
+guarantees without needing a garbage collector. The borrow checker enforces the rules
+of ownership at compile time, so memory bugs become compile errors instead of crashes.

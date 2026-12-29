@@ -1,0 +1,9 @@
+2026-12-27 09:00:01 INFO [web] server started on port 8080
+2026-12-27 09:00:05 DEBUG [db] pool size 10
+2026-12-27 09:01:12 INFO [auth] user login ok
+2026-12-27 09:02:30 WARN [db] slow query 1200 ms
+2026-12-27 09:03:01 ERROR [db] connection refused
+2026-12-27 09:03:02 ERROR [db] connection refused
+this line is garbage and will be skipped
+2026-12-27 09:04:45 ERROR [auth] token expired
+2026-12-27 09:05:00 INFO [web] GET /health 200

@@ -1,0 +1,7 @@
+pandas
+numpy
+scikit-learn
+joblib
+fastapi
+uvicorn
+httpx      # only for test_api.py (FastAPI's TestClient uses it)

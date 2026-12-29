@@ -1,0 +1,72 @@
+/* CSS variables: change the theme in one place */
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a { color: var(--accent); }
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+}
+.site-header nav a { margin-left: 1.5rem; text-decoration: none; color: var(--text); }
+.logo { font-weight: 700; text-decoration: none; }
+
+main { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+section { padding: 3rem 0; }
+
+.hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 0.5rem; }
+.hero p { color: var(--muted); font-size: 1.2rem; }
+.accent { color: var(--accent); }
+
+.button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* CSS Grid: as many 250px-wide cards per row as fit the screen */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.card { background: var(--card); padding: 1.5rem; border-radius: 12px; }
+.card h3 { margin-top: 0; }
+.tags { color: var(--muted); font-size: 0.9rem; }
+
+/* Flexbox: skill "chips" that wrap onto new lines */
+.skills { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; }
+.skills li { background: var(--card); padding: 0.4rem 0.9rem; border-radius: 999px; }
+
+footer { text-align: center; color: var(--muted); padding: 2rem; }
+
+/* Phones: stack the header */
+@media (max-width: 600px) {
+  .site-header { flex-direction: column; gap: 0.5rem; }
+  .site-header nav a { margin: 0 0.6rem; }
+}

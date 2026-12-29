@@ -1,0 +1,5 @@
+2026-12-27 08:59:59 INFO [queue] worker online
+2026-12-27 09:10:00 WARN [queue] retrying job 17
+2026-12-27 09:10:03 ERROR [queue] job 17 failed
+2026-12-27 09:10:09 ERROR [db] connection refused
+2026-12-27 09:11:00 INFO [queue] job 18 done

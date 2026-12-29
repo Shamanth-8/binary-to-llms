@@ -1,0 +1,5 @@
+# Only the lab web app needs Flask. Everything else uses the Python standard library.
+flask>=3.0
+# Optional, for password_hashing.py section 3:
+# bcrypt
+# argon2-cffi
