@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-root="../" data-hall-src="../assets/hall.js?v=12e396eac6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile app development · Binary to LLMs</title>
+<meta name="description" content="Mobile app development. Apps for phones and tablets.">
+<meta property="og:title" content="Mobile app development · Binary to LLMs">
+<meta property="og:description" content="Mobile app development. Apps for phones and tablets.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=03caed6bf5"></script>
+</head>
+<body class="page-topic" data-up="library/web-and-apps.html" data-down="index.html" data-next="fields/desktop.html" data-prev="fields/full-stack.html" data-level="3">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Entrance</a><a href="../start.html">Start here</a><a href="../library/languages.html">Languages</a><a href="../fields.html">Fields</a><a href="../catalogue.html">Full books</a><a href="../floors.html">History</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Entrance</a></li><li><a href="../library/web-and-apps.html">Floor 3: Web and apps</a></li><li><span aria-current="page">Mobile app development</span></li></ol></nav>
+<div class="open-book leather-1" style="--accent-floor:#3f8f8a">
+<div class="open-cover leather-1" aria-hidden="true"><span>Mobile app development</span></div>
+<article class="topic-page">
+<header class="topic-head"><h1>Mobile app development</h1><p class="lead">Apps for phones and tablets.</p></header>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
+<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<p>Phones add their own challenges: small screens, fingers instead of a mouse, limited battery and connections that come and go. You can write separate apps for Android and iPhone, or use Flutter or React Native to share most of the code.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A bus ticket app has to show your ticket in a tunnel, with no signal at all.</p>
+</blockquote>
+<h2 id="the-main-ideas">The main ideas<a class="h-anchor" href="#the-main-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Lifecycle:</strong> the phone may pause your app at any moment</li>
+<li><strong>Offline first:</strong> keep working without internet</li>
+<li><strong>Permissions:</strong> ask before using the camera or location</li>
+<li><strong>App store:</strong> review and release</li>
+</ul>
+<h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
+<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Pick one platform</li>
+<li>Build a screen with a list</li>
+<li>Save data on the phone</li>
+<li>Call an API</li>
+<li>Publish a test version</li>
+</ol>
+<p><strong>Build this first:</strong> A shopping list that works offline.</p>
+<h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Save data on the phone and sync it later</li>
+<li>Handle rotation, pauses and lost signal</li>
+<li>Ask for permissions politely</li>
+</ul>
+<h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Profile battery, memory and start-up time</li>
+<li>Structure a large app</li>
+<li>Test on many devices automatically</li>
+</ul>
+<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Energy use of mobile software</li>
+<li>Machine learning on the device</li>
+<li>Privacy of sensors and app data</li>
+</ul>
+<p><strong>A master&#39;s-size project:</strong> Measure how much battery three designs of the same feature use, and explain the result.</p>
+<h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Android Studio</li>
+<li>Xcode</li>
+<li>Flutter</li>
+<li>React Native</li>
+</ul>
+<h2 id="where-it-can-lead">Where it can lead<a class="h-anchor" href="#where-it-can-lead" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Android developer</li>
+<li>iOS developer</li>
+<li>Mobile engineer</li>
+</ul>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
+<ol>
+<li><a href="https://doi.org/10.1145/1814433.1814441" class="ext" rel="noopener">MAUI: Making Smartphones Last Longer with Code Offload</a> (Cuervo and others, 2010). Paper. Start here. Read the first page and the conclusion, then write in three sentences what problem it solves.</li>
+<li><a href="https://doi.org/10.1145/2619091" class="ext" rel="noopener">TaintDroid: An Information-Flow Tracking System for Realtime Privacy Monitoring on Smartphones</a> (Enck and others, 2014). Paper. Read it twice. Then redo its main example, on paper or in code, and note where your result differs.</li>
+</ol>
+<p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
+</div>
+<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/web-and-apps.html">3: Web and apps</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/kotlin.html">Kotlin</a>, <a href="../languages/swift.html">Swift</a>, <a href="../languages/dart.html">Dart</a>, <a href="../languages/java.html">Java</a>, <a href="../languages/objective-c.html">Objective-C</a></dd></div></dl>
+
+<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/frontend.html" data-book="F:frontend" title="Everything you see and touch on a website."><span class="chip-title">Front-end development</span></a><a class="chip chip-topic" href="../fields/backend.html" data-book="F:backend" title="The hidden half of an app that stores data and enforces the rules."><span class="chip-title">Back-end development</span></a><a class="chip chip-topic" href="../fields/full-stack.html" data-book="F:full-stack" title="Building the whole app yourself, from button to database."><span class="chip-title">Full-stack development</span></a><a class="chip chip-topic" href="../fields/desktop.html" data-book="F:desktop" title="Programs installed on a computer, with windows and menus."><span class="chip-title">Desktop applications</span></a><a class="chip chip-topic" href="../fields/ui-ux.html" data-book="F:ui-ux" title="Making software easy and pleasant to use."><span class="chip-title">UI and UX design</span></a><a class="chip chip-topic" href="../fields/accessibility.html" data-book="F:accessibility" title="Software that works for everyone, including people with disabilities."><span class="chip-title">Accessibility</span></a></div></aside></div>
+<section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-T" href="../books/T3.html" data-book="T3">
+<span class="book-spine" aria-hidden="true"><span>T3</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">T3</span></span>
+<span class="book-title">Mobile app development</span>
+<span class="book-meta">about 8 to 10 weeks · Build-along tracks</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
+<footer class="topic-foot"><button type="button" class="btn mark-read" data-mark="F:mobile" data-mark-name="Mobile app development" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button><nav class="prev-next" aria-label="Previous and next on this shelf"><a class="pn pn-prev" href="../fields/full-stack.html" rel="prev"><small>← Previous on this shelf</small><strong>Full-stack development</strong></a><a class="pn pn-next" href="../fields/desktop.html" rel="next"><small>Next → on this shelf</small><strong>Desktop applications</strong></a></nav>
+<p class="muted small-print">Something wrong or missing? <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/fields/mobile.md">Edit this page on GitHub</a>.</p></footer>
+</article></div>
+<details class="lift-call"><summary class="lift-call-btn"><span aria-hidden="true">▲▼</span> Lift</summary>
+<nav class="lift-call-panel topic-lift" aria-label="Lift: choose a floor"><ol role="list"><li><a href="../library/frontier.html" data-lift-to="11" data-lift-name="The frontier"><b>11</b> The frontier</a></li><li><a href="../library/craft.html" data-lift-to="10" data-lift-name="The craft of software"><b>10</b> The craft of software</a></li><li><a href="../library/security.html" data-lift-to="9" data-lift-name="Security and privacy"><b>9</b> Security and privacy</a></li><li><a href="../library/cloud.html" data-lift-to="8" data-lift-name="Cloud and operations"><b>8</b> Cloud and operations</a></li><li><a href="../library/ai.html" data-lift-to="7" data-lift-name="Artificial intelligence"><b>7</b> Artificial intelligence</a></li><li><a href="../library/data.html" data-lift-to="6" data-lift-name="Data"><b>6</b> Data</a></li><li><a href="../library/systems.html" data-lift-to="5" data-lift-name="Systems and hardware"><b>5</b> Systems and hardware</a></li><li><a href="../library/games-and-graphics.html" data-lift-to="4" data-lift-name="Games, graphics and sound"><b>4</b> Games, graphics and sound</a></li><li><a href="../library/web-and-apps.html" data-lift-to="3" data-lift-name="Web and apps" aria-current="true"><b>3</b> Web and apps</a></li><li><a href="../library/languages.html" data-lift-to="2" data-lift-name="Programming languages"><b>2</b> Programming languages</a></li><li><a href="../library/foundations.html" data-lift-to="1" data-lift-name="Foundations"><b>1</b> Foundations</a></li>
+<li><a href="../index.html"><b>G</b> Entrance</a></li><li><a href="../floors.html"><b>H</b> History tower</a></li></ol></nav></details>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>The library has 11 <strong>topic floors</strong>. Each holds short books: one for every programming language and one for every
+    software field. Take the <strong>lift</strong> to a floor and pull a book off the shelf. Longer, step-by-step courses are the <strong>full books</strong>.
+    The <strong>history tower</strong> next door has one floor for every year of computing.</p>
+    <p>New to computers? Read <a href="../guides/start-from-zero.html">Start from zero</a>, then follow <a href="../start.html">Start here</a>. Every short book climbs from beginner to master's level. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>In the lift panel: move between floors</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Ride the lift to the chosen floor</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: the next floor or year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: the floor or year below</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Entrance / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

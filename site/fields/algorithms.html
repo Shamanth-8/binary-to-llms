@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-root="../" data-hall-src="../assets/hall.js?v=12e396eac6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithms and data structures · Binary to LLMs</title>
+<meta name="description" content="Algorithms and data structures. Good ways to store things, and good ways to find them again.">
+<meta property="og:title" content="Algorithms and data structures · Binary to LLMs">
+<meta property="og:description" content="Algorithms and data structures. Good ways to store things, and good ways to find them again.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=03caed6bf5"></script>
+</head>
+<body class="page-topic" data-up="library/foundations.html" data-down="index.html" data-next="fields/discrete-maths.html" data-prev="fields/computer-architecture.html" data-level="1">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Entrance</a><a href="../start.html">Start here</a><a href="../library/languages.html">Languages</a><a href="../fields.html">Fields</a><a href="../catalogue.html">Full books</a><a href="../floors.html">History</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Entrance</a></li><li><a href="../library/foundations.html">Floor 1: Foundations</a></li><li><span aria-current="page">Algorithms and data structures</span></li></ol></nav>
+<div class="open-book leather-5" style="--accent-floor:#d9a441">
+<div class="open-cover leather-5" aria-hidden="true"><span>Algorithms and data structures</span></div>
+<article class="topic-page">
+<header class="topic-head"><h1>Algorithms and data structures</h1><p class="lead">Good ways to store things, and good ways to find them again.</p></header>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
+<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<p>An algorithm is a recipe with exact steps. A data structure is a way of arranging information so the recipe is quick. Together they decide whether an app answers instantly or keeps people waiting as it grows.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Finding a word in a dictionary is quick because the words are sorted. You open the middle and halve the search each time.</p>
+</blockquote>
+<h2 id="the-main-ideas">The main ideas<a class="h-anchor" href="#the-main-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Big O:</strong> how the work grows as the data grows</li>
+<li><strong>Hash table:</strong> jump straight to an item by its name</li>
+<li><strong>Tree:</strong> sorted data that is quick to search</li>
+<li><strong>Graph:</strong> places and the links between them</li>
+<li><strong>Dynamic programming:</strong> remember answers you already worked out</li>
+</ul>
+<h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
+<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Write linear and binary search</li>
+<li>Build a list, a stack and a hash table</li>
+<li>Learn sorting</li>
+<li>Solve maze and map problems</li>
+</ol>
+<p><strong>Build this first:</strong> A route finder that prints the shortest path between two cities on a small map.</p>
+<h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Write sorting, searching and hash tables from memory</li>
+<li>Work out Big O for your own code</li>
+<li>Use recursion comfortably</li>
+</ul>
+<h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Dynamic programming, greedy methods and graph algorithms</li>
+<li>Prove that an algorithm is correct</li>
+<li>Amortised analysis</li>
+</ul>
+<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Randomised and approximation algorithms</li>
+<li>NP-completeness proofs</li>
+<li>Lower bounds, streaming and online algorithms</li>
+</ul>
+<p><strong>A master&#39;s-size project:</strong> Take one hard problem, such as delivery routes, and compare an exact, an approximate and a quick-guess solution on the same data.</p>
+<h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Python</li>
+<li>VisuAlgo</li>
+<li>LeetCode</li>
+<li>Exercism</li>
+</ul>
+<h2 id="where-it-can-lead">Where it can lead<a class="h-anchor" href="#where-it-can-lead" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Software engineer</li>
+<li>Search engineer</li>
+<li>Competitive programmer</li>
+</ul>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
+<ol>
+<li><a href="https://doi.org/10.1007/bf01386390" class="ext" rel="noopener">A note on two problems in connexion with graphs</a> (Dijkstra, 1959). Paper. Start here. Read the first page and the conclusion, then write in three sentences what problem it solves.</li>
+<li><a href="https://doi.org/10.1007/978-1-4684-2001-2_9" class="ext" rel="noopener">Reducibility among Combinatorial Problems</a> (Karp, 1972). Paper. Read it twice. Then redo its main example, on paper or in code, and note where your result differs.</li>
+<li><a href="https://doi.org/10.1093/comjnl/5.1.10" class="ext" rel="noopener">Quicksort</a> (Hoare, 1962). Paper. Read it with a question in mind: what has changed since it was published?</li>
+<li><em>Introduction to Algorithms</em> (Cormen, Leiserson, Rivest and Stein, first published 1990). Book. Take one chapter a week, do its exercises and use the newest edition you can find.</li>
+</ol>
+<p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
+</div>
+<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/foundations.html">1: Foundations</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/python.html">Python</a>, <a href="../languages/cpp.html">C++</a>, <a href="../languages/java.html">Java</a></dd></div></dl>
+
+<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/computer-architecture.html" data-book="F:computer-architecture" title="How a processor is organised, and why some code runs faster than other code."><span class="chip-title">Computer architecture</span></a><a class="chip chip-topic" href="../fields/discrete-maths.html" data-book="F:discrete-maths" title="The parts of maths that programmers really use."><span class="chip-title">Maths for computing</span></a><a class="chip chip-topic" href="../fields/theory-of-computation.html" data-book="F:theory-of-computation" title="What computers can do, what they never can, and what would take too long."><span class="chip-title">Theory of computation</span></a><a class="chip chip-topic" href="../fields/programming-basics.html" data-book="F:programming-basics" title="Turning an idea into exact steps a computer can follow."><span class="chip-title">Learning to program</span></a></div></aside></div>
+<section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-C" href="../books/C2.html" data-book="C2">
+<span class="book-spine" aria-hidden="true"><span>C2</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">C2</span></span>
+<span class="book-title">Data structures, built from scratch</span>
+<span class="book-meta">about 60 minutes · CS core</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-C" href="../books/C3.html" data-book="C3">
+<span class="book-spine" aria-hidden="true"><span>C3</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">C3</span></span>
+<span class="book-title">Algorithms and complexity</span>
+<span class="book-meta">about 70 minutes · CS core</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
+<footer class="topic-foot"><button type="button" class="btn mark-read" data-mark="F:algorithms" data-mark-name="Algorithms and data structures" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button><nav class="prev-next" aria-label="Previous and next on this shelf"><a class="pn pn-prev" href="../fields/computer-architecture.html" rel="prev"><small>← Previous on this shelf</small><strong>Computer architecture</strong></a><a class="pn pn-next" href="../fields/discrete-maths.html" rel="next"><small>Next → on this shelf</small><strong>Maths for computing</strong></a></nav>
+<p class="muted small-print">Something wrong or missing? <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/fields/algorithms.md">Edit this page on GitHub</a>.</p></footer>
+</article></div>
+<details class="lift-call"><summary class="lift-call-btn"><span aria-hidden="true">▲▼</span> Lift</summary>
+<nav class="lift-call-panel topic-lift" aria-label="Lift: choose a floor"><ol role="list"><li><a href="../library/frontier.html" data-lift-to="11" data-lift-name="The frontier"><b>11</b> The frontier</a></li><li><a href="../library/craft.html" data-lift-to="10" data-lift-name="The craft of software"><b>10</b> The craft of software</a></li><li><a href="../library/security.html" data-lift-to="9" data-lift-name="Security and privacy"><b>9</b> Security and privacy</a></li><li><a href="../library/cloud.html" data-lift-to="8" data-lift-name="Cloud and operations"><b>8</b> Cloud and operations</a></li><li><a href="../library/ai.html" data-lift-to="7" data-lift-name="Artificial intelligence"><b>7</b> Artificial intelligence</a></li><li><a href="../library/data.html" data-lift-to="6" data-lift-name="Data"><b>6</b> Data</a></li><li><a href="../library/systems.html" data-lift-to="5" data-lift-name="Systems and hardware"><b>5</b> Systems and hardware</a></li><li><a href="../library/games-and-graphics.html" data-lift-to="4" data-lift-name="Games, graphics and sound"><b>4</b> Games, graphics and sound</a></li><li><a href="../library/web-and-apps.html" data-lift-to="3" data-lift-name="Web and apps"><b>3</b> Web and apps</a></li><li><a href="../library/languages.html" data-lift-to="2" data-lift-name="Programming languages"><b>2</b> Programming languages</a></li><li><a href="../library/foundations.html" data-lift-to="1" data-lift-name="Foundations" aria-current="true"><b>1</b> Foundations</a></li>
+<li><a href="../index.html"><b>G</b> Entrance</a></li><li><a href="../floors.html"><b>H</b> History tower</a></li></ol></nav></details>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>The library has 11 <strong>topic floors</strong>. Each holds short books: one for every programming language and one for every
+    software field. Take the <strong>lift</strong> to a floor and pull a book off the shelf. Longer, step-by-step courses are the <strong>full books</strong>.
+    The <strong>history tower</strong> next door has one floor for every year of computing.</p>
+    <p>New to computers? Read <a href="../guides/start-from-zero.html">Start from zero</a>, then follow <a href="../start.html">Start here</a>. Every short book climbs from beginner to master's level. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>In the lift panel: move between floors</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Ride the lift to the chosen floor</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: the next floor or year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: the floor or year below</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Entrance / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

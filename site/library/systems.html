@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-root="../" data-hall-src="../assets/hall.js?v=12e396eac6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems and hardware · Binary to LLMs</title>
+<meta name="description" content="Floor 5: Systems and hardware. Operating systems and kernels, Embedded systems and IoT, Compilers and language design, Computer networks, GPU programming, High-performance computing, Robotics, Chip and FPGA design">
+<meta property="og:title" content="Systems and hardware · Binary to LLMs">
+<meta property="og:description" content="Floor 5: Systems and hardware. Operating systems and kernels, Embedded systems and IoT, Compilers and language design, Computer networks, GPU programming, High-performance computing, Robotics, Chip and FPGA design">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=03caed6bf5"></script>
+</head>
+<body class="page-level" data-up="library/data.html" data-down="library/games-and-graphics.html" data-level="5">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Entrance</a><a href="../start.html">Start here</a><a href="../library/languages.html">Languages</a><a href="../fields.html">Fields</a><a href="../catalogue.html">Full books</a><a href="../floors.html">History</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<section class="hall-hero" data-hall="floor" data-accent="#6f8f3f">
+  <div class="walk-view" aria-hidden="true"><canvas></canvas></div>
+  <div class="hall-title"><p class="hall-num">Floor 5</p><h1>Systems and hardware</h1><p>Close to the metal. 8 fields, each a short read.</p></div>
+  <nav class="hall-steps" aria-label="Neighbouring floors"><a class="hall-step" href="../library/data.html" data-lift-to="6" data-lift-name="Data" rel="next"><span aria-hidden="true">▲</span> 6: Data</a><a class="hall-step" href="../library/games-and-graphics.html" data-lift-to="4" data-lift-name="Games, graphics and sound" rel="prev"><span aria-hidden="true">▼</span> 4: Games, graphics and sound</a></nav>
+</section>
+<div class="level-body">
+<div class="prose level-intro"><p>This is the machinery the other floors rely on: operating systems, networks, compilers, robots and the chips themselves.</p>
+<p>The work is detailed and patient, and it explains how everything else really works.</p>
+</div>
+
+<section class="level-shelf" aria-labelledby="shelf-on-these-shelves" data-find-group><h2 id="shelf-on-these-shelves">On these shelves</h2><div class="spines is-few" aria-hidden="true"><a class="spine leather-8 is-wide" style="--tall:1.00" href="../fields/operating-systems.html" data-book="F:operating-systems" data-open-book tabindex="-1" title="Operating systems and kernels: The program that lets every other program share one computer."><span>Operating systems and kernels</span></a><a class="spine leather-1 is-wide" style="--tall:1.00" href="../fields/embedded.html" data-book="F:embedded" data-open-book tabindex="-1" title="Embedded systems and IoT: Programs inside things that do not look like computers."><span>Embedded systems and IoT</span></a><a class="spine leather-3 is-wide" style="--tall:0.98" href="../fields/compilers.html" data-book="F:compilers" data-open-book tabindex="-1" title="Compilers and language design: Programs that translate programs."><span>Compilers and language design</span></a><a class="spine leather-7" style="--tall:0.97" href="../fields/networking.html" data-book="F:networking" data-open-book tabindex="-1" title="Computer networks: How machines talk across a room or an ocean."><span>Computer networks</span></a><a class="spine leather-9" style="--tall:0.88" href="../fields/gpu-programming.html" data-book="F:gpu-programming" data-open-book tabindex="-1" title="GPU programming: Using thousands of small cores at the same time."><span>GPU programming</span></a><a class="spine leather-7 is-wide" style="--tall:0.88" href="../fields/hpc.html" data-book="F:hpc" data-open-book tabindex="-1" title="High-performance computing: Joining many computers to solve one enormous problem."><span>High-performance computing</span></a><a class="spine leather-1" style="--tall:0.89" href="../fields/robotics.html" data-book="F:robotics" data-open-book tabindex="-1" title="Robotics: Software that senses the world and moves in it."><span>Robotics</span></a><a class="spine leather-4" style="--tall:0.89" href="../fields/hardware-design.html" data-book="F:hardware-design" data-open-book tabindex="-1" title="Chip and FPGA design: Designing the circuits themselves."><span>Chip and FPGA design</span></a></div><ul class="topic-list" role="list"><li data-find="operating systems and kernels the program that lets every other program share one computer.  c rust assembly"><a class="topic-card leather-8" href="../fields/operating-systems.html" data-book="F:operating-systems" data-open-book><strong>Operating systems and kernels</strong><span>The program that lets every other program share one computer.</span></a></li><li data-find="embedded systems and iot programs inside things that do not look like computers.  c c++ rust python ada"><a class="topic-card leather-1" href="../fields/embedded.html" data-book="F:embedded" data-open-book><strong>Embedded systems and IoT</strong><span>Programs inside things that do not look like computers.</span></a></li><li data-find="compilers and language design programs that translate programs.  c c++ ocaml rust haskell scheme and racket"><a class="topic-card leather-3" href="../fields/compilers.html" data-book="F:compilers" data-open-book><strong>Compilers and language design</strong><span>Programs that translate programs.</span></a></li><li data-find="computer networks how machines talk across a room or an ocean.  c go python rust"><a class="topic-card leather-7" href="../fields/networking.html" data-book="F:networking" data-open-book><strong>Computer networks</strong><span>How machines talk across a room or an ocean.</span></a></li><li data-find="gpu programming using thousands of small cores at the same time.  cuda c++ shaders (glsl and hlsl) python"><a class="topic-card leather-9" href="../fields/gpu-programming.html" data-book="F:gpu-programming" data-open-book><strong>GPU programming</strong><span>Using thousands of small cores at the same time.</span></a></li><li data-find="high-performance computing joining many computers to solve one enormous problem.  fortran c++ c julia"><a class="topic-card leather-7" href="../fields/hpc.html" data-book="F:hpc" data-open-book><strong>High-performance computing</strong><span>Joining many computers to solve one enormous problem.</span></a></li><li data-find="robotics software that senses the world and moves in it.  c++ python c"><a class="topic-card leather-1" href="../fields/robotics.html" data-book="F:robotics" data-open-book><strong>Robotics</strong><span>Software that senses the world and moves in it.</span></a></li><li data-find="chip and fpga design designing the circuits themselves.  verilog and systemverilog vhdl scala"><a class="topic-card leather-4" href="../fields/hardware-design.html" data-book="F:hardware-design" data-open-book><strong>Chip and FPGA design</strong><span>Designing the circuits themselves.</span></a></li></ul></section>
+<section class="level-more" aria-labelledby="spoken-title"><h2 id="spoken-title">Languages used on this floor</h2><div class="chips"><a class="chip chip-topic" href="../languages/assembly.html" data-book="L:assembly" title="The thinnest possible layer over the CPU: one line of text for one machine instruction."><span class="chip-title">Assembly</span></a><a class="chip chip-topic" href="../languages/c.html" data-book="L:c" title="The small, sharp language underneath operating systems and most other languages."><span class="chip-title">C</span></a><a class="chip chip-topic" href="../languages/cpp.html" data-book="L:cpp" title="C with classes, templates and a large toolbox, for big programs that must be fast."><span class="chip-title">C++</span></a><a class="chip chip-topic" href="../languages/rust.html" data-book="L:rust" title="As fast as C, but the compiler refuses programs that would misuse memory."><span class="chip-title">Rust</span></a><a class="chip chip-topic" href="../languages/ada.html" data-book="L:ada" title="Built for software where a mistake could cost lives."><span class="chip-title">Ada</span></a><a class="chip chip-topic" href="../languages/fortran.html" data-book="L:fortran" title="The first widely used high-level language, still doing the world&#39;s heavy sums."><span class="chip-title">Fortran</span></a><a class="chip chip-topic" href="../languages/go.html" data-book="L:go" title="A small, plain language for servers and cloud tools."><span class="chip-title">Go</span></a><a class="chip chip-topic" href="../languages/scala.html" data-book="L:scala" title="Object-oriented and functional programming combined, on the Java platform."><span class="chip-title">Scala</span></a><a class="chip chip-topic" href="../languages/python.html" data-book="L:python" title="Reads almost like English, and is the first language of AI and data."><span class="chip-title">Python</span></a><a class="chip chip-topic" href="../languages/haskell.html" data-book="L:haskell" title="Pure functional programming: a function&#39;s answer depends only on its input."><span class="chip-title">Haskell</span></a><a class="chip chip-topic" href="../languages/ocaml.html" data-book="L:ocaml" title="Practical functional programming with fast programs and helpful types."><span class="chip-title">OCaml</span></a><a class="chip chip-topic" href="../languages/scheme.html" data-book="L:scheme" title="A tiny, elegant Lisp made for teaching and for inventing languages."><span class="chip-title">Scheme and Racket</span></a><a class="chip chip-topic" href="../languages/julia.html" data-book="L:julia" title="As easy as Python for maths, with speed closer to C."><span class="chip-title">Julia</span></a><a class="chip chip-topic" href="../languages/verilog.html" data-book="L:verilog" title="Describe a chip in text and let tools draw the circuit."><span class="chip-title">Verilog and SystemVerilog</span></a><a class="chip chip-topic" href="../languages/vhdl.html" data-book="L:vhdl" title="The stricter, wordier way to describe hardware."><span class="chip-title">VHDL</span></a><a class="chip chip-topic" href="../languages/glsl.html" data-book="L:glsl" title="Small programs that decide the colour of every pixel."><span class="chip-title">Shaders (GLSL and HLSL)</span></a><a class="chip chip-topic" href="../languages/cuda.html" data-book="L:cuda" title="Use a graphics card as a giant calculator."><span class="chip-title">CUDA</span></a></div></section>
+<section class="level-more" aria-labelledby="full-title"><h2 id="full-title">Full books</h2><p class="muted">Longer courses that teach a subject from zero, with code to run.</p><div class="progress" data-books="M8 C4 C5 C6 T10 T11 T12"><div class="progress-track" role="progressbar" aria-label="Full books read on this floor" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span class="progress-fill"></span></div><span class="progress-text">0 of 7 books read</span></div><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-M" href="../books/M8.html" data-book="M8">
+<span class="book-spine" aria-hidden="true"><span>M8</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">M8</span></span>
+<span class="book-title">Operating systems, the manager in the middle</span>
+<span class="book-meta">about 20 minutes · Main path</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-C" href="../books/C4.html" data-book="C4">
+<span class="book-spine" aria-hidden="true"><span>C4</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">C4</span></span>
+<span class="book-title">Computer architecture</span>
+<span class="book-meta">about 60 minutes · CS core</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-C" href="../books/C5.html" data-book="C5">
+<span class="book-spine" aria-hidden="true"><span>C5</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">C5</span></span>
+<span class="book-title">Computer networks</span>
+<span class="book-meta">about 65 minutes · CS core</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-C" href="../books/C6.html" data-book="C6">
+<span class="book-spine" aria-hidden="true"><span>C6</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">C6</span></span>
+<span class="book-title">How compilers and interpreters work</span>
+<span class="book-meta">about 70 minutes · CS core</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-T" href="../books/T10.html" data-book="T10">
+<span class="book-spine" aria-hidden="true"><span>T10</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">T10</span></span>
+<span class="book-title">Embedded systems and IoT</span>
+<span class="book-meta">8 to 10 weeks · Build-along tracks</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-T" href="../books/T11.html" data-book="T11">
+<span class="book-spine" aria-hidden="true"><span>T11</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">T11</span></span>
+<span class="book-title">Operating systems and kernel engineering</span>
+<span class="book-meta">about 60 minutes · Build-along tracks</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-T" href="../books/T12.html" data-book="T12">
+<span class="book-spine" aria-hidden="true"><span>T12</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">T12</span></span>
+<span class="book-title">GPU programming and CUDA</span>
+<span class="book-meta">about 55 minutes · Build-along tracks</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
+</div>
+<details class="lift-call"><summary class="lift-call-btn"><span aria-hidden="true">▲▼</span> Lift</summary>
+<nav class="lift-call-panel topic-lift" aria-label="Lift: choose a floor"><ol role="list"><li><a href="../library/frontier.html" data-lift-to="11" data-lift-name="The frontier"><b>11</b> The frontier</a></li><li><a href="../library/craft.html" data-lift-to="10" data-lift-name="The craft of software"><b>10</b> The craft of software</a></li><li><a href="../library/security.html" data-lift-to="9" data-lift-name="Security and privacy"><b>9</b> Security and privacy</a></li><li><a href="../library/cloud.html" data-lift-to="8" data-lift-name="Cloud and operations"><b>8</b> Cloud and operations</a></li><li><a href="../library/ai.html" data-lift-to="7" data-lift-name="Artificial intelligence"><b>7</b> Artificial intelligence</a></li><li><a href="../library/data.html" data-lift-to="6" data-lift-name="Data"><b>6</b> Data</a></li><li><a href="../library/systems.html" data-lift-to="5" data-lift-name="Systems and hardware" aria-current="true"><b>5</b> Systems and hardware</a></li><li><a href="../library/games-and-graphics.html" data-lift-to="4" data-lift-name="Games, graphics and sound"><b>4</b> Games, graphics and sound</a></li><li><a href="../library/web-and-apps.html" data-lift-to="3" data-lift-name="Web and apps"><b>3</b> Web and apps</a></li><li><a href="../library/languages.html" data-lift-to="2" data-lift-name="Programming languages"><b>2</b> Programming languages</a></li><li><a href="../library/foundations.html" data-lift-to="1" data-lift-name="Foundations"><b>1</b> Foundations</a></li>
+<li><a href="../index.html"><b>G</b> Entrance</a></li><li><a href="../floors.html"><b>H</b> History tower</a></li></ol></nav></details>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>The library has 11 <strong>topic floors</strong>. Each holds short books: one for every programming language and one for every
+    software field. Take the <strong>lift</strong> to a floor and pull a book off the shelf. Longer, step-by-step courses are the <strong>full books</strong>.
+    The <strong>history tower</strong> next door has one floor for every year of computing.</p>
+    <p>New to computers? Read <a href="../guides/start-from-zero.html">Start from zero</a>, then follow <a href="../start.html">Start here</a>. Every short book climbs from beginner to master's level. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>In the lift panel: move between floors</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Ride the lift to the chosen floor</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: the next floor or year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: the floor or year below</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Entrance / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

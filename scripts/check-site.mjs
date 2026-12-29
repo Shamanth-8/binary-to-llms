@@ -123,7 +123,14 @@ if (lib) {
   for (const f of extraBooks) err(`stale book page ${f} (not in library.json)`);
 }
 
-for (const f of ["index.html", "floors.html", "start.html", "catalogue.html", "timeline.html", "glossary.html", "404.html", "sitemap.xml", "robots.txt",
+// One page per language, field and topic floor, and no page left over from a deleted file.
+for (const [dir, out] of [["languages", "languages"], ["fields", "fields"], ["topic-floors", "library"], ["guides", "guides"]]) {
+  const want = new Set(fs.readdirSync(path.join(ROOT, "content", dir)).filter((f) => f.endsWith(".md")).map((f) => `${out}/${f.replace(/^\d+-/, "").replace(/\.md$/, ".html")}`));
+  for (const f of want) if (!fileSet.has(f)) err(`missing page ${f}`);
+  for (const f of files) if (f.startsWith(out + "/") && !want.has(f)) err(`stale page ${f} (no Markdown file in content/${dir})`);
+}
+
+for (const f of ["index.html", "fields.html", "assets/hall.js", "floors.html", "start.html", "catalogue.html", "timeline.html", "glossary.html", "404.html", "sitemap.xml", "robots.txt",
   "assets/style.css", "assets/app.js", "assets/favicon.svg", "assets/search-index.json"]) {
   if (!fileSet.has(f)) err(`missing ${f}`);
 }

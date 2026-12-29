@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-root="../" data-hall-src="../assets/hall.js?v=12e396eac6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebAssembly · Binary to LLMs</title>
+<meta name="description" content="WebAssembly. A compact machine-like format that lets fast languages run in the browser.">
+<meta property="og:title" content="WebAssembly · Binary to LLMs">
+<meta property="og:description" content="WebAssembly. A compact machine-like format that lets fast languages run in the browser.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=03caed6bf5"></script>
+</head>
+<body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/graphql.html" data-prev="languages/css.html" data-level="2">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Entrance</a><a href="../start.html">Start here</a><a href="../library/languages.html">Languages</a><a href="../fields.html">Fields</a><a href="../catalogue.html">Full books</a><a href="../floors.html">History</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Entrance</a></li><li><a href="../library/languages.html">Floor 2: Programming languages</a></li><li><span aria-current="page">WebAssembly</span></li></ol></nav>
+<div class="open-book leather-1" style="--accent-floor:#c8553d">
+<div class="open-cover leather-1" aria-hidden="true"><span>WebAssembly</span></div>
+<article class="topic-page">
+<header class="topic-head"><h1>WebAssembly</h1><p class="lead">A compact machine-like format that lets fast languages run in the browser.</p></header>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
+<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<p>Few people write WebAssembly by hand. You write C++, Rust or Go and compile it to a .wasm file, which the browser runs at close to native speed inside a safe sandbox. It also runs outside browsers, on servers and devices.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Figma&#39;s design editor runs its C++ engine in the browser through WebAssembly.</p>
+</blockquote>
+<h2 id="a-first-taste">A first taste<a class="h-anchor" href="#a-first-taste" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">(module
+  (func $add (param $a i32) (param $b i32) (result i32)
+    local.get $a
+    local.get $b
+    i32.add)
+  (export &quot;add&quot; (func $add)))</code></pre></div>
+<p>To run it:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">wat2wasm add.wat -o add.wasm</code></pre></div>
+<h2 id="good-at">Good at<a class="h-anchor" href="#good-at" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Heavy work on a web page</li>
+<li>Bringing old programs to the web</li>
+<li>Safe sandbox</li>
+</ul>
+<h2 id="watch-out-for">Watch out for<a class="h-anchor" href="#watch-out-for" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Needs JavaScript to touch the page</li>
+<li>Harder to debug</li>
+</ul>
+<h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
+<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Run a ready-made module in a browser</li>
+<li>Read its text form</li>
+<li>Write an add function</li>
+<li>Call it from JavaScript</li>
+</ol>
+<p><strong>Build this first:</strong> Compile a small Rust function and call it from a web page.</p>
+<h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Share memory with JavaScript</li>
+<li>Compile C or Rust to it</li>
+<li>Measure the speed</li>
+</ul>
+<h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Run it outside the browser</li>
+<li>Threads and vectors</li>
+<li>Shrink modules</li>
+</ul>
+<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Formal semantics</li>
+<li>Sandboxing</li>
+<li>Compilers for it</li>
+</ul>
+<p><strong>A master&#39;s-size project:</strong> Compare one program as native code, WebAssembly and JavaScript, and explain the gaps.</p>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
+<ol>
+<li><a href="https://doi.org/10.1145/3062341.3062363" class="ext" rel="noopener">Bringing the web up to speed with WebAssembly</a> (Haas and others, 2017). Paper. Start here. Read the first page and the conclusion, then write in three sentences what problem it solves.</li>
+<li><a href="https://webassembly.github.io/spec/core/" class="ext" rel="noopener">WebAssembly specification</a> (W3C community). Official or free guide. Read its contents page first, then keep it open while you work.</li>
+</ol>
+<p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
+</div>
+<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/2017.html">2017</a></dd></div><div><dt>Made by</dt><dd>The W3C and the main browser makers</dd></div><div><dt>Types</dt><dd>static, low level</dd></div><div><dt>How it runs</dt><dd>run in a browser or a sandbox</dd></div><div><dt>Files</dt><dd><code>.wasm, .wat</code></dd></div></dl>
+<h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/edge-computing.html" data-book="F:edge-computing" title="Doing the work close to where the data is."><span class="chip-title">Edge computing</span></a></div>
+<h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/html.html" data-book="L:html" title="The skeleton of every web page."><span class="chip-title">HTML</span></a><a class="chip chip-topic" href="../languages/css.html" data-book="L:css" title="The clothes on the skeleton: colour, spacing, layout and movement."><span class="chip-title">CSS</span></a><a class="chip chip-topic" href="../languages/graphql.html" data-book="L:graphql" title="Ask an API for exactly the fields you want."><span class="chip-title">GraphQL</span></a><a class="chip chip-topic" href="../languages/regex.html" data-book="L:regex" title="A tiny pattern language for finding text."><span class="chip-title">Regular expressions</span></a><a class="chip chip-topic" href="../languages/markdown.html" data-book="L:markdown" title="Plain text that becomes a tidy web page."><span class="chip-title">Markdown</span></a><a class="chip chip-topic" href="../languages/latex.html" data-book="L:latex" title="Beautiful documents, above all when there is maths in them."><span class="chip-title">LaTeX</span></a><a class="chip chip-topic" href="../languages/json-yaml.html" data-book="L:json-yaml" title="Two plain-text ways for programs to write down data."><span class="chip-title">JSON and YAML</span></a></div></aside></div>
+<section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-T" href="../books/T1.html" data-book="T1">
+<span class="book-spine" aria-hidden="true"><span>T1</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">T1</span></span>
+<span class="book-title">Web development (front end to full stack)</span>
+<span class="book-meta">about 8 to 12 weeks · Build-along tracks</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
+<footer class="topic-foot"><button type="button" class="btn mark-read" data-mark="L:webassembly" data-mark-name="WebAssembly" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button><nav class="prev-next" aria-label="Previous and next on this shelf"><a class="pn pn-prev" href="../languages/css.html" rel="prev"><small>← Previous on this shelf</small><strong>CSS</strong></a><a class="pn pn-next" href="../languages/graphql.html" rel="next"><small>Next → on this shelf</small><strong>GraphQL</strong></a></nav>
+<p class="muted small-print">Something wrong or missing? <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/languages/webassembly.md">Edit this page on GitHub</a>.</p></footer>
+</article></div>
+<details class="lift-call"><summary class="lift-call-btn"><span aria-hidden="true">▲▼</span> Lift</summary>
+<nav class="lift-call-panel topic-lift" aria-label="Lift: choose a floor"><ol role="list"><li><a href="../library/frontier.html" data-lift-to="11" data-lift-name="The frontier"><b>11</b> The frontier</a></li><li><a href="../library/craft.html" data-lift-to="10" data-lift-name="The craft of software"><b>10</b> The craft of software</a></li><li><a href="../library/security.html" data-lift-to="9" data-lift-name="Security and privacy"><b>9</b> Security and privacy</a></li><li><a href="../library/cloud.html" data-lift-to="8" data-lift-name="Cloud and operations"><b>8</b> Cloud and operations</a></li><li><a href="../library/ai.html" data-lift-to="7" data-lift-name="Artificial intelligence"><b>7</b> Artificial intelligence</a></li><li><a href="../library/data.html" data-lift-to="6" data-lift-name="Data"><b>6</b> Data</a></li><li><a href="../library/systems.html" data-lift-to="5" data-lift-name="Systems and hardware"><b>5</b> Systems and hardware</a></li><li><a href="../library/games-and-graphics.html" data-lift-to="4" data-lift-name="Games, graphics and sound"><b>4</b> Games, graphics and sound</a></li><li><a href="../library/web-and-apps.html" data-lift-to="3" data-lift-name="Web and apps"><b>3</b> Web and apps</a></li><li><a href="../library/languages.html" data-lift-to="2" data-lift-name="Programming languages" aria-current="true"><b>2</b> Programming languages</a></li><li><a href="../library/foundations.html" data-lift-to="1" data-lift-name="Foundations"><b>1</b> Foundations</a></li>
+<li><a href="../index.html"><b>G</b> Entrance</a></li><li><a href="../floors.html"><b>H</b> History tower</a></li></ol></nav></details>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>The library has 11 <strong>topic floors</strong>. Each holds short books: one for every programming language and one for every
+    software field. Take the <strong>lift</strong> to a floor and pull a book off the shelf. Longer, step-by-step courses are the <strong>full books</strong>.
+    The <strong>history tower</strong> next door has one floor for every year of computing.</p>
+    <p>New to computers? Read <a href="../guides/start-from-zero.html">Start from zero</a>, then follow <a href="../start.html">Start here</a>. Every short book climbs from beginner to master's level. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>In the lift panel: move between floors</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Ride the lift to the chosen floor</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: the next floor or year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: the floor or year below</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Entrance / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

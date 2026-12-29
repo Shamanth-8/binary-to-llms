@@ -2,6 +2,8 @@
 
 One line per change, newest first.
 
+- 2026-12-29: The website is now a library you walk into. The entrance explains the project in 3D, and a working lift serves eleven topic floors. New: 73 language pages, 75 software field pages, and three guides (Start from zero, From zero to master's level, How to read a research paper). Every language and field climbs from beginner to master's level and ends with an ordered reading list; the papers were checked against Crossref and arXiv. The year-by-year tower moved to the History page.
+
 - 2026-12-29: The library became a building you can walk into: a 3D tower with a lift in the lobby (one button per floor, showing its title and books), a room with a bookcase on every floor, and a story file for every year in content/floors/. The repository was tidied into content/, code/, web/, scripts/, site/ and docs/, with every link updated.
 
 - 2026-12-29: New labels across the manual, chosen by Sham: M (main path), C (CS core), G (language guides, renamed from L01 to L05), T (tracks). Titles, timeline, README, glossary, topic list and code folders updated.

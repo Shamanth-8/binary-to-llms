@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-root="../" data-hall-src="../assets/hall.js?v=12e396eac6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL · Binary to LLMs</title>
+<meta name="description" content="SQL. Say which data you want and let the database work out how to get it.">
+<meta property="og:title" content="SQL · Binary to LLMs">
+<meta property="og:description" content="SQL. Say which data you want and let the database work out how to get it.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=03caed6bf5"></script>
+</head>
+<body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/r.html" data-prev="languages/gleam.html" data-level="2">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Entrance</a><a href="../start.html">Start here</a><a href="../library/languages.html">Languages</a><a href="../fields.html">Fields</a><a href="../catalogue.html">Full books</a><a href="../floors.html">History</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Entrance</a></li><li><a href="../library/languages.html">Floor 2: Programming languages</a></li><li><span aria-current="page">SQL</span></li></ol></nav>
+<div class="open-book leather-7" style="--accent-floor:#c8553d">
+<div class="open-cover leather-7" aria-hidden="true"><span>SQL</span></div>
+<article class="topic-page">
+<header class="topic-head"><h1>SQL</h1><p class="lead">Say which data you want and let the database work out how to get it.</p></header>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
+<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<p>SQL is the language for asking questions of tables. You describe the result you want, and the database picks the quickest way to find it. The basics have barely changed in decades, so learning it pays off for a long time.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Your order history on a shopping site is almost certainly the answer to an SQL query.</p>
+</blockquote>
+<h2 id="a-first-taste">A first taste<a class="h-anchor" href="#a-first-taste" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="SQL"><pre><code class="hljs language-sql"><span class="hljs-keyword">CREATE TABLE</span> books (title TEXT, <span class="hljs-keyword">year</span> <span class="hljs-type">INTEGER</span>);
+<span class="hljs-keyword">INSERT INTO</span> books <span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;Binary&#x27;</span>, <span class="hljs-number">1936</span>), (<span class="hljs-string">&#x27;The Web&#x27;</span>, <span class="hljs-number">1991</span>), (<span class="hljs-string">&#x27;Transformers&#x27;</span>, <span class="hljs-number">2017</span>);
+
+<span class="hljs-keyword">SELECT</span> title, <span class="hljs-keyword">year</span> <span class="hljs-keyword">FROM</span> books <span class="hljs-keyword">WHERE</span> <span class="hljs-keyword">year</span> <span class="hljs-operator">&gt;</span> <span class="hljs-number">1950</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> <span class="hljs-keyword">year</span> <span class="hljs-keyword">DESC</span>;</code></pre></div>
+<p>To run it:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">sqlite3 &lt; hello.sql</code></pre></div>
+<h2 id="good-at">Good at<a class="h-anchor" href="#good-at" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Questions about tables of data</li>
+<li>Useful in nearly every software job</li>
+<li>Works the same way across many databases</li>
+</ul>
+<h2 id="watch-out-for">Watch out for<a class="h-anchor" href="#watch-out-for" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Each database has its own small differences</li>
+<li>Long queries get hard to read</li>
+</ul>
+<h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
+<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Read rows with SELECT</li>
+<li>Filter with WHERE</li>
+<li>Sort and limit</li>
+<li>Count and total with GROUP BY</li>
+</ol>
+<p><strong>Build this first:</strong> Put your monthly expenses in SQLite and find your three biggest categories.</p>
+<h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Join tables</li>
+<li>Subqueries and named queries</li>
+<li>Change data inside a transaction</li>
+</ul>
+<h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Window functions</li>
+<li>Indexes and query plans</li>
+<li>Isolation levels</li>
+</ul>
+<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Relational theory</li>
+<li>Query optimisers</li>
+<li>Queries that recurse</li>
+</ul>
+<p><strong>A master&#39;s-size project:</strong> Take ten slow queries, predict the best plan for each and check your predictions.</p>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
+<ol>
+<li><a href="https://doi.org/10.1145/362384.362685" class="ext" rel="noopener">A relational model of data for large shared data banks</a> (Codd, 1970). Paper. Start here. Read the first page and the conclusion, then write in three sentences what problem it solves.</li>
+<li><a href="https://doi.org/10.1145/800296.811515" class="ext" rel="noopener">SEQUEL: a structured English query language</a> (Chamberlin and others, 1974). Paper. Read it twice. Then redo its main example, on paper or in code, and note where your result differs.</li>
+<li><a href="https://doi.org/10.1145/582095.582099" class="ext" rel="noopener">Access path selection in a relational database management system</a> (Selinger and others, 1979). Paper. Read it with a question in mind: what has changed since it was published?</li>
+<li><a href="https://www.postgresql.org/docs/current/" class="ext" rel="noopener">PostgreSQL documentation</a> (PostgreSQL project). Official or free guide. Read its contents page first, then keep it open while you work.</li>
+</ol>
+<p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
+</div>
+<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1974.html">1974</a></dd></div><div><dt>Made by</dt><dd>Donald Chamberlin and Raymond Boyce at IBM</dd></div><div><dt>Types</dt><dd>static, set by the table</dd></div><div><dt>How it runs</dt><dd>run by a database</dd></div><div><dt>Files</dt><dd><code>.sql</code></dd></div></dl>
+<h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/backend.html" data-book="F:backend" title="The hidden half of an app that stores data and enforces the rules."><span class="chip-title">Back-end development</span></a><a class="chip chip-topic" href="../fields/full-stack.html" data-book="F:full-stack" title="Building the whole app yourself, from button to database."><span class="chip-title">Full-stack development</span></a><a class="chip chip-topic" href="../fields/databases.html" data-book="F:databases" title="Keeping data safe, organised and quick to find."><span class="chip-title">Databases</span></a><a class="chip chip-topic" href="../fields/data-engineering.html" data-book="F:data-engineering" title="The plumbing that brings clean data to the people who need it."><span class="chip-title">Data engineering</span></a><a class="chip chip-topic" href="../fields/data-analysis.html" data-book="F:data-analysis" title="Turning rows of numbers into a decision."><span class="chip-title">Data analysis and BI</span></a><a class="chip chip-topic" href="../fields/data-science.html" data-book="F:data-science" title="Using statistics and code to find patterns and test ideas."><span class="chip-title">Data science</span></a><a class="chip chip-topic" href="../fields/big-data.html" data-book="F:big-data" title="Working with data that no single computer can hold."><span class="chip-title">Big data and streaming</span></a><a class="chip chip-topic" href="../fields/gis.html" data-book="F:gis" title="Everything that has a place on the Earth."><span class="chip-title">Maps and geographic data</span></a><a class="chip chip-topic" href="../fields/privacy.html" data-book="F:privacy" title="Treating people&#39;s information with care."><span class="chip-title">Privacy and data protection</span></a><a class="chip chip-topic" href="../fields/product-management.html" data-book="F:product-management" title="Deciding what to build, why and in what order."><span class="chip-title">Product and project management</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a></div>
+<h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/r.html" data-book="L:r" title="A language made by statisticians for working with data."><span class="chip-title">R</span></a><a class="chip chip-topic" href="../languages/julia.html" data-book="L:julia" title="As easy as Python for maths, with speed closer to C."><span class="chip-title">Julia</span></a><a class="chip chip-topic" href="../languages/matlab.html" data-book="L:matlab" title="A maths workbench for engineers, where everything is a matrix."><span class="chip-title">MATLAB</span></a><a class="chip chip-topic" href="../languages/apl.html" data-book="L:apl" title="Whole programs in a handful of special symbols."><span class="chip-title">APL</span></a><a class="chip chip-topic" href="../languages/sas.html" data-book="L:sas" title="A long-trusted statistics system for medicine, banks and government."><span class="chip-title">SAS</span></a></div></aside></div>
+<section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-M" href="../books/M11.html" data-book="M11">
+<span class="book-spine" aria-hidden="true"><span>M11</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">M11</span></span>
+<span class="book-title">Data, databases and SQL</span>
+<span class="book-meta">about 25 minutes · Main path</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-C" href="../books/C8.html" data-book="C8">
+<span class="book-spine" aria-hidden="true"><span>C8</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">C8</span></span>
+<span class="book-title">How databases work inside</span>
+<span class="book-meta">about 45 minutes · CS core</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-T" href="../books/T5.html" data-book="T5">
+<span class="book-spine" aria-hidden="true"><span>T5</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">T5</span></span>
+<span class="book-title">Data analysis and business intelligence</span>
+<span class="book-meta">4 to 6 weeks · Build-along tracks</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
+<footer class="topic-foot"><button type="button" class="btn mark-read" data-mark="L:sql" data-mark-name="SQL" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button><nav class="prev-next" aria-label="Previous and next on this shelf"><a class="pn pn-prev" href="../languages/gleam.html" rel="prev"><small>← Previous on this shelf</small><strong>Gleam</strong></a><a class="pn pn-next" href="../languages/r.html" rel="next"><small>Next → on this shelf</small><strong>R</strong></a></nav>
+<p class="muted small-print">Something wrong or missing? <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/languages/sql.md">Edit this page on GitHub</a>.</p></footer>
+</article></div>
+<details class="lift-call"><summary class="lift-call-btn"><span aria-hidden="true">▲▼</span> Lift</summary>
+<nav class="lift-call-panel topic-lift" aria-label="Lift: choose a floor"><ol role="list"><li><a href="../library/frontier.html" data-lift-to="11" data-lift-name="The frontier"><b>11</b> The frontier</a></li><li><a href="../library/craft.html" data-lift-to="10" data-lift-name="The craft of software"><b>10</b> The craft of software</a></li><li><a href="../library/security.html" data-lift-to="9" data-lift-name="Security and privacy"><b>9</b> Security and privacy</a></li><li><a href="../library/cloud.html" data-lift-to="8" data-lift-name="Cloud and operations"><b>8</b> Cloud and operations</a></li><li><a href="../library/ai.html" data-lift-to="7" data-lift-name="Artificial intelligence"><b>7</b> Artificial intelligence</a></li><li><a href="../library/data.html" data-lift-to="6" data-lift-name="Data"><b>6</b> Data</a></li><li><a href="../library/systems.html" data-lift-to="5" data-lift-name="Systems and hardware"><b>5</b> Systems and hardware</a></li><li><a href="../library/games-and-graphics.html" data-lift-to="4" data-lift-name="Games, graphics and sound"><b>4</b> Games, graphics and sound</a></li><li><a href="../library/web-and-apps.html" data-lift-to="3" data-lift-name="Web and apps"><b>3</b> Web and apps</a></li><li><a href="../library/languages.html" data-lift-to="2" data-lift-name="Programming languages" aria-current="true"><b>2</b> Programming languages</a></li><li><a href="../library/foundations.html" data-lift-to="1" data-lift-name="Foundations"><b>1</b> Foundations</a></li>
+<li><a href="../index.html"><b>G</b> Entrance</a></li><li><a href="../floors.html"><b>H</b> History tower</a></li></ol></nav></details>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>The library has 11 <strong>topic floors</strong>. Each holds short books: one for every programming language and one for every
+    software field. Take the <strong>lift</strong> to a floor and pull a book off the shelf. Longer, step-by-step courses are the <strong>full books</strong>.
+    The <strong>history tower</strong> next door has one floor for every year of computing.</p>
+    <p>New to computers? Read <a href="../guides/start-from-zero.html">Start from zero</a>, then follow <a href="../start.html">Start here</a>. Every short book climbs from beginner to master's level. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>In the lift panel: move between floors</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Ride the lift to the chosen floor</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: the next floor or year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: the floor or year below</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Entrance / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

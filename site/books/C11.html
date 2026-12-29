@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-root="../">
+<html lang="en" data-root="../" data-hall-src="../assets/hall.js?v=12e396eac6">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,9 +12,10 @@
 <meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=5ccb48c29a">
-<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
-<script defer src="../assets/app.js?v=c0c5c7d76e"></script>
+<link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=03caed6bf5"></script>
 </head>
 <body class="page-book part-C" data-book="C11" data-floor="1948" data-pos="14" data-prev="books/C10.html" data-up="floors/1949.html" data-down="floors/1947.html">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -24,7 +25,7 @@
     <span class="brand-mark" aria-hidden="true">01</span>
     <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
   </a>
-  <nav class="topnav" aria-label="Main"><a href="../index.html">Lobby</a><a href="../start.html">Start here</a><a href="../floors.html">Floors</a><a href="../timeline.html">Timeline</a><a href="../catalogue.html">All books</a><a href="../glossary.html">Glossary</a></nav>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Entrance</a><a href="../start.html">Start here</a><a href="../library/languages.html">Languages</a><a href="../fields.html">Fields</a><a href="../catalogue.html">Full books</a><a href="../floors.html">History</a><a href="../glossary.html">Glossary</a></nav>
   <div class="search" role="search">
     <label class="visually-hidden" for="search-input">Search books, words and years</label>
     <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
@@ -40,7 +41,7 @@
 <div class="book-layout">
 <aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-why-ml-is-mostly-maths">1. Why ML is mostly maths</a></li><li class="toc-2"><a href="#2-how-this-field-got-here">2. How this field got here</a></li><li class="toc-2"><a href="#3-vectors-and-the-dot-product">3. Vectors and the dot product</a></li><li class="toc-2"><a href="#4-matrices-and-matrix-multiplication">4. Matrices and matrix multiplication</a></li><li class="toc-2"><a href="#5-transpose-identity-inverse-and-solving-equations">5. Transpose, identity, inverse and solving equations</a></li><li class="toc-2"><a href="#6-eigenvalues-and-eigenvectors">6. Eigenvalues and eigenvectors</a></li><li class="toc-2"><a href="#7-svd-and-pca">7. SVD and PCA</a></li><li class="toc-2"><a href="#8-derivatives">8. Derivatives</a></li><li class="toc-2"><a href="#9-partial-derivatives-and-gradients">9. Partial derivatives and gradients</a></li><li class="toc-2"><a href="#10-the-chain-rule-the-heart-of-backpropagation">10. The chain rule: the heart of backpropagation</a></li><li class="toc-2"><a href="#11-gradient-descent-from-scratch">11. Gradient descent from scratch</a></li><li class="toc-2"><a href="#12-random-variables-and-distributions">12. Random variables and distributions</a></li><li class="toc-2"><a href="#13-bayes-theorem-with-a-worked-example">13. Bayes&#39; theorem, with a worked example</a></li><li class="toc-2"><a href="#14-expectation-and-variance">14. Expectation and variance</a></li><li class="toc-2"><a href="#15-maximum-likelihood-where-loss-functions-come-from">15. Maximum likelihood: where loss functions come from</a></li><li class="toc-2"><a href="#16-sampling-the-central-limit-theorem-and-confidence-intervals">16. Sampling, the central limit theorem and confidence intervals</a></li><li class="toc-2"><a href="#17-hypothesis-tests-and-ab-testing">17. Hypothesis tests and A/B testing</a></li><li class="toc-2"><a href="#18-information-theory-entropy-cross-entropy-and-kl-divergence">18. Information theory: entropy, cross-entropy and KL divergence</a></li><li class="toc-2"><a href="#19-optimization-convexity-sgd-momentum-and-adam">19. Optimization: convexity, SGD, momentum and Adam</a></li><li class="toc-2"><a href="#20-how-ai-is-changing-it">20. How AI is changing it</a></li><li class="toc-2"><a href="#build-along">Build along</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
 <article class="book-page part-C" data-book-page="C11">
-<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Lobby</a></li><li><a href="../floors.html">Floors</a></li><li><a href="../floors/1948.html">Floor 1948</a></li><li><span aria-current="page">C11: Mathematics for machine learning</span></li></ol></nav>
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Entrance</a></li><li><a href="../floors.html">History tower</a></li><li><a href="../floors/1948.html">Floor 1948</a></li><li><span aria-current="page">C11: Mathematics for machine learning</span></li></ol></nav>
 <header class="book-head">
   <p class="eyebrow"><span class="part-badge part-C">C</span> CS core · CS core (the university syllabus, explained)</p>
   <h1><span class="book-head-id">C11</span> Mathematics for machine learning</h1>
@@ -568,21 +569,21 @@ python3 -m pytest -q            <span class="hljs-comment"># 24 tests</span></co
 <dialog class="help" id="help-dialog" aria-labelledby="help-title">
   <form method="dialog">
     <h2 id="help-title">How the library works</h2>
-    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
-    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years:
-    every button shows the floor's title and the books on it. Pull a book off the shelf to read it.</p>
-    <p>New to computers? Open <a href="../start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    <p>The library has 11 <strong>topic floors</strong>. Each holds short books: one for every programming language and one for every
+    software field. Take the <strong>lift</strong> to a floor and pull a book off the shelf. Longer, step-by-step courses are the <strong>full books</strong>.
+    The <strong>history tower</strong> next door has one floor for every year of computing.</p>
+    <p>New to computers? Read <a href="../guides/start-from-zero.html">Start from zero</a>, then follow <a href="../start.html">Start here</a>. Every short book climbs from beginner to master's level. Tick <em>Mark as read</em> as you go:
     your marks stay in this browser only.</p>
     <h3>Keyboard</h3>
     <dl class="keys">
       <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
       <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>In the lift panel: move between floors</dd></div>
       <div><dt><kbd>Enter</kbd></dt><dd>Ride the lift to the chosen floor</dd></div>
-      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
-      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: the next floor or year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: the floor or year below</dd></div>
       <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
       <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
-      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Entrance / Start here</dd></div>
       <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
     </dl>
     <button class="btn btn-accent" value="close">Got it</button>

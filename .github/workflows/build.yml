@@ -29,7 +29,7 @@ jobs:
         run: npm ci
 
       - name: The JavaScript parses
-        run: for f in web/theme/*.js scripts/*.mjs; do node --check "$f"; done
+        run: for f in web/theme/*.js web/scene/*.js scripts/*.mjs; do node --check "$f"; done
 
       - name: Catalogue is up to date
         run: python3 scripts/build_library.py --check

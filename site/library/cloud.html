@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-root="../" data-hall-src="../assets/hall.js?v=12e396eac6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud and operations · Binary to LLMs</title>
+<meta name="description" content="Floor 8: Cloud and operations. Cloud computing, DevOps, Site reliability engineering, Distributed systems, Platform engineering, Monitoring and observability, Mobile DevOps, Edge computing">
+<meta property="og:title" content="Cloud and operations · Binary to LLMs">
+<meta property="og:description" content="Floor 8: Cloud and operations. Cloud computing, DevOps, Site reliability engineering, Distributed systems, Platform engineering, Monitoring and observability, Mobile DevOps, Edge computing">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=03caed6bf5"></script>
+</head>
+<body class="page-level" data-up="library/security.html" data-down="library/ai.html" data-level="8">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Entrance</a><a href="../start.html">Start here</a><a href="../library/languages.html">Languages</a><a href="../fields.html">Fields</a><a href="../catalogue.html">Full books</a><a href="../floors.html">History</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<section class="hall-hero" data-hall="floor" data-accent="#4f9fd0">
+  <div class="walk-view" aria-hidden="true"><canvas></canvas></div>
+  <div class="hall-title"><p class="hall-num">Floor 8</p><h1>Cloud and operations</h1><p>Keeping it all running. 8 fields, each a short read.</p></div>
+  <nav class="hall-steps" aria-label="Neighbouring floors"><a class="hall-step" href="../library/security.html" data-lift-to="9" data-lift-name="Security and privacy" rel="next"><span aria-hidden="true">▲</span> 9: Security and privacy</a><a class="hall-step" href="../library/ai.html" data-lift-to="7" data-lift-name="Artificial intelligence" rel="prev"><span aria-hidden="true">▼</span> 7: Artificial intelligence</a></nav>
+</section>
+<div class="level-body">
+<div class="prose level-intro"><p>Writing an app is half the job. This floor is about releasing it, watching it and keeping it alive while thousands of people use it.</p>
+<p>Learn some Linux and Git first: nearly everything here is built on them.</p>
+</div>
+
+<section class="level-shelf" aria-labelledby="shelf-on-these-shelves" data-find-group><h2 id="shelf-on-these-shelves">On these shelves</h2><div class="spines is-few" aria-hidden="true"><a class="spine leather-2" style="--tall:0.93" href="../fields/cloud.html" data-book="F:cloud" data-open-book tabindex="-1" title="Cloud computing: Renting computers by the minute instead of buying them."><span>Cloud computing</span></a><a class="spine leather-8" style="--tall:0.96" href="../fields/devops.html" data-book="F:devops" data-open-book tabindex="-1" title="DevOps: Getting code from a laptop to users quickly and safely."><span>DevOps</span></a><a class="spine leather-0 is-wide" style="--tall:0.91" href="../fields/sre.html" data-book="F:sre" data-open-book tabindex="-1" title="Site reliability engineering: Keeping large services running, using engineering rather than heroics."><span>Site reliability engineering</span></a><a class="spine leather-0" style="--tall:0.93" href="../fields/distributed-systems.html" data-book="F:distributed-systems" data-open-book tabindex="-1" title="Distributed systems: Many computers acting as one, even when some of them fail."><span>Distributed systems</span></a><a class="spine leather-4" style="--tall:0.99" href="../fields/platform-engineering.html" data-book="F:platform-engineering" data-open-book tabindex="-1" title="Platform engineering: Building the inner tools that help other developers move faster."><span>Platform engineering</span></a><a class="spine leather-8 is-wide" style="--tall:0.96" href="../fields/observability.html" data-book="F:observability" data-open-book tabindex="-1" title="Monitoring and observability: Seeing what your software is doing while it runs."><span>Monitoring and observability</span></a><a class="spine leather-7" style="--tall:0.96" href="../fields/mobile-devops.html" data-book="F:mobile-devops" data-open-book tabindex="-1" title="Mobile DevOps: Building, signing and releasing phone apps without the stress."><span>Mobile DevOps</span></a><a class="spine leather-8" style="--tall:0.90" href="../fields/edge-computing.html" data-book="F:edge-computing" data-open-book tabindex="-1" title="Edge computing: Doing the work close to where the data is."><span>Edge computing</span></a></div><ul class="topic-list" role="list"><li data-find="cloud computing renting computers by the minute instead of buying them.  go python terraform (hcl) bash and shell"><a class="topic-card leather-2" href="../fields/cloud.html" data-book="F:cloud" data-open-book><strong>Cloud computing</strong><span>Renting computers by the minute instead of buying them.</span></a></li><li data-find="devops getting code from a laptop to users quickly and safely.  bash and shell python go terraform (hcl) json and yaml groovy"><a class="topic-card leather-8" href="../fields/devops.html" data-book="F:devops" data-open-book><strong>DevOps</strong><span>Getting code from a laptop to users quickly and safely.</span></a></li><li data-find="site reliability engineering keeping large services running, using engineering rather than heroics.  go python bash and shell"><a class="topic-card leather-0" href="../fields/sre.html" data-book="F:sre" data-open-book><strong>Site reliability engineering</strong><span>Keeping large services running, using engineering rather than heroics.</span></a></li><li data-find="distributed systems many computers acting as one, even when some of them fail.  go java erlang rust elixir"><a class="topic-card leather-0" href="../fields/distributed-systems.html" data-book="F:distributed-systems" data-open-book><strong>Distributed systems</strong><span>Many computers acting as one, even when some of them fail.</span></a></li><li data-find="platform engineering building the inner tools that help other developers move faster.  go python terraform (hcl) json and yaml"><a class="topic-card leather-4" href="../fields/platform-engineering.html" data-book="F:platform-engineering" data-open-book><strong>Platform engineering</strong><span>Building the inner tools that help other developers move faster.</span></a></li><li data-find="monitoring and observability seeing what your software is doing while it runs.  go python json and yaml"><a class="topic-card leather-8" href="../fields/observability.html" data-book="F:observability" data-open-book><strong>Monitoring and observability</strong><span>Seeing what your software is doing while it runs.</span></a></li><li data-find="mobile devops building, signing and releasing phone apps without the stress.  ruby kotlin swift bash and shell"><a class="topic-card leather-7" href="../fields/mobile-devops.html" data-book="F:mobile-devops" data-open-book><strong>Mobile DevOps</strong><span>Building, signing and releasing phone apps without the stress.</span></a></li><li data-find="edge computing doing the work close to where the data is.  rust go javascript webassembly"><a class="topic-card leather-8" href="../fields/edge-computing.html" data-book="F:edge-computing" data-open-book><strong>Edge computing</strong><span>Doing the work close to where the data is.</span></a></li></ul></section>
+<section class="level-more" aria-labelledby="spoken-title"><h2 id="spoken-title">Languages used on this floor</h2><div class="chips"><a class="chip chip-topic" href="../languages/rust.html" data-book="L:rust" title="As fast as C, but the compiler refuses programs that would misuse memory."><span class="chip-title">Rust</span></a><a class="chip chip-topic" href="../languages/java.html" data-book="L:java" title="Write it once and run it on any machine that has a Java Virtual Machine."><span class="chip-title">Java</span></a><a class="chip chip-topic" href="../languages/go.html" data-book="L:go" title="A small, plain language for servers and cloud tools."><span class="chip-title">Go</span></a><a class="chip chip-topic" href="../languages/kotlin.html" data-book="L:kotlin" title="A shorter, safer Java, and Google&#39;s preferred language for Android."><span class="chip-title">Kotlin</span></a><a class="chip chip-topic" href="../languages/swift.html" data-book="L:swift" title="Apple&#39;s language for iPhone, iPad, Mac and Watch apps."><span class="chip-title">Swift</span></a><a class="chip chip-topic" href="../languages/python.html" data-book="L:python" title="Reads almost like English, and is the first language of AI and data."><span class="chip-title">Python</span></a><a class="chip chip-topic" href="../languages/javascript.html" data-book="L:javascript" title="The language built into every web browser."><span class="chip-title">JavaScript</span></a><a class="chip chip-topic" href="../languages/ruby.html" data-book="L:ruby" title="A language designed to make programmers happy."><span class="chip-title">Ruby</span></a><a class="chip chip-topic" href="../languages/bash.html" data-book="L:bash" title="The language you type into a terminal, saved in a file."><span class="chip-title">Bash and shell</span></a><a class="chip chip-topic" href="../languages/groovy.html" data-book="L:groovy" title="A relaxed, script-like cousin of Java."><span class="chip-title">Groovy</span></a><a class="chip chip-topic" href="../languages/elixir.html" data-book="L:elixir" title="Modern, friendly code on a platform built to stay running."><span class="chip-title">Elixir</span></a><a class="chip chip-topic" href="../languages/erlang.html" data-book="L:erlang" title="Built for telephone exchanges that must never go down."><span class="chip-title">Erlang</span></a><a class="chip chip-topic" href="../languages/webassembly.html" data-book="L:webassembly" title="A compact machine-like format that lets fast languages run in the browser."><span class="chip-title">WebAssembly</span></a><a class="chip chip-topic" href="../languages/json-yaml.html" data-book="L:json-yaml" title="Two plain-text ways for programs to write down data."><span class="chip-title">JSON and YAML</span></a><a class="chip chip-topic" href="../languages/terraform.html" data-book="L:terraform" title="Describe your cloud servers in a file and let a tool build them."><span class="chip-title">Terraform (HCL)</span></a></div></section>
+<section class="level-more" aria-labelledby="full-title"><h2 id="full-title">Full books</h2><p class="muted">Longer courses that teach a subject from zero, with code to run.</p><div class="progress" data-books="M13 C9 T9"><div class="progress-track" role="progressbar" aria-label="Full books read on this floor" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span class="progress-fill"></span></div><span class="progress-text">0 of 3 books read</span></div><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-M" href="../books/M13.html" data-book="M13">
+<span class="book-spine" aria-hidden="true"><span>M13</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">M13</span></span>
+<span class="book-title">How modern software is built and run</span>
+<span class="book-meta">about 30 minutes · Main path</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-C" href="../books/C9.html" data-book="C9">
+<span class="book-spine" aria-hidden="true"><span>C9</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">C9</span></span>
+<span class="book-title">Distributed systems</span>
+<span class="book-meta">about 45 minutes · CS core</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-T" href="../books/T9.html" data-book="T9">
+<span class="book-spine" aria-hidden="true"><span>T9</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">T9</span></span>
+<span class="book-title">DevOps and cloud</span>
+<span class="book-meta">8 to 10 weeks · Build-along tracks</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
+</div>
+<details class="lift-call"><summary class="lift-call-btn"><span aria-hidden="true">▲▼</span> Lift</summary>
+<nav class="lift-call-panel topic-lift" aria-label="Lift: choose a floor"><ol role="list"><li><a href="../library/frontier.html" data-lift-to="11" data-lift-name="The frontier"><b>11</b> The frontier</a></li><li><a href="../library/craft.html" data-lift-to="10" data-lift-name="The craft of software"><b>10</b> The craft of software</a></li><li><a href="../library/security.html" data-lift-to="9" data-lift-name="Security and privacy"><b>9</b> Security and privacy</a></li><li><a href="../library/cloud.html" data-lift-to="8" data-lift-name="Cloud and operations" aria-current="true"><b>8</b> Cloud and operations</a></li><li><a href="../library/ai.html" data-lift-to="7" data-lift-name="Artificial intelligence"><b>7</b> Artificial intelligence</a></li><li><a href="../library/data.html" data-lift-to="6" data-lift-name="Data"><b>6</b> Data</a></li><li><a href="../library/systems.html" data-lift-to="5" data-lift-name="Systems and hardware"><b>5</b> Systems and hardware</a></li><li><a href="../library/games-and-graphics.html" data-lift-to="4" data-lift-name="Games, graphics and sound"><b>4</b> Games, graphics and sound</a></li><li><a href="../library/web-and-apps.html" data-lift-to="3" data-lift-name="Web and apps"><b>3</b> Web and apps</a></li><li><a href="../library/languages.html" data-lift-to="2" data-lift-name="Programming languages"><b>2</b> Programming languages</a></li><li><a href="../library/foundations.html" data-lift-to="1" data-lift-name="Foundations"><b>1</b> Foundations</a></li>
+<li><a href="../index.html"><b>G</b> Entrance</a></li><li><a href="../floors.html"><b>H</b> History tower</a></li></ol></nav></details>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>The library has 11 <strong>topic floors</strong>. Each holds short books: one for every programming language and one for every
+    software field. Take the <strong>lift</strong> to a floor and pull a book off the shelf. Longer, step-by-step courses are the <strong>full books</strong>.
+    The <strong>history tower</strong> next door has one floor for every year of computing.</p>
+    <p>New to computers? Read <a href="../guides/start-from-zero.html">Start from zero</a>, then follow <a href="../start.html">Start here</a>. Every short book climbs from beginner to master's level. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>In the lift panel: move between floors</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Ride the lift to the chosen floor</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: the next floor or year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: the floor or year below</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Entrance / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

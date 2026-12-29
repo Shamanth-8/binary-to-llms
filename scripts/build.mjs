@@ -31,6 +31,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 import hljs from "highlight.js";
+import { buildSync } from "esbuild";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "site");
@@ -170,6 +171,40 @@ const DOC_PAGES = {
 };
 // Floor files open as their floor's page.
 for (const f of lib.floors) if (f.file) DOC_PAGES[f.file] = `floors/${f.key}.html`;
+// Topic floors, languages and fields: one Markdown file each, straight from content/.
+function frontMatter(rel) {
+  const m = read(rel).match(/^---\n([\s\S]*?)\n---\n+([\s\S]*)$/);
+  if (!m) throw new Error(`${rel}: no front matter`);
+  const d = { file: rel, body: m[2] };
+  for (const line of m[1].split("\n")) {
+    const kv = line.match(/^([a-z]+):\s*(.*)$/);
+    if (!kv) continue;
+    const v = kv[2].trim();
+    d[kv[1]] = v.startsWith("[") ? v.slice(1, -1).split(",").map((x) => x.trim()).filter(Boolean)
+      : v.startsWith('"') ? JSON.parse(v) : /^\d+$/.test(v) ? Number(v) : v;
+  }
+  d.summary = stripMd(m[2].split(/\n\s*\n/)[0]);
+  return d;
+}
+function collection(dir, kind, url) {
+  return fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith(".md")).sort().map((f) => {
+    const d = frontMatter(`${dir}/${f}`);
+    if (!d.slug) d.slug = f.replace(/\.md$/, "");
+    for (const id of d.books || []) if (!books.has(id)) warn(`${d.file}: unknown book ${id}`);
+    return Object.assign(d, { kind, url: `${url}/${d.slug}.html`, key: `${kind[0].toUpperCase()}:${d.slug}` });
+  });
+}
+const LEVELS = collection("content/topic-floors", "floor", "library").sort((a, b) => a.number - b.number);
+const LANGS = collection("content/languages", "language", "languages").sort((a, b) => a.order - b.order);
+const FIELDS = collection("content/fields", "field", "fields").sort((a, b) => a.order - b.order);
+const GUIDES = collection("content/guides", "guide", "guides").sort((a, b) => a.order - b.order);
+const langBySlug = new Map(LANGS.map((l) => [l.slug, l]));
+const levelBySlug = new Map(LEVELS.map((l) => [l.slug, l]));
+for (const f of FIELDS) {
+  if (!levelBySlug.has(f.floor)) throw new Error(`${f.file}: unknown floor "${f.floor}"`);
+  f.languages = f.languages.filter((x) => langBySlug.has(x) || warn(`${f.file}: unknown language ${x}`));
+}
+for (const t of [...LEVELS, ...LANGS, ...FIELDS, ...GUIDES]) DOC_PAGES[t.file] = t.url;
 for (const u of lib.updates || []) DOC_PAGES[u.path] = `updates/${u.date}.html`;
 
 const bookUrl = (id) => `books/${id}.html`;
@@ -460,20 +495,31 @@ const themeFiles = (ext, first) => [first, ...fs.readdirSync(THEME).filter((f) =
 const CSS = themeFiles(".css", "style.css").map((f) => fs.readFileSync(path.join(THEME, f), "utf8")).join("\n");
 const JS = themeFiles(".js", "app.js").map((f) => fs.readFileSync(path.join(THEME, f), "utf8")).join("\n");
 const FAVICON = fs.readFileSync(path.join(THEME, "favicon.svg"), "utf8");
-const V_CSS = hash8(CSS), V_JS = hash8(JS);
+// The 3D hall, bundled with three.js into one file that only the pages with a hall load.
+const HALL = buildSync({
+  entryPoints: [path.join(ROOT, "web", "scene", "hall.js")], bundle: true, minify: true, write: false,
+  format: "iife", target: "es2020", legalComments: "none", logLevel: "warning",
+}).outputFiles[0].text;
+const V_CSS = hash8(CSS), V_JS = hash8(JS), V_HALL = hash8(HALL);
+const FONTS = {
+  "caslon-display.woff2": "libre-caslon-display/files/libre-caslon-display-latin-400-normal.woff2",
+  "caslon-text.woff2": "libre-caslon-text/files/libre-caslon-text-latin-400-normal.woff2",
+  "caslon-text-italic.woff2": "libre-caslon-text/files/libre-caslon-text-latin-400-italic.woff2",
+  "caslon-text-bold.woff2": "libre-caslon-text/files/libre-caslon-text-latin-700-normal.woff2",
+};
 
-const THEME_BOOT = `(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();`;
+const THEME_BOOT = `(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();`;
 
 function layout({ out, root, title, description, main, bodyClass = "", data = {}, wide = false, noindex = false }) {
   const canonical = SITE_URL ? `${SITE_URL}/${publicPath(out)}` : "";
   const attrs = Object.entries(data).filter(([, v]) => v !== undefined && v !== null && v !== "")
     .map(([k, v]) => ` data-${k}="${esc(v)}"`).join("");
   const nav = [
-    ["index.html", "Lobby"], ["start.html", "Start here"], ["floors.html", "Floors"], ["timeline.html", "Timeline"],
-    ["catalogue.html", "All books"], ["glossary.html", "Glossary"],
+    ["index.html", "Entrance"], ["start.html", "Start here"], ["library/languages.html", "Languages"], ["fields.html", "Fields"],
+    ["catalogue.html", "Full books"], ["floors.html", "History"], ["glossary.html", "Glossary"],
   ].map(([u, t]) => `<a href="${root}${u}"${out === u ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   return `<!doctype html>
-<html lang="en" data-root="${root}">
+<html lang="en" data-root="${root}" data-hall-src="${root}assets/hall.js?v=${V_HALL}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -486,6 +532,7 @@ ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ""}${noindex
 <meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="${root}assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/style.css?v=${V_CSS}">
 <script>${THEME_BOOT}</script>
 <script defer src="${root}assets/app.js?v=${V_JS}"></script>
@@ -521,21 +568,21 @@ ${main}
 <dialog class="help" id="help-dialog" aria-labelledby="help-title">
   <form method="dialog">
     <h2 id="help-title">How the library works</h2>
-    <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
-    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years:
-    every button shows the floor's title and the books on it. Pull a book off the shelf to read it.</p>
-    <p>New to computers? Open <a href="${root}start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
+    <p>The library has ${LEVELS.length} <strong>topic floors</strong>. Each holds short books: one for every programming language and one for every
+    software field. Take the <strong>lift</strong> to a floor and pull a book off the shelf. Longer, step-by-step courses are the <strong>full books</strong>.
+    The <strong>history tower</strong> next door has one floor for every year of computing.</p>
+    <p>New to computers? Read <a href="${root}${GUIDES[0].url}">${esc(GUIDES[0].title)}</a>, then follow <a href="${root}start.html">Start here</a>. Every short book climbs from beginner to master's level. Tick <em>Mark as read</em> as you go:
     your marks stay in this browser only.</p>
     <h3>Keyboard</h3>
     <dl class="keys">
       <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
       <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>In the lift panel: move between floors</dd></div>
       <div><dt><kbd>Enter</kbd></dt><dd>Ride the lift to the chosen floor</dd></div>
-      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
-      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: the next floor or year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: the floor or year below</dd></div>
       <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
       <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
-      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Lobby / Start here</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Entrance / Start here</dd></div>
       <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
     </dl>
     <button class="btn btn-accent" value="close">Got it</button>
@@ -693,7 +740,7 @@ function tower(root) {
     const pos = floorPos(key);
     storeys.push(`<div class="storey era-${f.era || 0}${key === "basement" ? " is-basement" : ""}${f.books.length ? "" : " is-empty"}" style="--i:${pos}" data-go="${key}"><span class="storey-front"><b>${floorShort(key)}</b> ${esc(floorShortTitle(f))}</span><span class="storey-side"></span></div>`);
   }
-  storeys.push(`<div class="storey is-lobby" style="--i:${LOBBY_POS}" data-go="lobby"><span class="storey-front"><b>G</b> Lobby · you are here</span><span class="storey-side"></span></div>`);
+  storeys.push(`<div class="storey is-lobby" style="--i:${LOBBY_POS}" data-go="lobby"><span class="storey-front"><b>G</b> Ground floor</span><span class="storey-side"></span></div>`);
   storeys.push(`<div class="storey is-roof" style="--i:${TOP_POS + 1}"><span class="storey-front"><b>▲</b> Still being built</span><span class="storey-side"></span><span class="storey-top"></span></div>`);
   return `<div class="tower-scene" aria-hidden="true" data-tower-scene>
 <div class="tower-stars"></div>
@@ -724,85 +771,218 @@ function emit(out, content, { inSitemap = !/<meta name="robots" content="noindex
 
 // Lobby ---------------------------------------------------------------------
 
+/** Stable pseudo-random numbers from a word, so a book always has the same size and colour. */
+function dice(word) {
+  let h = parseInt(hash8(word), 16) >>> 0;
+  return (n) => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return (h >>> 8) % n; };
+}
+const LEATHERS = 10;
+const onLevel = (lv) => (lv.slug === "languages" ? LANGS : FIELDS.filter((f) => f.floor === lv.slug));
+const countText = (lv) => (lv.slug === "languages" ? plural(LANGS.length, "language") : plural(onLevel(lv).length, "field"));
+
+/** A book on a wooden shelf. The spines are a picture of the list below them, so screen readers and Tab skip them. */
+function spine(t, root) {
+  const d = dice(t.slug), long = t.name.length > 21;
+  return `<a class="spine leather-${d(LEATHERS)}${long ? " is-wide" : ""}" style="--tall:${((84 + d(17)) / 100).toFixed(2)}" href="${root}${t.url}" data-book="${t.key}" data-open-book tabindex="-1" title="${esc(t.name)}: ${esc(t.summary)}"><span>${esc(t.name)}</span></a>`;
+}
+const spineShelf = (items, root) => `<div class="spines${items.length < 11 ? " is-few" : ""}" aria-hidden="true">${items.map((t) => spine(t, root)).join("")}</div>`;
+
+function topicCard(t, root) {
+  const d = dice(t.slug);
+  return `<li data-find="${esc(`${t.name} ${t.summary} ${t.by || ""} ${(t.languages || []).map((x) => langBySlug.get(x).name).join(" ")}`.toLowerCase())}"><a class="topic-card leather-${d(LEATHERS)}" href="${root}${t.url}" data-book="${t.key}" data-open-book><strong>${esc(t.name)}${t.year ? ` <small>${t.year}</small>` : ""}</strong><span>${esc(t.summary)}</span></a></li>`;
+}
+const topicList = (items, root) => `<ul class="topic-list" role="list">${items.map((t) => topicCard(t, root)).join("")}</ul>`;
+
+function finder(what, n) {
+  return `<div class="finder" data-finder hidden><label for="finder-input">Find a ${what}</label><input id="finder-input" type="search" autocomplete="off" placeholder="Type to search ${n} ${what}s"><p role="status" data-finder-status></p></div>`;
+}
+
+const liftTo = (lv) => `data-lift-to="${lv.number}" data-lift-name="${esc(lv.title)}"`;
+
+/** The building cut open: one lit room per topic floor, with the lift running up the side. */
+function cutaway(root) {
+  const row = (lv) => `<li style="--accent-floor:${lv.accent}"><a class="cut-room" href="${root}${lv.url}" ${liftTo(lv)}>
+<span class="cut-num">${lv.number}</span><span class="cut-text"><strong>${esc(lv.title)}</strong><span>${esc(lv.tagline)}</span></span>
+<span class="cut-books" aria-hidden="true">${onLevel(lv).slice(0, 26).map((t) => { const d = dice(t.slug); return `<i class="leather-${d(LEATHERS)}" style="--h:${58 + d(42)}%"></i>`; }).join("")}</span>
+<span class="cut-count">${countText(lv)}</span></a></li>`;
+  const plan = LEVELS.map((lv) => ({ slug: lv.slug, title: lv.title, accent: lv.accent }));
+  return `<div class="lift-hall" data-lift-hall>
+<div class="lift-model" aria-hidden="true"><canvas data-floors="${esc(JSON.stringify(plan))}"></canvas><p class="lift-now-at"><b data-now-number>1</b><span data-now-name>${esc(LEVELS[0].title)}</span></p></div>
+<div class="cutaway" data-cutaway><div class="cut-shaft" aria-hidden="true"><span class="cut-cabin" data-cut-cabin></span></div>
+<ol class="cut-floors" role="list" reversed>${LEVELS.slice().reverse().map(row).join("\n")}</ol></div></div>`;
+}
+
+/** The lift in the corner of a topic page. */
+function topicLift(root, current) {
+  return `<details class="lift-call"><summary class="lift-call-btn"><span aria-hidden="true">▲▼</span> Lift</summary>
+<nav class="lift-call-panel topic-lift" aria-label="Lift: choose a floor"><ol role="list">${LEVELS.slice().reverse().map((lv) => `<li><a href="${root}${lv.url}" ${liftTo(lv)}${current === lv ? ' aria-current="true"' : ""}><b>${lv.number}</b> ${esc(lv.title)}</a></li>`).join("")}
+<li><a href="${root}index.html"><b>G</b> Entrance</a></li><li><a href="${root}floors.html"><b>H</b> History tower</a></li></ol></nav></details>`;
+}
+
 function buildLobby() {
   const root = "";
-  const s = lib.stats;
   const first = lib.start_here[0];
   const today = NEWS[0];
-  const startIds = lib.start_here.slice(0, 8);
-  const newest = String(lib.last_year);
+  const topicCount = LANGS.length + FIELDS.length;
   const main = `
-<section class="hero crt" aria-labelledby="hero-title">
-  <p class="eyebrow">Lobby · ground floor · open every day</p>
-  <h1 id="hero-title"><span class="glow">Welcome to the library of computing</span></h1>
-  <p class="lead">Every year of computing history is a <strong>floor</strong>. Every idea is a <strong>book</strong> on its shelves.
-  Step into the lift, press a year, walk into that floor's room and pull a book off the shelf. Everything is written in plain language,
-  from the first on/off switch to today's AI. No experience needed.</p>
-  <div class="hero-actions">
-    <a class="btn btn-accent btn-big" href="${first ? bookUrl(first) : "start.html"}" data-continue>Start here: I'm a complete beginner</a>
-    <a class="btn btn-big" href="${floorUrl("basement")}" data-ride="basement">Begin in the basement</a>
-    <a class="btn btn-big" href="${floorUrl(newest)}" data-ride="${newest}">Go to today (${newest})</a>
+<section class="walk" data-hall="walk" aria-label="Walk into the library">
+  <div class="walk-view" aria-hidden="true"><canvas></canvas></div>
+  <div class="walk-signs">
+    <header class="sign sign-title">
+      <h1>The computing library</h1>
+      <p>Every programming language and software field, explained from the very beginning in plain words.</p>
+      <p class="sign-actions"><a class="btn btn-accent btn-big" href="#inside" data-walk-in>Walk in</a> <a class="btn btn-big btn-ghost" href="#lift">Go straight to the lift</a></p>
+    </header>
+    <section class="sign is-left" id="inside"><h2>What this place is</h2>
+      <p>Everything about computers, from a switch that is on or off to the language models behind today's AI. It is written for people who have never studied any of it.</p></section>
+    <section class="sign is-right"><h2>A floor for every topic</h2>
+      <p>${LEVELS.length} floors, ${topicCount} short books. One floor holds ${LANGS.length} programming languages. The others cover ${FIELDS.length} software fields, from web pages to spacecraft.</p></section>
+    <section class="sign is-left"><h2>From zero to master's level</h2>
+      <p>Every short book starts in plain words and climbs four levels: beginner, confident, advanced and master's. It ends with a project and the research papers to read next, in order. ${lib.books.length} full books go step by step with code you can run.</p></section>
+    <section class="sign is-right"><h2>Free, and open to everyone</h2>
+      <p>No account and no cost. The whole library is on <a rel="noopener" href="${GITHUB}">GitHub</a>, so anyone can correct a page or add a book.</p></section>
   </div>
+</section>
+
+<section class="directory" id="lift" aria-labelledby="lift-title">
+  <div class="section-head"><h2 id="lift-title">Choose a floor</h2><p>Point at a floor and the lift goes there. Press it to step out.</p></div>
+  ${cutaway(root)}
+</section>
+
+<section class="ways" aria-labelledby="ways-title">
+  <h2 id="ways-title">Not sure where to go?</h2>
+  <ul role="list">
+    <li><a href="${GUIDES[0].url}"><strong>I know nothing about computers</strong><span>Read ${esc(GUIDES[0].title)}. In ${GUIDES[0].minutes} minutes it explains what a computer, a program and a language are, and what this library is for.</span></a></li>
+    <li><a href="${first ? bookUrl(first) : "start.html"}" data-continue-card><strong>I have never written code</strong><span>Follow the beginner path: ${lib.start_here.length} books, in order, from setting up your computer.</span></a></li>
+    <li><a href="library/languages.html" ${liftTo(levelBySlug.get("languages"))}><strong>I want to pick a language</strong><span>Compare ${LANGS.length} of them. Each page shows real code and a first project.</span></a></li>
+    <li><a href="fields.html"><strong>I am choosing a career</strong><span>Read what each of the ${FIELDS.length} fields does, how to learn it and which jobs it leads to.</span></a></li>
+    <li><a href="${GUIDES[1].url}"><strong>I want to reach master's level</strong><span>How the four levels work, a twelve-week project plan, and how to read a research paper.</span></a></li>
+  </ul>
   <p class="resume" data-resume hidden></p>
-  ${LAST_UPDATED ? `<p class="muted">Last update: <time datetime="${LAST_UPDATED}">${prettyDate(LAST_UPDATED)}</time></p>` : ""}
 </section>
 
-<section class="building" aria-labelledby="lift-title">
-  <div class="section-head"><h2 id="lift-title">Take the lift</h2>
-  <p class="muted">The building has ${floorOrder.length} floors: the basement for ideas before ${lib.first_year}, then one floor for every year up to ${newest}.
-  Hover over or focus a button to see the floor's title and its books. Press it to ride up. With the keyboard, use <kbd>↑</kbd> and <kbd>↓</kbd> on the buttons, then <kbd>Enter</kbd>.</p></div>
-  <div class="building-grid">
-    ${tower(root)}
-    <div class="lift-console crt">
-      ${liftScreen("lobby")}
-      ${liftButtons(root, "lobby")}
-    </div>
-  </div>
+<section class="next-door" aria-labelledby="tower-title">
+  <h2 id="tower-title">Next door: the history tower</h2>
+  <p>${floorOrder.length} more floors, one for every year from ${lib.first_year} to ${lib.last_year}, with a basement for older ideas. Ride to the year you were born and see what computers could do.</p>
+  <p><a class="btn" href="floors.html">Visit the history tower</a> <a class="btn btn-quiet" href="timeline.html">Read the timeline</a></p>
 </section>
 
-<section class="stats" aria-label="The library in numbers"><ul class="stat-list">
-  <li><strong>${s.books}</strong><span>books</span></li>
-  <li><strong>${lib.floors.length}</strong><span>floors</span></li>
-  <li><strong>${s.floors_with_books ?? lib.floors.filter((f) => f.books.length).length}</strong><span>floors with books</span></li>
-  <li><strong>${s.events}</strong><span>timeline events</span></li>
-  <li><strong>${s.glossary_terms}</strong><span>words explained</span></li>
-</ul></section>
-
-${today ? `<section class="today" aria-labelledby="today-title">
-  <h2 id="today-title"><span class="led" aria-hidden="true"></span>Today's update</h2>
-  <p><time datetime="${today.date}">${prettyDate(today.date)}</time> · <span class="muted">${esc(today.kind)}</span></p>
-  <p>${esc(truncate(today.text, 420))}</p>
-  <p><a href="${today.url}">Read the full note</a> · <a href="changelog.html">Everything that changed</a></p>
-</section>` : ""}
-
-<section class="panel" aria-labelledby="start-title">
-  <div class="section-head"><h2 id="start-title">Start here</h2>
-  <p class="muted">Never written code? Read these in order. Each book explains everything from zero.</p></div>
-  ${progress(lib.start_here, "Start-here books read")}
-  ${shelf(startIds, root, { numbered: true })}
-  <p><a class="btn" href="start.html">See the whole path (${lib.start_here.length} books)</a> <a class="btn" href="floors.html">See every floor</a></p>
-</section>
-
-<section class="panel" aria-labelledby="wings-title">
-  <div class="section-head"><h2 id="wings-title">The four wings</h2>
-  <p class="muted">Every book carries a letter: which part of the library it belongs to.</p></div>
-  ${legend(root)}
-</section>
-
-<section class="panel" aria-labelledby="how-title">
-  <h2 id="how-title">How to use this library</h2>
-  <ol class="how-steps">
-    <li><strong>Ride the lift.</strong> Each button is a year, from ${lib.first_year} to ${newest}. Ideas older than ${lib.first_year} live in the basement.</li>
-    <li><strong>Walk into the room.</strong> The wall tells the story of that year in a few short paragraphs, with a small thing to try.</li>
-    <li><strong>Pull a book off the shelf.</strong> Each book explains one idea in plain words, with real-life examples and code you can run. Press <em>Mark as read</em> when you finish.</li>
-  </ol>
-</section>`;
+${today ? `<section class="notice" aria-labelledby="today-title">
+  <h2 id="today-title">Latest change</h2>
+  <p><time datetime="${today.date}">${prettyDate(today.date)}</time>. ${esc(truncate(today.text, 300))}</p>
+  <p><a href="${today.url}">Read the full note</a></p>
+</section>` : ""}`;
   emit("index.html", layout({
     out: "index.html", root, title: `${SITE_NAME}: ${SITE_TAGLINE}`,
-    description: `A free, beginner-friendly library of computing: one floor for every year from ${lib.first_year} to ${lib.last_year}, one book for every idea, from binary to large language models.`,
+    description: `A free, beginner-friendly library of computing: ${LANGS.length} programming languages and ${FIELDS.length} software fields on ${LEVELS.length} floors, plus ${lib.books.length} full books, from binary to large language models.`,
     main, bodyClass: "page-lobby", wide: true,
-    data: { up: floorUrl(newest), down: floorUrl("basement"), start: lib.start_here.join(" "), floor: "lobby", pos: LOBBY_POS },
+    data: { up: LEVELS[0].url, start: lib.start_here.join(" "), floor: "lobby", pos: LOBBY_POS, level: 0 },
   }));
+}
+
+// Topic floors, languages and fields -------------------------------------------
+
+const slugId = (s) => slugify(s);
+
+function buildLevel(lv) {
+  const root = "../", items = onLevel(lv), i = LEVELS.indexOf(lv);
+  const above = LEVELS[i + 1], below = LEVELS[i - 1], isLang = lv.slug === "languages";
+  const shelves = isLang ? [...new Set(LANGS.map((l) => l.shelf))].map((name) => [name, LANGS.filter((l) => l.shelf === name)]) : [["On these shelves", items]];
+  const spoken = isLang ? [] : [...new Set(items.flatMap((f) => f.languages))].map((x) => langBySlug.get(x)).sort((a, b) => a.order - b.order);
+  const step = (x, dir) => x ? `<a class="hall-step" href="${root}${x.url}" ${liftTo(x)} rel="${dir > 0 ? "next" : "prev"}"><span aria-hidden="true">${dir > 0 ? "▲" : "▼"}</span> ${x.number}: ${esc(x.title)}</a>` : dir < 0 ? `<a class="hall-step" href="${root}index.html"><span aria-hidden="true">▼</span> Entrance</a>` : "";
+  const main = `<section class="hall-hero" data-hall="floor" data-accent="${lv.accent}">
+  <div class="walk-view" aria-hidden="true"><canvas></canvas></div>
+  <div class="hall-title"><p class="hall-num">Floor ${lv.number}</p><h1>${esc(lv.title)}</h1><p>${esc(lv.tagline)}. ${countText(lv)}${isLang ? "" : ", each a short read"}.</p></div>
+  <nav class="hall-steps" aria-label="Neighbouring floors">${step(above, 1)}${step(below, -1)}</nav>
+</section>
+<div class="level-body">
+<div class="prose level-intro">${render(lv.body, lv.file, root).html}</div>
+${isLang ? finder("language", LANGS.length) : ""}
+${shelves.map(([name, list]) => `<section class="level-shelf" aria-labelledby="shelf-${slugId(name)}" data-find-group><h2 id="shelf-${slugId(name)}">${esc(name)}</h2>${spineShelf(list, root)}${topicList(list, root)}</section>`).join("\n")}
+${spoken.length ? `<section class="level-more" aria-labelledby="spoken-title"><h2 id="spoken-title">Languages used on this floor</h2><div class="chips">${spoken.map((l) => topicChip(l, root)).join("")}</div></section>` : ""}
+<section class="level-more" aria-labelledby="full-title"><h2 id="full-title">Full books</h2><p class="muted">Longer courses that teach a subject from zero, with code to run.</p>${progress(lv.books, "Full books read on this floor")}${shelf(lv.books, root)}</section>
+</div>
+${topicLift(root, lv)}`;
+  emit(lv.url, layout({
+    out: lv.url, root, title: `${lv.title} · ${SITE_NAME}`, description: truncate(`Floor ${lv.number}: ${lv.title}. ${items.map((t) => t.name).join(", ")}`, 300),
+    main, wide: true, bodyClass: "page-level", data: { up: above ? above.url : "", down: below ? below.url : "index.html", level: lv.number },
+  }));
+  searchIndex.push({ k: "floor", t: lv.title, s: `Floor ${lv.number}: ${lv.tagline}`, u: lv.url });
+}
+
+function topicChip(t, root) {
+  return `<a class="chip chip-topic" href="${root}${t.url}" data-book="${t.key}" title="${esc(t.summary)}"><span class="chip-title">${esc(t.name)}</span></a>`;
+}
+
+function buildTopic(t) {
+  const root = "../", isLang = t.kind === "language";
+  const lv = levelBySlug.get(isLang ? "languages" : t.floor);
+  const mates = onLevel(lv), i = mates.indexOf(t);
+  const r = render(t.body.replace(/^[^\n]+\n+/, ""), t.file, root);
+  const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "");
+  const usedIn = isLang ? FIELDS.filter((f) => f.languages.includes(t.slug)) : t.languages.map((x) => langBySlug.get(x));
+  const near = isLang ? LANGS.filter((l) => l.shelf === t.shelf && l !== t) : mates.filter((f) => f !== t);
+  const facts = isLang
+    ? row("First appeared", t.year >= lib.first_year && floors.has(String(t.year)) ? `<a href="${root}${floorUrl(String(t.year))}">${t.year}</a>` : t.year) + row("Made by", esc(t.by)) + row("Types", esc(t.typing)) + row("How it runs", esc(t.runs)) + row("Files", `<code>${esc(t.files)}</code>`)
+    : row("Floor", `<a href="${root}${lv.url}">${lv.number}: ${esc(lv.title)}</a>`) + row("Languages", usedIn.map((l) => `<a href="${root}${l.url}">${esc(l.name)}</a>`).join(", "));
+  const pn = (x, dir) => (x ? `<a class="pn pn-${dir}" href="${root}${x.url}" rel="${dir}"><small>${dir === "prev" ? "← Previous" : "Next →"} on this shelf</small><strong>${esc(x.name)}</strong></a>` : '<span class="pn is-empty"></span>');
+  const mark = `<button type="button" class="btn mark-read" data-mark="${t.key}" data-mark-name="${esc(t.name)}" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>`;
+  const d = dice(t.slug), leather = `leather-${d(LEATHERS)}`;
+  const main = `${crumbs(root, [["Entrance", "index.html"], [`Floor ${lv.number}: ${lv.title}`, lv.url], [t.name]])}
+<div class="open-book ${leather}" style="--accent-floor:${lv.accent}">
+<div class="open-cover ${leather}" aria-hidden="true"><span>${esc(t.name)}</span></div>
+<article class="topic-page">
+<header class="topic-head"><h1>${esc(t.name)}</h1><p class="lead">${esc(t.summary)}</p></header>
+${climb(t, r.headings)}
+<div class="topic-cols"><div class="prose">${r.html}</div>
+<aside class="topic-side" aria-label="At a glance"><dl class="index-card">${facts}</dl>
+${isLang && usedIn.length ? `<h2>Used in</h2><div class="chips">${usedIn.map((x) => topicChip(x, root)).join("")}</div>` : ""}
+<h2>${isLang ? "On the same shelf" : "Also on this floor"}</h2><div class="chips">${near.map((x) => topicChip(x, root)).join("")}</div></aside></div>
+<section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2>${shelf(t.books, root)}</section>
+<footer class="topic-foot">${mark}<nav class="prev-next" aria-label="Previous and next on this shelf">${pn(mates[i - 1], "prev")}${pn(mates[i + 1], "next")}</nav>
+<p class="muted small-print">Something wrong or missing? <a class="ext" rel="noopener" href="${ghBlob(t.file)}">Edit this page on GitHub</a>.</p></footer>
+</article></div>
+${topicLift(root, lv)}`;
+  emit(t.url, layout({
+    out: t.url, root, title: `${t.name} · ${SITE_NAME}`, description: truncate(`${t.name}. ${t.summary}`, 300), main, wide: true, bodyClass: "page-topic",
+    data: { up: lv.url, down: "index.html", next: mates[i + 1] ? mates[i + 1].url : "", prev: mates[i - 1] ? mates[i - 1].url : "", level: lv.number },
+  }));
+  searchIndex.push({ k: t.kind, t: t.name, s: t.summary, u: t.url });
+}
+
+/** The stairs at the top of a topic: jump to your level. */
+function climb(t, headings) {
+  const at = headings.filter((h) => /^Level \d:/.test(h.text));
+  const deep = headings.find((h) => /^Go deeper/.test(h.text));
+  if (at.length !== 4 || !deep) throw new Error(`${t.file}: needs "Level 1:" to "Level 4:" headings and a "Go deeper (MTech / PhD level)" list`);
+  const steps = [...at.map((h) => [h.id, h.text.replace(/^Level \d:\s*/, "").replace(/ level$/, "")]), [deep.id, "Research"]];
+  return `<nav class="climb" aria-label="Jump to your level"><ol role="list">${steps.map(([id, text], i) => `<li style="--step:${i}"><a href="#${id}">${esc(text)}</a></li>`).join("")}</ol>
+<p>Never studied computers? Read <a href="../${GUIDES[0].url}">${esc(GUIDES[0].title)}</a> first. It takes ${GUIDES[0].minutes} minutes.</p></nav>`;
+}
+
+/** Guides: how to begin, how to climb and how to read research. */
+const guideList = (root) => `<ol class="guide-list" role="list">${GUIDES.map((g) => `<li><a href="${root}${g.url}"><strong>${esc(g.title)}</strong><span>${esc(g.summary)}</span><small>${g.minutes} minutes</small></a></li>`).join("")}</ol>`;
+
+function buildGuides() {
+  for (const g of GUIDES) {
+    const after = GUIDES[GUIDES.indexOf(g) + 1];
+    docPage({
+      source: g.file, out: g.url, title: g.title, eyebrow: `Guide ${g.order} of ${GUIDES.length} · ${g.minutes} minutes`, lead: esc(g.summary), md: g.body.replace(/^[^\n]+\n+/, ""),
+      crumbsItems: [["Entrance", "index.html"], ["Start here", "start.html"], [g.title]], description: truncate(g.summary, 300),
+      postHtml: (html, root) => html + (after ? `<p><a class="btn btn-accent" href="${root}${after.url}">Next: ${esc(after.title)}</a></p>` : `<p><a class="btn btn-accent" href="${root}index.html#lift">Choose a floor</a></p>`),
+    });
+    searchIndex.push({ k: "guide", t: g.title, s: g.summary, u: g.url });
+  }
+}
+
+function buildFields() {
+  const root = "";
+  const main = `${crumbs(root, [["Entrance", "index.html"], ["Fields"]])}
+<header class="page-head"><h1>Every software field</h1><p class="lead">${FIELDS.length} kinds of work, grouped by floor. Each page says what the work is, how to learn it, what to build first and which jobs it leads to.</p></header>
+${finder("field", FIELDS.length)}
+${LEVELS.filter((lv) => lv.slug !== "languages").map((lv) => `<section class="level-shelf" data-find-group aria-labelledby="f-${lv.slug}"><h2 id="f-${lv.slug}"><a href="${lv.url}" ${liftTo(lv)}>${esc(lv.title)}</a> <small class="muted">floor ${lv.number}</small></h2>${topicList(onLevel(lv), root)}</section>`).join("\n")}
+${topicLift(root, null)}`;
+  emit("fields.html", layout({ out: "fields.html", root, title: `Software fields · ${SITE_NAME}`, description: `${FIELDS.length} software fields explained in plain words, from web development to quantum computing.`, main, wide: true, bodyClass: "page-fields" }));
 }
 
 /** The floor directory: every floor with its title, era and books, as one page. */
@@ -814,12 +994,19 @@ function buildFloorsIndex() {
   };
   const groups = eraGroups().map(({ era, keys }) => `<section class="dir-era era-${era.n}" aria-labelledby="era-${era.n}-title"><h2 id="era-${era.n}-title"><span class="dir-swatch" aria-hidden="true"></span>${esc(era.name)} <small class="muted">${esc(eraLabel(era))}</small></h2>
 <ol class="dir-list" role="list">${keys.slice().reverse().map(row).join("")}</ol></section>`).join("\n");
-  const main = `${crumbs(root, [["Lobby", "index.html"], ["Floors"]])}
-<header class="page-head"><p class="eyebrow">The floor directory</p><h1>Every floor in the building</h1>
-<p class="lead">${floorOrder.length} floors, newest at the top, the way the lift panel shows them. Each floor is one year: its story, the books on its shelves and a small thing to try.</p></header>
+  const main = `${crumbs(root, [["Entrance", "index.html"], ["History tower"]])}
+<header class="page-head"><h1>The history tower</h1>
+<p class="lead">${floorOrder.length} floors: a basement for ideas before ${lib.first_year}, then one floor for every year up to ${lib.last_year}. Press a year to ride there.</p></header>
+<section class="building" aria-label="Take the lift to a year"><div class="building-grid">
+    ${tower(root)}
+    <div class="lift-console crt">
+      ${liftScreen("lobby")}
+      ${liftButtons(root)}
+    </div>
+</div></section>
 ${groups}
 <section class="dir-era" aria-labelledby="era-b-title"><h2 id="era-b-title">Below ground</h2><ol class="dir-list" role="list">${row("basement")}</ol></section>`;
-  emit("floors.html", layout({ out: "floors.html", root, title: `Floors · ${SITE_NAME}`, description: "Every floor of the computing library, one per year, with its title and books.", main, bodyClass: "page-floors", wide: true }));
+  emit("floors.html", layout({ out: "floors.html", root, title: `History tower · ${SITE_NAME}`, description: "The history of computing, one floor for every year, with the books that explain it.", main, bodyClass: "page-floors", wide: true, data: { floor: "lobby", pos: LOBBY_POS } }));
 }
 
 // Start here -----------------------------------------------------------------
@@ -830,11 +1017,12 @@ function buildStart() {
   const section = (readme.split(/^## Start here.*$/m)[1] || "").split(/^## /m)[0].trim();
   const intro = section ? render(section, PATHS.contents, root).html : "";
   const routes = (lib.routes || []).map((r) => `<details class="route"><summary><span class="route-name">${esc(r.name)}</span><span class="route-count" data-count="${r.books.join(" ")}">${r.books.length} books</span></summary><div class="chips">${r.books.map((id) => chip(id, root)).join("")}</div></details>`).join("");
-  const main = `${crumbs(root, [["Lobby", "index.html"], ["Start here"]])}
+  const main = `${crumbs(root, [["Entrance", "index.html"], ["Start here"]])}
 <header class="page-head"><p class="eyebrow">For complete beginners</p><h1>Start here</h1>
-<p class="lead">Read these books in this order. Each one explains its idea from zero, in plain words, and tells you what to read next.</p>
+<p class="lead">You need no maths, no code and no experience. Begin with three short guides, then follow the path one book at a time.</p>
 ${progress(lib.start_here, "Start-here books read")}</header>
-<div class="prose">${intro}</div>
+<section aria-labelledby="guides-title"><h2 id="guides-title">First, three short guides</h2>${guideList(root)}</section>
+<section aria-labelledby="order-title"><h2 id="order-title">Then, the full books in order</h2><div class="prose">${intro}</div></section>
 <section aria-labelledby="path-title"><h2 id="path-title">The path, step by step</h2>${shelf(lib.start_here, root, { numbered: true, className: "shelf-path" })}</section>
 ${routes ? `<section aria-labelledby="routes-title"><h2 id="routes-title">Routes by career</h2><p class="muted">Already know what you want to become? Follow a route.</p><div class="routes">${routes}</div></section>` : ""}`;
   emit("start.html", layout({ out: "start.html", root, title: `Start here · ${SITE_NAME}`, description: "The beginner path through the computing library, in reading order.", main, bodyClass: "page-start", data: { start: lib.start_here.join(" ") } }));
@@ -849,7 +1037,7 @@ function buildCatalogue() {
     return `<section class="wing" id="wing-${p}" aria-labelledby="wing-${p}-title"><h2 id="wing-${p}-title"><span class="wing-letter part-${p}" aria-hidden="true">${p}</span> ${esc(lib.parts[p].name)}</h2>
 <p class="muted">${esc(lib.parts[p].blurb)}</p>${progress(ids, `${lib.parts[p].name} books read`)}${shelf(ids, root)}</section>`;
   }).join("\n");
-  const main = `${crumbs(root, [["Lobby", "index.html"], ["All books"]])}
+  const main = `${crumbs(root, [["Entrance", "index.html"], ["All books"]])}
 <header class="page-head"><p class="eyebrow">The catalogue</p><h1>Every book in the library</h1>
 <p class="lead">${lib.books.length} books in four wings. The letter on each spine tells you the wing: ${partOrder.map((p) => `<strong>${p}</strong> ${esc(lib.parts[p].name.toLowerCase())}`).join(", ")}.</p>
 ${progress(lib.books.map((b) => b.id), "Books read in the whole library")}</header>
@@ -949,7 +1137,7 @@ ${above ? `<a class="lift-btn" href="${root}${floorUrl(above)}" rel="next" data-
   const main = `<div class="floor-layout">
 ${liftPanel(root, key)}
 <div class="floor-main">
-${crumbs(root, [["Lobby", "index.html"], ["Floors", "floors.html"], [floorLabel(key)]])}
+${crumbs(root, [["Entrance", "index.html"], ["History tower", "floors.html"], [floorLabel(key)]])}
 <header class="floor-head era-${f.era || 0}">
   <div class="floor-badge crt" aria-hidden="true"><small>${esc(level)}</small><strong class="glow">${esc(floorShort(key))}</strong></div>
   <div class="floor-titles">
@@ -1023,7 +1211,7 @@ function buildBook(b) {
   const main = `<div class="book-layout">
 <aside class="book-side">${tocHtml}</aside>
 <article class="book-page part-${b.part}" data-book-page="${b.id}">
-${crumbs(root, [["Lobby", "index.html"], ["Floors", "floors.html"], [floorLabel(fl), floorUrl(fl)], [`${b.id}: ${b.title}`]])}
+${crumbs(root, [["Entrance", "index.html"], ["History tower", "floors.html"], [floorLabel(fl), floorUrl(fl)], [`${b.id}: ${b.title}`]])}
 <header class="book-head">
   <p class="eyebrow"><span class="part-badge part-${b.part}">${b.part}</span> ${esc(partName(b.part))}${b.section && b.section !== partName(b.part) ? ` · ${esc(b.section)}` : ""}</p>
   <h1><span class="book-head-id">${b.id}</span> ${esc(b.title)}</h1>
@@ -1107,7 +1295,7 @@ function buildTimeline() {
   docPage({
     source: PATHS.timeline, out: "timeline.html", title: "The timeline", eyebrow: "The whole story on one page",
     lead: "Every event in the library, oldest first. Press a year to visit its floor, or a label to open the book that explains it.",
-    md: lines.join("\n"), crumbsItems: [["Lobby", "index.html"], ["Timeline"]],
+    md: lines.join("\n"), crumbsItems: [["Entrance", "index.html"], ["Timeline"]],
     description: "The history of computing from binary to large language models, year by year.", bodyClass: "page-doc page-timeline",
   });
 }
@@ -1127,7 +1315,7 @@ function buildGlossary() {
   docPage({
     source: PATHS.glossary, out: "glossary.html", title: "Glossary", eyebrow: "Plain-English definitions",
     lead: "Every technical word in the library, explained in one line, with the book that explains it properly.",
-    md, crumbsItems: [["Lobby", "index.html"], ["Glossary"]],
+    md, crumbsItems: [["Entrance", "index.html"], ["Glossary"]],
     description: "Plain-English definitions of computing and AI words, each linked to the book that explains it.", bodyClass: "page-doc page-glossary",
     postHtml: (html) => html
       .replace(/⟦refs⟧/g, '<span class="term-refs">').replace(/⟦\/refs⟧/g, "</span>")
@@ -1140,18 +1328,18 @@ function buildDocs() {
   if (exists(PATHS.contents)) docPage({
     source: PATHS.contents, out: "contents.html", title: "Table of contents", eyebrow: "Every book, in reading order",
     lead: "Every lesson, guide and track, the Start-here path and the suggested routes.",
-    md: read(PATHS.contents), crumbsItems: [["Lobby", "index.html"], ["Table of contents"]],
+    md: read(PATHS.contents), crumbsItems: [["Entrance", "index.html"], ["Table of contents"]],
     description: "The table of contents of the From binary to LLMs computer science manual.",
   });
   if (exists(PATHS.topics)) docPage({
     source: PATHS.topics, out: "topics.html", title: "Books still to write", eyebrow: "The topic list",
     lead: "The daily update takes the next unticked item from this list and writes it.",
-    md: read(PATHS.topics), crumbsItems: [["Lobby", "index.html"], ["Books still to write"]],
+    md: read(PATHS.topics), crumbsItems: [["Entrance", "index.html"], ["Books still to write"]],
     description: "The list of books and topics still to be written for the computing library.",
   });
   if (exists("CHANGELOG.md")) docPage({
     source: "CHANGELOG.md", out: "changelog.html", title: "Changelog", eyebrow: "What was added, by date",
-    md: read("CHANGELOG.md"), crumbsItems: [["Lobby", "index.html"], ["Changelog"]],
+    md: read("CHANGELOG.md"), crumbsItems: [["Entrance", "index.html"], ["Changelog"]],
     description: "What was added to the computing library, by date.",
   });
   // Daily notes.
@@ -1161,13 +1349,13 @@ function buildDocs() {
   docPage({
     source: `${PATHS.updates}/README.md`, out: "updates.html", title: "Daily notes", eyebrow: "What changed in tech and AI",
     md: (exists(`${PATHS.updates}/README.md`) ? read(`${PATHS.updates}/README.md`) : "# Daily updates\n") + list,
-    crumbsItems: [["Lobby", "index.html"], ["Daily notes"]],
+    crumbsItems: [["Entrance", "index.html"], ["Daily notes"]],
     description: "A short note each day on what changed in tech and AI, tied to the books that explain it.",
   });
   ups.forEach((u, i) => docPage({
     source: u.path, out: `updates/${u.date}.html`, title: u.title, eyebrow: `Daily note · ${prettyDate(u.date)}`,
     md: read(u.path) + `\n\n---\n\n${ups[i + 1] ? `**Older:** [${ups[i + 1].date}](${ups[i + 1].date}.md) · ` : ""}${ups[i - 1] ? `**Newer:** [${ups[i - 1].date}](${ups[i - 1].date}.md) · ` : ""}[All daily notes](README.md)\n`,
-    crumbsItems: [["Lobby", "index.html"], ["Daily notes", "updates.html"], [u.date]],
+    crumbsItems: [["Entrance", "index.html"], ["Daily notes", "updates.html"], [u.date]],
     description: `Daily note for ${prettyDate(u.date)}: ${u.title}`,
   }));
 }
@@ -1187,7 +1375,9 @@ function writeAll() {
   const files = new Map(pages);
   files.set("assets/style.css", CSS);
   files.set("assets/app.js", JS);
+  files.set("assets/hall.js", HALL);
   files.set("assets/favicon.svg", FAVICON);
+  for (const [name, from] of Object.entries(FONTS)) files.set(`assets/fonts/${name}`, fs.readFileSync(path.join(ROOT, "node_modules", "@fontsource", from)));
   searchIndex.sort((a, b) => (a.u < b.u ? -1 : a.u > b.u ? 1 : a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
   files.set("assets/search-index.json", JSON.stringify({ version: 1, items: searchIndex }) + "\n");
 
@@ -1209,6 +1399,7 @@ function writeAll() {
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       ] },
       { source: "/assets/(.*)\\.(css|js)", headers: [{ key: "Cache-Control", value: "public, max-age=3600" }] },
+      { source: "/assets/fonts/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
     ],
   }, null, 2) + "\n");
   files.set("robots.txt", `User-agent: *\nAllow: /\n${SITE_URL ? `Sitemap: ${SITE_URL}/sitemap.xml\n` : ""}`);
@@ -1217,7 +1408,7 @@ function writeAll() {
   for (const [rel, content] of [...files.entries()].sort()) {
     const full = path.join(OUT, rel);
     fs.mkdirSync(path.dirname(full), { recursive: true });
-    if (fs.existsSync(full) && fs.readFileSync(full, "utf8") === content) { unchanged++; continue; }
+    if (fs.existsSync(full) && fs.readFileSync(full).equals(Buffer.from(content))) { unchanged++; continue; }
     fs.writeFileSync(full, content);
     written++;
   }
@@ -1240,6 +1431,10 @@ function writeAll() {
 
 fs.mkdirSync(OUT, { recursive: true });
 buildLobby();
+for (const lv of LEVELS) buildLevel(lv);
+for (const t of [...LANGS, ...FIELDS]) buildTopic(t);
+buildGuides();
+buildFields();
 buildFloorsIndex();
 buildStart();
 buildCatalogue();
@@ -1254,6 +1449,6 @@ const stats = writeAll();
 
 log(`catalogue: ${catalogueStatus}`);
 log(`site/: ${stats.total} files (${stats.written} written, ${stats.unchanged} unchanged, ${stats.removed} removed) · ` +
-  `${lib.floors.length} floors (${lib.floors.filter((f) => f.landing).length} landings) · ${lib.books.length} books · ${searchIndex.length} search entries` +
+  `${LEVELS.length} topic floors · ${LANGS.length} languages · ${FIELDS.length} fields · ${lib.floors.length} year floors (${lib.floors.filter((f) => f.landing).length} landings) · ${lib.books.length} books · ${searchIndex.length} search entries` +
   (SITE_URL ? ` · site address ${SITE_URL}` : " · no site address set (sitemap uses relative paths)"));
 for (const w of [...new Set(warnings)].sort()) console.warn("  warning:", w);

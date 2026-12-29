@@ -26,7 +26,11 @@ Read the style rules first, then the section for what you want to add.
 | A language guide | `content/books/languages/` | `GNN-short-title.md` |
 | A build-along track | `content/books/tracks/` | `TNN-short-title.md` |
 | Runnable code for a book | `code/<part>/<label>-<topic>/` (main path: `code/NN-topic/`) | with a `README.md` |
-| A floor's story | `content/floors/` | `YYYY.md`, or `basement.md` for ideas before 1936 |
+| A programming language | `content/languages/` | `name.md`, copy a neighbour such as `rust.md` |
+| A software field | `content/fields/` | `name.md`, copy a neighbour such as `databases.md` |
+| A topic floor | `content/topic-floors/` | `NN-name.md` |
+| A beginner or study guide | `content/guides/` | `short-title.md` |
+| A year's story | `content/floors/` | `YYYY.md`, or `basement.md` for ideas before 1936 |
 | A timeline event | `content/reference/timeline.md` | one table row |
 | A word | `content/reference/glossary.md` | `- **Term:** definition. (C3)` |
 | A daily note | `content/updates/` | `YYYY-MM-DD.md` |
@@ -64,9 +68,21 @@ Keep a book's file name once it is published: other books and the website link t
 5. Put it on a floor: add its label to the `books:` list of the floor where its story starts (see below), and link it from that year's row in the timeline.
 6. Add it to the right table in [contents.md](../content/reference/contents.md) and tick it off in [topics.md](../content/reference/topics.md).
 
-## Add to a floor
+## Add a language or a field
 
-Every floor is one Markdown file in `content/floors/`: `basement.md`, then `1936.md` to the newest year. Each starts with front matter:
+Copy the page of a similar one and change it. The build makes its page, puts it on the right floor and adds it to the search by itself.
+
+- Front matter for a **language**: `name`, `year`, `by`, `shelf` (use an existing shelf name), `typing`, `runs`, `files`, `books`, `order`.
+  For a **field**: `name`, `floor` (the slug of a topic floor), `languages` (file names without `.md`), `books`, `order`.
+- The first line of text is the one-sentence summary shown on the shelf.
+- Keep the ladder: `### Level 1: Beginner`, `### Level 2: Confident`, `### Level 3: Advanced`, `### Level 4: Master's level`.
+  The build stops with a message if a level or the reading list is missing.
+- End with `## Go deeper (MTech / PhD level)`: a numbered list in reading order. Say what to do with each item. Open every paper's
+  link and check its title, authors and year before you add it. Never add a reference from memory.
+
+## Add to a year in the history tower
+
+Every year is one Markdown file in `content/floors/`: `basement.md`, then `1936.md` to the newest year. Each starts with front matter:
 
 ```markdown
 ---

@@ -71,6 +71,11 @@
     });
     var start = ids(body, "data-start");
     var cont = $("[data-continue]");
+    var card = $("[data-continue-card]");
+    if (card && start.length) {
+      var up = start.filter(function (i) { return !readSet.has(i); })[0];
+      if (up && up !== start[0]) { $("strong", card).textContent = "Continue the beginner path"; $("span", card).textContent = "Your next book is " + up + "."; card.setAttribute("href", ROOT + "books/" + up + ".html"); }
+    }
     if (cont && start.length) {
       var next = start.filter(function (i) { return !readSet.has(i); })[0];
       var any = start.some(function (i) { return readSet.has(i); });
@@ -85,7 +90,9 @@
     if (on) readSet.add(id); else readSet.delete(id);
     saveRead();
     applyRead();
-    announce(on ? id + " marked as read." : id + " marked as not read.");
+    var named = $("[data-mark-name]");
+    var name = named ? named.getAttribute("data-mark-name") : id;
+    announce(on ? name + " marked as read." : name + " marked as not read.");
   }
 
   document.addEventListener("click", function (e) {
@@ -144,8 +151,8 @@
   var input = $("#search-input");
   var box = $("#search-results");
   var index = null, loading = null, results = [], sel = -1;
-  var KIND = { book: "Book", section: "Chapter", term: "Word", event: "Year", floor: "Floor" };
-  var WEIGHT = { book: 40, floor: 30, term: 25, event: 15, section: 10 };
+  var KIND = { guide: "Guide", language: "Language", field: "Field", book: "Full book", section: "Chapter", term: "Word", event: "Year", floor: "Floor" };
+  var WEIGHT = { guide: 48, language: 45, field: 42, book: 40, floor: 30, term: 25, event: 15, section: 10 };
 
   function loadIndex() {
     if (index || loading) return loading;

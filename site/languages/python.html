@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-root="../" data-hall-src="../assets/hall.js?v=12e396eac6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python · Binary to LLMs</title>
+<meta name="description" content="Python. Reads almost like English, and is the first language of AI and data.">
+<meta property="og:title" content="Python · Binary to LLMs">
+<meta property="og:description" content="Python. Reads almost like English, and is the first language of AI and data.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=03caed6bf5"></script>
+</head>
+<body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/javascript.html" data-prev="languages/crystal.html" data-level="2">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Entrance</a><a href="../start.html">Start here</a><a href="../library/languages.html">Languages</a><a href="../fields.html">Fields</a><a href="../catalogue.html">Full books</a><a href="../floors.html">History</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Entrance</a></li><li><a href="../library/languages.html">Floor 2: Programming languages</a></li><li><span aria-current="page">Python</span></li></ol></nav>
+<div class="open-book leather-6" style="--accent-floor:#c8553d">
+<div class="open-cover leather-6" aria-hidden="true"><span>Python</span></div>
+<article class="topic-page">
+<header class="topic-head"><h1>Python</h1><p class="lead">Reads almost like English, and is the first language of AI and data.</p></header>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
+<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<p>Python puts readability first. Indentation shows the structure, and a huge standard library covers most everyday jobs. Heavy number work is handed to fast C code underneath, which is why a slow language can train very large AI models.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Data teams, scientists and AI labs use Python every day; many people also use it to rename files or tidy spreadsheets.</p>
+</blockquote>
+<h2 id="a-first-taste">A first taste<a class="h-anchor" href="#a-first-taste" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">books = [<span class="hljs-string">&quot;Binary&quot;</span>, <span class="hljs-string">&quot;Logic&quot;</span>, <span class="hljs-string">&quot;Python&quot;</span>]
+<span class="hljs-keyword">for</span> number, title <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(books, start=<span class="hljs-number">1</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{number}</span>. <span class="hljs-subst">{title}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Longest:&quot;</span>, <span class="hljs-built_in">max</span>(books, key=<span class="hljs-built_in">len</span>))</code></pre></div>
+<p>To run it:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">python3 hello.py</code></pre></div>
+<h2 id="good-at">Good at<a class="h-anchor" href="#good-at" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Learning to program</li>
+<li>Data, AI and automation</li>
+<li>A library for nearly everything</li>
+</ul>
+<h2 id="watch-out-for">Watch out for<a class="h-anchor" href="#watch-out-for" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Slower than compiled languages</li>
+<li>Managing versions and packages can be confusing</li>
+</ul>
+<h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
+<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Install it and run the example above</li>
+<li>Change one line, guess what will happen, then run it again</li>
+<li>Learn variables, choices, loops and functions</li>
+<li>Read three error messages slowly and fix what they point at</li>
+</ol>
+<p><strong>Build this first:</strong> A script that sorts your Downloads folder by file type.</p>
+<h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Lists, dictionaries and functions</li>
+<li>Read files and handle errors</li>
+<li>Use packages in a virtual environment</li>
+</ul>
+<h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Generators, decorators and type hints</li>
+<li>Profile and speed up code</li>
+<li>Test and package a library</li>
+</ul>
+<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>How interpreters and just-in-time compilers work</li>
+<li>Array computing</li>
+<li>Reproducible research code</li>
+</ul>
+<p><strong>A master&#39;s-size project:</strong> Speed up one real script in three ways, such as better algorithms, NumPy and compiled code, and explain each gain.</p>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
+<ol>
+<li><a href="https://doi.org/10.1145/1565824.1565827" class="ext" rel="noopener">Tracing the meta-level: PyPy&#39;s tracing JIT compiler</a> (Bolz and others, 2009). Paper. Start here. Read the first page and the conclusion, then write in three sentences what problem it solves.</li>
+<li><a href="https://doi.org/10.1038/s41586-020-2649-2" class="ext" rel="noopener">Array programming with NumPy</a> (Harris and others, 2020). Paper. Read it twice. Then redo its main example, on paper or in code, and note where your result differs.</li>
+<li><em>Fluent Python</em> (Ramalho, first published 2015). Book. Take one chapter a week, do its exercises and use the newest edition you can find.</li>
+<li><a href="https://docs.python.org/3/tutorial/" class="ext" rel="noopener">Python tutorial</a> (Python project). Official or free guide. Read its contents page first, then keep it open while you work.</li>
+</ol>
+<p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
+</div>
+<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1991.html">1991</a></dd></div><div><dt>Made by</dt><dd>Guido van Rossum</dd></div><div><dt>Types</dt><dd>dynamic, strong</dd></div><div><dt>How it runs</dt><dd>bytecode in an interpreter</dd></div><div><dt>Files</dt><dd><code>.py</code></dd></div></dl>
+<h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/algorithms.html" data-book="F:algorithms" title="Good ways to store things, and good ways to find them again."><span class="chip-title">Algorithms and data structures</span></a><a class="chip chip-topic" href="../fields/discrete-maths.html" data-book="F:discrete-maths" title="The parts of maths that programmers really use."><span class="chip-title">Maths for computing</span></a><a class="chip chip-topic" href="../fields/theory-of-computation.html" data-book="F:theory-of-computation" title="What computers can do, what they never can, and what would take too long."><span class="chip-title">Theory of computation</span></a><a class="chip chip-topic" href="../fields/programming-basics.html" data-book="F:programming-basics" title="Turning an idea into exact steps a computer can follow."><span class="chip-title">Learning to program</span></a><a class="chip chip-topic" href="../fields/backend.html" data-book="F:backend" title="The hidden half of an app that stores data and enforces the rules."><span class="chip-title">Back-end development</span></a><a class="chip chip-topic" href="../fields/full-stack.html" data-book="F:full-stack" title="Building the whole app yourself, from button to database."><span class="chip-title">Full-stack development</span></a><a class="chip chip-topic" href="../fields/desktop.html" data-book="F:desktop" title="Programs installed on a computer, with windows and menus."><span class="chip-title">Desktop applications</span></a><a class="chip chip-topic" href="../fields/animation-vfx.html" data-book="F:animation-vfx" title="Making things move, and mixing the unreal with the real."><span class="chip-title">Animation and visual effects</span></a><a class="chip chip-topic" href="../fields/audio-programming.html" data-book="F:audio-programming" title="Creating and shaping sound with code."><span class="chip-title">Audio programming</span></a><a class="chip chip-topic" href="../fields/creative-coding.html" data-book="F:creative-coding" title="Programming as a way to make art."><span class="chip-title">Creative coding</span></a><a class="chip chip-topic" href="../fields/embedded.html" data-book="F:embedded" title="Programs inside things that do not look like computers."><span class="chip-title">Embedded systems and IoT</span></a><a class="chip chip-topic" href="../fields/networking.html" data-book="F:networking" title="How machines talk across a room or an ocean."><span class="chip-title">Computer networks</span></a><a class="chip chip-topic" href="../fields/gpu-programming.html" data-book="F:gpu-programming" title="Using thousands of small cores at the same time."><span class="chip-title">GPU programming</span></a><a class="chip chip-topic" href="../fields/robotics.html" data-book="F:robotics" title="Software that senses the world and moves in it."><span class="chip-title">Robotics</span></a><a class="chip chip-topic" href="../fields/data-engineering.html" data-book="F:data-engineering" title="The plumbing that brings clean data to the people who need it."><span class="chip-title">Data engineering</span></a><a class="chip chip-topic" href="../fields/data-analysis.html" data-book="F:data-analysis" title="Turning rows of numbers into a decision."><span class="chip-title">Data analysis and BI</span></a><a class="chip chip-topic" href="../fields/data-science.html" data-book="F:data-science" title="Using statistics and code to find patterns and test ideas."><span class="chip-title">Data science</span></a><a class="chip chip-topic" href="../fields/search-engines.html" data-book="F:search-engines" title="Finding the right page among billions, in a blink."><span class="chip-title">Search and information retrieval</span></a><a class="chip chip-topic" href="../fields/big-data.html" data-book="F:big-data" title="Working with data that no single computer can hold."><span class="chip-title">Big data and streaming</span></a><a class="chip chip-topic" href="../fields/gis.html" data-book="F:gis" title="Everything that has a place on the Earth."><span class="chip-title">Maps and geographic data</span></a><a class="chip chip-topic" href="../fields/machine-learning.html" data-book="F:machine-learning" title="Programs that learn rules from examples instead of being told."><span class="chip-title">Machine learning</span></a><a class="chip chip-topic" href="../fields/deep-learning.html" data-book="F:deep-learning" title="Many simple layers that together can recognise a face or a voice."><span class="chip-title">Deep learning</span></a><a class="chip chip-topic" href="../fields/llm-engineering.html" data-book="F:llm-engineering" title="Building useful apps on top of large language models."><span class="chip-title">LLM and AI engineering</span></a><a class="chip chip-topic" href="../fields/computer-vision.html" data-book="F:computer-vision" title="Teaching computers to understand pictures and video."><span class="chip-title">Computer vision</span></a><a class="chip chip-topic" href="../fields/nlp.html" data-book="F:nlp" title="Computers working with human language."><span class="chip-title">Natural language processing</span></a><a class="chip chip-topic" href="../fields/speech.html" data-book="F:speech" title="Turning talk into text, and text into talk."><span class="chip-title">Speech and voice technology</span></a><a class="chip chip-topic" href="../fields/reinforcement-learning.html" data-book="F:reinforcement-learning" title="Learning by trying, with rewards for doing well."><span class="chip-title">Reinforcement learning</span></a><a class="chip chip-topic" href="../fields/mlops.html" data-book="F:mlops" title="Keeping AI models healthy after launch."><span class="chip-title">MLOps</span></a><a class="chip chip-topic" href="../fields/recommender-systems.html" data-book="F:recommender-systems" title="Choosing what to show you next."><span class="chip-title">Recommender systems</span></a><a class="chip chip-topic" href="../fields/ai-safety.html" data-book="F:ai-safety" title="Making sure AI does what people really want, safely."><span class="chip-title">AI safety and evaluation</span></a><a class="chip chip-topic" href="../fields/cloud.html" data-book="F:cloud" title="Renting computers by the minute instead of buying them."><span class="chip-title">Cloud computing</span></a><a class="chip chip-topic" href="../fields/devops.html" data-book="F:devops" title="Getting code from a laptop to users quickly and safely."><span class="chip-title">DevOps</span></a><a class="chip chip-topic" href="../fields/sre.html" data-book="F:sre" title="Keeping large services running, using engineering rather than heroics."><span class="chip-title">Site reliability engineering</span></a><a class="chip chip-topic" href="../fields/platform-engineering.html" data-book="F:platform-engineering" title="Building the inner tools that help other developers move faster."><span class="chip-title">Platform engineering</span></a><a class="chip chip-topic" href="../fields/observability.html" data-book="F:observability" title="Seeing what your software is doing while it runs."><span class="chip-title">Monitoring and observability</span></a><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/ethical-hacking.html" data-book="F:ethical-hacking" title="Breaking in with permission, so the owner can fix it."><span class="chip-title">Ethical hacking and penetration testing</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/digital-forensics.html" data-book="F:digital-forensics" title="Working out what happened after an attack."><span class="chip-title">Digital forensics and incident response</span></a><a class="chip chip-topic" href="../fields/malware-analysis.html" data-book="F:malware-analysis" title="Taking harmful programs apart to learn how to stop them."><span class="chip-title">Malware analysis and reverse engineering</span></a><a class="chip chip-topic" href="../fields/cloud-security.html" data-book="F:cloud-security" title="Protecting systems that live on rented computers."><span class="chip-title">Cloud security</span></a><a class="chip chip-topic" href="../fields/privacy.html" data-book="F:privacy" title="Treating people&#39;s information with care."><span class="chip-title">Privacy and data protection</span></a><a class="chip chip-topic" href="../fields/software-engineering.html" data-book="F:software-engineering" title="Building software with other people that still works years later."><span class="chip-title">Software engineering</span></a><a class="chip chip-topic" href="../fields/software-architecture.html" data-book="F:software-architecture" title="The big decisions that are hard to change later."><span class="chip-title">Software architecture and system design</span></a><a class="chip chip-topic" href="../fields/testing-qa.html" data-book="F:testing-qa" title="Finding problems before your users do."><span class="chip-title">Testing and quality assurance</span></a><a class="chip chip-topic" href="../fields/open-source.html" data-book="F:open-source" title="Software anyone can read, use and improve."><span class="chip-title">Open source</span></a><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a></div>
+<h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/javascript.html" data-book="L:javascript" title="The language built into every web browser."><span class="chip-title">JavaScript</span></a><a class="chip chip-topic" href="../languages/typescript.html" data-book="L:typescript" title="JavaScript with labels that catch mistakes before the page loads."><span class="chip-title">TypeScript</span></a><a class="chip chip-topic" href="../languages/ruby.html" data-book="L:ruby" title="A language designed to make programmers happy."><span class="chip-title">Ruby</span></a><a class="chip chip-topic" href="../languages/php.html" data-book="L:php" title="Mix a little code into a web page and the server fills in the rest."><span class="chip-title">PHP</span></a><a class="chip chip-topic" href="../languages/perl.html" data-book="L:perl" title="The text-processing workhorse of early web and Unix work."><span class="chip-title">Perl</span></a><a class="chip chip-topic" href="../languages/lua.html" data-book="L:lua" title="A tiny language that lives inside other programs."><span class="chip-title">Lua</span></a><a class="chip chip-topic" href="../languages/bash.html" data-book="L:bash" title="The language you type into a terminal, saved in a file."><span class="chip-title">Bash and shell</span></a><a class="chip chip-topic" href="../languages/powershell.html" data-book="L:powershell" title="A shell that passes real objects between commands instead of plain text."><span class="chip-title">PowerShell</span></a><a class="chip chip-topic" href="../languages/awk.html" data-book="L:awk" title="One-line programs for text arranged in columns."><span class="chip-title">AWK</span></a><a class="chip chip-topic" href="../languages/tcl.html" data-book="L:tcl" title="A simple command language for controlling other tools."><span class="chip-title">Tcl</span></a><a class="chip chip-topic" href="../languages/groovy.html" data-book="L:groovy" title="A relaxed, script-like cousin of Java."><span class="chip-title">Groovy</span></a></div></aside></div>
+<section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-G" href="../books/G2.html" data-book="G2">
+<span class="book-spine" aria-hidden="true"><span>G2</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">G2</span></span>
+<span class="book-title">Python in depth</span>
+<span class="book-meta">about 70 minutes · Language guides</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-M" href="../books/M12.html" data-book="M12">
+<span class="book-spine" aria-hidden="true"><span>M12</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">M12</span></span>
+<span class="book-title">Choosing a language: why Python here, Java there</span>
+<span class="book-meta">about 35 minutes · Main path</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-M" href="../books/M14.html" data-book="M14">
+<span class="book-spine" aria-hidden="true"><span>M14</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">M14</span></span>
+<span class="book-title">Teaching machines to learn: classic AI and machine learning</span>
+<span class="book-meta">about 35 minutes · Main path</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
+<footer class="topic-foot"><button type="button" class="btn mark-read" data-mark="L:python" data-mark-name="Python" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button><nav class="prev-next" aria-label="Previous and next on this shelf"><a class="pn pn-prev" href="../languages/crystal.html" rel="prev"><small>← Previous on this shelf</small><strong>Crystal</strong></a><a class="pn pn-next" href="../languages/javascript.html" rel="next"><small>Next → on this shelf</small><strong>JavaScript</strong></a></nav>
+<p class="muted small-print">Something wrong or missing? <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/languages/python.md">Edit this page on GitHub</a>.</p></footer>
+</article></div>
+<details class="lift-call"><summary class="lift-call-btn"><span aria-hidden="true">▲▼</span> Lift</summary>
+<nav class="lift-call-panel topic-lift" aria-label="Lift: choose a floor"><ol role="list"><li><a href="../library/frontier.html" data-lift-to="11" data-lift-name="The frontier"><b>11</b> The frontier</a></li><li><a href="../library/craft.html" data-lift-to="10" data-lift-name="The craft of software"><b>10</b> The craft of software</a></li><li><a href="../library/security.html" data-lift-to="9" data-lift-name="Security and privacy"><b>9</b> Security and privacy</a></li><li><a href="../library/cloud.html" data-lift-to="8" data-lift-name="Cloud and operations"><b>8</b> Cloud and operations</a></li><li><a href="../library/ai.html" data-lift-to="7" data-lift-name="Artificial intelligence"><b>7</b> Artificial intelligence</a></li><li><a href="../library/data.html" data-lift-to="6" data-lift-name="Data"><b>6</b> Data</a></li><li><a href="../library/systems.html" data-lift-to="5" data-lift-name="Systems and hardware"><b>5</b> Systems and hardware</a></li><li><a href="../library/games-and-graphics.html" data-lift-to="4" data-lift-name="Games, graphics and sound"><b>4</b> Games, graphics and sound</a></li><li><a href="../library/web-and-apps.html" data-lift-to="3" data-lift-name="Web and apps"><b>3</b> Web and apps</a></li><li><a href="../library/languages.html" data-lift-to="2" data-lift-name="Programming languages" aria-current="true"><b>2</b> Programming languages</a></li><li><a href="../library/foundations.html" data-lift-to="1" data-lift-name="Foundations"><b>1</b> Foundations</a></li>
+<li><a href="../index.html"><b>G</b> Entrance</a></li><li><a href="../floors.html"><b>H</b> History tower</a></li></ol></nav></details>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>The library has 11 <strong>topic floors</strong>. Each holds short books: one for every programming language and one for every
+    software field. Take the <strong>lift</strong> to a floor and pull a book off the shelf. Longer, step-by-step courses are the <strong>full books</strong>.
+    The <strong>history tower</strong> next door has one floor for every year of computing.</p>
+    <p>New to computers? Read <a href="../guides/start-from-zero.html">Start from zero</a>, then follow <a href="../start.html">Start here</a>. Every short book climbs from beginner to master's level. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>In the lift panel: move between floors</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Ride the lift to the chosen floor</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: the next floor or year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: the floor or year below</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Entrance / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

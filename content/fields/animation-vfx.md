@@ -1,0 +1,79 @@
+---
+name: "Animation and visual effects"
+floor: games-and-graphics
+languages: [python, glsl]
+books: [T13]
+order: 16
+---
+
+Making things move, and mixing the unreal with the real.
+
+## What it is
+
+Animators set key poses and the computer fills in the frames between. Effects artists simulate smoke, water and explosions, then blend them with filmed scenes. Studios need programmers to write the tools that artists use.
+
+> **Real-life example:** A bouncing ball looks alive when it squashes on landing and stretches in the air.
+
+## The main ideas
+
+- **Keyframe:** a pose you set by hand
+- **Easing:** starting and stopping gently
+- **Rig:** the skeleton inside a character
+- **Simulation:** smoke, cloth and water by physics
+- **Compositing:** layering pictures together
+
+## Your path, from zero to master's level
+
+Take one level at a time. Move up when you can do everything in a level without looking it up.
+
+### Level 1: Beginner
+
+1. Animate a bouncing ball
+2. Animate a walk
+3. Learn lighting
+4. Write a small Blender script in Python
+
+**Build this first:** A ten-second Blender film with one moving character.
+
+### Level 2: Confident
+
+- Animate weight and timing
+- Build a simple rig
+- Light a short scene
+
+### Level 3: Advanced
+
+- Cloth, smoke and water settings
+- Python tools for a studio pipeline
+- Match a 3D object to filmed footage
+
+### Level 4: Master's level
+
+- The maths of fluids and soft bodies
+- Motion capture and learned motion
+- Papers from the SIGGRAPH conference
+
+**A master's-size project:** Implement a small smoke simulation and compare it with real footage.
+
+## Tools you will meet
+
+- Blender
+- Houdini
+- After Effects
+- Natron
+
+## Where it can lead
+
+- Animator
+- Effects artist
+- Pipeline developer
+
+## Go deeper (MTech / PhD level)
+
+Follow this list in order. For each paper, use the three passes in [How to read a research paper](../guides/how-to-read-a-paper.md).
+
+1. [Stable fluids](https://doi.org/10.1145/311535.311548) (Stam, 1999). Paper. Start here. Read the first page and the conclusion, then write in three sentences what problem it solves.
+2. [Principles of traditional animation applied to 3D computer animation](https://doi.org/10.1145/37401.37407) (Lasseter, 1987). Paper. Read it twice. Then redo its main example, on paper or in code, and note where your result differs.
+3. *The Illusion of Life* (Thomas and Johnston, first published 1981). Book. Take one chapter a week, do its exercises and use the newest edition you can find.
+
+When you finish, start the master's-size project above. [From zero to master's level](../guides/from-zero-to-masters.md) shows how to plan it, week by week.

@@ -18,6 +18,17 @@ and the rooms are CSS and a little JavaScript on top of ordinary links, so every
 | **Lift** | The tower and button panel in the lobby, the narrow lift beside every room, the ▼ G ▲ buttons and the **Lift** button in the corner of every reading page. |
 | **Information desk** | Floor directory, timeline, glossary, table of contents, topic list, changelog and daily notes, each as its own page. |
 
+## The entrance, the lift and the topic floors
+
+- `content/topic-floors/`, `content/languages/`, `content/fields/` and `content/guides/` are read by `scripts/build.mjs` directly: front
+  matter first, then Markdown. They become `library/`, `languages/`, `fields/` and `guides/` on the site.
+- `web/scene/hall.js` draws the 3D parts with three.js: the walk through the entrance, the hall on each floor, and the cut-open
+  building whose lift goes where you point. The build bundles it with esbuild into `site/assets/hall.js`. It loads only on pages that
+  use it, and pauses when it is off the screen.
+- `web/theme/library.js` connects the scene to the page. Without JavaScript or WebGL the same content shows as a plain page with a
+  drawn building, and with "reduce motion" switched on nothing moves by itself.
+- The title fonts are copied from npm packages, so the site loads nothing from other websites.
+
 ## The pipeline
 
 ```
