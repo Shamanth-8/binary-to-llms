@@ -68,6 +68,17 @@ Keep a book's file name once it is published: other books and the website link t
 5. Put it on a floor: add its label to the `books:` list of the floor where its story starts (see below), and link it from that year's row in the timeline.
 6. Add it to the right table in [contents.md](../content/reference/contents.md) and tick it off in [topics.md](../content/reference/topics.md).
 
+## Upgrade a page
+
+Every topic climbs from beginner to advanced, with theory, runnable code and a real-life example. Progress is tracked in
+[upgrade-progress.md](../content/reference/upgrade-progress.md).
+
+- **Fields and languages:** add `## Learn it, level by level` before `## Tools you will meet` (fields) or before
+  `## Go deeper` (languages): one paragraph each, starting `**1. Beginner.**`, `**2. Confident.**`, `**3. Advanced.**`, `**4. Master's level.**`.
+  Then `## See it in code`: one runnable example, `**What you should see:**` in a sentence, and the real output in a
+  `text` block. Run the code before you paste its output. Prefer the standard library so readers need nothing extra.
+- **Full books:** every major section gets a `> **Real-life example:**` callout, and the parts climb from beginner to advanced.
+
 ## Add a language or a field
 
 Copy the page of a similar one and change it. The build makes its page, puts it on the right floor and adds it to the search by itself.
