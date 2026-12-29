@@ -87,6 +87,32 @@
 <li>Fast and cheap inference</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Build a question-answering system over one body of documents and find out exactly when and why it fails.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> LLM engineering builds useful apps on top of large language models. You send a <strong>prompt</strong> (instructions plus context) and get text back. Models only know what was in their training data and what you put in the prompt.</p>
+<p><strong>2. Confident.</strong> Good apps give the model the right context: <strong>retrieval-augmented generation (RAG)</strong> searches your documents and pastes the best passages into the prompt. <strong>Tools</strong> let the model call functions (a calculator, a database). Always check outputs; models can state wrong things confidently.</p>
+<p><strong>3. Advanced.</strong> Advanced work: evaluation sets and automatic graders, structured outputs, agents with tool loops, cost and latency control, caching, guardrails against prompt injection, and fine-tuning when prompting is not enough.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: model internals, alignment, efficient serving, and research on reliable reasoning and evaluation.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> math, re
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
+
+docs = [<span class="hljs-string">&quot;Refunds are processed within 7 working days to the original payment method.&quot;</span>,
+        <span class="hljs-string">&quot;Orders above Rs 499 get free delivery in Bengaluru and Mysuru.&quot;</span>,
+        <span class="hljs-string">&quot;You can cancel an order until it is out for delivery.&quot;</span>]
+vec = <span class="hljs-keyword">lambda</span> t: Counter(re.findall(<span class="hljs-string">r&quot;[a-z0-9]+&quot;</span>, t.lower()))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">cosine</span>(<span class="hljs-params">a, b</span>):
+    dot = <span class="hljs-built_in">sum</span>(a[w] * b[w] <span class="hljs-keyword">for</span> w <span class="hljs-keyword">in</span> a)
+    <span class="hljs-keyword">return</span> dot / (math.sqrt(<span class="hljs-built_in">sum</span>(v * v <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> a.values())) * math.sqrt(<span class="hljs-built_in">sum</span>(v * v <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> b.values())) <span class="hljs-keyword">or</span> <span class="hljs-number">1</span>)
+
+question = <span class="hljs-string">&quot;How many days do refunds take?&quot;</span>
+best = <span class="hljs-built_in">max</span>(docs, key=<span class="hljs-keyword">lambda</span> d: cosine(vec(question), vec(d)))     <span class="hljs-comment"># the retrieval step of RAG</span>
+prompt = <span class="hljs-string">f&quot;Answer using only this context.\nContext: <span class="hljs-subst">{best}</span>\nQuestion: <span class="hljs-subst">{question}</span>&quot;</span>
+<span class="hljs-built_in">print</span>(prompt)</code></pre></div>
+<p><strong>What you should see:</strong> The refund passage is picked from three documents and placed in a prompt. A real RAG app uses embeddings for retrieval and sends this prompt to an LLM.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Answer using only this context.
+Context: Refunds are processed within 7 working days to the original payment method.
+Question: How many days do refunds take?</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>A model API</li>

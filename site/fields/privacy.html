@@ -87,6 +87,30 @@
 <li>Law and technology together</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Publish a private version of a public data set and measure what is lost in usefulness.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Privacy means treating people&#39;s information with care: collect only what you need, tell people what you do with it, and keep it safe. Laws such as India&#39;s Digital Personal Data Protection Act 2023 and Europe&#39;s GDPR make this a legal duty.</p>
+<p><strong>2. Confident.</strong> Know what counts as <strong>personal data</strong> (names, phone numbers, location, health). Practise <strong>data minimisation</strong>, <strong>purpose limitation</strong> and <strong>retention limits</strong>. <strong>Pseudonymisation</strong> replaces names with codes, but it is not the same as true anonymity.</p>
+<p><strong>3. Advanced.</strong> Advanced work: privacy by design in products, consent management, data maps, access and deletion requests, and the risk that &quot;anonymous&quot; data can be linked back to people.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: differential privacy, k-anonymity and its limits, privacy-preserving machine learning (federated learning), and the law and ethics of data.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> hashlib, random, secrets
+<span class="hljs-keyword">from</span> statistics <span class="hljs-keyword">import</span> mean
+
+people = [{<span class="hljs-string">&quot;phone&quot;</span>: <span class="hljs-string">f&quot;98<span class="hljs-subst">{random.randint(<span class="hljs-number">10</span>**<span class="hljs-number">7</span>, <span class="hljs-number">10</span>**<span class="hljs-number">8</span> - <span class="hljs-number">1</span>)}</span>&quot;</span>, <span class="hljs-string">&quot;age&quot;</span>: random.randint(<span class="hljs-number">18</span>, <span class="hljs-number">70</span>)} <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1000</span>)]
+
+<span class="hljs-comment"># Pseudonymise: replace phone numbers with keyed hashes (keep the key separate and secret).</span>
+key = secrets.token_bytes(<span class="hljs-number">16</span>)
+pseudo = [{<span class="hljs-string">&quot;id&quot;</span>: hashlib.sha256(key + p[<span class="hljs-string">&quot;phone&quot;</span>].encode()).hexdigest()[:<span class="hljs-number">12</span>], <span class="hljs-string">&quot;age&quot;</span>: p[<span class="hljs-string">&quot;age&quot;</span>]} <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> people]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;pseudonymised record:&quot;</span>, pseudo[<span class="hljs-number">0</span>])
+
+<span class="hljs-comment"># Differential privacy: add calibrated noise so no single person changes the answer much.</span>
+true_mean = mean(p[<span class="hljs-string">&quot;age&quot;</span>] <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> people)
+epsilon, sensitivity = <span class="hljs-number">1.0</span>, (<span class="hljs-number">70</span> - <span class="hljs-number">18</span>) / <span class="hljs-built_in">len</span>(people)
+noise = random.expovariate(epsilon / sensitivity) - random.expovariate(epsilon / sensitivity)   <span class="hljs-comment"># Laplace noise</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;true average age <span class="hljs-subst">{true_mean:<span class="hljs-number">.2</span>f}</span>, published with privacy <span class="hljs-subst">{true_mean + noise:<span class="hljs-number">.2</span>f}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Records with codes instead of phone numbers, and an average age published with a little random noise: close to the truth, but no single person can be singled out from it.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">pseudonymised record: {&#39;id&#39;: &#39;4fda593e8c76&#39;, &#39;age&#39;: 28}
+true average age 43.94, published with privacy 43.83</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Data maps</li>

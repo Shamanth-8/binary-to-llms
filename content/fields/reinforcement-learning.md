@@ -55,6 +55,44 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Reproduce one result with ten random seeds and report how much luck was involved.
 
+## Learn it, level by level
+
+**1. Beginner.** Reinforcement learning (RL) learns by trying: an **agent** takes **actions** in an **environment**, gets **rewards**, and slowly learns which actions pay off. It is how game-playing programs and some robots learn.
+
+**2. Confident.** Key ideas: **states**, **actions**, **rewards**, a **policy** (what to do in each state) and **value** (how good a state is in the long run). **Q-learning** keeps a table of how good each action is in each state. Agents must balance **exploring** new actions and **exploiting** what works.
+
+**3. Advanced.** Advanced work: deep RL (replacing the table with a neural network), policy-gradient methods, reward design, simulation for robots, and RL from human feedback, which is used to tune LLMs.
+
+**4. Master's level.** Master's level: convergence theory, offline RL, multi-agent settings, safe exploration and sample efficiency.
+
+## See it in code
+
+```python
+import random
+random.seed(1)
+
+# A corridor of 6 cells. Start at 0; the reward is at cell 5. Actions: 0 = left, 1 = right.
+Q = [[0.0, 0.0] for _ in range(6)]
+alpha, gamma, eps = 0.5, 0.9, 0.2
+for episode in range(200):
+    s = 0
+    while s != 5:
+        a = random.randrange(2) if random.random() < eps else max((0, 1), key=lambda x: Q[s][x])
+        s2 = max(0, s - 1) if a == 0 else s + 1
+        r = 10 if s2 == 5 else -1                      # each step costs a little
+        Q[s][a] += alpha * (r + gamma * max(Q[s2]) - Q[s][a])
+        s = s2
+print("learned policy:", ["right" if q[1] > q[0] else "left" for q in Q[:5]])
+print("value of going right from the start:", round(Q[0][1], 2))
+```
+
+**What you should see:** After 200 tries the agent has learned to go right in every cell. Nobody told it the rule: it found it from rewards.
+
+```text
+learned policy: ['right', 'right', 'right', 'right', 'right']
+value of going right from the start: 3.12
+```
+
 ## Tools you will meet
 
 - Gymnasium

@@ -56,6 +56,45 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Build a question-answering system over one body of documents and find out exactly when and why it fails.
 
+## Learn it, level by level
+
+**1. Beginner.** LLM engineering builds useful apps on top of large language models. You send a **prompt** (instructions plus context) and get text back. Models only know what was in their training data and what you put in the prompt.
+
+**2. Confident.** Good apps give the model the right context: **retrieval-augmented generation (RAG)** searches your documents and pastes the best passages into the prompt. **Tools** let the model call functions (a calculator, a database). Always check outputs; models can state wrong things confidently.
+
+**3. Advanced.** Advanced work: evaluation sets and automatic graders, structured outputs, agents with tool loops, cost and latency control, caching, guardrails against prompt injection, and fine-tuning when prompting is not enough.
+
+**4. Master's level.** Master's level: model internals, alignment, efficient serving, and research on reliable reasoning and evaluation.
+
+## See it in code
+
+```python
+import math, re
+from collections import Counter
+
+docs = ["Refunds are processed within 7 working days to the original payment method.",
+        "Orders above Rs 499 get free delivery in Bengaluru and Mysuru.",
+        "You can cancel an order until it is out for delivery."]
+vec = lambda t: Counter(re.findall(r"[a-z0-9]+", t.lower()))
+
+def cosine(a, b):
+    dot = sum(a[w] * b[w] for w in a)
+    return dot / (math.sqrt(sum(v * v for v in a.values())) * math.sqrt(sum(v * v for v in b.values())) or 1)
+
+question = "How many days do refunds take?"
+best = max(docs, key=lambda d: cosine(vec(question), vec(d)))     # the retrieval step of RAG
+prompt = f"Answer using only this context.\nContext: {best}\nQuestion: {question}"
+print(prompt)
+```
+
+**What you should see:** The refund passage is picked from three documents and placed in a prompt. A real RAG app uses embeddings for retrieval and sends this prompt to an LLM.
+
+```text
+Answer using only this context.
+Context: Refunds are processed within 7 working days to the original payment method.
+Question: How many days do refunds take?
+```
+
 ## Tools you will meet
 
 - A model API

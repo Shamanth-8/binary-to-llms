@@ -55,6 +55,49 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Build and share a small, well-documented data set for a language you speak, with a baseline.
 
+## Learn it, level by level
+
+**1. Beginner.** Natural language processing lets computers work with human language: search, translation, chat, summaries. The first step is **tokenising**: splitting text into words or smaller pieces.
+
+**2. Confident.** Classic NLP counts words (bag of words, TF-IDF) and uses simple models such as Naive Bayes, which still work well for spam and sentiment. **Embeddings** turn words into lists of numbers where similar meanings sit close together.
+
+**3. Advanced.** Modern NLP uses **transformers** and large language models: pre-train on huge text, then fine-tune or prompt for a task. Advanced work covers evaluation, multilingual models (Indian languages included), and bias in training data.
+
+**4. Master's level.** Master's level: attention and model architecture, efficient training, retrieval-augmented generation, and how to evaluate language understanding honestly.
+
+## See it in code
+
+```python
+import math, re
+from collections import Counter
+
+train = [("great food and fast delivery", "pos"), ("loved the biryani", "pos"),
+         ("cold food and late delivery", "neg"), ("terrible service, never again", "neg"),
+         ("fast and friendly", "pos"), ("late and rude", "neg")]
+words = lambda t: re.findall(r"[a-z]+", t.lower())
+counts = {c: Counter() for c in ("pos", "neg")}
+for text, label in train:
+    counts[label].update(words(text))
+vocab = set(counts["pos"]) | set(counts["neg"])
+
+def classify(text):                       # Naive Bayes with add-one smoothing
+    score = {}
+    for c in counts:
+        total = sum(counts[c].values())
+        score[c] = sum(math.log((counts[c][w] + 1) / (total + len(vocab))) for w in words(text))
+    return max(score, key=score.get)
+
+for review in ["fast delivery, loved it", "food was cold and late"]:
+    print(f"{review!r}: {classify(review)}")
+```
+
+**What you should see:** The first review is labelled positive and the second negative, learned from six examples by counting words. Spam filters started this way.
+
+```text
+'fast delivery, loved it': pos
+'food was cold and late': neg
+```
+
 ## Tools you will meet
 
 - Hugging Face Transformers

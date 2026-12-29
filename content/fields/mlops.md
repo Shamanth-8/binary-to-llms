@@ -56,6 +56,41 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Follow one live model for a month, inject a realistic change and measure how fast you notice.
 
+## Learn it, level by level
+
+**1. Beginner.** MLOps keeps machine-learning models working after launch. A model is not finished when it scores well once: data changes, and the model slowly gets worse. MLOps applies DevOps habits to models.
+
+**2. Confident.** Version the **data**, the **code** and the **model** together so any result can be rebuilt. Automate training and testing in a pipeline, track experiments (MLflow), and serve models behind an API with logs.
+
+**3. Advanced.** Advanced work: monitoring for **data drift** and falling accuracy, safe rollouts (shadow and canary deployments), feature stores, retraining triggers, and governance for audits.
+
+**4. Master's level.** Master's level: large-scale training infrastructure, LLMOps (prompt versions, evaluation, guardrails), and reliable ML systems research.
+
+## See it in code
+
+```python
+import random
+from statistics import mean, stdev
+random.seed(7)
+
+# Incomes the model saw in training vs incomes arriving this month (in thousands of rupees).
+training = [random.gauss(55, 12) for _ in range(2000)]
+this_month = [random.gauss(68, 15) for _ in range(500)]
+
+def drift_report(old, new, threshold=0.5):
+    shift = abs(mean(new) - mean(old)) / stdev(old)        # how many old standard deviations it moved
+    status = "DRIFT: retrain or investigate" if shift > threshold else "ok"
+    return f"mean {mean(old):.1f} -> {mean(new):.1f}, shift {shift:.2f} sd: {status}"
+
+print("income feature:", drift_report(training, this_month))
+```
+
+**What you should see:** The income feature has shifted by about one standard deviation, so the check raises a drift alert. Production systems run checks like this on every feature, every day.
+
+```text
+income feature: mean 55.2 -> 67.7, shift 1.02 sd: DRIFT: retrain or investigate
+```
+
 ## Tools you will meet
 
 - MLflow

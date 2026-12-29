@@ -83,7 +83,7 @@ for n in [6, 7, 9, 10, 21]:
 **What you should see:** 6, 9 and 21 are accepted, 7 and 10 rejected. Three states are enough, however long the number: that is the power and the limit of a finite automaton.
 
 ```text
-6 =   110: accept
+ 6 =   110: accept
  7 =   111: reject
  9 =  1001: accept
 10 =  1010: reject

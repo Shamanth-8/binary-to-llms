@@ -56,6 +56,43 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Publish a private version of a public data set and measure what is lost in usefulness.
 
+## Learn it, level by level
+
+**1. Beginner.** Privacy means treating people's information with care: collect only what you need, tell people what you do with it, and keep it safe. Laws such as India's Digital Personal Data Protection Act 2023 and Europe's GDPR make this a legal duty.
+
+**2. Confident.** Know what counts as **personal data** (names, phone numbers, location, health). Practise **data minimisation**, **purpose limitation** and **retention limits**. **Pseudonymisation** replaces names with codes, but it is not the same as true anonymity.
+
+**3. Advanced.** Advanced work: privacy by design in products, consent management, data maps, access and deletion requests, and the risk that "anonymous" data can be linked back to people.
+
+**4. Master's level.** Master's level: differential privacy, k-anonymity and its limits, privacy-preserving machine learning (federated learning), and the law and ethics of data.
+
+## See it in code
+
+```python
+import hashlib, random, secrets
+from statistics import mean
+
+people = [{"phone": f"98{random.randint(10**7, 10**8 - 1)}", "age": random.randint(18, 70)} for _ in range(1000)]
+
+# Pseudonymise: replace phone numbers with keyed hashes (keep the key separate and secret).
+key = secrets.token_bytes(16)
+pseudo = [{"id": hashlib.sha256(key + p["phone"].encode()).hexdigest()[:12], "age": p["age"]} for p in people]
+print("pseudonymised record:", pseudo[0])
+
+# Differential privacy: add calibrated noise so no single person changes the answer much.
+true_mean = mean(p["age"] for p in people)
+epsilon, sensitivity = 1.0, (70 - 18) / len(people)
+noise = random.expovariate(epsilon / sensitivity) - random.expovariate(epsilon / sensitivity)   # Laplace noise
+print(f"true average age {true_mean:.2f}, published with privacy {true_mean + noise:.2f}")
+```
+
+**What you should see:** Records with codes instead of phone numbers, and an average age published with a little random noise: close to the truth, but no single person can be singled out from it.
+
+```text
+pseudonymised record: {'id': '4fda593e8c76', 'age': 28}
+true average age 43.94, published with privacy 43.83
+```
+
 ## Tools you will meet
 
 - Data maps

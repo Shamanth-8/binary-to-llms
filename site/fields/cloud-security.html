@@ -87,6 +87,32 @@
 <li>Formal checks of policies</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Write a tool that checks a set of access policies against one plain-English rule.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> In the cloud, the provider secures the buildings and hardware, and you secure what you put there: accounts, settings, data and code. This split is the <strong>shared responsibility model</strong>. Most cloud breaches are simple mistakes, such as a storage bucket left public.</p>
+<p><strong>2. Confident.</strong> Use <strong>least privilege</strong>: give each person and program only the permissions it needs. Turn on multi-factor sign-in, encrypt data at rest and in transit, and keep logs of who did what. Never put access keys in code.</p>
+<p><strong>3. Advanced.</strong> Advanced work: infrastructure as code with automatic policy checks, posture tools that scan for risky settings, network segmentation, workload identity instead of long-lived keys, and incident response playbooks for the cloud.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: formal verification of access policies, multi-tenant isolation (containers, micro-VMs, confidential computing) and supply-chain security for cloud builds.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A tiny policy checker: flag risky settings before they reach the cloud.</span>
+resources = [
+    {<span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;invoices-bucket&quot;</span>, <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;storage&quot;</span>, <span class="hljs-string">&quot;public&quot;</span>: <span class="hljs-literal">True</span>, <span class="hljs-string">&quot;encrypted&quot;</span>: <span class="hljs-literal">True</span>},
+    {<span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;logs-bucket&quot;</span>, <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;storage&quot;</span>, <span class="hljs-string">&quot;public&quot;</span>: <span class="hljs-literal">False</span>, <span class="hljs-string">&quot;encrypted&quot;</span>: <span class="hljs-literal">False</span>},
+    {<span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;ci-bot&quot;</span>, <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;role&quot;</span>, <span class="hljs-string">&quot;actions&quot;</span>: [<span class="hljs-string">&quot;*&quot;</span>]},
+    {<span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;web-app&quot;</span>, <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;role&quot;</span>, <span class="hljs-string">&quot;actions&quot;</span>: [<span class="hljs-string">&quot;storage:read&quot;</span>]},
+]
+rules = [
+    (<span class="hljs-keyword">lambda</span> r: r.get(<span class="hljs-string">&quot;public&quot;</span>), <span class="hljs-string">&quot;is open to the whole internet&quot;</span>),
+    (<span class="hljs-keyword">lambda</span> r: r[<span class="hljs-string">&quot;type&quot;</span>] == <span class="hljs-string">&quot;storage&quot;</span> <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> r.get(<span class="hljs-string">&quot;encrypted&quot;</span>), <span class="hljs-string">&quot;is not encrypted&quot;</span>),
+    (<span class="hljs-keyword">lambda</span> r: <span class="hljs-string">&quot;*&quot;</span> <span class="hljs-keyword">in</span> r.get(<span class="hljs-string">&quot;actions&quot;</span>, []), <span class="hljs-string">&quot;can do everything (breaks least privilege)&quot;</span>),
+]
+<span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> resources:
+    <span class="hljs-keyword">for</span> check, problem <span class="hljs-keyword">in</span> rules:
+        <span class="hljs-keyword">if</span> check(r):
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;RISK: <span class="hljs-subst">{r[<span class="hljs-string">&#x27;name&#x27;</span>]}</span> <span class="hljs-subst">{problem}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Three warnings: a public bucket, an unencrypted bucket and an all-powerful role. Real tools such as policy-as-code checkers run rules like these on every change.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">RISK: invoices-bucket is open to the whole internet
+RISK: logs-bucket is not encrypted
+RISK: ci-bot can do everything (breaks least privilege)</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Cloud provider security tools</li>

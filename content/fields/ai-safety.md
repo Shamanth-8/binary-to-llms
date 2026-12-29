@@ -55,6 +55,43 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Pick one failure, build a measurement for it that others can repeat, and test two models.
 
+## Learn it, level by level
+
+**1. Beginner.** AI safety is about making AI systems do what people actually want, without causing harm. Even simple models can fail in surprising ways when the data or the goal is slightly wrong.
+
+**2. Confident.** Learn to **evaluate**: test models on hard cases, not only averages; check for bias across groups; look for **shortcut learning** where a model uses the wrong clue. For LLMs, test for wrong facts, unsafe advice and **prompt injection**.
+
+**3. Advanced.** Advanced work: red-teaming, robustness to adversarial inputs, interpretability (what features a model uses), monitoring in production, and policies for human oversight.
+
+**4. Master's level.** Master's level: alignment research (learning from human feedback, scalable oversight), mechanistic interpretability, and the governance of frontier AI.
+
+## See it in code
+
+```python
+# A loan model looks accurate overall. Is it equally good for everyone?
+results = [  # (group, approved_by_model, should_be_approved)
+    *[("city", 1, 1)] * 45, *[("city", 0, 0)] * 40, *[("city", 1, 0)] * 5, *[("city", 0, 1)] * 10,
+    *[("rural", 1, 1)] * 10, *[("rural", 0, 0)] * 15, *[("rural", 0, 1)] * 25,
+]
+def rates(rows):
+    acc = sum(p == y for _, p, y in rows) / len(rows)
+    missed = sum(1 for _, p, y in rows if y == 1 and p == 0) / max(1, sum(1 for *_, y in rows if y == 1))
+    return acc, missed
+
+print(f"overall: accuracy {rates(results)[0]:.0%}")
+for g in ("city", "rural"):
+    acc, missed = rates([r for r in results if r[0] == g])
+    print(f"{g:5}: accuracy {acc:.0%}, good applicants wrongly refused {missed:.0%}")
+```
+
+**What you should see:** Overall accuracy looks fine, but good rural applicants are refused far more often than city ones. Safety work starts by splitting results like this.
+
+```text
+overall: accuracy 73%
+city : accuracy 85%, good applicants wrongly refused 18%
+rural: accuracy 50%, good applicants wrongly refused 71%
+```
+
 ## Tools you will meet
 
 - Evaluation libraries

@@ -55,6 +55,53 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Compare a simple popularity list with a complex model and check whether the gain is real.
 
+## Learn it, level by level
+
+**1. Beginner.** Recommender systems choose what to show you next: videos, songs, products, posts. They learn from what people watched, bought, rated or skipped.
+
+**2. Confident.** **Content-based** filtering recommends things similar to what you liked. **Collaborative filtering** recommends what similar people liked, even if you cannot say why it is similar. Measure with hit rate and precision on held-out data.
+
+**3. Advanced.** Advanced work: matrix factorisation and embeddings, two-stage systems (fast candidate retrieval, then careful ranking), cold-start for new users and items, and online A/B tests.
+
+**4. Master's level.** Master's level: deep and sequence-based recommenders, bandits and exploration, fairness and filter bubbles, and the effect of recommendations on what people later want.
+
+## See it in code
+
+```python
+import math
+
+ratings = {
+    "Asha":  {"Dangal": 5, "3 Idiots": 5, "KGF": 2},
+    "Ravi":  {"Dangal": 4, "3 Idiots": 5, "Kantara": 4},
+    "Meera": {"KGF": 5, "Kantara": 5, "Pushpa": 4},
+}
+
+def similarity(a, b):
+    common = set(ratings[a]) & set(ratings[b])
+    if not common:
+        return 0
+    dot = sum(ratings[a][m] * ratings[b][m] for m in common)
+    return dot / (math.sqrt(sum(ratings[a][m] ** 2 for m in common)) * math.sqrt(sum(ratings[b][m] ** 2 for m in common)))
+
+def recommend(user):
+    scores = {}
+    for other in ratings:
+        if other != user:
+            sim = similarity(user, other)
+            for movie, r in ratings[other].items():
+                if movie not in ratings[user]:
+                    scores[movie] = scores.get(movie, 0) + sim * r
+    return sorted(scores.items(), key=lambda kv: -kv[1])
+
+print("for Asha:", recommend("Asha"))
+```
+
+**What you should see:** Asha is recommended Kantara first, because Ravi rates movies like she does and liked it. That is user-based collaborative filtering.
+
+```text
+for Asha: [('Kantara', 8.975534938694475), ('Pushpa', 4.0)]
+```
+
 ## Tools you will meet
 
 - Surprise

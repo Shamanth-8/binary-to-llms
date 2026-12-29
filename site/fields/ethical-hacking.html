@@ -87,6 +87,29 @@
 <li>Ethics and law of disclosure</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> In your own lab, reproduce one published weakness and write the best defence guide you can.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Ethical hackers break in <strong>with written permission</strong>, so the owner can fix the holes before criminals find them. Testing anything you do not own or have permission for is a crime. Practise on your own machine or on legal training sites.</p>
+<p><strong>2. Confident.</strong> Learn networks (IP, ports, TCP), Linux and the web first. A test has stages: <strong>reconnaissance</strong>, <strong>scanning</strong> (which services are open), finding <strong>vulnerabilities</strong>, proving impact safely, and <strong>reporting</strong> clearly with fixes.</p>
+<p><strong>3. Advanced.</strong> Advanced work: web application testing (authentication, access control, injection), Active Directory attacks, privilege escalation, writing your own tools, and responsible disclosure and bug bounties.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: exploit development, fuzzing, red-team operations that test detection, and research on new attack classes.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> socket, threading, http.server
+
+<span class="hljs-comment"># Start a tiny web server on YOUR OWN machine, then scan only 127.0.0.1.</span>
+server = http.server.HTTPServer((<span class="hljs-string">&quot;127.0.0.1&quot;</span>, <span class="hljs-number">0</span>), http.server.SimpleHTTPRequestHandler)
+port = server.server_address[<span class="hljs-number">1</span>]
+threading.Thread(target=server.serve_forever, daemon=<span class="hljs-literal">True</span>).start()
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">is_open</span>(<span class="hljs-params">p</span>):
+    <span class="hljs-keyword">with</span> socket.socket() <span class="hljs-keyword">as</span> s:
+        s.settimeout(<span class="hljs-number">0.2</span>)
+        <span class="hljs-keyword">return</span> s.connect_ex((<span class="hljs-string">&quot;127.0.0.1&quot;</span>, p)) == <span class="hljs-number">0</span>
+
+found = [p <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(port - <span class="hljs-number">3</span>, port + <span class="hljs-number">4</span>) <span class="hljs-keyword">if</span> is_open(p)]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;open ports on 127.0.0.1 near <span class="hljs-subst">{port}</span>:&quot;</span>, found)
+server.shutdown()</code></pre></div>
+<p><strong>What you should see:</strong> The scanner finds the one port the test server opened. This is the idea behind tools like Nmap. Use it only on machines you own or have written permission to test.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">open ports on 127.0.0.1 near 38769: [38769]</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Kali Linux</li>

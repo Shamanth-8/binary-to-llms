@@ -87,6 +87,28 @@
 <li>Hidden costs of ML systems</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Follow one live model for a month, inject a realistic change and measure how fast you notice.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> MLOps keeps machine-learning models working after launch. A model is not finished when it scores well once: data changes, and the model slowly gets worse. MLOps applies DevOps habits to models.</p>
+<p><strong>2. Confident.</strong> Version the <strong>data</strong>, the <strong>code</strong> and the <strong>model</strong> together so any result can be rebuilt. Automate training and testing in a pipeline, track experiments (MLflow), and serve models behind an API with logs.</p>
+<p><strong>3. Advanced.</strong> Advanced work: monitoring for <strong>data drift</strong> and falling accuracy, safe rollouts (shadow and canary deployments), feature stores, retraining triggers, and governance for audits.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: large-scale training infrastructure, LLMOps (prompt versions, evaluation, guardrails), and reliable ML systems research.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">from</span> statistics <span class="hljs-keyword">import</span> mean, stdev
+random.seed(<span class="hljs-number">7</span>)
+
+<span class="hljs-comment"># Incomes the model saw in training vs incomes arriving this month (in thousands of rupees).</span>
+training = [random.gauss(<span class="hljs-number">55</span>, <span class="hljs-number">12</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2000</span>)]
+this_month = [random.gauss(<span class="hljs-number">68</span>, <span class="hljs-number">15</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">500</span>)]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">drift_report</span>(<span class="hljs-params">old, new, threshold=<span class="hljs-number">0.5</span></span>):
+    shift = <span class="hljs-built_in">abs</span>(mean(new) - mean(old)) / stdev(old)        <span class="hljs-comment"># how many old standard deviations it moved</span>
+    status = <span class="hljs-string">&quot;DRIFT: retrain or investigate&quot;</span> <span class="hljs-keyword">if</span> shift &gt; threshold <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;ok&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;mean <span class="hljs-subst">{mean(old):<span class="hljs-number">.1</span>f}</span> -&gt; <span class="hljs-subst">{mean(new):<span class="hljs-number">.1</span>f}</span>, shift <span class="hljs-subst">{shift:<span class="hljs-number">.2</span>f}</span> sd: <span class="hljs-subst">{status}</span>&quot;</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;income feature:&quot;</span>, drift_report(training, this_month))</code></pre></div>
+<p><strong>What you should see:</strong> The income feature has shifted by about one standard deviation, so the check raises a drift alert. Production systems run checks like this on every feature, every day.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">income feature: mean 55.2 -&gt; 67.7, shift 1.02 sd: DRIFT: retrain or investigate</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>MLflow</li>

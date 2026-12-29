@@ -87,6 +87,33 @@
 <li>Post-quantum schemes</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Implement a scheme for learning only, attack its timing and measure the leak.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Cryptography keeps data secret (<strong>encryption</strong>), proves it was not changed (<strong>hashes</strong> and <strong>MACs</strong>) and proves who sent it (<strong>signatures</strong>). The golden rule: use well-tested libraries, never your own designs.</p>
+<p><strong>2. Confident.</strong> <strong>Symmetric</strong> encryption (AES) uses one shared key and is fast. <strong>Public-key</strong> crypto (RSA, elliptic curves) lets strangers agree a key and sign. A <strong>hash</strong> is a fixed-size fingerprint; changing one letter changes it completely. Passwords need slow, salted hashes.</p>
+<p><strong>3. Advanced.</strong> Advanced topics: how TLS combines all of these, authenticated encryption (AES-GCM, ChaCha20-Poly1305), key management, side-channel attacks and constant-time code, and the move to post-quantum schemes.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: security definitions and proofs, zero-knowledge proofs, secure multi-party computation, homomorphic encryption, and post-quantum cryptography (see the Post-quantum cryptography field and T14).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> hashlib, hmac, secrets
+
+msg = <span class="hljs-string">b&quot;Pay Ravi Rs 500&quot;</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;SHA-256:&quot;</span>, hashlib.sha256(msg).hexdigest()[:<span class="hljs-number">32</span>], <span class="hljs-string">&quot;...&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;one letter changed:&quot;</span>, hashlib.sha256(<span class="hljs-string">b&quot;Pay Ravi Rs 900&quot;</span>).hexdigest()[:<span class="hljs-number">32</span>], <span class="hljs-string">&quot;...&quot;</span>)
+
+key = secrets.token_bytes(<span class="hljs-number">32</span>)                       <span class="hljs-comment"># a shared secret key</span>
+tag = hmac.new(key, msg, hashlib.sha256).digest()   <span class="hljs-comment"># proves the message was not changed</span>
+tampered = <span class="hljs-string">b&quot;Pay Ravi Rs 5000&quot;</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;original verifies:&quot;</span>, hmac.compare_digest(tag, hmac.new(key, msg, hashlib.sha256).digest()))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;tampered verifies:&quot;</span>, hmac.compare_digest(tag, hmac.new(key, tampered, hashlib.sha256).digest()))
+
+salt = secrets.token_bytes(<span class="hljs-number">16</span>)
+stored = hashlib.scrypt(<span class="hljs-string">b&quot;my password&quot;</span>, salt=salt, n=<span class="hljs-number">2</span>**<span class="hljs-number">14</span>, r=<span class="hljs-number">8</span>, p=<span class="hljs-number">1</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;password check:&quot;</span>, hmac.compare_digest(stored, hashlib.scrypt(<span class="hljs-string">b&quot;my password&quot;</span>, salt=salt, n=<span class="hljs-number">2</span>**<span class="hljs-number">14</span>, r=<span class="hljs-number">8</span>, p=<span class="hljs-number">1</span>)))</code></pre></div>
+<p><strong>What you should see:</strong> Two completely different fingerprints for a one-character change, a message tag that catches tampering, and a slow salted password hash that still checks correctly.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">SHA-256: 71a8087e15d8efd1672b9ee828226cab ...
+one letter changed: 82ce2d2e5b855070ba43e41e72c992fb ...
+original verifies: True
+tampered verifies: False
+password check: True</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>OpenSSL</li>

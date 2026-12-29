@@ -55,6 +55,50 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Remove one part of a published model, retrain it at small scale and measure what that part was worth.
 
+## Learn it, level by level
+
+**1. Beginner.** A neural network is many simple units in layers. Each unit multiplies its inputs by **weights**, adds them, and passes the result through a bend such as ReLU. Stack enough layers and the network can recognise faces, voices and words.
+
+**2. Confident.** Training means nudging the weights to reduce a **loss** (how wrong the network is). **Backpropagation** works out which way to nudge each weight, and **gradient descent** takes small steps downhill. Use frameworks like PyTorch once you understand this loop.
+
+**3. Advanced.** Advanced work: convolutional networks for images, transformers for text, normalisation, dropout, learning-rate schedules, transfer learning from pre-trained models, and training on GPUs.
+
+**4. Master's level.** Master's level: optimisation theory, generalisation in over-parameterised networks, scaling laws, interpretability and efficient architectures.
+
+## See it in code
+
+```python
+import math, random
+random.seed(0)
+
+# One neuron learns the OR function with gradient descent.
+data = [((0, 0), 0), ((0, 1), 1), ((1, 0), 1), ((1, 1), 1)]
+w1, w2, b, lr = random.random(), random.random(), 0.0, 1.0
+sigmoid = lambda z: 1 / (1 + math.exp(-z))
+
+for epoch in range(2001):
+    loss = 0
+    for (x1, x2), y in data:
+        p = sigmoid(w1 * x1 + w2 * x2 + b)
+        loss += (p - y) ** 2
+        grad = 2 * (p - y) * p * (1 - p)          # backpropagation through the sigmoid
+        w1, w2, b = w1 - lr * grad * x1, w2 - lr * grad * x2, b - lr * grad
+    if epoch % 500 == 0:
+        print(f"epoch {epoch:4}: loss {loss:.4f}")
+print("predictions:", [round(sigmoid(w1 * a + w2 * c + b), 2) for (a, c), _ in data])
+```
+
+**What you should see:** The loss falls steadily and the predictions end close to 0, 1, 1, 1. Every large network trains with this same loop, scaled up to billions of weights.
+
+```text
+epoch    0: loss 0.5060
+epoch  500: loss 0.0053
+epoch 1000: loss 0.0025
+epoch 1500: loss 0.0016
+epoch 2000: loss 0.0012
+predictions: [0.03, 0.98, 0.98, 1.0]
+```
+
 ## Tools you will meet
 
 - PyTorch

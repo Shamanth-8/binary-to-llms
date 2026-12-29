@@ -87,6 +87,27 @@
 <li>Usable security</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Run a fuzzer on an open-source parser you are allowed to test, and report what you find to its authors.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Most break-ins use ordinary bugs, not genius. The first rule: <strong>never trust input</strong>. Anything a user, a form or another system sends can be crafted to trick your code. Learn the OWASP Top 10, the most common web weaknesses.</p>
+<p><strong>2. Confident.</strong> <strong>SQL injection</strong> happens when input is glued into a query; <strong>parameterised queries</strong> stop it. <strong>Cross-site scripting</strong> happens when input is shown as HTML; <strong>escaping</strong> stops it. Store passwords only as slow, salted hashes, and check permissions on every request, not just in the menu.</p>
+<p><strong>3. Advanced.</strong> Advanced work builds security into the process: threat modelling before coding, code review, static and dependency scanners in CI, secrets kept out of code, and security tests for authentication and access control.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: program analysis and fuzzing to find bugs automatically, memory-safe language migration, formal methods for critical code, and research on supply-chain attacks.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> sqlite3
+
+db = sqlite3.connect(<span class="hljs-string">&quot;:memory:&quot;</span>)
+db.execute(<span class="hljs-string">&quot;CREATE TABLE users (name TEXT, password TEXT)&quot;</span>)
+db.execute(<span class="hljs-string">&quot;INSERT INTO users VALUES (&#x27;asha&#x27;, &#x27;s3cret&#x27;)&quot;</span>)
+evil = <span class="hljs-string">&quot;&#x27; OR &#x27;1&#x27;=&#x27;1&quot;</span>
+
+unsafe = <span class="hljs-string">f&quot;SELECT * FROM users WHERE name = &#x27;<span class="hljs-subst">{evil}</span>&#x27; AND password = &#x27;<span class="hljs-subst">{evil}</span>&#x27;&quot;</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;glued-in input logs in as:&quot;</span>, db.execute(unsafe).fetchall())
+
+safe = <span class="hljs-string">&quot;SELECT * FROM users WHERE name = ? AND password = ?&quot;</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;parameterised query logs in as:&quot;</span>, db.execute(safe, (evil, evil)).fetchall())</code></pre></div>
+<p><strong>What you should see:</strong> The glued-in query returns Asha&#39;s row without her password; the parameterised one returns nothing. One habit stops the whole class of SQL injection. (Never store plain passwords like this demo does.)</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">glued-in input logs in as: [(&#39;asha&#39;, &#39;s3cret&#39;)]
+parameterised query logs in as: []</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>OWASP Top Ten</li>
