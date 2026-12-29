@@ -1,6 +1,6 @@
 # Track 1 code: Web development
 
-Code for [Track 1: Web development](../../../tracks/T01-web-development.md). Each folder is one build-along project.
+Code for [Track 1: Web development](../../../content/books/tracks/T01-web-development.md). Each folder is one build-along project.
 
 | Folder | What it is | Needs |
 |---|---|---|

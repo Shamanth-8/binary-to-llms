@@ -1,6 +1,6 @@
 # Track 13 code: 3D graphics, animation and Blender
 
-Code for [Track 13: 3D graphics, animation and Blender](../../../tracks/T13-3d-graphics-animation-and-blender.md).
+Code for [Track 13: 3D graphics, animation and Blender](../../../content/books/tracks/T13-3d-graphics-animation-and-blender.md).
 
 The first four files need only Python 3 and NumPy. Files 05 to 09 are Blender scripts and need Blender (free from the Blender website; any recent version, tested against 5.0.1). The shaders need any OpenGL 3.3 program.
 

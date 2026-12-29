@@ -1,6 +1,6 @@
 # CS Core C9: Distributed systems
 
-**For:** anyone who has deployed an app and wants to understand what really happens when it runs on many machines that can fail independently · **Before this:** [Lesson 13](../13-how-modern-software-is-built.md) · **Time to read:** about 45 minutes, plus 2 to 3 hours for the build-alongs
+**For:** anyone who has deployed an app and wants to understand what really happens when it runs on many machines that can fail independently · **Before this:** [Lesson 13](../main-path/13-how-modern-software-is-built.md) · **Time to read:** about 45 minutes, plus 2 to 3 hours for the build-alongs
 
 ## What you'll learn
 
@@ -13,7 +13,7 @@
 - Idempotency and retries, MapReduce and Spark, microservices at scale
 - Build along: a consistent-hashing ring, a Lamport and vector clock simulation, a Raft leader-election simulation, plus retries and MapReduce demos
 
-All code is in [code/cs-core/C09-distributed/](../code/cs-core/C09-distributed/README.md).
+All code is in [code/cs-core/C09-distributed/](../../../code/cs-core/C09-distributed/README.md).
 
 ---
 
@@ -376,4 +376,4 @@ Everything runs in one process, so it is a model of distribution rather than the
 - Leslie Lamport, "Time, Clocks, and the Ordering of Events in a Distributed System" (1978) and "Paxos Made Simple" (2001): the foundations, in his own clear words.
 - MIT's 6.824 (now 6.5840) Distributed Systems course: lectures plus labs where you implement Raft and a sharded key-value store in Go.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

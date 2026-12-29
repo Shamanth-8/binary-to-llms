@@ -2,6 +2,8 @@
 
 One line per change, newest first.
 
+- 2026-12-29: The library became a building you can walk into: a 3D tower with a lift in the lobby (one button per floor, showing its title and books), a room with a bookcase on every floor, and a story file for every year in content/floors/. The repository was tidied into content/, code/, web/, scripts/, site/ and docs/, with every link updated.
+
 - 2026-12-29: New labels across the manual, chosen by Sham: M (main path), C (CS core), G (language guides, renamed from L01 to L05), T (tracks). Titles, timeline, README, glossary, topic list and code folders updated.
 
 - 2026-12-28: Added Lesson 0: Setting up your computer (terminal, paths, 15 core commands, installs for Ubuntu, Fedora, Windows WSL2 and Mac, VS Code, venv, Git, reading errors) with check_setup.sh and check_setup.py in code/00-setup/.

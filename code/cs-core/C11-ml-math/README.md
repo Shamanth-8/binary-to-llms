@@ -1,6 +1,6 @@
 # CS Core 11 code: mathematics for machine learning
 
-Code for [CS Core 11: Mathematics for machine learning](../../../cs-core/C11-mathematics-for-machine-learning.md).
+Code for [CS Core 11: Mathematics for machine learning](../../../content/books/cs-core/C11-mathematics-for-machine-learning.md).
 Everything is written with NumPy only (no SciPy), so each formula is visible in the code.
 
 ## Files

@@ -1,6 +1,6 @@
 # CS Core 6 code: a complete calculator language
 
-Code for [CS Core 6: How compilers and interpreters work](../../../cs-core/C06-compilers-and-interpreters.md).
+Code for [CS Core 6: How compilers and interpreters work](../../../content/books/cs-core/C06-compilers-and-interpreters.md).
 Pure Python 3.10+, no packages to install, nothing touches the network.
 
 The language, "calc", has numbers, variables (`let x = ...`), `print`, the operators

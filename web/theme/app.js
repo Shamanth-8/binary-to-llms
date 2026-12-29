@@ -144,8 +144,8 @@
   var input = $("#search-input");
   var box = $("#search-results");
   var index = null, loading = null, results = [], sel = -1;
-  var KIND = { book: "Book", section: "Chapter", term: "Word", event: "Year" };
-  var WEIGHT = { book: 40, term: 25, event: 15, section: 10 };
+  var KIND = { book: "Book", section: "Chapter", term: "Word", event: "Year", floor: "Floor" };
+  var WEIGHT = { book: 40, floor: 30, term: 25, event: 15, section: 10 };
 
   function loadIndex() {
     if (index || loading) return loading;

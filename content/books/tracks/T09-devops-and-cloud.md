@@ -1,6 +1,6 @@
 # Track T9: DevOps and cloud
 
-**For:** anyone who wants to be the person who gets code running reliably for real users, or an ML engineer who wants to deploy their own models · **Before this:** [Lesson 8: Operating systems](../08-operating-systems.md), [Lesson 13: How modern software is built](../13-how-modern-software-is-built.md), [Lesson 22: Coding agents](../22-coding-agents-and-vibe-coding.md); [Lesson 5: C](../05-c-from-scratch.md) helps you understand what a compiled binary is · **Time:** 8 to 10 weeks for the roadmap, one weekend for the build-alongs
+**For:** anyone who wants to be the person who gets code running reliably for real users, or an ML engineer who wants to deploy their own models · **Before this:** [Lesson 8: Operating systems](../main-path/08-operating-systems.md), [Lesson 13: How modern software is built](../main-path/13-how-modern-software-is-built.md), [Lesson 22: Coding agents](../main-path/22-coding-agents-and-vibe-coding.md); [Lesson 5: C](../main-path/05-c-from-scratch.md) helps you understand what a compiled binary is · **Time:** 8 to 10 weeks for the roadmap, one weekend for the build-alongs
 
 ## What you'll be able to build
 
@@ -9,7 +9,7 @@
 - A GitHub Actions pipeline that tests your code and builds the image on every push
 - A docker-compose setup that runs the app and a PostgreSQL database together, with data that survives restarts
 
-All code is in [code/tracks/T09-devops/](../code/tracks/T09-devops/README.md).
+All code is in [code/tracks/T09-devops/](../../../code/tracks/T09-devops/README.md).
 
 ---
 
@@ -21,10 +21,10 @@ DevOps answers one question: **how do we get code from a developer's laptop to u
 
 | Year | Milestone | Why it matters |
 |---|---|---|
-| 1969 to 1991 | **Unix**, then **Linux** | Servers become cheap, scriptable, text-configured machines ([Lesson 8](../08-operating-systems.md)) |
+| 1969 to 1991 | **Unix**, then **Linux** | Servers become cheap, scriptable, text-configured machines ([Lesson 8](../main-path/08-operating-systems.md)) |
 | Late 1990s | **LAMP** stack, VMware's PC virtualization (1999) | Websites everywhere. **Virtual machines** let one physical server act as several |
 | 2005 | **Puppet**; Chef (2009) and Ansible (2012) follow | **Configuration management**: describe how a server should be set up in code, not by hand |
-| 2006 | **AWS** launches S3 and EC2 | Rent servers by the hour with an API call. The cloud begins ([Lesson 13](../13-how-modern-software-is-built.md)) |
+| 2006 | **AWS** launches S3 and EC2 | Rent servers by the hour with an API call. The cloud begins ([Lesson 13](../main-path/13-how-modern-software-is-built.md)) |
 | 2009 | Flickr's "10+ deploys per day" talk; the first **DevOpsDays** in Ghent, Belgium | The **DevOps movement**: developers and operations share responsibility and automate everything |
 | 2011 | **Jenkins** (renamed from Hudson) | Continuous integration servers become standard |
 | 2013 | **Docker** | Containers become easy: package an app with everything it needs |
@@ -38,11 +38,11 @@ The big idea behind all of it: **treat servers like code.** If a server is descr
 
 **What AI tools do well now**
 
-- **Writing config.** Dockerfiles, GitHub Actions YAML, Kubernetes manifests and Terraform files are repetitive and well documented, which is exactly what LLMs are good at. A coding agent ([Lesson 22](../22-coding-agents-and-vibe-coding.md)) can write a working first draft in seconds.
+- **Writing config.** Dockerfiles, GitHub Actions YAML, Kubernetes manifests and Terraform files are repetitive and well documented, which is exactly what LLMs are good at. A coding agent ([Lesson 22](../main-path/22-coding-agents-and-vibe-coding.md)) can write a working first draft in seconds.
 - **Reading logs and errors.** Paste a failing pipeline log or a crash trace and ask "what went wrong?". Models are fast at spotting the one important line in 500 lines of noise.
 - **AIOps.** The name for using ML on operations data: spotting unusual spikes in metrics, grouping thousands of alerts into one incident, and suggesting a likely cause. Monitoring tools now ship with built-in AI assistants that summarise incidents.
 - **Agents in the pipeline.** Agents review pull requests, suggest fixes for failing CI runs, and open pull requests to update dependencies.
-- **Running AI itself.** Serving LLMs and ML models is now a big part of the job: GPUs, model servers, autoscaling and cost control. This overlaps with **MLOps** ([Lesson 13](../13-how-modern-software-is-built.md)).
+- **Running AI itself.** Serving LLMs and ML models is now a big part of the job: GPUs, model servers, autoscaling and cost control. This overlaps with **MLOps** ([Lesson 13](../main-path/13-how-modern-software-is-built.md)).
 
 **What still needs a human**
 
@@ -345,7 +345,7 @@ docker compose down -v            # stop and delete the data
 - **Paste the real error.** "My GitHub Actions job fails with this log: ..." gets a far better answer than "CI is broken".
 - **Never give an agent production keys.** Let agents work on a branch or a test environment. Production changes go through a pull request, CI, and a human approval.
 - **Always `plan` before `apply`.** Ask an agent to write Terraform, run `terraform plan` yourself, and read every line that says "destroy" before anything runs.
-- **Keep secrets out of prompts.** Strip keys, passwords and internal hostnames from logs before you paste them anywhere ([Lesson 22](../22-coding-agents-and-vibe-coding.md)).
+- **Keep secrets out of prompts.** Strip keys, passwords and internal hostnames from logs before you paste them anywhere ([Lesson 22](../main-path/22-coding-agents-and-vibe-coding.md)).
 - **Ask "why" questions.** "Why does this Dockerfile copy requirements.txt before the code?" builds understanding you will need in interviews.
 
 ## 9. Jobs and next steps
@@ -392,4 +392,4 @@ Write down what broke and how you fixed it. "The container couldn't reach Postgr
 3. What does the `needs: test` line in the CI workflow do?
 4. Name one thing you would never let an AI agent do on its own in a production cloud account, and why.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

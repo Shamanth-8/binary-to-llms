@@ -1,6 +1,6 @@
 # Track T4: Game development
 
-**For:** anyone who wants to make games, or use game-dev skills (real-time loops, graphics, physics) in jobs like AR/VR and simulation · **Before this:** [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 6: C++ from scratch](../06-cpp-from-scratch.md), [Lesson 9: Personal computers and OOP](../09-personal-computers-and-oop.md), [Lesson 22: Coding agents](../22-coding-agents-and-vibe-coding.md) · **Time:** 6 to 8 weeks for the roadmap, one weekend for the build-alongs
+**For:** anyone who wants to make games, or use game-dev skills (real-time loops, graphics, physics) in jobs like AR/VR and simulation · **Before this:** [Lesson 5: C from scratch](../main-path/05-c-from-scratch.md), [Lesson 6: C++ from scratch](../main-path/06-cpp-from-scratch.md), [Lesson 9: Personal computers and OOP](../main-path/09-personal-computers-and-oop.md), [Lesson 22: Coding agents](../main-path/22-coding-agents-and-vibe-coding.md) · **Time:** 6 to 8 weeks for the roadmap, one weekend for the build-alongs
 
 ## What you'll be able to build
 
@@ -9,7 +9,7 @@
 - Your first Godot scene with a moving player, as the step into a real engine
 - A plan for a small portfolio of finished games and a list of the roles to apply for
 
-All code is in [code/tracks/T04-games/](../code/tracks/T04-games/README.md).
+All code is in [code/tracks/T04-games/](../../../code/tracks/T04-games/README.md).
 
 ---
 
@@ -29,12 +29,12 @@ What changed over 50 years is how much work fits inside one turn of that loop.
 | Year | Milestone | Why it matters |
 |---|---|---|
 | 1972 | Atari's **Pong** | Two paddles and a ball; the first big arcade hit. Built from circuits, not software |
-| 1977 to early 1990s | Home consoles and the **8-bit era** (Atari 2600, NES) | Tiny memory (the NES had 2 KB of RAM), so games were written in **assembly** ([Lesson 3](../03-machine-code-and-assembly.md)) |
-| 1980s to 1990s | **C** takes over on PCs and later consoles | Faster to write than assembly and still close to the hardware ([Lesson 5](../05-c-from-scratch.md)) |
+| 1977 to early 1990s | Home consoles and the **8-bit era** (Atari 2600, NES) | Tiny memory (the NES had 2 KB of RAM), so games were written in **assembly** ([Lesson 3](../main-path/03-machine-code-and-assembly.md)) |
+| 1980s to 1990s | **C** takes over on PCs and later consoles | Faster to write than assembly and still close to the hardware ([Lesson 5](../main-path/05-c-from-scratch.md)) |
 | 1993 | id Software's **Doom** | Written mostly in C, fast pseudo-3D on ordinary PCs. Its engine was licensed to other studios; this is the start of the **game engine** business (id Tech) |
 | 1996 | **Quake** and the 3dfx **Voodoo** card | True 3D worlds, and add-in **3D accelerator** cards that took drawing work off the CPU |
-| 1999 | Nvidia **GeForce 256**, sold as the first "GPU" | The same kind of chip later trains neural networks ([Lesson 15](../15-deep-learning.md)) |
-| 1998 onward | **Unreal Engine** (Epic Games) | Grows into the standard engine for big 3D games, written in **C++** ([Lesson 6](../06-cpp-from-scratch.md)) |
+| 1999 | Nvidia **GeForce 256**, sold as the first "GPU" | The same kind of chip later trains neural networks ([Lesson 15](../main-path/15-deep-learning.md)) |
+| 1998 onward | **Unreal Engine** (Epic Games) | Grows into the standard engine for big 3D games, written in **C++** ([Lesson 6](../main-path/06-cpp-from-scratch.md)) |
 | 2005 | **Unity** launches | A cheaper, easier engine scripted in C#. Becomes the most common choice for mobile and indie games |
 | 2008 | iPhone **App Store**; Android Market the same year | Phones become the largest gaming platform. India is a mobile-first market, so most Indian studios build mobile games |
 | 2014 | **Godot** goes open source (MIT licence); **Unreal Engine 4** source code becomes available on GitHub | Professional engines become free or cheap for learners |
@@ -49,10 +49,10 @@ The pattern: **assembly** to **C** to **C++** to engines with friendlier scripti
 
 **What AI tools do well now**
 
-- **Generated assets.** Image models make concept art, textures and icons in seconds ([Lesson 21](../21-multimodal-models.md)); tools for 3D models, sound, music and voices keep improving.
+- **Generated assets.** Image models make concept art, textures and icons in seconds ([Lesson 21](../main-path/21-multimodal-models.md)); tools for 3D models, sound, music and voices keep improving.
 - **Neural rendering.** Nvidia's DLSS (2018 onward) uses a neural network to upscale lower-resolution frames, so games run faster.
 - **AI-driven NPCs.** Characters connected to an LLM answer anything the player says, instead of following a fixed dialogue tree (Nvidia showed this with its ACE tools in 2023). Making it fun, consistent and cheap for millions of players is still hard.
-- **Coding agents.** A coding agent ([Lesson 22](../22-coding-agents-and-vibe-coding.md)) can write a small 2D prototype from one paragraph in an afternoon.
+- **Coding agents.** A coding agent ([Lesson 22](../main-path/22-coding-agents-and-vibe-coding.md)) can write a small 2D prototype from one paragraph in an afternoon.
 
 **What still needs a human**
 
@@ -84,7 +84,7 @@ The pattern: **assembly** to **C** to **C++** to engines with friendlier scripti
 | 4. Maths and performance | 6 | Vectors, dot product, basic trigonometry, the profiler, object pooling, draw calls | Keep your game at 60 FPS on an old phone |
 | 5. Ship it | 7 to 8 | Builds for Android and web, store listing, analytics, a game jam | A published game on itch.io or the Play Store |
 
-Learn Git ([Lesson 13](../13-how-modern-software-is-built.md)) from day one. Engines create large binary files, so also learn **Git LFS** (large file storage).
+Learn Git ([Lesson 13](../main-path/13-how-modern-software-is-built.md)) from day one. Engines create large binary files, so also learn **Git LFS** (large file storage).
 
 ---
 
@@ -368,7 +368,7 @@ Look on studio career pages and game-dev communities, not only general job board
 
 1. **Three small finished games beat one big unfinished one.** Put them on itch.io with a GIF each.
 2. **Enter game jams** (Global Game Jam, Ludum Dare, GMTK Game Jam).
-3. **One game with an AI twist**, which fits your AI/ML background: an NPC driven by a small local model ([Lesson 23](../23-open-vs-closed-models-and-running-locally.md)), or an enemy trained with reinforcement learning.
+3. **One game with an AI twist**, which fits your AI/ML background: an NPC driven by a small local model ([Lesson 23](../main-path/23-open-vs-closed-models-and-running-locally.md)), or an enemy trained with reinforcement learning.
 4. **Clean GitHub repos** with a README, screenshots and build steps.
 
 ---
@@ -390,4 +390,4 @@ Look on studio career pages and game-dev communities, not only general job board
 3. Why were 1980s console games written in assembly, and why are engines still written in C++ today?
 4. Name two things AI tools now do well in game development and two that still need a human.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

@@ -1,6 +1,6 @@
 # CS Core 8 code: how databases work inside
 
-Code for [CS Core 8: How databases work inside](../../../cs-core/C08-database-internals.md).
+Code for [CS Core 8: How databases work inside](../../../content/books/cs-core/C08-database-internals.md).
 Python 3.10 or newer, standard library only (SQLite ships with Python). Run every command from this folder.
 Nothing here writes into this folder: the key-value store demo and tests use a temporary
 directory, and the SQLite demo uses an in-memory database.

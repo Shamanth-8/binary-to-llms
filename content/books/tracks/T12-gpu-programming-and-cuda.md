@@ -1,6 +1,6 @@
 # Track T12: GPU programming and CUDA
 
-**For:** AI/ML students who want to know why their model trains on a GPU and how to make it faster, and anyone curious about ML performance, inference or HPC roles · **Before this:** [Lesson 2: Logic gates and the CPU](../02-logic-gates-and-the-cpu.md), [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 6: C++ from scratch](../06-cpp-from-scratch.md), [Lesson 15: Deep learning](../15-deep-learning.md) · **Time:** about 55 minutes to read, 8 to 10 weeks for the roadmap
+**For:** AI/ML students who want to know why their model trains on a GPU and how to make it faster, and anyone curious about ML performance, inference or HPC roles · **Before this:** [Lesson 2: Logic gates and the CPU](../main-path/02-logic-gates-and-the-cpu.md), [Lesson 5: C from scratch](../main-path/05-c-from-scratch.md), [Lesson 6: C++ from scratch](../main-path/06-cpp-from-scratch.md), [Lesson 15: Deep learning](../main-path/15-deep-learning.md) · **Time:** about 55 minutes to read, 8 to 10 weeks for the roadmap
 
 ## What you'll be able to build
 
@@ -9,7 +9,7 @@
 - A parallel sum (reduction) and a program that overlaps copies and compute with streams
 - The same ideas in Python with Numba and Triton, and a correct way to time PyTorch on a GPU
 
-All code is in [code/tracks/T12-cuda/](../code/tracks/T12-cuda/README.md). **There is no GPU where this manual was written**, so the `.cu` files were not run here. Each has a CPU reference that was run to check the maths. Section 14 shows how to run them free on Google Colab or Kaggle.
+All code is in [code/tracks/T12-cuda/](../../../code/tracks/T12-cuda/README.md). **There is no GPU where this manual was written**, so the `.cu` files were not run here. Each has a CPU reference that was run to check the maths. Section 14 shows how to run them free on Google Colab or Kaggle.
 
 ---
 
@@ -22,7 +22,7 @@ All code is in [code/tracks/T12-cuda/](../code/tracks/T12-cuda/README.md). **The
 | early 2000s | **GPGPU** ("general-purpose GPU") | Researchers disguised maths as graphics: data stored as textures, computation written as pixel shaders. Painful but fast. Stanford's BrookGPU project (2004) was a key step |
 | 2006 to 2007 | **CUDA** | NVIDIA's G80 chip plus a C-like language for computing, no graphics knowledge needed. The toolkit shipped publicly in 2007 |
 | 2009 | **OpenCL** | An open standard from the Khronos group (started by Apple) that runs on GPUs from many vendors |
-| 2012 | **AlexNet** | Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton trained a CNN on two gaming GPUs and won ImageNet by a wide margin ([Lesson 15](../15-deep-learning.md)). Deep learning and GPUs became inseparable |
+| 2012 | **AlexNet** | Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton trained a CNN on two gaming GPUs and won ImageNet by a wide margin ([Lesson 15](../main-path/15-deep-learning.md)). Deep learning and GPUs became inseparable |
 | 2014 | **cuDNN** | NVIDIA's library of tuned deep learning kernels (convolutions and more). Frameworks call it instead of writing their own |
 | 2017 | **Tensor cores** (Volta V100) | Special units that do small matrix multiplies in low precision in one step. Huge speed-ups for neural networks |
 | 2020s | **The AI boom** | Large language models are trained on thousands of GPUs at once. GPU memory, interconnects and kernels become the bottleneck that whole teams work on |
@@ -36,7 +36,7 @@ All code is in [code/tracks/T12-cuda/](../code/tracks/T12-cuda/README.md). **The
 
 ## 3. CPU vs GPU: two different bets
 
-A CPU core is built to run **one thread as fast as possible**: big caches, branch prediction, out-of-order execution ([Lesson 2](../02-logic-gates-and-the-cpu.md)). A typical laptop has 8 to 16 such cores.
+A CPU core is built to run **one thread as fast as possible**: big caches, branch prediction, out-of-order execution ([Lesson 2](../main-path/02-logic-gates-and-the-cpu.md)). A typical laptop has 8 to 16 such cores.
 
 A GPU bets the other way: **thousands of simple cores** running the same instructions on different data. Each is slow alone, but together they finish huge, regular jobs (every pixel, every element of a matrix) far faster.
 
@@ -277,7 +277,7 @@ vector_add[blocks, threads](d_a, d_b, d_c)
 
 The concepts (kernels, thread groups, shared memory, coalescing) carry over almost unchanged.
 
-**FlashAttention** (Tri Dao and colleagues, 2022) is a famous example of memory-aware kernel design. Standard attention in a transformer ([Lesson 16](../16-transformers-the-road-to-2022.md)) computes a score matrix of size sequence length by sequence length, writes it to global memory, reads it back for the softmax, writes again, reads again to multiply by V. For long sequences that matrix is huge, and the time goes on memory traffic, not maths.
+**FlashAttention** (Tri Dao and colleagues, 2022) is a famous example of memory-aware kernel design. Standard attention in a transformer ([Lesson 16](../main-path/16-transformers-the-road-to-2022.md)) computes a score matrix of size sequence length by sequence length, writes it to global memory, reads it back for the softmax, writes again, reads again to multiply by V. For long sequences that matrix is huge, and the time goes on memory traffic, not maths.
 
 FlashAttention never stores the full matrix. It loads **tiles** of Q, K and V into shared memory, computes a block of scores, and keeps a **running maximum and running sum** so the softmax can be corrected as new blocks arrive ("online softmax"). The answer is exactly the same attention, but memory grows linearly with sequence length instead of quadratically, and it runs much faster. It is the tiled matmul idea from section 7, applied with care to a whole layer.
 
@@ -338,4 +338,4 @@ Role names to search for: **CUDA Engineer / GPU Software Engineer**, **ML Perfor
 - **Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations**, Philippe Tillet, H. T. Kung and David Cox (MAPL 2019): the ideas behind block-level GPU programming.
 - **Roofline: An Insightful Visual Performance Model for Multicore Architectures**, Williams, Waterman and Patterson (Communications of the ACM, 2009): the model behind memory-bound vs compute-bound reasoning.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

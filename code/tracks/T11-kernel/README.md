@@ -1,6 +1,6 @@
 # Track 11 code: Operating systems and kernel engineering
 
-Code for [Track 11: Operating systems and kernel engineering](../../../tracks/T11-operating-systems-and-kernel-engineering.md).
+Code for [Track 11: Operating systems and kernel engineering](../../../content/books/tracks/T11-operating-systems-and-kernel-engineering.md).
 
 | File | What it shows | Needs |
 |---|---|---|

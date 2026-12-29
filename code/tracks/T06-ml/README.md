@@ -1,6 +1,6 @@
 # Track 6 code: machine learning engineering
 
-Code for [Track 6: Machine learning engineering](../../../tracks/T06-machine-learning-engineering.md).
+Code for [Track 6: Machine learning engineering](../../../content/books/tracks/T06-machine-learning-engineering.md).
 
 **All data here is synthetic.** `make_data.py` invents 800 customers of a made-up mobile-plan
 company, with a churn pattern baked in on purpose so the model has something to learn.

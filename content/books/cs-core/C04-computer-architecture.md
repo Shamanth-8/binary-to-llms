@@ -1,6 +1,6 @@
 # CS Core C4: Computer architecture
 
-**For:** anyone who can write a loop in C and wants to know why the same loop can run ten times faster or slower depending on how it touches memory · **Before this:** [Lesson 2](../02-logic-gates-and-the-cpu.md), [Lesson 4](../04-hands-on-assembly.md), [Lesson 5](../05-c-from-scratch.md) · **Time to read:** about 60 minutes, plus an hour of experiments
+**For:** anyone who can write a loop in C and wants to know why the same loop can run ten times faster or slower depending on how it touches memory · **Before this:** [Lesson 2](../main-path/02-logic-gates-and-the-cpu.md), [Lesson 4](../main-path/04-hands-on-assembly.md), [Lesson 5](../main-path/05-c-from-scratch.md) · **Time to read:** about 60 minutes, plus an hour of experiments
 
 ## What you'll learn
 
@@ -298,7 +298,7 @@ GPUs add **tensor cores** (a small matrix multiply in one step) and low-precisio
 
 ## Build along
 
-All code is in [code/cs-core/C04-arch/](../code/cs-core/C04-arch/README.md); its README lists each file and the numbers measured when this lesson was written.
+All code is in [code/cs-core/C04-arch/](../../../code/cs-core/C04-arch/README.md); its README lists each file and the numbers measured when this lesson was written.
 
 ```bash
 cd code/cs-core/C04-arch
@@ -344,4 +344,4 @@ Order: `cache_traversal` (section 6), `cache_levels` (5), `branch_prediction` (3
 - **What Every Programmer Should Know About Memory** by Ulrich Drepper (2007): DRAM, caches, TLBs and NUMA in measured detail.
 - **A Primer on Memory Consistency and Cache Coherence** by Vijay Nagarajan, Daniel Sorin, Mark Hill and David Wood: the precise treatment of what section 8 introduces.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

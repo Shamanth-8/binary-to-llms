@@ -1,6 +1,6 @@
 # CS Core C1: Discrete maths and logic for programmers
 
-**For:** anyone who can write a Python loop and wants the maths that sits under every data structure, algorithm, database query and crypto library · **Before this:** [Lesson 1: Binary](../01-binary-the-language-of-on-and-off.md), [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 12: Choosing a language](../12-choosing-a-language.md) · **Time to read:** about 50 minutes, plus an evening of running the code
+**For:** anyone who can write a Python loop and wants the maths that sits under every data structure, algorithm, database query and crypto library · **Before this:** [Lesson 1: Binary](../main-path/01-binary-the-language-of-on-and-off.md), [Lesson 5: C from scratch](../main-path/05-c-from-scratch.md), [Lesson 12: Choosing a language](../main-path/12-choosing-a-language.md) · **Time to read:** about 50 minutes, plus an evening of running the code
 
 ## What you'll learn
 
@@ -14,7 +14,7 @@
 - Graph basics: vertices, edges, degrees and Euler's bridges puzzle
 - Big-O notation: a first, gentle look (CS Core 3 goes further)
 
-All code is in [code/cs-core/C01-math/](../code/cs-core/C01-math/README.md).
+All code is in [code/cs-core/C01-math/](../../../code/cs-core/C01-math/README.md).
 
 ---
 
@@ -397,4 +397,4 @@ Mini project: extend `sets_logic.py` into a tiny **truth-table calculator** that
 - **Introduction to the Theory of Computation** by Michael Sipser: automata, computability and NP-completeness, the formal side of "what can computers do at all".
 - **How to Prove It** by Daniel J. Velleman: a whole book on reading and writing proofs, ideal if section 4 felt shaky.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

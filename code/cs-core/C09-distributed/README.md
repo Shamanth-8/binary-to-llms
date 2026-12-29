@@ -1,6 +1,6 @@
 # CS Core 9 code: distributed systems
 
-Code for [CS Core 9: Distributed systems](../../../cs-core/C09-distributed-systems.md).
+Code for [CS Core 9: Distributed systems](../../../content/books/cs-core/C09-distributed-systems.md).
 Python 3.10 or newer, standard library only. Run every command from this folder.
 Everything runs inside one process with a simulated network and clock, so runs are repeatable.
 

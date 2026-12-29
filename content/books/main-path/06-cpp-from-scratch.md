@@ -402,9 +402,9 @@ Compile it into a shared library and Python can `import fastmath; fastmath.dot([
 
 ## Build along
 
-All examples are in [`code/06-cpp/`](code/06-cpp/), with a README listing each file's expected output. Run `make` to build them all, then run each one and read its source side by side.
+All examples are in [`code/06-cpp/`](../../../code/06-cpp/), with a README listing each file's expected output. Run `make` to build them all, then run each one and read its source side by side.
 
-Then build the project in [`code/06-cpp/inventory/`](code/06-cpp/inventory/): a shop inventory with an `Item` class, an `Inventory` class that owns a `std::vector<Item>`, STL algorithms (`sort`, `remove_if`, `accumulate`), `std::optional` for safe number parsing, and RAII file streams that save to `inventory.txt`.
+Then build the project in [`code/06-cpp/inventory/`](../../../code/06-cpp/inventory/): a shop inventory with an `Item` class, an `Inventory` class that owns a `std::vector<Item>`, STL algorithms (`sort`, `remove_if`, `accumulate`), `std::optional` for safe number parsing, and RAII file streams that save to `inventory.txt`.
 
 ```bash
 cd code/06-cpp/inventory

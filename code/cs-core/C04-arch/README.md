@@ -1,6 +1,6 @@
 # CS Core 4 code: computer architecture experiments
 
-Code for [CS Core 4: Computer architecture](../../../cs-core/C04-computer-architecture.md).
+Code for [CS Core 4: Computer architecture](../../../content/books/cs-core/C04-computer-architecture.md).
 Everything runs on your own machine and touches nothing else. You need `gcc`, `make` and Python 3.
 The C files use Linux or macOS APIs (`clock_gettime`, pthreads); `simd_sum.c` needs an x86-64 CPU
 (on an ARM Mac or Raspberry Pi, skip it or rewrite it with NEON).

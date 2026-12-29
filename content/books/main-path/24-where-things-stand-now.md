@@ -120,4 +120,4 @@ A useful habit: for any big claim, ask "who measured this, and could they be bia
 3. Name two Indian organisations that showed AI models at the February 2026 summit.
 4. Pick three items from the "learn next" list and say why each matters for a data science job.
 
-**Previous:** [Lesson 23](23-open-vs-closed-models-and-running-locally.md) · **Next:** [Back to the start: README](README.md)
+**Previous:** [Lesson 23](23-open-vs-closed-models-and-running-locally.md) · **Next:** [Back to the start: README](../../reference/contents.md)

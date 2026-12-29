@@ -1,6 +1,6 @@
 # CS Core C11: Mathematics for machine learning
 
-**For:** anyone who can call `model.fit()` and wants to know what is happening inside, well enough to debug it and read papers · **Before this:** [Lesson 14](../14-classic-ai-and-machine-learning.md), [Lesson 15](../15-deep-learning.md) · **Time to read:** about 60 minutes, plus 2 hours of building
+**For:** anyone who can call `model.fit()` and wants to know what is happening inside, well enough to debug it and read papers · **Before this:** [Lesson 14](../main-path/14-classic-ai-and-machine-learning.md), [Lesson 15](../main-path/15-deep-learning.md) · **Time to read:** about 60 minutes, plus 2 hours of building
 
 ## What you'll learn
 
@@ -11,7 +11,7 @@
 - Information theory: entropy, cross-entropy and KL divergence, and why they are loss functions
 - Optimization: convexity, SGD, momentum and Adam
 
-Every idea follows the same pattern: **intuition first, then the formula, then NumPy code.** All code is in [code/cs-core/C11-ml-math/](../code/cs-core/C11-ml-math/README.md).
+Every idea follows the same pattern: **intuition first, then the formula, then NumPy code.** All code is in [code/cs-core/C11-ml-math/](../../../code/cs-core/C11-ml-math/README.md).
 
 ---
 
@@ -490,7 +490,7 @@ The same file trains logistic regression with mini-batch SGD using the section 1
 
 ## Build along
 
-All files are in [code/cs-core/C11-ml-math/](../code/cs-core/C11-ml-math/README.md). Only NumPy is needed (plus pytest for the tests).
+All files are in [code/cs-core/C11-ml-math/](../../../code/cs-core/C11-ml-math/README.md). Only NumPy is needed (plus pytest for the tests).
 
 ```bash
 cd code/cs-core/C11-ml-math
@@ -533,4 +533,4 @@ python3 -m pytest -q            # 24 tests
 - **"All of Statistics"** by Larry Wasserman: a fast, rigorous tour of probability and statistics for computer scientists.
 - **"Adam: A Method for Stochastic Optimization"** by Diederik Kingma and Jimmy Ba: the original paper, https://arxiv.org/abs/1412.6980
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

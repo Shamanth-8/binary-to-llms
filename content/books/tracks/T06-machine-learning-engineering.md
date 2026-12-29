@@ -1,6 +1,6 @@
 # Track T6: Machine learning engineering
 
-**For:** students who can train a model in a notebook and want to ship one that other software can use; aiming at data scientist, ML engineer or MLOps roles · **Before this:** [Lesson 14](../14-classic-ai-and-machine-learning.md), [Lesson 15](../15-deep-learning.md), [Lesson 13](../13-how-modern-software-is-built.md), and ideally [Track 5](T05-data-analysis-and-bi.md) · **Time:** 6 to 8 weeks at a few hours a day
+**For:** students who can train a model in a notebook and want to ship one that other software can use; aiming at data scientist, ML engineer or MLOps roles · **Before this:** [Lesson 14](../main-path/14-classic-ai-and-machine-learning.md), [Lesson 15](../main-path/15-deep-learning.md), [Lesson 13](../main-path/13-how-modern-software-is-built.md), and ideally [Track 5](T05-data-analysis-and-bi.md) · **Time:** 6 to 8 weeks at a few hours a day
 
 ## What you'll be able to build
 
@@ -10,13 +10,13 @@
 - A web API that returns predictions, with input validation and tests
 - A simple experiment log, and the path to MLflow and Docker
 
-All the code is in [`code/tracks/T06-ml/`](../code/tracks/T06-ml/). The data is synthetic: 800 customers of a made-up mobile-plan company, with a churn pattern baked in on purpose.
+All the code is in [`code/tracks/T06-ml/`](../../../code/tracks/T06-ml/). The data is synthetic: 800 customers of a made-up mobile-plan company, with a churn pattern baked in on purpose.
 
 ---
 
 ## 1. How this field got here
 
-[Lesson 14](../14-classic-ai-and-machine-learning.md) told the research story. This is the engineering story: how "a model in a paper" became "a model in production".
+[Lesson 14](../main-path/14-classic-ai-and-machine-learning.md) told the research story. This is the engineering story: how "a model in a paper" became "a model in production".
 
 | Year | Milestone | Why it mattered |
 |---|---|---|
@@ -26,7 +26,7 @@ All the code is in [`code/tracks/T06-ml/`](../code/tracks/T06-ml/). The data is 
 | 2010 | **Kaggle** launches | Competitions taught a generation about validation and leakage |
 | 2013 to 2014 | **Docker** (2013) and **Kubernetes** (2014) | Package code and its dependencies once, run it anywhere |
 | 2014 | **XGBoost** | Gradient-boosted trees that still win on tabular data |
-| 2015 to 2016 | **TensorFlow** (2015) and **PyTorch** (2016) | Deep learning frameworks for everyone ([Lesson 15](../15-deep-learning.md)) |
+| 2015 to 2016 | **TensorFlow** (2015) and **PyTorch** (2016) | Deep learning frameworks for everyone ([Lesson 15](../main-path/15-deep-learning.md)) |
 | 2015 | Google's paper **"Hidden Technical Debt in Machine Learning Systems"** | Pointed out that the model is a small box in a big system of data pipelines, config and monitoring |
 | 2017 | Uber describes **Michelangelo**, its internal ML platform | Companies start building "ML platforms" for training, serving and monitoring |
 | 2017 to 2018 | **Kubeflow** (Google, announced late 2017), **MLflow** (Databricks, 2018), **FastAPI** (2018) | Open tools for experiment tracking, pipelines and serving |
@@ -38,8 +38,8 @@ The lesson the industry learned the hard way: **most ML projects fail not becaus
 
 Large language models changed this field in three ways.
 
-1. **Copilots write the boilerplate.** Pipelines, FastAPI endpoints, Dockerfiles and test files are now drafted in seconds by coding assistants ([Lesson 22](../22-coding-agents-and-vibe-coding.md)). The scarce skill moved from typing code to knowing whether the code is right.
-2. **"Train or call?" is a new first question.** For text tasks like classifying support tickets, you might skip training and prompt an LLM, or use embeddings ([Lesson 19](../19-rag-embeddings-and-vector-databases.md)) as features for a small classifier. For tabular data like churn, fraud or demand, classic ML (gradient-boosted trees, logistic regression) is still usually cheaper, faster, easier to explain and more accurate.
+1. **Copilots write the boilerplate.** Pipelines, FastAPI endpoints, Dockerfiles and test files are now drafted in seconds by coding assistants ([Lesson 22](../main-path/22-coding-agents-and-vibe-coding.md)). The scarce skill moved from typing code to knowing whether the code is right.
+2. **"Train or call?" is a new first question.** For text tasks like classifying support tickets, you might skip training and prompt an LLM, or use embeddings ([Lesson 19](../main-path/19-rag-embeddings-and-vector-databases.md)) as features for a small classifier. For tabular data like churn, fraud or demand, classic ML (gradient-boosted trees, logistic regression) is still usually cheaper, faster, easier to explain and more accurate.
 3. **LLMs became features inside ML systems.** An LLM may extract fields from documents that then feed a scikit-learn model, or label training data that humans then spot-check.
 
 What still needs a human:
@@ -408,4 +408,4 @@ Next: [Track 7: AI engineering](T07-ai-engineering-llm-apps-and-agents.md), wher
 3. Why does the saved file contain the whole pipeline instead of just the logistic regression model?
 4. Three months after launch, a new "Student" plan appears that wasn't in training data. What could go wrong, and how would you notice?
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

@@ -1,6 +1,6 @@
 # CS Core C6: How compilers and interpreters work
 
-**For:** anyone who has used Python, C and maybe a bit of JavaScript and now wants to know what happens between typing code and the computer running it · **Before this:** [Lesson 7](../07-high-level-languages-compilers-interpreters.md) · **Time to read:** about 70 minutes, plus two hours to build your own language
+**For:** anyone who has used Python, C and maybe a bit of JavaScript and now wants to know what happens between typing code and the computer running it · **Before this:** [Lesson 7](../main-path/07-high-level-languages-compilers-interpreters.md) · **Time to read:** about 70 minutes, plus two hours to build your own language
 
 ## What you'll learn
 
@@ -398,7 +398,7 @@ The last row matters for an AI engineer: `torch.compile(model)` captures the gra
 
 ## Build along
 
-All code is in [code/cs-core/C06-compilers/](../code/cs-core/C06-compilers/README.md). Pure Python, nothing to install. Read the files in pipeline order: `calc_lexer.py`, `calc_ast.py`, `calc_parser.py`, `calc_interp.py`, `calc_optimize.py`, `calc_compiler.py`, `calc_vm.py`, then the driver `calc.py`.
+All code is in [code/cs-core/C06-compilers/](../../../code/cs-core/C06-compilers/README.md). Pure Python, nothing to install. Read the files in pipeline order: `calc_lexer.py`, `calc_ast.py`, `calc_parser.py`, `calc_interp.py`, `calc_optimize.py`, `calc_compiler.py`, `calc_vm.py`, then the driver `calc.py`.
 
 ```bash
 cd code/cs-core/C06-compilers
@@ -453,4 +453,4 @@ ALL TESTS PASS
 - **"LLVM: A Compilation Framework for Lifelong Program Analysis and Transformation"** by Chris Lattner and Vikram Adve (2004): the paper that introduced LLVM's design.
 - **Types and Programming Languages** by Benjamin Pierce: the standard text on type systems, for when semantic analysis becomes its own field.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

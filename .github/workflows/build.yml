@@ -1,5 +1,5 @@
 # Checks that the library builds, that every link works, and that the committed
-# site/ and library/library.json match the Markdown. No deploy step, no secrets.
+# site/ and scripts/library.json match the Markdown. No deploy step, no secrets.
 name: Build the library
 
 on:
@@ -28,8 +28,11 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: The JavaScript parses
+        run: for f in web/theme/*.js scripts/*.mjs; do node --check "$f"; done
+
       - name: Catalogue is up to date
-        run: python3 library/build_library.py --check
+        run: python3 scripts/build_library.py --check
 
       - name: Build the site
         run: npm run build
@@ -39,8 +42,8 @@ jobs:
 
       - name: Committed site/ matches the Markdown
         run: |
-          if [ -n "$(git status --porcelain -- site library/library.json)" ]; then
-            git status --short -- site library/library.json
-            echo "::error::site/ or library/library.json is out of date. Run 'npm run build' and commit the result."
+          if [ -n "$(git status --porcelain -- site scripts/library.json)" ]; then
+            git status --short -- site scripts/library.json
+            echo "::error::site/ or scripts/library.json is out of date. Run 'npm run build' and commit the result."
             exit 1
           fi

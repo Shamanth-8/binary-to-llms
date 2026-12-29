@@ -1,6 +1,6 @@
 # Track 8 code: ethical hacking and cybersecurity (localhost only)
 
-Code for [Track 8: Ethical hacking and cybersecurity](../../../tracks/T08-ethical-hacking-and-cybersecurity.md).
+Code for [Track 8: Ethical hacking and cybersecurity](../../../content/books/tracks/T08-ethical-hacking-and-cybersecurity.md).
 
 **Ground rule:** everything here runs against your own machine (127.0.0.1) or files you
 generate yourself. Do not point any of it at a host or network you do not own or have

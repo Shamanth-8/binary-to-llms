@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=4d3fd7cd04">
+<link rel="stylesheet" href="/assets/style.css?v=5ccb48c29a">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
-<script defer src="/assets/app.js?v=f227ca6c4e"></script>
+<script defer src="/assets/app.js?v=c0c5c7d76e"></script>
 </head>
 <body class="page-404">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -25,7 +25,7 @@
     <span class="brand-mark" aria-hidden="true">01</span>
     <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
   </a>
-  <nav class="topnav" aria-label="Main"><a href="/index.html">Lobby</a><a href="/start.html">Start here</a><a href="/timeline.html">Timeline</a><a href="/catalogue.html">All books</a><a href="/glossary.html">Glossary</a></nav>
+  <nav class="topnav" aria-label="Main"><a href="/index.html">Lobby</a><a href="/start.html">Start here</a><a href="/floors.html">Floors</a><a href="/timeline.html">Timeline</a><a href="/catalogue.html">All books</a><a href="/glossary.html">Glossary</a></nav>
   <div class="search" role="search">
     <label class="visually-hidden" for="search-input">Search books, words and years</label>
     <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
@@ -52,13 +52,15 @@
   <form method="dialog">
     <h2 id="help-title">How the library works</h2>
     <p>Every year of computing history is a <strong>floor</strong>. What happened that year is written on brass <strong>plaques</strong>,
-    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years.
-    Years where nothing has been written yet are <em>landings</em>.</p>
+    and the <strong>books</strong> that explain those ideas stand on the floor's shelves. Use the <strong>lift</strong> to move between years:
+    every button shows the floor's title and the books on it. Pull a book off the shelf to read it.</p>
     <p>New to computers? Open <a href="/start.html">Start here</a> and read the books in that order. Tick <em>Mark as read</em> as you go:
     your marks stay in this browser only.</p>
     <h3>Keyboard</h3>
     <dl class="keys">
       <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>In the lift panel: move between floors</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Ride the lift to the chosen floor</dd></div>
       <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: a later year</dd></div>
       <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: an earlier year</dd></div>
       <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>

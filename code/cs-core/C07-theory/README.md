@@ -1,6 +1,6 @@
 # CS Core 7 code: theory of computation
 
-Code for [CS Core 7: Theory of computation](../../../cs-core/C07-theory-of-computation.md).
+Code for [CS Core 7: Theory of computation](../../../content/books/cs-core/C07-theory-of-computation.md).
 Python 3.10 or newer, standard library only. Run every command from this folder.
 
 | File | What it does | Run |

@@ -1,6 +1,6 @@
 # CS Core C2: Data structures, built from scratch
 
-**For:** anyone who uses Python lists and dicts every day and wants to know what is inside them, and anyone preparing for DSA interview rounds · **Before this:** [Lesson 1: Binary](../01-binary-the-language-of-on-and-off.md), [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 12: Choosing a language](../12-choosing-a-language.md), [CS Core 1: Discrete maths](C01-discrete-math-and-logic.md) · **Time to read:** about 60 minutes, plus a weekend of building
+**For:** anyone who uses Python lists and dicts every day and wants to know what is inside them, and anyone preparing for DSA interview rounds · **Before this:** [Lesson 1: Binary](../main-path/01-binary-the-language-of-on-and-off.md), [Lesson 5: C from scratch](../main-path/05-c-from-scratch.md), [Lesson 12: Choosing a language](../main-path/12-choosing-a-language.md), [CS Core 1: Discrete maths](C01-discrete-math-and-logic.md) · **Time to read:** about 60 minutes, plus a weekend of building
 
 ## What you'll learn
 
@@ -14,7 +14,7 @@
 - Union-find for "are these two in the same group?"
 - A complexity table to keep next to your desk
 
-Every structure is built from scratch in Python, with a short note on how it looks in C memory. All code is in [code/cs-core/C02-ds/](../code/cs-core/C02-ds/README.md).
+Every structure is built from scratch in Python, with a short note on how it looks in C memory. All code is in [code/cs-core/C02-ds/](../../../code/cs-core/C02-ds/README.md).
 
 ---
 
@@ -424,4 +424,4 @@ Mini project: build an **LRU cache** (least recently used) with `get` and `put` 
 - **Purely Functional Data Structures** by Chris Okasaki: how to build fast structures that never change in place, the basis of persistent data structures.
 - **Advanced Data Structures** (MIT 6.851) by Erik Demaine: lectures on cache-oblivious structures, succinct data structures and dynamic optimality.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

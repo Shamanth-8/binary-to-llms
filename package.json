@@ -2,7 +2,7 @@
   "name": "binary-to-llms-library",
   "version": "1.0.0",
   "private": true,
-  "description": "From binary to LLMs: a free computing library with one floor per year and one book per idea, built from Markdown into plain HTML.",
+  "description": "From binary to LLMs: a free computing library with one floor per year and one book per idea, built from Markdown in content/ into plain HTML in site/.",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -16,7 +16,7 @@
     "siteUrl": ""
   },
   "scripts": {
-    "catalogue": "python3 library/build_library.py",
+    "catalogue": "python3 scripts/build_library.py",
     "build": "node scripts/build.mjs",
     "check": "node scripts/check-site.mjs",
     "test": "node scripts/build.mjs && node scripts/check-site.mjs",

@@ -1,6 +1,6 @@
 # Guide G1: Java from scratch, and where it's used
 
-**For:** anyone who knows a little Python and wants the language that runs most bank, enterprise and Android backends · **Before this:** [Lesson 6: C++ from scratch](../06-cpp-from-scratch.md), [Lesson 9: Personal computers and OOP](../09-personal-computers-and-oop.md), [Lesson 12: Choosing a language](../12-choosing-a-language.md) · **Time to read:** about 70 minutes, plus an evening of building
+**For:** anyone who knows a little Python and wants the language that runs most bank, enterprise and Android backends · **Before this:** [Lesson 6: C++ from scratch](../main-path/06-cpp-from-scratch.md), [Lesson 9: Personal computers and OOP](../main-path/09-personal-computers-and-oop.md), [Lesson 12: Choosing a language](../main-path/12-choosing-a-language.md) · **Time to read:** about 70 minutes, plus an evening of building
 
 ## What you'll learn
 
@@ -12,7 +12,7 @@
 - Where Java is used today, from Indian banking backends to Minecraft
 - Build along: a console bank with transfers, file save and tests
 
-All code is in [code/languages/G01-java/](../code/languages/G01-java/README.md).
+All code is in [code/languages/G01-java/](../../../code/languages/G01-java/README.md).
 
 ---
 
@@ -438,7 +438,7 @@ What still needs you: understanding the JVM when production slows down (GC pause
 
 ## Build along
 
-All code is in [code/languages/G01-java/](../code/languages/G01-java/README.md). Run each example with `java File.java` in this order: `Hello`, `Basics`, `Oop`, `Exceptions`, `GenericsCollections`, `StreamsRecords`, `Threads`. Then run `javap -c` on `Hello` and match each instruction to section 2.
+All code is in [code/languages/G01-java/](../../../code/languages/G01-java/README.md). Run each example with `java File.java` in this order: `Hello`, `Basics`, `Oop`, `Exceptions`, `GenericsCollections`, `StreamsRecords`, `Threads`. Then run `javap -c` on `Hello` and match each instruction to section 2.
 
 Then build the project in `bank/`, which uses almost everything above: `private` fields guarding a balance kept in **paise** as a `long` (so money never rounds), a `Transaction` **record** with an **enum**, a **checked** `InsufficientFundsException`, a `LinkedHashMap` of accounts, **streams** for totals, an all-or-nothing `transfer`, a **file save** that writes a temp file and then swaps it in (so a crash mid-save can't destroy data), and 8 JUnit-style tests.
 
@@ -501,4 +501,4 @@ Quit, start it again, type `list`, and your accounts are still there, loaded fro
 - **The Garbage Collection Handbook** by Richard Jones, Antony Hosking and Eliot Moss: the theory behind generational, concurrent and region-based collectors like G1 and ZGC.
 - **"A Brief History of Just-In-Time"** by John Aycock (ACM Computing Surveys, 2003): a survey of JIT compilation from Lisp to Java.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

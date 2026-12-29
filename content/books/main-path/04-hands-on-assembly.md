@@ -31,7 +31,7 @@ sudo apt install nasm build-essential gdb
 | `gcc` | The C compiler. We use it to mix C and assembly, and to peek at what C becomes |
 | `gdb` | The **debugger**: pause a program and look inside the CPU |
 
-All code for this lesson is in [`code/04-assembly/`](code/04-assembly/). Type the programs in yourself first. You learn far more from your own typos than from copying.
+All code for this lesson is in [`code/04-assembly/`](../../../code/04-assembly/). Type the programs in yourself first. You learn far more from your own typos than from copying.
 
 ## 2. Registers, memory and the stack
 
@@ -495,7 +495,7 @@ The middle column is the real machine code, in hex: `55` is `push rbp`, `c3` is 
 
 ## Build along
 
-Everything in this lesson is in [`code/04-assembly/`](code/04-assembly/), with a README listing the exact commands and expected output for each file. Run `make` there to build all of it, or build each one by hand the first time so the steps stick:
+Everything in this lesson is in [`code/04-assembly/`](../../../code/04-assembly/), with a README listing the exact commands and expected output for each file. Run `make` there to build all of it, or build each one by hand the first time so the steps stick:
 
 1. `hello.asm`, then `add.asm` and `add_print.asm`
 2. `count.asm` and `ifelse.asm`

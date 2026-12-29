@@ -32,6 +32,64 @@
  "eras": [
   {
    "n": 1,
+   "name": "Foundations",
+   "start": 1936,
+   "end": 1950,
+   "slug": "foundations"
+  },
+  {
+   "n": 2,
+   "name": "Mainframes",
+   "start": 1951,
+   "end": 1968,
+   "slug": "mainframes"
+  },
+  {
+   "n": 3,
+   "name": "Minicomputers and Unix",
+   "start": 1969,
+   "end": 1976,
+   "slug": "minicomputers-and-unix"
+  },
+  {
+   "n": 4,
+   "name": "Personal computers",
+   "start": 1977,
+   "end": 1990,
+   "slug": "personal-computers"
+  },
+  {
+   "n": 5,
+   "name": "The internet age",
+   "start": 1991,
+   "end": 2005,
+   "slug": "the-internet-age"
+  },
+  {
+   "n": 6,
+   "name": "Mobile and cloud",
+   "start": 2006,
+   "end": 2011,
+   "slug": "mobile-and-cloud"
+  },
+  {
+   "n": 7,
+   "name": "Deep learning",
+   "start": 2012,
+   "end": 2021,
+   "slug": "deep-learning"
+  },
+  {
+   "n": 8,
+   "name": "The AI era",
+   "start": 2022,
+   "end": 2026,
+   "slug": "the-ai-era"
+  }
+ ],
+ "timeline_eras": [
+  {
+   "n": 1,
    "name": "Foundations of logic and computation",
    "start": 1679,
    "end": 1945
@@ -78,8 +136,11 @@
    "key": "basement",
    "year": null,
    "label": "Basement",
-   "title": "Ideas before 1936",
-   "era": null,
+   "title": "Basement: ideas before 1936",
+   "era": 1,
+   "story": "content/floors/basement.md",
+   "short": "Ideas before 1936",
+   "file": "content/floors/basement.md",
    "events": [
     {
      "label": "1679 / 1703",
@@ -129,8 +190,11 @@
    "key": "1936",
    "year": 1936,
    "label": "1936",
-   "title": "",
+   "title": "1936: The machine on paper",
    "era": 1,
+   "story": "content/floors/1936.md",
+   "short": "The machine on paper",
+   "file": "content/floors/1936.md",
    "events": [
     {
      "label": "1936",
@@ -157,8 +221,11 @@
    "key": "1937",
    "year": 1937,
    "label": "1937",
-   "title": "",
+   "title": "1937: Logic meets the light switch",
    "era": 1,
+   "story": "content/floors/1937.md",
+   "short": "Logic meets the light switch",
+   "file": "content/floors/1937.md",
    "events": [
     {
      "label": "1937",
@@ -183,63 +250,81 @@
    "key": "1938",
    "year": 1938,
    "label": "1938",
-   "title": "",
+   "title": "1938: A computer in a living room",
    "era": 1,
+   "story": "content/floors/1938.md",
+   "short": "A computer in a living room",
+   "file": "content/floors/1938.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1939",
    "year": 1939,
    "label": "1939",
-   "title": "",
+   "title": "1939: Garages and code-breakers",
    "era": 1,
+   "story": "content/floors/1939.md",
+   "short": "Garages and code-breakers",
+   "file": "content/floors/1939.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1940",
    "year": 1940,
    "label": "1940",
-   "title": "",
+   "title": "1940: Calculating over a phone line",
    "era": 1,
+   "story": "content/floors/1940.md",
+   "short": "Calculating over a phone line",
+   "file": "content/floors/1940.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1941",
    "year": 1941,
    "label": "1941",
-   "title": "",
+   "title": "1941: Zuse's Z3 works",
    "era": 1,
+   "story": "content/floors/1941.md",
+   "short": "Zuse's Z3 works",
+   "file": "content/floors/1941.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1942",
    "year": 1942,
    "label": "1942",
-   "title": "",
+   "title": "1942: Machines at war",
    "era": 1,
+   "story": "content/floors/1942.md",
+   "short": "Machines at war",
+   "file": "content/floors/1942.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1943",
    "year": 1943,
    "label": "1943",
-   "title": "",
+   "title": "1943: Colossus and the first neuron",
    "era": 1,
+   "story": "content/floors/1943.md",
+   "short": "Colossus and the first neuron",
+   "file": "content/floors/1943.md",
    "events": [
     {
      "label": "1943",
@@ -264,19 +349,25 @@
    "key": "1944",
    "year": 1944,
    "label": "1944",
-   "title": "",
+   "title": "1944: The Harvard Mark I",
    "era": 1,
+   "story": "content/floors/1944.md",
+   "short": "The Harvard Mark I",
+   "file": "content/floors/1944.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1945",
    "year": 1945,
    "label": "1945",
-   "title": "",
+   "title": "1945: ENIAC and the stored program",
    "era": 1,
+   "story": "content/floors/1945.md",
+   "short": "ENIAC and the stored program",
+   "file": "content/floors/1945.md",
    "events": [
     {
      "label": "1945",
@@ -306,19 +397,25 @@
    "key": "1946",
    "year": 1946,
    "label": "1946",
-   "title": "",
+   "title": "1946: ENIAC meets the public",
    "era": 1,
+   "story": "content/floors/1946.md",
+   "short": "ENIAC meets the public",
+   "file": "content/floors/1946.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1947",
    "year": 1947,
    "label": "1947",
-   "title": "",
-   "era": 2,
+   "title": "1947: The transistor",
+   "era": 1,
+   "story": "content/floors/1947.md",
+   "short": "The transistor",
+   "file": "content/floors/1947.md",
    "events": [
     {
      "label": "1947",
@@ -356,8 +453,11 @@
    "key": "1948",
    "year": 1948,
    "label": "1948",
-   "title": "",
-   "era": 2,
+   "title": "1948: The bit and the Baby",
+   "era": 1,
+   "story": "content/floors/1948.md",
+   "short": "The bit and the Baby",
+   "file": "content/floors/1948.md",
    "events": [
     {
      "label": "1948",
@@ -384,19 +484,28 @@
    "key": "1949",
    "year": 1949,
    "label": "1949",
-   "title": "",
-   "era": 2,
+   "title": "1949: EDSAC and the first assemblers",
+   "era": 1,
+   "story": "content/floors/1949.md",
+   "short": "EDSAC and the first assemblers",
+   "file": "content/floors/1949.md",
    "events": [],
-   "books": [],
+   "books": [
+    "M3",
+    "M4"
+   ],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1950",
    "year": 1950,
    "label": "1950",
-   "title": "",
-   "era": 2,
+   "title": "1950: Can machines think?",
+   "era": 1,
+   "story": "content/floors/1950.md",
+   "short": "Can machines think?",
+   "file": "content/floors/1950.md",
    "events": [
     {
      "label": "1950",
@@ -421,19 +530,25 @@
    "key": "1951",
    "year": 1951,
    "label": "1951",
-   "title": "",
+   "title": "1951: Computers go on sale",
    "era": 2,
+   "story": "content/floors/1951.md",
+   "short": "Computers go on sale",
+   "file": "content/floors/1951.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1952",
    "year": 1952,
    "label": "1952",
-   "title": "",
+   "title": "1952: Hopper's first compiler",
    "era": 2,
+   "story": "content/floors/1952.md",
+   "short": "Hopper's first compiler",
+   "file": "content/floors/1952.md",
    "events": [
     {
      "label": "1952",
@@ -461,41 +576,53 @@
    "key": "1953",
    "year": 1953,
    "label": "1953",
-   "title": "",
+   "title": "1953: IBM's 701 and core memory",
    "era": 2,
+   "story": "content/floors/1953.md",
+   "short": "IBM's 701 and core memory",
+   "file": "content/floors/1953.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1954",
    "year": 1954,
    "label": "1954",
-   "title": "",
+   "title": "1954: FORTRAN on the drawing board",
    "era": 2,
+   "story": "content/floors/1954.md",
+   "short": "FORTRAN on the drawing board",
+   "file": "content/floors/1954.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1955",
    "year": 1955,
    "label": "1955",
-   "title": "",
+   "title": "1955: Sharing code and naming AI",
    "era": 2,
+   "story": "content/floors/1955.md",
+   "short": "Sharing code and naming AI",
+   "file": "content/floors/1955.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1956",
    "year": 1956,
    "label": "1956",
-   "title": "",
+   "title": "1956: Dartmouth and the hard disk",
    "era": 2,
+   "story": "content/floors/1956.md",
+   "short": "Dartmouth and the hard disk",
+   "file": "content/floors/1956.md",
    "events": [
     {
      "label": "1956",
@@ -518,8 +645,11 @@
    "key": "1957",
    "year": 1957,
    "label": "1957",
-   "title": "",
+   "title": "1957: FORTRAN arrives",
    "era": 2,
+   "story": "content/floors/1957.md",
+   "short": "FORTRAN arrives",
+   "file": "content/floors/1957.md",
    "events": [
     {
      "label": "1957",
@@ -542,8 +672,11 @@
    "key": "1958",
    "year": 1958,
    "label": "1958",
-   "title": "",
+   "title": "1958: The chip, LISP and the perceptron",
    "era": 2,
+   "story": "content/floors/1958.md",
+   "short": "The chip, LISP and the perceptron",
+   "file": "content/floors/1958.md",
    "events": [
     {
      "label": "1958",
@@ -569,9 +702,9 @@
     }
    ],
    "books": [
-    "M2",
     "M14",
     "M15",
+    "M2",
     "C4"
    ],
    "new_books": [],
@@ -581,8 +714,11 @@
    "key": "1959",
    "year": 1959,
    "label": "1959",
-   "title": "",
+   "title": "1959: COBOL and the shortest path",
    "era": 2,
+   "story": "content/floors/1959.md",
+   "short": "COBOL and the shortest path",
+   "file": "content/floors/1959.md",
    "events": [
     {
      "label": "1959",
@@ -598,7 +734,9 @@
    ],
    "books": [
     "M7",
-    "C3"
+    "C3",
+    "M2",
+    "C4"
    ],
    "new_books": [
     "C3"
@@ -609,30 +747,39 @@
    "key": "1960",
    "year": 1960,
    "label": "1960",
-   "title": "",
+   "title": "1960: ALGOL and the friendly minicomputer",
    "era": 2,
+   "story": "content/floors/1960.md",
+   "short": "ALGOL and the friendly minicomputer",
+   "file": "content/floors/1960.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1961",
    "year": 1961,
    "label": "1961",
-   "title": "",
+   "title": "1961: Sharing one computer",
    "era": 2,
+   "story": "content/floors/1961.md",
+   "short": "Sharing one computer",
+   "file": "content/floors/1961.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1962",
    "year": 1962,
    "label": "1962",
-   "title": "",
+   "title": "1962: Spacewar!",
    "era": 2,
+   "story": "content/floors/1962.md",
+   "short": "Spacewar!",
+   "file": "content/floors/1962.md",
    "events": [
     {
      "label": "1962",
@@ -657,8 +804,11 @@
    "key": "1963",
    "year": 1963,
    "label": "1963",
-   "title": "",
+   "title": "1963: Sketchpad and ASCII",
    "era": 2,
+   "story": "content/floors/1963.md",
+   "short": "Sketchpad and ASCII",
+   "file": "content/floors/1963.md",
    "events": [
     {
      "label": "1963",
@@ -683,19 +833,25 @@
    "key": "1964",
    "year": 1964,
    "label": "1964",
-   "title": "",
+   "title": "1964: System/360 and BASIC",
    "era": 2,
+   "story": "content/floors/1964.md",
+   "short": "System/360 and BASIC",
+   "file": "content/floors/1964.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1965",
    "year": 1965,
    "label": "1965",
-   "title": "",
+   "title": "1965: Moore's observation",
    "era": 2,
+   "story": "content/floors/1965.md",
+   "short": "Moore's observation",
+   "file": "content/floors/1965.md",
    "events": [
     {
      "label": "1965",
@@ -718,8 +874,11 @@
    "key": "1966",
    "year": 1966,
    "label": "1966",
-   "title": "",
+   "title": "1966: ELIZA, the first chatbot",
    "era": 2,
+   "story": "content/floors/1966.md",
+   "short": "ELIZA, the first chatbot",
+   "file": "content/floors/1966.md",
    "events": [
     {
      "label": "1966",
@@ -742,30 +901,39 @@
    "key": "1967",
    "year": 1967,
    "label": "1967",
-   "title": "",
+   "title": "1967: Objects and turtles",
    "era": 2,
+   "story": "content/floors/1967.md",
+   "short": "Objects and turtles",
+   "file": "content/floors/1967.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1968",
    "year": 1968,
    "label": "1968",
-   "title": "",
+   "title": "1968: The Mother of All Demos",
    "era": 2,
+   "story": "content/floors/1968.md",
+   "short": "The Mother of All Demos",
+   "file": "content/floors/1968.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1969",
    "year": 1969,
    "label": "1969",
-   "title": "",
-   "era": 2,
+   "title": "1969: ARPANET and Unix",
+   "era": 3,
+   "story": "content/floors/1969.md",
+   "short": "ARPANET and Unix",
+   "file": "content/floors/1969.md",
    "events": [
     {
      "label": "1969",
@@ -782,10 +950,10 @@
     }
    ],
    "books": [
-    "M0",
     "M8",
     "M10",
-    "T11"
+    "T11",
+    "M0"
    ],
    "new_books": [
     "M0",
@@ -799,8 +967,11 @@
    "key": "1970",
    "year": 1970,
    "label": "1970",
-   "title": "",
+   "title": "1970: Data gets organised",
    "era": 3,
+   "story": "content/floors/1970.md",
+   "short": "Data gets organised",
+   "file": "content/floors/1970.md",
    "events": [
     {
      "label": "1970",
@@ -840,8 +1011,11 @@
    "key": "1971",
    "year": 1971,
    "label": "1971",
-   "title": "",
+   "title": "1971: A computer on a chip",
    "era": 3,
+   "story": "content/floors/1971.md",
+   "short": "A computer on a chip",
+   "file": "content/floors/1971.md",
    "events": [
     {
      "label": "1971",
@@ -857,7 +1031,8 @@
    ],
    "books": [
     "M2",
-    "C7"
+    "C7",
+    "T8"
    ],
    "new_books": [],
    "landing": false
@@ -866,8 +1041,11 @@
    "key": "1972",
    "year": 1972,
    "label": "1972",
-   "title": "",
+   "title": "1972: C and Pong",
    "era": 3,
+   "story": "content/floors/1972.md",
+   "short": "C and Pong",
+   "file": "content/floors/1972.md",
    "events": [
     {
      "label": "1972",
@@ -894,19 +1072,25 @@
    "key": "1973",
    "year": 1973,
    "label": "1973",
-   "title": "",
+   "title": "1973: The Alto and Ethernet",
    "era": 3,
+   "story": "content/floors/1973.md",
+   "short": "The Alto and Ethernet",
+   "file": "content/floors/1973.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1974",
    "year": 1974,
    "label": "1974",
-   "title": "",
+   "title": "1974: SQL and TCP",
    "era": 3,
+   "story": "content/floors/1974.md",
+   "short": "SQL and TCP",
+   "file": "content/floors/1974.md",
    "events": [
     {
      "label": "1974",
@@ -933,8 +1117,11 @@
    "key": "1975",
    "year": 1975,
    "label": "1975",
-   "title": "",
+   "title": "1975: The Altair and a teapot",
    "era": 3,
+   "story": "content/floors/1975.md",
+   "short": "The Altair and a teapot",
+   "file": "content/floors/1975.md",
    "events": [
     {
      "label": "1975",
@@ -957,8 +1144,11 @@
    "key": "1976",
    "year": 1976,
    "label": "1976",
-   "title": "",
+   "title": "1976: Apple I and public keys",
    "era": 3,
+   "story": "content/floors/1976.md",
+   "short": "Apple I and public keys",
+   "file": "content/floors/1976.md",
    "events": [
     {
      "label": "1976 / 1977",
@@ -983,19 +1173,27 @@
    "key": "1977",
    "year": 1977,
    "label": "1977",
-   "title": "",
-   "era": 3,
+   "title": "1977: The year of the home computer",
+   "era": 4,
+   "story": "content/floors/1977.md",
+   "short": "The year of the home computer",
+   "file": "content/floors/1977.md",
    "events": [],
-   "books": [],
+   "books": [
+    "C10"
+   ],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1978",
    "year": 1978,
    "label": "1978",
-   "title": "",
-   "era": 3,
+   "title": "1978: Clocks, a famous book and the 8086",
+   "era": 4,
+   "story": "content/floors/1978.md",
+   "short": "Clocks, a famous book and the 8086",
+   "file": "content/floors/1978.md",
    "events": [
     {
      "label": "1978",
@@ -1010,8 +1208,8 @@
     }
    ],
    "books": [
-    "M5",
-    "C9"
+    "C9",
+    "M5"
    ],
    "new_books": [
     "C9"
@@ -1022,8 +1220,11 @@
    "key": "1979",
    "year": 1979,
    "label": "1979",
-   "title": "",
-   "era": 3,
+   "title": "1979: VisiCalc and C with Classes",
+   "era": 4,
+   "story": "content/floors/1979.md",
+   "short": "VisiCalc and C with Classes",
+   "file": "content/floors/1979.md",
    "events": [
     {
      "label": "1979",
@@ -1051,19 +1252,25 @@
    "key": "1980",
    "year": 1980,
    "label": "1980",
-   "title": "",
-   "era": 3,
+   "title": "1980: Pac-Man and cheap computers",
+   "era": 4,
+   "story": "content/floors/1980.md",
+   "short": "Pac-Man and cheap computers",
+   "file": "content/floors/1980.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1981",
    "year": 1981,
    "label": "1981",
-   "title": "",
-   "era": 3,
+   "title": "1981: The IBM PC",
+   "era": 4,
+   "story": "content/floors/1981.md",
+   "short": "The IBM PC",
+   "file": "content/floors/1981.md",
    "events": [
     {
      "label": "1981",
@@ -1088,19 +1295,25 @@
    "key": "1982",
    "year": 1982,
    "label": "1982",
-   "title": "",
-   "era": 3,
+   "title": "1982: The Commodore 64 and a smiley",
+   "era": 4,
+   "story": "content/floors/1982.md",
+   "short": "The Commodore 64 and a smiley",
+   "file": "content/floors/1982.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1983",
    "year": 1983,
    "label": "1983",
-   "title": "",
-   "era": 3,
+   "title": "1983: The internet's birthday",
+   "era": 4,
+   "story": "content/floors/1983.md",
+   "short": "The internet's birthday",
+   "file": "content/floors/1983.md",
    "events": [
     {
      "label": "1 Jan 1983",
@@ -1125,19 +1338,25 @@
    "key": "1984",
    "year": 1984,
    "label": "1984",
-   "title": "",
-   "era": 3,
+   "title": "1984: Hello, Macintosh",
+   "era": 4,
+   "story": "content/floors/1984.md",
+   "short": "Hello, Macintosh",
+   "file": "content/floors/1984.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1985",
    "year": 1985,
    "label": "1985",
-   "title": "",
-   "era": 3,
+   "title": "1985: C++, Excel and Windows",
+   "era": 4,
+   "story": "content/floors/1985.md",
+   "short": "C++, Excel and Windows",
+   "file": "content/floors/1985.md",
    "events": [
     {
      "label": "1985",
@@ -1162,8 +1381,11 @@
    "key": "1986",
    "year": 1986,
    "label": "1986",
-   "title": "",
-   "era": 3,
+   "title": "1986: Backpropagation",
+   "era": 4,
+   "story": "content/floors/1986.md",
+   "short": "Backpropagation",
+   "file": "content/floors/1986.md",
    "events": [
     {
      "label": "1986",
@@ -1186,19 +1408,25 @@
    "key": "1987",
    "year": 1987,
    "label": "1987",
-   "title": "",
-   "era": 3,
+   "title": "1987: Perl, HyperCard and GIF",
+   "era": 4,
+   "story": "content/floors/1987.md",
+   "short": "Perl, HyperCard and GIF",
+   "file": "content/floors/1987.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1988",
    "year": 1988,
    "label": "1988",
-   "title": "",
-   "era": 3,
+   "title": "1988: The Morris worm",
+   "era": 4,
+   "story": "content/floors/1988.md",
+   "short": "The Morris worm",
+   "file": "content/floors/1988.md",
    "events": [
     {
      "label": "1988",
@@ -1221,8 +1449,11 @@
    "key": "1989",
    "year": 1989,
    "label": "1989",
-   "title": "",
-   "era": 3,
+   "title": "1989: A proposal for the web",
+   "era": 4,
+   "story": "content/floors/1989.md",
+   "short": "A proposal for the web",
+   "file": "content/floors/1989.md",
    "events": [
     {
      "label": "1989",
@@ -1249,19 +1480,25 @@
    "key": "1990",
    "year": 1990,
    "label": "1990",
-   "title": "",
+   "title": "1990: Windows 3.0 and the first browser",
    "era": 4,
+   "story": "content/floors/1990.md",
+   "short": "Windows 3.0 and the first browser",
+   "file": "content/floors/1990.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1991",
    "year": 1991,
    "label": "1991",
-   "title": "",
-   "era": 4,
+   "title": "1991: Linux, Python and the first website",
+   "era": 5,
+   "story": "content/floors/1991.md",
+   "short": "Linux, Python and the first website",
+   "file": "content/floors/1991.md",
    "events": [
     {
      "label": "1991",
@@ -1277,9 +1514,9 @@
     }
    ],
    "books": [
-    "M10",
+    "T11",
     "G2",
-    "T11"
+    "M10"
    ],
    "new_books": [
     "G2"
@@ -1290,8 +1527,11 @@
    "key": "1992",
    "year": 1992,
    "label": "1992",
-   "title": "",
-   "era": 4,
+   "title": "1992: OpenGL and the first text message",
+   "era": 5,
+   "story": "content/floors/1992.md",
+   "short": "OpenGL and the first text message",
+   "file": "content/floors/1992.md",
    "events": [
     {
      "label": "1992",
@@ -1314,8 +1554,11 @@
    "key": "1993",
    "year": 1993,
    "label": "1993",
-   "title": "",
-   "era": 4,
+   "title": "1993: Mosaic and Doom",
+   "era": 5,
+   "story": "content/floors/1993.md",
+   "short": "Mosaic and Doom",
+   "file": "content/floors/1993.md",
    "events": [
     {
      "label": "1993",
@@ -1338,8 +1581,11 @@
    "key": "1994",
    "year": 1994,
    "label": "1994",
-   "title": "",
-   "era": 4,
+   "title": "1994: The web goes commercial",
+   "era": 5,
+   "story": "content/floors/1994.md",
+   "short": "The web goes commercial",
+   "file": "content/floors/1994.md",
    "events": [
     {
      "label": "1994",
@@ -1364,8 +1610,11 @@
    "key": "1995",
    "year": 1995,
    "label": "1995",
-   "title": "",
-   "era": 4,
+   "title": "1995: Java, JavaScript and Toy Story",
+   "era": 5,
+   "story": "content/floors/1995.md",
+   "short": "Java, JavaScript and Toy Story",
+   "file": "content/floors/1995.md",
    "events": [
     {
      "label": "1995",
@@ -1395,19 +1644,25 @@
    "key": "1996",
    "year": 1996,
    "label": "1996",
-   "title": "",
-   "era": 4,
+   "title": "1996: Deep Blue's first match and CSS",
+   "era": 5,
+   "story": "content/floors/1996.md",
+   "short": "Deep Blue's first match and CSS",
+   "file": "content/floors/1996.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "1997",
    "year": 1997,
    "label": "1997",
-   "title": "",
-   "era": 4,
+   "title": "1997: Deep Blue wins and LSTM",
+   "era": 5,
+   "story": "content/floors/1997.md",
+   "short": "Deep Blue wins and LSTM",
+   "file": "content/floors/1997.md",
    "events": [
     {
      "label": "1997",
@@ -1447,8 +1702,11 @@
    "key": "1998",
    "year": 1998,
    "label": "1998",
-   "title": "",
-   "era": 4,
+   "title": "1998: Google and a free Blender",
+   "era": 5,
+   "story": "content/floors/1998.md",
+   "short": "Google and a free Blender",
+   "file": "content/floors/1998.md",
    "events": [
     {
      "label": "1998",
@@ -1471,8 +1729,11 @@
    "key": "1999",
    "year": 1999,
    "label": "1999",
-   "title": "",
-   "era": 4,
+   "title": "1999: The GPU, Java at work and Y2K",
+   "era": 5,
+   "story": "content/floors/1999.md",
+   "short": "The GPU, Java at work and Y2K",
+   "file": "content/floors/1999.md",
    "events": [
     {
      "label": "1999",
@@ -1486,7 +1747,9 @@
     }
    ],
    "books": [
-    "T12"
+    "T12",
+    "G1",
+    "T2"
    ],
    "new_books": [
     "T12"
@@ -1497,19 +1760,25 @@
    "key": "2000",
    "year": 2000,
    "label": "2000",
-   "title": "",
-   "era": 4,
+   "title": "2000: Y2K passes and the dot-com crash",
+   "era": 5,
+   "story": "content/floors/2000.md",
+   "short": "Y2K passes and the dot-com crash",
+   "file": "content/floors/2000.md",
    "events": [],
    "books": [],
    "new_books": [],
-   "landing": true
+   "landing": false
   },
   {
    "key": "2001",
    "year": 2001,
    "label": "2001",
-   "title": "",
-   "era": 4,
+   "title": "2001: Wikipedia, AES and the iPod",
+   "era": 5,
+   "story": "content/floors/2001.md",
+   "short": "Wikipedia, AES and the iPod",
+   "file": "content/floors/2001.md",
    "events": [
     {
      "label": "2001",
@@ -1534,8 +1803,11 @@
    "key": "2002",
    "year": 2002,
    "label": "2002",
-   "title": "",
-   "era": 4,
+   "title": "2002: Blender goes open source",
+   "era": 5,
+   "story": "content/floors/2002.md",
+   "short": "Blender goes open source",
+   "file": "content/floors/2002.md",
    "events": [
     {
      "label": "2002",
@@ -1558,8 +1830,11 @@
    "key": "2003",
    "year": 2003,
    "label": "2003",
-   "title": "",
-   "era": 4,
+   "title": "2003: Metasploit, Tableau and Skype",
+   "era": 5,
+   "story": "content/floors/2003.md",
+   "short": "Metasploit, Tableau and Skype",
+   "file": "content/floors/2003.md",
    "events": [
     {
      "label": "2003",
@@ -1574,8 +1849,8 @@
     }
    ],
    "books": [
-    "T5",
-    "T8"
+    "T8",
+    "T5"
    ],
    "new_books": [],
    "landing": false
@@ -1584,8 +1859,11 @@
    "key": "2004",
    "year": 2004,
    "label": "2004",
-   "title": "",
-   "era": 4,
+   "title": "2004: Facebook, Gmail and MapReduce",
+   "era": 5,
+   "story": "content/floors/2004.md",
+   "short": "Facebook, Gmail and MapReduce",
+   "file": "content/floors/2004.md",
    "events": [
     {
      "label": "2004",
@@ -1610,8 +1888,11 @@
    "key": "2005",
    "year": 2005,
    "label": "2005",
-   "title": "",
-   "era": 4,
+   "title": "2005: Git, YouTube and a busy year",
+   "era": 5,
+   "story": "content/floors/2005.md",
+   "short": "Git, YouTube and a busy year",
+   "file": "content/floors/2005.md",
    "events": [
     {
      "label": "2005",
@@ -1629,9 +1910,9 @@
    ],
    "books": [
     "M13",
-    "T1",
+    "T10",
     "T4",
-    "T10"
+    "T1"
    ],
    "new_books": [
     "M13",
@@ -1643,8 +1924,11 @@
    "key": "2006",
    "year": 2006,
    "label": "2006",
-   "title": "",
-   "era": 5,
+   "title": "2006: Renting computers, the cloud",
+   "era": 6,
+   "story": "content/floors/2006.md",
+   "short": "Renting computers, the cloud",
+   "file": "content/floors/2006.md",
    "events": [
     {
      "label": "2006",
@@ -1671,8 +1955,11 @@
    "key": "2007",
    "year": 2007,
    "label": "2007",
-   "title": "",
-   "era": 5,
+   "title": "2007: The iPhone",
+   "era": 6,
+   "story": "content/floors/2007.md",
+   "short": "The iPhone",
+   "file": "content/floors/2007.md",
    "events": [
     {
      "label": "2007",
@@ -1688,9 +1975,9 @@
     }
    ],
    "books": [
-    "G5",
     "T3",
-    "T12"
+    "T12",
+    "G5"
    ],
    "new_books": [
     "G5",
@@ -1702,8 +1989,11 @@
    "key": "2008",
    "year": 2008,
    "label": "2008",
-   "title": "",
-   "era": 5,
+   "title": "2008: App Store, Android and GitHub",
+   "era": 6,
+   "story": "content/floors/2008.md",
+   "short": "App Store, Android and GitHub",
+   "file": "content/floors/2008.md",
    "events": [
     {
      "label": "2008",
@@ -1719,9 +2009,9 @@
     }
    ],
    "books": [
-    "G3",
     "T3",
-    "T5"
+    "T5",
+    "G3"
    ],
    "new_books": [],
    "landing": false
@@ -1730,8 +2020,11 @@
    "key": "2009",
    "year": 2009,
    "label": "2009",
-   "title": "",
-   "era": 5,
+   "title": "2009: Node.js, DevOps and ImageNet",
+   "era": 6,
+   "story": "content/floors/2009.md",
+   "short": "Node.js, DevOps and ImageNet",
+   "file": "content/floors/2009.md",
    "events": [
     {
      "label": "2009",
@@ -1747,9 +2040,9 @@
     }
    ],
    "books": [
-    "M15",
     "T2",
-    "T9"
+    "T9",
+    "M15"
    ],
    "new_books": [],
    "landing": false
@@ -1758,8 +2051,11 @@
    "key": "2010",
    "year": 2010,
    "label": "2010",
-   "title": "",
-   "era": 5,
+   "title": "2010: The iPad and Kaggle",
+   "era": 6,
+   "story": "content/floors/2010.md",
+   "short": "The iPad and Kaggle",
+   "file": "content/floors/2010.md",
    "events": [
     {
      "label": "2010",
@@ -1786,8 +2082,11 @@
    "key": "2011",
    "year": 2011,
    "label": "2011",
-   "title": "",
-   "era": 5,
+   "title": "2011: Watson, Siri and Kotlin",
+   "era": 6,
+   "story": "content/floors/2011.md",
+   "short": "Watson, Siri and Kotlin",
+   "file": "content/floors/2011.md",
    "events": [
     {
      "label": "2011",
@@ -1810,8 +2109,11 @@
    "key": "2012",
    "year": 2012,
    "label": "2012",
-   "title": "",
-   "era": 5,
+   "title": "2012: AlexNet wakes up deep learning",
+   "era": 7,
+   "story": "content/floors/2012.md",
+   "short": "AlexNet wakes up deep learning",
+   "file": "content/floors/2012.md",
    "events": [
     {
      "label": "2012",
@@ -1828,8 +2130,8 @@
    ],
    "books": [
     "M15",
-    "G3",
-    "T10"
+    "T10",
+    "G3"
    ],
    "new_books": [],
    "landing": false
@@ -1838,8 +2140,11 @@
    "key": "2013",
    "year": 2013,
    "label": "2013",
-   "title": "",
-   "era": 5,
+   "title": "2013: Docker, React and word2vec",
+   "era": 7,
+   "story": "content/floors/2013.md",
+   "short": "Docker, React and word2vec",
+   "file": "content/floors/2013.md",
    "events": [
     {
      "label": "2013",
@@ -1856,10 +2161,10 @@
     }
    ],
    "books": [
-    "M19",
+    "T9",
     "T1",
-    "T8",
-    "T9"
+    "M19",
+    "T8"
    ],
    "new_books": [
     "M19"
@@ -1870,8 +2175,11 @@
    "key": "2014",
    "year": 2014,
    "label": "2014",
-   "title": "",
-   "era": 5,
+   "title": "2014: Kubernetes, GANs and attention",
+   "era": 7,
+   "story": "content/floors/2014.md",
+   "short": "Kubernetes, GANs and attention",
+   "file": "content/floors/2014.md",
    "events": [
     {
      "label": "2014",
@@ -1889,11 +2197,11 @@
     }
    ],
    "books": [
-    "M16",
-    "C9",
+    "T9",
     "T3",
-    "T4",
-    "T9"
+    "C9",
+    "M16",
+    "T4"
    ],
    "new_books": [
     "M16"
@@ -1904,8 +2212,11 @@
    "key": "2015",
    "year": 2015,
    "label": "2015",
-   "title": "",
-   "era": 5,
+   "title": "2015: Rust, TensorFlow and ResNet",
+   "era": 7,
+   "story": "content/floors/2015.md",
+   "short": "Rust, TensorFlow and ResNet",
+   "file": "content/floors/2015.md",
    "events": [
     {
      "label": "2015",
@@ -1922,10 +2233,10 @@
     }
    ],
    "books": [
-    "M15",
-    "C5",
     "G4",
-    "T3"
+    "M15",
+    "T3",
+    "C5"
    ],
    "new_books": [
     "G4"
@@ -1936,8 +2247,11 @@
    "key": "2016",
    "year": 2016,
    "label": "2016",
-   "title": "",
-   "era": 5,
+   "title": "2016: AlphaGo",
+   "era": 7,
+   "story": "content/floors/2016.md",
+   "short": "AlphaGo",
+   "file": "content/floors/2016.md",
    "events": [
     {
      "label": "2016",
@@ -1962,8 +2276,11 @@
    "key": "2017",
    "year": 2017,
    "label": "2017",
-   "title": "",
-   "era": 6,
+   "title": "2017: Attention is all you need",
+   "era": 7,
+   "story": "content/floors/2017.md",
+   "short": "Attention is all you need",
+   "file": "content/floors/2017.md",
    "events": [
     {
      "label": "2017",
@@ -1990,8 +2307,11 @@
    "key": "2018",
    "year": 2018,
    "label": "2018",
-   "title": "",
-   "era": 6,
+   "title": "2018: BERT and GPT-1",
+   "era": 7,
+   "story": "content/floors/2018.md",
+   "short": "BERT and GPT-1",
+   "file": "content/floors/2018.md",
    "events": [
     {
      "label": "2018",
@@ -2018,8 +2338,11 @@
    "key": "2019",
    "year": 2019,
    "label": "2019",
-   "title": "",
-   "era": 6,
+   "title": "2019: GPT-2 and quantum supremacy",
+   "era": 7,
+   "story": "content/floors/2019.md",
+   "short": "GPT-2 and quantum supremacy",
+   "file": "content/floors/2019.md",
    "events": [
     {
      "label": "2019",
@@ -2044,8 +2367,11 @@
    "key": "2020",
    "year": 2020,
    "label": "2020",
-   "title": "",
-   "era": 6,
+   "title": "2020: GPT-3 and AlphaFold 2",
+   "era": 7,
+   "story": "content/floors/2020.md",
+   "short": "GPT-3 and AlphaFold 2",
+   "file": "content/floors/2020.md",
    "events": [
     {
      "label": "2020",
@@ -2074,8 +2400,11 @@
    "key": "2021",
    "year": 2021,
    "label": "2021",
-   "title": "",
-   "era": 6,
+   "title": "2021: Copilot, DALL-E and LoRA",
+   "era": 7,
+   "story": "content/floors/2021.md",
+   "short": "Copilot, DALL-E and LoRA",
+   "file": "content/floors/2021.md",
    "events": [
     {
      "label": "2021",
@@ -2091,9 +2420,9 @@
     }
    ],
    "books": [
-    "M18",
+    "M22",
     "M21",
-    "M22"
+    "M18"
    ],
    "new_books": [
     "M18",
@@ -2105,8 +2434,11 @@
    "key": "2022",
    "year": 2022,
    "label": "2022",
-   "title": "",
-   "era": 6,
+   "title": "2022: The ChatGPT moment",
+   "era": 8,
+   "story": "content/floors/2022.md",
+   "short": "The ChatGPT moment",
+   "file": "content/floors/2022.md",
    "events": [
     {
      "label": "2022",
@@ -2133,11 +2465,11 @@
     }
    ],
    "books": [
-    "M17",
     "M18",
     "M21",
     "C5",
-    "T11"
+    "T11",
+    "M17"
    ],
    "new_books": [],
    "landing": false
@@ -2146,8 +2478,11 @@
    "key": "2023",
    "year": 2023,
    "label": "2023",
-   "title": "",
-   "era": 7,
+   "title": "2023: GPT-4 and open models",
+   "era": 8,
+   "story": "content/floors/2023.md",
+   "short": "GPT-4 and open models",
+   "file": "content/floors/2023.md",
    "events": [
     {
      "label": "2023",
@@ -2164,8 +2499,8 @@
    ],
    "books": [
     "M17",
-    "M20",
-    "M23"
+    "M23",
+    "M20"
    ],
    "new_books": [
     "M20",
@@ -2177,8 +2512,11 @@
    "key": "2024",
    "year": 2024,
    "label": "2024",
-   "title": "",
-   "era": 7,
+   "title": "2024: Reasoning, agents and new rules",
+   "era": 8,
+   "story": "content/floors/2024.md",
+   "short": "Reasoning, agents and new rules",
+   "file": "content/floors/2024.md",
    "events": [
     {
      "label": "2024",
@@ -2195,9 +2533,9 @@
     }
    ],
    "books": [
+    "M24",
     "M18",
     "M20",
-    "M24",
     "C10"
    ],
    "new_books": [
@@ -2209,8 +2547,11 @@
    "key": "2025",
    "year": 2025,
    "label": "2025",
-   "title": "",
-   "era": 7,
+   "title": "2025: Vibe coding and terminal agents",
+   "era": 8,
+   "story": "content/floors/2025.md",
+   "short": "Vibe coding and terminal agents",
+   "file": "content/floors/2025.md",
    "events": [
     {
      "label": "2025",
@@ -2226,8 +2567,8 @@
     }
    ],
    "books": [
-    "M22",
     "M23",
+    "M22",
     "T13"
    ],
    "new_books": [],
@@ -2237,8 +2578,11 @@
    "key": "2026",
    "year": 2026,
    "label": "2026",
-   "title": "",
-   "era": 7,
+   "title": "2026: The floor still being built",
+   "era": 8,
+   "story": "content/floors/2026.md",
+   "short": "The floor still being built",
+   "file": "content/floors/2026.md",
    "events": [
     {
      "label": "Feb 2026",
@@ -2274,9 +2618,9 @@
     }
    ],
    "books": [
-    "M22",
     "M23",
-    "M24"
+    "M24",
+    "M22"
    ],
    "new_books": [],
    "landing": false
@@ -2292,7 +2636,7 @@
    "id": "M0",
    "part": "M",
    "title": "Setting up your computer",
-   "path": "00-setting-up-your-computer.md",
+   "path": "content/books/main-path/00-setting-up-your-computer.md",
    "era": "",
    "reading_time": "about 45 minutes (plus install time)",
    "reading_short": "about 45 minutes",
@@ -2316,7 +2660,7 @@
     "code/00-setup"
    ],
    "has_check_yourself": true,
-   "words": 4771,
+   "words": 4772,
    "prereqs": [],
    "section": "How computers work",
    "timeline_years": [
@@ -2329,7 +2673,7 @@
    "id": "M1",
    "part": "M",
    "title": "Binary, the language of on and off",
-   "path": "01-binary-the-language-of-on-and-off.md",
+   "path": "content/books/main-path/01-binary-the-language-of-on-and-off.md",
    "era": "ideas from 1679 to 1948",
    "reading_time": "about 20 minutes",
    "reading_short": "about 20 minutes",
@@ -2361,7 +2705,7 @@
    "id": "M2",
    "part": "M",
    "title": "From switches to a thinking machine (logic gates and the CPU)",
-   "path": "02-logic-gates-and-the-cpu.md",
+   "path": "content/books/main-path/02-logic-gates-and-the-cpu.md",
    "era": "1936 to 1971",
    "reading_time": "about 25 minutes",
    "reading_short": "about 25 minutes",
@@ -2397,7 +2741,7 @@
    "id": "M3",
    "part": "M",
    "title": "Talking to the machine (machine code and assembly)",
-   "path": "03-machine-code-and-assembly.md",
+   "path": "content/books/main-path/03-machine-code-and-assembly.md",
    "era": "late 1940s to 1950s",
    "reading_time": "about 20 minutes",
    "reading_short": "about 20 minutes",
@@ -2427,7 +2771,7 @@
    "id": "M4",
    "part": "M",
    "title": "Hands-on assembly: your first x86-64 programs",
-   "path": "04-hands-on-assembly.md",
+   "path": "content/books/main-path/04-hands-on-assembly.md",
    "era": "x86 since 1978, x86-64 since 2003, still running your laptop today",
    "reading_time": "about 45 minutes, plus an hour of building",
    "reading_short": "about 45 minutes",
@@ -2461,7 +2805,7 @@
    "id": "M5",
    "part": "M",
    "title": "C from scratch: the language under everything",
-   "path": "05-c-from-scratch.md",
+   "path": "content/books/main-path/05-c-from-scratch.md",
    "era": "1972 to today",
    "reading_time": "about 60 minutes, plus a couple of hours of building",
    "reading_short": "about 60 minutes",
@@ -2499,7 +2843,7 @@
    "id": "M6",
    "part": "M",
    "title": "C++ from scratch: C with superpowers",
-   "path": "06-cpp-from-scratch.md",
+   "path": "content/books/main-path/06-cpp-from-scratch.md",
    "era": "1979 to today",
    "reading_time": "about 60 minutes, plus a couple of hours of building",
    "reading_short": "about 60 minutes",
@@ -2537,7 +2881,7 @@
    "id": "M7",
    "part": "M",
    "title": "High-level languages, compilers and interpreters",
-   "path": "07-high-level-languages-compilers-interpreters.md",
+   "path": "content/books/main-path/07-high-level-languages-compilers-interpreters.md",
    "era": "1952 to 1991",
    "reading_time": "about 30 minutes",
    "reading_short": "about 30 minutes",
@@ -2569,7 +2913,7 @@
    "id": "M8",
    "part": "M",
    "title": "Operating systems, the manager in the middle",
-   "path": "08-operating-systems.md",
+   "path": "content/books/main-path/08-operating-systems.md",
    "era": "1960s to 2000s",
    "reading_time": "about 20 minutes",
    "reading_short": "about 20 minutes",
@@ -2598,7 +2942,7 @@
    "id": "M9",
    "part": "M",
    "title": "Personal computers and object-oriented programming",
-   "path": "09-personal-computers-and-oop.md",
+   "path": "content/books/main-path/09-personal-computers-and-oop.md",
    "era": "1970s to 2000s",
    "reading_time": "about 25 minutes",
    "reading_short": "about 25 minutes",
@@ -2628,7 +2972,7 @@
    "id": "M10",
    "part": "M",
    "title": "The internet and the web",
-   "path": "10-the-internet-and-the-web.md",
+   "path": "content/books/main-path/10-the-internet-and-the-web.md",
    "era": "1969 to 2010s",
    "reading_time": "about 30 minutes",
    "reading_short": "about 30 minutes",
@@ -2661,7 +3005,7 @@
    "id": "M11",
    "part": "M",
    "title": "Data, databases and SQL",
-   "path": "11-data-databases-and-sql.md",
+   "path": "content/books/main-path/11-data-databases-and-sql.md",
    "era": "1960s to 2010s",
    "reading_time": "about 25 minutes",
    "reading_short": "about 25 minutes",
@@ -2692,7 +3036,7 @@
    "id": "M12",
    "part": "M",
    "title": "Choosing a language: why Python here, Java there",
-   "path": "12-choosing-a-language.md",
+   "path": "content/books/main-path/12-choosing-a-language.md",
    "era": "",
    "reading_time": "about 35 minutes",
    "reading_short": "about 35 minutes",
@@ -2719,7 +3063,7 @@
    "id": "M13",
    "part": "M",
    "title": "How modern software is built and run",
-   "path": "13-how-modern-software-is-built.md",
+   "path": "content/books/main-path/13-how-modern-software-is-built.md",
    "era": "2000s to 2022",
    "reading_time": "about 30 minutes",
    "reading_short": "about 30 minutes",
@@ -2751,7 +3095,7 @@
    "id": "M14",
    "part": "M",
    "title": "Teaching machines to learn: classic AI and machine learning",
-   "path": "14-classic-ai-and-machine-learning.md",
+   "path": "content/books/main-path/14-classic-ai-and-machine-learning.md",
    "era": "1950 to about 2011",
    "reading_time": "about 35 minutes",
    "reading_short": "about 35 minutes",
@@ -2785,7 +3129,7 @@
    "id": "M15",
    "part": "M",
    "title": "Deep learning: neural networks wake up",
-   "path": "15-deep-learning.md",
+   "path": "content/books/main-path/15-deep-learning.md",
    "era": "1943 to about 2016",
    "reading_time": "about 35 minutes",
    "reading_short": "about 35 minutes",
@@ -2822,7 +3166,7 @@
    "id": "M16",
    "part": "M",
    "title": "Attention is all you need: transformers and the road to 2022",
-   "path": "16-transformers-the-road-to-2022.md",
+   "path": "content/books/main-path/16-transformers-the-road-to-2022.md",
    "era": "2014 to 2022",
    "reading_time": "about 35 minutes",
    "reading_short": "about 35 minutes",
@@ -2855,7 +3199,7 @@
    "id": "M17",
    "part": "M",
    "title": "How LLMs work and the ChatGPT moment",
-   "path": "17-how-llms-work-and-the-chatgpt-moment.md",
+   "path": "content/books/main-path/17-how-llms-work-and-the-chatgpt-moment.md",
    "era": "2018 to 2023",
    "reading_time": "about 35 minutes",
    "reading_short": "about 35 minutes",
@@ -2891,7 +3235,7 @@
    "id": "M18",
    "part": "M",
    "title": "Teaching a model to be useful: prompting, fine-tuning and RLHF",
-   "path": "18-prompting-fine-tuning-and-rlhf.md",
+   "path": "content/books/main-path/18-prompting-fine-tuning-and-rlhf.md",
    "era": "2017 to today",
    "reading_time": "about 35 minutes",
    "reading_short": "about 35 minutes",
@@ -2923,7 +3267,7 @@
    "id": "M19",
    "part": "M",
    "title": "Giving models memory: embeddings, vector databases and RAG",
-   "path": "19-rag-embeddings-and-vector-databases.md",
+   "path": "content/books/main-path/19-rag-embeddings-and-vector-databases.md",
    "era": "2013 to today",
    "reading_time": "about 35 minutes",
    "reading_short": "about 35 minutes",
@@ -2955,7 +3299,7 @@
    "id": "M20",
    "part": "M",
    "title": "From chatbots to agents: tool use and AI agents",
-   "path": "20-tool-use-and-agents.md",
+   "path": "content/books/main-path/20-tool-use-and-agents.md",
    "era": "2022 to today",
    "reading_time": "about 35 minutes",
    "reading_short": "about 35 minutes",
@@ -2987,7 +3331,7 @@
    "id": "M21",
    "part": "M",
    "title": "Beyond text: multimodal models",
-   "path": "21-multimodal-models.md",
+   "path": "content/books/main-path/21-multimodal-models.md",
    "era": "2021 to today",
    "reading_time": "about 30 minutes",
    "reading_short": "about 30 minutes",
@@ -3020,7 +3364,7 @@
    "id": "M22",
    "part": "M",
    "title": "Coding agents and vibe coding",
-   "path": "22-coding-agents-and-vibe-coding.md",
+   "path": "content/books/main-path/22-coding-agents-and-vibe-coding.md",
    "era": "2021 to today",
    "reading_time": "about 30 minutes",
    "reading_short": "about 30 minutes",
@@ -3053,7 +3397,7 @@
    "id": "M23",
    "part": "M",
    "title": "Open vs closed models, and running models on your own machine",
-   "path": "23-open-vs-closed-models-and-running-locally.md",
+   "path": "content/books/main-path/23-open-vs-closed-models-and-running-locally.md",
    "era": "2023 to today",
    "reading_time": "about 30 minutes",
    "reading_short": "about 30 minutes",
@@ -3087,7 +3431,7 @@
    "id": "M24",
    "part": "M",
    "title": "Where things stand now",
-   "path": "24-where-things-stand-now.md",
+   "path": "content/books/main-path/24-where-things-stand-now.md",
    "era": "late 2026",
    "reading_time": "about 25 minutes",
    "reading_short": "about 25 minutes",
@@ -3105,7 +3449,7 @@
    "code_examples": 0,
    "code_dirs": [],
    "has_check_yourself": true,
-   "words": 1441,
+   "words": 1442,
    "prereqs": [],
    "section": "The current AI era",
    "timeline_years": [
@@ -3119,7 +3463,7 @@
    "id": "C1",
    "part": "C",
    "title": "Discrete maths and logic for programmers",
-   "path": "cs-core/C01-discrete-math-and-logic.md",
+   "path": "content/books/cs-core/C01-discrete-math-and-logic.md",
    "era": "",
    "reading_time": "about 50 minutes, plus an evening of running the code",
    "reading_short": "about 50 minutes",
@@ -3142,7 +3486,7 @@
     "code/cs-core/C01-math"
    ],
    "has_check_yourself": true,
-   "words": 3452,
+   "words": 3459,
    "prereqs": [
     "M1",
     "M5",
@@ -3159,7 +3503,7 @@
    "id": "C2",
    "part": "C",
    "title": "Data structures, built from scratch",
-   "path": "cs-core/C02-data-structures.md",
+   "path": "content/books/cs-core/C02-data-structures.md",
    "era": "",
    "reading_time": "about 60 minutes, plus a weekend of building",
    "reading_short": "about 60 minutes",
@@ -3182,7 +3526,7 @@
     "code/cs-core/C02-ds"
    ],
    "has_check_yourself": true,
-   "words": 3407,
+   "words": 3414,
    "prereqs": [
     "M1",
     "M5",
@@ -3198,7 +3542,7 @@
    "id": "C3",
    "part": "C",
    "title": "Algorithms and complexity",
-   "path": "cs-core/C03-algorithms-and-complexity.md",
+   "path": "content/books/cs-core/C03-algorithms-and-complexity.md",
    "era": "",
    "reading_time": "about 70 minutes, then 8 to 12 weeks of practice",
    "reading_short": "about 70 minutes",
@@ -3220,7 +3564,7 @@
     "code/cs-core/C03-algo"
    ],
    "has_check_yourself": true,
-   "words": 3529,
+   "words": 3536,
    "prereqs": [
     "M1",
     "M5",
@@ -3239,7 +3583,7 @@
    "id": "C4",
    "part": "C",
    "title": "Computer architecture",
-   "path": "cs-core/C04-computer-architecture.md",
+   "path": "content/books/cs-core/C04-computer-architecture.md",
    "era": "",
    "reading_time": "about 60 minutes, plus an hour of experiments",
    "reading_short": "about 60 minutes",
@@ -3260,7 +3604,7 @@
     "code/cs-core/C04-arch"
    ],
    "has_check_yourself": true,
-   "words": 3217,
+   "words": 3224,
    "prereqs": [
     "M2",
     "M4",
@@ -3279,7 +3623,7 @@
    "id": "C5",
    "part": "C",
    "title": "Computer networks",
-   "path": "cs-core/C05-computer-networks.md",
+   "path": "content/books/cs-core/C05-computer-networks.md",
    "era": "",
    "reading_time": "about 65 minutes, plus an hour of building",
    "reading_short": "about 65 minutes",
@@ -3301,7 +3645,7 @@
     "code/cs-core/C05-networks"
    ],
    "has_check_yourself": true,
-   "words": 3333,
+   "words": 3336,
    "prereqs": [
     "M10"
    ],
@@ -3319,7 +3663,7 @@
    "id": "C6",
    "part": "C",
    "title": "How compilers and interpreters work",
-   "path": "cs-core/C06-compilers-and-interpreters.md",
+   "path": "content/books/cs-core/C06-compilers-and-interpreters.md",
    "era": "",
    "reading_time": "about 70 minutes, plus two hours to build your own language",
    "reading_short": "about 70 minutes",
@@ -3341,7 +3685,7 @@
     "code/cs-core/C06-compilers"
    ],
    "has_check_yourself": true,
-   "words": 2809,
+   "words": 2812,
    "prereqs": [
     "M7"
    ],
@@ -3356,7 +3700,7 @@
    "id": "C7",
    "part": "C",
    "title": "Theory of computation",
-   "path": "cs-core/C07-theory-of-computation.md",
+   "path": "content/books/cs-core/C07-theory-of-computation.md",
    "era": "",
    "reading_time": "about 45 minutes, plus 2 hours for the build-alongs",
    "reading_short": "about 45 minutes",
@@ -3378,7 +3722,7 @@
     "code/cs-core/C07-theory"
    ],
    "has_check_yourself": true,
-   "words": 3468,
+   "words": 3471,
    "prereqs": [
     "M2",
     "C1"
@@ -3395,7 +3739,7 @@
    "id": "C8",
    "part": "C",
    "title": "How databases work inside",
-   "path": "cs-core/C08-database-internals.md",
+   "path": "content/books/cs-core/C08-database-internals.md",
    "era": "",
    "reading_time": "about 45 minutes, plus 2 to 3 hours for the build-alongs",
    "reading_short": "about 45 minutes",
@@ -3417,7 +3761,7 @@
     "code/cs-core/C08-db-internals"
    ],
    "has_check_yourself": true,
-   "words": 3536,
+   "words": 3539,
    "prereqs": [
     "M11"
    ],
@@ -3432,7 +3776,7 @@
    "id": "C9",
    "part": "C",
    "title": "Distributed systems",
-   "path": "cs-core/C09-distributed-systems.md",
+   "path": "content/books/cs-core/C09-distributed-systems.md",
    "era": "",
    "reading_time": "about 45 minutes, plus 2 to 3 hours for the build-alongs",
    "reading_short": "about 45 minutes",
@@ -3454,7 +3798,7 @@
     "code/cs-core/C09-distributed"
    ],
    "has_check_yourself": true,
-   "words": 3474,
+   "words": 3477,
    "prereqs": [
     "M13"
    ],
@@ -3471,7 +3815,7 @@
    "id": "C10",
    "part": "C",
    "title": "Cryptography for engineers",
-   "path": "cs-core/C10-cryptography.md",
+   "path": "content/books/cs-core/C10-cryptography.md",
    "era": "",
    "reading_time": "about 50 minutes, plus 2 hours of building",
    "reading_short": "about 50 minutes",
@@ -3493,7 +3837,7 @@
     "code/cs-core/C10-crypto"
    ],
    "has_check_yourself": true,
-   "words": 3553,
+   "words": 3556,
    "prereqs": [
     "M10",
     "C1"
@@ -3512,7 +3856,7 @@
    "id": "C11",
    "part": "C",
    "title": "Mathematics for machine learning",
-   "path": "cs-core/C11-mathematics-for-machine-learning.md",
+   "path": "content/books/cs-core/C11-mathematics-for-machine-learning.md",
    "era": "",
    "reading_time": "about 60 minutes, plus 2 hours of building",
    "reading_short": "about 60 minutes",
@@ -3532,7 +3876,7 @@
     "code/cs-core/C11-ml-math"
    ],
    "has_check_yourself": true,
-   "words": 2857,
+   "words": 2862,
    "prereqs": [
     "M14",
     "M15"
@@ -3548,7 +3892,7 @@
    "id": "G1",
    "part": "G",
    "title": "Java from scratch, and where it's used",
-   "path": "languages/G01-java-from-scratch.md",
+   "path": "content/books/languages/G01-java-from-scratch.md",
    "era": "",
    "reading_time": "about 70 minutes, plus an evening of building",
    "reading_short": "about 70 minutes",
@@ -3569,7 +3913,7 @@
     "code/languages/G01-java"
    ],
    "has_check_yourself": true,
-   "words": 3644,
+   "words": 3651,
    "prereqs": [
     "M6",
     "M9",
@@ -3588,7 +3932,7 @@
    "id": "G2",
    "part": "G",
    "title": "Python in depth",
-   "path": "languages/G02-python-in-depth.md",
+   "path": "content/books/languages/G02-python-in-depth.md",
    "era": "",
    "reading_time": "about 70 minutes, plus an evening of building",
    "reading_short": "about 70 minutes",
@@ -3610,7 +3954,7 @@
     "code/languages/G02-python"
    ],
    "has_check_yourself": true,
-   "words": 3357,
+   "words": 3366,
    "prereqs": [
     "M5",
     "M7",
@@ -3628,7 +3972,7 @@
    "id": "G3",
    "part": "G",
    "title": "JavaScript and TypeScript",
-   "path": "languages/G03-javascript-and-typescript.md",
+   "path": "content/books/languages/G03-javascript-and-typescript.md",
    "era": "",
    "reading_time": "about 70 minutes, plus an evening of building",
    "reading_short": "about 70 minutes",
@@ -3651,7 +3995,7 @@
     "code/languages/G03-js-ts"
    ],
    "has_check_yourself": true,
-   "words": 3072,
+   "words": 3079,
    "prereqs": [
     "M10",
     "M12",
@@ -3670,7 +4014,7 @@
    "id": "G4",
    "part": "G",
    "title": "Rust from scratch",
-   "path": "languages/G04-rust-from-scratch.md",
+   "path": "content/books/languages/G04-rust-from-scratch.md",
    "era": "",
    "reading_time": "about 75 minutes, plus an evening of building",
    "reading_short": "about 75 minutes",
@@ -3693,7 +4037,7 @@
     "code/languages/G04-rust"
    ],
    "has_check_yourself": true,
-   "words": 3264,
+   "words": 3271,
    "prereqs": [
     "M5",
     "M6",
@@ -3710,7 +4054,7 @@
    "id": "G5",
    "part": "G",
    "title": "Go from scratch",
-   "path": "languages/G05-go-from-scratch.md",
+   "path": "content/books/languages/G05-go-from-scratch.md",
    "era": "",
    "reading_time": "about 65 minutes, plus an evening of building",
    "reading_short": "about 65 minutes",
@@ -3733,7 +4077,7 @@
     "code/languages/G05-go"
    ],
    "has_check_yourself": true,
-   "words": 3162,
+   "words": 3169,
    "prereqs": [
     "M5",
     "M10",
@@ -3750,7 +4094,7 @@
    "id": "T1",
    "part": "T",
    "title": "Web development (front end to full stack)",
-   "path": "tracks/T01-web-development.md",
+   "path": "content/books/tracks/T01-web-development.md",
    "era": "",
    "reading_time": "about 8 to 12 weeks at 1 to 2 hours a day to reach \"can build and deploy a full-stack app\"",
    "reading_short": "about 8 to 12 weeks",
@@ -3767,7 +4111,7 @@
    "code_examples": 8,
    "code_dirs": [],
    "has_check_yourself": true,
-   "words": 2548,
+   "words": 2567,
    "prereqs": [
     "M10",
     "M13",
@@ -3786,7 +4130,7 @@
    "id": "T2",
    "part": "T",
    "title": "Backend development and APIs",
-   "path": "tracks/T02-backend-and-apis.md",
+   "path": "content/books/tracks/T02-backend-and-apis.md",
    "era": "",
    "reading_time": "about 8 to 10 weeks at 1 to 2 hours a day to reach \"can build, test and deploy a real API\"",
    "reading_short": "about 8 to 10 weeks",
@@ -3803,7 +4147,7 @@
    "code_examples": 8,
    "code_dirs": [],
    "has_check_yourself": true,
-   "words": 2724,
+   "words": 2741,
    "prereqs": [
     "M10",
     "M11",
@@ -3823,7 +4167,7 @@
    "id": "T3",
    "part": "T",
    "title": "Mobile app development",
-   "path": "tracks/T03-mobile-apps.md",
+   "path": "content/books/tracks/T03-mobile-apps.md",
    "era": "",
    "reading_time": "about 8 to 10 weeks at 1 to 2 hours a day to reach \"can build and publish a simple app\"",
    "reading_short": "about 8 to 10 weeks",
@@ -3840,7 +4184,7 @@
    "code_examples": 6,
    "code_dirs": [],
    "has_check_yourself": true,
-   "words": 2540,
+   "words": 2551,
    "prereqs": [
     "M9",
     "M10",
@@ -3863,7 +4207,7 @@
    "id": "T4",
    "part": "T",
    "title": "Game development",
-   "path": "tracks/T04-game-development.md",
+   "path": "content/books/tracks/T04-game-development.md",
    "era": "",
    "reading_time": "6 to 8 weeks for the roadmap, one weekend for the build-alongs",
    "reading_short": "6 to 8 weeks",
@@ -3881,7 +4225,7 @@
     "code/tracks/T04-games"
    ],
    "has_check_yourself": true,
-   "words": 2114,
+   "words": 2139,
    "prereqs": [
     "M5",
     "M6",
@@ -3903,7 +4247,7 @@
    "id": "T5",
    "part": "T",
    "title": "Data analysis and business intelligence",
-   "path": "tracks/T05-data-analysis-and-bi.md",
+   "path": "content/books/tracks/T05-data-analysis-and-bi.md",
    "era": "",
    "reading_time": "4 to 6 weeks at a few hours a day",
    "reading_short": "4 to 6 weeks",
@@ -3922,7 +4266,7 @@
     "code/tracks/T05-data"
    ],
    "has_check_yourself": true,
-   "words": 2385,
+   "words": 2396,
    "prereqs": [
     "M11",
     "M12",
@@ -3941,7 +4285,7 @@
    "id": "T6",
    "part": "T",
    "title": "Machine learning engineering",
-   "path": "tracks/T06-machine-learning-engineering.md",
+   "path": "content/books/tracks/T06-machine-learning-engineering.md",
    "era": "",
    "reading_time": "6 to 8 weeks at a few hours a day",
    "reading_short": "6 to 8 weeks",
@@ -3960,7 +4304,7 @@
     "code/tracks/T06-ml"
    ],
    "has_check_yourself": true,
-   "words": 2198,
+   "words": 2213,
    "prereqs": [
     "M14",
     "M15",
@@ -3979,7 +4323,7 @@
    "id": "T7",
    "part": "T",
    "title": "AI engineering: building LLM apps and agents",
-   "path": "tracks/T07-ai-engineering-llm-apps-and-agents.md",
+   "path": "content/books/tracks/T07-ai-engineering-llm-apps-and-agents.md",
    "era": "",
    "reading_time": "5 to 7 weeks at a few hours a day",
    "reading_short": "5 to 7 weeks",
@@ -3998,7 +4342,7 @@
     "code/tracks/T07-ai"
    ],
    "has_check_yourself": true,
-   "words": 2534,
+   "words": 2569,
    "prereqs": [
     "M17",
     "M18",
@@ -4016,7 +4360,7 @@
    "id": "T8",
    "part": "T",
    "title": "Ethical hacking and cybersecurity",
-   "path": "tracks/T08-ethical-hacking-and-cybersecurity.md",
+   "path": "content/books/tracks/T08-ethical-hacking-and-cybersecurity.md",
    "era": "",
    "reading_time": "about 45 minutes to read, plus 3 to 4 hours for the build-alongs",
    "reading_short": "about 45 minutes",
@@ -4036,7 +4380,7 @@
     "code/tracks/T08-security"
    ],
    "has_check_yourself": true,
-   "words": 3505,
+   "words": 3528,
    "prereqs": [
     "M8",
     "M10",
@@ -4057,7 +4401,7 @@
    "id": "T9",
    "part": "T",
    "title": "DevOps and cloud",
-   "path": "tracks/T09-devops-and-cloud.md",
+   "path": "content/books/tracks/T09-devops-and-cloud.md",
    "era": "",
    "reading_time": "8 to 10 weeks for the roadmap, one weekend for the build-alongs",
    "reading_short": "8 to 10 weeks",
@@ -4075,7 +4419,7 @@
     "code/tracks/T09-devops"
    ],
    "has_check_yourself": true,
-   "words": 2270,
+   "words": 2289,
    "prereqs": [
     "M8",
     "M13",
@@ -4096,7 +4440,7 @@
    "id": "T10",
    "part": "T",
    "title": "Embedded systems and IoT",
-   "path": "tracks/T10-embedded-and-iot.md",
+   "path": "content/books/tracks/T10-embedded-and-iot.md",
    "era": "",
    "reading_time": "8 to 10 weeks for the roadmap, one weekend for the build-alongs (plus a few days for parts to arrive)",
    "reading_short": "8 to 10 weeks",
@@ -4113,7 +4457,7 @@
     "code/tracks/T10-embedded"
    ],
    "has_check_yourself": true,
-   "words": 1964,
+   "words": 1979,
    "prereqs": [
     "M3",
     "M5",
@@ -4132,7 +4476,7 @@
    "id": "T11",
    "part": "T",
    "title": "Operating systems and kernel engineering",
-   "path": "tracks/T11-operating-systems-and-kernel-engineering.md",
+   "path": "content/books/tracks/T11-operating-systems-and-kernel-engineering.md",
    "era": "",
    "reading_time": "about 60 minutes to read, 10 to 14 weeks for the roadmap",
    "reading_short": "about 60 minutes",
@@ -4150,7 +4494,7 @@
     "code/tracks/T11-kernel"
    ],
    "has_check_yourself": true,
-   "words": 3509,
+   "words": 3524,
    "prereqs": [
     "M3",
     "M4",
@@ -4170,7 +4514,7 @@
    "id": "T12",
    "part": "T",
    "title": "GPU programming and CUDA",
-   "path": "tracks/T12-gpu-programming-and-cuda.md",
+   "path": "content/books/tracks/T12-gpu-programming-and-cuda.md",
    "era": "",
    "reading_time": "about 55 minutes to read, 8 to 10 weeks for the roadmap",
    "reading_short": "about 55 minutes",
@@ -4188,7 +4532,7 @@
     "code/tracks/T12-cuda"
    ],
    "has_check_yourself": true,
-   "words": 3174,
+   "words": 3189,
    "prereqs": [
     "M2",
     "M5",
@@ -4208,7 +4552,7 @@
    "id": "T13",
    "part": "T",
    "title": "3D graphics, animation and Blender",
-   "path": "tracks/T13-3d-graphics-animation-and-blender.md",
+   "path": "content/books/tracks/T13-3d-graphics-animation-and-blender.md",
    "era": "",
    "reading_time": "about 45 minutes to read, 8 to 12 weeks for the roadmap",
    "reading_short": "about 45 minutes",
@@ -4226,7 +4570,7 @@
     "code/tracks/T13-blender"
    ],
    "has_check_yourself": true,
-   "words": 3278,
+   "words": 3281,
    "prereqs": [
     "M6",
     "T4",
@@ -4960,19 +5304,19 @@
  ],
  "docs": [
   {
-   "path": "README.md",
-   "title": "Welcome and table of contents"
+   "path": "content/reference/contents.md",
+   "title": "Table of contents"
   },
   {
-   "path": "timeline.md",
+   "path": "content/reference/timeline.md",
    "title": "The whole story on one page"
   },
   {
-   "path": "glossary.md",
+   "path": "content/reference/glossary.md",
    "title": "Plain-English definitions"
   },
   {
-   "path": "TOPICS.md",
+   "path": "content/reference/topics.md",
    "title": "Books still to be written"
   },
   {
@@ -4980,11 +5324,20 @@
    "title": "What was added, by date"
   },
   {
-   "path": "updates/README.md",
+   "path": "content/updates/README.md",
    "title": "About the daily notes"
   }
  ],
  "updates": [],
+ "paths": {
+  "books": "content/books",
+  "floors": "content/floors",
+  "updates": "content/updates",
+  "contents": "content/reference/contents.md",
+  "timeline": "content/reference/timeline.md",
+  "glossary": "content/reference/glossary.md",
+  "topics": "content/reference/topics.md"
+ },
  "code_readmes": [
   "code/00-setup/README.md",
   "code/04-assembly/README.md",
@@ -5023,7 +5376,9 @@
  ],
  "stats": {
   "floors": 92,
-  "landings": 26,
+  "landings": 0,
+  "floors_with_story": 92,
+  "floors_with_books": 68,
   "events": 75,
   "books": 54,
   "books_by_part": {

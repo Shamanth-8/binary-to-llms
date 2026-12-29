@@ -1,6 +1,6 @@
 # Track T2: Backend development and APIs
 
-**For:** anyone who knows some Python or JavaScript and SQL and wants to build the server side of apps: APIs, databases, sign-in and tests · **Before this:** [Lesson 10](../10-the-internet-and-the-web.md), [Lesson 11](../11-data-databases-and-sql.md), [Lesson 13](../13-how-modern-software-is-built.md), and [Lesson 22](../22-coding-agents-and-vibe-coding.md) for working with AI tools · **Time:** about 8 to 10 weeks at 1 to 2 hours a day to reach "can build, test and deploy a real API"
+**For:** anyone who knows some Python or JavaScript and SQL and wants to build the server side of apps: APIs, databases, sign-in and tests · **Before this:** [Lesson 10](../main-path/10-the-internet-and-the-web.md), [Lesson 11](../main-path/11-data-databases-and-sql.md), [Lesson 13](../main-path/13-how-modern-software-is-built.md), and [Lesson 22](../main-path/22-coding-agents-and-vibe-coding.md) for working with AI tools · **Time:** about 8 to 10 weeks at 1 to 2 hours a day to reach "can build, test and deploy a real API"
 
 ## What you'll be able to build
 
@@ -38,8 +38,8 @@ Two ideas run through this history. First, frameworks keep removing boilerplate 
 ## 2. How AI changed it
 
 - **Boilerplate is nearly free.** Copilots and agents write CRUD endpoints, data models, migrations and test skeletons in seconds.
-- **Agents run the loop.** A coding agent can write an endpoint, run `pytest`, read the failure and fix it ([Lesson 22](../22-coding-agents-and-vibe-coding.md)).
-- **AI inside the back end.** Many new APIs exist to wrap an LLM: they hold the API key, build the prompt, call tools, stream the answer and log costs. RAG pipelines ([Lesson 19](../19-rag-embeddings-and-vector-databases.md)) and agents ([Lesson 20](../20-tool-use-and-agents.md)) are back-end work.
+- **Agents run the loop.** A coding agent can write an endpoint, run `pytest`, read the failure and fix it ([Lesson 22](../main-path/22-coding-agents-and-vibe-coding.md)).
+- **AI inside the back end.** Many new APIs exist to wrap an LLM: they hold the API key, build the prompt, call tools, stream the answer and log costs. RAG pipelines ([Lesson 19](../main-path/19-rag-embeddings-and-vector-databases.md)) and agents ([Lesson 20](../main-path/20-tool-use-and-agents.md)) are back-end work.
 - **Docs and debugging.** Pasting a stack trace or a slow SQL query into a chat model is now the first step for many developers.
 
 What still needs a human, and matters more than ever on the server:
@@ -66,7 +66,7 @@ What still needs a human, and matters more than ever on the server:
 
 ## 4. Roadmap
 
-**Stage 1: HTTP for real (1 week).** Methods, status codes, headers, JSON, query strings vs path parameters. Use `curl` and your browser's Network tab. Re-read [Lesson 10](../10-the-internet-and-the-web.md).
+**Stage 1: HTTP for real (1 week).** Methods, status codes, headers, JSON, query strings vs path parameters. Use `curl` and your browser's Network tab. Re-read [Lesson 10](../main-path/10-the-internet-and-the-web.md).
 
 **Stage 2: Your first API (2 weeks).** FastAPI routes, request and response models with Pydantic, SQLite with parameterised queries, automatic docs at `/docs`, tests with pytest. Build project 1.
 
@@ -651,4 +651,4 @@ def test_login_and_protected_route(client):
 3. Why is a single SHA-256 of the password a bad way to store it, even with a salt? What should you use instead?
 4. After adding login to the notes API, user A can read user B's note by guessing its ID. Which kind of check is missing, and how would you fix the SQL?
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

@@ -489,9 +489,9 @@ Use one or the other on a given program: an ASan build won't run under Valgrind.
 
 ## Build along
 
-All code is in [`code/05-c/`](code/05-c/). Its README lists every file with the command to run it and the output you should see. Work through `01_hello.c` to `10_fileio.c` in order, then break things with `11_bugs.c` and ASan.
+All code is in [`code/05-c/`](../../../code/05-c/). Its README lists every file with the command to run it and the output you should see. Work through `01_hello.c` to `10_fileio.c` in order, then break things with `11_bugs.c` and ASan.
 
-Then build the project in [`code/05-c/grades/`](code/05-c/grades/): a command-line grade book split into `main.c`, `grades.c` and `grades.h`, built with a Makefile, and saved to `grades.txt`. It uses almost everything in this lesson: structs, a heap array that doubles with `realloc`, pointers to structs, string handling, `strtol` for safe number parsing, and file I/O.
+Then build the project in [`code/05-c/grades/`](../../../code/05-c/grades/): a command-line grade book split into `main.c`, `grades.c` and `grades.h`, built with a Makefile, and saved to `grades.txt`. It uses almost everything in this lesson: structs, a heap array that doubles with `realloc`, pointers to structs, string handling, `strtol` for safe number parsing, and file I/O.
 
 ```bash
 cd code/05-c/grades

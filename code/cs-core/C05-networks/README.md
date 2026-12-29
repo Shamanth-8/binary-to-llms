@@ -1,6 +1,6 @@
 # CS Core 5 code: computer networks (localhost only)
 
-Code for [CS Core 5: Computer networks](../../../cs-core/C05-computer-networks.md).
+Code for [CS Core 5: Computer networks](../../../content/books/cs-core/C05-computer-networks.md).
 
 **Ground rule:** every server here binds to `127.0.0.1`, so only your own machine can reach it, and
 every client connects to `127.0.0.1`. `dns_packet.py` builds and parses DNS bytes in memory and sends

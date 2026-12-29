@@ -1,6 +1,6 @@
 # Track 3 code: Mobile apps
 
-Code for [Track 3: Mobile app development](../../../tracks/T03-mobile-apps.md).
+Code for [Track 3: Mobile app development](../../../content/books/tracks/T03-mobile-apps.md).
 
 Both apps do the same thing: one screen that lists notes and adds a note, talking to the
 **FastAPI notes API from Track 2** (`../T02-backend/01-fastapi-notes`). Start that API first:

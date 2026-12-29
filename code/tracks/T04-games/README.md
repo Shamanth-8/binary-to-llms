@@ -1,6 +1,6 @@
 # Track 4 code: Game development
 
-Code for [Track 4: Game development](../../../tracks/T04-game-development.md).
+Code for [Track 4: Game development](../../../content/books/tracks/T04-game-development.md).
 
 | Folder | Project | Needs |
 |---|---|---|

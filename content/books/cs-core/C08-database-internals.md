@@ -1,6 +1,6 @@
 # CS Core C8: How databases work inside
 
-**For:** anyone who can write SQL and now wants to know what the database does with it, so queries stop being magic and slow queries stop being a mystery · **Before this:** [Lesson 11](../11-data-databases-and-sql.md) · **Time to read:** about 45 minutes, plus 2 to 3 hours for the build-alongs
+**For:** anyone who can write SQL and now wants to know what the database does with it, so queries stop being magic and slow queries stop being a mystery · **Before this:** [Lesson 11](../main-path/11-data-databases-and-sql.md) · **Time to read:** about 45 minutes, plus 2 to 3 hours for the build-alongs
 
 ## What you'll learn
 
@@ -13,7 +13,7 @@
 - Replication, sharding, OLTP vs OLAP, and the NoSQL families
 - Build along: a crash-safe key-value store with compaction, a mini B-tree, a toy LSM tree and a toy MVCC store
 
-All code is in [code/cs-core/C08-db-internals/](../code/cs-core/C08-db-internals/README.md).
+All code is in [code/cs-core/C08-db-internals/](../../../code/cs-core/C08-db-internals/README.md).
 
 ---
 
@@ -367,4 +367,4 @@ Writing `counter` 1000 times grows the log to about 22 KB. `compact()` writes on
 - C. Mohan and colleagues, "ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging" (1992): the recovery algorithm most databases follow.
 - Carnegie Mellon University's Database Systems course (15-445/645) by Andy Pavlo: free lecture videos where you build parts of a real database engine.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

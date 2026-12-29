@@ -1,6 +1,6 @@
 # Track T7: AI engineering: building LLM apps and agents
 
-**For:** students who want to build products on top of LLMs (chatbots over company documents, assistants, agents) and apply for AI engineer or GenAI roles · **Before this:** [Lesson 17](../17-how-llms-work-and-the-chatgpt-moment.md), [Lesson 18](../18-prompting-fine-tuning-and-rlhf.md), [Lesson 19](../19-rag-embeddings-and-vector-databases.md), [Lesson 20](../20-tool-use-and-agents.md), [Lesson 23](../23-open-vs-closed-models-and-running-locally.md); [Track 6](T06-machine-learning-engineering.md) helps · **Time:** 5 to 7 weeks at a few hours a day
+**For:** students who want to build products on top of LLMs (chatbots over company documents, assistants, agents) and apply for AI engineer or GenAI roles · **Before this:** [Lesson 17](../main-path/17-how-llms-work-and-the-chatgpt-moment.md), [Lesson 18](../main-path/18-prompting-fine-tuning-and-rlhf.md), [Lesson 19](../main-path/19-rag-embeddings-and-vector-databases.md), [Lesson 20](../main-path/20-tool-use-and-agents.md), [Lesson 23](../main-path/23-open-vs-closed-models-and-running-locally.md); [Track 6](T06-machine-learning-engineering.md) helps · **Time:** 5 to 7 weeks at a few hours a day
 
 ## What you'll be able to build
 
@@ -10,7 +10,7 @@
 - A minimal MCP server that plugs your tool into any MCP-capable AI app
 - All of it running on your own laptop with a free local model, no paid API
 
-All the code is in [`code/tracks/T07-ai/`](../code/tracks/T07-ai/). By default the RAG app indexes **this guidebook itself**, so you can ask it about the lessons you've read.
+All the code is in [`code/tracks/T07-ai/`](../../../code/tracks/T07-ai/). By default the RAG app indexes **this guidebook itself**, so you can ask it about the lessons you've read.
 
 ---
 
@@ -20,17 +20,17 @@ AI engineering as a job title is new, roughly from 2023. Its pieces are older.
 
 | Year | Milestone | Why it mattered |
 |---|---|---|
-| 1966 | **ELIZA**, the pattern-matching "therapist" chatbot ([Lesson 14](../14-classic-ai-and-machine-learning.md)) | People talk to machines as if they understand; still true |
+| 1966 | **ELIZA**, the pattern-matching "therapist" chatbot ([Lesson 14](../main-path/14-classic-ai-and-machine-learning.md)) | People talk to machines as if they understand; still true |
 | 1970s to 1990s | Information retrieval: TF-IDF, then **BM25** ranking | Keyword search, still used today inside hybrid search |
 | 1999 to 2010 | **Lucene** (1999) and **Elasticsearch** (2010) | Search became something any developer could add |
 | 2011 to 2014 | **Siri** (2011), **Alexa** (2014) | Voice assistants built from many hand-made pieces: speech, intents, rules |
-| 2013 | **word2vec** | Meaning as vectors ([Lesson 19](../19-rag-embeddings-and-vector-databases.md)) |
+| 2013 | **word2vec** | Meaning as vectors ([Lesson 19](../main-path/19-rag-embeddings-and-vector-databases.md)) |
 | 2018 to 2019 | **BERT**, Hugging Face Transformers, **Sentence-BERT** (2019) | Pretrained models and good sentence embeddings for everyone |
 | 2020 | **GPT-3** offered through an API; the **RAG** paper | A model you call instead of train; retrieval plus generation |
-| Nov 2022 | **ChatGPT** ([Lesson 17](../17-how-llms-work-and-the-chatgpt-moment.md)) | Everyone wants an LLM feature, now |
+| Nov 2022 | **ChatGPT** ([Lesson 17](../main-path/17-how-llms-work-and-the-chatgpt-moment.md)) | Everyone wants an LLM feature, now |
 | late 2022 | **LangChain** and **LlamaIndex** (first called GPT Index) | Libraries for chaining prompts, retrieval and tools |
 | 2023 | ChatGPT API (March), **function calling** (June), open-weight **Llama 2** (July), **Ollama** for running models locally | The building blocks of today's apps; "AI engineer" is popularised as a title in a widely read 2023 essay by Shawn Wang (swyx) |
-| Nov 2024 | **MCP** from Anthropic ([Lesson 20](../20-tool-use-and-agents.md)) | One standard way to connect models to tools and data |
+| Nov 2024 | **MCP** from Anthropic ([Lesson 20](../main-path/20-tool-use-and-agents.md)) | One standard way to connect models to tools and data |
 | 2025 | Agents everywhere; MCP adopted across major labs and donated to the Linux Foundation's Agentic AI Foundation in December | Tool use and agents become normal product features |
 
 Before 2022 a "smart assistant" needed a team of ML specialists to train intent classifiers, entity extractors and dialogue managers. Now one engineer can call a general model, give it the right context and tools, and ship in days. The hard part moved from **training models** to **engineering around them**: context, retrieval, tools, evaluation, cost, latency and safety.
@@ -41,14 +41,14 @@ This field *is* the change, so the question is: what does the work look like, an
 
 - **Most of the job is software engineering.** APIs, data pipelines, databases, tests, deployment. The model call is one line.
 - **Context engineering is the core skill.** What goes into the prompt (instructions, retrieved chunks, tool results, memory) decides quality more than which model you pick.
-- **Evaluation replaces "it looks good".** LLM output varies from run to run. Teams keep test sets of real questions, measure retrieval and answer quality, and re-run them on every change ([Lesson 19](../19-rag-embeddings-and-vector-databases.md), section 7).
-- **Coding agents build much of the app** ([Lesson 22](../22-coding-agents-and-vibe-coding.md)). Vibe coding a demo is fast. Making it correct, cheap, safe and maintainable is the engineering.
+- **Evaluation replaces "it looks good".** LLM output varies from run to run. Teams keep test sets of real questions, measure retrieval and answer quality, and re-run them on every change ([Lesson 19](../main-path/19-rag-embeddings-and-vector-databases.md), section 7).
+- **Coding agents build much of the app** ([Lesson 22](../main-path/22-coding-agents-and-vibe-coding.md)). Vibe coding a demo is fast. Making it correct, cheap, safe and maintainable is the engineering.
 
 What still needs a human:
 
 - Deciding **whether an LLM is the right tool at all** (a SQL query or a small classifier is often better)
 - Designing **what the system may do on its own** and what needs a person's approval
-- **Security:** prompt injection, leaking private data, over-powerful tools ([Lesson 20](../20-tool-use-and-agents.md), section 7)
+- **Security:** prompt injection, leaking private data, over-powerful tools ([Lesson 20](../main-path/20-tool-use-and-agents.md), section 7)
 - Judging **failure cases** in your own domain, where a fluent wrong answer does real harm
 
 ## 3. The stack today
@@ -69,8 +69,8 @@ My direct recommendation: **Python, an OpenAI-compatible client pointed at Ollam
 ## 4. Roadmap
 
 **Stage 1: LLM basics as an engineer (week 1)**
-- Tokens, context windows, temperature, cost per token ([Lesson 17](../17-how-llms-work-and-the-chatgpt-moment.md))
-- Prompting: system prompts, few-shot examples, asking for JSON ([Lesson 18](../18-prompting-fine-tuning-and-rlhf.md))
+- Tokens, context windows, temperature, cost per token ([Lesson 17](../main-path/17-how-llms-work-and-the-chatgpt-moment.md))
+- Prompting: system prompts, few-shot examples, asking for JSON ([Lesson 18](../main-path/18-prompting-fine-tuning-and-rlhf.md))
 - Call a local model through Ollama from Python
 
 **Stage 2: RAG (week 2 to 3)**
@@ -90,7 +90,7 @@ My direct recommendation: **Python, an OpenAI-compatible client pointed at Ollam
 - Tracing and cost tracking; latency budgets
 - Hybrid search and reranking; pgvector
 - Security review: prompt injection tests, secrets handling, access control on documents
-- When fine-tuning is worth it ([Lesson 18](../18-prompting-fine-tuning-and-rlhf.md)), and when it isn't
+- When fine-tuning is worth it ([Lesson 18](../main-path/18-prompting-fine-tuning-and-rlhf.md)), and when it isn't
 
 ---
 
@@ -135,7 +135,7 @@ def chat(messages, tools=None, temperature=0.2):
         return json.load(resp)["choices"][0]["message"]
 ```
 
-The RAG pipeline, in the five steps from [Lesson 19](../19-rag-embeddings-and-vector-databases.md): load and chunk, embed, store, retrieve, generate.
+The RAG pipeline, in the five steps from [Lesson 19](../main-path/19-rag-embeddings-and-vector-databases.md): load and chunk, embed, store, retrieve, generate.
 
 ```python
 # Project 1: question answering over local markdown files (RAG).
@@ -323,7 +323,7 @@ In a test run, even the simple fallback embedder scored 6 out of 6. That says th
 
 ## 6. Build along (2): a tool-calling agent loop
 
-This is the loop from [Lesson 20](../20-tool-use-and-agents.md) for real: the model decides which tool to call, your code runs it, the result goes back, repeat. Three tools: a guide search (read-only), a calculator (read-only), and `save_note`, which writes a file and so **asks you first**.
+This is the loop from [Lesson 20](../main-path/20-tool-use-and-agents.md) for real: the model decides which tool to call, your code runs it, the result goes back, repeat. Three tools: a guide search (read-only), a calculator (read-only), and `save_note`, which writes a file and so **asks you first**.
 
 ```python
 # Project 2: a tool-calling agent loop (think, act, observe), written by hand.
@@ -549,4 +549,4 @@ Keep each project small, deployed or easy to run, and honest about what it can't
 3. A teammate wants to use `eval()` for the calculator tool "because it's shorter". What could go wrong?
 4. What does an MCP server give you that a plain Python function inside your agent doesn't?
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

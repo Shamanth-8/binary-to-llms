@@ -1,6 +1,6 @@
 # Guide G5: Go from scratch
 
-**For:** anyone who wants the language behind Docker, Kubernetes and much of the cloud, and a simple way into concurrent servers · **Before this:** [Lesson 5: C from scratch](../05-c-from-scratch.md) (pointers and memory), [Lesson 10: The internet and the web](../10-the-internet-and-the-web.md) (HTTP), [Lesson 12: Choosing a language](../12-choosing-a-language.md) · **Time to read:** about 65 minutes, plus an evening of building
+**For:** anyone who wants the language behind Docker, Kubernetes and much of the cloud, and a simple way into concurrent servers · **Before this:** [Lesson 5: C from scratch](../main-path/05-c-from-scratch.md) (pointers and memory), [Lesson 10: The internet and the web](../main-path/10-the-internet-and-the-web.md) (HTTP), [Lesson 12: Choosing a language](../main-path/12-choosing-a-language.md) · **Time to read:** about 65 minutes, plus an evening of building
 
 ## What you'll learn
 
@@ -411,7 +411,7 @@ If you go into DevOps and cloud work (Track 9), you will read Go every week even
 
 ## Build along
 
-All code is in [`code/languages/G05-go/`](../code/languages/G05-go/). Run everything from that folder, where `go.mod` is. Work through `go run ./01_basics` to `go run ./06_generics`, then build the two projects.
+All code is in [`code/languages/G05-go/`](../../../code/languages/G05-go/). Run everything from that folder, where `go.mod` is. Work through `go run ./01_basics` to `go run ./06_generics`, then build the two projects.
 
 **Project 1: `urlcheck/`, a concurrent URL-status checker.** The `urlcheck` package checks a list of URLs at the same time, with a limit on how many requests run at once and a per-request timeout. The limit uses a **semaphore built from a buffered channel**, a classic Go trick:
 
@@ -513,4 +513,4 @@ go test -race -v ./...     # all tests pass, no races
 
 **Previous:** [Guide G4: Rust from scratch](G04-rust-from-scratch.md)
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

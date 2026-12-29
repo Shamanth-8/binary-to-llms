@@ -1,6 +1,6 @@
 # Track 10 code: Embedded systems and IoT
 
-Code for [Track 10: Embedded systems and IoT](../../../tracks/T10-embedded-and-iot.md).
+Code for [Track 10: Embedded systems and IoT](../../../content/books/tracks/T10-embedded-and-iot.md).
 
 | Folder | Project | Needs |
 |---|---|---|

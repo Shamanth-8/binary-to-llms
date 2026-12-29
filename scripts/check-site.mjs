@@ -7,9 +7,11 @@
  * - every internal link and asset points to a file that exists in site/
  * - every #anchor points to an id on the target page
  * - links into this repository on GitHub point to files that exist
- * - every book and floor in library/library.json has its page
+ * - every book and floor in scripts/library.json has its page
  * - library.json, search-index.json and sitemap.xml are valid and complete
  * - each page has a title, one <h1>, a language and no duplicate ids
+ * - every relative link in the Markdown (README.md, content/, code/, docs/)
+ *   points to a file or folder that exists in the repository
  *
  * Exits with 1 if anything is wrong. Standard library only.
  */
@@ -109,8 +111,8 @@ for (const f of htmlFiles) {
 
 // The catalogue and generated files.
 let lib;
-try { lib = JSON.parse(fs.readFileSync(path.join(ROOT, "library", "library.json"), "utf8")); }
-catch (e) { err(`library/library.json is not valid JSON: ${e.message}`); }
+try { lib = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "library.json"), "utf8")); }
+catch (e) { err(`scripts/library.json is not valid JSON: ${e.message}`); }
 
 if (lib) {
   for (const b of lib.books) if (!fileSet.has(`books/${b.id}.html`)) err(`missing page for book ${b.id}`);
@@ -121,7 +123,7 @@ if (lib) {
   for (const f of extraBooks) err(`stale book page ${f} (not in library.json)`);
 }
 
-for (const f of ["index.html", "start.html", "catalogue.html", "timeline.html", "glossary.html", "404.html", "sitemap.xml", "robots.txt",
+for (const f of ["index.html", "floors.html", "start.html", "catalogue.html", "timeline.html", "glossary.html", "404.html", "sitemap.xml", "robots.txt",
   "assets/style.css", "assets/app.js", "assets/favicon.svg", "assets/search-index.json"]) {
   if (!fileSet.has(f)) err(`missing ${f}`);
 }
@@ -157,7 +159,37 @@ if (fileSet.has("sitemap.xml")) {
   }
 }
 
-const summary = `${htmlFiles.length} pages, ${files.length} files · ${internal} internal links, ${anchors} anchors, ${external} external links (${github} into the repository) · ${searchItems} search entries · ${sitemapUrls} sitemap URLs`;
+// Relative links inside the Markdown sources (outside fenced and inline code).
+let mdFiles = 0, mdLinks = 0;
+const repoWalk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+  if (d.name.startsWith(".") || d.name === "node_modules") return [];
+  const full = path.join(dir, d.name);
+  return d.isDirectory() ? repoWalk(full) : [full];
+});
+const mdSources = ["README.md", "CHANGELOG.md"].map((f) => path.join(ROOT, f)).filter((f) => fs.existsSync(f));
+for (const top of ["content", "code", "docs"]) if (fs.existsSync(path.join(ROOT, top))) mdSources.push(...repoWalk(path.join(ROOT, top)));
+for (const full of mdSources.filter((f) => f.endsWith(".md")).sort()) {
+  mdFiles++;
+  const rel = path.relative(ROOT, full).split(path.sep).join("/");
+  let fence = null;
+  for (const line of fs.readFileSync(full, "utf8").split("\n")) {
+    const fm = line.match(/^\s*(```|~~~)/);
+    if (fm) { if (!fence) fence = fm[1]; else if (line.trim().startsWith(fence)) fence = null; continue; }
+    if (fence) continue;
+    const plain = line.replace(/`[^`]*`/g, "``");
+    for (const m of plain.matchAll(/!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+      const href = m[1];
+      if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("#")) continue;
+      const target = decodeURI(href.split("#")[0].split("?")[0]);
+      if (!target) continue;
+      mdLinks++;
+      const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(rel), target));
+      if (resolved.startsWith("..") || !fs.existsSync(path.join(ROOT, resolved))) err(`${rel}: broken Markdown link: ${href}`);
+    }
+  }
+}
+
+const summary = `${htmlFiles.length} pages, ${files.length} files · ${internal} internal links, ${anchors} anchors, ${external} external links (${github} into the repository) · ${searchItems} search entries · ${sitemapUrls} sitemap URLs · ${mdLinks} Markdown links in ${mdFiles} files`;
 if (errors.length) {
   console.error(`site check FAILED (${errors.length} problems)\n${summary}`);
   for (const e of errors.slice(0, 200)) console.error("  " + e);

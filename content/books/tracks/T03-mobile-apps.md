@@ -1,6 +1,6 @@
 # Track T3: Mobile app development
 
-**For:** anyone who has built a little web or Python code and wants to ship apps people install on Android and iPhone · **Before this:** [Lesson 9](../09-personal-computers-and-oop.md), [Lesson 10](../10-the-internet-and-the-web.md), [Lesson 13](../13-how-modern-software-is-built.md), and the notes API from [Track 2](T02-backend-and-apis.md) · **Time:** about 8 to 10 weeks at 1 to 2 hours a day to reach "can build and publish a simple app"
+**For:** anyone who has built a little web or Python code and wants to ship apps people install on Android and iPhone · **Before this:** [Lesson 9](../main-path/09-personal-computers-and-oop.md), [Lesson 10](../main-path/10-the-internet-and-the-web.md), [Lesson 13](../main-path/13-how-modern-software-is-built.md), and the notes API from [Track 2](T02-backend-and-apis.md) · **Time:** about 8 to 10 weeks at 1 to 2 hours a day to reach "can build and publish a simple app"
 
 ## What you'll be able to build
 
@@ -32,8 +32,8 @@ The big pattern: **native vs cross-platform**. Native (Swift for iOS, Kotlin for
 ## 2. How AI changed it
 
 - **Faster screens.** Copilots and agents write layouts, list screens, forms and API calls quickly in Flutter, React Native, SwiftUI and Compose.
-- **Design to code.** Multimodal models ([Lesson 21](../21-multimodal-models.md)) can turn a screenshot or design mock into a first draft of a screen.
-- **AI features in apps.** Apps now commonly add chat, voice, image understanding, smart replies and summaries. Some run on the phone itself (Apple's on-device models, Google's Gemini Nano on some Android phones, or open models via TensorFlow Lite and similar runtimes, see [Lesson 23](../23-open-vs-closed-models-and-running-locally.md)); most call a cloud API through your back end.
+- **Design to code.** Multimodal models ([Lesson 21](../main-path/21-multimodal-models.md)) can turn a screenshot or design mock into a first draft of a screen.
+- **AI features in apps.** Apps now commonly add chat, voice, image understanding, smart replies and summaries. Some run on the phone itself (Apple's on-device models, Google's Gemini Nano on some Android phones, or open models via TensorFlow Lite and similar runtimes, see [Lesson 23](../main-path/23-open-vs-closed-models-and-running-locally.md)); most call a cloud API through your back end.
 - **Agents and build errors.** Mobile builds produce long, cryptic errors (Gradle on Android, CocoaPods and Xcode on iOS). AI tools are good at explaining them.
 
 What still needs a human:
@@ -510,4 +510,4 @@ See [Track 8](T08-ethical-hacking-and-cybersecurity.md) for how attackers look a
 3. In the Flutter app, what does `FutureBuilder` do, and why is the error state important on mobile?
 4. An AI tool put your LLM API key directly into `App.js`. Why is that a problem even if the code isn't public on GitHub, and what should you do instead?
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

@@ -1,6 +1,6 @@
 # Track T13: 3D graphics, animation and Blender
 
-**For:** anyone who wants to make 3D art, animation, VFX or game assets, or to know how triangles become pictures · **Before this:** [Lesson 6: C++ from scratch](../06-cpp-from-scratch.md), [Track 4: Game development](T04-game-development.md), [Track 12: GPU programming and CUDA](T12-gpu-programming-and-cuda.md) · **Time:** about 45 minutes to read, 8 to 12 weeks for the roadmap
+**For:** anyone who wants to make 3D art, animation, VFX or game assets, or to know how triangles become pictures · **Before this:** [Lesson 6: C++ from scratch](../main-path/06-cpp-from-scratch.md), [Track 4: Game development](T04-game-development.md), [Track 12: GPU programming and CUDA](T12-gpu-programming-and-cuda.md) · **Time:** about 45 minutes to read, 8 to 12 weeks for the roadmap
 
 ## What you'll be able to build
 
@@ -9,7 +9,7 @@
 - A **ray tracer** that renders a sphere with a shadow to an image file
 - Blender Python scripts that build a scene by code, animate it, render it from the command line and export it for Godot or Unity
 
-All code is in [code/tracks/T13-blender/](../code/tracks/T13-blender/README.md). The NumPy programs were run here and their images checked. The Blender app is not installed here, so the Blender scripts were syntax-checked and then run with Blender's official Python module (`bpy` 5.0.1 from pip). The GLSL shaders could not be compiled here.
+All code is in [code/tracks/T13-blender/](../../../code/tracks/T13-blender/README.md). The NumPy programs were run here and their images checked. The Blender app is not installed here, so the Blender scripts were syntax-checked and then run with Blender's official Python module (`bpy` 5.0.1 from pip). The GLSL shaders could not be compiled here.
 
 ---
 
@@ -370,4 +370,4 @@ Sections 4, 10, 11, 13 and 15 are the build-alongs: run `01` to `04` with `pytho
 - **Animating Rotation with Quaternion Curves**, Ken Shoemake (SIGGRAPH 1985): quaternions and slerp for animation.
 - **3D Gaussian Splatting for Real-Time Radiance Field Rendering**, Bernhard Kerbl and others (SIGGRAPH 2023): the method behind today's photo-to-3D tools.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

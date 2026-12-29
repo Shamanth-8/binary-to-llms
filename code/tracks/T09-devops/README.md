@@ -1,6 +1,6 @@
 # Track 9 code: DevOps and cloud
 
-Code for [Track 9: DevOps and cloud](../../../tracks/T09-devops-and-cloud.md).
+Code for [Track 9: DevOps and cloud](../../../content/books/tracks/T09-devops-and-cloud.md).
 Treat this folder as the root of a small Git repository: copy it somewhere, run `git init`, and push it to GitHub to see CI run.
 
 | File | What it is |

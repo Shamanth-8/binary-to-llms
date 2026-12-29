@@ -1,6 +1,6 @@
 # CS Core C3: Algorithms and complexity
 
-**For:** anyone who wants to write code that stays fast as data grows, and anyone facing DSA rounds in placements · **Before this:** [Lesson 1: Binary](../01-binary-the-language-of-on-and-off.md), [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 12: Choosing a language](../12-choosing-a-language.md), [CS Core 1](C01-discrete-math-and-logic.md), [CS Core 2](C02-data-structures.md) · **Time to read:** about 70 minutes, then 8 to 12 weeks of practice
+**For:** anyone who wants to write code that stays fast as data grows, and anyone facing DSA rounds in placements · **Before this:** [Lesson 1: Binary](../main-path/01-binary-the-language-of-on-and-off.md), [Lesson 5: C from scratch](../main-path/05-c-from-scratch.md), [Lesson 12: Choosing a language](../main-path/12-choosing-a-language.md), [CS Core 1](C01-discrete-math-and-logic.md), [CS Core 2](C02-data-structures.md) · **Time to read:** about 70 minutes, then 8 to 12 weeks of practice
 
 ## What you'll learn
 
@@ -13,7 +13,7 @@
 - Dynamic programming, step by step, on four classic problems
 - Backtracking, amortized analysis, and a 10-week plan for Indian DSA interview rounds
 
-All code is in [code/cs-core/C03-algo/](../code/cs-core/C03-algo/README.md).
+All code is in [code/cs-core/C03-algo/](../../../code/cs-core/C03-algo/README.md).
 
 ---
 
@@ -444,4 +444,4 @@ Mini project: a **route planner**. Read a city map from a text file (`from to mi
 - **Computers and Intractability** by Michael Garey and David Johnson: the classic guide to NP-completeness and recognising hard problems.
 - **"A note on two problems in connexion with graphs"** by Edsger W. Dijkstra (1959): the three-page original paper on shortest paths and spanning trees.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

@@ -1,6 +1,6 @@
 # Track T8: Ethical hacking and cybersecurity
 
-**For:** anyone who has played a CTF or a security hackathon and wants to learn the field properly, from the rules to a first job · **Before this:** [Lesson 8](../08-operating-systems.md), [Lesson 10](../10-the-internet-and-the-web.md), [Lesson 4](../04-hands-on-assembly.md) · **Time:** about 45 minutes to read, plus 3 to 4 hours for the build-alongs
+**For:** anyone who has played a CTF or a security hackathon and wants to learn the field properly, from the rules to a first job · **Before this:** [Lesson 8](../main-path/08-operating-systems.md), [Lesson 10](../main-path/10-the-internet-and-the-web.md), [Lesson 4](../main-path/04-hands-on-assembly.md) · **Time:** about 45 minutes to read, plus 3 to 4 hours for the build-alongs
 
 ## What you'll be able to do
 
@@ -11,7 +11,7 @@
 - Build three small tools on your own machine: a localhost port checker, a vulnerable-then-fixed web app, and a failed-login detector
 - Use AI tools in security work without leaking data or trusting them blindly
 
-All code is in [code/tracks/T08-security/](../code/tracks/T08-security/README.md).
+All code is in [code/tracks/T08-security/](../../../code/tracks/T08-security/README.md).
 
 ---
 
@@ -50,7 +50,7 @@ Notice the pattern: every new technology (phones, networks, the web, the cloud, 
 
 **AI for defenders**
 
-- **Detection**: machine learning has been used for spam filtering and fraud detection for twenty years (see [Lesson 14](../14-classic-ai-and-machine-learning.md)). Modern security tools use it to spot unusual logins, traffic and process behaviour.
+- **Detection**: machine learning has been used for spam filtering and fraud detection for twenty years (see [Lesson 14](../main-path/14-classic-ai-and-machine-learning.md)). Modern security tools use it to spot unusual logins, traffic and process behaviour.
 - **Triage**: a SOC (security operations centre) gets thousands of alerts a day. LLM assistants summarise an alert, pull related logs, and draft a first explanation so the analyst can decide faster.
 - **Code review and bug finding**: LLMs review pull requests for injection bugs and leaked secrets. Google's Big Sleep agent reported a real bug in SQLite in 2024, and DARPA's AI Cyber Challenge (2025) had AI systems find and patch bugs automatically.
 
@@ -58,7 +58,7 @@ Notice the pattern: every new technology (phones, networks, the web, the cloud, 
 
 - **Phishing at scale**: fluent, personalised scam emails in any language, including Kannada or Hindi, cost almost nothing to write. Spotting bad grammar no longer works.
 - **Deepfakes**: in a widely reported 2024 case, an employee in the Hong Kong office of engineering firm Arup transferred about US$25 million after a video call where the "colleagues" were deepfakes. Defence: verify money requests through a second, known channel.
-- **Prompt injection** against LLM apps: hidden instructions in a web page, email or PDF that an AI assistant reads and obeys. You met this in [Lesson 20](../20-tool-use-and-agents.md). It is the number one risk in the **OWASP Top 10 for LLM Applications** (first published 2023, updated for 2025), alongside sensitive information disclosure, supply chain risks, excessive agency (agents with too much permission) and others.
+- **Prompt injection** against LLM apps: hidden instructions in a web page, email or PDF that an AI assistant reads and obeys. You met this in [Lesson 20](../main-path/20-tool-use-and-agents.md). It is the number one risk in the **OWASP Top 10 for LLM Applications** (first published 2023, updated for 2025), alongside sensitive information disclosure, supply chain risks, excessive agency (agents with too much permission) and others.
 
 **AI agents in security testing**
 
@@ -79,9 +79,9 @@ Tool-using agents now automate parts of pentesting and bug hunting: run a scanne
 | **Blue team / SOC** | Watch alerts and logs, detect attacks, respond in the first minutes | Networking, Linux and Windows logs, a SIEM (Splunk, Elastic, Microsoft Sentinel, Wazuh), MITRE ATT&CK |
 | **Red team / pentest (VAPT)** | Attack systems *with permission* to find weaknesses before criminals do. In India, pentesting is usually called **VAPT** (vulnerability assessment and penetration testing) | Networking, Linux, web basics, Burp Suite, nmap, scripting, report writing |
 | **AppSec (application security)** | Find and fix bugs in code; secure the build pipeline (DevSecOps) | A programming language well, OWASP Top 10, code review, SAST/DAST tools, threat modelling |
-| **Cloud security** | Secure AWS, Azure and GCP accounts: identity, keys, network rules, misconfigurations | One cloud provider deeply, IAM, Terraform, containers ([Lesson 13](../13-how-modern-software-is-built.md)) |
+| **Cloud security** | Secure AWS, Azure and GCP accounts: identity, keys, network rules, misconfigurations | One cloud provider deeply, IAM, Terraform, containers ([Lesson 13](../main-path/13-how-modern-software-is-built.md)) |
 | **GRC (governance, risk, compliance)** | Policies, audits and standards: ISO 27001, SOC 2, India's DPDP Act 2023 | Clear writing, risk thinking, knowing the standards; less coding |
-| **DFIR (digital forensics and incident response)** | Investigate what happened after a breach and clean it up | OS internals ([Lesson 8](../08-operating-systems.md)), memory and disk forensics, log analysis, calm under pressure |
+| **DFIR (digital forensics and incident response)** | Investigate what happened after a breach and clean it up | OS internals ([Lesson 8](../main-path/08-operating-systems.md)), memory and disk forensics, log analysis, calm under pressure |
 
 Your AI/ML background fits best with **AppSec**, **detection engineering** (a blue team role writing detection rules and models), and the new field of **AI security** (red teaming LLM apps, defending against prompt injection).
 
@@ -89,11 +89,11 @@ Your AI/ML background fits best with **AppSec**, **detection engineering** (a bl
 
 Security sits on top of everything else. Skip the foundations and you will copy commands without understanding them.
 
-1. **Networking**: IP, ports, TCP vs UDP, DNS, HTTP, TLS ([Lesson 10](../10-the-internet-and-the-web.md)). Learn to read traffic in Wireshark.
-2. **Linux**: the terminal, files and permissions, processes, services, logs ([Lesson 8](../08-operating-systems.md)). Start with **OverTheWire Bandit**, a free game played over SSH.
+1. **Networking**: IP, ports, TCP vs UDP, DNS, HTTP, TLS ([Lesson 10](../main-path/10-the-internet-and-the-web.md)). Learn to read traffic in Wireshark.
+2. **Linux**: the terminal, files and permissions, processes, services, logs ([Lesson 8](../main-path/08-operating-systems.md)). Start with **OverTheWire Bandit**, a free game played over SSH.
 3. **Python and bash**: automate the boring parts. You already know Python; learn `socket`, `requests`, `subprocess` and regular expressions.
-4. **Web basics**: HTML, JavaScript, cookies, sessions, APIs, SQL ([Lesson 11](../11-data-databases-and-sql.md)).
-5. **Low-level basics** (optional at first): how memory and the stack work ([Lesson 4](../04-hands-on-assembly.md)) explains buffer overflows and reverse engineering later.
+4. **Web basics**: HTML, JavaScript, cookies, sessions, APIs, SQL ([Lesson 11](../main-path/11-data-databases-and-sql.md)).
+5. **Low-level basics** (optional at first): how memory and the stack work ([Lesson 4](../main-path/04-hands-on-assembly.md)) explains buffer overflows and reverse engineering later.
 6. **Then security**: the OWASP Top 10, common network attacks, privilege escalation, detection.
 
 **Free labs** (all legal, because the owners give you permission):
@@ -296,7 +296,7 @@ It flags both guessing IPs, and warns that one of them **later logged in success
 
 1. **CTF writeups** on GitHub or a blog (only for retired machines and finished CTFs, as platforms require).
 2. A **home lab blog**: "I built a lab, attacked DVWA, then wrote detection rules for my own attacks." Showing both sides stands out.
-3. **Tools you wrote**: extend this track's code (see the exercises in the [code README](../code/tracks/T08-security/README.md)).
+3. **Tools you wrote**: extend this track's code (see the exercises in the [code README](../../../code/tracks/T08-security/README.md)).
 4. Responsible disclosures or bounty reports, described without sensitive details, and your hackathon projects with the security decisions you made.
 
 **Next steps**: finish OverTheWire Bandit, do the PortSwigger Academy SQL injection and XSS topics, set up Juice Shop and solve ten challenges, then play a beginner CTF like picoCTF with friends.
@@ -325,4 +325,4 @@ It flags both guessing IPs, and warns that one of them **later logged in success
 3. Why is unsalted SHA-256 a poor choice for storing passwords, and what two properties make argon2id or bcrypt better?
 4. In `log_analyser.py`, an IP failed 20 times in 60 seconds and then logged in successfully. Why is that worse than 20 failures alone, and what would you do next as a SOC analyst?
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

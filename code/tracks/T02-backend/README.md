@@ -1,6 +1,6 @@
 # Track 2 code: Backend development and APIs
 
-Code for [Track 2: Backend development and APIs](../../../tracks/T02-backend-and-apis.md).
+Code for [Track 2: Backend development and APIs](../../../content/books/tracks/T02-backend-and-apis.md).
 
 | Folder | What it is | Needs |
 |---|---|---|

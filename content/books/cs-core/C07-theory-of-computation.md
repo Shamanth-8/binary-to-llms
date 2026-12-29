@@ -1,6 +1,6 @@
 # CS Core C7: Theory of computation
 
-**For:** anyone who wants to know what computers can and cannot do, and why some problems stay slow on any hardware · **Before this:** [Lesson 2](../02-logic-gates-and-the-cpu.md), [CS Core 1](C01-discrete-math-and-logic.md) · **Time to read:** about 45 minutes, plus 2 hours for the build-alongs
+**For:** anyone who wants to know what computers can and cannot do, and why some problems stay slow on any hardware · **Before this:** [Lesson 2](../main-path/02-logic-gates-and-the-cpu.md), [CS Core 1](C01-discrete-math-and-logic.md) · **Time to read:** about 45 minutes, plus 2 hours for the build-alongs
 
 ## What you'll learn
 
@@ -13,7 +13,7 @@
 - P, NP, NP-complete, reductions and the P vs NP question
 - Why all of this matters to a working programmer
 
-All code is in [code/cs-core/C07-theory/](../code/cs-core/C07-theory/README.md).
+All code is in [code/cs-core/C07-theory/](../../../code/cs-core/C07-theory/README.md).
 
 ---
 
@@ -357,4 +357,4 @@ Everything is in `code/cs-core/C07-theory/`; only Python 3 is needed.
 - Alan Turing, "On Computable Numbers, with an Application to the Entscheidungsproblem" (1936): the founding paper, surprisingly readable.
 - Stephen Cook, "The Complexity of Theorem-Proving Procedures" (1971), and Richard Karp, "Reducibility Among Combinatorial Problems" (1972): the birth of NP-completeness.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

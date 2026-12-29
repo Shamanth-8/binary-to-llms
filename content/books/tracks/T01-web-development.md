@@ -1,6 +1,6 @@
 # Track T1: Web development (front end to full stack)
 
-**For:** anyone who knows a little Python or HTML and wants to build real websites and web apps, from a single page to a full-stack app · **Before this:** [Lesson 10](../10-the-internet-and-the-web.md), [Lesson 13](../13-how-modern-software-is-built.md), and ideally [Lesson 22](../22-coding-agents-and-vibe-coding.md) · **Time:** about 8 to 12 weeks at 1 to 2 hours a day to reach "can build and deploy a full-stack app"
+**For:** anyone who knows a little Python or HTML and wants to build real websites and web apps, from a single page to a full-stack app · **Before this:** [Lesson 10](../main-path/10-the-internet-and-the-web.md), [Lesson 13](../main-path/13-how-modern-software-is-built.md), and ideally [Lesson 22](../main-path/22-coding-agents-and-vibe-coding.md) · **Time:** about 8 to 12 weeks at 1 to 2 hours a day to reach "can build and deploy a full-stack app"
 
 ## What you'll be able to build
 
@@ -38,8 +38,8 @@ Notice the swing: first the server built every page (CGI, PHP), then the browser
 
 Web development is the area AI coding tools are best at, because there is a huge amount of public HTML, CSS and JavaScript to learn from.
 
-- **Copilots (2021 onward).** GitHub Copilot and similar tools autocomplete components, CSS and fetch calls. Boring code got much faster to write (see [Lesson 22](../22-coding-agents-and-vibe-coding.md)).
-- **Generated UIs.** Tools like v0, Bolt and Lovable turn a sentence or a screenshot into a working React page. Multimodal models ([Lesson 21](../21-multimodal-models.md)) can read a design image and write the layout.
+- **Copilots (2021 onward).** GitHub Copilot and similar tools autocomplete components, CSS and fetch calls. Boring code got much faster to write (see [Lesson 22](../main-path/22-coding-agents-and-vibe-coding.md)).
+- **Generated UIs.** Tools like v0, Bolt and Lovable turn a sentence or a screenshot into a working React page. Multimodal models ([Lesson 21](../main-path/21-multimodal-models.md)) can read a design image and write the layout.
 - **Coding agents.** Claude Code, Cursor agents and others can add a feature across front end and back end, run the dev server and fix their own errors.
 - **AI features inside apps.** A modern web app often calls an LLM API for search, summaries or a chat box. Streaming a model's answer into a page is now a normal front-end task.
 
@@ -60,7 +60,7 @@ What still needs you:
 | Meta-framework | Next.js, Remix, Nuxt, SvelteKit | **Next.js** once React feels comfortable |
 | Build tool | Vite, webpack | **Vite** (fast, simple) |
 | Back end | Node.js with Express, Python with FastAPI or Django | **Express** to stay in one language, or **FastAPI** since you know Python ([Track 2](T02-backend-and-apis.md)) |
-| Database | PostgreSQL, MongoDB, SQLite, Firebase, Supabase | **PostgreSQL** (you already know SQL from [Lesson 11](../11-data-databases-and-sql.md)) |
+| Database | PostgreSQL, MongoDB, SQLite, Firebase, Supabase | **PostgreSQL** (you already know SQL from [Lesson 11](../main-path/11-data-databases-and-sql.md)) |
 | Hosting | Vercel, Netlify, Render, Railway, cloud VMs | **Vercel or Netlify** for the front end, **Render or Railway** for a small back end |
 
 **Our direct recommendation:** HTML and CSS, then JavaScript, then React with Vite, then TypeScript, then Next.js with PostgreSQL. This "React plus TypeScript plus Node or Python" combination covers most fresher web job descriptions.
@@ -71,7 +71,7 @@ What still needs you:
 
 **Stage 2: JavaScript in the browser (2 to 3 weeks).** Variables, functions, arrays and objects, `map` and `filter`, the DOM (`querySelector`, `createElement`, events), `localStorage`, `fetch`, `async` and `await`, promises, JSON. Browser developer tools: Console, Elements, Network. Build project 2.
 
-**Stage 3: Talk to a server (1 to 2 weeks).** HTTP methods and status codes ([Lesson 10](../10-the-internet-and-the-web.md)), REST APIs, Node.js and npm, Express, CORS, environment variables. Build project 3.
+**Stage 3: Talk to a server (1 to 2 weeks).** HTTP methods and status codes ([Lesson 10](../main-path/10-the-internet-and-the-web.md)), REST APIs, Node.js and npm, Express, CORS, environment variables. Build project 3.
 
 **Stage 4: React (2 to 3 weeks).** Components, props, state with `useState`, effects with `useEffect`, lists and keys, forms, React Router. Rebuild project 2 in React with Vite.
 
@@ -589,7 +589,7 @@ refresh();
 - Resize to phone width (developer tools, device toolbar).
 - Search the code for `innerHTML`, `eval`, `dangerouslySetInnerHTML` and `document.write`, and check each one is safe.
 - Check every package it added to `package.json`. Is it real, well known and needed? Fake or look-alike package names are a known attack.
-- Read the diff before you commit, as in [Lesson 22](../22-coding-agents-and-vibe-coding.md).
+- Read the diff before you commit, as in [Lesson 22](../main-path/22-coding-agents-and-vibe-coding.md).
 
 **Security pitfalls AI tools often create:**
 
@@ -610,7 +610,7 @@ For a deeper look at how attackers think about web apps, see [Track 8](T08-ethic
 - Two or three deployed projects with a live link, not just code. At least one full-stack app with a real database and sign-in.
 - Clean GitHub repos: a README with a screenshot, how to run it, the stack, and which parts were AI-assisted and what you checked.
 - Responsive design and basic accessibility (try your site with only the keyboard).
-- One project with an AI feature that you built carefully, such as a chat box over your own notes using the RAG ideas from [Lesson 19](../19-rag-embeddings-and-vector-databases.md), with the API key kept on the server.
+- One project with an AI feature that you built carefully, such as a chat box over your own notes using the RAG ideas from [Lesson 19](../main-path/19-rag-embeddings-and-vector-databases.md), with the API key kept on the server.
 - Commits over weeks, not one giant commit, so reviewers can see how you work.
 
 **Next steps:** rebuild project 2 in React and TypeScript, rebuild project 3 with Next.js and PostgreSQL, then go deeper on the server side with [Track 2](T02-backend-and-apis.md) or take your web skills to phones with [Track 3](T03-mobile-apps.md).
@@ -637,4 +637,4 @@ For a deeper look at how attackers think about web apps, see [Track 8](T08-ethic
 3. What could go wrong if `showNotes()` used `div.innerHTML = note.text`? Give an example input.
 4. An AI tool generated a React app with `const API_KEY = "sk-..."` at the top of `App.jsx`. What is the problem, and where should the key go instead?
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

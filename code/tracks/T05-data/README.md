@@ -1,6 +1,6 @@
 # Track 5 code: data analysis and BI
 
-Code for [Track 5: Data analysis and business intelligence](../../../tracks/T05-data-analysis-and-bi.md).
+Code for [Track 5: Data analysis and business intelligence](../../../content/books/tracks/T05-data-analysis-and-bi.md).
 
 **All data here is synthetic.** `make_data.py` invents a small store chain with 150 customers,
 10 products and 600 orders in 2026. The names and numbers mean nothing.

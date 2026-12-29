@@ -1,0 +1,122 @@
+# Contributing to the library
+
+Thank you for helping. This library is for people who have never written code, so every page has to make sense to them.
+Read the style rules first, then the section for what you want to add.
+
+## Style rules
+
+- **Plain words.** Write for a curious beginner. Explain every technical word the first time it appears, or link it to the
+  [glossary](../content/reference/glossary.md). Short sentences, one idea each.
+- **Real-life examples.** Every idea gets an everyday picture (a kitchen, a library, a UPI payment, a train timetable) before the formal version.
+- **Runnable code.** Every code block should run as shown. Longer examples go in [code/](../code/), in the book's own folder, with a README that says how to run them and what you should see.
+- **No em dashes.** Use a colon, a comma, brackets or a new sentence instead.
+- **Links only in "Go deeper".** Everything a reader needs is explained in the text. Outside links appear only in each book's
+  "Go deeper (MTech / PhD level)" list at the end. Links between books, to `code/`, to the timeline and to the glossary are fine anywhere.
+- **Labels.** Every book has a letter and a number: **M** main path, **C** CS core, **G** language guides, **T** build-along tracks.
+  Refer to books by label ("see C3") so readers can find them on any shelf.
+- **Facts that change** (model names, prices, versions, rankings) carry the month and year you checked them.
+- **Relative links only** between files in this repository, so they work on GitHub, on your computer and on the website.
+
+## Where things go
+
+| You are adding | Put it in | File name |
+|---|---|---|
+| A main-path lesson | `content/books/main-path/` | `NN-short-title.md` (e.g. `25-quantum-computing.md`) |
+| A CS core book | `content/books/cs-core/` | `CNN-short-title.md` |
+| A language guide | `content/books/languages/` | `GNN-short-title.md` |
+| A build-along track | `content/books/tracks/` | `TNN-short-title.md` |
+| Runnable code for a book | `code/<part>/<label>-<topic>/` (main path: `code/NN-topic/`) | with a `README.md` |
+| A floor's story | `content/floors/` | `YYYY.md`, or `basement.md` for ideas before 1936 |
+| A timeline event | `content/reference/timeline.md` | one table row |
+| A word | `content/reference/glossary.md` | `- **Term:** definition. (C3)` |
+| A daily note | `content/updates/` | `YYYY-MM-DD.md` |
+| A change log line | `CHANGELOG.md` | `- YYYY-MM-DD: what changed` |
+
+Keep a book's file name once it is published: other books and the website link to it.
+
+## Add a book
+
+1. Create the file in the right folder with the standard opening. The first line must be `# Lesson M25: Title`,
+   `# CS Core C12: Title`, `# Guide G6: Title` or `# Track T14: Title`:
+
+   ```markdown
+   # Track T14: Quantum computing
+
+   **For:** anyone curious · **Before this:** [CS Core 10](../cs-core/C10-cryptography.md) · **Era:** 1980 to today · **Time to read:** about 50 minutes
+
+   ## What you'll learn
+
+   - First thing, in plain words
+   - Second thing
+   ```
+
+   The "What you'll learn" list becomes the **In plain words** box at the top of the book's page.
+2. Give it a real-life example the website can find. The clearest way is a labelled blockquote:
+
+   ```markdown
+   > **Real-life example:** When you pay with UPI, your phone and the bank ...
+   ```
+
+   A section heading with "worked example", "real-life" or "everyday example", or a paragraph that starts with
+   "Imagine", "Picture" or "Think of", also works. Other labels become coloured callouts: `> **Tip:**`, `> **Warning:**`, `> **Note:**`.
+3. Put "Check yourself" answers in `*(Answer: ...)*` so they stay folded until clicked.
+4. End with "Key terms", "Check yourself", "Try this next" and "Go deeper (MTech / PhD level)".
+5. Put it on a floor: add its label to the `books:` list of the floor where its story starts (see below), and link it from that year's row in the timeline.
+6. Add it to the right table in [contents.md](../content/reference/contents.md) and tick it off in [topics.md](../content/reference/topics.md).
+
+## Add to a floor
+
+Every floor is one Markdown file in `content/floors/`: `basement.md`, then `1936.md` to the newest year. Each starts with front matter:
+
+```markdown
+---
+year: 1972
+title: "1972: C and Pong"
+era: Minicomputers and Unix
+books: [M5, T4]
+---
+
+Three or four short paragraphs: what happened this year, in plain words.
+
+## On this floor
+
+- **M5, C from scratch**: one line on why to read it.
+
+## Try this
+
+A tiny thing to do, with a code block of a few lines.
+```
+
+- `title` is shown on the lift button and the room's sign. Keep it short: the year, a colon, a few words.
+- `era` groups floors in the lift and colours them. Use one of the existing era names so the lift stays in order:
+  Foundations, Mainframes, Minicomputers and Unix, Personal computers, The internet age, Mobile and cloud, Deep learning, The AI era.
+- `books` is the shelf, in the order the books stand. Use labels only (`M5`, `C3`). An empty list `[]` shows an empty-shelf sign.
+- In "On this floor", start each item with `**LABEL, Title**`: the website turns it into a link to the book.
+- To open a new year, create `YYYY.md` with the same front matter. The build adds the floor, its lift button and its room by itself.
+
+## The daily update
+
+The repository is updated every morning. A day's update:
+
+1. Picks the next item from [topics.md](../content/reference/topics.md): a new book in `content/books/<part>/`, or more depth,
+   examples and code for an existing one (code in `code/`).
+2. Updates the floor file(s) in `content/floors/` where that book's story belongs: its label in `books:`, a line in "On this floor",
+   and new story lines if something happened that year.
+3. Adds timeline rows to [timeline.md](../content/reference/timeline.md), new words to [glossary.md](../content/reference/glossary.md),
+   a note in `content/updates/YYYY-MM-DD.md` if there is news, and a dated line to [CHANGELOG.md](../CHANGELOG.md).
+4. Runs, from the repository folder:
+
+   ```bash
+   npm ci                              # first time on a machine
+   python3 scripts/build_library.py    # read any warnings it prints
+   npm run build                       # Markdown -> site/
+   npm run check                       # must say "site check passed"
+   ```
+
+5. Commits the Markdown, `scripts/library.json` and `site/` together and pushes to `main`. Vercel (or Amplify) redeploys by itself.
+
+Nothing in `web/` or `scripts/` needs to change when books or floors are added. How the build works is in [HOW-IT-WORKS.md](HOW-IT-WORKS.md).
+
+## Licence
+
+By contributing you agree that your work is shared under the repository's [MIT licence](../LICENSE).

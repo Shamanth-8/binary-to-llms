@@ -1,6 +1,6 @@
 # CS Core 10 code: cryptography for engineers
 
-Code for [CS Core 10: Cryptography for engineers](../../../cs-core/C10-cryptography.md).
+Code for [CS Core 10: Cryptography for engineers](../../../content/books/cs-core/C10-cryptography.md).
 
 **Teaching-only warning.** Files named `toy_*.py` use tiny numbers and textbook formulas so you
 can see every step. They are deliberately insecure. Never use them to protect real data. For real

@@ -1,6 +1,6 @@
 # Guide G2: Python in depth
 
-**For:** anyone who already writes everyday Python (loops, functions, lists, dicts) and wants to understand how it really works and write it like a professional · **Before this:** [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 7: High-level languages, compilers and interpreters](../07-high-level-languages-compilers-interpreters.md), [Lesson 9: Personal computers and OOP](../09-personal-computers-and-oop.md), [Lesson 12: Choosing a language](../12-choosing-a-language.md) · **Time to read:** about 70 minutes, plus an evening of building
+**For:** anyone who already writes everyday Python (loops, functions, lists, dicts) and wants to understand how it really works and write it like a professional · **Before this:** [Lesson 5: C from scratch](../main-path/05-c-from-scratch.md), [Lesson 7: High-level languages, compilers and interpreters](../main-path/07-high-level-languages-compilers-interpreters.md), [Lesson 9: Personal computers and OOP](../main-path/09-personal-computers-and-oop.md), [Lesson 12: Choosing a language](../main-path/12-choosing-a-language.md) · **Time to read:** about 70 minutes, plus an evening of building
 
 ## What you'll learn
 
@@ -13,7 +13,7 @@
 - Profiling, NumPy vectorisation and dropping to C; testing with pytest; packaging with `pyproject.toml`
 - Build along: `logscope`, a typed, tested, installable log analyser with an asyncio part
 
-All code is in [code/languages/G02-python/](../code/languages/G02-python/README.md).
+All code is in [code/languages/G02-python/](../../../code/languages/G02-python/README.md).
 
 ---
 
@@ -413,7 +413,7 @@ What still needs you: knowing why a data pipeline is slow (section 12), choosing
 
 ## Build along
 
-All code is in [code/languages/G02-python/](../code/languages/G02-python/README.md). Run `01_bytecode.py` to `09_call_c.py` in order; each matches a section above.
+All code is in [code/languages/G02-python/](../../../code/languages/G02-python/README.md). Run `01_bytecode.py` to `09_call_c.py` in order; each matches a section above.
 
 Then build `logscope/`, a log analyser that pulls the whole lesson together:
 
@@ -482,4 +482,4 @@ Success: no issues found in 6 source files
 - **High Performance Python, 2nd edition** by Micha Gorelick and Ian Ozsvald: profiling, NumPy, Cython, multiprocessing and clusters, with measurements.
 - **Structure and Interpretation of Computer Programs** by Harold Abelson and Gerald Jay Sussman: the classic on closures, higher-order functions and interpreters, the ideas behind sections 2 and 4.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

@@ -512,7 +512,7 @@ AI assistants now live in editors and terminals: they explain errors, suggest co
 
 ## Build along
 
-All code is in [`code/00-setup/`](code/00-setup/). It holds two scripts that check every tool this manual uses. They only look: they never install, remove or change anything. Each tool gets one line, `OK` with its version, or `MISSING` with the exact install command for *your* system (they detect Ubuntu and Debian, Fedora, macOS, WSL and Windows).
+All code is in [`code/00-setup/`](../../../code/00-setup/). It holds two scripts that check every tool this manual uses. They only look: they never install, remove or change anything. Each tool gets one line, `OK` with its version, or `MISSING` with the exact install command for *your* system (they detect Ubuntu and Debian, Fedora, macOS, WSL and Windows).
 
 On Linux, WSL or Mac:
 
@@ -627,4 +627,4 @@ Look at line 3, column 5, **and the end of line 2**: the compiler reports where 
 - **The UNIX Programming Environment** by Brian Kernighan and Rob Pike: the 1984 classic on the Unix way of thinking, small tools joined with pipes, from the people who built it.
 - **Advanced Programming in the UNIX Environment** by W. Richard Stevens and Stephen Rago: what the shell is actually doing underneath, with files, processes, signals and terminals at the system-call level. Read it alongside Lesson 8 and the kernel track.
 
-**Previous:** [README](README.md) · **Next:** [Lesson 1: Binary, the language of on and off](01-binary-the-language-of-on-and-off.md)
+**Previous:** [README](../../reference/contents.md) · **Next:** [Lesson 1: Binary, the language of on and off](01-binary-the-language-of-on-and-off.md)

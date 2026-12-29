@@ -1,6 +1,6 @@
 # Track T11: Operating systems and kernel engineering
 
-**For:** anyone who wants to know what really happens below `print()`, and anyone aiming for kernel, systems, embedded Linux or performance roles · **Before this:** [Lesson 3: Machine code and assembly](../03-machine-code-and-assembly.md), [Lesson 4: Hands-on assembly](../04-hands-on-assembly.md), [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 8: Operating systems](../08-operating-systems.md) · **Time:** about 60 minutes to read, 10 to 14 weeks for the roadmap
+**For:** anyone who wants to know what really happens below `print()`, and anyone aiming for kernel, systems, embedded Linux or performance roles · **Before this:** [Lesson 3: Machine code and assembly](../main-path/03-machine-code-and-assembly.md), [Lesson 4: Hands-on assembly](../main-path/04-hands-on-assembly.md), [Lesson 5: C from scratch](../main-path/05-c-from-scratch.md), [Lesson 8: Operating systems](../main-path/08-operating-systems.md) · **Time:** about 60 minutes to read, 10 to 14 weeks for the roadmap
 
 ## What you'll be able to build
 
@@ -9,7 +9,7 @@
 - A "hello world" Linux kernel module with its Makefile
 - A 512-byte boot sector that switches an x86 PC into 32-bit protected mode and writes straight to the screen
 
-All code is in [code/tracks/T11-kernel/](../code/tracks/T11-kernel/README.md). Lesson 8 gave you the big picture; this track opens the box.
+All code is in [code/tracks/T11-kernel/](../../../code/tracks/T11-kernel/README.md). Lesson 8 gave you the big picture; this track opens the box.
 
 ---
 
@@ -20,7 +20,7 @@ All code is in [code/tracks/T11-kernel/](../code/tracks/T11-kernel/README.md). L
 | 1950s | **Batch systems** | Jobs on punched cards ran one after another under a small "monitor" program. No interaction |
 | 1961 to 1964 | **Time-sharing** (CTSS at MIT) | The CPU switches between users so fast that each feels they own the machine. The birth of the scheduler |
 | 1964 to 1969 | **Multics** (MIT, Bell Labs, GE) | Ambitious: folders, protection rings, dynamic linking. Bell Labs left in 1969 |
-| 1969 | **Unix** at Bell Labs | Ken Thompson and Dennis Ritchie wanted a small, simple Multics. Rewritten in C in 1973 ([Lesson 5](../05-c-from-scratch.md)), so it could move to new machines |
+| 1969 | **Unix** at Bell Labs | Ken Thompson and Dennis Ritchie wanted a small, simple Multics. Rewritten in C in 1973 ([Lesson 5](../main-path/05-c-from-scratch.md)), so it could move to new machines |
 | 1977 onward | **BSD** (Berkeley) | Berkeley's Unix added virtual memory and, in 1983, the TCP/IP sockets API that the whole internet still uses. FreeBSD, OpenBSD and NetBSD descend from it |
 | 1987 | **Minix** | Andrew Tanenbaum's small teaching Unix, built as a microkernel, with its full source in his textbook |
 | 1991 | **Linux** | Linus Torvalds, a Helsinki student, posted a hobby kernel inspired by Minix. Under the GPL it grew through volunteers, then companies |
@@ -58,7 +58,7 @@ Why bother? A bug in your program should kill only your program, and one user sh
 
 ## 4. System calls: the only door
 
-A **system call** is a request from user space to the kernel: "open this file", "give me memory", "start a process". On x86-64 Linux, the program puts a number in register `rax` (1 means `write`, 39 means `getpid`), arguments in other registers, and runs the `syscall` instruction. The CPU jumps to ring 0, the kernel does the work, puts the result in `rax` and returns. You did exactly this in assembly in [Lesson 4](../04-hands-on-assembly.md).
+A **system call** is a request from user space to the kernel: "open this file", "give me memory", "start a process". On x86-64 Linux, the program puts a number in register `rax` (1 means `write`, 39 means `getpid`), arguments in other registers, and runs the `syscall` instruction. The CPU jumps to ring 0, the kernel does the work, puts the result in `rax` and returns. You did exactly this in assembly in [Lesson 4](../main-path/04-hands-on-assembly.md).
 
 ```c
 printf("1. printf (C library, buffered)\n");
@@ -243,7 +243,7 @@ Tanenbaum and Torvalds argued about this in public in 1992. Linux softened the m
 4. Reviewers reply inline; you send "v2", "v3" until it is accepted.
 5. Maintainers collect patches in their trees. Linus Torvalds pulls them in a two-week **merge window**, then releases weekly "rc" test versions; a new kernel ships roughly every nine or ten weeks.
 
-**Rust in the kernel** arrived in 6.1. Its ownership rules (see the C vs Rust comparison in [Lesson 12](../12-choosing-a-language.md)) rule out whole classes of memory bugs at compile time. Today it is used mainly for new drivers, with C still the core language.
+**Rust in the kernel** arrived in 6.1. Its ownership rules (see the C vs Rust comparison in [Lesson 12](../main-path/12-choosing-a-language.md)) rule out whole classes of memory bugs at compile time. Today it is used mainly for new drivers, with C still the core language.
 
 ## 13. eBPF: safe programs inside the kernel
 
@@ -432,4 +432,4 @@ Interviews go deep on C, pointers, processes vs threads, locks, virtual memory a
 - **Linux Device Drivers, 3rd edition**, Corbet, Rubini and Kroah-Hartman: the classic driver book. The kernel APIs are dated, but the concepts still hold.
 - **seL4: Formal Verification of an OS Kernel**, Klein and others (SOSP 2009): how a microkernel was proven correct by machine-checked mathematics.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

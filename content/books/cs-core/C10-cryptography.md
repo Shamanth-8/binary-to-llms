@@ -1,6 +1,6 @@
 # CS Core C10: Cryptography for engineers
 
-**For:** anyone who stores passwords, calls an HTTPS API or signs a release, and wants to know what is really protecting them · **Before this:** [Lesson 10](../10-the-internet-and-the-web.md), [CS Core 1](C01-discrete-math-and-logic.md) · **Time to read:** about 50 minutes, plus 2 hours of building
+**For:** anyone who stores passwords, calls an HTTPS API or signs a release, and wants to know what is really protecting them · **Before this:** [Lesson 10](../main-path/10-the-internet-and-the-web.md), [CS Core 1](C01-discrete-math-and-logic.md) · **Time to read:** about 50 minutes, plus 2 hours of building
 
 ## What you'll learn
 
@@ -13,7 +13,7 @@
 - Signatures, certificates and PKI, and how TLS puts all of it together
 - Why "never roll your own crypto" is the most important rule, and which library to use instead
 
-All code is in [code/cs-core/C10-crypto/](../code/cs-core/C10-crypto/README.md).
+All code is in [code/cs-core/C10-crypto/](../../../code/cs-core/C10-crypto/README.md).
 
 > **Teaching-only warning.** Files named `toy_*.py` use tiny numbers and textbook formulas so you can see every step. They are deliberately breakable. Never use them, or anything you write yourself after reading them, to protect real data.
 
@@ -369,7 +369,7 @@ f.decrypt(f.encrypt(b"api settings"))
 
 ## Build along
 
-All files are in [code/cs-core/C10-crypto/](../code/cs-core/C10-crypto/README.md). Every one runs offline.
+All files are in [code/cs-core/C10-crypto/](../../../code/cs-core/C10-crypto/README.md). Every one runs offline.
 
 ```bash
 cd code/cs-core/C10-crypto
@@ -415,4 +415,4 @@ python3 -m pytest -q            # 20 tests
 - **RFC 8446, the TLS 1.3 specification**: https://www.rfc-editor.org/rfc/rfc8446 , the exact handshake and key schedule.
 - **NIST FIPS 203, 204 and 205** (2024): the official ML-KEM, ML-DSA and SLH-DSA specifications.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

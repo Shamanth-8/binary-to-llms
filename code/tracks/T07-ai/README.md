@@ -1,6 +1,6 @@
 # Track 7 code: AI engineering (LLM apps and agents)
 
-Code for [Track 7: AI engineering](../../../tracks/T07-ai-engineering-llm-apps-and-agents.md).
+Code for [Track 7: AI engineering](../../../content/books/tracks/T07-ai-engineering-llm-apps-and-agents.md).
 
 **No paid API is needed.** The LLM parts talk to a free local model through
 [Ollama](https://ollama.com)'s OpenAI-compatible endpoint. Without any model running,

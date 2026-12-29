@@ -1,6 +1,6 @@
 # Track T10: Embedded systems and IoT
 
-**For:** anyone who wants their code to touch the physical world (sensors, motors, cars, appliances, wearables), or an AI/ML student curious about running models on tiny chips · **Before this:** [Lesson 3: Machine code and assembly](../03-machine-code-and-assembly.md), [Lesson 5: C from scratch](../05-c-from-scratch.md), [Lesson 6: C++ from scratch](../06-cpp-from-scratch.md), [Lesson 8: Operating systems](../08-operating-systems.md) · **Time:** 8 to 10 weeks for the roadmap, one weekend for the build-alongs (plus a few days for parts to arrive)
+**For:** anyone who wants their code to touch the physical world (sensors, motors, cars, appliances, wearables), or an AI/ML student curious about running models on tiny chips · **Before this:** [Lesson 3: Machine code and assembly](../main-path/03-machine-code-and-assembly.md), [Lesson 5: C from scratch](../main-path/05-c-from-scratch.md), [Lesson 6: C++ from scratch](../main-path/06-cpp-from-scratch.md), [Lesson 8: Operating systems](../main-path/08-operating-systems.md) · **Time:** 8 to 10 weeks for the roadmap, one weekend for the build-alongs (plus a few days for parts to arrive)
 
 ## What you'll be able to build
 
@@ -8,7 +8,7 @@
 - An ESP32 running MicroPython that reads a temperature sensor and sends readings over Wi-Fi with MQTT, plus a laptop script that shows them live
 - A state machine in C for a pedestrian crossing, the pattern behind most firmware, which runs on your PC with no hardware
 
-All code is in [code/tracks/T10-embedded/](../code/tracks/T10-embedded/README.md). **No hardware yet?** Start with section 7, or try the sketches in a free online simulator such as Wokwi.
+All code is in [code/tracks/T10-embedded/](../../../code/tracks/T10-embedded/README.md). **No hardware yet?** Start with section 7, or try the sketches in a free online simulator such as Wokwi.
 
 ---
 
@@ -18,9 +18,9 @@ An **embedded system** is a computer hidden inside a product: a washing machine,
 
 | Year | Milestone | Why it matters |
 |---|---|---|
-| 1971 | Intel **4004**, built for a calculator | The first commercial single-chip CPU, made for an embedded product ([Lesson 2](../02-logic-gates-and-the-cpu.md)) |
+| 1971 | Intel **4004**, built for a calculator | The first commercial single-chip CPU, made for an embedded product ([Lesson 2](../main-path/02-logic-gates-and-the-cpu.md)) |
 | 1970s to 1980 | First microcontrollers; Intel **8051** (1980) | CPU, memory and I/O on one chip. The 8051 family is still taught in many Indian engineering colleges |
-| 1980s to 1990s | Firmware moves from **assembly** to **C** | C is close enough to the hardware to set single bits in registers, and portable across chips ([Lesson 5](../05-c-from-scratch.md)) |
+| 1980s to 1990s | Firmware moves from **assembly** to **C** | C is close enough to the hardware to set single bits in registers, and portable across chips ([Lesson 5](../main-path/05-c-from-scratch.md)) |
 | 1999 | **MQTT** protocol, first used to monitor oil pipelines; the phrase "Internet of Things" is coined | A tiny messaging protocol for unreliable links, later the IoT standard |
 | 2003 | **FreeRTOS** | A free real-time operating system for doing several jobs on one small chip |
 | 2004 onward | **ARM Cortex-M** chips (later STM32 and many more) | Cheap 32-bit microcontrollers take over from 8-bit ones in industry |
@@ -36,7 +36,7 @@ In embedded, the bottom half of this guide never went away: engineers still read
 **What AI tools do well now**
 
 - **TinyML: AI on the chip itself.** Small neural networks, shrunk with **quantisation** (storing weights as 8-bit integers), now run on microcontrollers with under a megabyte of memory. Examples: wake-word detection, gesture recognition, and spotting a failing motor from its vibration. TensorFlow Lite for Microcontrollers and Edge Impulse are well-known tools.
-- **Edge AI on bigger boards.** Boards like NVIDIA Jetson and phones with neural processing units run vision models locally: lower delay, no internet needed, private data stays on the device ([Lesson 23](../23-open-vs-closed-models-and-running-locally.md)).
+- **Edge AI on bigger boards.** Boards like NVIDIA Jetson and phones with neural processing units run vision models locally: lower delay, no internet needed, private data stays on the device ([Lesson 23](../main-path/23-open-vs-closed-models-and-running-locally.md)).
 - **Coding agents for firmware.** Agents write drivers and state machines, explain unfamiliar code, and answer questions about a 300-page datasheet.
 
 **What still needs a human**
@@ -424,4 +424,4 @@ Record a short video of each one working.
 3. Why does `traffic_light.c` keep `update()` separate from `show()`, and how does that help on real hardware?
 4. Name two ways AI is used in embedded systems today and two things a human engineer must still check.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

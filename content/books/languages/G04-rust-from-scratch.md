@@ -1,6 +1,6 @@
 # Guide G4: Rust from scratch
 
-**For:** anyone who has met pointers in C and wants C's speed without its memory bugs · **Before this:** [Lesson 5: C from scratch](../05-c-from-scratch.md) (pointers, stack and heap, `malloc`/`free`), [Lesson 6: C++ from scratch](../06-cpp-from-scratch.md), [Lesson 12: Choosing a language](../12-choosing-a-language.md) · **Time to read:** about 75 minutes, plus an evening of building
+**For:** anyone who has met pointers in C and wants C's speed without its memory bugs · **Before this:** [Lesson 5: C from scratch](../main-path/05-c-from-scratch.md) (pointers, stack and heap, `malloc`/`free`), [Lesson 6: C++ from scratch](../main-path/06-cpp-from-scratch.md), [Lesson 12: Choosing a language](../main-path/12-choosing-a-language.md) · **Time to read:** about 75 minutes, plus an evening of building
 
 ## What you'll learn
 
@@ -474,7 +474,7 @@ For a Python developer the most useful trick is **PyO3**: write the slow inner l
 
 ## Build along
 
-All code is in [`code/languages/G04-rust/`](../code/languages/G04-rust/). Its README lists every program and what was tested.
+All code is in [`code/languages/G04-rust/`](../../../code/languages/G04-rust/). Its README lists every program and what was tested.
 
 1. `concepts/`: one program per section, `cargo run --bin 01_variables` to `09_unsafe_ffi`.
 2. `compiler-errors/`: five programs that fail on purpose. Compile each with `rustc` and read the error before looking at the lesson.
@@ -546,4 +546,4 @@ A real bug the tests caught: the first version found word characters with `char:
 
 **Previous:** [Guide G3: JavaScript and TypeScript](G03-javascript-and-typescript.md) · **Next:** [Guide G5: Go from scratch](G05-go-from-scratch.md)
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

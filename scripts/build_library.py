@@ -1,27 +1,32 @@
 #!/usr/bin/env python3
-"""Build library/library.json for the Binary to LLMs library.
+"""Build scripts/library.json for the Binary to LLMs library.
 
-The Markdown files stay the source of truth. This script reads them and
-writes one JSON index (the catalogue) that the website build
+The Markdown files in content/ stay the source of truth. This script reads
+them and writes one JSON index (the catalogue) that the website build
 (scripts/build.mjs, run with `npm run build`) turns into the pages in site/:
 
-* timeline.md  -> floors (one per year) and their event plaques
-* every lesson -> books (M main path, C CS core, G language guides, T tracks)
-* glossary.md  -> glossary terms for search
-* README.md    -> "Start here" path, suggested routes and shelf sections
-* updates/     -> the daily notes, listed in the info desk
+* content/floors/<year>.md        -> one floor per year: title, era, books
+                                     (front matter) and the story on its wall
+* content/reference/timeline.md   -> the event plaques on each floor
+* content/books/**                -> books (M main path, C CS core,
+                                     G language guides, T tracks)
+* content/reference/glossary.md   -> glossary terms for search
+* content/reference/contents.md   -> "Start here" path, routes, shelf names
+* content/updates/                -> the daily notes
 
 Floors: a "Basement" for ideas before 1936, then one floor per year from
 1936 to the current year (or the latest year in the timeline, if later).
-A year with no events and no books is a "landing".
+A floor's books are the ones its front matter lists, then any others the
+timeline links from that year. A year with no floor file, no events and no
+books is a "landing".
 
 Standard library only. Deterministic and idempotent: the same Markdown
 always gives byte-for-byte the same library.json, and the file is only
 rewritten when its content changes.
 
 Usage:
-    python3 library/build_library.py          # build (writes if changed)
-    python3 library/build_library.py --check  # exit 1 if library.json is stale
+    python3 scripts/build_library.py          # build (writes if changed)
+    python3 scripts/build_library.py --check  # exit 1 if library.json is stale
 """
 
 from __future__ import annotations
@@ -33,9 +38,18 @@ import re
 import sys
 from pathlib import Path
 
-LIBRARY_DIR = Path(__file__).resolve().parent
-ROOT = LIBRARY_DIR.parent
-OUT = LIBRARY_DIR / "library.json"
+SCRIPTS_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPTS_DIR.parent
+OUT = SCRIPTS_DIR / "library.json"
+
+# Where things live (repository-relative).
+BOOKS_DIR = "content/books"
+FLOORS_DIR = "content/floors"
+UPDATES_DIR = "content/updates"
+CONTENTS = "content/reference/contents.md"   # reading order, routes, shelf names
+TIMELINE = "content/reference/timeline.md"
+GLOSSARY = "content/reference/glossary.md"
+TOPICS = "content/reference/topics.md"
 
 SCHEMA_VERSION = 1
 FIRST_YEAR = 1936          # first numbered floor; earlier years go to the basement
@@ -54,12 +68,12 @@ PARTS = {
 
 # Files that are documents, not books. They open in the reader from the info desk.
 DOCS = [
-    ("README.md", "Welcome and table of contents"),
-    ("timeline.md", "The whole story on one page"),
-    ("glossary.md", "Plain-English definitions"),
-    ("TOPICS.md", "Books still to be written"),
+    (CONTENTS, "Table of contents"),
+    (TIMELINE, "The whole story on one page"),
+    (GLOSSARY, "Plain-English definitions"),
+    (TOPICS, "Books still to be written"),
     ("CHANGELOG.md", "What was added, by date"),
-    ("updates/README.md", "About the daily notes"),
+    (UPDATES_DIR + "/README.md", "About the daily notes"),
 ]
 
 # If README.md has no parsable "Start here" list, this order is used.
@@ -67,7 +81,6 @@ DEFAULT_START_HERE = ["M0", "M1", "M2", "M3", "M7", "M4", "M5", "M6", "G2",
                       "M8", "M9", "M10", "M11", "M12", "M13", "M14", "M15",
                       "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "M24"]
 
-SKIP_DIRS = {"code", "library", "updates", "solutions", "exports", "site", "theme", "scripts", ".git", ".github", "node_modules"}
 
 H1_RE = re.compile(r"^#\s+(?:Lesson|CS Core|Guide|Track|Book)?\s*([MCGT])(\d+)\s*:\s*(.+?)\s*$")
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
@@ -173,13 +186,11 @@ def parse_era_year(era: str) -> int | None:
 # --------------------------------------------------------------------------
 
 def find_lesson_files() -> list[Path]:
-    files = []
-    for path in sorted(ROOT.rglob("*.md")):
-        rel = path.relative_to(ROOT)
-        if any(part in SKIP_DIRS or part.startswith(".") for part in rel.parts[:-1]):
-            continue
-        files.append(path)
-    return files
+    base = ROOT / BOOKS_DIR
+    if not base.is_dir():
+        return []
+    return sorted(p for p in base.rglob("*.md")
+                  if not any(x.startswith(".") for x in p.relative_to(base).parts))
 
 
 def section_after(lines: list[str], heading_re: str) -> list[str]:
@@ -266,8 +277,8 @@ def parse_book(path: Path, path_to_id: dict) -> dict | None:
 
 
 def parse_readme_sections() -> dict:
-    """README.md: ### shelf headings for main-path lessons, keyed by path."""
-    readme = ROOT / "README.md"
+    """contents.md: ### shelf headings for main-path lessons, keyed by path."""
+    readme = ROOT / CONTENTS
     if not readme.exists():
         return {}
     out, heading = {}, ""
@@ -276,7 +287,7 @@ def parse_readme_sections() -> dict:
             heading = strip_md(line.lstrip("#").strip())
             heading = re.sub(r"^Part \d+:\s*", "", heading)
         for _, href in LINK_RE.findall(line):
-            p = resolve("README.md", href)
+            p = resolve(CONTENTS, href)
             if p and p not in out and line.strip().startswith("|"):
                 out[p] = heading
     return out
@@ -301,7 +312,7 @@ def expand_ids(text: str, known: set) -> list[str]:
 
 
 def parse_routes(known: set) -> list[dict]:
-    readme = ROOT / "README.md"
+    readme = ROOT / CONTENTS
     if not readme.exists():
         return []
     lines = section_after(read(readme).split("\n"), r"^##\s+Suggested routes")
@@ -316,8 +327,8 @@ def parse_routes(known: set) -> list[dict]:
 
 
 def parse_start_here(path_to_id: dict, known: set) -> list[str]:
-    """Follow README's 'Start here' list, expanding 'Lessons 1 to 3' and links."""
-    readme = ROOT / "README.md"
+    """Follow contents.md's 'Start here' list, expanding 'Lessons 1 to 3' and links."""
+    readme = ROOT / CONTENTS
     if not readme.exists():
         return [b for b in DEFAULT_START_HERE if b in known]
     lines = section_after(read(readme).split("\n"), r"^##\s+Start here")
@@ -328,7 +339,7 @@ def parse_start_here(path_to_id: dict, known: set) -> list[str]:
         # Visit linked books and "Lesson(s) N to M" mentions in reading order.
         tokens = []
         for m in LINK_RE.finditer(line):
-            p = resolve("README.md", m.group(2))
+            p = resolve(CONTENTS, m.group(2))
             if p in path_to_id:
                 tokens.append((m.start(), [path_to_id[p]]))
         plain = LINK_RE.sub(lambda m: " " * len(m.group(0)), line)
@@ -357,7 +368,7 @@ def parse_start_here(path_to_id: dict, known: set) -> list[str]:
 # --------------------------------------------------------------------------
 
 def parse_timeline(path_to_id: dict) -> tuple[list[dict], list[dict]]:
-    tl = ROOT / "timeline.md"
+    tl = ROOT / TIMELINE
     eras, events = [], []
     if not tl.exists():
         return eras, events
@@ -387,7 +398,7 @@ def parse_timeline(path_to_id: dict) -> tuple[list[dict], list[dict]]:
             learn = cells[2] if len(cells) > 2 else ""
             books, planned = [], []
             for _, href in LINK_RE.findall(learn):
-                p = resolve("timeline.md", href)
+                p = resolve(TIMELINE, href)
                 if p in path_to_id and path_to_id[p] not in books:
                     books.append(path_to_id[p])
             for piece in LINK_RE.sub("", learn).split(","):
@@ -419,7 +430,7 @@ def era_for(year: int, eras: list[dict]) -> int | None:
 # --------------------------------------------------------------------------
 
 def parse_glossary(known: set) -> list[dict]:
-    g = ROOT / "glossary.md"
+    g = ROOT / GLOSSARY
     if not g.exists():
         return []
     terms, group = [], ""
@@ -446,7 +457,7 @@ def parse_glossary(known: set) -> list[dict]:
 
 
 def parse_updates() -> list[dict]:
-    d = ROOT / "updates"
+    d = ROOT / UPDATES_DIR
     if not d.is_dir():
         return []
     out = []
@@ -454,8 +465,89 @@ def parse_updates() -> list[dict]:
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem):
             continue
         h1 = next((l for l in read(p).split("\n") if l.startswith("# ")), "# " + p.stem)
-        out.append({"date": p.stem, "title": strip_md(h1[2:]), "path": f"updates/{p.name}"})
+        out.append({"date": p.stem, "title": strip_md(h1[2:]), "path": f"{UPDATES_DIR}/{p.name}"})
     return out
+
+
+# --------------------------------------------------------------------------
+# Floor files (content/floors/<year>.md)
+# --------------------------------------------------------------------------
+
+def parse_front_matter(text: str) -> tuple[dict, str]:
+    """A tiny YAML subset: `key: value`, quoted strings, numbers, [a, b] lists."""
+    if not text.startswith("---\n"):
+        return {}, text
+    end = text.find("\n---", 4)
+    if end < 0:
+        return {}, text
+    meta = {}
+    for line in text[4:end].split("\n"):
+        m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*?)\s*$", line)
+        if not m:
+            continue
+        key, val = m.group(1), m.group(2)
+        if val.startswith("[") and val.endswith("]"):
+            meta[key] = [v.strip().strip("'\"") for v in val[1:-1].split(",") if v.strip()]
+        elif len(val) >= 2 and val[0] == val[-1] and val[0] in "'\"":
+            meta[key] = val[1:-1]
+        elif re.fullmatch(r"-?\d+", val):
+            meta[key] = int(val)
+        else:
+            meta[key] = val
+    body = text[end + 4:].lstrip("\n")
+    return meta, body
+
+
+def parse_floor_files(known: set, warnings: list) -> dict:
+    """content/floors/*.md -> {floor key: {...}}. Keys are 'basement' or a year."""
+    d = ROOT / FLOORS_DIR
+    out = {}
+    if not d.is_dir():
+        return out
+    for p in sorted(d.glob("*.md")):
+        if p.stem != "basement" and not re.fullmatch(r"\d{4}", p.stem):
+            continue
+        meta, body = parse_front_matter(read(p))
+        key = p.stem
+        rel = p.relative_to(ROOT).as_posix()
+        year = meta.get("year")
+        if key != "basement" and year not in (None, int(key)):
+            warnings.append(f"{rel}: front matter year {year} does not match the file name")
+        books = []
+        for b in meta.get("books") or []:
+            if b in known:
+                if b not in books:
+                    books.append(b)
+            else:
+                warnings.append(f"{rel}: unknown book {b}")
+        title = str(meta.get("title") or "").strip()
+        short = re.sub(r"^(?:\d{4}|Basement)\s*:\s*", "", title).strip()
+        out[key] = {
+            "path": rel,
+            "title": title,
+            "short": short[:1].upper() + short[1:] if short else "",
+            "era_name": str(meta.get("era") or "").strip(),
+            "books": books,
+            "has_story": bool(strip_md(body)),
+        }
+    return out
+
+
+def floor_eras(floor_files: dict) -> list[dict]:
+    """Group consecutive numbered floors by their era name, oldest first."""
+    eras = []
+    for key in sorted(k for k in floor_files if k != "basement"):
+        name = floor_files[key]["era_name"]
+        if not name:
+            continue
+        year = int(key)
+        if eras and eras[-1]["name"] == name:
+            eras[-1]["end"] = year
+        else:
+            eras.append({"n": len(eras) + 1, "name": name, "start": year, "end": year})
+    for e in eras:
+        e["slug"] = re.sub(r"[^a-z0-9]+", "-", e["name"].lower()).strip("-")
+    return eras
 
 
 # --------------------------------------------------------------------------
@@ -487,8 +579,13 @@ def build() -> dict:
         if not b["summary"]:
             warnings.append(f"{b['id']}: no 'What you'll learn' list")
 
-    eras, events = parse_timeline(path_to_id)
-    max_year = max([CURRENT_YEAR] + [e["year"] for e in events])
+    timeline_eras, events = parse_timeline(path_to_id)
+    floor_files = parse_floor_files(known, warnings)
+    max_year = max([CURRENT_YEAR] + [e["year"] for e in events]
+                   + [int(k) for k in floor_files if k != "basement"])
+    # The lift groups floors by the eras named in the floor files; the
+    # timeline's own chapters are the fallback when there are no floor files.
+    eras = floor_eras(floor_files) or timeline_eras
 
     # Where each book appears on the timeline.
     for b in books.values():
@@ -508,18 +605,39 @@ def build() -> dict:
     ordered_ids = sorted(books, key=book_key)
 
     def floor_books(floor_key: str, evs: list[dict]) -> list[str]:
+        """Books the floor file lists, in its order, then the timeline's others."""
+        listed = list(floor_files.get(floor_key, {}).get("books", []))
         ids = {i for e in evs for i in e["books"]}
         ids |= {i for i, b in books.items() if b["floor"] == floor_key}
-        return sorted(ids, key=book_key)
+        return listed + sorted(ids - set(listed), key=book_key)
+
+    def era_of(year: int) -> int | None:
+        if year is None:
+            ff = floor_files.get("basement")
+        else:
+            ff = floor_files.get(str(year))
+        if ff and ff["era_name"]:
+            for e in eras:
+                if e["name"] == ff["era_name"]:
+                    return e["n"]
+        return era_for(year, eras) if year is not None else None
+
+    def story(floor_key: str) -> dict:
+        ff = floor_files.get(floor_key)
+        if not ff:
+            return {"story": None, "short": ""}
+        return {"story": ff["path"] if ff["has_story"] else None, "short": ff["short"], "file": ff["path"]}
 
     floors = []
     base_events = [e for e in events if e["year"] < FIRST_YEAR]
+    bf = floor_files.get("basement", {})
     floors.append({
         "key": "basement",
         "year": None,
         "label": "Basement",
-        "title": f"Ideas before {FIRST_YEAR}",
-        "era": None,
+        "title": bf.get("title") or f"Basement: ideas before {FIRST_YEAR}",
+        "era": era_of(None),
+        **story("basement"),
         "events": base_events,
         "books": floor_books("basement", base_events),
         "new_books": sorted([i for i, b in books.items() if b["floor"] == "basement"], key=book_key),
@@ -529,16 +647,20 @@ def build() -> dict:
         evs = [e for e in events if e["year"] == year]
         key = str(year)
         fb = floor_books(key, evs)
+        ff = floor_files.get(key, {})
+        if not ff:
+            warnings.append(f"no floor file for {year} ({FLOORS_DIR}/{year}.md)")
         floors.append({
             "key": key,
             "year": year,
             "label": key,
-            "title": "",
-            "era": era_for(year, eras),
+            "title": ff.get("title") or key,
+            "era": era_of(year),
+            **story(key),
             "events": evs,
             "books": fb,
             "new_books": sorted([i for i, b in books.items() if b["floor"] == key], key=book_key),
-            "landing": not evs and not fb,
+            "landing": not evs and not fb and not ff,
         })
     for f in floors:
         for e in f["events"]:
@@ -562,6 +684,8 @@ def build() -> dict:
     stats = {
         "floors": len(floors),
         "landings": sum(1 for f in floors if f["landing"]),
+        "floors_with_story": sum(1 for f in floors if f.get("story")),
+        "floors_with_books": sum(1 for f in floors if f["books"]),
         "events": len(events),
         "books": len(books),
         "books_by_part": {p: sum(1 for b in books.values() if b["part"] == p) for p in PARTS},
@@ -580,6 +704,7 @@ def build() -> dict:
         "last_year": max_year,
         "parts": PARTS,
         "eras": eras,
+        "timeline_eras": timeline_eras,
         "floors": floors,
         "reference_wing": reference,
         "books": [books[i] for i in ordered_ids],
@@ -588,6 +713,8 @@ def build() -> dict:
         "glossary": glossary,
         "docs": docs,
         "updates": parse_updates(),
+        "paths": {"books": BOOKS_DIR, "floors": FLOORS_DIR, "updates": UPDATES_DIR, "contents": CONTENTS,
+                  "timeline": TIMELINE, "glossary": GLOSSARY, "topics": TOPICS},
         "code_readmes": sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "code").rglob("README.md")
                                if not any(x.startswith(".") or x == "node_modules" for x in p.relative_to(ROOT).parts))
         if (ROOT / "code").is_dir() else [],
@@ -608,7 +735,7 @@ def main() -> int:
 
     if args.check:
         if old != text:
-            print("library.json is out of date: run python3 library/build_library.py", file=sys.stderr)
+            print("library.json is out of date: run python3 scripts/build_library.py", file=sys.stderr)
             return 1
         return 0
 

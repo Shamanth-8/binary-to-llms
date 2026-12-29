@@ -1,6 +1,6 @@
 # CS Core C5: Computer networks
 
-**For:** anyone who has called an API or deployed a web app and wants to know what happens between "send" and "200 OK" · **Before this:** [Lesson 10](../10-the-internet-and-the-web.md) · **Time to read:** about 65 minutes, plus an hour of building
+**For:** anyone who has called an API or deployed a web app and wants to know what happens between "send" and "200 OK" · **Before this:** [Lesson 10](../main-path/10-the-internet-and-the-web.md) · **Time to read:** about 65 minutes, plus an hour of building
 
 ## What you'll learn
 
@@ -277,7 +277,7 @@ Under `tcpdump`, the echo demo shows section 8 live: `[S]` (SYN), `[S.]` (SYN-AC
 
 ## Build along
 
-All code is in [code/cs-core/C05-networks/](../code/cs-core/C05-networks/README.md). Everything binds and connects to `127.0.0.1` only.
+All code is in [code/cs-core/C05-networks/](../../../code/cs-core/C05-networks/README.md). Everything binds and connects to `127.0.0.1` only.
 
 **1. TCP echo in Python** (two terminals):
 
@@ -367,4 +367,4 @@ Flask, FastAPI and Express do this at the bottom, plus routing, concurrency, har
 - **UNIX Network Programming, Volume 1** by W. Richard Stevens, Bill Fenner and Andrew Rudoff: the reference for the C socket API and server concurrency models.
 - **"Congestion Avoidance and Control"** by Van Jacobson (1988): the paper behind TCP congestion control, written after the early internet's congestion collapses.
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)

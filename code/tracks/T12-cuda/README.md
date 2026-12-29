@@ -1,6 +1,6 @@
 # Track 12 code: GPU programming and CUDA
 
-Code for [Track 12: GPU programming and CUDA](../../../tracks/T12-gpu-programming-and-cuda.md).
+Code for [Track 12: GPU programming and CUDA](../../../content/books/tracks/T12-gpu-programming-and-cuda.md).
 
 > **Important: the CUDA files were NOT run.** There is no NVIDIA GPU or CUDA toolkit where this manual was written. Every `.cu` file has a CPU reference in `ref_check.py` that replays the kernel's exact index arithmetic with NumPy and was run to check the maths. Please run the `.cu` files yourself on Colab or Kaggle (below) and compare with the expected output listed here.
 

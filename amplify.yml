@@ -3,19 +3,10 @@
 version: 1
 frontend:
   phases:
-    preBuild:
-      commands:
-        - nvm install 22
-        - nvm use 22
-        - node --version
-        - npm ci
     build:
       commands:
-        - npm run build
+        - echo "site/ is prebuilt and committed by the daily update; nothing to build"
   artifacts:
     baseDirectory: site
     files:
       - '**/*'
-  cache:
-    paths:
-      - node_modules/**/*

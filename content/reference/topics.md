@@ -1,6 +1,6 @@
 # Topics still to write
 
-The daily update takes the next unchecked item, writes it, ticks it and adds it to the README.
+The daily update takes the next unchecked item, writes it, ticks it, adds it to [contents.md](contents.md) and puts it on its floor in [content/floors/](../floors/).
 Order: top to bottom. Besides one new topic, each daily run also adds missed details to a topic already written and updates the timeline. Sham can reorder this list any time.
 
 ## Next up: beginner foundations (from the 27 Dec 2026 review)
@@ -9,9 +9,9 @@ Order: top to bottom. Besides one new topic, each daily run also adds missed det
 - [ ] G09: Bash and the Linux command line, plus a hands-on Git lab (branch, merge, fix a conflict, open a pull request)
 - [ ] Debugging and reading error messages (tracebacks, print debugging, gdb basics, asking a good question)
 - [ ] Object-oriented programming with code (a hands-on companion to M9)
-- [ ] Answers for every "Check yourself" (collapsible) and worked solutions for every "Try this next" in solutions/
+- [ ] Answers for every "Check yourself" (collapsible) and worked solutions for every "Try this next" in code/solutions/
 - [ ] Build-along code for the main path: M1 base converter, M2 gate and adder simulator, M3 tiny CPU emulator, M11 SQLite lab, M14 first scikit-learn model, M15 NumPy neural net, M17 tiny character-level GPT, M18 prompt evaluation harness
-- [ ] Capstone projects in projects/: gates to CPU emulator to assembler; C library to Python extension; notes app to semantic search to Docker and CI to mobile client
+- [ ] Capstone projects in code/projects/: gates to CPU emulator to assembler; C library to Python extension; notes app to semantic search to Docker and CI to mobile client
 
 ## Next up: topics Sham asked for (27 Dec 2026)
 - [ ] T14: Quantum computing (qubits, gates, Shor and Grover, Qiskit build-along, post-quantum crypto, where it stands)

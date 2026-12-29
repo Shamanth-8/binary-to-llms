@@ -1,6 +1,6 @@
 # Track T5: Data analysis and business intelligence
 
-**For:** students aiming at data analyst, business analyst or BI roles, or anyone who wants to turn raw data into decisions · **Before this:** [Lesson 11](../11-data-databases-and-sql.md), [Lesson 12](../12-choosing-a-language.md), and the "data" parts of [Lesson 14](../14-classic-ai-and-machine-learning.md) · **Time:** 4 to 6 weeks at a few hours a day
+**For:** students aiming at data analyst, business analyst or BI roles, or anyone who wants to turn raw data into decisions · **Before this:** [Lesson 11](../main-path/11-data-databases-and-sql.md), [Lesson 12](../main-path/12-choosing-a-language.md), and the "data" parts of [Lesson 14](../main-path/14-classic-ai-and-machine-learning.md) · **Time:** 4 to 6 weeks at a few hours a day
 
 ## What you'll be able to build
 
@@ -10,7 +10,7 @@
 - The same analysis as an interactive dashboard in Power BI or Looker Studio
 - A portfolio project you can explain line by line in an interview
 
-All the code is in [`code/tracks/T05-data/`](../code/tracks/T05-data/). The data is synthetic: a made-up store chain with 150 customers, 10 products and 600 orders in 2026.
+All the code is in [`code/tracks/T05-data/`](../../../code/tracks/T05-data/). The data is synthetic: a made-up store chain with 150 customers, 10 products and 600 orders in 2026.
 
 ---
 
@@ -20,7 +20,7 @@ Businesses have always asked the same questions: what sold, who bought, what cha
 
 | Year | Milestone | Why it mattered |
 |---|---|---|
-| 1970s | Relational model and SQL at IBM ([Lesson 11](../11-data-databases-and-sql.md)) | A standard way to ask questions of stored data |
+| 1970s | Relational model and SQL at IBM ([Lesson 11](../main-path/11-data-databases-and-sql.md)) | A standard way to ask questions of stored data |
 | 1979 | **VisiCalc**, the first spreadsheet for personal computers | Managers could model numbers themselves; it sold many Apple II computers |
 | 1983 | **Lotus 1-2-3** | The spreadsheet that ruled the IBM PC era |
 | 1985 | **Microsoft Excel** (first on the Mac; Windows in 1987) | Became the default analysis tool of every office, and still is |
@@ -98,7 +98,7 @@ My direct recommendation: **SQL, Excel, pandas and Power BI**, in that order, an
 **Stage 4: job-ready (week 5 to 6)**
 - One end-to-end project on a public dataset (Kaggle, data.gov.in) with a written summary
 - A/B testing basics, cohort analysis, funnel analysis
-- Git and GitHub for your SQL and notebooks ([Lesson 13](../13-how-modern-software-is-built.md))
+- Git and GitHub for your SQL and notebooks ([Lesson 13](../main-path/13-how-modern-software-is-built.md))
 - Practise SQL interview questions out loud, explaining your reasoning
 
 ---
@@ -449,4 +449,4 @@ Next: move on to [Track 6: Machine learning engineering](T06-machine-learning-en
 3. Why should `Revenue` be a DAX measure rather than a calculated column?
 4. An AI assistant writes a query whose total revenue is 20% higher than your SQL total. What two things would you check first?
 
-**Back to:** [README](../README.md)
+**Back to:** [README](../../reference/contents.md)
