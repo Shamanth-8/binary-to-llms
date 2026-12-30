@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="../assets/style.css?v=66dc10cdb4">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/javascript.html" data-prev="languages/crystal.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -43,7 +45,7 @@
 <div class="open-cover leather-6" aria-hidden="true"><span>Python</span></div>
 <article class="topic-page">
 <header class="topic-head"><h1>Python</h1><p class="lead">Reads almost like English, and is the first language of AI and data.</p></header>
-<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-and-phd-level">Master&#39;s and PhD</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
 <div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>Python puts readability first. Indentation shows the structure, and a huge standard library covers most everyday jobs. Heavy number work is handed to fast C code underneath, which is why a slow language can train very large AI models.</p>
@@ -77,62 +79,279 @@
 <li>Read three error messages slowly and fix what they point at</li>
 </ol>
 <p><strong>Build this first:</strong> A script that sorts your Downloads folder by file type.</p>
+<h4 id="theory">Theory<a class="h-anchor" href="#theory" aria-label="Link to this section">#</a></h4>
+<p>Python is a language that reads almost like English, which is why so many people learn it first and why scientists, data analysts and AI engineers use it every day. You write instructions in a file ending in <code>.py</code> and run it with <code>python3 file.py</code>; Python reads your code one line at a time and carries it out, so you see results immediately.</p>
+<p>The building blocks are <strong>variables</strong> (<code>name = &quot;Asha&quot;</code>), <strong>types</strong> (<code>int</code> for whole numbers, <code>float</code> for decimals, <code>str</code> for text, <code>bool</code> for True or False), <strong>choices</strong> with <code>if</code>, <code>elif</code> and <code>else</code>, and <strong>loops</strong> with <code>for</code> and <code>while</code>. Python uses <strong>indentation</strong> (four spaces) to show which lines belong inside a loop or an <code>if</code>; there are no curly brackets.</p>
+<p>A <strong>function</strong> groups steps under a name: <code>def greet(name): return &quot;Hello &quot; + name</code>. A <strong>list</strong> holds values in order (<code>[3, 1, 2]</code>), and has useful tools built in: <code>len()</code>, <code>sorted()</code>, <code>sum()</code>, <code>max()</code>. <strong>f-strings</strong> put values inside text: <code>f&quot;Total: {total}&quot;</code>.</p>
+<p>When something goes wrong Python prints a <strong>traceback</strong>. Read it from the bottom up: the last line is the error type and message, and the lines above show the file and line number. Most beginner errors are typos, wrong indentation, or mixing text and numbers.</p>
+<h4 id="worked-example">Worked example<a class="h-anchor" href="#worked-example" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Your Downloads folder is a mess of PDFs, photos and zip files. A short Python script can sort the names by file type.</p>
+</blockquote>
+<ol>
+<li>Make a list of file names (here a sample list, so it is safe to run).</li>
+<li>For each name, take the part after the last dot: the extension.</li>
+<li>Use a dictionary to group names by extension.</li>
+<li>Print each group with how many files it has. The real version would use <code>pathlib</code> to move files into folders.</li>
+</ol>
+<h4 id="code">Code<a class="h-anchor" href="#code" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">files = [<span class="hljs-string">&quot;notes.pdf&quot;</span>, <span class="hljs-string">&quot;trip.jpg&quot;</span>, <span class="hljs-string">&quot;resume.pdf&quot;</span>, <span class="hljs-string">&quot;song.mp3&quot;</span>, <span class="hljs-string">&quot;setup.zip&quot;</span>, <span class="hljs-string">&quot;selfie.jpg&quot;</span>, <span class="hljs-string">&quot;README&quot;</span>]
+
+groups = {}
+<span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> files:
+    ext = name.rsplit(<span class="hljs-string">&quot;.&quot;</span>, <span class="hljs-number">1</span>)[-<span class="hljs-number">1</span>].lower() <span class="hljs-keyword">if</span> <span class="hljs-string">&quot;.&quot;</span> <span class="hljs-keyword">in</span> name <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;no-extension&quot;</span>
+    groups.setdefault(ext, []).append(name)
+
+<span class="hljs-keyword">for</span> ext, names <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(groups.items()):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{ext:<span class="hljs-number">13</span>}</span> <span class="hljs-subst">{<span class="hljs-built_in">len</span>(names)}</span> file(s): <span class="hljs-subst">{<span class="hljs-string">&#x27;, &#x27;</span>.join(names)}</span>&quot;</span>)
+
+marks = [<span class="hljs-number">78</span>, <span class="hljs-number">91</span>, <span class="hljs-number">64</span>, <span class="hljs-number">85</span>]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;average <span class="hljs-subst">{<span class="hljs-built_in">sum</span>(marks) / <span class="hljs-built_in">len</span>(marks):<span class="hljs-number">.1</span>f}</span>, best <span class="hljs-subst">{<span class="hljs-built_in">max</span>(marks)}</span>, sorted <span class="hljs-subst">{<span class="hljs-built_in">sorted</span>(marks)}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Files grouped by type with a count for each, then an average, best mark and sorted list using Python&#39;s built-in functions.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">jpg           2 file(s): trip.jpg, selfie.jpg
+mp3           1 file(s): song.mp3
+no-extension  1 file(s): README
+pdf           2 file(s): notes.pdf, resume.pdf
+zip           1 file(s): setup.zip
+average 79.5, best 91, sorted [64, 78, 85, 91]</code></pre></div>
+<h4 id="try-it-yourself">Try it yourself<a class="h-anchor" href="#try-it-yourself" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Change the code so it prints only the groups with more than one file. <details class="answer"><summary>Show answer</summary><span>add <code>if len(names) &gt; 1:</code> before the <code>print</code> inside the second loop; it shows jpg and pdf</span></details></li>
+<li>What does <code>&quot;report.final.PDF&quot;.rsplit(&quot;.&quot;, 1)[-1].lower()</code> give? <details class="answer"><summary>Show answer</summary><span><code>pdf</code>: <code>rsplit</code> with 1 splits only at the last dot, and <code>lower()</code> makes the case match</span></details></li>
+</ol>
+<h4 id="common-mistakes">Common mistakes<a class="h-anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Mixing tabs and spaces for indentation, which causes <code>IndentationError</code>; set your editor to insert four spaces.</li>
+<li>Naming a file after a module you import, such as <code>random.py</code>, so Python imports your file instead of the real module.</li>
+<li>Forgetting that <code>input()</code> returns text: <code>int(input())</code> is needed before doing maths.</li>
+</ul>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Lists, dictionaries and functions</li>
 <li>Read files and handle errors</li>
 <li>Use packages in a virtual environment</li>
 </ul>
+<h4 id="theory-1">Theory<a class="h-anchor" href="#theory-1" aria-label="Link to this section">#</a></h4>
+<p><strong>Dictionaries</strong> map keys to values (<code>{&quot;tea&quot;: 15}</code>) and give near-instant lookup by key. <strong>Sets</strong> hold unique values and answer &quot;is this in it?&quot; quickly. <strong>Tuples</strong> are fixed lists, good for pairs such as <code>(latitude, longitude)</code>. Choosing the right structure often makes code both simpler and faster.</p>
+<p><strong>Comprehensions</strong> build lists and dictionaries in one readable line: <code>[x * x for x in nums if x &gt; 0]</code>. Files are read and written with <code>open()</code> inside a <code>with</code> block, which closes the file even if an error happens. The <code>csv</code> and <code>json</code> modules read the two most common data formats.</p>
+<p><strong>Exceptions</strong> are handled with <code>try</code> and <code>except</code>. Catch only specific errors (<code>ValueError</code>, <code>FileNotFoundError</code>) so real bugs still show up. You can raise your own with <code>raise ValueError(&quot;amount must be positive&quot;)</code>.</p>
+<p>Real projects use <strong>packages</strong>. Make a <strong>virtual environment</strong> per project (<code>python3 -m venv .venv</code>, then activate it) and install packages with <code>pip</code>, writing them in <code>requirements.txt</code> so others can repeat your setup. The standard library already covers a lot: <code>pathlib</code>, <code>datetime</code>, <code>collections</code>, <code>statistics</code>, <code>json</code>.</p>
+<h4 id="worked-example-1">Worked example<a class="h-anchor" href="#worked-example-1" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A small coaching centre keeps student marks in a CSV file and wants each student&#39;s average and a JSON report for its website.</p>
+</blockquote>
+<ol>
+<li>Read the CSV rows with <code>csv.DictReader</code> (here from a string, so the example is self-contained).</li>
+<li>Convert marks to numbers, skipping any row that is not a number with <code>try</code> and <code>except ValueError</code>.</li>
+<li>Group marks by student in a dictionary and average them with a comprehension.</li>
+<li>Write the result as JSON.</li>
+</ol>
+<h4 id="code-1">Code<a class="h-anchor" href="#code-1" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> csv, io, json
+<span class="hljs-keyword">from</span> statistics <span class="hljs-keyword">import</span> mean
+
+raw = <span class="hljs-string">&quot;&quot;&quot;student,subject,mark
+Asha,Maths,88
+Asha,Physics,92
+Ravi,Maths,71
+Ravi,Physics,absent
+Meera,Maths,95
+Meera,Physics,89&quot;&quot;&quot;</span>
+
+marks, skipped = {}, []
+<span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> csv.DictReader(io.StringIO(raw)):
+    <span class="hljs-keyword">try</span>:
+        marks.setdefault(row[<span class="hljs-string">&quot;student&quot;</span>], []).append(<span class="hljs-built_in">int</span>(row[<span class="hljs-string">&quot;mark&quot;</span>]))
+    <span class="hljs-keyword">except</span> ValueError:
+        skipped.append(<span class="hljs-string">f&quot;<span class="hljs-subst">{row[<span class="hljs-string">&#x27;student&#x27;</span>]}</span> <span class="hljs-subst">{row[<span class="hljs-string">&#x27;subject&#x27;</span>]}</span>&quot;</span>)
+
+report = {name: <span class="hljs-built_in">round</span>(mean(m), <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> name, m <span class="hljs-keyword">in</span> marks.items()}      <span class="hljs-comment"># dict comprehension</span>
+toppers = <span class="hljs-built_in">sorted</span>(report, key=report.get, reverse=<span class="hljs-literal">True</span>)[:<span class="hljs-number">2</span>]
+<span class="hljs-built_in">print</span>(json.dumps({<span class="hljs-string">&quot;averages&quot;</span>: report, <span class="hljs-string">&quot;top_two&quot;</span>: toppers, <span class="hljs-string">&quot;skipped&quot;</span>: skipped}, indent=<span class="hljs-number">2</span>))</code></pre></div>
+<p><strong>What you should see:</strong> A JSON report with each student&#39;s average, the top two, and the one row that was skipped because it said &quot;absent&quot; instead of a number.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">{
+  &quot;averages&quot;: {
+    &quot;Asha&quot;: 90,
+    &quot;Ravi&quot;: 71,
+    &quot;Meera&quot;: 92
+  },
+  &quot;top_two&quot;: [
+    &quot;Meera&quot;,
+    &quot;Asha&quot;
+  ],
+  &quot;skipped&quot;: [
+    &quot;Ravi Physics&quot;
+  ]
+}</code></pre></div>
+<h4 id="try-it-yourself-1">Try it yourself<a class="h-anchor" href="#try-it-yourself-1" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Rewrite the averages without a comprehension, using a normal <code>for</code> loop. <details class="answer"><summary>Show answer</summary><span><code>report = {}</code> then <code>for name, m in marks.items(): report[name] = round(mean(m), 1)</code></span></details></li>
+<li>Why is <code>except ValueError</code> better here than a bare <code>except</code>? <details class="answer"><summary>Show answer</summary><span>it catches only the expected problem (text that is not a number); a typo such as a wrong column name would still raise KeyError and be noticed</span></details></li>
+</ol>
+<h4 id="common-mistakes-1">Common mistakes<a class="h-anchor" href="#common-mistakes-1" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Installing packages globally instead of in a virtual environment, so projects clash.</li>
+<li>Opening files without <code>with</code>, then forgetting to close them.</li>
+<li>Using a list to check membership in a loop (<code>if x in big_list</code>) when a set would be thousands of times faster.</li>
+</ul>
+<h4 id="diagram">Diagram<a class="h-anchor" href="#diagram" aria-label="Link to this section">#</a></h4>
+<p>How the marks report flows from raw file to output:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    A[CSV text] --&gt; B[csv.DictReader: one dict per row]
+    B --&gt; C{mark is a number?}
+    C -- yes --&gt; D[Add to that student&#39;s list]
+    C -- no --&gt; E[Record as skipped]
+    D --&gt; F[Average per student]
+    F --&gt; G[JSON report]</pre></figure>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Generators, decorators and type hints</li>
 <li>Profile and speed up code</li>
 <li>Test and package a library</li>
 </ul>
-<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<h4 id="theory-2">Theory<a class="h-anchor" href="#theory-2" aria-label="Link to this section">#</a></h4>
+<p><strong>Generators</strong> produce values one at a time with <code>yield</code>, so you can process huge files or endless streams without loading everything into memory. <strong>Iterators</strong> are the protocol behind every <code>for</code> loop, and the <code>itertools</code> module combines them.</p>
+<p><strong>Decorators</strong> wrap a function to add behaviour (timing, caching, logging, permission checks) without changing its code: <code>@functools.lru_cache</code> remembers results. <strong>Context managers</strong> (<code>with</code>) guarantee clean-up. <strong>Classes</strong> and <strong>dataclasses</strong> bundle data with behaviour; prefer simple dataclasses when you mostly hold data.</p>
+<p><strong>Type hints</strong> (<code>def total(prices: list[float]) -&gt; float:</code>) document intent and let tools such as mypy catch mistakes before running. <strong>Testing</strong> with pytest and <strong>profiling</strong> with <code>cProfile</code> or <code>time.perf_counter</code> tell you whether code is correct and where it is slow. Measure before optimising.</p>
+<p>For speed, the usual order is: a better algorithm, then built-ins and the right data structure, then NumPy (array operations in C), then compiled code. <strong>asyncio</strong> lets one program wait on many network calls at once.</p>
+<h4 id="worked-example-2">Worked example<a class="h-anchor" href="#worked-example-2" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A logistics company has a log of millions of delivery events and needs the average delivery time per city without running out of memory.</p>
+</blockquote>
+<ol>
+<li>Read events with a <strong>generator</strong>, one at a time, instead of loading the whole file.</li>
+<li>Keep running totals per city, not a list of every value.</li>
+<li>Time the work with a <strong>decorator</strong>, so the measuring code stays separate from the logic.</li>
+<li>Compare a slow approach and a fast one on the same data.</li>
+</ol>
+<h4 id="code-2">Code<a class="h-anchor" href="#code-2" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> random, time
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> defaultdict
+<span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> wraps
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">timed</span>(<span class="hljs-params">fn</span>):
+<span class="hljs-meta">    @wraps(<span class="hljs-params">fn</span>)</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">wrapper</span>(<span class="hljs-params">*args, **kwargs</span>):
+        start = time.perf_counter()
+        result = fn(*args, **kwargs)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{fn.__name__}</span> took <span class="hljs-subst">{(time.perf_counter() - start) * <span class="hljs-number">1000</span>:<span class="hljs-number">.0</span>f}</span> ms&quot;</span>)
+        <span class="hljs-keyword">return</span> result
+    <span class="hljs-keyword">return</span> wrapper
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">delivery_events</span>(<span class="hljs-params">n, seed=<span class="hljs-number">1</span></span>):              <span class="hljs-comment"># a generator: one event at a time</span>
+    rng = random.Random(seed)
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        city = rng.choice([<span class="hljs-string">&quot;Bengaluru&quot;</span>, <span class="hljs-string">&quot;Pune&quot;</span>, <span class="hljs-string">&quot;Delhi&quot;</span>])
+        typical = {<span class="hljs-string">&quot;Bengaluru&quot;</span>: <span class="hljs-number">48</span>, <span class="hljs-string">&quot;Pune&quot;</span>: <span class="hljs-number">35</span>, <span class="hljs-string">&quot;Delhi&quot;</span>: <span class="hljs-number">41</span>}[city]
+        <span class="hljs-keyword">yield</span> city, <span class="hljs-built_in">max</span>(<span class="hljs-number">5.0</span>, rng.gauss(typical, <span class="hljs-number">12</span>))
+
+<span class="hljs-meta">@timed</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">averages</span>(<span class="hljs-params">events</span>):
+    total, count = defaultdict(<span class="hljs-built_in">float</span>), defaultdict(<span class="hljs-built_in">int</span>)
+    <span class="hljs-keyword">for</span> city, minutes <span class="hljs-keyword">in</span> events:
+        total[city] += minutes
+        count[city] += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> {c: <span class="hljs-built_in">round</span>(total[c] / count[c], <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(total)}
+
+<span class="hljs-built_in">print</span>(averages(delivery_events(<span class="hljs-number">300_000</span>)))
+
+<span class="hljs-meta">@timed</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">slow_unique</span>(<span class="hljs-params">n</span>):
+    seen = []
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        <span class="hljs-keyword">if</span> i % <span class="hljs-number">500</span> <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> seen: seen.append(i % <span class="hljs-number">500</span>)     <span class="hljs-comment"># list lookups: slow</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(seen)
+
+<span class="hljs-meta">@timed</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fast_unique</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>({i % <span class="hljs-number">500</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)})              <span class="hljs-comment"># a set: fast</span>
+<span class="hljs-built_in">print</span>(slow_unique(<span class="hljs-number">200_000</span>), fast_unique(<span class="hljs-number">200_000</span>))</code></pre></div>
+<p><strong>What you should see:</strong> Averages for 300,000 events computed in one pass with almost no memory, then the same unique count done with a list and with a set. The set version is many times faster (exact times depend on your machine).</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">averages took 280 ms
+{&#39;Bengaluru&#39;: 48.0, &#39;Delhi&#39;: 41.0, &#39;Pune&#39;: 35.0}
+slow_unique took 264 ms
+fast_unique took 7 ms
+500 500</code></pre></div>
+<h4 id="try-it-yourself-2">Try it yourself<a class="h-anchor" href="#try-it-yourself-2" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why does <code>delivery_events</code> use almost no memory even for 300,000 events? <details class="answer"><summary>Show answer</summary><span>it yields one event at a time and the caller keeps only running totals, so no list of all events ever exists</span></details></li>
+<li>Add type hints to <code>averages</code>. <details class="answer"><summary>Show answer</summary><span><code>def averages(events: Iterable[tuple[str, float]]) -&gt; dict[str, float]:</code> with <code>from collections.abc import Iterable</code></span></details></li>
+</ol>
+<h4 id="common-mistakes-2">Common mistakes<a class="h-anchor" href="#common-mistakes-2" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Optimising before measuring; profile first, because the slow part is rarely where you guess.</li>
+<li>Using mutable default arguments (<code>def f(items=[])</code>), which share one list across calls; use <code>None</code> and create it inside.</li>
+<li>Catching exceptions inside generators and silently dropping bad records, so data loss goes unnoticed.</li>
+</ul>
+<h3 id="level-4-masters-and-phd-level">Level 4: Master&#39;s and PhD level<a class="h-anchor" href="#level-4-masters-and-phd-level" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>How interpreters and just-in-time compilers work</li>
 <li>Array computing</li>
 <li>Reproducible research code</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Speed up one real script in three ways, such as better algorithms, NumPy and compiled code, and explain each gain.</p>
-<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
-<p><strong>1. Beginner.</strong> Python reads almost like English, so it is the usual first language. Learn variables, numbers and strings, <code>if</code>, <code>for</code> and <code>while</code>, and lists and dictionaries. Indentation (spaces at the start of a line) shows which lines belong together.</p>
-<p><strong>2. Confident.</strong> Write functions, read and write files, handle errors with <code>try</code> and <code>except</code>, and use modules from the standard library. Learn virtual environments and <code>pip</code>, then a few key libraries for your field (pandas for data, requests for the web).</p>
-<p><strong>3. Advanced.</strong> Advanced Python: classes and dataclasses, generators and iterators, decorators, context managers (<code>with</code>), type hints checked by a tool, testing with pytest, and <code>asyncio</code> for many network tasks at once. Know when to reach for NumPy because pure loops are slow.</p>
-<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: how CPython runs code (bytecode, reference counting, the GIL and its removal in newer versions), writing C or Rust extensions, packaging, and profiling large programs.</p>
-<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
-<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> dataclasses <span class="hljs-keyword">import</span> dataclass
-<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
-<span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> lru_cache
+<h4 id="theory-3">Theory<a class="h-anchor" href="#theory-3" aria-label="Link to this section">#</a></h4>
+<p>At master&#39;s and PhD level you study how Python itself works. <strong>CPython</strong> compiles your code to <strong>bytecode</strong>, a list of simple instructions for a virtual machine, and runs it in a loop. The <code>dis</code> module shows that bytecode. Every value is an object with a type and a <strong>reference count</strong>; memory is freed when the count reaches zero, plus a cycle collector for loops of references.</p>
+<p>The <strong>GIL</strong> (global interpreter lock) has long let only one thread run Python bytecode at a time, which is why CPU-heavy threads did not speed up. Python 3.13 added an optional free-threaded build without the GIL, and later versions continue that work; research and engineering now focus on making it fast and safe.</p>
+<p>For scientific computing, <strong>array programming</strong> (NumPy, then JAX and PyTorch) moves loops into compiled code and onto GPUs. <strong>Just-in-time compilers</strong> (PyPy, Numba, and CPython&#39;s own experimental JIT) turn hot code into machine code while the program runs.</p>
+<p><strong>Reproducible research code</strong> is a discipline: pinned environments, fixed random seeds, data and code under version control, and tests for numerical results, so that someone else can rerun your paper&#39;s numbers.</p>
+<h4 id="worked-example-3">Worked example<a class="h-anchor" href="#worked-example-3" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A research student&#39;s simulation takes four hours. Before buying a bigger computer, they look at what Python actually does for one line of it.</p>
+</blockquote>
+<ol>
+<li>Use <code>dis</code> to see the bytecode for the inner loop.</li>
+<li>Count how many instructions run per element: each one costs time in the interpreter loop.</li>
+<li>Move the loop into a vectorised operation or a JIT-compiled function, so the work happens in machine code.</li>
+<li>Check results match to the expected precision, then measure again.</li>
+</ol>
+<h4 id="code-3">Code<a class="h-anchor" href="#code-3" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> dis, sys
 
-<span class="hljs-meta">@dataclass</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Order</span>:
-    dish: <span class="hljs-built_in">str</span>
-    price: <span class="hljs-built_in">int</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dot</span>(<span class="hljs-params">a, b</span>):
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> x, y <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(a, b):
+        total += x * y
+    <span class="hljs-keyword">return</span> total
 
-orders = [Order(<span class="hljs-string">&quot;dosa&quot;</span>, <span class="hljs-number">60</span>), Order(<span class="hljs-string">&quot;idli&quot;</span>, <span class="hljs-number">40</span>), Order(<span class="hljs-string">&quot;dosa&quot;</span>, <span class="hljs-number">60</span>), Order(<span class="hljs-string">&quot;vada&quot;</span>, <span class="hljs-number">30</span>)]
-popular = Counter(o.dish <span class="hljs-keyword">for</span> o <span class="hljs-keyword">in</span> orders)                      <span class="hljs-comment"># count with one line</span>
-total = <span class="hljs-built_in">sum</span>(o.price <span class="hljs-keyword">for</span> o <span class="hljs-keyword">in</span> orders)                           <span class="hljs-comment"># a generator expression</span>
-<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;most ordered: <span class="hljs-subst">{popular.most_common(<span class="hljs-number">1</span>)[<span class="hljs-number">0</span>]}</span>, takings Rs <span class="hljs-subst">{total}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;bytecode for dot():&quot;</span>)
+ops = [ins.opname <span class="hljs-keyword">for</span> ins <span class="hljs-keyword">in</span> dis.get_instructions(dot)]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot; &quot;</span>, <span class="hljs-string">&quot; &quot;</span>.join(ops[:<span class="hljs-number">14</span>]), <span class="hljs-string">&quot;...&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;instructions in the function body:&quot;</span>, <span class="hljs-built_in">len</span>(ops))
 
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">squares</span>():                                                 <span class="hljs-comment"># a generator: values on demand</span>
-    n = <span class="hljs-number">1</span>
-    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
-        <span class="hljs-keyword">yield</span> n * n
-        n += <span class="hljs-number">1</span>
-
-gen = squares()
-<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;first five squares:&quot;</span>, [<span class="hljs-built_in">next</span>(gen) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">5</span>)])
-
-<span class="hljs-meta">@lru_cache(<span class="hljs-params">maxsize=<span class="hljs-literal">None</span></span>)                                       </span><span class="hljs-comment"># a decorator that remembers answers</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">fib</span>(<span class="hljs-params">n</span>):
-    <span class="hljs-keyword">return</span> n <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span> <span class="hljs-keyword">else</span> fib(n - <span class="hljs-number">1</span>) + fib(n - <span class="hljs-number">2</span>)
-<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;fib(90) =&quot;</span>, fib(<span class="hljs-number">90</span>))</code></pre></div>
-<p><strong>What you should see:</strong> A dataclass with counting in one line, a generator that makes squares only when asked, and a decorator that makes a slow recursive function instant.</p>
-<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">most ordered: (&#39;dosa&#39;, 2), takings Rs 190
-first five squares: [1, 4, 9, 16, 25]
-fib(90) = 2880067194370816120</code></pre></div>
+x = [<span class="hljs-number">1.0</span>, <span class="hljs-number">2.0</span>, <span class="hljs-number">3.0</span>]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;reference count of a fresh list (as seen by getrefcount):&quot;</span>, sys.getrefcount(x))
+y = x
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;after y = x:&quot;</span>, sys.getrefcount(x))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;GIL enabled in this interpreter:&quot;</span>, <span class="hljs-built_in">getattr</span>(sys, <span class="hljs-string">&quot;_is_gil_enabled&quot;</span>, <span class="hljs-keyword">lambda</span>: <span class="hljs-literal">True</span>)())</code></pre></div>
+<p><strong>What you should see:</strong> The bytecode instructions the interpreter runs for every element of the loop, how a reference count rises when a second name points at the same list, and whether this Python build has the GIL (the exact opcodes depend on your Python version).</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">bytecode for dot():
+  RESUME LOAD_CONST STORE_FAST LOAD_GLOBAL LOAD_FAST_LOAD_FAST CALL GET_ITER FOR_ITER UNPACK_SEQUENCE STORE_FAST_STORE_FAST LOAD_FAST_LOAD_FAST LOAD_FAST BINARY_OP BINARY_OP ...
+instructions in the function body: 20
+reference count of a fresh list (as seen by getrefcount): 2
+after y = x: 3
+GIL enabled in this interpreter: True</code></pre></div>
+<h4 id="try-it-yourself-3">Try it yourself<a class="h-anchor" href="#try-it-yourself-3" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why does <code>sys.getrefcount(x)</code> show one more than you might expect? <details class="answer"><summary>Show answer</summary><span>passing <code>x</code> to the function creates a temporary reference for the duration of the call</span></details></li>
+<li>Why does vectorising <code>dot</code> with NumPy make it much faster? <details class="answer"><summary>Show answer</summary><span>the loop runs inside compiled C code over contiguous memory, so the interpreter&#39;s per-element bytecode overhead disappears</span></details></li>
+</ol>
+<h4 id="common-mistakes-3">Common mistakes<a class="h-anchor" href="#common-mistakes-3" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Assuming threads speed up CPU-bound Python on a standard build; use processes, vectorisation or the free-threaded build and measure.</li>
+<li>Comparing benchmark results across Python versions without noting the version, since bytecode and speed change between releases.</li>
+<li>Publishing research numbers without pinned package versions and seeds, so nobody can reproduce them.</li>
+</ul>
+<h4 id="diagram-1">Diagram<a class="h-anchor" href="#diagram-1" aria-label="Link to this section">#</a></h4>
+<p>What happens between your source file and the CPU in CPython:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    S[source .py] --&gt; P[parser: syntax tree]
+    P --&gt; C[compiler: bytecode]
+    C --&gt; V[virtual machine loop]
+    V --&gt; O[objects with reference counts]
+    V --&gt; J[optional JIT: machine code for hot paths]</pre></figure>
+<h4 id="research-questions">Research questions<a class="h-anchor" href="#research-questions" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>How fast can free-threaded CPython become, and what breaks in existing C extensions without the GIL?</li>
+<li>When do just-in-time compilers for dynamic languages beat ahead-of-time compilation, and why?</li>
+<li>What practices actually make research code reproducible years later, measured on published papers?</li>
+</ul>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>

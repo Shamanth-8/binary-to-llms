@@ -2,6 +2,8 @@
 
 One line per change, newest first.
 
+- 2026-12-30: Daily update. Deep pages (four levels, each with theory, a worked real-life example, tested code with real output, exercises, common mistakes and diagrams): Programming basics, Computer architecture, Python and SQL. Lesson M0 deepened: level signposts, a real-life example in every section, a Git diagram, two new exercises and a new section 16 on what the shell does when you press Enter. History floors 1938 and 1939 completed with full stories, shelves, diagrams and runnable "Try this" programs. Daily note on Ruby 4.1, Space Grade Linux, the Velox Foundation and AAIF; timeline and glossary updated.
+
 - 2026-12-29: Diagrams: Mermaid flowcharts and sequence diagrams now draw on the website (first ones in T14 and T15). The daily plan now also completes 2 history floors a day, adds missing concepts as new pages (at most one a day), and puts diagrams on every deep page.
 
 - 2026-12-29: New daily plan (docs/DAILY-PLAN.md): every morning 2 fields, 2 languages and 1 full book become deep, with theory, a worked real-life example, tested code, exercises and common mistakes at each of four levels (beginner, confident, advanced, master's and PhD). The ordered queue for all 206 pages is in content/reference/upgrade-progress.md.

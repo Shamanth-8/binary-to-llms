@@ -8,8 +8,8 @@ Tick an item only when it meets the definition, and add the date, like `- [x] py
 
 All 77 already have a short paragraph per level and one tested example (29 December 2026). Deep means the full set of parts under every level.
 
-- [ ] programming-basics
-- [ ] computer-architecture
+- [x] programming-basics (2026-12-30)
+- [x] computer-architecture (2026-12-30)
 - [ ] algorithms
 - [ ] discrete-maths
 - [ ] theory-of-computation
@@ -90,8 +90,8 @@ All 77 already have a short paragraph per level and one tested example (29 Decem
 
 Python, JavaScript, TypeScript, Java, C, C++, Rust, Go and SQL already have a short paragraph per level and one tested example (29 December 2026). Deep means the full set of parts under every level.
 
-- [ ] python
-- [ ] sql
+- [x] python (2026-12-30)
+- [x] sql (2026-12-30)
 - [ ] javascript
 - [ ] java
 - [ ] c
@@ -168,7 +168,7 @@ Python, JavaScript, TypeScript, Java, C, C++, Rust, Go and SQL already have a sh
 
 T14 and T15 were written to the new standard on 29 December 2026; check them last.
 
-- [ ] main-path/00-setting-up-your-computer.md
+- [x] main-path/00-setting-up-your-computer.md (2026-12-30)
 - [ ] main-path/01-binary-the-language-of-on-and-off.md
 - [ ] main-path/02-logic-gates-and-the-cpu.md
 - [ ] main-path/03-machine-code-and-assembly.md
@@ -229,8 +229,8 @@ T14 and T15 were written to the new standard on 29 December 2026; check them las
 
 Empty shelves first, then the rest in year order. Complete means what DAILY-PLAN.md says under "A complete history floor".
 
-- [ ] 1938
-- [ ] 1939
+- [x] 1938 (2026-12-30)
+- [x] 1939 (2026-12-30)
 - [ ] 1940
 - [ ] 1941
 - [ ] 1942

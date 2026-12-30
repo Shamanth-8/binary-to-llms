@@ -250,14 +250,35 @@
    "key": "1938",
    "year": 1938,
    "label": "1938",
-   "title": "1938: A computer in a living room",
+   "title": "1938: A computer in a living room, and logic in a switch",
    "era": 1,
    "story": "content/floors/1938.md",
-   "short": "A computer in a living room",
+   "short": "A computer in a living room, and logic in a switch",
    "file": "content/floors/1938.md",
-   "events": [],
-   "books": [],
-   "new_books": [],
+   "events": [
+    {
+     "label": "1938",
+     "year": 1938,
+     "text": "Zuse finishes the Z1 in Berlin; Shannon publishes his switching-circuit paper; Turing's Princeton thesis on ordinal logics; Polish code-breakers build the bomba",
+     "highlight": false,
+     "books": [
+      "M1",
+      "M2",
+      "C4",
+      "C7"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M1",
+    "M2",
+    "C4",
+    "C7"
+   ],
+   "new_books": [
+    "C4"
+   ],
    "landing": false
   },
   {
@@ -269,9 +290,28 @@
    "story": "content/floors/1939.md",
    "short": "Garages and code-breakers",
    "file": "content/floors/1939.md",
-   "events": [],
-   "books": [],
-   "new_books": [],
+   "events": [
+    {
+     "label": "1939",
+     "year": 1939,
+     "text": "Hewlett-Packard founded; Pyry meeting shares Polish Enigma work with Britain and France; war begins and Turing joins Bletchley Park; Atanasoff-Berry prototype; Stibitz starts a relay calculator at Bell Labs",
+     "highlight": false,
+     "books": [
+      "C10",
+      "M2",
+      "C4"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "C10",
+    "M2",
+    "C4"
+   ],
+   "new_books": [
+    "C10"
+   ],
    "landing": false
   },
   {
@@ -388,8 +428,7 @@
     "C4"
    ],
    "new_books": [
-    "M3",
-    "C4"
+    "M3"
    ],
    "landing": false
   },
@@ -1180,9 +1219,7 @@
    "books": [
     "C10"
    ],
-   "new_books": [
-    "C10"
-   ],
+   "new_books": [],
    "landing": false
   },
   {
@@ -2622,7 +2659,7 @@
     {
      "label": "2026",
      "year": 2026,
-     "text": "Agents open a large share of GitHub pull requests; coding-agent spending rises sharply; NIST sets 2030 and 2035 end dates for RSA and elliptic-curve crypto",
+     "text": "Agents open a large share of GitHub pull requests; coding-agent spending rises sharply; NIST sets 2030 and 2035 end dates for RSA and elliptic-curve crypto; Ruby 4.1 ships post-quantum algorithms in its standard library",
      "highlight": false,
      "books": [
       "M22",
@@ -2666,7 +2703,7 @@
    "era": "",
    "reading_time": "about 45 minutes (plus install time)",
    "reading_short": "about 45 minutes",
-   "minutes": 25,
+   "minutes": 30,
    "audience": "complete beginners",
    "summary": [
     "What a terminal and a shell are, and why programmers still type commands",
@@ -2678,15 +2715,16 @@
     "Git: set your name, make your first repository, commit and read the log",
     "How to read an error message and search for it",
     "How the manual's code/ folder is laid out, and how to run an example",
+    "What the shell really does when you press Enter: PATH, fork, exec and exit codes",
     "Build along: a script that checks your whole setup and tells you what is missing"
    ],
-   "sections": 21,
-   "code_examples": 16,
+   "sections": 22,
+   "code_examples": 20,
    "code_dirs": [
     "code/00-setup"
    ],
    "has_check_yourself": true,
-   "words": 4772,
+   "words": 5883,
    "prereqs": [],
    "section": "How computers work",
    "timeline_years": [
@@ -2722,6 +2760,7 @@
     1679,
     1854,
     1937,
+    1938,
     1948
    ],
    "floor": "basement",
@@ -2755,6 +2794,8 @@
     1843,
     1936,
     1937,
+    1938,
+    1939,
     1945,
     1947,
     1958,
@@ -3638,11 +3679,13 @@
    ],
    "section": "CS core (the university syllabus, explained)",
    "timeline_years": [
+    1938,
+    1939,
     1945,
     1958,
     1965
    ],
-   "floor": "1945",
+   "floor": "1938",
    "placed_by": "timeline"
   },
   {
@@ -3756,6 +3799,7 @@
    "section": "CS core (the university syllabus, explained)",
    "timeline_years": [
     1936,
+    1938,
     1971
    ],
    "floor": "1936",
@@ -3870,12 +3914,13 @@
    ],
    "section": "CS core (the university syllabus, explained)",
    "timeline_years": [
+    1939,
     1976,
     1994,
     2001,
     2024
    ],
-   "floor": "1976",
+   "floor": "1939",
    "placed_by": "timeline"
   },
   {
@@ -4943,6 +4988,22 @@
    "group": "A to C"
   },
   {
+   "term": "Bombe / bomba",
+   "definition": "electromechanical machines that searched Enigma settings automatically; the Polish bomba came first (1938), the British Bombe followed (1940).",
+   "books": [
+    "C10"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Cache hit / miss",
+   "definition": "whether the data the CPU wants is already in its small fast memory (hit) or must be fetched from slower memory (miss).",
+   "books": [
+    "C4"
+   ],
+   "group": "A to C"
+  },
+  {
    "term": "Chain of thought",
    "definition": "getting a model to work through steps before giving an answer.",
    "books": [
@@ -5058,6 +5119,14 @@
    "group": "D to L"
   },
   {
+   "term": "Exit code",
+   "definition": "the number a program returns when it finishes; 0 means success, anything else an error.",
+   "books": [
+    "M0"
+   ],
+   "group": "D to L"
+  },
+  {
    "term": "Expected shortfall",
    "definition": "the average loss on the worst days beyond the value at risk.",
    "books": [
@@ -5087,6 +5156,14 @@
    "definition": "a model asking your code to run a function and give it the result.",
    "books": [
     "M20"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Generator",
+   "definition": "a Python function that uses yield to produce values one at a time instead of building a whole list.",
+   "books": [
+    "G2"
    ],
    "group": "D to L"
   },
@@ -5125,11 +5202,27 @@
    "group": "D to L"
   },
   {
+   "term": "Index (database)",
+   "definition": "a sorted structure that lets a database jump to matching rows instead of reading the whole table.",
+   "books": [
+    "C8"
+   ],
+   "group": "D to L"
+  },
+  {
    "term": "Inference",
    "definition": "running a trained model to get answers, as opposed to training it.",
    "books": [
     "M17",
     "M23"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "JOIN",
+   "definition": "an SQL operation that combines rows from two tables that match on a key.",
+   "books": [
+    "C8"
    ],
    "group": "D to L"
   },
@@ -5300,6 +5393,14 @@
    "books": [
     "M15",
     "M17"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "PATH",
+   "definition": "the list of folders the shell searches, in order, to find the program you typed.",
+   "books": [
+    "M0"
    ],
    "group": "M to R"
   },
@@ -5503,6 +5604,14 @@
    "group": "S to Z"
   },
   {
+   "term": "Virtual environment",
+   "definition": "a folder holding one project's own Python and packages, so projects don't clash.",
+   "books": [
+    "M0"
+   ],
+   "group": "S to Z"
+  },
+  {
    "term": "ViT",
    "definition": "vision transformer; treats image patches like words.",
    "books": [
@@ -5520,12 +5629,26 @@
    "group": "S to Z"
   },
   {
+   "term": "Window function",
+   "definition": "an SQL function that computes across related rows (a running total, a rank) without collapsing them.",
+   "books": [
+    "C8"
+   ],
+   "group": "S to Z"
+  },
+  {
    "term": "word2vec",
    "definition": "a 2013 method that learned word embeddings from text.",
    "books": [
     "M15",
     "M19"
    ],
+   "group": "S to Z"
+  },
+  {
+   "term": "ZJIT",
+   "definition": "Ruby's newer just-in-time compiler, production-ready from Ruby 4.1 (December 2026).",
+   "books": [],
    "group": "S to Z"
   }
  ],
@@ -5555,7 +5678,13 @@
    "title": "About the daily notes"
   }
  ],
- "updates": [],
+ "updates": [
+  {
+   "date": "2026-12-30",
+   "title": "30 December 2026: Ruby goes post-quantum, Linux heads to space",
+   "path": "content/updates/2026-12-30.md"
+  }
+ ],
  "paths": {
   "books": "content/books",
   "floors": "content/floors",
@@ -5607,8 +5736,8 @@
   "floors": 92,
   "landings": 0,
   "floors_with_story": 92,
-  "floors_with_books": 69,
-  "events": 76,
+  "floors_with_books": 71,
+  "events": 78,
   "books": 56,
   "books_by_part": {
    "M": 25,
@@ -5618,7 +5747,7 @@
   },
   "books_placed_by_era": 0,
   "books_in_reference_wing": 3,
-  "glossary_terms": 81
+  "glossary_terms": 91
  },
  "warnings": []
 }

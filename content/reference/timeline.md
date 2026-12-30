@@ -4,7 +4,7 @@ This timeline is the spine of the manual. Every lesson, CS core lesson, language
 
 **Key:** **M** = main-path lesson · **C** = CS core lesson · **G** = language guide · **T** = build-along track. A topic with no link yet is on the [topic list](topics.md) and will be written by the daily update.
 
-**Updated:** 28 December 2026. Each daily update adds new events and links new lessons here.
+**Updated:** 30 December 2026. Each daily update adds new events and links new lessons here.
 
 ---
 
@@ -17,6 +17,8 @@ This timeline is the spine of the manual. Every lesson, CS core lesson, language
 | 1854 | George Boole's algebra of true and false | [M1](../books/main-path/01-binary-the-language-of-on-and-off.md), [C1](../books/cs-core/C01-discrete-math-and-logic.md) |
 | 1936 | Turing machines and the limits of computation (Turing, Church) | [M2](../books/main-path/02-logic-gates-and-the-cpu.md), [C7](../books/cs-core/C07-theory-of-computation.md) |
 | 1937 | Shannon shows switching circuits can do Boolean logic | [M1](../books/main-path/01-binary-the-language-of-on-and-off.md), [M2](../books/main-path/02-logic-gates-and-the-cpu.md) |
+| 1938 | Zuse finishes the Z1 in Berlin; Shannon publishes his switching-circuit paper; Turing's Princeton thesis on ordinal logics; Polish code-breakers build the bomba | [M1](../books/main-path/01-binary-the-language-of-on-and-off.md), [M2](../books/main-path/02-logic-gates-and-the-cpu.md), [C4](../books/cs-core/C04-computer-architecture.md), [C7](../books/cs-core/C07-theory-of-computation.md) |
+| 1939 | Hewlett-Packard founded; Pyry meeting shares Polish Enigma work with Britain and France; war begins and Turing joins Bletchley Park; Atanasoff-Berry prototype; Stibitz starts a relay calculator at Bell Labs | [C10](../books/cs-core/C10-cryptography.md), [M2](../books/main-path/02-logic-gates-and-the-cpu.md), [C4](../books/cs-core/C04-computer-architecture.md) |
 | 1943 | McCulloch and Pitts describe a mathematical neuron | [M15](../books/main-path/15-deep-learning.md) |
 | 1945 | ENIAC; von Neumann's stored-program design | [M2](../books/main-path/02-logic-gates-and-the-cpu.md), [M3](../books/main-path/03-machine-code-and-assembly.md), [C4](../books/cs-core/C04-computer-architecture.md) |
 
@@ -116,7 +118,7 @@ This timeline is the spine of the manual. Every lesson, CS core lesson, language
 | 2024 | EU AI Act in force; reasoning models; computer use; Model Context Protocol; NIST post-quantum standards (August) | [M24](../books/main-path/24-where-things-stand-now.md), [M18](../books/main-path/18-prompting-fine-tuning-and-rlhf.md), [M20](../books/main-path/20-tool-use-and-agents.md), [C10](../books/cs-core/C10-cryptography.md), [T14](../books/tracks/T14-post-quantum-cryptography.md) |
 | 2025 | DeepSeek-R1; "vibe coding"; terminal coding agents go mainstream; Flow (made in Blender) wins the animated feature Oscar | [M23](../books/main-path/23-open-vs-closed-models-and-running-locally.md), [M22](../books/main-path/22-coding-agents-and-vibe-coding.md), [T13](../books/tracks/T13-3d-graphics-animation-and-blender.md) |
 | Feb 2026 | India AI Impact Summit: Sarvam, BharatGen and Gnani.ai models | [M23](../books/main-path/23-open-vs-closed-models-and-running-locally.md), [M24](../books/main-path/24-where-things-stand-now.md) |
-| 2026 | Agents open a large share of GitHub pull requests; coding-agent spending rises sharply; NIST sets 2030 and 2035 end dates for RSA and elliptic-curve crypto | [M22](../books/main-path/22-coding-agents-and-vibe-coding.md), [M24](../books/main-path/24-where-things-stand-now.md), [T14](../books/tracks/T14-post-quantum-cryptography.md) |
+| 2026 | Agents open a large share of GitHub pull requests; coding-agent spending rises sharply; NIST sets 2030 and 2035 end dates for RSA and elliptic-curve crypto; Ruby 4.1 ships post-quantum algorithms in its standard library | [M22](../books/main-path/22-coding-agents-and-vibe-coding.md), [M24](../books/main-path/24-where-things-stand-now.md), [T14](../books/tracks/T14-post-quantum-cryptography.md) |
 | Dec 2026 | OpenAI, Anthropic and Google trade the top spot within days; open-weight models close behind | [M24](../books/main-path/24-where-things-stand-now.md) |
 
 ## Which parts are settled (and get PDFs)

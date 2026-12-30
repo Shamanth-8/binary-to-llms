@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="../assets/style.css?v=66dc10cdb4">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-topic" data-up="library/foundations.html" data-down="index.html" data-prev="fields/theory-of-computation.html" data-level="1">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -43,7 +45,7 @@
 <div class="open-cover leather-8" aria-hidden="true"><span>Learning to program</span></div>
 <article class="topic-page">
 <header class="topic-head"><h1>Learning to program</h1><p class="lead">Turning an idea into exact steps a computer can follow.</p></header>
-<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-and-phd-level">Master&#39;s and PhD</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
 <div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>All programming uses the same few pieces: names for values, choices, repetition and reusable blocks called functions. Once you know them in one language, the next language is mostly new spelling. The harder skill is breaking a big problem into small ones.</p>
@@ -68,11 +70,118 @@
 <li>A small project of your own</li>
 </ol>
 <p><strong>Build this first:</strong> A number guessing game that says higher or lower.</p>
+<h4 id="theory">Theory<a class="h-anchor" href="#theory" aria-label="Link to this section">#</a></h4>
+<p>A <strong>program</strong> is a list of exact instructions that a computer follows one after another. The computer does exactly what you write, never what you meant, so the skill is learning to say precisely what you want. Every language, from Python to C, is built from the same three building blocks.</p>
+<p><strong>Sequence</strong> means steps run in order, top to bottom. <strong>Choice</strong> means the program takes a different path depending on a condition: <code>if</code> the balance is low, show a warning, <code>else</code> carry on. <strong>Repetition</strong> means doing something many times with a loop: <code>for</code> each item in a list, or <code>while</code> a condition is still true.</p>
+<p>A <strong>variable</strong> is a labelled box that holds a value while the program runs: <code>price = 40</code>. Values have <strong>types</strong>: whole numbers (<code>int</code>), decimals (<code>float</code>), text (<code>str</code>) and true or false (<code>bool</code>). The type decides what you can do: you can add two numbers, but adding a number to text is an error in Python.</p>
+<p><strong>Input and output</strong> connect the program to the world: <code>input()</code> reads what a person types, <code>print()</code> shows a result. A <strong>list</strong> holds many values in order (<code>[40, 35, 60]</code>), and you can loop over it. With these pieces you can already write useful programs: a bill splitter, a marks calculator, a guessing game.</p>
+<h4 id="worked-example">Worked example<a class="h-anchor" href="#worked-example" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A kirana shop owner wants the day&#39;s total and to know which item sold most.</p>
+</blockquote>
+<ol>
+<li>Store the sales as a list of item and amount pairs (a <strong>variable</strong> holding a <strong>list</strong>).</li>
+<li>Start a running <code>total</code> at 0 (<strong>sequence</strong>).</li>
+<li>Go through every sale and add its amount to <code>total</code> (<strong>repetition</strong>).</li>
+<li>Keep the biggest sale seen so far, and replace it <code>if</code> a bigger one appears (<strong>choice</strong>).</li>
+<li>Print both answers. Five lines of logic, and the three building blocks all appear.</li>
+</ol>
+<h4 id="code">Code<a class="h-anchor" href="#code" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">sales = [(<span class="hljs-string">&quot;rice&quot;</span>, <span class="hljs-number">120</span>), (<span class="hljs-string">&quot;milk&quot;</span>, <span class="hljs-number">56</span>), (<span class="hljs-string">&quot;soap&quot;</span>, <span class="hljs-number">40</span>), (<span class="hljs-string">&quot;oil&quot;</span>, <span class="hljs-number">210</span>), (<span class="hljs-string">&quot;milk&quot;</span>, <span class="hljs-number">56</span>)]
+
+total = <span class="hljs-number">0</span>
+biggest_item, biggest_amount = <span class="hljs-literal">None</span>, <span class="hljs-number">0</span>
+<span class="hljs-keyword">for</span> item, amount <span class="hljs-keyword">in</span> sales:               <span class="hljs-comment"># repetition</span>
+    total = total + amount               <span class="hljs-comment"># sequence: one step after another</span>
+    <span class="hljs-keyword">if</span> amount &gt; biggest_amount:          <span class="hljs-comment"># choice</span>
+        biggest_item, biggest_amount = item, amount
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Today&#x27;s total: Rs&quot;</span>, total)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Biggest single sale:&quot;</span>, biggest_item, <span class="hljs-string">&quot;for Rs&quot;</span>, biggest_amount)
+
+secret, guesses = <span class="hljs-number">7</span>, [<span class="hljs-number">3</span>, <span class="hljs-number">9</span>, <span class="hljs-number">7</span>]           <span class="hljs-comment"># a guessing game without typing</span>
+<span class="hljs-keyword">for</span> g <span class="hljs-keyword">in</span> guesses:
+    <span class="hljs-keyword">if</span> g &lt; secret:
+        <span class="hljs-built_in">print</span>(g, <span class="hljs-string">&quot;-&gt; higher&quot;</span>)
+    <span class="hljs-keyword">elif</span> g &gt; secret:
+        <span class="hljs-built_in">print</span>(g, <span class="hljs-string">&quot;-&gt; lower&quot;</span>)
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-built_in">print</span>(g, <span class="hljs-string">&quot;-&gt; correct!&quot;</span>)
+        <span class="hljs-keyword">break</span></code></pre></div>
+<p><strong>What you should see:</strong> The day&#39;s total and the biggest sale, then a guessing game that says higher or lower until it reaches 7.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Today&#39;s total: Rs 482
+Biggest single sale: oil for Rs 210
+3 -&gt; higher
+9 -&gt; lower
+7 -&gt; correct!</code></pre></div>
+<h4 id="try-it-yourself">Try it yourself<a class="h-anchor" href="#try-it-yourself" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Change the shop code so it also counts how many sales were above Rs 50. <details class="answer"><summary>Show answer</summary><span>add <code>count = 0</code> before the loop and <code>if amount &gt; 50: count += 1</code> inside it, then print <code>count</code>; the answer is 3</span></details></li>
+<li>What does <code>print(&quot;5&quot; + &quot;5&quot;)</code> show, and why is it different from <code>print(5 + 5)</code>? <details class="answer"><summary>Show answer</summary><span><code>55</code>, because the quotes make them text and <code>+</code> joins text; without quotes they are numbers and the answer is 10</span></details></li>
+</ol>
+<h4 id="common-mistakes">Common mistakes<a class="h-anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Forgetting that <code>=</code> stores a value while <code>==</code> compares two values: <code>if total = 100</code> is an error.</li>
+<li>Indenting wrongly in Python: the lines inside a loop or <code>if</code> must be indented the same amount, or they run at the wrong time.</li>
+<li>Mixing text and numbers: <code>input()</code> always gives text, so turn it into a number with <code>int(...)</code> before doing maths.</li>
+</ul>
+<h4 id="diagram">Diagram<a class="h-anchor" href="#diagram" aria-label="Link to this section">#</a></h4>
+<p>The flow of the guessing game, as a flowchart:</p>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+    A[Pick the next guess] --&gt; B{guess &lt; secret?}
+    B -- yes --&gt; C[Say higher] --&gt; A
+    B -- no --&gt; D{guess &gt; secret?}
+    D -- yes --&gt; E[Say lower] --&gt; A
+    D -- no --&gt; F[Say correct and stop]</pre></figure>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Split a program into functions and files</li>
 <li>Read an error message and find the line</li>
 <li>Use Git to save your work</li>
+</ul>
+<h4 id="theory-1">Theory<a class="h-anchor" href="#theory-1" aria-label="Link to this section">#</a></h4>
+<p>A <strong>function</strong> packs a few steps under a name, so you can use them again without copying. It takes <strong>parameters</strong> (inputs) and gives back a <strong>return value</strong> (output): <code>def area(width, height): return width * height</code>. Good functions do one job, have a clear name, and are short enough to read at a glance.</p>
+<p><strong>Dictionaries</strong> store values by name instead of position: <code>prices = {&quot;tea&quot;: 15, &quot;coffee&quot;: 20}</code>. They are perfect for lookups, counting and grouping. Together with lists, they hold almost any data you will meet as a beginner.</p>
+<p>Programs grow, so you split them into <strong>files</strong> and <strong>modules</strong>, and you save each working version with <strong>Git</strong>. When something goes wrong, Python shows a <strong>traceback</strong>: read it from the bottom. The last line names the error (<code>KeyError: &#39;samosa&#39;</code>), and the line just above shows where it happened.</p>
+<p><strong>Errors</strong> you expect can be handled with <code>try</code> and <code>except</code>, so a bad input does not crash the program. Handle only the errors you understand; hiding every error makes bugs harder to find.</p>
+<h4 id="worked-example-1">Worked example<a class="h-anchor" href="#worked-example-1" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A college canteen wants to total an order, using a menu, and to cope politely when someone orders an item that is not on it.</p>
+</blockquote>
+<ol>
+<li>Put the menu in a <strong>dictionary</strong> of item to price.</li>
+<li>Write a <strong>function</strong> <code>order_total(order)</code> that loops over the order and looks up each price.</li>
+<li>An unknown item raises a <code>KeyError</code>; catch it and report which item was missing instead of crashing.</li>
+<li>Call the same function for three different orders: no copied code.</li>
+</ol>
+<h4 id="code-1">Code<a class="h-anchor" href="#code-1" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">MENU = {<span class="hljs-string">&quot;tea&quot;</span>: <span class="hljs-number">15</span>, <span class="hljs-string">&quot;coffee&quot;</span>: <span class="hljs-number">20</span>, <span class="hljs-string">&quot;samosa&quot;</span>: <span class="hljs-number">18</span>, <span class="hljs-string">&quot;vada pav&quot;</span>: <span class="hljs-number">25</span>}
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">order_total</span>(<span class="hljs-params">order</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Return the bill for an order like {&quot;tea&quot;: 2, &quot;samosa&quot;: 3}.&quot;&quot;&quot;</span>
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> item, qty <span class="hljs-keyword">in</span> order.items():
+        total += MENU[item] * qty        <span class="hljs-comment"># KeyError if the item is not on the menu</span>
+    <span class="hljs-keyword">return</span> total
+
+orders = [{<span class="hljs-string">&quot;tea&quot;</span>: <span class="hljs-number">2</span>, <span class="hljs-string">&quot;samosa&quot;</span>: <span class="hljs-number">3</span>}, {<span class="hljs-string">&quot;coffee&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;vada pav&quot;</span>: <span class="hljs-number">2</span>}, {<span class="hljs-string">&quot;tea&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;idli&quot;</span>: <span class="hljs-number">2</span>}]
+<span class="hljs-keyword">for</span> order <span class="hljs-keyword">in</span> orders:
+    <span class="hljs-keyword">try</span>:
+        <span class="hljs-built_in">print</span>(order, <span class="hljs-string">&quot;-&gt; Rs&quot;</span>, order_total(order))
+    <span class="hljs-keyword">except</span> KeyError <span class="hljs-keyword">as</span> missing:
+        <span class="hljs-built_in">print</span>(order, <span class="hljs-string">&quot;-&gt; sorry, not on the menu:&quot;</span>, missing)</code></pre></div>
+<p><strong>What you should see:</strong> Two bills are worked out, and the third order gets a polite message naming the missing item instead of a crash.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">{&#39;tea&#39;: 2, &#39;samosa&#39;: 3} -&gt; Rs 84
+{&#39;coffee&#39;: 1, &#39;vada pav&#39;: 2} -&gt; Rs 70
+{&#39;tea&#39;: 1, &#39;idli&#39;: 2} -&gt; sorry, not on the menu: &#39;idli&#39;</code></pre></div>
+<h4 id="try-it-yourself-1">Try it yourself<a class="h-anchor" href="#try-it-yourself-1" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Add a <code>discount</code> parameter to <code>order_total</code> with a default of 0 (a percentage), and return the discounted total. <details class="answer"><summary>Show answer</summary><span><code>def order_total(order, discount=0):</code> ... <code>return total * (100 - discount) / 100</code>; calling it with <code>discount=10</code> on the first order gives 75.6</span></details></li>
+<li>A traceback ends with <code>TypeError: unsupported operand type(s) for +: &#39;int&#39; and &#39;str&#39;</code>. What happened? <details class="answer"><summary>Show answer</summary><span>the program tried to add a number and some text, usually because a value read from <code>input()</code> was not converted with <code>int()</code></span></details></li>
+</ol>
+<h4 id="common-mistakes-1">Common mistakes<a class="h-anchor" href="#common-mistakes-1" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Writing one giant function that does everything; split it when it no longer fits on one screen.</li>
+<li>Using <code>except:</code> with no error name, which also hides typos and real bugs.</li>
+<li>Changing a list while looping over it, which skips items; loop over a copy or build a new list.</li>
 </ul>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
 <ul>
@@ -80,35 +189,132 @@
 <li>Learn a second, very different language</li>
 <li>Read and change code you did not write</li>
 </ul>
-<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<h4 id="theory-2">Theory<a class="h-anchor" href="#theory-2" aria-label="Link to this section">#</a></h4>
+<p>At this level the question changes from &quot;does it work?&quot; to &quot;will it keep working?&quot; <strong>Tests</strong> are small programs that check your code: given this input, I expect that output. Writing a test that fails before you fix a bug proves the fix and stops the bug coming back.</p>
+<p><strong>Decomposition</strong> means splitting a problem into small pieces that each do one job and can be tested alone. Pieces should know as little as possible about each other (<strong>low coupling</strong>), and each piece should hold together around one idea (<strong>high cohesion</strong>).</p>
+<p>Learning a <strong>second, very different language</strong> (for example C after Python, or a functional language such as Haskell) shows which ideas are universal and which were just one language&#39;s habits. Reading other people&#39;s code, in open-source projects or at work, teaches you patterns no tutorial covers.</p>
+<p>You also start caring about <strong>cost</strong>: how the running time grows as the input grows (Big-O, see Algorithms), and how readable the code is for the next person. Clear names and small functions usually beat clever one-liners.</p>
+<h4 id="worked-example-2">Worked example<a class="h-anchor" href="#worked-example-2" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A train booking app has a bug report: a child aged exactly 5 was charged the adult fare.</p>
+</blockquote>
+<ol>
+<li>Write a test that captures the report: <code>fare(age=5)</code> should be the child fare.</li>
+<li>Run it and watch it fail: this proves the test can see the bug.</li>
+<li>Read the code: the rule says <code>age &lt; 5</code> where the policy says &quot;5 to 11 pay half&quot;.</li>
+<li>Fix the boundary, run all tests again, and keep the new test forever.</li>
+</ol>
+<h4 id="code-2">Code<a class="h-anchor" href="#code-2" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> unittest
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fare</span>(<span class="hljs-params">age, full=<span class="hljs-number">400</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;Railway-style fare: under 5 free, 5 to 11 half, 12 and over full.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> age &lt; <span class="hljs-number">5</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    <span class="hljs-keyword">if</span> age &lt;= <span class="hljs-number">11</span>:
+        <span class="hljs-keyword">return</span> full // <span class="hljs-number">2</span>
+    <span class="hljs-keyword">return</span> full
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">FareTests</span>(unittest.TestCase):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_boundaries</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">for</span> age, expected <span class="hljs-keyword">in</span> [(<span class="hljs-number">4</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">5</span>, <span class="hljs-number">200</span>), (<span class="hljs-number">11</span>, <span class="hljs-number">200</span>), (<span class="hljs-number">12</span>, <span class="hljs-number">400</span>), (<span class="hljs-number">60</span>, <span class="hljs-number">400</span>)]:
+            <span class="hljs-keyword">with</span> <span class="hljs-variable language_">self</span>.subTest(age=age):
+                <span class="hljs-variable language_">self</span>.assertEqual(fare(age), expected)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_bad_input</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.assertEqual(fare(<span class="hljs-number">0</span>), <span class="hljs-number">0</span>)
+
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(FareTests)
+result = unittest.TextTestRunner(verbosity=<span class="hljs-number">0</span>).run(suite)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;tests run:&quot;</span>, result.testsRun, <span class="hljs-string">&quot;| all passed:&quot;</span>, result.wasSuccessful())</code></pre></div>
+<p><strong>What you should see:</strong> Both tests pass, and the boundary ages 4, 5, 11 and 12 are each checked. Change <code>age &lt;= 11</code> to <code>age &lt; 11</code> and watch the test name the exact age that breaks.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">tests run: 2 | all passed: True</code></pre></div>
+<h4 id="try-it-yourself-2">Try it yourself<a class="h-anchor" href="#try-it-yourself-2" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why are 4, 5, 11 and 12 the most important ages to test? <details class="answer"><summary>Show answer</summary><span>bugs cluster at boundaries, where <code>&lt;</code> and <code>&lt;=</code> differ; testing both sides of each boundary catches off-by-one errors</span></details></li>
+<li><code>fare(-3)</code> returns 0. Is that a bug? How would you handle it? <details class="answer"><summary>Show answer</summary><span>yes, a negative age is invalid input; raise <code>ValueError(&quot;age cannot be negative&quot;)</code> and add a test that expects it</span></details></li>
+</ol>
+<h4 id="common-mistakes-2">Common mistakes<a class="h-anchor" href="#common-mistakes-2" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Testing only the happy path and never the edges, empty inputs or invalid values.</li>
+<li>Writing tests that depend on each other or on the current date, so they pass or fail at random.</li>
+<li>Copying code instead of extracting a function, so a fix in one copy leaves the bug in the others.</li>
+</ul>
+<h4 id="diagram-1">Diagram<a class="h-anchor" href="#diagram-1" aria-label="Link to this section">#</a></h4>
+<p>The test-first loop used to fix bugs safely:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    A[Write a failing test for the bug] --&gt; B[Run it: see it fail]
+    B --&gt; C[Change the code]
+    C --&gt; D{All tests pass?}
+    D -- no --&gt; C
+    D -- yes --&gt; E[Tidy the code, keep the test]</pre></figure>
+<h3 id="level-4-masters-and-phd-level">Level 4: Master&#39;s and PhD level<a class="h-anchor" href="#level-4-masters-and-phd-level" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Study how languages are designed and checked</li>
 <li>Read about how people learn to program</li>
 <li>Teach a beginner and note what confuses them</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Watch five beginners solve the same task, write down their mistakes and suggest one better way to teach it.</p>
-<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
-<p><strong>1. Beginner.</strong> A program is a list of exact steps. Three building blocks cover almost everything: <strong>sequence</strong> (do this, then that), <strong>choice</strong> (<code>if</code> something is true, do this) and <strong>repetition</strong> (a loop). <strong>Variables</strong> are labelled boxes that hold values while the program runs.</p>
-<p><strong>2. Confident.</strong> <strong>Functions</strong> give a name to a group of steps so you can reuse them, and they take inputs and return outputs. <strong>Data structures</strong> such as lists and dictionaries hold many values. Reading error messages calmly is a skill of its own: the last line usually names the problem and the line number shows where.</p>
-<p><strong>3. Advanced.</strong> Good programs are split into small pieces that each do one job, are tested automatically, and handle bad input without crashing. You start thinking about how long code takes (see Algorithms) and how others will read it.</p>
-<p><strong>4. Master&#39;s level.</strong> At this level you study why languages are designed as they are: types, scope, recursion, closures, and how code becomes machine instructions. Reading the source of a well-known open-source project teaches as much as any course.</p>
-<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
-<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">split_bill</span>(<span class="hljs-params">total, people, tip_percent=<span class="hljs-number">10</span></span>):
-    <span class="hljs-string">&quot;&quot;&quot;Share a restaurant bill, with tip, between friends.&quot;&quot;&quot;</span>
-    <span class="hljs-keyword">if</span> people &lt;= <span class="hljs-number">0</span>:
-        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;need at least one person&quot;</span>)
-    with_tip = total * (<span class="hljs-number">1</span> + tip_percent / <span class="hljs-number">100</span>)
-    <span class="hljs-keyword">return</span> <span class="hljs-built_in">round</span>(with_tip / people, <span class="hljs-number">2</span>)
+<h4 id="theory-3">Theory<a class="h-anchor" href="#theory-3" aria-label="Link to this section">#</a></h4>
+<p>At master&#39;s and PhD level, programming becomes a subject of study in itself. <strong>Programming language theory</strong> asks how languages are defined precisely: their <strong>syntax</strong> (what programs look like) and <strong>semantics</strong> (what they mean), and how <strong>type systems</strong> rule out whole classes of errors before a program runs.</p>
+<p>Key ideas include <strong>scope</strong> and <strong>closures</strong> (functions that remember the variables around them), <strong>recursion</strong> and its link to proof by induction, <strong>higher-order functions</strong> that take or return functions, and the difference between <strong>imperative</strong> code (change state step by step) and <strong>functional</strong> code (combine functions without changing state).</p>
+<p>A second research area is <strong>computing education</strong>: how people learn to program, which mistakes they make and why, and which teaching methods work. Researchers study novices&#39; misconceptions (for example, believing a variable can hold two values at once) and test interventions with real students.</p>
+<p>Both areas meet in tools: better error messages, live programming environments, and now AI assistants. A strong master&#39;s project measures something real, for example whether a hint system reduces the time beginners spend stuck, instead of only building a tool.</p>
+<h4 id="worked-example-3">Worked example<a class="h-anchor" href="#worked-example-3" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A first-year course sees students write <code>if x = 5</code> again and again. A researcher wants to know whether a better error message helps.</p>
+</blockquote>
+<ol>
+<li>Collect anonymous error logs from two lab groups.</li>
+<li>Give one group the normal message and the other an improved one that says &quot;use == to compare&quot;.</li>
+<li>Measure how many attempts each student needs to fix the error.</li>
+<li>Compare the groups with a statistical test before claiming the new message works.</li>
+</ol>
+<h4 id="code-3">Code<a class="h-anchor" href="#code-3" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># Closures and higher-order functions: functions that build and take other functions.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">make_counter</span>():
+    count = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">step</span>():
+        <span class="hljs-keyword">nonlocal</span> count            <span class="hljs-comment"># the inner function remembers &#x27;count&#x27; between calls</span>
+        count += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> count
+    <span class="hljs-keyword">return</span> step
 
-bills = [(<span class="hljs-number">1200</span>, <span class="hljs-number">4</span>), (<span class="hljs-number">850</span>, <span class="hljs-number">3</span>), (<span class="hljs-number">2000</span>, <span class="hljs-number">5</span>)]
-<span class="hljs-keyword">for</span> total, people <span class="hljs-keyword">in</span> bills:                 <span class="hljs-comment"># repetition</span>
-    share = split_bill(total, people)       <span class="hljs-comment"># a function call</span>
-    label = <span class="hljs-string">&quot;costly&quot;</span> <span class="hljs-keyword">if</span> share &gt; <span class="hljs-number">350</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;fine&quot;</span>   <span class="hljs-comment"># a choice</span>
-    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Rs <span class="hljs-subst">{total}</span> for <span class="hljs-subst">{people}</span>: Rs <span class="hljs-subst">{share}</span> each (<span class="hljs-subst">{label}</span>)&quot;</span>)</code></pre></div>
-<p><strong>What you should see:</strong> Three lines, one per bill, each showing the share with a 10% tip and whether it is costly. Try <code>split_bill(500, 0)</code> to see a clear error instead of a crash later.</p>
-<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Rs 1200 for 4: Rs 330.0 each (fine)
-Rs 850 for 3: Rs 311.67 each (fine)
-Rs 2000 for 5: Rs 440.0 each (costly)</code></pre></div>
+tick = make_counter()
+<span class="hljs-built_in">print</span>([tick() <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>)])
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">compose</span>(<span class="hljs-params">*fs</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>(<span class="hljs-params">x</span>):
+        <span class="hljs-keyword">for</span> f <span class="hljs-keyword">in</span> <span class="hljs-built_in">reversed</span>(fs):
+            x = f(x)
+        <span class="hljs-keyword">return</span> x
+    <span class="hljs-keyword">return</span> run
+
+slug = compose(<span class="hljs-keyword">lambda</span> s: s.replace(<span class="hljs-string">&quot; &quot;</span>, <span class="hljs-string">&quot;-&quot;</span>), <span class="hljs-built_in">str</span>.lower, <span class="hljs-built_in">str</span>.strip)
+<span class="hljs-built_in">print</span>(slug(<span class="hljs-string">&quot;  Binary To LLMs  &quot;</span>))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">depth</span>(<span class="hljs-params">tree</span>):                  <span class="hljs-comment"># recursion mirrors proof by induction</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span> <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-built_in">isinstance</span>(tree, <span class="hljs-built_in">list</span>) <span class="hljs-keyword">else</span> <span class="hljs-number">1</span> + <span class="hljs-built_in">max</span>((depth(t) <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> tree), default=<span class="hljs-number">0</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;nesting depth:&quot;</span>, depth([<span class="hljs-number">1</span>, [<span class="hljs-number">2</span>, [<span class="hljs-number">3</span>, [<span class="hljs-number">4</span>]]], [<span class="hljs-number">5</span>]]))</code></pre></div>
+<p><strong>What you should see:</strong> A counter that remembers its value between calls, a text pipeline built by composing three functions, and a recursive function that measures how deeply a list is nested.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">[1, 2, 3]
+binary-to-llms
+nesting depth: 4</code></pre></div>
+<h4 id="try-it-yourself-3">Try it yourself<a class="h-anchor" href="#try-it-yourself-3" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why does <code>make_counter</code> need <code>nonlocal</code>? <details class="answer"><summary>Show answer</summary><span>without it, <code>count += 1</code> creates a new local variable inside <code>step</code> and Python raises UnboundLocalError; <code>nonlocal</code> says to use the variable from the enclosing function</span></details></li>
+<li>State the induction step behind <code>depth</code>. <details class="answer"><summary>Show answer</summary><span>if <code>depth</code> is correct for every sublist, then the depth of a list is 1 plus the largest of those depths, which is exactly what the code returns</span></details></li>
+</ol>
+<h4 id="common-mistakes-3">Common mistakes<a class="h-anchor" href="#common-mistakes-3" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Treating a study of five students as proof; education research needs enough participants and a fair comparison.</li>
+<li>Confusing syntax (how code looks) with semantics (what it does); two languages can look alike and behave differently.</li>
+<li>Assuming learners think like experts; observe them instead of guessing.</li>
+</ul>
+<h4 id="research-questions">Research questions<a class="h-anchor" href="#research-questions" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>How much do AI coding assistants help or harm beginners&#39; learning, measured months later rather than on the day?</li>
+<li>Which error messages actually shorten the time novices spend stuck, across different languages?</li>
+<li>Can type systems that are easy for beginners still catch the errors that matter in real programs?</li>
+</ul>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>VS Code</li>
