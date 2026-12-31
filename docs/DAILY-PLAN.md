@@ -23,12 +23,13 @@ That is 298 pages, plus any new concept pages the runs add along the way.
 Every morning, in this order. Steps 1 to 3 always come first: new concepts and history floors are added alongside the
 deepening of the current topics, never instead of it, until every current topic is complete.
 
-1. **3 field pages** from the queue, made **deep** (definition below), including the extras.
-2. **3 language pages** from the queue, made **deep**, including the extras.
+1. **3 language pages** from the queue, each made a **full course** (definition below), then given the deep parts and extras.
+2. **3 field pages** from the queue, made in the same way.
 3. **2 full books** from the queue, **deepened** (definition below).
 4. **3 history floors** from the queue, made **complete** (definition below).
 5. **1 earlier deep page brought up to the new size**: a page made deep before 31 December 2026 gets the extras below,
-   until none is left (programming basics, computer architecture, algorithms, discrete maths, SQL, JavaScript, Java).
+   until none is left (programming basics, computer architecture, algorithms, discrete maths, SQL, JavaScript, Java). The four
+   field pages among them also get the course. After those, the eight language courses that only lack the deep parts.
 6. **At most 1 missing concept** added as a new page (definition below), if the run found one.
 7. The usual small jobs: timeline and glossary, the daily news note, the changelog.
 
@@ -38,16 +39,49 @@ about 30 and the full books in about 27, so by early February 2027 every existin
 queues and are made deep after that. Quality beats speed: if a run cannot finish a page properly, it finishes fewer pages
 and leaves the rest for the next morning. Nothing is ticked until it meets the definition.
 
+A full course is more work than the older deep page, so the dates above may slip, and that is fine. Finish one page completely
+before starting the next. One page a beginner can really learn from is worth more than three thin ones. Languages come
+first because they are what most readers come for.
+
 ## The queue order
 
 Most useful first: the pages a beginner and a working student reach for most, then the rest floor by floor.
 
 - **Fields:** foundations, then AI, data, security and the frontier (where finance and quantum live), then web and apps, cloud,
   systems, craft, and games and graphics.
-- **Languages:** Python, SQL, JavaScript, Java, C, C++, TypeScript, Go, Rust, Bash, R, Kotlin, Swift, C#, then the rest by how
-  widely they are used today.
+- **Languages:** the pages with no course yet, starting with R, Kotlin, Swift, PHP and Dart, then the rest by how widely they are
+  used today. The eight courses that only lack the deep parts come through step 5.
 - **Full books:** the main path M0 to M24 first (it is the spine), then CS core C1 to C11, then the language guides, then the tracks.
 - **History floors:** floors with an empty shelf first, in year order, then all the others in year order.
+
+## Every new page is a full course first
+
+Sham asked on 31 December 2026 for every daily page to follow the style of the thirteen language courses. Many readers are
+beginners, and many open only one page, so **one page must be enough to learn the topic**. Before writing, read
+[python.md](../content/languages/python.md) for a language, and the rules under
+[Turn a language page into a full course](CONTRIBUTING.md#turn-a-language-page-into-a-full-course). Then write, in this order:
+
+1. **Lessons.** Under each of the four levels, at least three `####` lessons, each named after what it teaches ("Values and
+   names", not "Theory"). Start from nothing: how to install it, how to run it, what a variable is. Each lesson has a
+   plain explanation with an everyday comparison where it helps, short code, its real output, and often a **Predict:** question with a folded answer.
+   One new idea at a time. Level 4 explains how the thing works inside and what researchers still argue about, so a
+   reader can follow it without opening a paper; a list of topic names is not enough.
+2. **Project.** One `## Project: <name>` after Level 4: a real program built in steps. Each step says what to do, asks the reader
+   to try first, and folds the solution in `<details>`. Run the finished program before publishing it.
+3. **Tutor.** `## Test yourself` with one `tutor` block: 4 to 10 skills, three questions each, easy to hard. Every hint asks a
+   smaller question and never gives the answer away. Work out every right answer by running it where that is possible.
+4. **Then the deep parts and extras** in the next section, placed after the lessons of each level. The first part is called
+   `#### Theory recap`, because the lessons have already explained the ideas. The recap must add something, not repeat a lesson.
+
+A **field** page follows the same shape. Its lessons teach the ideas of the field from zero, with code in the language that field uses
+most; the project is something a person in that job would build; and `## Project:` and `## Test yourself` come before
+`## Tools you will meet`. A topic that is not a programming language in the usual sense (Regex, Markdown, LaTeX, Scratch) uses the
+same shape with its own kind of example.
+
+The test for every lesson: could someone who has never written code follow it without looking anything up? If not, rewrite it.
+
+`npm run check` enforces the shape: a language or field ticked in the queue on or after 1 January 2027 fails the check if it
+lacks three lessons in any level, the project or the tutor. If it fails, finish the page or leave it unticked. Never weaken the check.
 
 ## What a deep field or language page contains
 
@@ -77,10 +111,8 @@ directions in plain words, each tied to an item in the Go deeper list. Every pap
 at its source before it is added.
 
 **Pages that are already a course.** Thirteen language pages (Python, JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, SQL,
-HTML, CSS and Bash) have lessons under each level, a step-by-step `## Project:` and a `## Test yourself` section with a
-`tutor` block. Keep all of it. Put the parts above **after** the lessons of each level, and call the first one
-`#### Theory recap`, because the lessons have already explained the ideas. The tutor links to lesson headings, so do not
-rename them: the build stops if a link is broken. The format is in [CONTRIBUTING.md](CONTRIBUTING.md#turn-a-language-page-into-a-full-course).
+HTML, CSS and Bash) are finished courses. When a run adds parts to one of them, it keeps every lesson, the project and the
+tutor, and does not rename lesson headings: the tutor links to them, and the build stops if a link is broken.
 
 The older `## Learn it, level by level` and `## See it in code` sections are folded in: their paragraphs move into the
 matching level's Theory, their code becomes the Level 1 or Level 2 Code, and the old headings are removed so nothing appears
@@ -95,7 +127,8 @@ twice.
    a "Done when" line and a "Stretch goal" line. Level 1's project is the page's "Build this first"; Level 4's is the
    master's-size project.
 
-Length guide: a deep page with the extras is usually 650 to 950 lines of Markdown. Short sentences, one idea each.
+Length guide: the course part is usually 3,000 to 4,500 words, and the deep parts and extras come on top. Short sentences, one
+idea each. Cut anything that says the same thing twice.
 
 ## What a deepened full book contains
 
@@ -157,6 +190,9 @@ a later run. It is shelved on the right topic floor and the history floor of the
 ## Every run, before it pushes
 
 - `python3 scripts/build_library.py`, `npm run build` and `npm run check` must pass.
+- `npm run check:code -- <page>` must pass for each language page of the day. It runs the samples and compares their output. For a new
+  language, first add a line to `RUN` in [check-examples.mjs](../scripts/check-examples.mjs). If it says "tools missing", install
+  the tool, or write "Not run here: no <tool> in this environment." under the sample.
 - Tick the finished items in [upgrade-progress.md](../content/reference/upgrade-progress.md) and add the date.
 - One commit with content, code, `scripts/library.json` and `site/`, pushed to `main`. Vercel publishes it within a minute.
 - Post one line in the main chat: which pages became deep, which floors are complete, any new concept added, and how many are left.

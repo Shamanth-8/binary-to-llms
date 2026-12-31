@@ -166,6 +166,24 @@ if (fileSet.has("sitemap.xml")) {
   }
 }
 
+// A language or field ticked in the daily queue since 2027 must be a full course: lessons, project and tutor.
+const queue = fs.readFileSync(path.join(ROOT, "content/reference/upgrade-progress.md"), "utf8").replace(/\r\n/g, "\n");
+const PARTS = /^(Theory|Worked example|Code$|Try it yourself|Common mistakes|Diagram|Research questions|More worked examples|Another program to read|Project for this level)/;
+for (const m of queue.matchAll(/^- \[x\] ([a-z0-9-]+) \((.*)\)$/gm)) {
+  if (!(m[2].match(/\d{4}-\d\d-\d\d/g) || []).some((day) => day >= "2027-01-01")) continue;
+  const file = ["languages", "fields"].map((d) => `content/${d}/${m[1]}.md`).find((f) => fs.existsSync(path.join(ROOT, f)));
+  if (!file) { err(`upgrade-progress.md: no page for "${m[1]}"`); continue; }
+  const src = fs.readFileSync(path.join(ROOT, file), "utf8").replace(/\r\n/g, "\n");
+  const body = src.replace(/^```[\s\S]*?^```$/gm, "");
+  const lacks = [1, 2, 3, 4].filter((n) => {
+    const level = body.split(new RegExp(`^### Level ${n}\\b.*$`, "m"))[1] || "";
+    return [...level.split(/^#{2,3} /m)[0].matchAll(/^#### (.+)$/gm)].filter((h) => !PARTS.test(h[1])).length < 3;
+  }).map((n) => `three lessons in Level ${n}`);
+  if (!/^## Project: /m.test(body)) lacks.push("a project");
+  if (!/^```tutor$/m.test(src)) lacks.push("a tutor");
+  if (lacks.length) err(`${file}: ticked as done but lacks ${lacks.join(", ")} (see docs/DAILY-PLAN.md)`);
+}
+
 // Relative links inside the Markdown sources (outside fenced and inline code).
 let mdFiles = 0, mdLinks = 0;
 const repoWalk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {

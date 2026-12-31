@@ -88,29 +88,21 @@ All 77 already have a short paragraph per level and one tested example (29 Decem
 
 ## Languages (73, 2 a day)
 
-Python, JavaScript, TypeScript, Java, C, C++, Rust, Go and SQL already have a short paragraph per level and one tested example (29 December 2026). Deep means the full set of parts under every level.
+Python, JavaScript, TypeScript, Java, C, C++, Rust, Go and SQL already have a short paragraph per level and one tested example (29 December 2026). Deep now means a full course first (lessons, project, tutor), then the full set of parts under every level: see [DAILY-PLAN.md](../../docs/DAILY-PLAN.md#every-new-page-is-a-full-course-first).
 
 - [x] python (2026-12-30; extras 2026-12-31)
 - [x] sql (2026-12-30)
 - [x] javascript (2026-12-31)
 - [x] java (2026-12-31)
-- [ ] c
-- [ ] cpp
-- [ ] typescript
-- [ ] go
 - [x] rust (2026-12-31, with the extras)
-- [ ] bash
 - [ ] r
 - [ ] kotlin
 - [ ] swift
-- [ ] csharp
 - [ ] php
 - [ ] dart
 - [ ] scala
 - [ ] matlab
 - [ ] julia
-- [ ] html
-- [ ] css
 - [ ] solidity
 - [ ] haskell
 - [ ] assembly
@@ -335,6 +327,17 @@ Pages made deep before the extras existed get two more worked examples and a pro
 - [ ] sql
 - [ ] javascript
 - [ ] java
+
+These eight are full courses already (31 December 2026). They only lack the deep parts and extras.
+
+- [ ] c
+- [ ] cpp
+- [ ] typescript
+- [ ] go
+- [ ] bash
+- [ ] csharp
+- [ ] html
+- [ ] css
 
 ## New concepts found and added
 

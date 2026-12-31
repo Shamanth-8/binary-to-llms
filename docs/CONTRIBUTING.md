@@ -75,10 +75,8 @@ Every topic climbs from beginner to advanced, with theory, runnable code and a r
 deep page, and how much the daily update does, is in [DAILY-PLAN.md](DAILY-PLAN.md). Progress is tracked in
 [upgrade-progress.md](../content/reference/upgrade-progress.md).
 
-- **Fields and languages:** add `## Learn it, level by level` before `## Tools you will meet` (fields) or before
-  `## Go deeper` (languages): one paragraph each, starting `**1. Beginner.**`, `**2. Confident.**`, `**3. Advanced.**`, `**4. Master's level.**`.
-  Then `## See it in code`: one runnable example, `**What you should see:**` in a sentence, and the real output in a
-  `text` block. Run the code before you paste its output. Prefer the standard library so readers need nothing extra.
+- **Fields and languages:** make the page a full course: lessons under each level, a project in steps and a tutor. The shape is
+  under [Turn a language page into a full course](#turn-a-language-page-into-a-full-course), and it is the same for a field.
 - **Full books:** every major section gets a `> **Real-life example:**` callout, and the parts climb from beginner to advanced.
 
 ## Add a language or a field
