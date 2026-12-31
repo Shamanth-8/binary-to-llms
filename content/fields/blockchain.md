@@ -56,6 +56,43 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Measure one claimed benefit of a blockchain against an ordinary database for the same job.
 
+## Learn it, level by level
+
+**1. Beginner.** A blockchain is a shared record (a ledger) that many computers keep together, where each block of entries is linked to the previous one by a hash. Changing an old entry breaks every link after it, so tampering is easy to spot.
+
+**2. Confident.** Learn hashes, digital signatures, and **consensus**: how strangers agree on the next block (proof of work, proof of stake). **Smart contracts** are programs stored on the chain. Know the risks: scams, bugs that cannot be patched and price swings.
+
+**3. Advanced.** Advanced work: smart contract security, scaling (layer 2), token standards, and when a normal database is the better choice (often).
+
+**4. Master's level.** Master's level: consensus protocol theory, zero-knowledge proofs, cryptoeconomics, and the quantum threat to blockchain signatures (see T14).
+
+## See it in code
+
+```python
+import hashlib, json
+
+def block_hash(block):
+    return hashlib.sha256(json.dumps(block, sort_keys=True).encode()).hexdigest()
+
+chain = [{"index": 0, "data": "genesis", "prev": "0" * 64}]
+for i, entry in enumerate(["Asha pays Ravi 50", "Ravi pays Meera 20"], 1):
+    chain.append({"index": i, "data": entry, "prev": block_hash(chain[-1])})
+
+def valid(chain):
+    return all(chain[i]["prev"] == block_hash(chain[i - 1]) for i in range(1, len(chain)))
+
+print("chain valid:", valid(chain))
+chain[1]["data"] = "Asha pays Ravi 5000"            # tamper with history
+print("after tampering, chain valid:", valid(chain))
+```
+
+**What you should see:** The chain checks out, then one edited entry breaks the link to the next block and the whole chain fails validation. Real blockchains add signatures and consensus on top.
+
+```text
+chain valid: True
+after tampering, chain valid: False
+```
+
 ## Tools you will meet
 
 - Remix

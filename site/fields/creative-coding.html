@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -86,6 +86,49 @@
 <li>Studying how audiences respond</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Build a system with simple rules and show, with pictures and numbers, how one rule changes the whole result.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Creative coding uses programming to make art: drawings, animations, music, installations. The goal is expression, not a business problem, so experimenting is the whole point.</p>
+<p><strong>2. Confident.</strong> Start with Processing or p5.js, or Python with turtle. Learn loops to repeat shapes, randomness for variety, and simple maths (sine waves, polar coordinates) for patterns. Small rule changes make big visual changes.</p>
+<p><strong>3. Advanced.</strong> Advanced work: generative systems (L-systems, noise fields, particles), shaders, interaction with sound and cameras, and physical work with Arduino and projection.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: computational aesthetics, procedural generation research and AI as a creative partner.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> math
+
+<span class="hljs-comment"># A rose curve r = cos(k * theta), drawn in text. Change k and watch the petals change.</span>
+k, size = <span class="hljs-number">4</span>, <span class="hljs-number">12</span>
+grid = [[<span class="hljs-string">&quot; &quot;</span>] * (<span class="hljs-number">4</span> * size + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span> * size + <span class="hljs-number">1</span>)]
+<span class="hljs-keyword">for</span> step <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2000</span>):
+    theta = step / <span class="hljs-number">2000</span> * <span class="hljs-number">2</span> * math.pi
+    r = math.cos(k * theta)
+    x, y = r * math.cos(theta), r * math.sin(theta)
+    grid[<span class="hljs-built_in">int</span>(size - y * size)][<span class="hljs-built_in">int</span>(<span class="hljs-number">2</span> * size + <span class="hljs-number">2</span> * x * size)] = <span class="hljs-string">&quot;*&quot;</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;\n&quot;</span>.join(<span class="hljs-string">&quot;&quot;</span>.join(row) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> grid))</code></pre></div>
+<p><strong>What you should see:</strong> A flower with eight petals made from one line of maths. Try k = 3 (three petals) or k = 2.5 and see how a tiny change transforms the picture.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">                     ******                      
+                     *    *                      
+                    **    **                     
+      *******       *      *       *******       
+      *     ***     *      *     ***     *       
+      **      ***   *      *   ***      **       
+       ***      *** **    ** ***      ***        
+         ***      ** *    * **      ***          
+           ***     ***    ***     ***            
+             ****    **  **    ****              
+ *******************  ****  *******************  
+**                ************                ** 
+**                ************                ***
+ *******************  ****  *******************  
+             ****    **  **    ****              
+           ***     ***    ***     ***            
+         ***      ** *    * **      ***          
+       ***      *** **    ** ***      ***        
+      **      ***   *      *   ***      **       
+      *     ***     *      *     ***     *       
+      *******       *      *       *******       
+                    **    **                     
+                     *    *                      
+                     ******                      
+                       *</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>p5.js</li>

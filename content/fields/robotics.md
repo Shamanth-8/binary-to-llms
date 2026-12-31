@@ -56,6 +56,51 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Train or tune a controller in simulation, run it on hardware and measure what was lost on the way.
 
+## Learn it, level by level
+
+**1. Beginner.** A robot senses, thinks and acts in a loop. **Sensors** (cameras, distance sensors, encoders) measure the world, software decides, and **actuators** (motors) move. The real world is noisy, so every step must cope with error.
+
+**2. Confident.** Start with a wheeled robot or a simulator: read distances, follow a line, avoid obstacles. Learn **feedback control** (PID), coordinate frames, and ROS, the common robot software framework.
+
+**3. Advanced.** Advanced topics: localisation and mapping (SLAM), motion planning, kinematics for arms, sensor fusion with Kalman filters, and computer vision for robots.
+
+**4. Master's level.** Master's level: learning-based control, legged robots, multi-robot systems and safety for robots working near people.
+
+## See it in code
+
+```python
+# A PID controller steering a robot to keep 50 cm from a wall.
+target, distance, speed = 50.0, 80.0, 0.0
+kp, ki, kd = 0.5, 0.0, 0.4          # ki = 0: position already adds up speed, so I is not needed here
+integral, last_error = 0.0, target - distance
+for step in range(12):
+    error = target - distance
+    integral += error
+    derivative = error - last_error
+    command = kp * error + ki * integral + kd * derivative    # how hard to steer
+    last_error = error
+    speed = 0.5 * speed + 0.5 * command                       # the robot cannot turn instantly
+    distance += speed
+    print(f"step {step:2}: distance {distance:6.2f} cm")
+```
+
+**What you should see:** The distance moves from 80 cm and settles at 50 cm. Try kd = 0 to see it overshoot and wobble, or add ki = 0.02 to see how the integral term can push it past the target.
+
+```text
+step  0: distance  72.50 cm
+step  1: distance  64.62 cm
+step  2: distance  58.61 cm
+step  3: distance  54.65 cm
+step  4: distance  52.30 cm
+step  5: distance  51.02 cm
+step  6: distance  50.38 cm
+step  7: distance  50.09 cm
+step  8: distance  49.98 cm
+step  9: distance  49.96 cm
+step 10: distance  49.96 cm
+step 11: distance  49.97 cm
+```
+
 ## Tools you will meet
 
 - ROS 2

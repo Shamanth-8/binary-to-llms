@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -85,6 +85,35 @@
 <li>Reproducible performance studies</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Scale one solver from 1 to as many cores as you can use and explain exactly where it stops improving.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> High-performance computing (HPC) solves problems too big for one machine: weather forecasts, drug design, training giant AI models. Supercomputers join thousands of nodes with very fast networks.</p>
+<p><strong>2. Confident.</strong> Two ideas matter first: <strong>parallelism</strong> (split the work) and <strong>Amdahl&#39;s law</strong> (the part you cannot split limits your speed-up). Learn processes and threads, then MPI for many machines and OpenMP for many cores.</p>
+<p><strong>3. Advanced.</strong> Advanced topics: domain decomposition, load balancing, communication costs, GPU clusters, job schedulers (Slurm), and profiling at scale.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: exascale algorithms, fault tolerance, energy-aware computing and scientific software engineering.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> concurrent.futures <span class="hljs-keyword">import</span> ProcessPoolExecutor
+<span class="hljs-keyword">import</span> time
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_primes</span>(<span class="hljs-params">span</span>):
+    lo, hi = span
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">all</span>(n % d <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, <span class="hljs-built_in">int</span>(n ** <span class="hljs-number">0.5</span>) + <span class="hljs-number">1</span>)) <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">max</span>(lo, <span class="hljs-number">2</span>), hi))
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    N, parts = <span class="hljs-number">200_000</span>, <span class="hljs-number">4</span>
+    spans = [(i * N // parts, (i + <span class="hljs-number">1</span>) * N // parts) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(parts)]
+    t = time.perf_counter(); serial = <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">map</span>(count_primes, spans)); t1 = time.perf_counter() - t
+    t = time.perf_counter()
+    <span class="hljs-keyword">with</span> ProcessPoolExecutor(parts) <span class="hljs-keyword">as</span> ex:
+        parallel = <span class="hljs-built_in">sum</span>(ex.<span class="hljs-built_in">map</span>(count_primes, spans))
+    t2 = time.perf_counter() - t
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;primes below <span class="hljs-subst">{N:,}</span>: <span class="hljs-subst">{serial}</span> (serial <span class="hljs-subst">{t1:<span class="hljs-number">.2</span>f}</span>s) = <span class="hljs-subst">{parallel}</span> (4 processes <span class="hljs-subst">{t2:<span class="hljs-number">.2</span>f}</span>s)&quot;</span>)
+    <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> (<span class="hljs-number">0.5</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">0.99</span>):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Amdahl: if <span class="hljs-subst">{p:<span class="hljs-number">.0</span>%}</span> of a job is parallel, 1,000 cores give at most <span class="hljs-subst">{<span class="hljs-number">1</span> / ((<span class="hljs-number">1</span> - p) + p / <span class="hljs-number">1000</span>):<span class="hljs-number">.0</span>f}</span>x&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The same count, done faster with four processes (the exact times depend on your machine), then Amdahl&#39;s law: even with 1,000 cores, a job that is 90% parallel speeds up only about 10 times.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">primes below 200,000: 17984 (serial 0.26s) = 17984 (4 processes 0.10s)
+Amdahl: if 50% of a job is parallel, 1,000 cores give at most 2x
+Amdahl: if 90% of a job is parallel, 1,000 cores give at most 10x
+Amdahl: if 99% of a job is parallel, 1,000 cores give at most 91x</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>MPI</li>

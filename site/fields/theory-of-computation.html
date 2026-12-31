@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -85,6 +85,29 @@
 <li>Parameterised complexity</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Write a clear survey of one attempt to separate P from NP and why it was not enough.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> This field asks what can be computed at all. The simplest machine is a <strong>finite automaton</strong>: a few states and arrows between them, reading input one symbol at a time. It is what checks that an email address or a PIN has the right shape.</p>
+<p><strong>2. Confident.</strong> <strong>Regular expressions</strong> describe what finite automata accept. Adding a stack gives <strong>context-free grammars</strong>, which describe programming languages. The <strong>Turing machine</strong>, a tape plus a head, captures everything any computer can do.</p>
+<p><strong>3. Advanced.</strong> Some problems cannot be solved by any program: the <strong>halting problem</strong> is the famous one. Others can be solved but seem to take impossibly long: <strong>P vs NP</strong> asks whether every problem whose answer is easy to check is also easy to solve.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: reductions and NP-completeness proofs, complexity classes beyond NP, randomised and quantum complexity, and how these limits shape cryptography and AI.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A finite automaton that accepts binary numbers divisible by 3.</span>
+<span class="hljs-comment"># State = remainder so far. Reading bit b turns remainder r into (2r + b) % 3.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">divisible_by_3</span>(<span class="hljs-params">bits: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    state = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> bits:
+        state = (<span class="hljs-number">2</span> * state + <span class="hljs-built_in">int</span>(b)) % <span class="hljs-number">3</span>
+    <span class="hljs-keyword">return</span> state == <span class="hljs-number">0</span>
+
+<span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> [<span class="hljs-number">6</span>, <span class="hljs-number">7</span>, <span class="hljs-number">9</span>, <span class="hljs-number">10</span>, <span class="hljs-number">21</span>]:
+    s = <span class="hljs-built_in">format</span>(n, <span class="hljs-string">&quot;b&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{n:&gt;<span class="hljs-number">2</span>}</span> = <span class="hljs-subst">{s:&gt;<span class="hljs-number">5</span>}</span>: <span class="hljs-subst">{<span class="hljs-string">&#x27;accept&#x27;</span> <span class="hljs-keyword">if</span> divisible_by_3(s) <span class="hljs-keyword">else</span> <span class="hljs-string">&#x27;reject&#x27;</span>}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> 6, 9 and 21 are accepted, 7 and 10 rejected. Three states are enough, however long the number: that is the power and the limit of a finite automaton.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext"> 6 =   110: accept
+ 7 =   111: reject
+ 9 =  1001: accept
+10 =  1010: reject
+21 = 10101: accept</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>JFLAP</li>

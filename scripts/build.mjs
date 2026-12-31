@@ -348,6 +348,8 @@ marked.use({
     },
     code({ text, lang }) {
       const raw = (lang || "").trim().split(/\s+/)[0].toLowerCase();
+      // Diagrams: a ```mermaid block is drawn by Mermaid in the browser (and by GitHub).
+      if (raw === "mermaid") return `<figure class="diagram"><pre class="mermaid">${esc(text)}</pre></figure>\n`;
       const name = LANG_ALIAS[raw] || raw;
       let body;
       if (name && name !== "plaintext" && hljs.getLanguage(name)) {
@@ -493,6 +495,10 @@ const themeFiles = (ext, first) => [first, ...fs.readdirSync(THEME).filter((f) =
   .filter((f) => fs.existsSync(path.join(THEME, f)));
 const CSS = themeFiles(".css", "style.css").map((f) => fs.readFileSync(path.join(THEME, f), "utf8")).join("\n");
 const JS = themeFiles(".js", "app.js").map((f) => fs.readFileSync(path.join(THEME, f), "utf8")).join("\n");
+// Pages with diagrams load Mermaid from a CDN; without it the diagram's text still shows.
+const MERMAID_LOADER = `<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
+`;
 const FAVICON = fs.readFileSync(path.join(THEME, "favicon.svg"), "utf8");
 // The 3D hall, bundled with three.js into one file that only the pages with a hall load.
 const HALL = buildSync({
@@ -535,7 +541,7 @@ ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ""}${noindex
 <link rel="stylesheet" href="${root}assets/style.css?v=${V_CSS}">
 <script>${THEME_BOOT}</script>
 <script defer src="${root}assets/app.js?v=${V_JS}"></script>
-</head>
+${main.includes('class="mermaid"') ? MERMAID_LOADER : ""}</head>
 <body class="${esc(bodyClass)}"${attrs}>
 <a class="skip-link" href="#main">Skip to the content</a>
 <div class="read-progress" aria-hidden="true"><span></span></div>
@@ -1020,7 +1026,9 @@ ${topicLift(root, lv)}`;
     data: { up: lv.url, down: "index.html", next: mates[i + 1] ? mates[i + 1].url : "", prev: mates[i - 1] ? mates[i - 1].url : "", level: lv.number },
   }));
   searchIndex.push({ k: t.kind, t: t.name, s: t.summary, u: t.url });
-  for (const h of lessons) searchIndex.push({ k: "section", t: h.text.replace(/^[\d.]+\s*/, ""), s: `${t.name}: a lesson`, u: `${t.url}#${h.id}` });
+  // "Theory", "Code" and the like stand under every level: useless as search results.
+  const PARTS = /^(Theory|Worked example|Code|Try it yourself|Common mistakes|Diagram|Research questions|More worked examples|Another program to read|Project for this level)/;
+  for (const h of lessons.filter((x) => !PARTS.test(x.text))) searchIndex.push({ k: "section", t: h.text.replace(/^[\d.]+\s*/, ""), s: `${t.name}: a lesson`, u: `${t.url}#${h.id}` });
 }
 
 /** The stairs at the top of a topic: jump to your level. */
@@ -1031,7 +1039,7 @@ function climb(t, headings, tutor) {
   const steps = [...at.map((h) => [h.id, h.text.replace(/^Level \d:\s*/, "").replace(/ level$/, "")]), [deep.id, "Research"]];
   return `<nav class="climb" aria-label="Jump to your level"><ol role="list">${steps.map(([id, text], i) => `<li style="--step:${i}"><a href="#${id}">${esc(text)}</a></li>`).join("")}</ol>
 ${tutor ? `<p class="climb-tutor"><a class="btn btn-accent" href="#${headings.find((h) => /^Test yourself/.test(h.text)).id}">Find my level</a> Already know some ${esc(t.name)}? Five questions tell you where to start.</p>\n`
-  : t.kind === "language" ? `<p>This page is a short overview. For lessons from zero, take a full course: ${LANGS.filter(hasCourse).map((l) => `<a href="${l.slug}.html">${esc(l.name)}</a>`).join(", ")}.</p>\n` : ""}<p>Never studied computers? Read <a href="../${GUIDES[0].url}">${esc(GUIDES[0].title)}</a> first. It takes ${GUIDES[0].minutes} minutes.</p></nav>`;
+  : t.kind === "language" && !headings.some((h) => h.depth === 4) ? `<p>This page is a short overview. For lessons from zero, take a full course: ${LANGS.filter(hasCourse).map((l) => `<a href="${l.slug}.html">${esc(l.name)}</a>`).join(", ")}.</p>\n` : ""}<p>Never studied computers? Read <a href="../${GUIDES[0].url}">${esc(GUIDES[0].title)}</a> first. It takes ${GUIDES[0].minutes} minutes.</p></nav>`;
 }
 
 /** Guides: how to begin, how to climb and how to read research. */

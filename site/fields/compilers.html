@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,51 @@
 <li>Verified compilers</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Add one optimisation to a small compiler and prove, or test very hard, that it never changes a program&#39;s meaning.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> A compiler turns code people can read into instructions a machine can run. It works in stages: <strong>lexing</strong> splits text into tokens, <strong>parsing</strong> builds a tree of meaning, and <strong>code generation</strong> emits instructions.</p>
+<p><strong>2. Confident.</strong> In between, the compiler checks types and <strong>optimises</strong>: folding constants, removing dead code, keeping values in registers. Interpreters run the tree directly instead of producing machine code. Many languages do both (bytecode plus a JIT).</p>
+<p><strong>3. Advanced.</strong> Advanced topics: intermediate representations (SSA), register allocation, LLVM, garbage collection, and writing a small language end to end.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: program analysis, verified compilers, MLIR and compilers for AI accelerators (see C6).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> re
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">tokens</span>(<span class="hljs-params">src</span>):
+    <span class="hljs-keyword">return</span> re.findall(<span class="hljs-string">r&quot;\d+|[-+*/()]&quot;</span>, src)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">parse</span>(<span class="hljs-params">toks</span>):                      <span class="hljs-comment"># expression := term ((&#x27;+&#x27;|&#x27;-&#x27;) term)*</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">expr</span>(<span class="hljs-params">i</span>):
+        node, i = term(i)
+        <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(toks) <span class="hljs-keyword">and</span> toks[i] <span class="hljs-keyword">in</span> <span class="hljs-string">&quot;+-&quot;</span>:
+            op, (right, i) = toks[i], term(i + <span class="hljs-number">1</span>)
+            node = (op, node, right)
+        <span class="hljs-keyword">return</span> node, i
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">term</span>(<span class="hljs-params">i</span>):
+        node, i = atom(i)
+        <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(toks) <span class="hljs-keyword">and</span> toks[i] <span class="hljs-keyword">in</span> <span class="hljs-string">&quot;*/&quot;</span>:
+            op, (right, i) = toks[i], atom(i + <span class="hljs-number">1</span>)
+            node = (op, node, right)
+        <span class="hljs-keyword">return</span> node, i
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">atom</span>(<span class="hljs-params">i</span>):
+        <span class="hljs-keyword">if</span> toks[i] == <span class="hljs-string">&quot;(&quot;</span>:
+            node, i = expr(i + <span class="hljs-number">1</span>)
+            <span class="hljs-keyword">return</span> node, i + <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">int</span>(toks[i]), i + <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> expr(<span class="hljs-number">0</span>)[<span class="hljs-number">0</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">compile_to_stack</span>(<span class="hljs-params">node, out</span>):      <span class="hljs-comment"># code generation for a stack machine</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(node, <span class="hljs-built_in">int</span>):
+        out.append(<span class="hljs-string">f&quot;PUSH <span class="hljs-subst">{node}</span>&quot;</span>)
+    <span class="hljs-keyword">else</span>:
+        compile_to_stack(node[<span class="hljs-number">1</span>], out); compile_to_stack(node[<span class="hljs-number">2</span>], out)
+        out.append({<span class="hljs-string">&quot;+&quot;</span>: <span class="hljs-string">&quot;ADD&quot;</span>, <span class="hljs-string">&quot;-&quot;</span>: <span class="hljs-string">&quot;SUB&quot;</span>, <span class="hljs-string">&quot;*&quot;</span>: <span class="hljs-string">&quot;MUL&quot;</span>, <span class="hljs-string">&quot;/&quot;</span>: <span class="hljs-string">&quot;DIV&quot;</span>}[node[<span class="hljs-number">0</span>]])
+    <span class="hljs-keyword">return</span> out
+
+tree = parse(tokens(<span class="hljs-string">&quot;2 + 3 * (4 - 1)&quot;</span>))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;tree:&quot;</span>, tree)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;code:&quot;</span>, compile_to_stack(tree, []))</code></pre></div>
+<p><strong>What you should see:</strong> The parse tree respects maths order (multiply before add), and the generated stack code would compute 11. Every compiler, from C to Python, follows these stages.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">tree: (&#39;+&#39;, 2, (&#39;*&#39;, 3, (&#39;-&#39;, 4, 1)))
+code: [&#39;PUSH 2&#39;, &#39;PUSH 3&#39;, &#39;PUSH 4&#39;, &#39;PUSH 1&#39;, &#39;SUB&#39;, &#39;MUL&#39;, &#39;ADD&#39;]</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>LLVM</li>

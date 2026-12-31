@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -86,6 +86,30 @@
 <li>Governance and risk</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Pick one failure, build a measurement for it that others can repeat, and test two models.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> AI safety is about making AI systems do what people actually want, without causing harm. Even simple models can fail in surprising ways when the data or the goal is slightly wrong.</p>
+<p><strong>2. Confident.</strong> Learn to <strong>evaluate</strong>: test models on hard cases, not only averages; check for bias across groups; look for <strong>shortcut learning</strong> where a model uses the wrong clue. For LLMs, test for wrong facts, unsafe advice and <strong>prompt injection</strong>.</p>
+<p><strong>3. Advanced.</strong> Advanced work: red-teaming, robustness to adversarial inputs, interpretability (what features a model uses), monitoring in production, and policies for human oversight.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: alignment research (learning from human feedback, scalable oversight), mechanistic interpretability, and the governance of frontier AI.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A loan model looks accurate overall. Is it equally good for everyone?</span>
+results = [  <span class="hljs-comment"># (group, approved_by_model, should_be_approved)</span>
+    *[(<span class="hljs-string">&quot;city&quot;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>)] * <span class="hljs-number">45</span>, *[(<span class="hljs-string">&quot;city&quot;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>)] * <span class="hljs-number">40</span>, *[(<span class="hljs-string">&quot;city&quot;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>)] * <span class="hljs-number">5</span>, *[(<span class="hljs-string">&quot;city&quot;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>)] * <span class="hljs-number">10</span>,
+    *[(<span class="hljs-string">&quot;rural&quot;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>)] * <span class="hljs-number">10</span>, *[(<span class="hljs-string">&quot;rural&quot;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>)] * <span class="hljs-number">15</span>, *[(<span class="hljs-string">&quot;rural&quot;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>)] * <span class="hljs-number">25</span>,
+]
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">rates</span>(<span class="hljs-params">rows</span>):
+    acc = <span class="hljs-built_in">sum</span>(p == y <span class="hljs-keyword">for</span> _, p, y <span class="hljs-keyword">in</span> rows) / <span class="hljs-built_in">len</span>(rows)
+    missed = <span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> <span class="hljs-keyword">for</span> _, p, y <span class="hljs-keyword">in</span> rows <span class="hljs-keyword">if</span> y == <span class="hljs-number">1</span> <span class="hljs-keyword">and</span> p == <span class="hljs-number">0</span>) / <span class="hljs-built_in">max</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> <span class="hljs-keyword">for</span> *_, y <span class="hljs-keyword">in</span> rows <span class="hljs-keyword">if</span> y == <span class="hljs-number">1</span>))
+    <span class="hljs-keyword">return</span> acc, missed
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;overall: accuracy <span class="hljs-subst">{rates(results)[<span class="hljs-number">0</span>]:<span class="hljs-number">.0</span>%}</span>&quot;</span>)
+<span class="hljs-keyword">for</span> g <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;city&quot;</span>, <span class="hljs-string">&quot;rural&quot;</span>):
+    acc, missed = rates([r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> results <span class="hljs-keyword">if</span> r[<span class="hljs-number">0</span>] == g])
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{g:<span class="hljs-number">5</span>}</span>: accuracy <span class="hljs-subst">{acc:<span class="hljs-number">.0</span>%}</span>, good applicants wrongly refused <span class="hljs-subst">{missed:<span class="hljs-number">.0</span>%}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Overall accuracy looks fine, but good rural applicants are refused far more often than city ones. Safety work starts by splitting results like this.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">overall: accuracy 73%
+city : accuracy 85%, good applicants wrongly refused 18%
+rural: accuracy 50%, good applicants wrongly refused 71%</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Evaluation libraries</li>

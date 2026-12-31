@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -86,6 +86,29 @@
 <li>Fairness across accents</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Measure how a popular recogniser treats several accents and test one way to narrow the gap.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Speech technology turns talk into text (<strong>speech recognition</strong>) and text into talk (<strong>speech synthesis</strong>). Sound is a wave: air pressure measured thousands of times a second, stored as a list of numbers.</p>
+<p><strong>2. Confident.</strong> The first step is usually a <strong>spectrogram</strong>: how much of each pitch is present over time. Models learn to map spectrograms to sounds, words and sentences. Indian languages and accents need their own training data to work well.</p>
+<p><strong>3. Advanced.</strong> Advanced work: end-to-end models (Whisper-style transformers), voice activity detection, speaker identification, low-latency streaming, and evaluation with word error rate.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: self-supervised speech models, expressive and multilingual synthesis, deepfake voice detection and the ethics of voice cloning.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> math, cmath
+
+rate = <span class="hljs-number">800</span>                                          <span class="hljs-comment"># samples per second (tiny, for speed)</span>
+tone = [math.sin(<span class="hljs-number">2</span> * math.pi * <span class="hljs-number">50</span> * t / rate) + <span class="hljs-number">0.5</span> * math.sin(<span class="hljs-number">2</span> * math.pi * <span class="hljs-number">120</span> * t / rate)
+        <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(rate)]                       <span class="hljs-comment"># one second of a 50 Hz and a 120 Hz note mixed</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">strength</span>(<span class="hljs-params">signal, freq</span>):                         <span class="hljs-comment"># one bin of a Fourier transform</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">abs</span>(<span class="hljs-built_in">sum</span>(x * cmath.exp(-<span class="hljs-number">2j</span> * math.pi * freq * t / rate) <span class="hljs-keyword">for</span> t, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(signal))) / <span class="hljs-built_in">len</span>(signal)
+
+<span class="hljs-keyword">for</span> f <span class="hljs-keyword">in</span> (<span class="hljs-number">30</span>, <span class="hljs-number">50</span>, <span class="hljs-number">80</span>, <span class="hljs-number">120</span>, <span class="hljs-number">200</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{f:<span class="hljs-number">3</span>}</span> Hz: <span class="hljs-subst">{<span class="hljs-string">&#x27;#&#x27;</span> * <span class="hljs-built_in">int</span>(strength(tone, f) * <span class="hljs-number">60</span>)}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Bars appear only at 50 Hz and 120 Hz, the two notes hidden in the wave. A spectrogram does this for every slice of time, and speech models start from it.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext"> 30 Hz: 
+ 50 Hz: #############################
+ 80 Hz: 
+120 Hz: ###############
+200 Hz:</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Whisper</li>

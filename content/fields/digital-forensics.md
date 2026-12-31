@@ -56,6 +56,55 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Test two forensic tools on images where you know the truth and publish their error rates.
 
+## Learn it, level by level
+
+**1. Beginner.** Digital forensics works out what happened after an incident, in a way that would stand up in court. First rule: **preserve the evidence**. Copy disks and memory, record a hash of every copy, and work only on the copies.
+
+**2. Confident.** Evidence lives in logs, file timestamps, browser history, memory and network captures. You build a **timeline** of events and keep a **chain of custody**: who handled each item, when and why.
+
+**3. Advanced.** Advanced work: memory analysis (finding running malware that never touched the disk), cloud and mobile forensics, log correlation across many systems, and writing clear reports for managers and lawyers.
+
+**4. Master's level.** Master's level: anti-forensics and how to detect it, large-scale automated triage, research on new device types, and the legal rules for evidence in different countries.
+
+## See it in code
+
+```python
+import hashlib, os, tempfile, time
+
+# Make a pretend evidence file, record its hash, then check it later.
+folder = tempfile.mkdtemp()
+evidence = os.path.join(folder, "login.log")
+with open(evidence, "w") as f:
+    f.write("09:01 asha login ok\n09:07 admin login FAILED\n09:08 admin login FAILED\n09:09 admin login ok\n")
+
+def sha256(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+recorded = sha256(evidence)
+print("hash recorded at collection:", recorded[:20], "...")
+print("modified time:", time.ctime(os.path.getmtime(evidence)))
+
+with open(evidence) as f:
+    timeline = [line.split(maxsplit=1) for line in f]
+for when, what in timeline:
+    flag = "  <-- look here" if "admin login ok" in what else ""
+    print(when, what.strip(), flag)
+print("evidence unchanged:", sha256(evidence) == recorded)
+```
+
+**What you should see:** A recorded hash, a timeline where two failed admin logins are followed by a success (worth a closer look), and proof the evidence file was not altered during analysis.
+
+```text
+hash recorded at collection: e18e7dd03b5d130b7d1e ...
+modified time: Tue Dec 29 12:33:59 2026
+09:01 asha login ok 
+09:07 admin login FAILED 
+09:08 admin login FAILED 
+09:09 admin login ok   <-- look here
+evidence unchanged: True
+```
+
 ## Tools you will meet
 
 - Autopsy

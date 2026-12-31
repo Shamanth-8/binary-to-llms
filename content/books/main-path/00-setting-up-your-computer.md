@@ -13,6 +13,7 @@
 - Git: set your name, make your first repository, commit and read the log
 - How to read an error message and search for it
 - How the manual's `code/` folder is laid out, and how to run an example
+- What the shell really does when you press Enter: PATH, fork, exec and exit codes
 - Build along: a script that checks your whole setup and tells you what is missing
 
 ---
@@ -20,6 +21,8 @@
 ## 1. How this field got here
 
 In the 1960s and 1970s a **terminal** was a physical machine: a keyboard and a printer (a **teletype**), later a keyboard and a screen, wired to a big shared computer. You typed a line, the computer typed back. The famous DEC **VT100** video terminal came out in 1978, and the terminal app on your laptop still imitates it. That is why Linux calls terminals "tty", short for teletype.
+
+> **Real-life example:** A bank's IT team in 2026 still logs in to servers over SSH and types commands in a terminal that behaves like a 1978 VT100. The habits you learn today are the same ones they use.
 
 | Year | Milestone |
 |---|---|
@@ -37,9 +40,13 @@ In the 1960s and 1970s a **terminal** was a physical machine: a keyboard and a p
 
 The tools look old because they *are* old, and they lasted because they work: every cloud server, Docker container and GPU cluster you will meet is driven from a shell.
 
+> **Level 1: Beginner.** Sections 2 to 4. You can open a terminal, move around folders and use the 15 everyday commands without looking them up.
+
 ## 2. The terminal and the shell
 
 Two words that people mix up:
+
+> **Real-life example:** A data analyst gets 200 CSV files from a client. Renaming them by hand takes an hour; one shell loop does it in a second. That gap is why the terminal is worth learning.
 
 - The **terminal** is the window. It shows text and sends your key presses on. Examples: GNOME Terminal on Fedora and Ubuntu, Terminal or iTerm2 on Mac, Windows Terminal on Windows.
 - The **shell** is the program running inside that window. It reads the line you type, works out what you mean, runs it and shows the result. Examples: **bash** (Linux default), **zsh** (Mac default), PowerShell (Windows).
@@ -80,6 +87,8 @@ Why type at all when there are mouse-driven apps? Because a typed command can be
 
 Files live in a **tree** of folders (Linux people say **directories**). The top of the tree is the **root**, written `/`.
 
+> **Real-life example:** "File not found" is the most common error new developers hit, and nine times out of ten the file exists: the program was run from a different folder, so the relative path pointed somewhere else.
+
 ```
 /                      the root
 ├── home/
@@ -114,6 +123,12 @@ Two rules that prevent most beginner pain:
 
 On Windows the paths look different (`C:\Users\Sham\notes.txt`, with backslashes). Inside WSL you are on Linux, so you use `/home/sham/...`, and your Windows C: drive appears at `/mnt/c`.
 
+**Try it yourself.** You are in `/home/sham/code`. Where does each of these point?
+
+1. `../notes.txt` *(Answer: /home/sham/notes.txt, because `..` goes up to /home/sham)*
+2. `./hello-repo` *(Answer: /home/sham/code/hello-repo)*
+3. `~/../..` *(Answer: /, because ~ is /home/sham, then up to /home, then up to the root)*
+
 ## 4. The 15 commands a beginner needs
 
 | # | Command | Stands for | What it does | Example |
@@ -133,6 +148,8 @@ On Windows the paths look different (`C:\Users\Sham\notes.txt`, with backslashes
 | 13 | `man` / `--help` | manual | The built-in manual (`q` to quit), or a short help text | `man ls`, `ls --help` |
 | 14 | `history` | | Lists the commands you typed | `history` |
 | 15 | `clear` | | Clears the screen | `clear` |
+
+> **Real-life example:** On your first day at a job you will be asked to clone a repository, look around it, and run something. `cd`, `ls`, `cat`, `grep` and `git` cover almost all of that first hour.
 
 Two symbols from row 11 are worth learning now. `>` **redirects** a command's output into a file, replacing what was there. `>>` adds to the end instead. You will use them all the time, for example `python3 train.py > log.txt`.
 
@@ -185,6 +202,8 @@ $ clear
 
 `ls -l` shows, from left: permissions (`rw-` = read and write for you), owner, group, size in bytes (36: count the letters plus two newline characters), date, name. `history | tail -5` uses a **pipe** (`|`): it sends the output of `history` into `tail`, which keeps the last five lines. Pipes are how small commands combine into big ones.
 
+> **Level 2: Confident.** Sections 5 to 11. You can install the full toolchain on your own system and keep each Python project in its own environment.
+
 ## 5. The toolchain: what you install and why
 
 | Tool | What it is | Used in |
@@ -198,6 +217,8 @@ $ clear
 | **nasm** | An x86-64 assembler | Lesson 4 |
 | **Node.js** (with `npm`) | JavaScript outside the browser | The web track and the JavaScript guide |
 
+> **Real-life example:** A new hire's laptop is "set up" when they can run the team's code. Teams write the toolchain down (often as a script) so a new person is productive on day one instead of day five.
+
 Two words you will see in every install guide:
 
 - A **package manager** is an app store for the terminal. It downloads a program, installs what it depends on, and updates it later. Ubuntu and Debian use `apt`, Fedora uses `dnf`, Mac uses Homebrew (`brew`), Windows has `winget`.
@@ -208,6 +229,8 @@ Pick the section for your computer below, then jump to section 9.
 ## 6. Linux: Ubuntu, Debian and Fedora
 
 ### Ubuntu and Debian
+
+> **Real-life example:** Most of the servers that run websites, cloud services and AI training clusters run Linux, so the package commands you type here are the ones you will type on a production server.
 
 ```bash
 sudo apt update                       # refresh the list of available packages
@@ -245,6 +268,8 @@ Line 1 trusts Microsoft's signing key so `dnf` can check the package was not tam
 
 This manual is written for Linux, because that is what servers, Docker, CUDA clusters and most tutorials use. On Windows you get a real Ubuntu inside Windows with **WSL2** (Windows Subsystem for Linux, version 2). You need Windows 10 version 2004 or later, or Windows 11.
 
+> **Real-life example:** Many companies hand out Windows laptops but deploy to Linux servers. WSL2 lets developers on those laptops work in the same Linux environment the servers use.
+
 1. Click Start, type **PowerShell**, right-click it and choose **Run as administrator**.
 2. Type `wsl --install` and press Enter. This turns on WSL2 and downloads Ubuntu.
 3. **Restart** the computer when it asks.
@@ -265,6 +290,8 @@ If you want to check the Windows side before WSL is ready, run `py check_setup.p
 
 1. Open **Terminal** (press Cmd+Space, type Terminal). The shell is **zsh**; everything in this manual works the same in zsh, except that your settings file is `~/.zshrc` instead of `~/.bashrc`.
 2. Install Apple's **Command Line Tools**, which give you `git`, `make` and a C compiler:
+
+> **Real-life example:** Startups often give engineers MacBooks. The first thing most of them run is the Homebrew install line, then a list of `brew install` commands from the team's setup notes.
 
    ```bash
    xcode-select --install
@@ -297,6 +324,8 @@ Three things are different on a Mac:
 
 Learn three things on day one:
 
+> **Real-life example:** In a developer survey you will usually find VS Code at or near the top of the most-used editors list, so tutorials, teammates and screenshots will often assume it.
+
 - **Open a folder, not a file**: File, Open Folder, or `code .` from the terminal. VS Code then understands your whole project.
 - The **built-in terminal**: press Ctrl+` (the key under Esc). It opens a shell already in your project folder.
 - The **Command Palette**: Ctrl+Shift+P (Cmd+Shift+P on Mac). Type what you want ("format document", "change theme") instead of hunting through menus.
@@ -315,6 +344,8 @@ Every extension can read your files, so add others only as lessons need them, an
 
 Pick one place for all your code and stick to it. This manual assumes `~/code`:
 
+> **Real-life example:** When something breaks, the first question a mentor asks is "where is the code?" One tidy `~/code` folder means you can always answer in one line.
+
 ```bash
 mkdir -p ~/code
 cd ~/code
@@ -325,6 +356,8 @@ Put this manual itself there too, as `~/code/binary-to-llms`: unzip it into `~/c
 ## 11. Python with venv and pip
 
 `pip` installs Python packages such as `numpy` or `requests`. The trap: if you install into the system's Python, different projects fight over versions, and you can break tools that your operating system itself depends on. So since around 2023, Ubuntu, Debian and Homebrew's Python refuse, with this error:
+
+> **Real-life example:** Two projects on one laptop need different versions of the same library: an old course project pins pandas 1.x, a new one needs pandas 2.x. Separate virtual environments let both run.
 
 ```
 error: externally-managed-environment
@@ -346,9 +379,13 @@ When a venv is active, your prompt starts with `(.venv)`. On Windows outside WSL
 
 Someone else (or you, on another laptop) rebuilds the same environment with `pip install -r requirements.txt`. The `.venv` folder itself is never shared or committed; it is easy to rebuild and large.
 
+> **Level 3: Advanced.** Sections 12 to 14. You track your work with Git, read errors calmly and find your way around any project's folders.
+
 ## 12. Git: set up, then your first repository
 
 Git takes **snapshots** of a folder. Each snapshot is a **commit**: the files as they were, plus who made it, when and why. You can go back to any commit, see what changed, and later share the history with others (GitHub is a website that hosts Git repositories).
+
+> **Real-life example:** A student deletes a working function the night before a demo. With Git, `git log` and `git restore` bring it back in seconds; without it, the work is gone.
 
 Tell Git who you are, once per computer. Git writes this into every commit:
 
@@ -397,6 +434,16 @@ What each step means:
 | `git diff` | Show what changed but is not yet staged |
 | `git log --oneline` | The history, newest first; the short codes (`fd6722d`) are commit IDs |
 
+The three places a change lives in Git, and the commands that move it:
+
+```mermaid
+flowchart LR
+    W[Working folder: files you edit] -- git add --> S[Staging area: the next snapshot]
+    S -- git commit --> R[Repository: saved history]
+    R -- git restore file --> W
+    R -- git log --> L[Read the history]
+```
+
 The two-step add then commit exists so you can choose exactly what goes into each snapshot. Write messages that complete the sentence "This commit will...": "Add hello.py", "Fix off-by-one in loop".
 
 Finally, tell Git what never to save. Make a file called `.gitignore`:
@@ -412,6 +459,8 @@ Lesson 13 and a later Bash and Git lab go much further: branches, merging, confl
 ## 13. Reading an error message, and searching for it
 
 An error is the computer telling you exactly what it did not understand. Here are four you will meet this week.
+
+> **Real-life example:** Senior engineers are not people who never see errors. They read the last line, find the file and line number, and search the exact message in quotes, so a fix takes minutes instead of hours.
 
 **1. The shell cannot find a program.**
 
@@ -463,9 +512,22 @@ When you cannot fix it yourself, search well:
 
 If you ask a person, or an AI assistant, include: what you ran, what you expected, what happened (the **full** error text, pasted as text, not a photo), what you already tried, and your system and versions (`check_setup.sh` prints them). 
 
+**Try it yourself.** Python prints this. What is wrong, and which line do you open?
+
+```text
+Traceback (most recent call last):
+  File "/home/sham/code/report.py", line 7, in <module>
+    total = price * quantity
+NameError: name 'quantity' is not defined
+```
+
+*(Answer: open report.py at line 7. The variable `quantity` was never created before that line, often because of a typo such as `quantitiy = 3` earlier or because it was defined inside a function.)*
+
 ## 14. How the manual's `code/` folder is laid out
 
 Every runnable example in this manual lives in `code/`, in a folder named after its lesson, and every folder has a `README.md` saying how to run each file and what output to expect.
+
+> **Real-life example:** Open-source projects follow the same idea: a predictable folder layout and a README in each folder, so a stranger can find and run an example without asking anyone.
 
 ```
 binary-to-llms/
@@ -500,13 +562,55 @@ Hello, world!
 
 Experiment in a copy (`cp -r 05-c ~/code/my-c-practice`) so the original stays clean.
 
+> **Level 4: Master's and PhD level.** Sections 15 and 16. You know what the shell actually does when you press Enter, and you use AI tools safely.
+
 ## 15. How AI is changing it
 
 AI assistants now live in editors and terminals: they explain errors, suggest commands and write setup scripts. That is a real speed-up. Three rules keep it safe:
 
+> **Real-life example:** A developer pastes an AI-suggested install command that names a package which does not exist on the official index; an attacker has registered that name. Checking the name on the project's own page would have stopped it.
+
 - **Read before you run.** A suggested command runs with your permissions. Be most careful with `rm`, `sudo`, `chmod`, anything piped into a shell (`curl ... | bash`), and anything you cannot explain word by word. The Homebrew line in section 8 is an example of a pipe-into-shell you can trust, because it comes from the project's own site.
 - **Check package names.** AI tools sometimes invent package names that sound right. Attackers have started publishing malware under such made-up names, hoping someone installs them. Install only packages whose name you have confirmed on the project's own page.
 - **Still learn the basics.** If you can read the error yourself, you can tell when the AI's explanation is wrong.
+
+---
+
+## 16. Under the hood: what happens when you press Enter
+
+Typing `python3 hello.py` and pressing Enter looks like one step. The shell actually does several, and knowing them explains many confusing errors.
+
+1. **Read and split.** The shell reads the line and splits it into words on spaces, after expanding things like `~`, `$HOME` and `*.py`. This is why a folder name with a space breaks a command.
+2. **Find the program.** If the first word is not a shell built-in (such as `cd`), the shell looks for a file with that name in each folder listed in the `PATH` variable, in order. `command -v python3` shows which one it found. "command not found" means no folder in `PATH` had it.
+3. **Make a new process.** On Linux and Mac the shell calls `fork()`, which makes a copy of itself, and the copy calls `execve()` to replace itself with the program. The new process inherits the current folder and the environment variables, which is why activating a venv (which edits `PATH`) changes which `python3` runs.
+4. **Wait and report.** The shell waits for the program to finish and stores its **exit code** in `$?`: 0 means success, anything else is an error. Scripts and CI systems decide what to do next from that number.
+
+```mermaid
+flowchart TD
+    A[You press Enter] --> B[Shell expands ~, variables and wildcards]
+    B --> C{Built-in command?}
+    C -- yes --> D[Shell runs it itself, e.g. cd]
+    C -- no --> E[Search each folder in PATH]
+    E --> F[fork: copy the shell]
+    F --> G[execve: become the program]
+    G --> H[Program runs, exits with a code]
+    H --> I[Shell stores the code in $?]
+```
+
+> **Real-life example:** A student activates a virtual environment in one terminal, then runs the project in a second terminal and gets "No module named pandas". The second terminal never had its `PATH` changed, so it found the system `python3`. `command -v python3` in each terminal shows the difference.
+
+**Try it yourself.** Run these and explain the output.
+
+```bash
+echo "PATH has $(echo "$PATH" | tr ':' '\n' | wc -l) folders"
+command -v ls
+ls /no/such/folder; echo "exit code: $?"
+true; echo "exit code: $?"
+```
+
+*(Answer: the first line counts the folders the shell searches. `command -v ls` prints where `ls` lives, usually /usr/bin/ls. Listing a missing folder fails with exit code 2 on GNU ls, and `true` always succeeds with 0.)*
+
+**Research questions.** How do shells such as Bash, Zsh and fish differ in how they expand words, and why do those differences cause security bugs? How do container runtimes use the same fork and exec steps to start isolated processes?
 
 ---
 

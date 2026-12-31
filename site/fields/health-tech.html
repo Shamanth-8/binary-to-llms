@@ -13,11 +13,11 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
-<body class="page-topic" data-up="library/frontier.html" data-down="index.html" data-prev="fields/space-software.html" data-level="11">
+<body class="page-topic" data-up="library/frontier.html" data-down="index.html" data-next="fields/financial-engineering.html" data-prev="fields/space-software.html" data-level="11">
 <a class="skip-link" href="#main">Skip to the content</a>
 <div class="read-progress" aria-hidden="true"><span></span></div>
 <header class="topbar">
@@ -87,6 +87,26 @@
 <li>Causal questions from records</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Check a published medical prediction model on a different public data set and report how well it travels.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Health technology is software that helps people get well: hospital records, telemedicine, wearables, diagnostic AI. It must be accurate, private and safe, because mistakes can harm patients.</p>
+<p><strong>2. Confident.</strong> Learn health data basics (records, lab results, images), privacy rules, and standards such as FHIR for exchanging records. In India, the Ayushman Bharat Digital Mission links health records with patient consent.</p>
+<p><strong>3. Advanced.</strong> Advanced work: clinical decision support, medical imaging AI and how to evaluate it (sensitivity, specificity), regulation of software as a medical device, and interoperability.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: clinical trials for AI, causal inference from health records, fairness across populations and federated learning across hospitals.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># Evaluate a screening test: why a &quot;95% accurate&quot; test can still mislead.</span>
+population = <span class="hljs-number">100_000</span>
+prevalence = <span class="hljs-number">0.01</span>                                   <span class="hljs-comment"># 1 in 100 people have the condition</span>
+sensitivity, specificity = <span class="hljs-number">0.95</span>, <span class="hljs-number">0.95</span>
+
+sick = population * prevalence
+true_pos = sick * sensitivity
+false_pos = (population - sick) * (<span class="hljs-number">1</span> - specificity)
+ppv = true_pos / (true_pos + false_pos)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;positive results: <span class="hljs-subst">{true_pos + false_pos:,<span class="hljs-number">.0</span>f}</span>, of which truly sick: <span class="hljs-subst">{true_pos:,<span class="hljs-number">.0</span>f}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;chance a positive person is really sick: <span class="hljs-subst">{ppv:<span class="hljs-number">.0</span>%}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> With a rare condition, most positive results are false alarms: only about 16% of positives are truly sick. This is why screening is followed by a second test, and why health AI must be judged on the right numbers.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">positive results: 5,900, of which truly sick: 950
+chance a positive person is really sick: 16%</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>FHIR test servers</li>
@@ -110,7 +130,7 @@
 </div>
 <aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/frontier.html">11: The frontier</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/python.html">Python</a>, <a href="../languages/java.html">Java</a>, <a href="../languages/csharp.html">C#</a>, <a href="../languages/sql.html">SQL</a>, <a href="../languages/r.html">R</a></dd></div></dl>
 
-<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a></div></aside></div>
+<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/financial-engineering.html" data-book="F:financial-engineering" title="Maths and code that price money, measure risk and keep banks standing."><span class="chip-title">Financial engineering</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-T" href="../books/T5.html" data-book="T5">
 <span class="book-spine" aria-hidden="true"><span>T5</span></span>
 <span class="book-body"><span class="book-top"><span class="book-id">T5</span></span>
@@ -121,7 +141,7 @@
 <span class="book-body"><span class="book-top"><span class="book-id">M11</span></span>
 <span class="book-title">Data, databases and SQL</span>
 <span class="book-meta">about 25 minutes · Main path</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
-<footer class="topic-foot"><button type="button" class="btn mark-read" data-mark="F:health-tech" data-mark-name="Health technology" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button><nav class="prev-next" aria-label="Previous and next on this shelf"><a class="pn pn-prev" href="../fields/space-software.html" rel="prev"><small>← Previous on this shelf</small><strong>Space and aerospace software</strong></a><span class="pn is-empty"></span></nav>
+<footer class="topic-foot"><button type="button" class="btn mark-read" data-mark="F:health-tech" data-mark-name="Health technology" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button><nav class="prev-next" aria-label="Previous and next on this shelf"><a class="pn pn-prev" href="../fields/space-software.html" rel="prev"><small>← Previous on this shelf</small><strong>Space and aerospace software</strong></a><a class="pn pn-next" href="../fields/financial-engineering.html" rel="next"><small>Next → on this shelf</small><strong>Financial engineering</strong></a></nav>
 <p class="muted small-print">Something wrong or missing? <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/fields/health-tech.md">Edit this page on GitHub</a>.</p></footer>
 </article></div>
 <details class="lift-call"><summary class="lift-call-btn"><span aria-hidden="true">▲▼</span> Lift</summary>

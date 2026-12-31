@@ -56,6 +56,49 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Design a small matrix multiplier, put it on an FPGA and compare energy and speed with a CPU.
 
+## Learn it, level by level
+
+**1. Beginner.** Hardware designers build chips from logic gates. Everything digital is made of AND, OR and NOT gates plus **flip-flops** that remember a bit between clock ticks.
+
+**2. Confident.** You describe hardware in a **hardware description language** (Verilog, VHDL) and **simulate** it before building. Combinational logic computes from inputs; sequential logic adds memory and a clock. FPGAs let you try designs on real, reprogrammable chips.
+
+**3. Advanced.** Advanced topics: pipelined datapaths, timing closure, finite-state machines, testbenches and verification, RISC-V cores and buses.
+
+**4. Master's level.** Master's level: chip architecture, physical design, formal verification, and accelerators for AI and cryptography.
+
+## See it in code
+
+```python
+# A 4-bit adder built only from logic gates, the way a chip does it.
+AND = lambda a, b: a & b
+OR = lambda a, b: a | b
+XOR = lambda a, b: a ^ b
+
+def full_adder(a, b, carry_in):
+    s = XOR(XOR(a, b), carry_in)
+    carry_out = OR(AND(a, b), AND(carry_in, XOR(a, b)))
+    return s, carry_out
+
+def add4(x, y):
+    carry, bits = 0, []
+    for i in range(4):                               # ripple the carry from bit 0 upwards
+        s, carry = full_adder((x >> i) & 1, (y >> i) & 1, carry)
+        bits.append(s)
+    return sum(b << i for i, b in enumerate(bits)), carry
+
+for x, y in [(5, 6), (9, 9), (15, 1)]:
+    total, overflow = add4(x, y)
+    print(f"{x:2} + {y:2} = {total:2} (overflow {overflow})")
+```
+
+**What you should see:** 5 + 6 = 11 works; 9 + 9 and 15 + 1 overflow because 4 bits can only hold 0 to 15. Every CPU's adder is this circuit, just wider and faster.
+
+```text
+ 5 +  6 = 11 (overflow 0)
+ 9 +  9 =  2 (overflow 1)
+15 +  1 =  0 (overflow 1)
+```
+
 ## Tools you will meet
 
 - Verilator

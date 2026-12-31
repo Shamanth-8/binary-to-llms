@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,32 @@
 <li>Formal checks of policies</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Write a tool that checks a set of access policies against one plain-English rule.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> In the cloud, the provider secures the buildings and hardware, and you secure what you put there: accounts, settings, data and code. This split is the <strong>shared responsibility model</strong>. Most cloud breaches are simple mistakes, such as a storage bucket left public.</p>
+<p><strong>2. Confident.</strong> Use <strong>least privilege</strong>: give each person and program only the permissions it needs. Turn on multi-factor sign-in, encrypt data at rest and in transit, and keep logs of who did what. Never put access keys in code.</p>
+<p><strong>3. Advanced.</strong> Advanced work: infrastructure as code with automatic policy checks, posture tools that scan for risky settings, network segmentation, workload identity instead of long-lived keys, and incident response playbooks for the cloud.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: formal verification of access policies, multi-tenant isolation (containers, micro-VMs, confidential computing) and supply-chain security for cloud builds.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A tiny policy checker: flag risky settings before they reach the cloud.</span>
+resources = [
+    {<span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;invoices-bucket&quot;</span>, <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;storage&quot;</span>, <span class="hljs-string">&quot;public&quot;</span>: <span class="hljs-literal">True</span>, <span class="hljs-string">&quot;encrypted&quot;</span>: <span class="hljs-literal">True</span>},
+    {<span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;logs-bucket&quot;</span>, <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;storage&quot;</span>, <span class="hljs-string">&quot;public&quot;</span>: <span class="hljs-literal">False</span>, <span class="hljs-string">&quot;encrypted&quot;</span>: <span class="hljs-literal">False</span>},
+    {<span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;ci-bot&quot;</span>, <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;role&quot;</span>, <span class="hljs-string">&quot;actions&quot;</span>: [<span class="hljs-string">&quot;*&quot;</span>]},
+    {<span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;web-app&quot;</span>, <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;role&quot;</span>, <span class="hljs-string">&quot;actions&quot;</span>: [<span class="hljs-string">&quot;storage:read&quot;</span>]},
+]
+rules = [
+    (<span class="hljs-keyword">lambda</span> r: r.get(<span class="hljs-string">&quot;public&quot;</span>), <span class="hljs-string">&quot;is open to the whole internet&quot;</span>),
+    (<span class="hljs-keyword">lambda</span> r: r[<span class="hljs-string">&quot;type&quot;</span>] == <span class="hljs-string">&quot;storage&quot;</span> <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> r.get(<span class="hljs-string">&quot;encrypted&quot;</span>), <span class="hljs-string">&quot;is not encrypted&quot;</span>),
+    (<span class="hljs-keyword">lambda</span> r: <span class="hljs-string">&quot;*&quot;</span> <span class="hljs-keyword">in</span> r.get(<span class="hljs-string">&quot;actions&quot;</span>, []), <span class="hljs-string">&quot;can do everything (breaks least privilege)&quot;</span>),
+]
+<span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> resources:
+    <span class="hljs-keyword">for</span> check, problem <span class="hljs-keyword">in</span> rules:
+        <span class="hljs-keyword">if</span> check(r):
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;RISK: <span class="hljs-subst">{r[<span class="hljs-string">&#x27;name&#x27;</span>]}</span> <span class="hljs-subst">{problem}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Three warnings: a public bucket, an unencrypted bucket and an all-powerful role. Real tools such as policy-as-code checkers run rules like these on every change.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">RISK: invoices-bucket is open to the whole internet
+RISK: logs-bucket is not encrypted
+RISK: ci-bot can do everything (breaks least privilege)</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Cloud provider security tools</li>
@@ -110,7 +136,7 @@
 </div>
 <aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/security.html">9: Security and privacy</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/terraform.html">Terraform (HCL)</a>, <a href="../languages/python.html">Python</a>, <a href="../languages/go.html">Go</a></dd></div></dl>
 
-<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/ethical-hacking.html" data-book="F:ethical-hacking" title="Breaking in with permission, so the owner can fix it."><span class="chip-title">Ethical hacking and penetration testing</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/digital-forensics.html" data-book="F:digital-forensics" title="Working out what happened after an attack."><span class="chip-title">Digital forensics and incident response</span></a><a class="chip chip-topic" href="../fields/malware-analysis.html" data-book="F:malware-analysis" title="Taking harmful programs apart to learn how to stop them."><span class="chip-title">Malware analysis and reverse engineering</span></a><a class="chip chip-topic" href="../fields/privacy.html" data-book="F:privacy" title="Treating people&#39;s information with care."><span class="chip-title">Privacy and data protection</span></a></div></aside></div>
+<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/ethical-hacking.html" data-book="F:ethical-hacking" title="Breaking in with permission, so the owner can fix it."><span class="chip-title">Ethical hacking and penetration testing</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/digital-forensics.html" data-book="F:digital-forensics" title="Working out what happened after an attack."><span class="chip-title">Digital forensics and incident response</span></a><a class="chip chip-topic" href="../fields/malware-analysis.html" data-book="F:malware-analysis" title="Taking harmful programs apart to learn how to stop them."><span class="chip-title">Malware analysis and reverse engineering</span></a><a class="chip chip-topic" href="../fields/privacy.html" data-book="F:privacy" title="Treating people&#39;s information with care."><span class="chip-title">Privacy and data protection</span></a><a class="chip chip-topic" href="../fields/post-quantum-cryptography.html" data-book="F:post-quantum-cryptography" title="New locks for the internet that quantum computers cannot pick."><span class="chip-title">Post-quantum cryptography</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-T" href="../books/T8.html" data-book="T8">
 <span class="book-spine" aria-hidden="true"><span>T8</span></span>
 <span class="book-body"><span class="book-top"><span class="book-id">T8</span></span>

@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,30 @@
 <li>Robustness and fairness</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Collect a small, hard test set of your own and show where a popular model breaks.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> To a computer an image is a grid of numbers: one number per pixel for grey, three for colour. Computer vision turns those numbers into meaning: is there a face, where is the road, what does the sign say?</p>
+<p><strong>2. Confident.</strong> Classic vision uses <strong>filters</strong>: small grids slid across the image to find edges, corners and blobs. Modern vision uses <strong>convolutional neural networks</strong> and vision transformers that learn their own filters from millions of labelled images.</p>
+<p><strong>3. Advanced.</strong> Advanced tasks: object detection (boxes), segmentation (every pixel labelled), tracking in video, 3D from images, and data augmentation to make models robust to light and angle.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: self-supervised learning, vision-language models, generative models (diffusion) and safety-critical vision for medicine and driving.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A 7x7 picture: a bright square on a dark background.</span>
+img = [[<span class="hljs-number">0</span>] * <span class="hljs-number">7</span> <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">7</span>)]
+<span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, <span class="hljs-number">5</span>):
+    <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, <span class="hljs-number">5</span>):
+        img[r][c] = <span class="hljs-number">9</span>
+
+<span class="hljs-comment"># A vertical-edge filter, slid across the picture (a convolution).</span>
+k = [[-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>], [-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>], [-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>]]
+edges = [[<span class="hljs-built_in">sum</span>(k[i][j] * img[r + i - <span class="hljs-number">1</span>][c + j - <span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>) <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>))
+          <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>)] <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>)]
+<span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> edges:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot; &quot;</span>.join(<span class="hljs-string">f&quot;<span class="hljs-subst">{v:<span class="hljs-number">4</span>}</span>&quot;</span> <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> row))</code></pre></div>
+<p><strong>What you should see:</strong> Large positive numbers where dark turns bright and large negative ones where bright turns dark: the left and right edges of the square. A CNN learns thousands of filters like this one.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">   9    9    0   -9   -9
+  18   18    0  -18  -18
+  27   27    0  -27  -27
+  18   18    0  -18  -18
+   9    9    0   -9   -9</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>OpenCV</li>

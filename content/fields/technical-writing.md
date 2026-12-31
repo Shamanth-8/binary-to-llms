@@ -56,6 +56,42 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Write two versions of one guide and test which lets people finish a task faster and with fewer mistakes.
 
+## Learn it, level by level
+
+**1. Beginner.** Technical writers explain complex things so people can use them: documentation, tutorials, API references, release notes. Good docs often matter more to users than extra features.
+
+**2. Confident.** Know your reader and their goal. Put the answer first, use short sentences, one idea per paragraph, numbered steps for tasks, and examples that really run. Test your instructions by following them yourself.
+
+**3. Advanced.** Advanced work: information architecture for large doc sites, docs-as-code (Markdown in Git, built automatically), style guides, API documentation from specs, and measuring whether docs help.
+
+**4. Master's level.** Master's level: research on readability and comprehension, documentation for AI systems, and localisation for many languages.
+
+## See it in code
+
+```python
+import re
+
+def readability(text):
+    """Flesch reading ease: higher is easier (60 to 70 is plain English)."""
+    sentences = max(1, len(re.findall(r"[.!?]", text)))
+    words = re.findall(r"[A-Za-z]+", text)
+    syllables = sum(max(1, len(re.findall(r"[aeiouy]+", w.lower()))) for w in words)
+    return 206.835 - 1.015 * len(words) / sentences - 84.6 * syllables / len(words)
+
+before = ("The utilisation of the aforementioned configuration parameter facilitates "
+          "the optimisation of synchronisation performance characteristics.")
+after = "Set this option to make syncing faster."
+print(f"before: {readability(before):6.1f}")
+print(f"after:  {readability(after):6.1f}")
+```
+
+**What you should see:** The plain sentence scores far higher than the jargon version while saying the same thing. Scores are rough guides; reading your text aloud is the best test.
+
+```text
+before: -103.5
+after:    66.8
+```
+
 ## Tools you will meet
 
 - Markdown

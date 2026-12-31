@@ -13,11 +13,11 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
-<body class="page-topic" data-up="library/security.html" data-down="index.html" data-prev="fields/cloud-security.html" data-level="9">
+<body class="page-topic" data-up="library/security.html" data-down="index.html" data-next="fields/post-quantum-cryptography.html" data-prev="fields/cloud-security.html" data-level="9">
 <a class="skip-link" href="#main">Skip to the content</a>
 <div class="read-progress" aria-hidden="true"><span></span></div>
 <header class="topbar">
@@ -87,6 +87,30 @@
 <li>Law and technology together</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Publish a private version of a public data set and measure what is lost in usefulness.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Privacy means treating people&#39;s information with care: collect only what you need, tell people what you do with it, and keep it safe. Laws such as India&#39;s Digital Personal Data Protection Act 2023 and Europe&#39;s GDPR make this a legal duty.</p>
+<p><strong>2. Confident.</strong> Know what counts as <strong>personal data</strong> (names, phone numbers, location, health). Practise <strong>data minimisation</strong>, <strong>purpose limitation</strong> and <strong>retention limits</strong>. <strong>Pseudonymisation</strong> replaces names with codes, but it is not the same as true anonymity.</p>
+<p><strong>3. Advanced.</strong> Advanced work: privacy by design in products, consent management, data maps, access and deletion requests, and the risk that &quot;anonymous&quot; data can be linked back to people.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: differential privacy, k-anonymity and its limits, privacy-preserving machine learning (federated learning), and the law and ethics of data.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> hashlib, random, secrets
+<span class="hljs-keyword">from</span> statistics <span class="hljs-keyword">import</span> mean
+
+people = [{<span class="hljs-string">&quot;phone&quot;</span>: <span class="hljs-string">f&quot;98<span class="hljs-subst">{random.randint(<span class="hljs-number">10</span>**<span class="hljs-number">7</span>, <span class="hljs-number">10</span>**<span class="hljs-number">8</span> - <span class="hljs-number">1</span>)}</span>&quot;</span>, <span class="hljs-string">&quot;age&quot;</span>: random.randint(<span class="hljs-number">18</span>, <span class="hljs-number">70</span>)} <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1000</span>)]
+
+<span class="hljs-comment"># Pseudonymise: replace phone numbers with keyed hashes (keep the key separate and secret).</span>
+key = secrets.token_bytes(<span class="hljs-number">16</span>)
+pseudo = [{<span class="hljs-string">&quot;id&quot;</span>: hashlib.sha256(key + p[<span class="hljs-string">&quot;phone&quot;</span>].encode()).hexdigest()[:<span class="hljs-number">12</span>], <span class="hljs-string">&quot;age&quot;</span>: p[<span class="hljs-string">&quot;age&quot;</span>]} <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> people]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;pseudonymised record:&quot;</span>, pseudo[<span class="hljs-number">0</span>])
+
+<span class="hljs-comment"># Differential privacy: add calibrated noise so no single person changes the answer much.</span>
+true_mean = mean(p[<span class="hljs-string">&quot;age&quot;</span>] <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> people)
+epsilon, sensitivity = <span class="hljs-number">1.0</span>, (<span class="hljs-number">70</span> - <span class="hljs-number">18</span>) / <span class="hljs-built_in">len</span>(people)
+noise = random.expovariate(epsilon / sensitivity) - random.expovariate(epsilon / sensitivity)   <span class="hljs-comment"># Laplace noise</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;true average age <span class="hljs-subst">{true_mean:<span class="hljs-number">.2</span>f}</span>, published with privacy <span class="hljs-subst">{true_mean + noise:<span class="hljs-number">.2</span>f}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Records with codes instead of phone numbers, and an average age published with a little random noise: close to the truth, but no single person can be singled out from it.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">pseudonymised record: {&#39;id&#39;: &#39;ec01f7c16a4c&#39;, &#39;age&#39;: 53}
+true average age 43.96, published with privacy 43.96</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Data maps</li>
@@ -111,13 +135,13 @@
 </div>
 <aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/security.html">9: Security and privacy</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/sql.html">SQL</a>, <a href="../languages/python.html">Python</a></dd></div></dl>
 
-<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/ethical-hacking.html" data-book="F:ethical-hacking" title="Breaking in with permission, so the owner can fix it."><span class="chip-title">Ethical hacking and penetration testing</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/digital-forensics.html" data-book="F:digital-forensics" title="Working out what happened after an attack."><span class="chip-title">Digital forensics and incident response</span></a><a class="chip chip-topic" href="../fields/malware-analysis.html" data-book="F:malware-analysis" title="Taking harmful programs apart to learn how to stop them."><span class="chip-title">Malware analysis and reverse engineering</span></a><a class="chip chip-topic" href="../fields/cloud-security.html" data-book="F:cloud-security" title="Protecting systems that live on rented computers."><span class="chip-title">Cloud security</span></a></div></aside></div>
+<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/ethical-hacking.html" data-book="F:ethical-hacking" title="Breaking in with permission, so the owner can fix it."><span class="chip-title">Ethical hacking and penetration testing</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/digital-forensics.html" data-book="F:digital-forensics" title="Working out what happened after an attack."><span class="chip-title">Digital forensics and incident response</span></a><a class="chip chip-topic" href="../fields/malware-analysis.html" data-book="F:malware-analysis" title="Taking harmful programs apart to learn how to stop them."><span class="chip-title">Malware analysis and reverse engineering</span></a><a class="chip chip-topic" href="../fields/cloud-security.html" data-book="F:cloud-security" title="Protecting systems that live on rented computers."><span class="chip-title">Cloud security</span></a><a class="chip chip-topic" href="../fields/post-quantum-cryptography.html" data-book="F:post-quantum-cryptography" title="New locks for the internet that quantum computers cannot pick."><span class="chip-title">Post-quantum cryptography</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-C" href="../books/C10.html" data-book="C10">
 <span class="book-spine" aria-hidden="true"><span>C10</span></span>
 <span class="book-body"><span class="book-top"><span class="book-id">C10</span></span>
 <span class="book-title">Cryptography for engineers</span>
 <span class="book-meta">about 50 minutes · CS core</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
-<footer class="topic-foot"><button type="button" class="btn mark-read" data-mark="F:privacy" data-mark-name="Privacy and data protection" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button><nav class="prev-next" aria-label="Previous and next on this shelf"><a class="pn pn-prev" href="../fields/cloud-security.html" rel="prev"><small>← Previous on this shelf</small><strong>Cloud security</strong></a><span class="pn is-empty"></span></nav>
+<footer class="topic-foot"><button type="button" class="btn mark-read" data-mark="F:privacy" data-mark-name="Privacy and data protection" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button><nav class="prev-next" aria-label="Previous and next on this shelf"><a class="pn pn-prev" href="../fields/cloud-security.html" rel="prev"><small>← Previous on this shelf</small><strong>Cloud security</strong></a><a class="pn pn-next" href="../fields/post-quantum-cryptography.html" rel="next"><small>Next → on this shelf</small><strong>Post-quantum cryptography</strong></a></nav>
 <p class="muted small-print">Something wrong or missing? <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/fields/privacy.md">Edit this page on GitHub</a>.</p></footer>
 </article></div>
 <details class="lift-call"><summary class="lift-call-btn"><span aria-hidden="true">▲▼</span> Lift</summary>

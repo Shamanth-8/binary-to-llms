@@ -56,6 +56,50 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Reproduce the analysis behind a published chart from its raw data and report what changed.
 
+## Learn it, level by level
+
+**1. Beginner.** Start with a clear question, then find the data that answers it. Most time goes into **cleaning**: missing values, duplicates, wrong types, odd spellings. Summaries such as **average**, **median** and **count** come next, then a chart.
+
+**2. Confident.** Learn SQL well: filter, group, join. Choose the **median** when a few huge values would pull the average. Pick the chart for the message: lines for change over time, bars for comparing groups. A **dashboard** shows the few numbers people check every day.
+
+**3. Advanced.** Advanced analysts design **metrics** that cannot be gamed, run **A/B tests** with enough samples, use cohorts and funnels, and know that correlation is not causation. They automate reports so numbers are fresh and consistent.
+
+**4. Master's level.** Master's level brings causal inference (difference-in-differences, instrumental variables), experiment design at scale, and the statistics behind forecasting.
+
+## See it in code
+
+```python
+from statistics import mean, median
+from collections import defaultdict
+
+sales = [("Mon", 1200), ("Tue", 1350), ("Wed", 1100), ("Thu", 1280),
+         ("Fri", 1500), ("Sat", 2600), ("Sun", 2400), ("Mon", 1250),
+         ("Tue", 1300), ("Wed", 25000)]   # a bulk order, or a typo?
+
+amounts = [a for _, a in sales]
+print(f"average Rs {mean(amounts):,.0f} vs median Rs {median(amounts):,.0f}")
+
+by_day = defaultdict(list)
+for day, amt in sales:
+    if amt < 10_000:                      # set the outlier aside and check it separately
+        by_day[day].append(amt)
+for day in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]:
+    print(f"{day}: Rs {mean(by_day[day]):>6,.0f}  {'#' * int(mean(by_day[day]) // 200)}")
+```
+
+**What you should see:** One Rs 25,000 order pulls the average far above the median. With it set aside, a text bar chart shows weekends selling about twice as much as weekdays.
+
+```text
+average Rs 3,898 vs median Rs 1,325
+Mon: Rs  1,225  ######
+Tue: Rs  1,325  ######
+Wed: Rs  1,100  #####
+Thu: Rs  1,280  ######
+Fri: Rs  1,500  #######
+Sat: Rs  2,600  #############
+Sun: Rs  2,400  ############
+```
+
 ## Tools you will meet
 
 - Excel or Google Sheets

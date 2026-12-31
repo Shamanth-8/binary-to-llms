@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,33 @@
 <li>Programmable switches</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Compare two congestion control methods in a simulator and on your own network.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Networks move data between machines as small <strong>packets</strong>. Every machine has an <strong>IP address</strong>, every program a <strong>port</strong>. <strong>DNS</strong> turns names like example.com into addresses, much like a phone book.</p>
+<p><strong>2. Confident.</strong> The <strong>layers</strong>: physical links, IP for routing across networks, TCP for reliable ordered delivery (or UDP for fast, lossy delivery), and applications such as HTTP on top. Learn <code>ping</code>, <code>traceroute</code> and Wireshark to see this happen.</p>
+<p><strong>3. Advanced.</strong> Advanced topics: routing (BGP), congestion control, TLS, load balancing, NAT and firewalls, and network programming with sockets and async I/O.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: software-defined networking, data-centre networks, network measurement and security research (see C5).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> socket, threading
+
+<span class="hljs-comment"># A tiny TCP echo server and a client, both on your own machine.</span>
+srv = socket.socket()
+srv.bind((<span class="hljs-string">&quot;127.0.0.1&quot;</span>, <span class="hljs-number">0</span>)); srv.listen()
+port = srv.getsockname()[<span class="hljs-number">1</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">serve</span>():
+    conn, addr = srv.accept()
+    <span class="hljs-keyword">with</span> conn:
+        data = conn.recv(<span class="hljs-number">1024</span>)
+        conn.sendall(<span class="hljs-string">b&quot;echo: &quot;</span> + data.upper())
+
+threading.Thread(target=serve, daemon=<span class="hljs-literal">True</span>).start()
+<span class="hljs-keyword">with</span> socket.create_connection((<span class="hljs-string">&quot;127.0.0.1&quot;</span>, port)) <span class="hljs-keyword">as</span> c:
+    c.sendall(<span class="hljs-string">b&quot;hello from the client&quot;</span>)
+    <span class="hljs-built_in">print</span>(c.recv(<span class="hljs-number">1024</span>).decode())
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;the name localhost resolves to&quot;</span>, socket.gethostbyname(<span class="hljs-string">&quot;localhost&quot;</span>))</code></pre></div>
+<p><strong>What you should see:</strong> The client&#39;s message comes back in capitals through a real TCP connection. Every web request uses this same connect, send, receive pattern underneath.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">echo: HELLO FROM THE CLIENT
+the name localhost resolves to 127.0.0.1</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Wireshark</li>

@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,29 @@
 <li>Ethics and law of disclosure</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> In your own lab, reproduce one published weakness and write the best defence guide you can.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Ethical hackers break in <strong>with written permission</strong>, so the owner can fix the holes before criminals find them. Testing anything you do not own or have permission for is a crime. Practise on your own machine or on legal training sites.</p>
+<p><strong>2. Confident.</strong> Learn networks (IP, ports, TCP), Linux and the web first. A test has stages: <strong>reconnaissance</strong>, <strong>scanning</strong> (which services are open), finding <strong>vulnerabilities</strong>, proving impact safely, and <strong>reporting</strong> clearly with fixes.</p>
+<p><strong>3. Advanced.</strong> Advanced work: web application testing (authentication, access control, injection), Active Directory attacks, privilege escalation, writing your own tools, and responsible disclosure and bug bounties.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: exploit development, fuzzing, red-team operations that test detection, and research on new attack classes.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> socket, threading, http.server
+
+<span class="hljs-comment"># Start a tiny web server on YOUR OWN machine, then scan only 127.0.0.1.</span>
+server = http.server.HTTPServer((<span class="hljs-string">&quot;127.0.0.1&quot;</span>, <span class="hljs-number">0</span>), http.server.SimpleHTTPRequestHandler)
+port = server.server_address[<span class="hljs-number">1</span>]
+threading.Thread(target=server.serve_forever, daemon=<span class="hljs-literal">True</span>).start()
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">is_open</span>(<span class="hljs-params">p</span>):
+    <span class="hljs-keyword">with</span> socket.socket() <span class="hljs-keyword">as</span> s:
+        s.settimeout(<span class="hljs-number">0.2</span>)
+        <span class="hljs-keyword">return</span> s.connect_ex((<span class="hljs-string">&quot;127.0.0.1&quot;</span>, p)) == <span class="hljs-number">0</span>
+
+found = [p <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(port - <span class="hljs-number">3</span>, port + <span class="hljs-number">4</span>) <span class="hljs-keyword">if</span> is_open(p)]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;open ports on 127.0.0.1 near <span class="hljs-subst">{port}</span>:&quot;</span>, found)
+server.shutdown()</code></pre></div>
+<p><strong>What you should see:</strong> The scanner finds the one port the test server opened. This is the idea behind tools like Nmap. Use it only on machines you own or have written permission to test.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">open ports on 127.0.0.1 near 32801: [32801]</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Kali Linux</li>
@@ -112,7 +135,7 @@
 </div>
 <aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/security.html">9: Security and privacy</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/python.html">Python</a>, <a href="../languages/bash.html">Bash and shell</a>, <a href="../languages/c.html">C</a>, <a href="../languages/ruby.html">Ruby</a></dd></div></dl>
 
-<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/digital-forensics.html" data-book="F:digital-forensics" title="Working out what happened after an attack."><span class="chip-title">Digital forensics and incident response</span></a><a class="chip chip-topic" href="../fields/malware-analysis.html" data-book="F:malware-analysis" title="Taking harmful programs apart to learn how to stop them."><span class="chip-title">Malware analysis and reverse engineering</span></a><a class="chip chip-topic" href="../fields/cloud-security.html" data-book="F:cloud-security" title="Protecting systems that live on rented computers."><span class="chip-title">Cloud security</span></a><a class="chip chip-topic" href="../fields/privacy.html" data-book="F:privacy" title="Treating people&#39;s information with care."><span class="chip-title">Privacy and data protection</span></a></div></aside></div>
+<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/digital-forensics.html" data-book="F:digital-forensics" title="Working out what happened after an attack."><span class="chip-title">Digital forensics and incident response</span></a><a class="chip chip-topic" href="../fields/malware-analysis.html" data-book="F:malware-analysis" title="Taking harmful programs apart to learn how to stop them."><span class="chip-title">Malware analysis and reverse engineering</span></a><a class="chip chip-topic" href="../fields/cloud-security.html" data-book="F:cloud-security" title="Protecting systems that live on rented computers."><span class="chip-title">Cloud security</span></a><a class="chip chip-topic" href="../fields/privacy.html" data-book="F:privacy" title="Treating people&#39;s information with care."><span class="chip-title">Privacy and data protection</span></a><a class="chip chip-topic" href="../fields/post-quantum-cryptography.html" data-book="F:post-quantum-cryptography" title="New locks for the internet that quantum computers cannot pick."><span class="chip-title">Post-quantum cryptography</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-T" href="../books/T8.html" data-book="T8">
 <span class="book-spine" aria-hidden="true"><span>T8</span></span>
 <span class="book-body"><span class="book-top"><span class="book-id">T8</span></span>

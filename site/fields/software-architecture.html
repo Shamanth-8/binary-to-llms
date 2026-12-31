@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,29 @@
 <li>How architectures decay</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Recover the architecture of an open-source system from its code and compare it with its documents.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Architecture is the set of big decisions that are hard to change later: how a system is split into parts, how the parts talk, and where data lives.</p>
+<p><strong>2. Confident.</strong> Common shapes: a well-structured <strong>monolith</strong>, layered architecture, <strong>microservices</strong>, and event-driven systems. Every choice is a trade-off between simplicity, speed, cost and how teams work. Write decisions down with their reasons.</p>
+<p><strong>3. Advanced.</strong> Advanced work: system design (load balancers, caches, queues, databases), scalability and reliability patterns, API design, and evolving a system without stopping it.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: formal modelling of architectures, large-scale distributed design and the link between team structure and system structure.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A back-of-the-envelope system design estimate, the first step of any architecture.</span>
+daily_users = <span class="hljs-number">2_000_000</span>
+requests_per_user = <span class="hljs-number">30</span>
+peak_factor = <span class="hljs-number">4</span>                                      <span class="hljs-comment"># evening peak vs average</span>
+avg_rps = daily_users * requests_per_user / <span class="hljs-number">86_400</span>
+peak_rps = avg_rps * peak_factor
+per_server_rps = <span class="hljs-number">800</span>
+servers = -(-peak_rps // per_server_rps)             <span class="hljs-comment"># ceiling division</span>
+cache_hit = <span class="hljs-number">0.9</span>
+db_rps = peak_rps * (<span class="hljs-number">1</span> - cache_hit)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;average <span class="hljs-subst">{avg_rps:,<span class="hljs-number">.0</span>f}</span> req/s, peak <span class="hljs-subst">{peak_rps:,<span class="hljs-number">.0</span>f}</span> req/s&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;app servers needed at peak: <span class="hljs-subst">{servers:<span class="hljs-number">.0</span>f}</span> (+1 spare each zone)&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;with a 90% cache hit rate the database sees <span class="hljs-subst">{db_rps:,<span class="hljs-number">.0</span>f}</span> req/s&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Two million users means a few thousand requests a second at peak, a handful of servers, and a database protected by a cache. Numbers like these decide the architecture before any code is written.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">average 694 req/s, peak 2,778 req/s
+app servers needed at peak: 4 (+1 spare each zone)
+with a 90% cache hit rate the database sees 278 req/s</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>C4 diagrams</li>

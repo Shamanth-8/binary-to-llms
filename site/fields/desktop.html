@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -85,6 +85,28 @@
 <li>Interaction research</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Write a text buffer that stays fast on a file of one gigabyte and compare two data structures for it.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Desktop applications are programs installed on a computer, with windows, menus and files: editors, design tools, accounting software. They can use the full power of the machine and work offline.</p>
+<p><strong>2. Confident.</strong> Pick a toolkit: Python with Tkinter or Qt, C# with .NET, Java with JavaFX, or web technologies inside Electron or Tauri. Learn windows, widgets, layouts, menus, file dialogs and the <strong>event loop</strong>, which waits for clicks and keys.</p>
+<p><strong>3. Advanced.</strong> Advanced work: background threads so the window never freezes, saving settings, packaging installers for Windows, macOS and Linux, auto-updates, and accessibility.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: GUI framework internals, native performance, and cross-platform design trade-offs.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># The event loop at the heart of every desktop app, without opening a window.</span>
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+events = deque([(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-string">&quot;Open&quot;</span>), (<span class="hljs-string">&quot;key&quot;</span>, <span class="hljs-string">&quot;Ctrl+S&quot;</span>), (<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-string">&quot;Close&quot;</span>)])
+handlers = {
+    (<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-string">&quot;Open&quot;</span>): <span class="hljs-keyword">lambda</span>: <span class="hljs-string">&quot;show the file dialog&quot;</span>,
+    (<span class="hljs-string">&quot;key&quot;</span>, <span class="hljs-string">&quot;Ctrl+S&quot;</span>): <span class="hljs-keyword">lambda</span>: <span class="hljs-string">&quot;save the document&quot;</span>,
+    (<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-string">&quot;Close&quot;</span>): <span class="hljs-keyword">lambda</span>: <span class="hljs-string">&quot;ask to save, then quit&quot;</span>,
+}
+<span class="hljs-keyword">while</span> events:                                   <span class="hljs-comment"># a real app waits here for the next event</span>
+    event = events.popleft()
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{event[<span class="hljs-number">0</span>]:<span class="hljs-number">5</span>}</span> <span class="hljs-subst">{event[<span class="hljs-number">1</span>]:<span class="hljs-number">7</span>}</span> -&gt; <span class="hljs-subst">{handlers[event]()}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Each event is matched to its handler in turn. Tkinter&#39;s <code>mainloop()</code> and every other GUI toolkit run this loop for you. If one handler takes too long, the whole window freezes, which is why slow work goes to a thread.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">click Open    -&gt; show the file dialog
+key   Ctrl+S  -&gt; save the document
+click Close   -&gt; ask to save, then quit</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Qt</li>

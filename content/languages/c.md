@@ -192,6 +192,10 @@ C does not check positions. `marks[3]` does not exist, but C will read or write 
 
 **You are ready for level 2 when** you can write, without looking, a function that finds the largest number in an array.
 
+#### Theory recap
+
+C is small and close to the machine: you control memory directly. Operating systems, databases and embedded devices are written in it. Learn types, `printf`, `if` and loops, functions and arrays first.
+
 ### Level 2: Confident
 
 #### Pointers
@@ -295,6 +299,58 @@ main.o stack.o: stack.h
 
 `$^` means all the inputs and `$@` the target.
 
+#### Theory recap
+
+Learn **pointers** (variables that hold memory addresses), strings as arrays of characters, `struct`, header files, and compiling with `gcc -Wall`. Allocate memory with `malloc` and always `free` it.
+
+#### Another program to read
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct Node {            /* a linked list node */
+    char name[16];
+    struct Node *next;
+} Node;
+
+Node *push(Node *head, const char *name) {
+    Node *n = malloc(sizeof *n);           /* ask for memory */
+    if (!n) { perror("malloc"); exit(1); }
+    strncpy(n->name, name, sizeof n->name - 1);
+    n->name[sizeof n->name - 1] = '\0';
+    n->next = head;
+    return n;
+}
+
+int main(void) {
+    const char *stops[] = {"Majestic", "Indiranagar", "Whitefield"};
+    Node *head = NULL;
+    for (int i = 0; i < 3; i++) head = push(head, stops[i]);
+
+    for (Node *p = head; p; p = p->next)
+        printf("%s at address %p\n", p->name, (void *)p);
+
+    while (head) {                          /* give every byte back */
+        Node *next = head->next;
+        free(head);
+        head = next;
+    }
+    puts("all memory freed");
+    return 0;
+}
+```
+
+**What you should see:** Three stops printed in reverse order with the memory address where each lives, then every node freed. Pointers and manual memory are what make C fast and what make it dangerous.
+
+```text
+Whitefield at address 0x555a2a64b2e0
+Indiranagar at address 0x555a2a64b2c0
+Majestic at address 0x555a2a64b2a0
+all memory freed
+```
+
 ### Level 3: Advanced
 
 #### Let tools find the bugs
@@ -369,6 +425,10 @@ Without the lock the total is usually lower. `count++` is really three steps (re
 
 `open`, `read`, `write` and `close` are **system calls**: requests to the operating system. They can fail or do only part of the job. `write` may write fewer bytes than you asked, so real code calls it in a loop and checks every result. When a call returns -1, `perror("open")` explains why.
 
+#### Theory recap
+
+Advanced C: dynamic data structures, function pointers, the preprocessor, undefined behaviour and how to avoid it, debugging with gdb and sanitizers, and build systems (make).
+
 ### Level 4: Master's level
 
 Here you stop asking "how do I use it?" and ask "why does it behave like this, and could it be different?"
@@ -397,6 +457,10 @@ It looks like a number, but optimisers also track **where it came from**, its pr
 - Which bugs do sanitizers and fuzzers leave behind?
 
 **A master's-size project:** Rewrite one part of a small C program in a safer style and measure bugs found, speed and size. Choose the part before you look for its bugs, use the same fuzzing time on both versions, and report what the change cost you in hours.
+
+#### Theory recap
+
+Memory models and concurrency, writing kernels and drivers, compiler optimisation effects and secure C (see M5).
 
 ## Project: count the words in a file, step by step
 

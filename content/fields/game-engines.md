@@ -55,6 +55,44 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Implement two ways to cull unseen objects and measure them on three very different scenes.
 
+## Learn it, level by level
+
+**1. Beginner.** A game engine is the toolkit underneath many games: rendering, physics, sound, input, scenes and an editor. Unity, Unreal and Godot are the best known.
+
+**2. Confident.** Engines organise games as **scenes** full of **objects**, each with **components** (a sprite, a collider, a script). Understanding the update order and how physics steps are timed helps you fix most odd bugs.
+
+**3. Advanced.** Advanced topics: entity-component-system (ECS) design for speed, asset pipelines, scripting systems, editor tools, and profiling.
+
+**4. Master's level.** Master's level: writing your own engine, data-oriented design, and engine architecture for large worlds.
+
+## See it in code
+
+```python
+# A tiny entity-component system: entities are ids, components are plain data.
+positions = {1: [0.0, 0.0], 2: [5.0, 0.0], 3: [0.0, 9.0]}
+velocities = {1: [1.0, 0.5], 2: [-0.5, 0.0]}         # entity 3 does not move
+gravity = {1}                                       # only entity 1 falls
+
+def movement_system(dt):
+    for e, v in velocities.items():
+        positions[e][0] += v[0] * dt
+        positions[e][1] += v[1] * dt
+
+def gravity_system(dt):
+    for e in gravity:
+        velocities[e][1] -= 9.8 * dt
+
+for tick in range(3):
+    gravity_system(0.1); movement_system(0.1)
+print({e: [round(c, 2) for c in p] for e, p in positions.items()})
+```
+
+**What you should see:** Each system only touches the entities that have its components: entity 1 moves and falls, entity 2 slides, entity 3 stays still. Engines such as Unity's DOTS and Bevy are built this way.
+
+```text
+{1: [0.3, -0.44], 2: [4.85, 0.0], 3: [0.0, 9.0]}
+```
+
 ## Tools you will meet
 
 - C++

@@ -55,6 +55,48 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Build a notes app two people can edit at once, even offline, and prove that both copies end up the same.
 
+## Learn it, level by level
+
+**1. Beginner.** A full-stack developer builds the whole app: the page in the browser, the server, and the database. The skill is understanding how a click becomes a request, a query, a response and an updated screen.
+
+**2. Confident.** Start with one simple stack (for example React or plain HTML, a Python or Node API, and PostgreSQL or SQLite) and build complete small apps: a to-do list, a booking form, a blog with login.
+
+**3. Advanced.** Advanced work: authentication and sessions, file uploads, deployment, background jobs, testing across layers, and performance from database index to browser cache.
+
+**4. Master's level.** Master's level: architecture for large products, real-time collaboration, offline-first apps and the trade-offs of different stacks.
+
+## See it in code
+
+```python
+import sqlite3, json
+
+# One request through the whole stack: form -> API -> database -> JSON -> page.
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE bookings (id INTEGER PRIMARY KEY, name TEXT, seats INTEGER)")
+
+def api_create_booking(body):                         # back end
+    data = json.loads(body)
+    if not data.get("name") or not 1 <= data.get("seats", 0) <= 6:
+        return 400, {"error": "name and 1 to 6 seats needed"}
+    cur = db.execute("INSERT INTO bookings (name, seats) VALUES (?, ?)", (data["name"], data["seats"]))
+    return 201, {"id": cur.lastrowid, **data}
+
+def page_after(status, reply):                        # front end
+    return f"Booked! Ref #{reply['id']} for {reply['seats']} seats." if status == 201 else f"Sorry: {reply['error']}"
+
+for form in ['{"name": "Asha", "seats": 2}', '{"name": "", "seats": 9}']:
+    print(page_after(*api_create_booking(form)))
+print("database now holds:", db.execute("SELECT * FROM bookings").fetchall())
+```
+
+**What you should see:** A good booking flows through every layer and is saved; a bad one is rejected by the server with a clear message shown to the user.
+
+```text
+Booked! Ref #1 for 2 seats.
+Sorry: name and 1 to 6 seats needed
+database now holds: [(1, 'Asha', 2)]
+```
+
 ## Tools you will meet
 
 - Next.js or Django

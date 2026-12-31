@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,26 @@
 <li>Ethics of persuasive design</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Run a controlled comparison of two menu designs with at least twelve people and report the uncertainty honestly.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> UI (user interface) is how a product looks; UX (user experience) is how it feels to use. Good design makes the right action obvious and mistakes hard, for everyone including first-time users.</p>
+<p><strong>2. Confident.</strong> Learn the basics: visual hierarchy, spacing, contrast, consistent patterns, clear labels and feedback after every action. Sketch, then make clickable prototypes (Figma), then <strong>test with real users</strong>, which beats arguing about opinions.</p>
+<p><strong>3. Advanced.</strong> Advanced work: user research, information architecture, design systems, accessibility, measuring with analytics and A/B tests, and writing the words in the interface (UX writing).</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: human-computer interaction research, cognitive psychology and design for new interfaces such as voice and AR.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># Fitts&#x27;s law: how long it takes to hit a button depends on its distance and size.</span>
+<span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> log2
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">time_ms</span>(<span class="hljs-params">distance_px, width_px, a=<span class="hljs-number">50</span>, b=<span class="hljs-number">150</span></span>):     <span class="hljs-comment"># a and b are typical made-up constants</span>
+    <span class="hljs-keyword">return</span> a + b * log2(distance_px / width_px + <span class="hljs-number">1</span>)
+
+<span class="hljs-keyword">for</span> name, dist, width <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;small far &#x27;Pay&#x27; button&quot;</span>, <span class="hljs-number">600</span>, <span class="hljs-number">24</span>),
+                          (<span class="hljs-string">&quot;big near &#x27;Pay&#x27; button&quot;</span>, <span class="hljs-number">200</span>, <span class="hljs-number">96</span>),
+                          (<span class="hljs-string">&quot;tiny &#x27;x&#x27; close icon&quot;</span>, <span class="hljs-number">400</span>, <span class="hljs-number">12</span>)]:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name:<span class="hljs-number">24</span>}</span>: about <span class="hljs-subst">{time_ms(dist, width):<span class="hljs-number">4.0</span>f}</span> ms to reach&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Bigger, closer buttons are faster to hit, and tiny targets are slow and error-prone, especially on phones. This is why main actions get large buttons.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">small far &#39;Pay&#39; button  : about  755 ms to reach
+big near &#39;Pay&#39; button   : about  294 ms to reach
+tiny &#39;x&#39; close icon     : about  815 ms to reach</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Figma</li>

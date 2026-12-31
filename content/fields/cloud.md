@@ -56,6 +56,44 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Run one workload on servers and on functions, then compare cost and delay at several loads.
 
+## Learn it, level by level
+
+**1. Beginner.** Cloud computing means renting computers, storage and services over the internet, by the minute, instead of buying hardware. Providers such as AWS, Azure and Google Cloud run huge data centres around the world.
+
+**2. Confident.** Learn the basic services: **virtual machines**, **object storage** (files by URL), managed **databases**, and **serverless functions** that run only when called. Understand regions, availability zones and how billing works, so a test does not cost a fortune.
+
+**3. Advanced.** Advanced work: networking (VPCs, load balancers), infrastructure as code (Terraform), autoscaling, containers on Kubernetes, cost optimisation and designing for failure.
+
+**4. Master's level.** Master's level: distributed systems inside the cloud, multi-region architecture, and the economics and sustainability of cloud computing (see T9).
+
+## See it in code
+
+```python
+# Compare the monthly cost of an always-on server with serverless for a small API.
+requests_per_day = 20_000
+avg_ms, memory_gb = 120, 0.5
+
+vm_per_hour = 2.0                                    # rupees, a small VM (made-up price)
+vm_month = vm_per_hour * 24 * 30
+
+per_million_requests = 17.0                          # rupees (made-up price)
+per_gb_second = 0.0014                               # rupees (made-up price)
+reqs = requests_per_day * 30
+serverless_month = reqs / 1e6 * per_million_requests + reqs * avg_ms / 1000 * memory_gb * per_gb_second
+
+print(f"always-on VM:  Rs {vm_month:,.0f} a month")
+print(f"serverless:    Rs {serverless_month:,.0f} a month for {reqs:,} requests")
+print("break-even is where traffic is high and steady: then the VM wins")
+```
+
+**What you should see:** For a small, spiky API, serverless costs a fraction of an always-on server. Prices here are made up; the habit of estimating before you build is the real lesson.
+
+```text
+always-on VM:  Rs 1,440 a month
+serverless:    Rs 61 a month for 600,000 requests
+break-even is where traffic is high and steady: then the VM wins
+```
+
 ## Tools you will meet
 
 - AWS

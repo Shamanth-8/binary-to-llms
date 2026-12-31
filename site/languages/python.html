@@ -13,9 +13,11 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/javascript.html" data-prev="languages/crystal.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -222,6 +224,118 @@ TypeError: can only concatenate str (not &quot;int&quot;) to str</code></pre></d
 </tr>
 </tbody></table></div>
 <p><strong>You are ready for level 2 when</strong> you can write, without looking, a program that asks for five numbers and prints the largest.</p>
+<h4 id="theory-recap">Theory recap<a class="h-anchor" href="#theory-recap" aria-label="Link to this section">#</a></h4>
+<p>Python is a language that reads almost like English, which is why so many people learn it first and why scientists, data analysts and AI engineers use it every day. You write instructions in a file ending in <code>.py</code> and run it with <code>python3 file.py</code>; Python reads your code one line at a time and carries it out, so you see results immediately.</p>
+<p>The building blocks are <strong>variables</strong> (<code>name = &quot;Asha&quot;</code>), <strong>types</strong> (<code>int</code> for whole numbers, <code>float</code> for decimals, <code>str</code> for text, <code>bool</code> for True or False), <strong>choices</strong> with <code>if</code>, <code>elif</code> and <code>else</code>, and <strong>loops</strong> with <code>for</code> and <code>while</code>. Python uses <strong>indentation</strong> (four spaces) to show which lines belong inside a loop or an <code>if</code>; there are no curly brackets.</p>
+<p>A <strong>function</strong> groups steps under a name: <code>def greet(name): return &quot;Hello &quot; + name</code>. A <strong>list</strong> holds values in order (<code>[3, 1, 2]</code>), and has useful tools built in: <code>len()</code>, <code>sorted()</code>, <code>sum()</code>, <code>max()</code>. <strong>f-strings</strong> put values inside text: <code>f&quot;Total: {total}&quot;</code>.</p>
+<p>When something goes wrong Python prints a <strong>traceback</strong>. Read it from the bottom up: the last line is the error type and message, and the lines above show the file and line number. Most beginner errors are typos, wrong indentation, or mixing text and numbers.</p>
+<h4 id="worked-example">Worked example<a class="h-anchor" href="#worked-example" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Your Downloads folder is a mess of PDFs, photos and zip files. A short Python script can sort the names by file type.</p>
+</blockquote>
+<ol>
+<li>Make a list of file names (here a sample list, so it is safe to run).</li>
+<li>For each name, take the part after the last dot: the extension.</li>
+<li>Use a dictionary to group names by extension.</li>
+<li>Print each group with how many files it has. The real version would use <code>pathlib</code> to move files into folders.</li>
+</ol>
+<h4 id="code">Code<a class="h-anchor" href="#code" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">files = [<span class="hljs-string">&quot;notes.pdf&quot;</span>, <span class="hljs-string">&quot;trip.jpg&quot;</span>, <span class="hljs-string">&quot;resume.pdf&quot;</span>, <span class="hljs-string">&quot;song.mp3&quot;</span>, <span class="hljs-string">&quot;setup.zip&quot;</span>, <span class="hljs-string">&quot;selfie.jpg&quot;</span>, <span class="hljs-string">&quot;README&quot;</span>]
+
+groups = {}
+<span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> files:
+    ext = name.rsplit(<span class="hljs-string">&quot;.&quot;</span>, <span class="hljs-number">1</span>)[-<span class="hljs-number">1</span>].lower() <span class="hljs-keyword">if</span> <span class="hljs-string">&quot;.&quot;</span> <span class="hljs-keyword">in</span> name <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;no-extension&quot;</span>
+    groups.setdefault(ext, []).append(name)
+
+<span class="hljs-keyword">for</span> ext, names <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(groups.items()):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{ext:<span class="hljs-number">13</span>}</span> <span class="hljs-subst">{<span class="hljs-built_in">len</span>(names)}</span> file(s): <span class="hljs-subst">{<span class="hljs-string">&#x27;, &#x27;</span>.join(names)}</span>&quot;</span>)
+
+marks = [<span class="hljs-number">78</span>, <span class="hljs-number">91</span>, <span class="hljs-number">64</span>, <span class="hljs-number">85</span>]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;average <span class="hljs-subst">{<span class="hljs-built_in">sum</span>(marks) / <span class="hljs-built_in">len</span>(marks):<span class="hljs-number">.1</span>f}</span>, best <span class="hljs-subst">{<span class="hljs-built_in">max</span>(marks)}</span>, sorted <span class="hljs-subst">{<span class="hljs-built_in">sorted</span>(marks)}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Files grouped by type with a count for each, then an average, best mark and sorted list using Python&#39;s built-in functions.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">jpg           2 file(s): trip.jpg, selfie.jpg
+mp3           1 file(s): song.mp3
+no-extension  1 file(s): README
+pdf           2 file(s): notes.pdf, resume.pdf
+zip           1 file(s): setup.zip
+average 79.5, best 91, sorted [64, 78, 85, 91]</code></pre></div>
+<h4 id="try-it-yourself">Try it yourself<a class="h-anchor" href="#try-it-yourself" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Change the code so it prints only the groups with more than one file. <details class="answer"><summary>Show answer</summary><span>add <code>if len(names) &gt; 1:</code> before the <code>print</code> inside the second loop; it shows jpg and pdf</span></details></li>
+<li>What does <code>&quot;report.final.PDF&quot;.rsplit(&quot;.&quot;, 1)[-1].lower()</code> give? <details class="answer"><summary>Show answer</summary><span><code>pdf</code>: <code>rsplit</code> with 1 splits only at the last dot, and <code>lower()</code> makes the case match</span></details></li>
+</ol>
+<h4 id="common-mistakes">Common mistakes<a class="h-anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Mixing tabs and spaces for indentation, which causes <code>IndentationError</code>; set your editor to insert four spaces.</li>
+<li>Naming a file after a module you import, such as <code>random.py</code>, so Python imports your file instead of the real module.</li>
+<li>Forgetting that <code>input()</code> returns text: <code>int(input())</code> is needed before doing maths.</li>
+</ul>
+<h4 id="more-worked-examples">More worked examples<a class="h-anchor" href="#more-worked-examples" aria-label="Link to this section">#</a></h4>
+<h5 id="counting-words-in-a-review">Counting words in a review<a class="h-anchor" href="#counting-words-in-a-review" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A shop owner pastes customer reviews into a script to see which words come up most.</p>
+</blockquote>
+<p>Lower-case the text, strip punctuation, split it into words, skip common filler words, and count with a dictionary. <code>sorted</code> with <code>key=</code> puts the most frequent first.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">review = <span class="hljs-string">&quot;&quot;&quot;Great dosa, great chutney! The dosa was crisp and the service was quick.
+Chutney was fresh. Will come back for the dosa.&quot;&quot;&quot;</span>
+
+skip = {<span class="hljs-string">&quot;the&quot;</span>, <span class="hljs-string">&quot;was&quot;</span>, <span class="hljs-string">&quot;and&quot;</span>, <span class="hljs-string">&quot;for&quot;</span>, <span class="hljs-string">&quot;will&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>}
+counts = {}
+<span class="hljs-keyword">for</span> word <span class="hljs-keyword">in</span> review.lower().replace(<span class="hljs-string">&quot;,&quot;</span>, <span class="hljs-string">&quot; &quot;</span>).replace(<span class="hljs-string">&quot;.&quot;</span>, <span class="hljs-string">&quot; &quot;</span>).replace(<span class="hljs-string">&quot;!&quot;</span>, <span class="hljs-string">&quot; &quot;</span>).split():
+    <span class="hljs-keyword">if</span> word <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> skip:
+        counts[word] = counts.get(word, <span class="hljs-number">0</span>) + <span class="hljs-number">1</span>
+
+top = <span class="hljs-built_in">sorted</span>(counts.items(), key=<span class="hljs-keyword">lambda</span> kv: kv[<span class="hljs-number">1</span>], reverse=<span class="hljs-literal">True</span>)[:<span class="hljs-number">4</span>]
+<span class="hljs-keyword">for</span> word, n <span class="hljs-keyword">in</span> top:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{word:<span class="hljs-number">8</span>}</span> <span class="hljs-subst">{<span class="hljs-string">&#x27;*&#x27;</span> * n}</span> <span class="hljs-subst">{n}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;different words:&quot;</span>, <span class="hljs-built_in">len</span>(counts))</code></pre></div>
+<p><strong>What you should see:</strong> A small bar chart of the four most common words, with dosa first, and the number of different words.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">dosa     *** 3
+great    ** 2
+chutney  ** 2
+crisp    * 1
+different words: 9</code></pre></div>
+<p><strong>Try it yourself.</strong> Make the count ignore words shorter than 4 letters. <details class="answer"><summary>Show answer</summary><span>add <code>and len(word) &gt;= 4</code> to the <code>if</code></span></details></p>
+<h5 id="a-budget-check-with-functions-and-validation">A budget check with functions and validation<a class="h-anchor" href="#a-budget-check-with-functions-and-validation" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A student tracks daily spending and wants a warning before the month&#39;s money runs out.</p>
+</blockquote>
+<p>Keep each idea in its own function, validate input instead of crashing, and return values rather than printing inside the function so the code is easy to test.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">parse_amount</span>(<span class="hljs-params">text</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Return a positive float, or None if the text is not a valid amount.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">try</span>:
+        value = <span class="hljs-built_in">float</span>(text)
+    <span class="hljs-keyword">except</span> ValueError:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+    <span class="hljs-keyword">return</span> value <span class="hljs-keyword">if</span> value &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">days_left</span>(<span class="hljs-params">budget, spent, per_day</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">int</span>((budget - spent) // per_day) <span class="hljs-keyword">if</span> per_day <span class="hljs-keyword">else</span> <span class="hljs-number">0</span>
+
+entries = [<span class="hljs-string">&quot;120&quot;</span>, <span class="hljs-string">&quot;85.5&quot;</span>, <span class="hljs-string">&quot;abc&quot;</span>, <span class="hljs-string">&quot;-40&quot;</span>, <span class="hljs-string">&quot;210&quot;</span>]      <span class="hljs-comment"># as if typed by the user</span>
+spent = <span class="hljs-number">0.0</span>
+<span class="hljs-keyword">for</span> raw <span class="hljs-keyword">in</span> entries:
+    amount = parse_amount(raw)
+    <span class="hljs-keyword">if</span> amount <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;skipped <span class="hljs-subst">{raw!r}</span>: not a positive number&quot;</span>)
+        <span class="hljs-keyword">continue</span>
+    spent += amount
+budget, average = <span class="hljs-number">6000</span>, spent / <span class="hljs-number">3</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;spent Rs <span class="hljs-subst">{spent:<span class="hljs-number">.2</span>f}</span> over 3 days, about Rs <span class="hljs-subst">{average:<span class="hljs-number">.0</span>f}</span> a day&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;at this rate the budget lasts <span class="hljs-subst">{days_left(budget, spent, average)}</span> more days&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Two bad entries skipped with a reason, the total and daily average, and how many more days the budget lasts.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">skipped &#39;abc&#39;: not a positive number
+skipped &#39;-40&#39;: not a positive number
+spent Rs 415.50 over 3 days, about Rs 138 a day
+at this rate the budget lasts 40 more days</code></pre></div>
+<p><strong>Try it yourself.</strong> What does <code>parse_amount(&quot;0&quot;)</code> return, and why? <details class="answer"><summary>Show answer</summary><span><code>None</code>, because the function accepts only amounts above zero</span></details></p>
+<h4 id="project-for-this-level-a-downloads-folder-sorter">Project for this level: a Downloads folder sorter<a class="h-anchor" href="#project-for-this-level-a-downloads-folder-sorter" aria-label="Link to this section">#</a></h4>
+<p>This is the &quot;Build this first&quot; project above, made safe and real.</p>
+<ol>
+<li>Use <code>pathlib.Path.home() / &quot;Downloads&quot;</code> and list the files with <code>iterdir()</code>.</li>
+<li>Map extensions to folder names in a dictionary, such as pdf to Documents and jpg to Pictures.</li>
+<li>Add a dry-run mode that only prints what would move, and run it first.</li>
+<li>Move files with <code>Path.rename</code>, skipping any file whose name already exists in the target folder.</li>
+</ol>
+<p><strong>Done when:</strong> running it twice in a row moves nothing the second time.</p>
+<p><strong>Stretch goal:</strong> add a log file that records every move so it can be undone.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
 <h4 id="files-and-errors-you-expect">Files and errors you expect<a class="h-anchor" href="#files-and-errors-you-expect" aria-label="Link to this section">#</a></h4>
 <p>Files can be missing and people type nonsense. <code>try</code> runs risky lines, and <code>except</code> says what to do if one kind of error happens. <code>with</code> closes the file for you, even if something fails halfway.</p>
@@ -285,6 +399,157 @@ asha.deposit(<span class="hljs-number">500</span>)
 pip install requests             <span class="hljs-comment"># now it goes into this box only</span>
 pip freeze &gt; requirements.txt    <span class="hljs-comment"># write down what you used</span></code></pre></div>
 <p><strong>You are ready for level 3 when</strong> you have finished the project further down and fixed a bug in it alone.</p>
+<h4 id="theory-recap-1">Theory recap<a class="h-anchor" href="#theory-recap-1" aria-label="Link to this section">#</a></h4>
+<p><strong>Dictionaries</strong> map keys to values (<code>{&quot;tea&quot;: 15}</code>) and give near-instant lookup by key. <strong>Sets</strong> hold unique values and answer &quot;is this in it?&quot; quickly. <strong>Tuples</strong> are fixed lists, good for pairs such as <code>(latitude, longitude)</code>. Choosing the right structure often makes code both simpler and faster.</p>
+<p><strong>Comprehensions</strong> build lists and dictionaries in one readable line: <code>[x * x for x in nums if x &gt; 0]</code>. Files are read and written with <code>open()</code> inside a <code>with</code> block, which closes the file even if an error happens. The <code>csv</code> and <code>json</code> modules read the two most common data formats.</p>
+<p><strong>Exceptions</strong> are handled with <code>try</code> and <code>except</code>. Catch only specific errors (<code>ValueError</code>, <code>FileNotFoundError</code>) so real bugs still show up. You can raise your own with <code>raise ValueError(&quot;amount must be positive&quot;)</code>.</p>
+<p>Real projects use <strong>packages</strong>. Make a <strong>virtual environment</strong> per project (<code>python3 -m venv .venv</code>, then activate it) and install packages with <code>pip</code>, writing them in <code>requirements.txt</code> so others can repeat your setup. The standard library already covers a lot: <code>pathlib</code>, <code>datetime</code>, <code>collections</code>, <code>statistics</code>, <code>json</code>.</p>
+<h4 id="worked-example-1">Worked example<a class="h-anchor" href="#worked-example-1" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A small coaching centre keeps student marks in a CSV file and wants each student&#39;s average and a JSON report for its website.</p>
+</blockquote>
+<ol>
+<li>Read the CSV rows with <code>csv.DictReader</code> (here from a string, so the example is self-contained).</li>
+<li>Convert marks to numbers, skipping any row that is not a number with <code>try</code> and <code>except ValueError</code>.</li>
+<li>Group marks by student in a dictionary and average them with a comprehension.</li>
+<li>Write the result as JSON.</li>
+</ol>
+<h4 id="code-1">Code<a class="h-anchor" href="#code-1" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> csv, io, json
+<span class="hljs-keyword">from</span> statistics <span class="hljs-keyword">import</span> mean
+
+raw = <span class="hljs-string">&quot;&quot;&quot;student,subject,mark
+Asha,Maths,88
+Asha,Physics,92
+Ravi,Maths,71
+Ravi,Physics,absent
+Meera,Maths,95
+Meera,Physics,89&quot;&quot;&quot;</span>
+
+marks, skipped = {}, []
+<span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> csv.DictReader(io.StringIO(raw)):
+    <span class="hljs-keyword">try</span>:
+        marks.setdefault(row[<span class="hljs-string">&quot;student&quot;</span>], []).append(<span class="hljs-built_in">int</span>(row[<span class="hljs-string">&quot;mark&quot;</span>]))
+    <span class="hljs-keyword">except</span> ValueError:
+        skipped.append(<span class="hljs-string">f&quot;<span class="hljs-subst">{row[<span class="hljs-string">&#x27;student&#x27;</span>]}</span> <span class="hljs-subst">{row[<span class="hljs-string">&#x27;subject&#x27;</span>]}</span>&quot;</span>)
+
+report = {name: <span class="hljs-built_in">round</span>(mean(m), <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> name, m <span class="hljs-keyword">in</span> marks.items()}      <span class="hljs-comment"># dict comprehension</span>
+toppers = <span class="hljs-built_in">sorted</span>(report, key=report.get, reverse=<span class="hljs-literal">True</span>)[:<span class="hljs-number">2</span>]
+<span class="hljs-built_in">print</span>(json.dumps({<span class="hljs-string">&quot;averages&quot;</span>: report, <span class="hljs-string">&quot;top_two&quot;</span>: toppers, <span class="hljs-string">&quot;skipped&quot;</span>: skipped}, indent=<span class="hljs-number">2</span>))</code></pre></div>
+<p><strong>What you should see:</strong> A JSON report with each student&#39;s average, the top two, and the one row that was skipped because it said &quot;absent&quot; instead of a number.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">{
+  &quot;averages&quot;: {
+    &quot;Asha&quot;: 90,
+    &quot;Ravi&quot;: 71,
+    &quot;Meera&quot;: 92
+  },
+  &quot;top_two&quot;: [
+    &quot;Meera&quot;,
+    &quot;Asha&quot;
+  ],
+  &quot;skipped&quot;: [
+    &quot;Ravi Physics&quot;
+  ]
+}</code></pre></div>
+<h4 id="try-it-yourself-1">Try it yourself<a class="h-anchor" href="#try-it-yourself-1" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Rewrite the averages without a comprehension, using a normal <code>for</code> loop. <details class="answer"><summary>Show answer</summary><span><code>report = {}</code> then <code>for name, m in marks.items(): report[name] = round(mean(m), 1)</code></span></details></li>
+<li>Why is <code>except ValueError</code> better here than a bare <code>except</code>? <details class="answer"><summary>Show answer</summary><span>it catches only the expected problem (text that is not a number); a typo such as a wrong column name would still raise KeyError and be noticed</span></details></li>
+</ol>
+<h4 id="common-mistakes-1">Common mistakes<a class="h-anchor" href="#common-mistakes-1" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Installing packages globally instead of in a virtual environment, so projects clash.</li>
+<li>Opening files without <code>with</code>, then forgetting to close them.</li>
+<li>Using a list to check membership in a loop (<code>if x in big_list</code>) when a set would be thousands of times faster.</li>
+</ul>
+<h4 id="diagram">Diagram<a class="h-anchor" href="#diagram" aria-label="Link to this section">#</a></h4>
+<p>How the marks report flows from raw file to output:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    A[CSV text] --&gt; B[csv.DictReader: one dict per row]
+    B --&gt; C{mark is a number?}
+    C -- yes --&gt; D[Add to that student&#39;s list]
+    C -- no --&gt; E[Record as skipped]
+    D --&gt; F[Average per student]
+    F --&gt; G[JSON report]</pre></figure>
+<h4 id="more-worked-examples-1">More worked examples<a class="h-anchor" href="#more-worked-examples-1" aria-label="Link to this section">#</a></h4>
+<h5 id="classes-for-a-bank-account">Classes for a bank account<a class="h-anchor" href="#classes-for-a-bank-account" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A fintech app models accounts as objects so every balance change goes through one checked method.</p>
+</blockquote>
+<p>A class bundles data with the methods that change it. A subclass reuses and extends a parent class, and a <code>dataclass</code> writes the boring methods for you.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> dataclasses <span class="hljs-keyword">import</span> dataclass, field
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Account</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, owner, balance=<span class="hljs-number">0</span></span>):
+        <span class="hljs-variable language_">self</span>.owner, <span class="hljs-variable language_">self</span>.balance = owner, balance
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">withdraw</span>(<span class="hljs-params">self, amount</span>):
+        <span class="hljs-keyword">if</span> amount &gt; <span class="hljs-variable language_">self</span>.balance:
+            <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">f&quot;<span class="hljs-subst">{self.owner}</span> has only Rs <span class="hljs-subst">{self.balance}</span>&quot;</span>)
+        <span class="hljs-variable language_">self</span>.balance -= amount
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__repr__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;<span class="hljs-subst">{<span class="hljs-built_in">type</span>(self).__name__}</span>(<span class="hljs-subst">{self.owner!r}</span>, Rs <span class="hljs-subst">{self.balance}</span>)&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Savings</span>(<span class="hljs-title class_ inherited__">Account</span>):
+    rate = <span class="hljs-number">0.04</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">add_interest</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.balance = <span class="hljs-built_in">round</span>(<span class="hljs-variable language_">self</span>.balance * (<span class="hljs-number">1</span> + <span class="hljs-variable language_">self</span>.rate))
+
+<span class="hljs-meta">@dataclass</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Transfer</span>:
+    source: <span class="hljs-built_in">str</span>
+    target: <span class="hljs-built_in">str</span>
+    amount: <span class="hljs-built_in">int</span>
+    tags: <span class="hljs-built_in">list</span> = field(default_factory=<span class="hljs-built_in">list</span>)
+
+a, s = Account(<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-number">5000</span>), Savings(<span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-number">10000</span>)
+a.withdraw(<span class="hljs-number">1200</span>); s.add_interest()
+<span class="hljs-built_in">print</span>(a, s)
+<span class="hljs-keyword">try</span>:
+    a.withdraw(<span class="hljs-number">9000</span>)
+<span class="hljs-keyword">except</span> ValueError <span class="hljs-keyword">as</span> e:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;refused:&quot;</span>, e)
+<span class="hljs-built_in">print</span>(Transfer(<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-number">500</span>, [<span class="hljs-string">&quot;rent&quot;</span>]))</code></pre></div>
+<p><strong>What you should see:</strong> Both accounts after a withdrawal and interest, a refused withdrawal with the reason, and a dataclass printed with all its fields without writing <code>__repr__</code>.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Account(&#39;Asha&#39;, Rs 3800) Savings(&#39;Ravi&#39;, Rs 10400)
+refused: Asha has only Rs 3800
+Transfer(source=&#39;Asha&#39;, target=&#39;Ravi&#39;, amount=500, tags=[&#39;rent&#39;])</code></pre></div>
+<p><strong>Try it yourself.</strong> Why use <code>field(default_factory=list)</code> instead of <code>tags: list = []</code>? <details class="answer"><summary>Show answer</summary><span>a plain <code>[]</code> default would be shared by every Transfer; <code>default_factory</code> makes a new list for each one</span></details></p>
+<h5 id="saving-and-loading-a-to-do-list-as-json">Saving and loading a to-do list as JSON<a class="h-anchor" href="#saving-and-loading-a-to-do-list-as-json" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A to-do app must remember tasks after it closes, so it saves them to a file.</p>
+</blockquote>
+<p><code>pathlib</code> builds file paths that work on every system, <code>json</code> turns lists and dictionaries into text and back, and a temporary folder keeps this example from touching your real files.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> json, tempfile
+<span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+
+folder = Path(tempfile.mkdtemp())
+store = folder / <span class="hljs-string">&quot;todo.json&quot;</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">load</span>():
+    <span class="hljs-keyword">return</span> json.loads(store.read_text()) <span class="hljs-keyword">if</span> store.exists() <span class="hljs-keyword">else</span> []
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">save</span>(<span class="hljs-params">tasks</span>):
+    store.write_text(json.dumps(tasks, indent=<span class="hljs-number">2</span>))
+
+tasks = load()
+tasks += [{<span class="hljs-string">&quot;task&quot;</span>: <span class="hljs-string">&quot;Submit lab record&quot;</span>, <span class="hljs-string">&quot;done&quot;</span>: <span class="hljs-literal">False</span>}, {<span class="hljs-string">&quot;task&quot;</span>: <span class="hljs-string">&quot;Pay hostel fee&quot;</span>, <span class="hljs-string">&quot;done&quot;</span>: <span class="hljs-literal">True</span>}]
+save(tasks)
+
+reloaded = load()
+pending = [t[<span class="hljs-string">&quot;task&quot;</span>] <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> reloaded <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> t[<span class="hljs-string">&quot;done&quot;</span>]]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;saved&quot;</span>, <span class="hljs-built_in">len</span>(reloaded), <span class="hljs-string">&quot;tasks; file is&quot;</span>, store.stat().st_size, <span class="hljs-string">&quot;bytes&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;still to do:&quot;</span>, pending)</code></pre></div>
+<p><strong>What you should see:</strong> Two tasks saved and read back from a JSON file, its size in bytes, and the one task still to do.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">saved 2 tasks; file is 118 bytes
+still to do: [&#39;Submit lab record&#39;]</code></pre></div>
+<p><strong>Try it yourself.</strong> What happens if the JSON file is half-written and broken? <details class="answer"><summary>Show answer</summary><span><code>json.loads</code> raises <code>json.JSONDecodeError</code>; catch it and fall back to an empty list or a backup copy</span></details></p>
+<h4 id="project-for-this-level-an-expense-tracker-for-the-command-line">Project for this level: an expense tracker for the command line<a class="h-anchor" href="#project-for-this-level-an-expense-tracker-for-the-command-line" aria-label="Link to this section">#</a></h4>
+<p>It combines files, classes, error handling and a little data analysis.</p>
+<ol>
+<li>Use <code>argparse</code> for commands such as <code>add 250 food</code> and <code>report</code>.</li>
+<li>Store each expense as a row in a CSV file with date, amount and category.</li>
+<li>Write a <code>report</code> command that totals spending by category for the current month.</li>
+<li>Put the logic in functions and test them with <code>pytest</code>, using a temporary file.</li>
+</ol>
+<p><strong>Done when:</strong> <code>report</code> prints correct totals for a file you check by hand.</p>
+<p><strong>Stretch goal:</strong> draw a bar chart of the month with matplotlib.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
 <h4 id="generators">Generators<a class="h-anchor" href="#generators" aria-label="Link to this section">#</a></h4>
 <p>A list holds everything at once. A <strong>generator</strong> makes one value at a time, when asked. <code>yield</code> hands out a value and pauses the function right there.</p>
@@ -360,6 +625,144 @@ test_average()
 </tr>
 </tbody></table></div>
 <p><strong>Predict:</strong> four threads add up numbers in pure Python. Are they four times faster than one? <details class="answer"><summary>Show answer</summary><span>no, about the same or slower, because they take turns holding the lock. Four processes would help.</span></details></p>
+<h4 id="theory-recap-2">Theory recap<a class="h-anchor" href="#theory-recap-2" aria-label="Link to this section">#</a></h4>
+<p><strong>Generators</strong> produce values one at a time with <code>yield</code>, so you can process huge files or endless streams without loading everything into memory. <strong>Iterators</strong> are the protocol behind every <code>for</code> loop, and the <code>itertools</code> module combines them.</p>
+<p><strong>Decorators</strong> wrap a function to add behaviour (timing, caching, logging, permission checks) without changing its code: <code>@functools.lru_cache</code> remembers results. <strong>Context managers</strong> (<code>with</code>) guarantee clean-up. <strong>Classes</strong> and <strong>dataclasses</strong> bundle data with behaviour; prefer simple dataclasses when you mostly hold data.</p>
+<p><strong>Type hints</strong> (<code>def total(prices: list[float]) -&gt; float:</code>) document intent and let tools such as mypy catch mistakes before running. <strong>Testing</strong> with pytest and <strong>profiling</strong> with <code>cProfile</code> or <code>time.perf_counter</code> tell you whether code is correct and where it is slow. Measure before optimising.</p>
+<p>For speed, the usual order is: a better algorithm, then built-ins and the right data structure, then NumPy (array operations in C), then compiled code. <strong>asyncio</strong> lets one program wait on many network calls at once.</p>
+<h4 id="worked-example-2">Worked example<a class="h-anchor" href="#worked-example-2" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A logistics company has a log of millions of delivery events and needs the average delivery time per city without running out of memory.</p>
+</blockquote>
+<ol>
+<li>Read events with a <strong>generator</strong>, one at a time, instead of loading the whole file.</li>
+<li>Keep running totals per city, not a list of every value.</li>
+<li>Time the work with a <strong>decorator</strong>, so the measuring code stays separate from the logic.</li>
+<li>Compare a slow approach and a fast one on the same data.</li>
+</ol>
+<h4 id="code-2">Code<a class="h-anchor" href="#code-2" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> random, time
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> defaultdict
+<span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> wraps
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">timed</span>(<span class="hljs-params">fn</span>):
+<span class="hljs-meta">    @wraps(<span class="hljs-params">fn</span>)</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">wrapper</span>(<span class="hljs-params">*args, **kwargs</span>):
+        start = time.perf_counter()
+        result = fn(*args, **kwargs)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{fn.__name__}</span> took <span class="hljs-subst">{(time.perf_counter() - start) * <span class="hljs-number">1000</span>:<span class="hljs-number">.0</span>f}</span> ms&quot;</span>)
+        <span class="hljs-keyword">return</span> result
+    <span class="hljs-keyword">return</span> wrapper
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">delivery_events</span>(<span class="hljs-params">n, seed=<span class="hljs-number">1</span></span>):              <span class="hljs-comment"># a generator: one event at a time</span>
+    rng = random.Random(seed)
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        city = rng.choice([<span class="hljs-string">&quot;Bengaluru&quot;</span>, <span class="hljs-string">&quot;Pune&quot;</span>, <span class="hljs-string">&quot;Delhi&quot;</span>])
+        typical = {<span class="hljs-string">&quot;Bengaluru&quot;</span>: <span class="hljs-number">48</span>, <span class="hljs-string">&quot;Pune&quot;</span>: <span class="hljs-number">35</span>, <span class="hljs-string">&quot;Delhi&quot;</span>: <span class="hljs-number">41</span>}[city]
+        <span class="hljs-keyword">yield</span> city, <span class="hljs-built_in">max</span>(<span class="hljs-number">5.0</span>, rng.gauss(typical, <span class="hljs-number">12</span>))
+
+<span class="hljs-meta">@timed</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">averages</span>(<span class="hljs-params">events</span>):
+    total, count = defaultdict(<span class="hljs-built_in">float</span>), defaultdict(<span class="hljs-built_in">int</span>)
+    <span class="hljs-keyword">for</span> city, minutes <span class="hljs-keyword">in</span> events:
+        total[city] += minutes
+        count[city] += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> {c: <span class="hljs-built_in">round</span>(total[c] / count[c], <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(total)}
+
+<span class="hljs-built_in">print</span>(averages(delivery_events(<span class="hljs-number">300_000</span>)))
+
+<span class="hljs-meta">@timed</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">slow_unique</span>(<span class="hljs-params">n</span>):
+    seen = []
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        <span class="hljs-keyword">if</span> i % <span class="hljs-number">500</span> <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> seen: seen.append(i % <span class="hljs-number">500</span>)     <span class="hljs-comment"># list lookups: slow</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(seen)
+
+<span class="hljs-meta">@timed</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fast_unique</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>({i % <span class="hljs-number">500</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)})              <span class="hljs-comment"># a set: fast</span>
+<span class="hljs-built_in">print</span>(slow_unique(<span class="hljs-number">200_000</span>), fast_unique(<span class="hljs-number">200_000</span>))</code></pre></div>
+<p><strong>What you should see:</strong> Averages for 300,000 events computed in one pass with almost no memory, then the same unique count done with a list and with a set. The set version is many times faster (exact times depend on your machine).</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">averages took 280 ms
+{&#39;Bengaluru&#39;: 48.0, &#39;Delhi&#39;: 41.0, &#39;Pune&#39;: 35.0}
+slow_unique took 264 ms
+fast_unique took 7 ms
+500 500</code></pre></div>
+<h4 id="try-it-yourself-2">Try it yourself<a class="h-anchor" href="#try-it-yourself-2" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why does <code>delivery_events</code> use almost no memory even for 300,000 events? <details class="answer"><summary>Show answer</summary><span>it yields one event at a time and the caller keeps only running totals, so no list of all events ever exists</span></details></li>
+<li>Add type hints to <code>averages</code>. <details class="answer"><summary>Show answer</summary><span><code>def averages(events: Iterable[tuple[str, float]]) -&gt; dict[str, float]:</code> with <code>from collections.abc import Iterable</code></span></details></li>
+</ol>
+<h4 id="common-mistakes-2">Common mistakes<a class="h-anchor" href="#common-mistakes-2" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Optimising before measuring; profile first, because the slow part is rarely where you guess.</li>
+<li>Using mutable default arguments (<code>def f(items=[])</code>), which share one list across calls; use <code>None</code> and create it inside.</li>
+<li>Catching exceptions inside generators and silently dropping bad records, so data loss goes unnoticed.</li>
+</ul>
+<h4 id="more-worked-examples-2">More worked examples<a class="h-anchor" href="#more-worked-examples-2" aria-label="Link to this section">#</a></h4>
+<h5 id="waiting-on-many-network-calls-at-once-with-asyncio">Waiting on many network calls at once with asyncio<a class="h-anchor" href="#waiting-on-many-network-calls-at-once-with-asyncio" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A price-comparison site asks five shops for a price. Asking one after another is slow; asking all at once is fast.</p>
+</blockquote>
+<p>Each request here is simulated with <code>asyncio.sleep</code>, which stands for waiting on the network. <code>asyncio.gather</code> starts all of them together, so the total time is close to the slowest single request.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> asyncio, time
+
+shops = {<span class="hljs-string">&quot;ShopA&quot;</span>: <span class="hljs-number">0.30</span>, <span class="hljs-string">&quot;ShopB&quot;</span>: <span class="hljs-number">0.20</span>, <span class="hljs-string">&quot;ShopC&quot;</span>: <span class="hljs-number">0.25</span>, <span class="hljs-string">&quot;ShopD&quot;</span>: <span class="hljs-number">0.10</span>, <span class="hljs-string">&quot;ShopE&quot;</span>: <span class="hljs-number">0.15</span>}
+prices = {<span class="hljs-string">&quot;ShopA&quot;</span>: <span class="hljs-number">1299</span>, <span class="hljs-string">&quot;ShopB&quot;</span>: <span class="hljs-number">1249</span>, <span class="hljs-string">&quot;ShopC&quot;</span>: <span class="hljs-number">1310</span>, <span class="hljs-string">&quot;ShopD&quot;</span>: <span class="hljs-number">1275</span>, <span class="hljs-string">&quot;ShopE&quot;</span>: <span class="hljs-number">1260</span>}
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">get_price</span>(<span class="hljs-params">shop</span>):
+    <span class="hljs-keyword">await</span> asyncio.sleep(shops[shop])        <span class="hljs-comment"># stands for waiting on the network</span>
+    <span class="hljs-keyword">return</span> shop, prices[shop]
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">one_by_one</span>():
+    <span class="hljs-keyword">return</span> [<span class="hljs-keyword">await</span> get_price(s) <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> shops]
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">all_at_once</span>():
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> asyncio.gather(*(get_price(s) <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> shops))
+
+<span class="hljs-keyword">for</span> label, fn <span class="hljs-keyword">in</span> ((<span class="hljs-string">&quot;one by one&quot;</span>, one_by_one), (<span class="hljs-string">&quot;all at once&quot;</span>, all_at_once)):
+    start = time.perf_counter()
+    results = asyncio.run(fn())
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{label:<span class="hljs-number">12</span>}</span> <span class="hljs-subst">{time.perf_counter() - start:<span class="hljs-number">.2</span>f}</span> s, cheapest <span class="hljs-subst">{<span class="hljs-built_in">min</span>(results, key=<span class="hljs-keyword">lambda</span> r: r[<span class="hljs-number">1</span>])}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The same cheapest shop found both ways, but about 1.0 second one by one against about 0.3 seconds all at once.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">one by one   1.00 s, cheapest (&#39;ShopB&#39;, 1249)
+all at once  0.30 s, cheapest (&#39;ShopB&#39;, 1249)</code></pre></div>
+<p><strong>Try it yourself.</strong> Would <code>asyncio</code> speed up a loop that does heavy maths with no waiting? <details class="answer"><summary>Show answer</summary><span>no: async helps only while waiting on input or output; CPU-heavy work needs processes or vectorised code</span></details></p>
+<h5 id="tests-and-caching">Tests and caching<a class="h-anchor" href="#tests-and-caching" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A logistics team&#39;s fare calculator must never give a wrong price, and it is called thousands of times with the same inputs.</p>
+</blockquote>
+<p><code>unittest</code> (or the more popular <code>pytest</code>) checks behaviour automatically. <code>functools.lru_cache</code> remembers results, so repeated calls with the same arguments are instant.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> io, time, unittest
+<span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> lru_cache
+
+<span class="hljs-meta">@lru_cache(<span class="hljs-params">maxsize=<span class="hljs-literal">None</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">ways_to_climb</span>(<span class="hljs-params">steps</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Number of ways to climb stairs taking 1 or 2 steps at a time.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> <span class="hljs-keyword">if</span> steps &lt;= <span class="hljs-number">1</span> <span class="hljs-keyword">else</span> ways_to_climb(steps - <span class="hljs-number">1</span>) + ways_to_climb(steps - <span class="hljs-number">2</span>)
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TestClimb</span>(unittest.TestCase):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_small</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.assertEqual([ways_to_climb(n) <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">6</span>)], [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">8</span>])
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_large_is_fast</span>(<span class="hljs-params">self</span>):
+        start = time.perf_counter()
+        <span class="hljs-variable language_">self</span>.assertEqual(ways_to_climb(<span class="hljs-number">90</span>), <span class="hljs-number">4660046610375530309</span>)
+        <span class="hljs-variable language_">self</span>.assertLess(time.perf_counter() - start, <span class="hljs-number">0.1</span>)
+
+result = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.defaultTestLoader.loadTestsFromTestCase(TestClimb))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;tests run:&quot;</span>, result.testsRun, <span class="hljs-string">&quot;failures:&quot;</span>, <span class="hljs-built_in">len</span>(result.failures), <span class="hljs-string">&quot;errors:&quot;</span>, <span class="hljs-built_in">len</span>(result.errors))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;cache:&quot;</span>, ways_to_climb.cache_info())</code></pre></div>
+<p><strong>What you should see:</strong> Two tests run with no failures, and the cache statistics showing how many calls were answered from memory.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">tests run: 2 failures: 0 errors: 0
+cache: CacheInfo(hits=94, misses=91, maxsize=None, currsize=91)</code></pre></div>
+<p><strong>Try it yourself.</strong> What would happen to <code>ways_to_climb(90)</code> without <code>lru_cache</code>? <details class="answer"><summary>Show answer</summary><span>it would make billions of repeated calls and effectively never finish, because the plain recursion is exponential</span></details></p>
+<h4 id="project-for-this-level-a-small-library-you-can-install">Project for this level: a small library you can install<a class="h-anchor" href="#project-for-this-level-a-small-library-you-can-install" aria-label="Link to this section">#</a></h4>
+<p>Packaging and testing are what turn scripts into tools other people use.</p>
+<ol>
+<li>Make a folder with <code>pyproject.toml</code>, a <code>src/</code> package and a <code>tests/</code> folder.</li>
+<li>Add type hints and check them with mypy.</li>
+<li>Write pytest tests that cover normal input, edge cases and errors.</li>
+<li>Install it in a fresh virtual environment with <code>pip install -e .</code> and run it from another folder.</li>
+</ol>
+<p><strong>Done when:</strong> a friend can install it from your repository and the tests pass on their computer.</p>
+<p><strong>Stretch goal:</strong> add GitHub Actions so the tests run on every push.</p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
 <p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
 <h4 id="what-happens-when-a-line-runs">What happens when a line runs<a class="h-anchor" href="#what-happens-when-a-line-runs" aria-label="Link to this section">#</a></h4>
@@ -385,6 +788,152 @@ code = dis.Bytecode(<span class="hljs-keyword">lambda</span> a, b: a + b)
 <li>Which published notebooks still give the same numbers a year later, and why do the others fail?</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Speed up one real script in three ways, such as better algorithms, NumPy and compiled code, and explain each gain. Predict every gain before you measure. Run each version at least ten times and report the spread, not only the best run.</p>
+<h4 id="theory-recap-3">Theory recap<a class="h-anchor" href="#theory-recap-3" aria-label="Link to this section">#</a></h4>
+<p>At master&#39;s and PhD level you study how Python itself works. <strong>CPython</strong> compiles your code to <strong>bytecode</strong>, a list of simple instructions for a virtual machine, and runs it in a loop. The <code>dis</code> module shows that bytecode. Every value is an object with a type and a <strong>reference count</strong>; memory is freed when the count reaches zero, plus a cycle collector for loops of references.</p>
+<p>The <strong>GIL</strong> (global interpreter lock) has long let only one thread run Python bytecode at a time, which is why CPU-heavy threads did not speed up. Python 3.13 added an optional free-threaded build without the GIL, and later versions continue that work; research and engineering now focus on making it fast and safe.</p>
+<p>For scientific computing, <strong>array programming</strong> (NumPy, then JAX and PyTorch) moves loops into compiled code and onto GPUs. <strong>Just-in-time compilers</strong> (PyPy, Numba, and CPython&#39;s own experimental JIT) turn hot code into machine code while the program runs.</p>
+<p><strong>Reproducible research code</strong> is a discipline: pinned environments, fixed random seeds, data and code under version control, and tests for numerical results, so that someone else can rerun your paper&#39;s numbers.</p>
+<h4 id="worked-example-3">Worked example<a class="h-anchor" href="#worked-example-3" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A research student&#39;s simulation takes four hours. Before buying a bigger computer, they look at what Python actually does for one line of it.</p>
+</blockquote>
+<ol>
+<li>Use <code>dis</code> to see the bytecode for the inner loop.</li>
+<li>Count how many instructions run per element: each one costs time in the interpreter loop.</li>
+<li>Move the loop into a vectorised operation or a JIT-compiled function, so the work happens in machine code.</li>
+<li>Check results match to the expected precision, then measure again.</li>
+</ol>
+<h4 id="code-3">Code<a class="h-anchor" href="#code-3" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> dis, sys
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dot</span>(<span class="hljs-params">a, b</span>):
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> x, y <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(a, b):
+        total += x * y
+    <span class="hljs-keyword">return</span> total
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;bytecode for dot():&quot;</span>)
+ops = [ins.opname <span class="hljs-keyword">for</span> ins <span class="hljs-keyword">in</span> dis.get_instructions(dot)]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot; &quot;</span>, <span class="hljs-string">&quot; &quot;</span>.join(ops[:<span class="hljs-number">14</span>]), <span class="hljs-string">&quot;...&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;instructions in the function body:&quot;</span>, <span class="hljs-built_in">len</span>(ops))
+
+x = [<span class="hljs-number">1.0</span>, <span class="hljs-number">2.0</span>, <span class="hljs-number">3.0</span>]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;reference count of a fresh list (as seen by getrefcount):&quot;</span>, sys.getrefcount(x))
+y = x
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;after y = x:&quot;</span>, sys.getrefcount(x))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;GIL enabled in this interpreter:&quot;</span>, <span class="hljs-built_in">getattr</span>(sys, <span class="hljs-string">&quot;_is_gil_enabled&quot;</span>, <span class="hljs-keyword">lambda</span>: <span class="hljs-literal">True</span>)())</code></pre></div>
+<p><strong>What you should see:</strong> The bytecode instructions the interpreter runs for every element of the loop, how a reference count rises when a second name points at the same list, and whether this Python build has the GIL (the exact opcodes depend on your Python version).</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">bytecode for dot():
+  RESUME LOAD_CONST STORE_FAST LOAD_GLOBAL LOAD_FAST_LOAD_FAST CALL GET_ITER FOR_ITER UNPACK_SEQUENCE STORE_FAST_STORE_FAST LOAD_FAST_LOAD_FAST LOAD_FAST BINARY_OP BINARY_OP ...
+instructions in the function body: 20
+reference count of a fresh list (as seen by getrefcount): 2
+after y = x: 3
+GIL enabled in this interpreter: True</code></pre></div>
+<h4 id="try-it-yourself-3">Try it yourself<a class="h-anchor" href="#try-it-yourself-3" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why does <code>sys.getrefcount(x)</code> show one more than you might expect? <details class="answer"><summary>Show answer</summary><span>passing <code>x</code> to the function creates a temporary reference for the duration of the call</span></details></li>
+<li>Why does vectorising <code>dot</code> with NumPy make it much faster? <details class="answer"><summary>Show answer</summary><span>the loop runs inside compiled C code over contiguous memory, so the interpreter&#39;s per-element bytecode overhead disappears</span></details></li>
+</ol>
+<h4 id="common-mistakes-3">Common mistakes<a class="h-anchor" href="#common-mistakes-3" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Assuming threads speed up CPU-bound Python on a standard build; use processes, vectorisation or the free-threaded build and measure.</li>
+<li>Comparing benchmark results across Python versions without noting the version, since bytecode and speed change between releases.</li>
+<li>Publishing research numbers without pinned package versions and seeds, so nobody can reproduce them.</li>
+</ul>
+<h4 id="diagram-1">Diagram<a class="h-anchor" href="#diagram-1" aria-label="Link to this section">#</a></h4>
+<p>What happens between your source file and the CPU in CPython:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    S[source .py] --&gt; P[parser: syntax tree]
+    P --&gt; C[compiler: bytecode]
+    C --&gt; V[virtual machine loop]
+    V --&gt; O[objects with reference counts]
+    V --&gt; J[optional JIT: machine code for hot paths]</pre></figure>
+<h4 id="research-questions">Research questions<a class="h-anchor" href="#research-questions" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>How fast can free-threaded CPython become, and what breaks in existing C extensions without the GIL?</li>
+<li>When do just-in-time compilers for dynamic languages beat ahead-of-time compilation, and why?</li>
+<li>What practices actually make research code reproducible years later, measured on published papers?</li>
+</ul>
+<h4 id="more-worked-examples-3">More worked examples<a class="h-anchor" href="#more-worked-examples-3" aria-label="Link to this section">#</a></h4>
+<h5 id="vectorising-a-loop-with-numpy">Vectorising a loop with NumPy<a class="h-anchor" href="#vectorising-a-loop-with-numpy" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A climate researcher averages millions of temperature readings. A plain Python loop takes seconds; the same maths on a NumPy array takes milliseconds.</p>
+</blockquote>
+<p>NumPy stores numbers in one contiguous block and runs the loop in compiled C. The results match to floating-point precision, and <code>tracemalloc</code> shows how much memory each approach used. Exact times depend on your machine.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> time, tracemalloc
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+n = <span class="hljs-number">2_000_000</span>
+rng = np.random.default_rng(<span class="hljs-number">0</span>)
+temps = rng.normal(<span class="hljs-number">26.0</span>, <span class="hljs-number">4.0</span>, n)          <span class="hljs-comment"># NumPy array of readings</span>
+as_list = temps.tolist()                  <span class="hljs-comment"># the same numbers as a Python list</span>
+
+start = time.perf_counter()
+total = <span class="hljs-number">0.0</span>
+<span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> as_list:
+    total += (x - <span class="hljs-number">26.0</span>) ** <span class="hljs-number">2</span>
+loop_var = total / n
+loop_time = time.perf_counter() - start
+
+start = time.perf_counter()
+np_var = <span class="hljs-built_in">float</span>(((temps - <span class="hljs-number">26.0</span>) ** <span class="hljs-number">2</span>).mean())
+np_time = time.perf_counter() - start
+
+tracemalloc.start()
+_ = [x * <span class="hljs-number">2</span> <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> as_list[:<span class="hljs-number">200_000</span>]]
+list_peak = tracemalloc.get_traced_memory()[<span class="hljs-number">1</span>]
+tracemalloc.stop(); tracemalloc.start()
+_ = temps[:<span class="hljs-number">200_000</span>] * <span class="hljs-number">2</span>
+array_peak = tracemalloc.get_traced_memory()[<span class="hljs-number">1</span>]
+tracemalloc.stop()
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;same answer: <span class="hljs-subst">{<span class="hljs-built_in">abs</span>(loop_var - np_var) &lt; <span class="hljs-number">1e-6</span>}</span>, variance about <span class="hljs-subst">{np_var:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;NumPy was <span class="hljs-subst">{loop_time / np_time:<span class="hljs-number">.0</span>f}</span>x faster on this machine&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;memory for 200,000 doubled values: list <span class="hljs-subst">{list_peak // <span class="hljs-number">1024</span>}</span> KB, array <span class="hljs-subst">{array_peak // <span class="hljs-number">1024</span>}</span> KB&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The same variance (about 16) both ways, NumPy many times faster (the exact factor varies by machine), and the list using several times more memory than the array for the same numbers.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">same answer: True, variance about 15.99
+NumPy was 10x faster on this machine
+memory for 200,000 doubled values: list 7836 KB, array 1562 KB</code></pre></div>
+<p><strong>Try it yourself.</strong> Why does a Python list of floats use more memory than a NumPy array? <details class="answer"><summary>Show answer</summary><span>each list item is a full Python object with its own header plus a pointer to it, while the array stores raw 8-byte numbers side by side</span></details></p>
+<h5 id="a-tiny-stack-machine-like-cpythons-inside">A tiny stack machine, like CPython&#39;s inside<a class="h-anchor" href="#a-tiny-stack-machine-like-cpythons-inside" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Before trusting a faster Python, a compiler researcher writes a toy interpreter to see exactly where time goes.</p>
+</blockquote>
+<p>CPython compiles code to bytecode for a stack machine. This toy version has a handful of instructions, a stack and a loop, which is the same shape as the real interpreter&#39;s main loop.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>(<span class="hljs-params">program, env</span>):
+    stack, pc, steps = [], <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> pc &lt; <span class="hljs-built_in">len</span>(program):
+        op, *arg = program[pc]
+        steps += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> op == <span class="hljs-string">&quot;LOAD&quot;</span>:   stack.append(env[arg[<span class="hljs-number">0</span>]])
+        <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;CONST&quot;</span>: stack.append(arg[<span class="hljs-number">0</span>])
+        <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;ADD&quot;</span>:  b, a = stack.pop(), stack.pop(); stack.append(a + b)
+        <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;MUL&quot;</span>:  b, a = stack.pop(), stack.pop(); stack.append(a * b)
+        <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;STORE&quot;</span>: env[arg[<span class="hljs-number">0</span>]] = stack.pop()
+        <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;JUMP_IF_LESS&quot;</span>:                      <span class="hljs-comment"># loop while counter &lt; limit</span>
+            <span class="hljs-keyword">if</span> env[arg[<span class="hljs-number">0</span>]] &lt; env[arg[<span class="hljs-number">1</span>]]: pc = arg[<span class="hljs-number">2</span>]; <span class="hljs-keyword">continue</span>
+        pc += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> env, steps
+
+<span class="hljs-comment"># total = 0; i = 0; while i &lt; 5: total = total + i * i; i = i + 1</span>
+program = [(<span class="hljs-string">&quot;CONST&quot;</span>, <span class="hljs-number">0</span>), (<span class="hljs-string">&quot;STORE&quot;</span>, <span class="hljs-string">&quot;total&quot;</span>), (<span class="hljs-string">&quot;CONST&quot;</span>, <span class="hljs-number">0</span>), (<span class="hljs-string">&quot;STORE&quot;</span>, <span class="hljs-string">&quot;i&quot;</span>),
+           (<span class="hljs-string">&quot;LOAD&quot;</span>, <span class="hljs-string">&quot;total&quot;</span>), (<span class="hljs-string">&quot;LOAD&quot;</span>, <span class="hljs-string">&quot;i&quot;</span>), (<span class="hljs-string">&quot;LOAD&quot;</span>, <span class="hljs-string">&quot;i&quot;</span>), (<span class="hljs-string">&quot;MUL&quot;</span>,), (<span class="hljs-string">&quot;ADD&quot;</span>,), (<span class="hljs-string">&quot;STORE&quot;</span>, <span class="hljs-string">&quot;total&quot;</span>),
+           (<span class="hljs-string">&quot;LOAD&quot;</span>, <span class="hljs-string">&quot;i&quot;</span>), (<span class="hljs-string">&quot;CONST&quot;</span>, <span class="hljs-number">1</span>), (<span class="hljs-string">&quot;ADD&quot;</span>,), (<span class="hljs-string">&quot;STORE&quot;</span>, <span class="hljs-string">&quot;i&quot;</span>),
+           (<span class="hljs-string">&quot;JUMP_IF_LESS&quot;</span>, <span class="hljs-string">&quot;i&quot;</span>, <span class="hljs-string">&quot;limit&quot;</span>, <span class="hljs-number">4</span>)]
+env, steps = run(program, {<span class="hljs-string">&quot;limit&quot;</span>: <span class="hljs-number">5</span>})
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;total =&quot;</span>, env[<span class="hljs-string">&quot;total&quot;</span>], <span class="hljs-string">&quot;after&quot;</span>, steps, <span class="hljs-string">&quot;instructions&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;instructions per loop pass:&quot;</span>, (steps - <span class="hljs-number">4</span>) // <span class="hljs-number">5</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The sum of squares 0 to 4 (30) computed by the toy machine, the number of instructions it ran, and 11 instructions for every pass of the loop, which is why interpreter overhead matters.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">total = 30 after 59 instructions
+instructions per loop pass: 11</code></pre></div>
+<p><strong>Try it yourself.</strong> How would a JIT compiler speed up this loop? <details class="answer"><summary>Show answer</summary><span>it would turn the 11 bytecode steps into a few machine instructions, removing the dispatch loop and the stack pushes and pops</span></details></p>
+<h4 id="project-for-this-level-reproduce-one-papers-numbers">Project for this level: reproduce one paper&#39;s numbers<a class="h-anchor" href="#project-for-this-level-reproduce-one-papers-numbers" aria-label="Link to this section">#</a></h4>
+<p>Reproducible research code is a master&#39;s and PhD-level skill in its own right.</p>
+<ol>
+<li>Pick a short paper with a public dataset and a reported table of results.</li>
+<li>Pin every package version in <code>requirements.txt</code> and fix all random seeds.</li>
+<li>Write the experiment as a script that rebuilds the table from raw data in one command.</li>
+<li>Report where your numbers differ from the paper&#39;s and why you think they do.</li>
+</ol>
+<p><strong>Done when:</strong> someone else can run one command and get your table.</p>
+<p><strong>Stretch goal:</strong> speed up the slowest step three ways (better algorithm, NumPy, compiled code) and explain each gain.</p>
 <h2 id="project-an-expense-tracker-step-by-step">Project: an expense tracker, step by step<a class="h-anchor" href="#project-an-expense-tracker-step-by-step" aria-label="Link to this section">#</a></h2>
 <p>You will build a program that remembers what you spend and shows where the money goes. It uses only what is on this page. For each step, read the goal, <strong>try it yourself for ten minutes</strong>, then open the solution and compare.</p>
 <p><strong>Step 1: describe one expense.</strong> Store what it was, its category and its price. Which type fits? You want to look things up by name, so use a dictionary.</p>
@@ -525,8 +1074,8 @@ print(sum(g), sum(g))</code></pre><details class="answer"><summary>Show answer</
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#get-python-running">Get Python running</a></li><li class="toc-4"><a href="#values-and-names">Values and names</a></li><li class="toc-4"><a href="#text-and-input">Text and input</a></li><li class="toc-4"><a href="#choices">Choices</a></li><li class="toc-4"><a href="#loops">Loops</a></li><li class="toc-4"><a href="#lists-and-dictionaries">Lists and dictionaries</a></li><li class="toc-4"><a href="#functions">Functions</a></li><li class="toc-4"><a href="#reading-an-error-message">Reading an error message</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#files-and-errors-you-expect">Files and errors you expect</a></li><li class="toc-4"><a href="#comprehensions">Comprehensions</a></li><li class="toc-4"><a href="#names-point-at-values">Names point at values</a></li><li class="toc-4"><a href="#classes">Classes</a></li><li class="toc-4"><a href="#packages-and-virtual-environments">Packages and virtual environments</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#generators">Generators</a></li><li class="toc-4"><a href="#decorators">Decorators</a></li><li class="toc-4"><a href="#type-hints-and-tests">Type hints and tests</a></li><li class="toc-4"><a href="#speed-and-doing-several-things-at-once">Speed and doing several things at once</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#what-happens-when-a-line-runs">What happens when a line runs</a></li><li class="toc-4"><a href="#how-a-dynamic-language-gets-faster">How a dynamic language gets faster</a></li><li class="toc-4"><a href="#memory-and-the-lock">Memory and the lock</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-an-expense-tracker-step-by-step">Project: an expense tracker, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1991.html">1991</a></dd></div><div><dt>Made by</dt><dd>Guido van Rossum</dd></div><div><dt>Types</dt><dd>dynamic, strong</dd></div><div><dt>How it runs</dt><dd>bytecode in an interpreter</dd></div><div><dt>Files</dt><dd><code>.py</code></dd></div></dl>
-<h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/algorithms.html" data-book="F:algorithms" title="Good ways to store things, and good ways to find them again."><span class="chip-title">Algorithms and data structures</span></a><a class="chip chip-topic" href="../fields/discrete-maths.html" data-book="F:discrete-maths" title="The parts of maths that programmers really use."><span class="chip-title">Maths for computing</span></a><a class="chip chip-topic" href="../fields/theory-of-computation.html" data-book="F:theory-of-computation" title="What computers can do, what they never can, and what would take too long."><span class="chip-title">Theory of computation</span></a><a class="chip chip-topic" href="../fields/programming-basics.html" data-book="F:programming-basics" title="Turning an idea into exact steps a computer can follow."><span class="chip-title">Learning to program</span></a><a class="chip chip-topic" href="../fields/backend.html" data-book="F:backend" title="The hidden half of an app that stores data and enforces the rules."><span class="chip-title">Back-end development</span></a><a class="chip chip-topic" href="../fields/full-stack.html" data-book="F:full-stack" title="Building the whole app yourself, from button to database."><span class="chip-title">Full-stack development</span></a><a class="chip chip-topic" href="../fields/desktop.html" data-book="F:desktop" title="Programs installed on a computer, with windows and menus."><span class="chip-title">Desktop applications</span></a><a class="chip chip-topic" href="../fields/animation-vfx.html" data-book="F:animation-vfx" title="Making things move, and mixing the unreal with the real."><span class="chip-title">Animation and visual effects</span></a><a class="chip chip-topic" href="../fields/audio-programming.html" data-book="F:audio-programming" title="Creating and shaping sound with code."><span class="chip-title">Audio programming</span></a><a class="chip chip-topic" href="../fields/creative-coding.html" data-book="F:creative-coding" title="Programming as a way to make art."><span class="chip-title">Creative coding</span></a><a class="chip chip-topic" href="../fields/embedded.html" data-book="F:embedded" title="Programs inside things that do not look like computers."><span class="chip-title">Embedded systems and IoT</span></a><a class="chip chip-topic" href="../fields/networking.html" data-book="F:networking" title="How machines talk across a room or an ocean."><span class="chip-title">Computer networks</span></a><a class="chip chip-topic" href="../fields/gpu-programming.html" data-book="F:gpu-programming" title="Using thousands of small cores at the same time."><span class="chip-title">GPU programming</span></a><a class="chip chip-topic" href="../fields/robotics.html" data-book="F:robotics" title="Software that senses the world and moves in it."><span class="chip-title">Robotics</span></a><a class="chip chip-topic" href="../fields/data-engineering.html" data-book="F:data-engineering" title="The plumbing that brings clean data to the people who need it."><span class="chip-title">Data engineering</span></a><a class="chip chip-topic" href="../fields/data-analysis.html" data-book="F:data-analysis" title="Turning rows of numbers into a decision."><span class="chip-title">Data analysis and BI</span></a><a class="chip chip-topic" href="../fields/data-science.html" data-book="F:data-science" title="Using statistics and code to find patterns and test ideas."><span class="chip-title">Data science</span></a><a class="chip chip-topic" href="../fields/search-engines.html" data-book="F:search-engines" title="Finding the right page among billions, in a blink."><span class="chip-title">Search and information retrieval</span></a><a class="chip chip-topic" href="../fields/big-data.html" data-book="F:big-data" title="Working with data that no single computer can hold."><span class="chip-title">Big data and streaming</span></a><a class="chip chip-topic" href="../fields/gis.html" data-book="F:gis" title="Everything that has a place on the Earth."><span class="chip-title">Maps and geographic data</span></a><a class="chip chip-topic" href="../fields/machine-learning.html" data-book="F:machine-learning" title="Programs that learn rules from examples instead of being told."><span class="chip-title">Machine learning</span></a><a class="chip chip-topic" href="../fields/deep-learning.html" data-book="F:deep-learning" title="Many simple layers that together can recognise a face or a voice."><span class="chip-title">Deep learning</span></a><a class="chip chip-topic" href="../fields/llm-engineering.html" data-book="F:llm-engineering" title="Building useful apps on top of large language models."><span class="chip-title">LLM and AI engineering</span></a><a class="chip chip-topic" href="../fields/computer-vision.html" data-book="F:computer-vision" title="Teaching computers to understand pictures and video."><span class="chip-title">Computer vision</span></a><a class="chip chip-topic" href="../fields/nlp.html" data-book="F:nlp" title="Computers working with human language."><span class="chip-title">Natural language processing</span></a><a class="chip chip-topic" href="../fields/speech.html" data-book="F:speech" title="Turning talk into text, and text into talk."><span class="chip-title">Speech and voice technology</span></a><a class="chip chip-topic" href="../fields/reinforcement-learning.html" data-book="F:reinforcement-learning" title="Learning by trying, with rewards for doing well."><span class="chip-title">Reinforcement learning</span></a><a class="chip chip-topic" href="../fields/mlops.html" data-book="F:mlops" title="Keeping AI models healthy after launch."><span class="chip-title">MLOps</span></a><a class="chip chip-topic" href="../fields/recommender-systems.html" data-book="F:recommender-systems" title="Choosing what to show you next."><span class="chip-title">Recommender systems</span></a><a class="chip chip-topic" href="../fields/ai-safety.html" data-book="F:ai-safety" title="Making sure AI does what people really want, safely."><span class="chip-title">AI safety and evaluation</span></a><a class="chip chip-topic" href="../fields/cloud.html" data-book="F:cloud" title="Renting computers by the minute instead of buying them."><span class="chip-title">Cloud computing</span></a><a class="chip chip-topic" href="../fields/devops.html" data-book="F:devops" title="Getting code from a laptop to users quickly and safely."><span class="chip-title">DevOps</span></a><a class="chip chip-topic" href="../fields/sre.html" data-book="F:sre" title="Keeping large services running, using engineering rather than heroics."><span class="chip-title">Site reliability engineering</span></a><a class="chip chip-topic" href="../fields/platform-engineering.html" data-book="F:platform-engineering" title="Building the inner tools that help other developers move faster."><span class="chip-title">Platform engineering</span></a><a class="chip chip-topic" href="../fields/observability.html" data-book="F:observability" title="Seeing what your software is doing while it runs."><span class="chip-title">Monitoring and observability</span></a><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/ethical-hacking.html" data-book="F:ethical-hacking" title="Breaking in with permission, so the owner can fix it."><span class="chip-title">Ethical hacking and penetration testing</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/digital-forensics.html" data-book="F:digital-forensics" title="Working out what happened after an attack."><span class="chip-title">Digital forensics and incident response</span></a><a class="chip chip-topic" href="../fields/malware-analysis.html" data-book="F:malware-analysis" title="Taking harmful programs apart to learn how to stop them."><span class="chip-title">Malware analysis and reverse engineering</span></a><a class="chip chip-topic" href="../fields/cloud-security.html" data-book="F:cloud-security" title="Protecting systems that live on rented computers."><span class="chip-title">Cloud security</span></a><a class="chip chip-topic" href="../fields/privacy.html" data-book="F:privacy" title="Treating people&#39;s information with care."><span class="chip-title">Privacy and data protection</span></a><a class="chip chip-topic" href="../fields/software-engineering.html" data-book="F:software-engineering" title="Building software with other people that still works years later."><span class="chip-title">Software engineering</span></a><a class="chip chip-topic" href="../fields/software-architecture.html" data-book="F:software-architecture" title="The big decisions that are hard to change later."><span class="chip-title">Software architecture and system design</span></a><a class="chip chip-topic" href="../fields/testing-qa.html" data-book="F:testing-qa" title="Finding problems before your users do."><span class="chip-title">Testing and quality assurance</span></a><a class="chip chip-topic" href="../fields/open-source.html" data-book="F:open-source" title="Software anyone can read, use and improve."><span class="chip-title">Open source</span></a><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a></div>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#get-python-running">Get Python running</a></li><li class="toc-4"><a href="#values-and-names">Values and names</a></li><li class="toc-4"><a href="#text-and-input">Text and input</a></li><li class="toc-4"><a href="#choices">Choices</a></li><li class="toc-4"><a href="#loops">Loops</a></li><li class="toc-4"><a href="#lists-and-dictionaries">Lists and dictionaries</a></li><li class="toc-4"><a href="#functions">Functions</a></li><li class="toc-4"><a href="#reading-an-error-message">Reading an error message</a></li><li class="toc-4"><a href="#theory-recap">Theory recap</a></li><li class="toc-4"><a href="#worked-example">Worked example</a></li><li class="toc-4"><a href="#code">Code</a></li><li class="toc-4"><a href="#try-it-yourself">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-4"><a href="#more-worked-examples">More worked examples</a></li><li class="toc-4"><a href="#project-for-this-level-a-downloads-folder-sorter">Project for this level: a Downloads folder sorter</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#files-and-errors-you-expect">Files and errors you expect</a></li><li class="toc-4"><a href="#comprehensions">Comprehensions</a></li><li class="toc-4"><a href="#names-point-at-values">Names point at values</a></li><li class="toc-4"><a href="#classes">Classes</a></li><li class="toc-4"><a href="#packages-and-virtual-environments">Packages and virtual environments</a></li><li class="toc-4"><a href="#theory-recap-1">Theory recap</a></li><li class="toc-4"><a href="#worked-example-1">Worked example</a></li><li class="toc-4"><a href="#code-1">Code</a></li><li class="toc-4"><a href="#try-it-yourself-1">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-1">Common mistakes</a></li><li class="toc-4"><a href="#diagram">Diagram</a></li><li class="toc-4"><a href="#more-worked-examples-1">More worked examples</a></li><li class="toc-4"><a href="#project-for-this-level-an-expense-tracker-for-the-command-line">Project for this level: an expense tracker for the command line</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#generators">Generators</a></li><li class="toc-4"><a href="#decorators">Decorators</a></li><li class="toc-4"><a href="#type-hints-and-tests">Type hints and tests</a></li><li class="toc-4"><a href="#speed-and-doing-several-things-at-once">Speed and doing several things at once</a></li><li class="toc-4"><a href="#theory-recap-2">Theory recap</a></li><li class="toc-4"><a href="#worked-example-2">Worked example</a></li><li class="toc-4"><a href="#code-2">Code</a></li><li class="toc-4"><a href="#try-it-yourself-2">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-2">Common mistakes</a></li><li class="toc-4"><a href="#more-worked-examples-2">More worked examples</a></li><li class="toc-4"><a href="#project-for-this-level-a-small-library-you-can-install">Project for this level: a small library you can install</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#what-happens-when-a-line-runs">What happens when a line runs</a></li><li class="toc-4"><a href="#how-a-dynamic-language-gets-faster">How a dynamic language gets faster</a></li><li class="toc-4"><a href="#memory-and-the-lock">Memory and the lock</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-4"><a href="#theory-recap-3">Theory recap</a></li><li class="toc-4"><a href="#worked-example-3">Worked example</a></li><li class="toc-4"><a href="#code-3">Code</a></li><li class="toc-4"><a href="#try-it-yourself-3">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-3">Common mistakes</a></li><li class="toc-4"><a href="#diagram-1">Diagram</a></li><li class="toc-4"><a href="#research-questions">Research questions</a></li><li class="toc-4"><a href="#more-worked-examples-3">More worked examples</a></li><li class="toc-4"><a href="#project-for-this-level-reproduce-one-papers-numbers">Project for this level: reproduce one paper&#39;s numbers</a></li><li class="toc-2"><a href="#project-an-expense-tracker-step-by-step">Project: an expense tracker, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1991.html">1991</a></dd></div><div><dt>Made by</dt><dd>Guido van Rossum</dd></div><div><dt>Types</dt><dd>dynamic, strong</dd></div><div><dt>How it runs</dt><dd>bytecode in an interpreter</dd></div><div><dt>Files</dt><dd><code>.py</code></dd></div></dl>
+<h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/algorithms.html" data-book="F:algorithms" title="Good ways to store things, and good ways to find them again."><span class="chip-title">Algorithms and data structures</span></a><a class="chip chip-topic" href="../fields/discrete-maths.html" data-book="F:discrete-maths" title="The parts of maths that programmers really use."><span class="chip-title">Maths for computing</span></a><a class="chip chip-topic" href="../fields/theory-of-computation.html" data-book="F:theory-of-computation" title="What computers can do, what they never can, and what would take too long."><span class="chip-title">Theory of computation</span></a><a class="chip chip-topic" href="../fields/programming-basics.html" data-book="F:programming-basics" title="Turning an idea into exact steps a computer can follow."><span class="chip-title">Learning to program</span></a><a class="chip chip-topic" href="../fields/backend.html" data-book="F:backend" title="The hidden half of an app that stores data and enforces the rules."><span class="chip-title">Back-end development</span></a><a class="chip chip-topic" href="../fields/full-stack.html" data-book="F:full-stack" title="Building the whole app yourself, from button to database."><span class="chip-title">Full-stack development</span></a><a class="chip chip-topic" href="../fields/desktop.html" data-book="F:desktop" title="Programs installed on a computer, with windows and menus."><span class="chip-title">Desktop applications</span></a><a class="chip chip-topic" href="../fields/animation-vfx.html" data-book="F:animation-vfx" title="Making things move, and mixing the unreal with the real."><span class="chip-title">Animation and visual effects</span></a><a class="chip chip-topic" href="../fields/audio-programming.html" data-book="F:audio-programming" title="Creating and shaping sound with code."><span class="chip-title">Audio programming</span></a><a class="chip chip-topic" href="../fields/creative-coding.html" data-book="F:creative-coding" title="Programming as a way to make art."><span class="chip-title">Creative coding</span></a><a class="chip chip-topic" href="../fields/embedded.html" data-book="F:embedded" title="Programs inside things that do not look like computers."><span class="chip-title">Embedded systems and IoT</span></a><a class="chip chip-topic" href="../fields/networking.html" data-book="F:networking" title="How machines talk across a room or an ocean."><span class="chip-title">Computer networks</span></a><a class="chip chip-topic" href="../fields/gpu-programming.html" data-book="F:gpu-programming" title="Using thousands of small cores at the same time."><span class="chip-title">GPU programming</span></a><a class="chip chip-topic" href="../fields/robotics.html" data-book="F:robotics" title="Software that senses the world and moves in it."><span class="chip-title">Robotics</span></a><a class="chip chip-topic" href="../fields/data-engineering.html" data-book="F:data-engineering" title="The plumbing that brings clean data to the people who need it."><span class="chip-title">Data engineering</span></a><a class="chip chip-topic" href="../fields/data-analysis.html" data-book="F:data-analysis" title="Turning rows of numbers into a decision."><span class="chip-title">Data analysis and BI</span></a><a class="chip chip-topic" href="../fields/data-science.html" data-book="F:data-science" title="Using statistics and code to find patterns and test ideas."><span class="chip-title">Data science</span></a><a class="chip chip-topic" href="../fields/search-engines.html" data-book="F:search-engines" title="Finding the right page among billions, in a blink."><span class="chip-title">Search and information retrieval</span></a><a class="chip chip-topic" href="../fields/big-data.html" data-book="F:big-data" title="Working with data that no single computer can hold."><span class="chip-title">Big data and streaming</span></a><a class="chip chip-topic" href="../fields/gis.html" data-book="F:gis" title="Everything that has a place on the Earth."><span class="chip-title">Maps and geographic data</span></a><a class="chip chip-topic" href="../fields/machine-learning.html" data-book="F:machine-learning" title="Programs that learn rules from examples instead of being told."><span class="chip-title">Machine learning</span></a><a class="chip chip-topic" href="../fields/deep-learning.html" data-book="F:deep-learning" title="Many simple layers that together can recognise a face or a voice."><span class="chip-title">Deep learning</span></a><a class="chip chip-topic" href="../fields/llm-engineering.html" data-book="F:llm-engineering" title="Building useful apps on top of large language models."><span class="chip-title">LLM and AI engineering</span></a><a class="chip chip-topic" href="../fields/computer-vision.html" data-book="F:computer-vision" title="Teaching computers to understand pictures and video."><span class="chip-title">Computer vision</span></a><a class="chip chip-topic" href="../fields/nlp.html" data-book="F:nlp" title="Computers working with human language."><span class="chip-title">Natural language processing</span></a><a class="chip chip-topic" href="../fields/speech.html" data-book="F:speech" title="Turning talk into text, and text into talk."><span class="chip-title">Speech and voice technology</span></a><a class="chip chip-topic" href="../fields/reinforcement-learning.html" data-book="F:reinforcement-learning" title="Learning by trying, with rewards for doing well."><span class="chip-title">Reinforcement learning</span></a><a class="chip chip-topic" href="../fields/mlops.html" data-book="F:mlops" title="Keeping AI models healthy after launch."><span class="chip-title">MLOps</span></a><a class="chip chip-topic" href="../fields/recommender-systems.html" data-book="F:recommender-systems" title="Choosing what to show you next."><span class="chip-title">Recommender systems</span></a><a class="chip chip-topic" href="../fields/ai-safety.html" data-book="F:ai-safety" title="Making sure AI does what people really want, safely."><span class="chip-title">AI safety and evaluation</span></a><a class="chip chip-topic" href="../fields/cloud.html" data-book="F:cloud" title="Renting computers by the minute instead of buying them."><span class="chip-title">Cloud computing</span></a><a class="chip chip-topic" href="../fields/devops.html" data-book="F:devops" title="Getting code from a laptop to users quickly and safely."><span class="chip-title">DevOps</span></a><a class="chip chip-topic" href="../fields/sre.html" data-book="F:sre" title="Keeping large services running, using engineering rather than heroics."><span class="chip-title">Site reliability engineering</span></a><a class="chip chip-topic" href="../fields/platform-engineering.html" data-book="F:platform-engineering" title="Building the inner tools that help other developers move faster."><span class="chip-title">Platform engineering</span></a><a class="chip chip-topic" href="../fields/observability.html" data-book="F:observability" title="Seeing what your software is doing while it runs."><span class="chip-title">Monitoring and observability</span></a><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/ethical-hacking.html" data-book="F:ethical-hacking" title="Breaking in with permission, so the owner can fix it."><span class="chip-title">Ethical hacking and penetration testing</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/digital-forensics.html" data-book="F:digital-forensics" title="Working out what happened after an attack."><span class="chip-title">Digital forensics and incident response</span></a><a class="chip chip-topic" href="../fields/malware-analysis.html" data-book="F:malware-analysis" title="Taking harmful programs apart to learn how to stop them."><span class="chip-title">Malware analysis and reverse engineering</span></a><a class="chip chip-topic" href="../fields/cloud-security.html" data-book="F:cloud-security" title="Protecting systems that live on rented computers."><span class="chip-title">Cloud security</span></a><a class="chip chip-topic" href="../fields/privacy.html" data-book="F:privacy" title="Treating people&#39;s information with care."><span class="chip-title">Privacy and data protection</span></a><a class="chip chip-topic" href="../fields/software-engineering.html" data-book="F:software-engineering" title="Building software with other people that still works years later."><span class="chip-title">Software engineering</span></a><a class="chip chip-topic" href="../fields/software-architecture.html" data-book="F:software-architecture" title="The big decisions that are hard to change later."><span class="chip-title">Software architecture and system design</span></a><a class="chip chip-topic" href="../fields/testing-qa.html" data-book="F:testing-qa" title="Finding problems before your users do."><span class="chip-title">Testing and quality assurance</span></a><a class="chip chip-topic" href="../fields/open-source.html" data-book="F:open-source" title="Software anyone can read, use and improve."><span class="chip-title">Open source</span></a><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a><a class="chip chip-topic" href="../fields/post-quantum-cryptography.html" data-book="F:post-quantum-cryptography" title="New locks for the internet that quantum computers cannot pick."><span class="chip-title">Post-quantum cryptography</span></a><a class="chip chip-topic" href="../fields/financial-engineering.html" data-book="F:financial-engineering" title="Maths and code that price money, measure risk and keep banks standing."><span class="chip-title">Financial engineering</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/javascript.html" data-book="L:javascript" title="The language built into every web browser."><span class="chip-title">JavaScript</span></a><a class="chip chip-topic" href="../languages/typescript.html" data-book="L:typescript" title="JavaScript with labels that catch mistakes before the page loads."><span class="chip-title">TypeScript</span></a><a class="chip chip-topic" href="../languages/ruby.html" data-book="L:ruby" title="A language designed to make programmers happy."><span class="chip-title">Ruby</span></a><a class="chip chip-topic" href="../languages/php.html" data-book="L:php" title="Mix a little code into a web page and the server fills in the rest."><span class="chip-title">PHP</span></a><a class="chip chip-topic" href="../languages/perl.html" data-book="L:perl" title="The text-processing workhorse of early web and Unix work."><span class="chip-title">Perl</span></a><a class="chip chip-topic" href="../languages/lua.html" data-book="L:lua" title="A tiny language that lives inside other programs."><span class="chip-title">Lua</span></a><a class="chip chip-topic" href="../languages/bash.html" data-book="L:bash" title="The language you type into a terminal, saved in a file."><span class="chip-title">Bash and shell</span></a><a class="chip chip-topic" href="../languages/powershell.html" data-book="L:powershell" title="A shell that passes real objects between commands instead of plain text."><span class="chip-title">PowerShell</span></a><a class="chip chip-topic" href="../languages/awk.html" data-book="L:awk" title="One-line programs for text arranged in columns."><span class="chip-title">AWK</span></a><a class="chip chip-topic" href="../languages/tcl.html" data-book="L:tcl" title="A simple command language for controlling other tools."><span class="chip-title">Tcl</span></a><a class="chip chip-topic" href="../languages/groovy.html" data-book="L:groovy" title="A relaxed, script-like cousin of Java."><span class="chip-title">Groovy</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-G" href="../books/G2.html" data-book="G2">
 <span class="book-spine" aria-hidden="true"><span>G2</span></span>

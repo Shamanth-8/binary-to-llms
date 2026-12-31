@@ -55,6 +55,47 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Measure how much battery three designs of the same feature use, and explain the result.
 
+## Learn it, level by level
+
+**1. Beginner.** Mobile development builds apps for phones and tablets. Android apps are written in Kotlin, iPhone apps in Swift, and cross-platform tools (Flutter, React Native) build both from one code base.
+
+**2. Confident.** Phones are different from computers: small screens, touch, a battery to save, patchy networks and strict app stores. Learn layouts, navigation between screens, lists, and fetching data from an API.
+
+**3. Advanced.** Advanced work: offline storage and sync, push notifications, permissions and privacy, performance on cheap phones, accessibility, and automated testing and release (see Mobile DevOps).
+
+**4. Master's level.** Master's level: platform internals, energy-aware design, on-device ML and large-scale app architecture (see T3).
+
+## See it in code
+
+```python
+# Offline-first: save actions locally, then sync when the network comes back.
+queue, server = [], []
+network_up = [False, False, True, True]            # signal over four moments
+
+def tap(action):
+    queue.append(action)                           # the app reacts instantly
+    print(f"tapped: {action:18} (queued: {len(queue)})")
+
+def sync(moment):
+    if network_up[moment] and queue:
+        server.extend(queue); queue.clear()
+        print(f"moment {moment}: network back, synced -> server has {len(server)} actions")
+
+for moment, action in enumerate(["like photo", "add to cart", "send message", None]):
+    if action:
+        tap(action)
+    sync(moment)
+```
+
+**What you should see:** Taps work instantly even with no signal; the queued actions reach the server as soon as the network returns. Good apps feel fast because of this pattern.
+
+```text
+tapped: like photo         (queued: 1)
+tapped: add to cart        (queued: 2)
+tapped: send message       (queued: 3)
+moment 2: network back, synced -> server has 3 actions
+```
+
 ## Tools you will meet
 
 - Android Studio

@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,30 @@
 <li>Formal checks of contracts</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Measure one claimed benefit of a blockchain against an ordinary database for the same job.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> A blockchain is a shared record (a ledger) that many computers keep together, where each block of entries is linked to the previous one by a hash. Changing an old entry breaks every link after it, so tampering is easy to spot.</p>
+<p><strong>2. Confident.</strong> Learn hashes, digital signatures, and <strong>consensus</strong>: how strangers agree on the next block (proof of work, proof of stake). <strong>Smart contracts</strong> are programs stored on the chain. Know the risks: scams, bugs that cannot be patched and price swings.</p>
+<p><strong>3. Advanced.</strong> Advanced work: smart contract security, scaling (layer 2), token standards, and when a normal database is the better choice (often).</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: consensus protocol theory, zero-knowledge proofs, cryptoeconomics, and the quantum threat to blockchain signatures (see T14).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> hashlib, json
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">block_hash</span>(<span class="hljs-params">block</span>):
+    <span class="hljs-keyword">return</span> hashlib.sha256(json.dumps(block, sort_keys=<span class="hljs-literal">True</span>).encode()).hexdigest()
+
+chain = [{<span class="hljs-string">&quot;index&quot;</span>: <span class="hljs-number">0</span>, <span class="hljs-string">&quot;data&quot;</span>: <span class="hljs-string">&quot;genesis&quot;</span>, <span class="hljs-string">&quot;prev&quot;</span>: <span class="hljs-string">&quot;0&quot;</span> * <span class="hljs-number">64</span>}]
+<span class="hljs-keyword">for</span> i, entry <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>([<span class="hljs-string">&quot;Asha pays Ravi 50&quot;</span>, <span class="hljs-string">&quot;Ravi pays Meera 20&quot;</span>], <span class="hljs-number">1</span>):
+    chain.append({<span class="hljs-string">&quot;index&quot;</span>: i, <span class="hljs-string">&quot;data&quot;</span>: entry, <span class="hljs-string">&quot;prev&quot;</span>: block_hash(chain[-<span class="hljs-number">1</span>])})
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">valid</span>(<span class="hljs-params">chain</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">all</span>(chain[i][<span class="hljs-string">&quot;prev&quot;</span>] == block_hash(chain[i - <span class="hljs-number">1</span>]) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(chain)))
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;chain valid:&quot;</span>, valid(chain))
+chain[<span class="hljs-number">1</span>][<span class="hljs-string">&quot;data&quot;</span>] = <span class="hljs-string">&quot;Asha pays Ravi 5000&quot;</span>            <span class="hljs-comment"># tamper with history</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;after tampering, chain valid:&quot;</span>, valid(chain))</code></pre></div>
+<p><strong>What you should see:</strong> The chain checks out, then one edited entry breaks the link to the next block and the whole chain fails validation. Real blockchains add signatures and consensus on top.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">chain valid: True
+after tampering, chain valid: False</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Remix</li>
@@ -111,7 +135,7 @@
 </div>
 <aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/frontier.html">11: The frontier</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/solidity.html">Solidity</a>, <a href="../languages/rust.html">Rust</a>, <a href="../languages/go.html">Go</a>, <a href="../languages/javascript.html">JavaScript</a></dd></div></dl>
 
-<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a></div></aside></div>
+<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a><a class="chip chip-topic" href="../fields/financial-engineering.html" data-book="F:financial-engineering" title="Maths and code that price money, measure risk and keep banks standing."><span class="chip-title">Financial engineering</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-C" href="../books/C10.html" data-book="C10">
 <span class="book-spine" aria-hidden="true"><span>C10</span></span>
 <span class="book-body"><span class="book-top"><span class="book-id">C10</span></span>

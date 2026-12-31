@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,31 @@
 <li>The problem of knowing the right answer</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Compare the bugs found by hand-written, property-based and generated tests on the same code.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Testing finds problems before users do. Quality assurance (QA) is the wider job of making sure the product does what it should, for real users, in real conditions.</p>
+<p><strong>2. Confident.</strong> Learn the test pyramid: many fast <strong>unit</strong> tests, fewer <strong>integration</strong> tests, and a few <strong>end-to-end</strong> tests that drive the real app. Write tests for edge cases: empty input, huge input, wrong types, boundaries.</p>
+<p><strong>3. Advanced.</strong> Advanced work: test automation frameworks (pytest, Playwright), property-based testing, mocking, performance and load testing, test data management, and measuring what tests actually cover.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: mutation testing, fuzzing, formal verification and research on flaky tests.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> random
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">apply_discount</span>(<span class="hljs-params">price, percent</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Return the price after a discount. Bug hunt: what goes wrong?&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> price - price * percent / <span class="hljs-number">100</span>
+
+<span class="hljs-comment"># Property-based testing: try many random inputs and check rules that must always hold.</span>
+random.seed(<span class="hljs-number">0</span>)
+problems = []
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1000</span>):
+    price, pct = random.uniform(<span class="hljs-number">0</span>, <span class="hljs-number">5000</span>), random.uniform(-<span class="hljs-number">20</span>, <span class="hljs-number">120</span>)
+    result = apply_discount(price, pct)
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> (<span class="hljs-number">0</span> &lt;= result &lt;= price):
+        problems.append((<span class="hljs-built_in">round</span>(price, <span class="hljs-number">2</span>), <span class="hljs-built_in">round</span>(pct, <span class="hljs-number">1</span>), <span class="hljs-built_in">round</span>(result, <span class="hljs-number">2</span>)))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{<span class="hljs-built_in">len</span>(problems)}</span> of 1000 random cases broke the rules, e.g. <span class="hljs-subst">{problems[:<span class="hljs-number">2</span>]}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;fix: reject percentages below 0 or above 100&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Random inputs quickly find discounts below 0% (price goes up) and above 100% (price goes negative): bugs a few hand-written tests might miss.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">301 of 1000 random cases broke the rules, e.g. [(4548.73, 117.6, -800.12), (4051.09, 106.3, -255.35)]
+fix: reject percentages below 0 or above 100</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>pytest</li>

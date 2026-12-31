@@ -56,6 +56,39 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Study the public report of one mission failure and build a test that would have caught it.
 
+## Learn it, level by level
+
+**1. Beginner.** Space software runs satellites, rovers and launch vehicles, where nobody can press restart and a bug can end a mission. ISRO's missions such as Chandrayaan-3 depend on software as much as on hardware.
+
+**2. Confident.** Learn embedded and real-time programming, orbital basics (how satellites stay up), and the habits of safety-critical code: simple designs, strict coding standards, heavy testing and simulation before flight.
+
+**3. Advanced.** Advanced work: fault detection and recovery, radiation effects on chips, flight software frameworks (such as NASA's F Prime), ground station software and telemetry.
+
+**4. Master's level.** Master's level: autonomous spacecraft operations, formal verification for flight software and mission planning optimisation.
+
+## See it in code
+
+```python
+import math
+
+# How fast must a satellite move, and how long is one orbit? (circular orbits)
+GM = 3.986e14                     # Earth's gravity constant, m^3/s^2
+R = 6_371_000                     # Earth's radius, m
+for name, altitude_km in [("low orbit like the ISS", 400), ("navigation satellites", 20_200), ("geostationary", 35_786)]:
+    r = R + altitude_km * 1000
+    v = math.sqrt(GM / r)
+    period_h = 2 * math.pi * r / v / 3600
+    print(f"{name:25} {altitude_km:6} km: {v / 1000:4.1f} km/s, one orbit every {period_h:5.1f} h")
+```
+
+**What you should see:** A low orbit needs about 7.7 km/s and takes about an hour and a half; at about 35,786 km one orbit takes about 24 hours, so the satellite seems to hang still over one spot.
+
+```text
+low orbit like the ISS       400 km:  7.7 km/s, one orbit every   1.5 h
+navigation satellites      20200 km:  3.9 km/s, one orbit every  12.0 h
+geostationary              35786 km:  3.1 km/s, one orbit every  23.9 h
+```
+
 ## Tools you will meet
 
 - NASA cFS

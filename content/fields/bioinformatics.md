@@ -56,6 +56,45 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Re-run the analysis of a published data set and check whether its main finding holds.
 
+## Learn it, level by level
+
+**1. Beginner.** Bioinformatics reads the code of life with computer code. DNA is a long string of four letters (A, C, G, T); genes in it are copied into RNA and translated into proteins.
+
+**2. Confident.** Learn string algorithms on DNA: counting bases, GC content, reverse complements, finding patterns. Then **sequence alignment**, which compares DNA or proteins to find similarity and evolution, and tools such as BLAST and Biopython.
+
+**3. Advanced.** Advanced work: genome assembly from short reads, variant calling, gene expression analysis, phylogenetic trees, and protein structure prediction.
+
+**4. Master's level.** Master's level: statistical genomics, single-cell analysis, and deep learning for biology (protein models, drug discovery).
+
+## See it in code
+
+```python
+dna = "ATGGCGTACGCTTAGGCGCATATGCGCTAA"
+
+gc = (dna.count("G") + dna.count("C")) / len(dna)
+complement = {"A": "T", "T": "A", "G": "C", "C": "G"}
+reverse_complement = "".join(complement[b] for b in reversed(dna))
+codons = {"ATG": "M", "GCG": "A", "TAC": "Y", "GCT": "A", "CAT": "H", "TAA": "*", "TAG": "*"}
+
+print(f"length {len(dna)}, GC content {gc:.0%}")
+print("reverse complement:", reverse_complement)
+protein = ""
+for i in range(0, len(dna) - 2, 3):
+    aa = codons.get(dna[i:i + 3], "?")
+    if aa == "*":
+        break
+    protein += aa
+print("protein (until the first stop codon):", protein)
+```
+
+**What you should see:** GC content, the opposite DNA strand, and the start of a protein read three letters at a time until a stop codon. Real tools use the full 64-codon table.
+
+```text
+length 30, GC content 53%
+reverse complement: TTAGCGCATATGCGCCTAAGCGTACGCCAT
+protein (until the first stop codon): MAYA
+```
+
 ## Tools you will meet
 
 - Biopython

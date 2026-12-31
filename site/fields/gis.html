@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -85,6 +85,28 @@
 <li>Privacy of location data</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Test how much a neighbourhood analysis changes when you redraw the boundaries.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> GIS (geographic information systems) is software for anything with a place on Earth. A location is a <strong>latitude</strong> (north-south) and <strong>longitude</strong> (east-west). Maps store <strong>points</strong> (a shop), <strong>lines</strong> (a road) and <strong>polygons</strong> (a ward).</p>
+<p><strong>2. Confident.</strong> Distances on a sphere are not straight lines: use the <strong>haversine</strong> formula for short trips, a better ellipsoid model for precise work. <strong>Projections</strong> flatten the globe onto a map and always distort something. Layers of data are stacked and queried together.</p>
+<p><strong>3. Advanced.</strong> Advanced work: spatial indexes (R-trees, geohashes) for &quot;what is near me&quot; queries, routing on road networks, satellite images (raster data), and spatial databases such as PostGIS.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: geostatistics, remote sensing with machine learning, and large-scale analysis for climate, agriculture and city planning.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> radians, sin, cos, asin, sqrt
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">haversine_km</span>(<span class="hljs-params">a, b</span>):
+    lat1, lon1, lat2, lon2 = <span class="hljs-built_in">map</span>(radians, (*a, *b))
+    h = sin((lat2 - lat1) / <span class="hljs-number">2</span>) ** <span class="hljs-number">2</span> + cos(lat1) * cos(lat2) * sin((lon2 - lon1) / <span class="hljs-number">2</span>) ** <span class="hljs-number">2</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">2</span> * <span class="hljs-number">6371</span> * asin(sqrt(h))
+
+cities = {<span class="hljs-string">&quot;Bengaluru&quot;</span>: (<span class="hljs-number">12.9716</span>, <span class="hljs-number">77.5946</span>), <span class="hljs-string">&quot;Mumbai&quot;</span>: (<span class="hljs-number">19.0760</span>, <span class="hljs-number">72.8777</span>),
+          <span class="hljs-string">&quot;Chennai&quot;</span>: (<span class="hljs-number">13.0827</span>, <span class="hljs-number">80.2707</span>), <span class="hljs-string">&quot;Hyderabad&quot;</span>: (<span class="hljs-number">17.3850</span>, <span class="hljs-number">78.4867</span>)}
+home = cities[<span class="hljs-string">&quot;Bengaluru&quot;</span>]
+<span class="hljs-keyword">for</span> name, place <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(cities.items(), key=<span class="hljs-keyword">lambda</span> kv: haversine_km(home, kv[<span class="hljs-number">1</span>]))[<span class="hljs-number">1</span>:]:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Bengaluru -&gt; <span class="hljs-subst">{name:<span class="hljs-number">9</span>}</span>: <span class="hljs-subst">{haversine_km(home, place):<span class="hljs-number">5.0</span>f}</span> km in a straight line&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Chennai is nearest (about 290 km), then Hyderabad and Mumbai. Road distances are longer: routing is the next step.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Bengaluru -&gt; Chennai  :   290 km in a straight line
+Bengaluru -&gt; Hyderabad:   500 km in a straight line
+Bengaluru -&gt; Mumbai   :   845 km in a straight line</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>QGIS</li>

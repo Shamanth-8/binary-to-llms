@@ -2,7 +2,7 @@
 name: "Finance and trading technology"
 floor: frontier
 languages: [python, cpp, java, csharp, ocaml, sql]
-books: [T5, T2]
+books: [T5, T2, T15]
 order: 72
 ---
 
@@ -55,6 +55,43 @@ Take one level at a time. Move up when you can do everything in a level without 
 - Backtests that do not fool you
 
 **A master's-size project:** Test one published trading idea on new data with realistic costs. This is study, not advice.
+
+## Learn it, level by level
+
+**1. Beginner.** Fintech is software that moves, counts and protects money: UPI apps, digital banks, lending, insurance and trading platforms. Correctness and security matter more than anywhere else, because mistakes cost real money.
+
+**2. Confident.** Basics: never store money as floating-point numbers (use integer paise or decimals), make every payment **idempotent** so a retry cannot charge twice, keep an audit trail, and **reconcile** your records with the bank's every day.
+
+**3. Advanced.** Advanced work: payment rails and APIs, ledgers with double-entry bookkeeping, fraud detection, KYC and regulation, low-latency trading systems, and high availability.
+
+**4. Master's level.** Master's level: market microstructure, risk models (see T15), and the security of financial infrastructure, including post-quantum migration (see T14).
+
+## See it in code
+
+```python
+from decimal import Decimal
+
+print("float:", 0.1 + 0.2, "| Decimal:", Decimal("0.1") + Decimal("0.2"))
+
+processed = {}
+def pay(idempotency_key, amount_paise, to):
+    """A retry with the same key returns the first result instead of paying again."""
+    if idempotency_key in processed:
+        return processed[idempotency_key] + " (duplicate ignored)"
+    processed[idempotency_key] = f"paid Rs {amount_paise / 100:.2f} to {to}"
+    return processed[idempotency_key]
+
+print(pay("order-7781", 49_900, "BookStore"))
+print(pay("order-7781", 49_900, "BookStore"))      # the app retried after a timeout
+```
+
+**What you should see:** Floats give 0.30000000000000004 while Decimal gives exactly 0.3, and the retried payment is ignored instead of charging twice. Every payment system needs both habits.
+
+```text
+float: 0.30000000000000004 | Decimal: 0.3
+paid Rs 499.00 to BookStore
+paid Rs 499.00 to BookStore (duplicate ignored)
+```
 
 ## Tools you will meet
 

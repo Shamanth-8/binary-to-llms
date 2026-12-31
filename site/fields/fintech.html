@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,30 @@
 <li>Backtests that do not fool you</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Test one published trading idea on new data with realistic costs. This is study, not advice.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Fintech is software that moves, counts and protects money: UPI apps, digital banks, lending, insurance and trading platforms. Correctness and security matter more than anywhere else, because mistakes cost real money.</p>
+<p><strong>2. Confident.</strong> Basics: never store money as floating-point numbers (use integer paise or decimals), make every payment <strong>idempotent</strong> so a retry cannot charge twice, keep an audit trail, and <strong>reconcile</strong> your records with the bank&#39;s every day.</p>
+<p><strong>3. Advanced.</strong> Advanced work: payment rails and APIs, ledgers with double-entry bookkeeping, fraud detection, KYC and regulation, low-latency trading systems, and high availability.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: market microstructure, risk models (see T15), and the security of financial infrastructure, including post-quantum migration (see T14).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> decimal <span class="hljs-keyword">import</span> Decimal
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;float:&quot;</span>, <span class="hljs-number">0.1</span> + <span class="hljs-number">0.2</span>, <span class="hljs-string">&quot;| Decimal:&quot;</span>, Decimal(<span class="hljs-string">&quot;0.1&quot;</span>) + Decimal(<span class="hljs-string">&quot;0.2&quot;</span>))
+
+processed = {}
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">pay</span>(<span class="hljs-params">idempotency_key, amount_paise, to</span>):
+    <span class="hljs-string">&quot;&quot;&quot;A retry with the same key returns the first result instead of paying again.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> idempotency_key <span class="hljs-keyword">in</span> processed:
+        <span class="hljs-keyword">return</span> processed[idempotency_key] + <span class="hljs-string">&quot; (duplicate ignored)&quot;</span>
+    processed[idempotency_key] = <span class="hljs-string">f&quot;paid Rs <span class="hljs-subst">{amount_paise / <span class="hljs-number">100</span>:<span class="hljs-number">.2</span>f}</span> to <span class="hljs-subst">{to}</span>&quot;</span>
+    <span class="hljs-keyword">return</span> processed[idempotency_key]
+
+<span class="hljs-built_in">print</span>(pay(<span class="hljs-string">&quot;order-7781&quot;</span>, <span class="hljs-number">49_900</span>, <span class="hljs-string">&quot;BookStore&quot;</span>))
+<span class="hljs-built_in">print</span>(pay(<span class="hljs-string">&quot;order-7781&quot;</span>, <span class="hljs-number">49_900</span>, <span class="hljs-string">&quot;BookStore&quot;</span>))      <span class="hljs-comment"># the app retried after a timeout</span></code></pre></div>
+<p><strong>What you should see:</strong> Floats give 0.30000000000000004 while Decimal gives exactly 0.3, and the retried payment is ignored instead of charging twice. Every payment system needs both habits.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">float: 0.30000000000000004 | Decimal: 0.3
+paid Rs 499.00 to BookStore
+paid Rs 499.00 to BookStore (duplicate ignored)</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>PostgreSQL</li>
@@ -111,7 +135,7 @@
 </div>
 <aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/frontier.html">11: The frontier</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/python.html">Python</a>, <a href="../languages/cpp.html">C++</a>, <a href="../languages/java.html">Java</a>, <a href="../languages/csharp.html">C#</a>, <a href="../languages/ocaml.html">OCaml</a>, <a href="../languages/sql.html">SQL</a></dd></div></dl>
 
-<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a></div></aside></div>
+<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a><a class="chip chip-topic" href="../fields/financial-engineering.html" data-book="F:financial-engineering" title="Maths and code that price money, measure risk and keep banks standing."><span class="chip-title">Financial engineering</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-T" href="../books/T5.html" data-book="T5">
 <span class="book-spine" aria-hidden="true"><span>T5</span></span>
 <span class="book-body"><span class="book-top"><span class="book-id">T5</span></span>
@@ -121,7 +145,12 @@
 <span class="book-spine" aria-hidden="true"><span>T2</span></span>
 <span class="book-body"><span class="book-top"><span class="book-id">T2</span></span>
 <span class="book-title">Backend development and APIs</span>
-<span class="book-meta">about 8 to 10 weeks · Build-along tracks</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
+<span class="book-meta">about 8 to 10 weeks · Build-along tracks</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-T" href="../books/T15.html" data-book="T15">
+<span class="book-spine" aria-hidden="true"><span>T15</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">T15</span></span>
+<span class="book-title">Financial engineering</span>
+<span class="book-meta">about 70 minutes · Build-along tracks</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
 <footer class="topic-foot"><button type="button" class="btn mark-read" data-mark="F:fintech" data-mark-name="Finance and trading technology" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button><nav class="prev-next" aria-label="Previous and next on this shelf"><a class="pn pn-prev" href="../fields/scientific-computing.html" rel="prev"><small>← Previous on this shelf</small><strong>Scientific computing and simulation</strong></a><a class="pn pn-next" href="../fields/autonomous-vehicles.html" rel="next"><small>Next → on this shelf</small><strong>Self-driving and drones</strong></a></nav>
 <p class="muted small-print">Something wrong or missing? <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/fields/fintech.md">Edit this page on GitHub</a>.</p></footer>
 </article></div>

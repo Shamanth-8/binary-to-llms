@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,37 @@
 <li>Decision making under uncertainty</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Reproduce the analysis behind a published chart from its raw data and report what changed.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Start with a clear question, then find the data that answers it. Most time goes into <strong>cleaning</strong>: missing values, duplicates, wrong types, odd spellings. Summaries such as <strong>average</strong>, <strong>median</strong> and <strong>count</strong> come next, then a chart.</p>
+<p><strong>2. Confident.</strong> Learn SQL well: filter, group, join. Choose the <strong>median</strong> when a few huge values would pull the average. Pick the chart for the message: lines for change over time, bars for comparing groups. A <strong>dashboard</strong> shows the few numbers people check every day.</p>
+<p><strong>3. Advanced.</strong> Advanced analysts design <strong>metrics</strong> that cannot be gamed, run <strong>A/B tests</strong> with enough samples, use cohorts and funnels, and know that correlation is not causation. They automate reports so numbers are fresh and consistent.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level brings causal inference (difference-in-differences, instrumental variables), experiment design at scale, and the statistics behind forecasting.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> statistics <span class="hljs-keyword">import</span> mean, median
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> defaultdict
+
+sales = [(<span class="hljs-string">&quot;Mon&quot;</span>, <span class="hljs-number">1200</span>), (<span class="hljs-string">&quot;Tue&quot;</span>, <span class="hljs-number">1350</span>), (<span class="hljs-string">&quot;Wed&quot;</span>, <span class="hljs-number">1100</span>), (<span class="hljs-string">&quot;Thu&quot;</span>, <span class="hljs-number">1280</span>),
+         (<span class="hljs-string">&quot;Fri&quot;</span>, <span class="hljs-number">1500</span>), (<span class="hljs-string">&quot;Sat&quot;</span>, <span class="hljs-number">2600</span>), (<span class="hljs-string">&quot;Sun&quot;</span>, <span class="hljs-number">2400</span>), (<span class="hljs-string">&quot;Mon&quot;</span>, <span class="hljs-number">1250</span>),
+         (<span class="hljs-string">&quot;Tue&quot;</span>, <span class="hljs-number">1300</span>), (<span class="hljs-string">&quot;Wed&quot;</span>, <span class="hljs-number">25000</span>)]   <span class="hljs-comment"># a bulk order, or a typo?</span>
+
+amounts = [a <span class="hljs-keyword">for</span> _, a <span class="hljs-keyword">in</span> sales]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;average Rs <span class="hljs-subst">{mean(amounts):,<span class="hljs-number">.0</span>f}</span> vs median Rs <span class="hljs-subst">{median(amounts):,<span class="hljs-number">.0</span>f}</span>&quot;</span>)
+
+by_day = defaultdict(<span class="hljs-built_in">list</span>)
+<span class="hljs-keyword">for</span> day, amt <span class="hljs-keyword">in</span> sales:
+    <span class="hljs-keyword">if</span> amt &lt; <span class="hljs-number">10_000</span>:                      <span class="hljs-comment"># set the outlier aside and check it separately</span>
+        by_day[day].append(amt)
+<span class="hljs-keyword">for</span> day <span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;Mon&quot;</span>, <span class="hljs-string">&quot;Tue&quot;</span>, <span class="hljs-string">&quot;Wed&quot;</span>, <span class="hljs-string">&quot;Thu&quot;</span>, <span class="hljs-string">&quot;Fri&quot;</span>, <span class="hljs-string">&quot;Sat&quot;</span>, <span class="hljs-string">&quot;Sun&quot;</span>]:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{day}</span>: Rs <span class="hljs-subst">{mean(by_day[day]):&gt;<span class="hljs-number">6</span>,<span class="hljs-number">.0</span>f}</span>  <span class="hljs-subst">{<span class="hljs-string">&#x27;#&#x27;</span> * <span class="hljs-built_in">int</span>(mean(by_day[day]) // <span class="hljs-number">200</span>)}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> One Rs 25,000 order pulls the average far above the median. With it set aside, a text bar chart shows weekends selling about twice as much as weekdays.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">average Rs 3,898 vs median Rs 1,325
+Mon: Rs  1,225  ######
+Tue: Rs  1,325  ######
+Wed: Rs  1,100  #####
+Thu: Rs  1,280  ######
+Fri: Rs  1,500  #######
+Sat: Rs  2,600  #############
+Sun: Rs  2,400  ############</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Excel or Google Sheets</li>

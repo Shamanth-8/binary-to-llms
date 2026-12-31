@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,46 @@
 <li>Rare events</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Build ten rare scenarios in a simulator and find which part of your system fails first.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Autonomous vehicles (self-driving cars, drones, delivery robots) sense their surroundings, work out where they are, plan a path and control their motors, many times a second.</p>
+<p><strong>2. Confident.</strong> Learn the pipeline: <strong>perception</strong> (cameras, lidar, radar), <strong>localisation</strong> (GPS plus sensors), <strong>planning</strong> (a safe path) and <strong>control</strong> (steering, speed). Simulators such as CARLA let you try it safely.</p>
+<p><strong>3. Advanced.</strong> Advanced work: sensor fusion with Kalman filters, path-planning algorithms (A*, sampling-based planners), predicting what other road users will do, and testing for rare situations.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: end-to-end learning, safety verification, and the ethics and regulation of autonomy.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> heapq
+
+<span class="hljs-comment"># A* path-finding on a small map: S = start, G = goal, # = obstacle.</span>
+grid = [<span class="hljs-string">&quot;S..#....&quot;</span>,
+        <span class="hljs-string">&quot;.#.#.##.&quot;</span>,
+        <span class="hljs-string">&quot;.#...#..&quot;</span>,
+        <span class="hljs-string">&quot;.####.#.&quot;</span>,
+        <span class="hljs-string">&quot;......#G&quot;</span>]
+rows, cols = <span class="hljs-built_in">len</span>(grid), <span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>])
+start, goal = (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">4</span>, <span class="hljs-number">7</span>)
+h = <span class="hljs-keyword">lambda</span> p: <span class="hljs-built_in">abs</span>(p[<span class="hljs-number">0</span>] - goal[<span class="hljs-number">0</span>]) + <span class="hljs-built_in">abs</span>(p[<span class="hljs-number">1</span>] - goal[<span class="hljs-number">1</span>])
+frontier, came, cost = [(h(start), start)], {start: <span class="hljs-literal">None</span>}, {start: <span class="hljs-number">0</span>}
+<span class="hljs-keyword">while</span> frontier:
+    _, cur = heapq.heappop(frontier)
+    <span class="hljs-keyword">if</span> cur == goal:
+        <span class="hljs-keyword">break</span>
+    <span class="hljs-keyword">for</span> dr, dc <span class="hljs-keyword">in</span> ((<span class="hljs-number">1</span>, <span class="hljs-number">0</span>), (-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">0</span>, <span class="hljs-number">1</span>), (<span class="hljs-number">0</span>, -<span class="hljs-number">1</span>)):
+        nxt = (cur[<span class="hljs-number">0</span>] + dr, cur[<span class="hljs-number">1</span>] + dc)
+        <span class="hljs-keyword">if</span> <span class="hljs-number">0</span> &lt;= nxt[<span class="hljs-number">0</span>] &lt; rows <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= nxt[<span class="hljs-number">1</span>] &lt; cols <span class="hljs-keyword">and</span> grid[nxt[<span class="hljs-number">0</span>]][nxt[<span class="hljs-number">1</span>]] != <span class="hljs-string">&quot;#&quot;</span> <span class="hljs-keyword">and</span> cost[cur] + <span class="hljs-number">1</span> &lt; cost.get(nxt, <span class="hljs-number">99</span>):
+            cost[nxt], came[nxt] = cost[cur] + <span class="hljs-number">1</span>, cur
+            heapq.heappush(frontier, (cost[nxt] + h(nxt), nxt))
+path, p = <span class="hljs-built_in">set</span>(), goal
+<span class="hljs-keyword">while</span> p:
+    path.add(p); p = came[p]
+<span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(rows):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;&quot;</span>.join(<span class="hljs-string">&quot;*&quot;</span> <span class="hljs-keyword">if</span> (r, c) <span class="hljs-keyword">in</span> path <span class="hljs-keyword">and</span> grid[r][c] == <span class="hljs-string">&quot;.&quot;</span> <span class="hljs-keyword">else</span> grid[r][c] <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(cols)))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;steps:&quot;</span>, cost[goal])</code></pre></div>
+<p><strong>What you should see:</strong> The shortest route from S to G, drawn with stars, avoiding every obstacle. Robot and game path-finding both start from A*.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">S**#****
+.#*#*##*
+.#***#.*
+.####.#*
+......#G
+steps: 15</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>CARLA</li>
@@ -111,7 +151,7 @@
 </div>
 <aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/frontier.html">11: The frontier</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/cpp.html">C++</a>, <a href="../languages/python.html">Python</a>, <a href="../languages/rust.html">Rust</a></dd></div></dl>
 
-<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a></div></aside></div>
+<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a><a class="chip chip-topic" href="../fields/financial-engineering.html" data-book="F:financial-engineering" title="Maths and code that price money, measure risk and keep banks standing."><span class="chip-title">Financial engineering</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-T" href="../books/T6.html" data-book="T6">
 <span class="book-spine" aria-hidden="true"><span>T6</span></span>
 <span class="book-body"><span class="book-top"><span class="book-id">T6</span></span>

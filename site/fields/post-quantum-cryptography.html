@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-root="../" data-hall-src="../assets/hall.js?v=12e396eac6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-quantum cryptography · Binary to LLMs</title>
+<meta name="description" content="Post-quantum cryptography. New locks for the internet that quantum computers cannot pick.">
+<meta property="og:title" content="Post-quantum cryptography · Binary to LLMs">
+<meta property="og:description" content="Post-quantum cryptography. New locks for the internet that quantum computers cannot pick.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
+</head>
+<body class="page-topic" data-up="library/security.html" data-down="index.html" data-prev="fields/privacy.html" data-level="9">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Entrance</a><a href="../start.html">Start here</a><a href="../library/languages.html">Languages</a><a href="../fields.html">Fields</a><a href="../catalogue.html">Full books</a><a href="../floors.html">History</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Entrance</a></li><li><a href="../library/security.html">Floor 9: Security and privacy</a></li><li><span aria-current="page">Post-quantum cryptography</span></li></ol></nav>
+<div class="open-book leather-5" style="--accent-floor:#b5483a">
+<div class="open-cover leather-5" aria-hidden="true"><span>Post-quantum cryptography</span></div>
+<article class="topic-page">
+<header class="topic-head"><h1>Post-quantum cryptography</h1><p class="lead">New locks for the internet that quantum computers cannot pick.</p></header>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
+<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<p>Almost every secure connection today uses RSA or elliptic curves to agree a secret key. A large quantum computer would break both. Post-quantum cryptography replaces them with schemes built on problems that quantum computers do not solve quickly, such as noisy equations on lattices and error-correcting codes. The first standards arrived in 2024, and migration has deadlines: NIST discourages RSA and elliptic curves after 2030 and drops them from its standards after 2035 (checked December 2026).</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Someone records your bank&#39;s encrypted traffic today and stores it. If a quantum computer arrives in fifteen years, they can read it then. Loan records and health files still matter in fifteen years, so they need post-quantum protection now.</p>
+</blockquote>
+<h2 id="the-main-ideas">The main ideas<a class="h-anchor" href="#the-main-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Shor&#39;s algorithm:</strong> why RSA and elliptic curves fall</li>
+<li><strong>Grover&#39;s algorithm:</strong> why AES-256 and SHA-256 survive</li>
+<li><strong>Learning with errors:</strong> the lattice problem behind ML-KEM and ML-DSA</li>
+<li><strong>Hash-based signatures:</strong> SLH-DSA, the most conservative choice</li>
+<li><strong>Quantum risk:</strong> Mosca&#39;s inequality, harvest now and decrypt later, expected loss</li>
+<li><strong>Hybrid key exchange and crypto-agility:</strong> how real systems migrate</li>
+</ul>
+<h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
+<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Public keys, private keys and signatures, in plain words</li>
+<li>What a qubit is, and what a quantum computer can and cannot do</li>
+<li>Break a toy RSA key with Shor&#39;s recipe (T14, step 1)</li>
+<li>Explain why AES-256 is still fine</li>
+</ol>
+<p><strong>Build this first:</strong> Run the toy RSA attack, then change the primes and watch how fast the brute-force period search slows down.</p>
+<h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Solve equations mod q, then encrypt with toy learning with errors</li>
+<li>Explain ML-KEM&#39;s three steps: key generation, encapsulation, decapsulation</li>
+<li>Sign with a Lamport one-time signature and explain why it is one-time</li>
+<li>Compare key and signature sizes of RSA, X25519, ML-KEM, ML-DSA and SLH-DSA</li>
+</ul>
+<h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Model quantum risk with Monte Carlo and rank systems by expected loss</li>
+<li>Inventory a code base for quantum-vulnerable crypto</li>
+<li>Set up hybrid TLS and measure the handshake size</li>
+<li>Write a migration plan with crypto-agility</li>
+</ul>
+<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Worst-case to average-case reductions for LWE</li>
+<li>Concrete security estimates and lattice reduction (BKZ)</li>
+<li>Side channels and constant-time implementation</li>
+<li>Quantum amplitude estimation for risk analysis</li>
+</ul>
+<p><strong>A master&#39;s-size project:</strong> Implement ML-KEM from FIPS 203 for learning only, pass the official test vectors, then measure whether decapsulation time leaks anything about the secret.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Today&#39;s public-key locks (RSA, elliptic curves) rest on factoring and discrete logarithms. Shor&#39;s algorithm solves both on a large quantum computer. Symmetric ciphers and hashes only lose half their strength to Grover&#39;s algorithm, so AES-256 stays safe.</p>
+<p><strong>2. Confident.</strong> The replacements rest on other hard problems. <strong>Learning with errors</strong> hides a secret behind slightly noisy equations; ML-KEM (key exchange) and ML-DSA (signatures) use it. <strong>Hash-based</strong> signatures (SLH-DSA) need only a hash function. Keys and signatures are larger than before, but practical.</p>
+<p><strong>3. Advanced.</strong> Real migration starts with an <strong>inventory</strong> of where vulnerable crypto lives, ranks systems by <strong>quantum risk</strong> (data lifetime plus migration time against the time to a quantum computer), deploys <strong>hybrid</strong> key exchange, and builds <strong>crypto-agility</strong> so the next change is easy.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: security reductions, concrete parameter estimates with lattice reduction, constant-time implementation and side channels, and the open question of how fast large fault-tolerant quantum computers will arrive.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># How many guesses does brute force need? Classical vs Grover (about the square root).</span>
+<span class="hljs-keyword">for</span> name, bits <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;AES-128&quot;</span>, <span class="hljs-number">128</span>), (<span class="hljs-string">&quot;AES-256&quot;</span>, <span class="hljs-number">256</span>)]:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name}</span>: classical 2^<span class="hljs-subst">{bits}</span> guesses, Grover about 2^<span class="hljs-subst">{bits // <span class="hljs-number">2</span>}</span>&quot;</span>)
+
+<span class="hljs-comment"># Shor breaks RSA and elliptic curves outright, so key size does not save them.</span>
+sizes = {<span class="hljs-string">&quot;RSA-2048 public key&quot;</span>: <span class="hljs-number">256</span>, <span class="hljs-string">&quot;X25519 public key&quot;</span>: <span class="hljs-number">32</span>,
+         <span class="hljs-string">&quot;ML-KEM-768 public key&quot;</span>: <span class="hljs-number">1184</span>, <span class="hljs-string">&quot;ML-DSA-65 signature&quot;</span>: <span class="hljs-number">3309</span>, <span class="hljs-string">&quot;SLH-DSA-128s signature&quot;</span>: <span class="hljs-number">7856</span>}
+<span class="hljs-keyword">for</span> name, nbytes <span class="hljs-keyword">in</span> sizes.items():
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name:<span class="hljs-number">24</span>}</span> <span class="hljs-subst">{nbytes:<span class="hljs-number">5</span>}</span> bytes&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> AES-256 still needs about 2^128 quantum guesses, which is why it survives. The table shows the price of post-quantum safety: bigger keys and signatures. Track T14 has the full working code.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">AES-128: classical 2^128 guesses, Grover about 2^64
+AES-256: classical 2^256 guesses, Grover about 2^128
+RSA-2048 public key        256 bytes
+X25519 public key           32 bytes
+ML-KEM-768 public key     1184 bytes
+ML-DSA-65 signature       3309 bytes
+SLH-DSA-128s signature    7856 bytes</code></pre></div>
+<h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Open Quantum Safe (liboqs)</li>
+<li>OpenSSL 3.5 or newer</li>
+<li>The lattice estimator</li>
+<li>Wireshark, to see handshake sizes</li>
+</ul>
+<h2 id="where-it-can-lead">Where it can lead<a class="h-anchor" href="#where-it-can-lead" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Post-quantum migration engineer</li>
+<li>Cryptography engineer</li>
+<li>Quantum-risk analyst in banking</li>
+</ul>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
+<ol>
+<li><a href="https://arxiv.org/abs/quant-ph/9508027" class="ext" rel="noopener">Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer</a> (Shor, 1995). Paper. Read the introduction and the factoring section, then redo period finding for N = 21 by hand.</li>
+<li><a href="https://arxiv.org/abs/2401.03703" class="ext" rel="noopener">On Lattices, Learning with Errors, Random Linear Codes, and Cryptography</a> (Regev, journal version 2009). Paper. Read the encryption scheme and compare it with the toy in T14.</li>
+<li><a href="https://ia.cr/2015/1075" class="ext" rel="noopener">Cybersecurity in an era with quantum computers: will we be ready?</a> (Mosca, 2015). Paper. Short. Apply its inequality to three systems you know.</li>
+<li><a href="https://doi.org/10.6028/NIST.FIPS.203" class="ext" rel="noopener">FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard</a> (NIST, 2024). Standard. Read the algorithm pages with code open.</li>
+<li><a href="https://arxiv.org/abs/2505.15917" class="ext" rel="noopener">How to factor 2048 bit RSA integers with less than a million noisy qubits</a> (Gidney, 2025). Paper. Note how the estimate changed since 2019, and what that means for Mosca&#39;s z.</li>
+</ol>
+<p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
+</div>
+<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/security.html">9: Security and privacy</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/python.html">Python</a>, <a href="../languages/c.html">C</a>, <a href="../languages/rust.html">Rust</a>, <a href="../languages/go.html">Go</a></dd></div></dl>
+
+<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/ethical-hacking.html" data-book="F:ethical-hacking" title="Breaking in with permission, so the owner can fix it."><span class="chip-title">Ethical hacking and penetration testing</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/digital-forensics.html" data-book="F:digital-forensics" title="Working out what happened after an attack."><span class="chip-title">Digital forensics and incident response</span></a><a class="chip chip-topic" href="../fields/malware-analysis.html" data-book="F:malware-analysis" title="Taking harmful programs apart to learn how to stop them."><span class="chip-title">Malware analysis and reverse engineering</span></a><a class="chip chip-topic" href="../fields/cloud-security.html" data-book="F:cloud-security" title="Protecting systems that live on rented computers."><span class="chip-title">Cloud security</span></a><a class="chip chip-topic" href="../fields/privacy.html" data-book="F:privacy" title="Treating people&#39;s information with care."><span class="chip-title">Privacy and data protection</span></a></div></aside></div>
+<section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-T" href="../books/T14.html" data-book="T14">
+<span class="book-spine" aria-hidden="true"><span>T14</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">T14</span></span>
+<span class="book-title">Post-quantum cryptography</span>
+<span class="book-meta">about 60 minutes · Build-along tracks</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-C" href="../books/C10.html" data-book="C10">
+<span class="book-spine" aria-hidden="true"><span>C10</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">C10</span></span>
+<span class="book-title">Cryptography for engineers</span>
+<span class="book-meta">about 50 minutes · CS core</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
+<footer class="topic-foot"><button type="button" class="btn mark-read" data-mark="F:post-quantum-cryptography" data-mark-name="Post-quantum cryptography" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button><nav class="prev-next" aria-label="Previous and next on this shelf"><a class="pn pn-prev" href="../fields/privacy.html" rel="prev"><small>← Previous on this shelf</small><strong>Privacy and data protection</strong></a><span class="pn is-empty"></span></nav>
+<p class="muted small-print">Something wrong or missing? <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/fields/post-quantum-cryptography.md">Edit this page on GitHub</a>.</p></footer>
+</article></div>
+<details class="lift-call"><summary class="lift-call-btn"><span aria-hidden="true">▲▼</span> Lift</summary>
+<nav class="lift-call-panel topic-lift" aria-label="Lift: choose a floor"><ol role="list"><li><a href="../library/frontier.html" data-lift-to="11" data-lift-name="The frontier"><b>11</b> The frontier</a></li><li><a href="../library/craft.html" data-lift-to="10" data-lift-name="The craft of software"><b>10</b> The craft of software</a></li><li><a href="../library/security.html" data-lift-to="9" data-lift-name="Security and privacy" aria-current="true"><b>9</b> Security and privacy</a></li><li><a href="../library/cloud.html" data-lift-to="8" data-lift-name="Cloud and operations"><b>8</b> Cloud and operations</a></li><li><a href="../library/ai.html" data-lift-to="7" data-lift-name="Artificial intelligence"><b>7</b> Artificial intelligence</a></li><li><a href="../library/data.html" data-lift-to="6" data-lift-name="Data"><b>6</b> Data</a></li><li><a href="../library/systems.html" data-lift-to="5" data-lift-name="Systems and hardware"><b>5</b> Systems and hardware</a></li><li><a href="../library/games-and-graphics.html" data-lift-to="4" data-lift-name="Games, graphics and sound"><b>4</b> Games, graphics and sound</a></li><li><a href="../library/web-and-apps.html" data-lift-to="3" data-lift-name="Web and apps"><b>3</b> Web and apps</a></li><li><a href="../library/languages.html" data-lift-to="2" data-lift-name="Programming languages"><b>2</b> Programming languages</a></li><li><a href="../library/foundations.html" data-lift-to="1" data-lift-name="Foundations"><b>1</b> Foundations</a></li>
+<li><a href="../index.html"><b>G</b> Entrance</a></li><li><a href="../floors.html"><b>H</b> History tower</a></li></ol></nav></details>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>The library has 11 <strong>topic floors</strong>. Each holds short books: one for every programming language and one for every
+    software field. Take the <strong>lift</strong> to a floor and pull a book off the shelf. Longer, step-by-step courses are the <strong>full books</strong>.
+    The <strong>history tower</strong> next door has one floor for every year of computing.</p>
+    <p>New to computers? Read <a href="../guides/start-from-zero.html">Start from zero</a>, then follow <a href="../start.html">Start here</a>. Every short book climbs from beginner to master's level. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>In the lift panel: move between floors</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Ride the lift to the chosen floor</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: the next floor or year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: the floor or year below</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Entrance / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

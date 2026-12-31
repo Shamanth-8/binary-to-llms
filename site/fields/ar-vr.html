@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -85,6 +85,23 @@
 <li>Rendering where the eye looks</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Compare two ways of moving around a VR room and measure comfort with a standard questionnaire.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Virtual reality (VR) puts you inside a computer-made world; augmented reality (AR) adds digital things to the real world through a phone or glasses. Both must track where your head is and redraw very quickly, or people feel sick.</p>
+<p><strong>2. Confident.</strong> Learn 3D basics (coordinates, rotations), a game engine with XR support (Unity or Unreal), and the rules of comfort: keep frame rates high, avoid moving the camera without the user moving, keep text readable.</p>
+<p><strong>3. Advanced.</strong> Advanced work: tracking and SLAM, hand and eye input, spatial audio, placing objects on real surfaces, multi-user shared spaces, and performance on headsets.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: perception research, rendering optimisations such as foveated rendering, and human factors in mixed reality.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># Why VR needs high frame rates: how far the world &quot;lags&quot; when you turn your head.</span>
+head_speed_deg_per_s = <span class="hljs-number">200</span>                          <span class="hljs-comment"># a quick head turn</span>
+<span class="hljs-keyword">for</span> fps <span class="hljs-keyword">in</span> (<span class="hljs-number">30</span>, <span class="hljs-number">60</span>, <span class="hljs-number">90</span>, <span class="hljs-number">120</span>):
+    frame_ms = <span class="hljs-number">1000</span> / fps
+    lag_deg = head_speed_deg_per_s * frame_ms / <span class="hljs-number">1000</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{fps:<span class="hljs-number">3</span>}</span> fps: <span class="hljs-subst">{frame_ms:<span class="hljs-number">5.1</span>f}</span> ms per frame, the world trails by <span class="hljs-subst">{lag_deg:<span class="hljs-number">4.1</span>f}</span> degrees&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> At 30 fps the view trails a fast head turn by several degrees, which causes discomfort; at 90 to 120 fps the lag shrinks a lot. That is why headsets target 90 Hz or more.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext"> 30 fps:  33.3 ms per frame, the world trails by  6.7 degrees
+ 60 fps:  16.7 ms per frame, the world trails by  3.3 degrees
+ 90 fps:  11.1 ms per frame, the world trails by  2.2 degrees
+120 fps:   8.3 ms per frame, the world trails by  1.7 degrees</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Unity</li>

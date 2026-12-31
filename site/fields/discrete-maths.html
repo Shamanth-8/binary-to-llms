@@ -13,9 +13,11 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-topic" data-up="library/foundations.html" data-down="index.html" data-next="fields/theory-of-computation.html" data-prev="fields/algorithms.html" data-level="1">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -43,9 +45,9 @@
 <div class="open-cover leather-3" aria-hidden="true"><span>Maths for computing</span></div>
 <article class="topic-page">
 <header class="topic-head"><h1>Maths for computing</h1><p class="lead">The parts of maths that programmers really use.</p></header>
-<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-and-phd-level">Master&#39;s and PhD</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>Computing leans on logic, sets, counting, graphs and a little number theory. AI adds vectors, chance and rates of change. You can learn each piece when you need it, with code beside you to check your work.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Working out how many four-digit PINs exist is a counting problem: ten choices, four times, so 10,000.</p>
 </blockquote>
@@ -67,25 +69,253 @@
 <li>Vectors and matrices</li>
 </ol>
 <p><strong>Build this first:</strong> Simulate a thousand dice rolls and compare the result with the formula.</p>
+<h4 id="theory">Theory<a class="h-anchor" href="#theory" aria-label="Link to this section">#</a></h4>
+<p>Discrete maths is the maths of separate, countable things: true or false, whole numbers, sets, steps in a program. It is the maths computers actually run on, which is why it appears in every computer science degree.</p>
+<p><strong>Logic</strong> works with statements that are true or false. AND is true only if both parts are, OR if at least one is, NOT flips a value, and <strong>implication</strong> &quot;if p then q&quot; is false only when p is true and q is false. A <strong>truth table</strong> lists every combination, and it is exactly how a programmer checks a tricky <code>if</code> condition.</p>
+<p>A <strong>set</strong> is a collection with no repeats and no order. Union (in either), intersection (in both) and difference (in one but not the other) answer everyday questions such as which customers bought both products.</p>
+<p><strong>Probability</strong> measures how likely an outcome is, from 0 to 1. With fair dice you count: two dice have 36 equally likely results, 6 of which add to 7, so the probability is 6/36 = 1/6. A simulation that rolls many times should come close to the counted answer, and the gap shrinks as you roll more.</p>
+<h4 id="worked-example">Worked example<a class="h-anchor" href="#worked-example" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A board-game designer wants to know how often a player rolls a 7 with two dice before deciding the rules for a robber card.</p>
+</blockquote>
+<ol>
+<li>Count: list all 36 pairs and the ones that add to 7.</li>
+<li>Simulate 100,000 rolls and count the sevens.</li>
+<li>Compare the simulated share with the exact 1/6.</li>
+<li>Use sets to check which players own both of two cards.</li>
+</ol>
+<h4 id="code">Code<a class="h-anchor" href="#code" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">from</span> fractions <span class="hljs-keyword">import</span> Fraction
+<span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> product
+
+pairs = <span class="hljs-built_in">list</span>(product(<span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">7</span>), repeat=<span class="hljs-number">2</span>))
+sevens = [p <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> pairs <span class="hljs-keyword">if</span> <span class="hljs-built_in">sum</span>(p) == <span class="hljs-number">7</span>]
+exact = Fraction(<span class="hljs-built_in">len</span>(sevens), <span class="hljs-built_in">len</span>(pairs))
+rng = random.Random(<span class="hljs-number">42</span>)
+rolls = <span class="hljs-number">100_000</span>
+hits = <span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(rolls) <span class="hljs-keyword">if</span> rng.randint(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>) + rng.randint(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>) == <span class="hljs-number">7</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;exact: <span class="hljs-subst">{exact}</span> = <span class="hljs-subst">{<span class="hljs-built_in">float</span>(exact):<span class="hljs-number">.4</span>f}</span>, simulated: <span class="hljs-subst">{hits / rolls:<span class="hljs-number">.4</span>f}</span>&quot;</span>)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;p q | p and q | p or q | if p then q&quot;</span>)
+<span class="hljs-keyword">for</span> p, q <span class="hljs-keyword">in</span> product([<span class="hljs-literal">True</span>, <span class="hljs-literal">False</span>], repeat=<span class="hljs-number">2</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{p:d}</span> <span class="hljs-subst">{q:d}</span> |    <span class="hljs-subst">{p <span class="hljs-keyword">and</span> q:d}</span>    |   <span class="hljs-subst">{p <span class="hljs-keyword">or</span> q:d}</span>    |      <span class="hljs-subst">{(<span class="hljs-keyword">not</span> p) <span class="hljs-keyword">or</span> q:d}</span>&quot;</span>)
+
+forest, harbour = {<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-string">&quot;Meera&quot;</span>}, {<span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-string">&quot;Kiran&quot;</span>, <span class="hljs-string">&quot;Meera&quot;</span>}
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;both cards:&quot;</span>, <span class="hljs-built_in">sorted</span>(forest &amp; harbour), <span class="hljs-string">&quot;| either:&quot;</span>, <span class="hljs-built_in">sorted</span>(forest | harbour))</code></pre></div>
+<p><strong>What you should see:</strong> The exact chance of a 7 (1/6, about 0.1667) next to a simulated share very close to it, a truth table for AND, OR and implication, and the players who hold both cards.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">exact: 1/6 = 0.1667, simulated: 0.1646
+p q | p and q | p or q | if p then q
+1 1 |    1    |   1    |      1
+1 0 |    0    |   1    |      0
+0 1 |    0    |   1    |      1
+0 0 |    0    |   0    |      1
+both cards: [&#39;Meera&#39;, &#39;Ravi&#39;] | either: [&#39;Asha&#39;, &#39;Kiran&#39;, &#39;Meera&#39;, &#39;Ravi&#39;]</code></pre></div>
+<h4 id="try-it-yourself">Try it yourself<a class="h-anchor" href="#try-it-yourself" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>What is the probability of rolling a total of 2 with two dice? <details class="answer"><summary>Show answer</summary><span>1/36, since only the pair (1, 1) works</span></details></li>
+<li>When is &quot;if it rains, the match is cancelled&quot; false? <details class="answer"><summary>Show answer</summary><span>only when it rains and the match is not cancelled</span></details></li>
+</ol>
+<h4 id="common-mistakes">Common mistakes<a class="h-anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Treating &quot;if p then q&quot; as true only when p is true; it is also true whenever p is false.</li>
+<li>Expecting a short simulation to match the exact probability closely; the error shrinks only like one over the square root of the number of trials.</li>
+<li>Counting outcomes that are not equally likely, such as treating totals 2 to 12 as equally probable.</li>
+</ul>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Prove a statement by induction</li>
 <li>Count without listing every case</li>
 <li>Use matrices to describe a change of position</li>
 </ul>
+<h4 id="theory-1">Theory<a class="h-anchor" href="#theory-1" aria-label="Link to this section">#</a></h4>
+<p><strong>Proof by induction</strong> shows a statement holds for every whole number: prove it for the first case, then prove that if it holds for n it also holds for n + 1. Like dominoes, the first falls and each knocks the next. It is how you prove that a loop or a recursive function is correct for every input size.</p>
+<p><strong>Counting</strong> without listing: if one choice has a options and another b, together they have a times b (the product rule). Arranging n different items gives n factorial orders. Choosing k items from n when order does not matter gives &quot;n choose k&quot; = n! / (k! (n - k)!). The <strong>pigeonhole principle</strong> says that if more than n items go into n boxes, some box holds two.</p>
+<p><strong>Vectors and matrices</strong> describe positions and changes. Multiplying a point by a rotation matrix turns it around the origin, and multiplying two matrices combines two changes into one. This is what every game engine and graphics card does millions of times a second.</p>
+<p>These tools explain everyday security: a 4-digit PIN has 10,000 possibilities, while an 8-character password from 62 letters and digits has about 218 trillion.</p>
+<h4 id="worked-example-1">Worked example<a class="h-anchor" href="#worked-example-1" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A bank compares how long an attacker would need to guess a 4-digit PIN versus an 8-character password, and a game rotates a character&#39;s sword by 90 degrees.</p>
+</blockquote>
+<ol>
+<li>Use the product rule to count PINs and passwords.</li>
+<li>Check the formula 1 + 2 + ... + n = n(n + 1)/2, proved by induction, for many n.</li>
+<li>Count lottery tickets with n choose k.</li>
+<li>Rotate a point by 90 degrees with a matrix.</li>
+</ol>
+<h4 id="code-1">Code<a class="h-anchor" href="#code-1" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> math
+
+pins, passwords = <span class="hljs-number">10</span> ** <span class="hljs-number">4</span>, <span class="hljs-number">62</span> ** <span class="hljs-number">8</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;4-digit PINs: <span class="hljs-subst">{pins:,}</span>   8-char passwords: <span class="hljs-subst">{passwords:,}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;at 1,000 guesses a second: PIN <span class="hljs-subst">{pins / <span class="hljs-number">1000</span>:<span class="hljs-number">.0</span>f}</span> s, password <span class="hljs-subst">{passwords / <span class="hljs-number">1000</span> / <span class="hljs-number">3.15e7</span>:,<span class="hljs-number">.0</span>f}</span> years&quot;</span>)
+
+ok = <span class="hljs-built_in">all</span>(<span class="hljs-built_in">sum</span>(<span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>)) == n * (n + <span class="hljs-number">1</span>) // <span class="hljs-number">2</span> <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">2001</span>))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;1 + 2 + ... + n = n(n+1)/2 holds for n = 1..2000:&quot;</span>, ok)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;ways to pick 6 numbers from 49:&quot;</span>, <span class="hljs-string">f&quot;<span class="hljs-subst">{math.comb(<span class="hljs-number">49</span>, <span class="hljs-number">6</span>):,}</span>&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">rotate</span>(<span class="hljs-params">point, degrees</span>):
+    r = math.radians(degrees)
+    m = [[math.cos(r), -math.sin(r)], [math.sin(r), math.cos(r)]]
+    x, y = point
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">tuple</span>(<span class="hljs-built_in">round</span>(m[i][<span class="hljs-number">0</span>] * x + m[i][<span class="hljs-number">1</span>] * y, <span class="hljs-number">6</span>) + <span class="hljs-number">0.0</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;sword tip (2, 0) rotated 90 degrees:&quot;</span>, rotate((<span class="hljs-number">2</span>, <span class="hljs-number">0</span>), <span class="hljs-number">90</span>))</code></pre></div>
+<p><strong>What you should see:</strong> Ten thousand PINs against about 218 trillion passwords (seconds against thousands of years at the same guessing speed), the induction formula checked for 2,000 values, nearly 14 million lottery tickets, and the point (2, 0) turned to (0, 2).</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">4-digit PINs: 10,000   8-char passwords: 218,340,105,584,896
+at 1,000 guesses a second: PIN 10 s, password 6,931 years
+1 + 2 + ... + n = n(n+1)/2 holds for n = 1..2000: True
+ways to pick 6 numbers from 49: 13,983,816
+sword tip (2, 0) rotated 90 degrees: (0.0, 2.0)</code></pre></div>
+<h4 id="try-it-yourself-1">Try it yourself<a class="h-anchor" href="#try-it-yourself-1" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Prove by induction that 1 + 3 + 5 + ... + (2n - 1) = n². <details class="answer"><summary>Show answer</summary><span>base case n = 1 gives 1 = 1; if it holds for n, adding the next odd number 2n + 1 gives n² + 2n + 1 = (n + 1)²</span></details></li>
+<li>In a class of 13 students, why must two share a birth month? <details class="answer"><summary>Show answer</summary><span>pigeonhole principle: 13 students into 12 months means some month has at least two</span></details></li>
+</ol>
+<h4 id="common-mistakes-1">Common mistakes<a class="h-anchor" href="#common-mistakes-1" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Checking a formula for a few values and calling it proved; induction or another proof is needed for every n.</li>
+<li>Using n factorial when order does not matter; that needs n choose k.</li>
+<li>Multiplying matrices in the wrong order; rotating then moving differs from moving then rotating.</li>
+</ul>
+<h4 id="diagram">Diagram<a class="h-anchor" href="#diagram" aria-label="Link to this section">#</a></h4>
+<p>How an induction proof covers every number:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    B[Base case: true for 1] --&gt; S[Step: if true for n then true for n+1]
+    S --&gt; T2[true for 2] --&gt; T3[true for 3] --&gt; T4[true for 4] --&gt; A[...true for all n]</pre></figure>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Graph theory, number theory and recurrences</li>
 <li>Linear algebra with eigenvalues</li>
 <li>Conditional probability and Bayes&#39; rule</li>
 </ul>
-<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<h4 id="theory-2">Theory<a class="h-anchor" href="#theory-2" aria-label="Link to this section">#</a></h4>
+<p><strong>Graph theory</strong> studies nodes joined by edges. Degree, paths, cycles, trees, connected components and colourings model networks, schedules and dependencies. A tree with n nodes always has n - 1 edges, and a graph can be drawn with every edge once (an Euler path) only if it has zero or two nodes of odd degree.</p>
+<p><strong>Number theory</strong> studies whole numbers: primes, divisibility and <strong>modular arithmetic</strong>, where numbers wrap around like a clock. It is the basis of RSA and of the hash functions used everywhere. <strong>Recurrences</strong> such as F(n) = F(n - 1) + F(n - 2) describe algorithms&#39; running times and grow according to their characteristic roots.</p>
+<p>In linear algebra, an <strong>eigenvector</strong> of a matrix is a direction that the matrix only stretches, and its <strong>eigenvalue</strong> is the stretch factor. Google&#39;s original PageRank, principal component analysis and the long-run behaviour of Markov chains are all eigenvector problems.</p>
+<p><strong>Conditional probability</strong> P(A | B) is the chance of A given that B happened. <strong>Bayes&#39; rule</strong> turns it around: P(A | B) = P(B | A) P(A) / P(B). It explains why a rare event stays fairly unlikely even after a fairly accurate test says yes, and it is the core of spam filters.</p>
+<h4 id="worked-example-2">Worked example<a class="h-anchor" href="#worked-example-2" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> An email service flags messages containing the word &quot;lottery&quot;. Only a small share of mail is spam, so how likely is a flagged message to really be spam?</p>
+</blockquote>
+<ol>
+<li>Start with how common spam is (the prior).</li>
+<li>Use how often &quot;lottery&quot; appears in spam and in normal mail.</li>
+<li>Apply Bayes&#39; rule to get the chance a flagged message is spam.</li>
+<li>Then use modular arithmetic for a check digit, and eigenvectors for a tiny PageRank.</li>
+</ol>
+<h4 id="code-2">Code<a class="h-anchor" href="#code-2" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">p_spam = <span class="hljs-number">0.10</span>                      <span class="hljs-comment"># 10% of mail is spam</span>
+p_word_spam, p_word_ham = <span class="hljs-number">0.30</span>, <span class="hljs-number">0.01</span>
+p_word = p_word_spam * p_spam + p_word_ham * (<span class="hljs-number">1</span> - p_spam)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;P(spam | &#x27;lottery&#x27;) = <span class="hljs-subst">{p_word_spam * p_spam / p_word:<span class="hljs-number">.3</span>f}</span>&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">luhn_ok</span>(<span class="hljs-params">number</span>):               <span class="hljs-comment"># the check digit on payment card numbers</span>
+    digits = [<span class="hljs-built_in">int</span>(d) <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> <span class="hljs-built_in">str</span>(number)][::-<span class="hljs-number">1</span>]
+    total = <span class="hljs-built_in">sum</span>(d <span class="hljs-keyword">if</span> i % <span class="hljs-number">2</span> == <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> (d * <span class="hljs-number">2</span> - <span class="hljs-number">9</span> <span class="hljs-keyword">if</span> d * <span class="hljs-number">2</span> &gt; <span class="hljs-number">9</span> <span class="hljs-keyword">else</span> d * <span class="hljs-number">2</span>) <span class="hljs-keyword">for</span> i, d <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(digits))
+    <span class="hljs-keyword">return</span> total % <span class="hljs-number">10</span> == <span class="hljs-number">0</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Luhn check on a standard test number:&quot;</span>, luhn_ok(<span class="hljs-number">4111111111111111</span>), luhn_ok(<span class="hljs-number">4111111111111112</span>))
+
+links = {<span class="hljs-string">&quot;A&quot;</span>: [<span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-string">&quot;C&quot;</span>], <span class="hljs-string">&quot;B&quot;</span>: [<span class="hljs-string">&quot;C&quot;</span>], <span class="hljs-string">&quot;C&quot;</span>: [<span class="hljs-string">&quot;A&quot;</span>], <span class="hljs-string">&quot;D&quot;</span>: [<span class="hljs-string">&quot;C&quot;</span>]}
+pages = <span class="hljs-built_in">sorted</span>(links)
+rank = {p: <span class="hljs-number">1</span> / <span class="hljs-built_in">len</span>(pages) <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> pages}
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">50</span>):                <span class="hljs-comment"># power iteration converges to the top eigenvector</span>
+    rank = {p: <span class="hljs-number">0.15</span> / <span class="hljs-built_in">len</span>(pages) + <span class="hljs-number">0.85</span> * <span class="hljs-built_in">sum</span>(rank[q] / <span class="hljs-built_in">len</span>(links[q]) <span class="hljs-keyword">for</span> q <span class="hljs-keyword">in</span> pages <span class="hljs-keyword">if</span> p <span class="hljs-keyword">in</span> links[q]) <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> pages}
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;PageRank:&quot;</span>, {p: <span class="hljs-built_in">round</span>(r, <span class="hljs-number">3</span>) <span class="hljs-keyword">for</span> p, r <span class="hljs-keyword">in</span> rank.items()})</code></pre></div>
+<p><strong>What you should see:</strong> A flagged message is spam only about 77% of the time despite the strong clue, the Luhn check accepting the standard test card number and rejecting a one-digit change, and page C ranked highest because most links point to it.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">P(spam | &#39;lottery&#39;) = 0.769
+Luhn check on a standard test number: True False
+PageRank: {&#39;A&#39;: 0.373, &#39;B&#39;: 0.196, &#39;C&#39;: 0.394, &#39;D&#39;: 0.037}</code></pre></div>
+<h4 id="try-it-yourself-2">Try it yourself<a class="h-anchor" href="#try-it-yourself-2" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>If spam were only 1% of mail, what would P(spam | &#39;lottery&#39;) be? <details class="answer"><summary>Show answer</summary><span>about 0.23, because 0.3 x 0.01 / (0.3 x 0.01 + 0.01 x 0.99); rarer spam means more false alarms</span></details></li>
+<li>What is 7^222 mod 10? <details class="answer"><summary>Show answer</summary><span>9: powers of 7 end in 7, 9, 3, 1 repeating every 4, and 222 leaves remainder 2</span></details></li>
+</ol>
+<h4 id="common-mistakes-2">Common mistakes<a class="h-anchor" href="#common-mistakes-2" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Ignoring the base rate and reading P(word | spam) as if it were P(spam | word).</li>
+<li>Assuming every graph that looks connected is; check with a search from one node.</li>
+<li>Using floating-point numbers for exact number theory instead of integers.</li>
+</ul>
+<h4 id="diagram-1">Diagram<a class="h-anchor" href="#diagram-1" aria-label="Link to this section">#</a></h4>
+<p>Bayes&#39; rule as a tree of 1,000 emails:</p>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+    E[1,000 emails] --&gt; S[100 spam]
+    E --&gt; H[900 normal]
+    S --&gt; SW[30 contain lottery]
+    S --&gt; SN[70 do not]
+    H --&gt; HW[9 contain lottery]
+    H --&gt; HN[891 do not]
+    SW &amp; HW --&gt; R[39 flagged: 30 of them spam, about 77%]</pre></figure>
+<h3 id="level-4-masters-and-phd-level">Level 4: Master&#39;s and PhD level<a class="h-anchor" href="#level-4-masters-and-phd-level" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Probabilistic method and random graphs</li>
 <li>Convex optimisation</li>
 <li>Information theory</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Reproduce one classic random-graph result in code and explain where the theory and your numbers part ways.</p>
+<h4 id="theory-3">Theory<a class="h-anchor" href="#theory-3" aria-label="Link to this section">#</a></h4>
+<p>At master&#39;s and PhD level, discrete maths becomes a research toolkit. The <strong>probabilistic method</strong>, pioneered by Paul Erdős, proves that an object with some property exists by showing a random object has it with probability above zero, without ever building one.</p>
+<p><strong>Random graphs</strong> G(n, p) connect each pair of n nodes independently with probability p. Erdős and Rényi showed sharp <strong>phase transitions</strong>: when the average degree passes 1, a giant connected component suddenly appears, holding a constant fraction of all nodes. The same mathematics models epidemics and the spread of information.</p>
+<p><strong>Convex optimisation</strong> studies minimising a convex function over a convex set, where any local minimum is the global one. Linear programming, support vector machines and much of modern machine learning theory rest on it, with duality giving certificates that an answer is optimal.</p>
+<p><strong>Information theory</strong>, founded by Claude Shannon in 1948, measures information in bits. <strong>Entropy</strong> H = -Σ p log₂ p is the average number of bits needed to encode outcomes, and it sets hard limits on compression and on communication over noisy channels. It also appears inside machine learning as cross-entropy loss.</p>
+<h4 id="worked-example-3">Worked example<a class="h-anchor" href="#worked-example-3" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A public health team studies how a contact network turns from scattered small groups into one huge connected cluster as people meet more, which decides whether an outbreak can spread widely.</p>
+</blockquote>
+<ol>
+<li>Build random graphs of 2,000 people with average degree c = 0.5, 1 and 2.</li>
+<li>Find the largest connected group in each with a breadth-first search.</li>
+<li>Watch the giant component appear once c passes 1.</li>
+<li>Compute the entropy of a fair coin, a biased coin and an 8-sided die.</li>
+</ol>
+<h4 id="code-3">Code<a class="h-anchor" href="#code-3" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> math, random
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">largest_component</span>(<span class="hljs-params">n, c, seed=<span class="hljs-number">1</span></span>):
+    rng, p = random.Random(seed), c / (n - <span class="hljs-number">1</span>)
+    adj = [[] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i + <span class="hljs-number">1</span>, n):
+            <span class="hljs-keyword">if</span> rng.random() &lt; p:
+                adj[i].append(j); adj[j].append(i)
+    seen, best = [<span class="hljs-literal">False</span>] * n, <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        <span class="hljs-keyword">if</span> seen[s]:
+            <span class="hljs-keyword">continue</span>
+        seen[s], size, q = <span class="hljs-literal">True</span>, <span class="hljs-number">0</span>, deque([s])
+        <span class="hljs-keyword">while</span> q:
+            u = q.popleft(); size += <span class="hljs-number">1</span>
+            <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> adj[u]:
+                <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> seen[v]:
+                    seen[v] = <span class="hljs-literal">True</span>; q.append(v)
+        best = <span class="hljs-built_in">max</span>(best, size)
+    <span class="hljs-keyword">return</span> best
+
+<span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> (<span class="hljs-number">0.5</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">2.0</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;average degree <span class="hljs-subst">{c}</span>: largest group <span class="hljs-subst">{largest_component(<span class="hljs-number">2000</span>, c)}</span> of 2000&quot;</span>)
+
+entropy = <span class="hljs-keyword">lambda</span> ps: -<span class="hljs-built_in">sum</span>(p * math.log2(p) <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> ps <span class="hljs-keyword">if</span> p &gt; <span class="hljs-number">0</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;entropy: fair coin <span class="hljs-subst">{entropy([<span class="hljs-number">0.5</span>, <span class="hljs-number">0.5</span>]):<span class="hljs-number">.3</span>f}</span> bits, 90/10 coin <span class="hljs-subst">{entropy([<span class="hljs-number">0.9</span>, <span class="hljs-number">0.1</span>]):<span class="hljs-number">.3</span>f}</span>, 8-sided die <span class="hljs-subst">{entropy([<span class="hljs-number">1</span>/<span class="hljs-number">8</span>] * <span class="hljs-number">8</span>):<span class="hljs-number">.3</span>f}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Below average degree 1 the largest group is tiny, near 1 it is a little larger, and at 2 a giant group holds most people (the theory predicts about 80%). Then the entropy of a fair coin (1 bit), a biased coin (under half a bit) and an 8-sided die (3 bits).</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">average degree 0.5: largest group 17 of 2000
+average degree 1.0: largest group 108 of 2000
+average degree 2.0: largest group 1613 of 2000
+entropy: fair coin 1.000 bits, 90/10 coin 0.469, 8-sided die 3.000</code></pre></div>
+<h4 id="try-it-yourself-3">Try it yourself<a class="h-anchor" href="#try-it-yourself-3" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why does a biased coin have lower entropy than a fair one? <details class="answer"><summary>Show answer</summary><span>its outcome is more predictable, so on average fewer bits are needed to record it</span></details></li>
+<li>What fraction of nodes does theory predict in the giant component at average degree 2? <details class="answer"><summary>Show answer</summary><span>the solution of s = 1 - e^(-2s), about 0.797</span></details></li>
+</ol>
+<h4 id="common-mistakes-3">Common mistakes<a class="h-anchor" href="#common-mistakes-3" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Reading one random graph as the typical case; average over several seeds before drawing conclusions.</li>
+<li>Using natural logarithms and calling the result bits; bits need log base 2.</li>
+<li>Applying convex-optimisation guarantees to a problem that is not convex.</li>
+</ul>
+<h4 id="research-questions">Research questions<a class="h-anchor" href="#research-questions" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>How sharp are phase transitions in random graph models closer to real social networks, with communities and uneven degrees?</li>
+<li>Where do probabilistic-method existence proofs lead to efficient algorithms that actually build the object?</li>
+<li>How can information-theoretic bounds explain how much data a machine learning model needs to generalise?</li>
+</ul>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Python</li>
@@ -108,7 +338,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/foundations.html">1: Foundations</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/python.html">Python</a>, <a href="../languages/haskell.html">Haskell</a>, <a href="../languages/prolog.html">Prolog</a></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#the-main-ideas">The main ideas</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#theory">Theory</a></li><li class="toc-4"><a href="#worked-example">Worked example</a></li><li class="toc-4"><a href="#code">Code</a></li><li class="toc-4"><a href="#try-it-yourself">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#theory-1">Theory</a></li><li class="toc-4"><a href="#worked-example-1">Worked example</a></li><li class="toc-4"><a href="#code-1">Code</a></li><li class="toc-4"><a href="#try-it-yourself-1">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-1">Common mistakes</a></li><li class="toc-4"><a href="#diagram">Diagram</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#theory-2">Theory</a></li><li class="toc-4"><a href="#worked-example-2">Worked example</a></li><li class="toc-4"><a href="#code-2">Code</a></li><li class="toc-4"><a href="#try-it-yourself-2">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-2">Common mistakes</a></li><li class="toc-4"><a href="#diagram-1">Diagram</a></li><li class="toc-3"><a href="#level-4-masters-and-phd-level">Level 4: Master&#39;s and PhD level</a></li><li class="toc-4"><a href="#theory-3">Theory</a></li><li class="toc-4"><a href="#worked-example-3">Worked example</a></li><li class="toc-4"><a href="#code-3">Code</a></li><li class="toc-4"><a href="#try-it-yourself-3">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-3">Common mistakes</a></li><li class="toc-4"><a href="#research-questions">Research questions</a></li><li class="toc-2"><a href="#tools-you-will-meet">Tools you will meet</a></li><li class="toc-2"><a href="#where-it-can-lead">Where it can lead</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/foundations.html">1: Foundations</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/python.html">Python</a>, <a href="../languages/haskell.html">Haskell</a>, <a href="../languages/prolog.html">Prolog</a></dd></div></dl>
 
 <h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/computer-architecture.html" data-book="F:computer-architecture" title="How a processor is organised, and why some code runs faster than other code."><span class="chip-title">Computer architecture</span></a><a class="chip chip-topic" href="../fields/algorithms.html" data-book="F:algorithms" title="Good ways to store things, and good ways to find them again."><span class="chip-title">Algorithms and data structures</span></a><a class="chip chip-topic" href="../fields/theory-of-computation.html" data-book="F:theory-of-computation" title="What computers can do, what they never can, and what would take too long."><span class="chip-title">Theory of computation</span></a><a class="chip chip-topic" href="../fields/programming-basics.html" data-book="F:programming-basics" title="Turning an idea into exact steps a computer can follow."><span class="chip-title">Learning to program</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-C" href="../books/C1.html" data-book="C1">

@@ -54,6 +54,42 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Write a clear survey of one attempt to separate P from NP and why it was not enough.
 
+## Learn it, level by level
+
+**1. Beginner.** This field asks what can be computed at all. The simplest machine is a **finite automaton**: a few states and arrows between them, reading input one symbol at a time. It is what checks that an email address or a PIN has the right shape.
+
+**2. Confident.** **Regular expressions** describe what finite automata accept. Adding a stack gives **context-free grammars**, which describe programming languages. The **Turing machine**, a tape plus a head, captures everything any computer can do.
+
+**3. Advanced.** Some problems cannot be solved by any program: the **halting problem** is the famous one. Others can be solved but seem to take impossibly long: **P vs NP** asks whether every problem whose answer is easy to check is also easy to solve.
+
+**4. Master's level.** Master's level: reductions and NP-completeness proofs, complexity classes beyond NP, randomised and quantum complexity, and how these limits shape cryptography and AI.
+
+## See it in code
+
+```python
+# A finite automaton that accepts binary numbers divisible by 3.
+# State = remainder so far. Reading bit b turns remainder r into (2r + b) % 3.
+def divisible_by_3(bits: str) -> bool:
+    state = 0
+    for b in bits:
+        state = (2 * state + int(b)) % 3
+    return state == 0
+
+for n in [6, 7, 9, 10, 21]:
+    s = format(n, "b")
+    print(f"{n:>2} = {s:>5}: {'accept' if divisible_by_3(s) else 'reject'}")
+```
+
+**What you should see:** 6, 9 and 21 are accepted, 7 and 10 rejected. Three states are enough, however long the number: that is the power and the limit of a finite automaton.
+
+```text
+ 6 =   110: accept
+ 7 =   111: reject
+ 9 =  1001: accept
+10 =  1010: reject
+21 = 10101: accept
+```
+
 ## Tools you will meet
 
 - JFLAP

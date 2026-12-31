@@ -56,6 +56,44 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Write a level generator and test whether players can tell its levels from hand-made ones.
 
+## Learn it, level by level
+
+**1. Beginner.** Game development combines code, art, sound and design into something fun. Every game runs a **game loop**: read input, update the world, draw the frame, many times a second.
+
+**2. Confident.** Start small: Pong, a platformer, a puzzle. Learn an engine (Godot, Unity or Unreal), sprites and scenes, collisions, simple physics, and how to make controls feel good. Finishing small games teaches more than starting a big one.
+
+**3. Advanced.** Advanced work: game AI (path-finding, state machines), animation systems, level design, saving games, multiplayer networking, and performance on target devices.
+
+**4. Master's level.** Master's level: procedural generation, game AI research, player modelling and the design of large systems (see T4).
+
+## See it in code
+
+```python
+# The game loop: input, update, draw. A ball bounces in a box.
+x, y, vx, vy = 2.0, 1.0, 1.5, 1.0
+W, H, dt = 20, 6, 1.0
+for frame in range(8):
+    x, y = x + vx * dt, y + vy * dt                 # update
+    if x <= 0 or x >= W - 1: vx = -vx; x = max(0, min(x, W - 1))   # bounce off walls
+    if y <= 0 or y >= H - 1: vy = -vy; y = max(0, min(y, H - 1))
+    grid = [["." for _ in range(W)] for _ in range(H)]
+    grid[int(y)][int(x)] = "O"                      # draw
+    print(f"frame {frame}: " + "".join(grid[int(y)]))
+```
+
+**What you should see:** The ball moves each frame and reverses when it reaches an edge. Engines run this loop 60 or more times a second and hide most of it from you.
+
+```text
+frame 0: ...O................
+frame 1: .....O..............
+frame 2: ......O.............
+frame 3: ........O...........
+frame 4: .........O..........
+frame 5: ...........O........
+frame 6: ............O.......
+frame 7: ..............O.....
+```
+
 ## Tools you will meet
 
 - Godot

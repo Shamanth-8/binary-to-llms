@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,39 @@
 <li>Reproducible research practice</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Estimate a cause from observational data in two ways, state every assumption and test how fragile the answer is.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Data science uses statistics and code to find patterns and test ideas. The first tools are <strong>descriptive statistics</strong> (mean, spread), <strong>probability</strong>, and plots that let you look before you model.</p>
+<p><strong>2. Confident.</strong> A <strong>model</strong> learns a rule from examples. Always keep a <strong>test set</strong> the model never sees while learning, and judge it only there; otherwise you measure memory, not skill. Start with simple models such as linear regression, and compare against a baseline.</p>
+<p><strong>3. Advanced.</strong> Advanced work means feature engineering, cross-validation, handling imbalanced data, explaining models (feature importance, SHAP), and running experiments whose results hold up when repeated.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: statistical learning theory, Bayesian methods, causal inference, and reproducing research results from papers.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> random
+random.seed(<span class="hljs-number">1</span>)
+
+<span class="hljs-comment"># Made-up data: flat size (sq ft) -&gt; rent (Rs), with noise.</span>
+sizes = [random.randint(<span class="hljs-number">400</span>, <span class="hljs-number">1600</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">60</span>)]
+rents = [<span class="hljs-number">8000</span> + <span class="hljs-number">18</span> * s + random.gauss(<span class="hljs-number">0</span>, <span class="hljs-number">2500</span>) <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> sizes]
+train, test = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">zip</span>(sizes, rents))[:<span class="hljs-number">45</span>], <span class="hljs-built_in">list</span>(<span class="hljs-built_in">zip</span>(sizes, rents))[<span class="hljs-number">45</span>:]
+
+<span class="hljs-comment"># Least-squares line, fitted on the training set only.</span>
+xs, ys = <span class="hljs-built_in">zip</span>(*train)
+mx, my = <span class="hljs-built_in">sum</span>(xs) / <span class="hljs-built_in">len</span>(xs), <span class="hljs-built_in">sum</span>(ys) / <span class="hljs-built_in">len</span>(ys)
+slope = <span class="hljs-built_in">sum</span>((x - mx) * (y - my) <span class="hljs-keyword">for</span> x, y <span class="hljs-keyword">in</span> train) / <span class="hljs-built_in">sum</span>((x - mx) ** <span class="hljs-number">2</span> <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> xs)
+intercept = my - slope * mx
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">r2</span>(<span class="hljs-params">data</span>):
+    m = <span class="hljs-built_in">sum</span>(y <span class="hljs-keyword">for</span> _, y <span class="hljs-keyword">in</span> data) / <span class="hljs-built_in">len</span>(data)
+    ss_res = <span class="hljs-built_in">sum</span>((y - (intercept + slope * x)) ** <span class="hljs-number">2</span> <span class="hljs-keyword">for</span> x, y <span class="hljs-keyword">in</span> data)
+    ss_tot = <span class="hljs-built_in">sum</span>((y - m) ** <span class="hljs-number">2</span> <span class="hljs-keyword">for</span> _, y <span class="hljs-keyword">in</span> data)
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> - ss_res / ss_tot
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;rent = <span class="hljs-subst">{intercept:,<span class="hljs-number">.0</span>f}</span> + <span class="hljs-subst">{slope:<span class="hljs-number">.1</span>f}</span> x size&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;R^2 on training data <span class="hljs-subst">{r2(train):<span class="hljs-number">.2</span>f}</span>, on unseen test data <span class="hljs-subst">{r2(test):<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;predicted rent for 1,000 sq ft: Rs <span class="hljs-subst">{intercept + slope * <span class="hljs-number">1000</span>:,<span class="hljs-number">.0</span>f}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> A fitted line close to the true rule (about 8,000 + 18 x size), and an R-squared on the test set. The test number is the honest one.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">rent = 8,095 + 17.3 x size
+R^2 on training data 0.86, on unseen test data 0.89
+predicted rent for 1,000 sq ft: Rs 25,394</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Jupyter</li>

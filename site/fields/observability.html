@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -86,6 +86,31 @@
 <li>Tracing at very large scale</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Break a small system in twenty known ways and score how often your signals point to the true cause.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Observability means being able to see what your software is doing while it runs, so you can answer new questions about it without shipping new code. It rests on three signals: <strong>logs</strong>, <strong>metrics</strong> and <strong>traces</strong>.</p>
+<p><strong>2. Confident.</strong> Logs record events, metrics count and time things (requests per second, error rate, latency), and traces follow one request across many services. Watch <strong>percentiles</strong>, not averages: the slowest 1% of users are often the ones who complain.</p>
+<p><strong>3. Advanced.</strong> Advanced work: structured logging, OpenTelemetry, dashboards that answer real questions, alerts on symptoms users feel, and service level objectives.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: high-cardinality data at scale, automatic anomaly detection, and causal analysis of incidents.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> random
+random.seed(<span class="hljs-number">5</span>)
+
+<span class="hljs-comment"># Request times in ms: most are quick, a few are very slow.</span>
+times = [random.gauss(<span class="hljs-number">80</span>, <span class="hljs-number">15</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">980</span>)] + [random.uniform(<span class="hljs-number">800</span>, <span class="hljs-number">2000</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">20</span>)]
+times.sort()
+pct = <span class="hljs-keyword">lambda</span> p: times[<span class="hljs-built_in">int</span>(p / <span class="hljs-number">100</span> * <span class="hljs-built_in">len</span>(times)) - <span class="hljs-number">1</span>]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;average <span class="hljs-subst">{<span class="hljs-built_in">sum</span>(times) / <span class="hljs-built_in">len</span>(times):<span class="hljs-number">6.0</span>f}</span> ms&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;p50     <span class="hljs-subst">{pct(<span class="hljs-number">50</span>):<span class="hljs-number">6.0</span>f}</span> ms   (typical user)&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;p95     <span class="hljs-subst">{pct(<span class="hljs-number">95</span>):<span class="hljs-number">6.0</span>f}</span> ms&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;p99     <span class="hljs-subst">{pct(<span class="hljs-number">99</span>):<span class="hljs-number">6.0</span>f}</span> ms   (1 in 100 users waits this long)&quot;</span>)
+errors, total = <span class="hljs-number">12</span>, <span class="hljs-number">1000</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;error rate <span class="hljs-subst">{errors / total:<span class="hljs-number">.1</span>%}</span>: alert if above 1%&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The average looks fine, but p99 shows one user in a hundred waiting over a second. This is why dashboards track percentiles and error rates.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">average    105 ms
+p50         81 ms   (typical user)
+p95        108 ms
+p99       1326 ms   (1 in 100 users waits this long)
+error rate 1.2%: alert if above 1%</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>OpenTelemetry</li>

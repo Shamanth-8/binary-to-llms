@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -85,6 +85,28 @@
 <li>Trust in unattended devices</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Decide by experiment which part of one task belongs on the device and which in the cloud.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Edge computing runs work close to where data is made, on a phone, a camera, a factory gateway or a nearby mini data centre, instead of sending everything to a far-away cloud.</p>
+<p><strong>2. Confident.</strong> Reasons: lower <strong>latency</strong> (a self-driving car cannot wait for a server), less <strong>bandwidth</strong> (send summaries, not raw video), <strong>privacy</strong> (data stays local) and working <strong>offline</strong>. Learn small devices, containers on gateways and lightweight messaging (MQTT).</p>
+<p><strong>3. Advanced.</strong> Advanced work: running compressed ML models on devices, syncing edge and cloud, fleet management and updates for thousands of devices, and edge security.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: placement and scheduling across edge and cloud, federated learning, and energy-aware edge AI.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A camera sends every frame to the cloud, or filters at the edge and sends only events.</span>
+fps, hours, frame_kb = <span class="hljs-number">15</span>, <span class="hljs-number">24</span>, <span class="hljs-number">80</span>
+frames = fps * <span class="hljs-number">3600</span> * hours
+events = <span class="hljs-number">300</span>                                           <span class="hljs-comment"># frames where something moved</span>
+cloud_gb = frames * frame_kb / <span class="hljs-number">1e6</span>
+edge_gb = events * frame_kb / <span class="hljs-number">1e6</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;send everything: <span class="hljs-subst">{cloud_gb:,<span class="hljs-number">.1</span>f}</span> GB a day per camera&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;filter at edge:  <span class="hljs-subst">{edge_gb:,<span class="hljs-number">.3</span>f}</span> GB a day per camera (<span class="hljs-subst">{cloud_gb / edge_gb:,<span class="hljs-number">.0</span>f}</span>x less)&quot;</span>)
+<span class="hljs-keyword">for</span> where, ms <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;on the device&quot;</span>, <span class="hljs-number">8</span>), (<span class="hljs-string">&quot;nearby edge server&quot;</span>, <span class="hljs-number">15</span>), (<span class="hljs-string">&quot;far cloud region&quot;</span>, <span class="hljs-number">120</span>)]:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;decision <span class="hljs-subst">{where:<span class="hljs-number">18</span>}</span>: about <span class="hljs-subst">{ms}</span> ms round trip&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Filtering on the camera cuts a day&#39;s upload from about 100 GB to a few megabytes, and local decisions are many times faster. The latencies are typical figures, not measurements.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">send everything: 103.7 GB a day per camera
+filter at edge:  0.024 GB a day per camera (4,320x less)
+decision on the device     : about 8 ms round trip
+decision nearby edge server: about 15 ms round trip
+decision far cloud region  : about 120 ms round trip</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Cloudflare Workers</li>

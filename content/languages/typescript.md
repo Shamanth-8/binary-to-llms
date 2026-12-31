@@ -175,6 +175,10 @@ Long messages are nested: the first line is the summary and the last line is the
 
 **You are ready for level 2 when** you can write, without looking, a typed function that takes a list of books and returns the total pages.
 
+#### Theory recap
+
+TypeScript is JavaScript with **types**: labels that say what kind of value a variable holds. The compiler checks them before the code runs, so many bugs are caught while you type.
+
 ### Level 2: Confident
 
 #### Either this or that
@@ -255,6 +259,45 @@ Run `npx tsc --init` to create `tsconfig.json`, and make sure it contains `"stri
 
 **You are ready for level 3 when** you have finished the project further down with no `any` in it.
 
+#### Theory recap
+
+Learn basic types, interfaces and type aliases for objects, union types (`string | number`), optional fields, and generics for reusable functions. Turn on `strict` mode from day one.
+
+#### Another program to read
+
+```typescript
+type Payment =
+  | { kind: "upi"; vpa: string; amount: number }
+  | { kind: "card"; last4: string; amount: number }
+  | { kind: "cash"; amount: number };
+
+function describe(p: Payment): string {
+  switch (p.kind) {                       // TypeScript knows which fields exist in each branch
+    case "upi":  return `UPI to ${p.vpa}: Rs ${p.amount}`;
+    case "card": return `Card ending ${p.last4}: Rs ${p.amount}`;
+    case "cash": return `Cash: Rs ${p.amount}`;
+  }
+}
+
+const payments: Payment[] = [
+  { kind: "upi", vpa: "asha@bank", amount: 250 },
+  { kind: "card", last4: "4242", amount: 1200 },
+  { kind: "cash", amount: 80 },
+];
+payments.forEach(p => console.log(describe(p)));
+const total: number = payments.reduce((sum, p) => sum + p.amount, 0);
+console.log(`total Rs ${total}`);
+```
+
+**What you should see:** Each payment is described correctly. If you wrote `p.vpa` in the card branch, TypeScript would refuse to compile, catching the bug before it runs.
+
+```text
+UPI to asha@bank: Rs 250
+Card ending 4242: Rs 1200
+Cash: Rs 80
+total Rs 1530
+```
+
 ### Level 3: Advanced
 
 #### Generics
@@ -324,6 +367,10 @@ user 7
 
 Do it in small steps. Allow both languages with `allowJs`, rename one file at a time starting with those that depend on nothing, and turn on strict checks file by file. Packages without types often have them in `@types/name`.
 
+#### Theory recap
+
+Advanced TypeScript: discriminated unions for safe state handling, utility types (`Partial`, `Pick`, `Record`), type narrowing, typing React components and APIs, and configuring builds.
+
 ### Level 4: Master's level
 
 Here you stop asking "how do I use it?" and ask "why does it behave like this, and could it be different?"
@@ -359,6 +406,10 @@ Conditional types can call themselves, so the type level can calculate anything 
 - What would it cost to check the types only at the borders of a program?
 
 **A master's-size project:** Take bugs from an open-source JavaScript project and count how many types would have caught. Decide the rules first: how much effort a person may put into the types, and who judges. Two people should label the same bugs, and you report how often they agree.
+
+#### Theory recap
+
+The type system's design (structural typing, conditional and mapped types), type-level programming and compiler internals.
 
 ## Project: a typed shopping cart, step by step
 

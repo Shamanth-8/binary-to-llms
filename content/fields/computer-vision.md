@@ -56,6 +56,43 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Collect a small, hard test set of your own and show where a popular model breaks.
 
+## Learn it, level by level
+
+**1. Beginner.** To a computer an image is a grid of numbers: one number per pixel for grey, three for colour. Computer vision turns those numbers into meaning: is there a face, where is the road, what does the sign say?
+
+**2. Confident.** Classic vision uses **filters**: small grids slid across the image to find edges, corners and blobs. Modern vision uses **convolutional neural networks** and vision transformers that learn their own filters from millions of labelled images.
+
+**3. Advanced.** Advanced tasks: object detection (boxes), segmentation (every pixel labelled), tracking in video, 3D from images, and data augmentation to make models robust to light and angle.
+
+**4. Master's level.** Master's level: self-supervised learning, vision-language models, generative models (diffusion) and safety-critical vision for medicine and driving.
+
+## See it in code
+
+```python
+# A 7x7 picture: a bright square on a dark background.
+img = [[0] * 7 for _ in range(7)]
+for r in range(2, 5):
+    for c in range(2, 5):
+        img[r][c] = 9
+
+# A vertical-edge filter, slid across the picture (a convolution).
+k = [[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]]
+edges = [[sum(k[i][j] * img[r + i - 1][c + j - 1] for i in range(3) for j in range(3))
+          for c in range(1, 6)] for r in range(1, 6)]
+for row in edges:
+    print(" ".join(f"{v:4}" for v in row))
+```
+
+**What you should see:** Large positive numbers where dark turns bright and large negative ones where bright turns dark: the left and right edges of the square. A CNN learns thousands of filters like this one.
+
+```text
+   9    9    0   -9   -9
+  18   18    0  -18  -18
+  27   27    0  -27  -27
+  18   18    0  -18  -18
+   9    9    0   -9   -9
+```
+
 ## Tools you will meet
 
 - OpenCV

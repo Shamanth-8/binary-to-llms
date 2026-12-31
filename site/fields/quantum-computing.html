@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,27 @@
 <li>Simulating nature</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Run one circuit on a simulator and on a real machine, model the noise and correct for it.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Quantum computers use <strong>qubits</strong>, which can be in a mix of 0 and 1 (<strong>superposition</strong>) and linked to each other (<strong>entanglement</strong>). Measuring a qubit gives 0 or 1 with set probabilities.</p>
+<p><strong>2. Confident.</strong> Programs are <strong>circuits</strong> of gates. The Hadamard gate makes a superposition; CNOT links two qubits. Try Qiskit or Cirq on a simulator, then on real cloud hardware. Quantum speed-ups only exist for special problems.</p>
+<p><strong>3. Advanced.</strong> Advanced work: Grover&#39;s search, the quantum Fourier transform and Shor&#39;s algorithm, noise and error correction, and variational algorithms for chemistry and optimisation.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: quantum complexity, fault-tolerant architectures, quantum algorithms for finance and risk, and the cryptographic impact (see T14).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> math, random
+random.seed(<span class="hljs-number">1</span>)
+
+<span class="hljs-comment"># Simulate two qubits: Hadamard on qubit 0, then CNOT -&gt; a Bell state.</span>
+h = <span class="hljs-number">1</span> / math.sqrt(<span class="hljs-number">2</span>)
+state = {<span class="hljs-string">&quot;00&quot;</span>: <span class="hljs-number">1.0</span>, <span class="hljs-string">&quot;01&quot;</span>: <span class="hljs-number">0.0</span>, <span class="hljs-string">&quot;10&quot;</span>: <span class="hljs-number">0.0</span>, <span class="hljs-string">&quot;11&quot;</span>: <span class="hljs-number">0.0</span>}        <span class="hljs-comment"># amplitudes, written as q0 q1</span>
+state = {<span class="hljs-string">&quot;00&quot;</span>: h * state[<span class="hljs-string">&quot;00&quot;</span>], <span class="hljs-string">&quot;10&quot;</span>: h * state[<span class="hljs-string">&quot;00&quot;</span>], <span class="hljs-string">&quot;01&quot;</span>: <span class="hljs-number">0.0</span>, <span class="hljs-string">&quot;11&quot;</span>: <span class="hljs-number">0.0</span>}   <span class="hljs-comment"># H on q0</span>
+state = {k <span class="hljs-keyword">if</span> k[<span class="hljs-number">0</span>] == <span class="hljs-string">&quot;0&quot;</span> <span class="hljs-keyword">else</span> k[<span class="hljs-number">0</span>] + <span class="hljs-built_in">str</span>(<span class="hljs-number">1</span> - <span class="hljs-built_in">int</span>(k[<span class="hljs-number">1</span>])): v <span class="hljs-keyword">for</span> k, v <span class="hljs-keyword">in</span> state.items()}   <span class="hljs-comment"># CNOT q0 -&gt; q1</span>
+probs = {k: <span class="hljs-built_in">round</span>(v * v, <span class="hljs-number">2</span>) <span class="hljs-keyword">for</span> k, v <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(state.items())}
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;probabilities:&quot;</span>, probs)
+shots = random.choices(<span class="hljs-built_in">list</span>(state), weights=[v * v <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> state.values()], k=<span class="hljs-number">1000</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;1000 measurements:&quot;</span>, {k: shots.count(k) <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(<span class="hljs-built_in">set</span>(shots))})</code></pre></div>
+<p><strong>What you should see:</strong> Only 00 and 11 ever appear, about half each: the two qubits are entangled, so measuring one tells you the other. This Bell state is the &quot;hello world&quot; of quantum computing.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">probabilities: {&#39;00&#39;: 0.5, &#39;01&#39;: 0.0, &#39;10&#39;: 0.0, &#39;11&#39;: 0.5}
+1000 measurements: {&#39;00&#39;: 473, &#39;11&#39;: 527}</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Qiskit</li>
@@ -112,7 +133,7 @@
 </div>
 <aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/frontier.html">11: The frontier</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/qsharp.html">Quantum languages (Q# and OpenQASM)</a>, <a href="../languages/python.html">Python</a></dd></div></dl>
 
-<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a></div></aside></div>
+<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a><a class="chip chip-topic" href="../fields/financial-engineering.html" data-book="F:financial-engineering" title="Maths and code that price money, measure risk and keep banks standing."><span class="chip-title">Financial engineering</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-C" href="../books/C11.html" data-book="C11">
 <span class="book-spine" aria-hidden="true"><span>C11</span></span>
 <span class="book-body"><span class="book-top"><span class="book-id">C11</span></span>
@@ -122,7 +143,12 @@
 <span class="book-spine" aria-hidden="true"><span>C10</span></span>
 <span class="book-body"><span class="book-top"><span class="book-id">C10</span></span>
 <span class="book-title">Cryptography for engineers</span>
-<span class="book-meta">about 50 minutes · CS core</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
+<span class="book-meta">about 50 minutes · CS core</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li>
+<li class="shelf-item"><a class="book part-T" href="../books/T14.html" data-book="T14">
+<span class="book-spine" aria-hidden="true"><span>T14</span></span>
+<span class="book-body"><span class="book-top"><span class="book-id">T14</span></span>
+<span class="book-title">Post-quantum cryptography</span>
+<span class="book-meta">about 60 minutes · Build-along tracks</span><span class="book-read" aria-hidden="true">✓ Read</span></span></a></li></ul></section>
 <footer class="topic-foot"><button type="button" class="btn mark-read" data-mark="F:quantum-computing" data-mark-name="Quantum computing" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button><nav class="prev-next" aria-label="Previous and next on this shelf"><span class="pn is-empty"></span><a class="pn pn-next" href="../fields/blockchain.html" rel="next"><small>Next → on this shelf</small><strong>Blockchain and Web3</strong></a></nav>
 <p class="muted small-print">Something wrong or missing? <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/fields/quantum-computing.md">Edit this page on GitHub</a>.</p></footer>
 </article></div>

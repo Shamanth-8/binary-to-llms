@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -86,6 +86,30 @@
 <li>Law and standards</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> With disabled testers, find out which problems automatic checkers miss on ten public websites.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Accessibility means everyone can use your product, including people who are blind, have low vision, are deaf, cannot use a mouse, or have cognitive differences. In India and many countries, public services are required to be accessible.</p>
+<p><strong>2. Confident.</strong> Start with the basics: real HTML elements (a <code>button</code>, not a clickable <code>div</code>), text alternatives for images, labels for every form field, enough colour <strong>contrast</strong>, and everything usable by keyboard alone. Test with a screen reader.</p>
+<p><strong>3. Advanced.</strong> Advanced work: the WCAG guidelines, ARIA used carefully, focus management in apps, captions and transcripts, automated checks in CI plus manual testing with disabled users.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: assistive technology research, accessible data visualisation and cognitive accessibility.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># WCAG contrast check: is this text readable on this background?</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">luminance</span>(<span class="hljs-params">hex_colour</span>):
+    rgb = [<span class="hljs-built_in">int</span>(hex_colour[i:i + <span class="hljs-number">2</span>], <span class="hljs-number">16</span>) / <span class="hljs-number">255</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> (<span class="hljs-number">1</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>)]
+    lin = [c / <span class="hljs-number">12.92</span> <span class="hljs-keyword">if</span> c &lt;= <span class="hljs-number">0.03928</span> <span class="hljs-keyword">else</span> ((c + <span class="hljs-number">0.055</span>) / <span class="hljs-number">1.055</span>) ** <span class="hljs-number">2.4</span> <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> rgb]
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0.2126</span> * lin[<span class="hljs-number">0</span>] + <span class="hljs-number">0.7152</span> * lin[<span class="hljs-number">1</span>] + <span class="hljs-number">0.0722</span> * lin[<span class="hljs-number">2</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">contrast</span>(<span class="hljs-params">fg, bg</span>):
+    l1, l2 = <span class="hljs-built_in">sorted</span>([luminance(fg), luminance(bg)], reverse=<span class="hljs-literal">True</span>)
+    <span class="hljs-keyword">return</span> (l1 + <span class="hljs-number">0.05</span>) / (l2 + <span class="hljs-number">0.05</span>)
+
+<span class="hljs-keyword">for</span> fg, bg <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;#000000&quot;</span>, <span class="hljs-string">&quot;#ffffff&quot;</span>), (<span class="hljs-string">&quot;#767676&quot;</span>, <span class="hljs-string">&quot;#ffffff&quot;</span>), (<span class="hljs-string">&quot;#aaaaaa&quot;</span>, <span class="hljs-string">&quot;#ffffff&quot;</span>), (<span class="hljs-string">&quot;#ffffff&quot;</span>, <span class="hljs-string">&quot;#ff9933&quot;</span>)]:
+    ratio = contrast(fg, bg)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{fg}</span> on <span class="hljs-subst">{bg}</span>: <span class="hljs-subst">{ratio:<span class="hljs-number">5.2</span>f}</span>:1  <span class="hljs-subst">{<span class="hljs-string">&#x27;passes&#x27;</span> <span class="hljs-keyword">if</span> ratio &gt;= <span class="hljs-number">4.5</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&#x27;FAILS&#x27;</span>}</span> AA for normal text&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Black on white passes easily, mid-grey just passes at 4.5:1, light grey fails, and white on saffron fails too. Automated checks catch these before users struggle.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">#000000 on #ffffff: 21.00:1  passes AA for normal text
+#767676 on #ffffff:  4.54:1  passes AA for normal text
+#aaaaaa on #ffffff:  2.32:1  FAILS AA for normal text
+#ffffff on #ff9933:  2.13:1  FAILS AA for normal text</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>NVDA or VoiceOver</li>

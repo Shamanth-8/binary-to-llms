@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,36 @@
 <li>Column stores and new hardware</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Build a small storage engine and compare a B-tree with an LSM tree on reads and writes.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> A database keeps data safe and lets many people ask questions at once. <strong>Relational</strong> databases store tables of rows and columns and answer questions written in <strong>SQL</strong>: SELECT, WHERE, GROUP BY, JOIN.</p>
+<p><strong>2. Confident.</strong> Design tables so each fact lives in one place (<strong>normalisation</strong>), and link them with keys. An <strong>index</strong> is like the index at the back of a book: it turns a full scan into a quick lookup. <strong>Transactions</strong> make a group of changes happen all together or not at all.</p>
+<p><strong>3. Advanced.</strong> Advanced work: reading query plans, choosing indexes, isolation levels and locking, replication and backups, and when to pick a document, key-value or graph database instead.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level means building one: storage engines (B-trees, LSM trees), write-ahead logs, query optimisers and distributed consensus (C8 explains these).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> sqlite3, time, random
+
+db = sqlite3.connect(<span class="hljs-string">&quot;:memory:&quot;</span>)
+db.execute(<span class="hljs-string">&quot;CREATE TABLE customers (id INTEGER PRIMARY KEY, phone TEXT, city TEXT)&quot;</span>)
+db.executemany(<span class="hljs-string">&quot;INSERT INTO customers (phone, city) VALUES (?, ?)&quot;</span>,
+               ((<span class="hljs-string">f&quot;9<span class="hljs-subst">{random.randint(<span class="hljs-number">10</span>**<span class="hljs-number">8</span>, <span class="hljs-number">10</span>**<span class="hljs-number">9</span> - <span class="hljs-number">1</span>)}</span>&quot;</span>, random.choice([<span class="hljs-string">&quot;Pune&quot;</span>, <span class="hljs-string">&quot;Delhi&quot;</span>, <span class="hljs-string">&quot;Chennai&quot;</span>]))
+                <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">200_000</span>)))
+phone = db.execute(<span class="hljs-string">&quot;SELECT phone FROM customers WHERE id = 123456&quot;</span>).fetchone()[<span class="hljs-number">0</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">lookup</span>():
+    t = time.perf_counter()
+    db.execute(<span class="hljs-string">&quot;SELECT * FROM customers WHERE phone = ?&quot;</span>, (phone,)).fetchall()
+    <span class="hljs-keyword">return</span> (time.perf_counter() - t) * <span class="hljs-number">1000</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;plan:&quot;</span>, db.execute(<span class="hljs-string">&quot;EXPLAIN QUERY PLAN SELECT * FROM customers WHERE phone = ?&quot;</span>, (phone,)).fetchall()[<span class="hljs-number">0</span>][<span class="hljs-number">3</span>])
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;without index: <span class="hljs-subst">{lookup():<span class="hljs-number">.2</span>f}</span> ms&quot;</span>)
+db.execute(<span class="hljs-string">&quot;CREATE INDEX idx_phone ON customers(phone)&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;plan:&quot;</span>, db.execute(<span class="hljs-string">&quot;EXPLAIN QUERY PLAN SELECT * FROM customers WHERE phone = ?&quot;</span>, (phone,)).fetchall()[<span class="hljs-number">0</span>][<span class="hljs-number">3</span>])
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;with index:    <span class="hljs-subst">{lookup():<span class="hljs-number">.2</span>f}</span> ms&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The query plan changes from SCAN (read every row) to SEARCH using the index, and the lookup gets many times faster.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">plan: SCAN customers
+without index: 8.53 ms
+plan: SEARCH customers USING INDEX idx_phone (phone=?)
+with index:    0.02 ms</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>PostgreSQL</li>

@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -86,6 +86,36 @@
 <li>Papers from the SIGGRAPH conference</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Implement a small smoke simulation and compare it with real footage.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Animation makes things move; visual effects (VFX) blend made-up images with real film. Both rest on showing many still frames per second, usually 24 for film and 60 for games.</p>
+<p><strong>2. Confident.</strong> Learn <strong>keyframes</strong> (you set a few poses) and <strong>interpolation</strong> (the computer fills the frames between). <strong>Easing</strong> makes motion start and stop naturally. Tools: Blender, Maya, After Effects, Houdini for effects.</p>
+<p><strong>3. Advanced.</strong> Advanced work: rigging and skinning characters, simulation (cloth, smoke, water), compositing layers, motion capture, and render farms.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: physically based simulation, procedural animation, and machine learning for motion and effects (see T13).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># Keyframes and easing: move a ball from 0 to 30 over 10 frames.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">lerp</span>(<span class="hljs-params">a, b, t</span>):
+    <span class="hljs-keyword">return</span> a + (b - a) * t
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">ease_in_out</span>(<span class="hljs-params">t</span>):
+    <span class="hljs-keyword">return</span> t * t * (<span class="hljs-number">3</span> - <span class="hljs-number">2</span> * t)                       <span class="hljs-comment"># slow start, slow end</span>
+
+<span class="hljs-keyword">for</span> frame <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">11</span>):
+    t = frame / <span class="hljs-number">10</span>
+    linear = <span class="hljs-built_in">int</span>(lerp(<span class="hljs-number">0</span>, <span class="hljs-number">30</span>, t))
+    eased = <span class="hljs-built_in">int</span>(lerp(<span class="hljs-number">0</span>, <span class="hljs-number">30</span>, ease_in_out(t)))
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{frame:<span class="hljs-number">2</span>}</span> linear |<span class="hljs-subst">{<span class="hljs-string">&#x27; &#x27;</span> * linear}</span>o<span class="hljs-subst">{<span class="hljs-string">&#x27; &#x27;</span> * (<span class="hljs-number">30</span> - linear)}</span>|  eased |<span class="hljs-subst">{<span class="hljs-string">&#x27; &#x27;</span> * eased}</span>o<span class="hljs-subst">{<span class="hljs-string">&#x27; &#x27;</span> * (<span class="hljs-number">30</span> - eased)}</span>|&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The linear ball moves the same distance every frame and looks robotic; the eased ball speeds up and slows down, which looks natural. Every animation tool has easing curves like this.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext"> 0 linear |o                              |  eased |o                              |
+ 1 linear |   o                           |  eased |o                              |
+ 2 linear |      o                        |  eased |   o                           |
+ 3 linear |         o                     |  eased |      o                        |
+ 4 linear |            o                  |  eased |          o                    |
+ 5 linear |               o               |  eased |               o               |
+ 6 linear |                  o            |  eased |                   o           |
+ 7 linear |                     o         |  eased |                       o       |
+ 8 linear |                        o      |  eased |                          o    |
+ 9 linear |                           o   |  eased |                             o |
+10 linear |                              o|  eased |                              o|</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Blender</li>

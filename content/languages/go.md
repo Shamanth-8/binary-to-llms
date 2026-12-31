@@ -205,6 +205,10 @@ Counting starts at 0. `fruits[1:]` means "from position 1 to the end". Reading a
 
 **You are ready for level 2 when** you can write, without looking, a function that returns the largest number in a slice, and an error for an empty one.
 
+#### Theory recap
+
+Go is a small, simple language from Google for servers and tools. It compiles fast to a single file you can copy anywhere. Learn variables, functions, `if` and `for` (Go's only loop), slices and maps.
+
 ### Level 2: Confident
 
 #### Structs, methods and pointers
@@ -314,6 +318,56 @@ func TestDivide(t *testing.T) {
 
 This table style is the custom in Go: a new case is one more line. `gofmt` settles all questions of layout.
 
+#### Theory recap
+
+Learn structs and methods, interfaces, error values (`if err != nil`), packages and modules, and the standard library for HTTP and JSON. `go fmt` formats every file the same way.
+
+#### Another program to read
+
+```go
+package main
+
+import (
+	"fmt"
+	"sort"
+	"sync"
+	"time"
+)
+
+func check(site string, results chan<- string, wg *sync.WaitGroup) {
+	defer wg.Done()
+	time.Sleep(50 * time.Millisecond) // pretend to call the site
+	results <- fmt.Sprintf("%s: ok", site)
+}
+
+func main() {
+	sites := []string{"bank", "shop", "news", "maps"}
+	results := make(chan string, len(sites))
+	var wg sync.WaitGroup
+	start := time.Now()
+	for _, s := range sites {
+		wg.Add(1)
+		go check(s, results, &wg) // each check runs in its own goroutine
+	}
+	wg.Wait()
+	close(results)
+	var lines []string
+	for r := range results {
+		lines = append(lines, r)
+	}
+	sort.Strings(lines)
+	fmt.Println(lines)
+	fmt.Printf("4 checks in about %d ms, not 200\n", time.Since(start).Round(50*time.Millisecond).Milliseconds())
+}
+```
+
+**What you should see:** Four checks run at the same time in goroutines and report back through a channel, so they finish in about the time of one.
+
+```text
+[bank: ok maps: ok news: ok shop: ok]
+4 checks in about 50 ms, not 200
+```
+
 ### Level 3: Advanced
 
 #### Slices share memory
@@ -388,6 +442,10 @@ gave up: context deadline exceeded
 
 Benchmarks are functions such as `func BenchmarkX(b *testing.B)`, run with `go test -bench . -benchmem`. For a running service, `net/http/pprof` shows where time and memory go. `go build -gcflags=-m` tells you which variables "escape" to the heap and cost the collector work.
 
+#### Theory recap
+
+Advanced Go: **goroutines** (very cheap threads) and **channels** for passing data between them, `select`, context for timeouts, testing and benchmarks, and building production web services.
+
 ### Level 4: Master's level
 
 Here you stop asking "how do I use it?" and ask "why does it behave like this, and could it be different?"
@@ -417,6 +475,10 @@ A send on a channel happens before the matching receive completes. An unlock hap
 - When does work stealing hurt, because the data is in another core's cache?
 
 **A master's-size project:** Write a small work-stealing scheduler in Go and compare it with plain goroutines. Use three loads: many tiny tasks, few large ones, and tasks that create tasks. Predict the winner in each.
+
+#### Theory recap
+
+The Go scheduler and garbage collector, memory model, profiling with pprof, and designing large distributed systems in Go (see G5).
 
 ## Project: a link checker, step by step
 

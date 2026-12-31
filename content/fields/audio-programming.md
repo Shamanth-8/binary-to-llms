@@ -56,6 +56,43 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Model a plucked string and run a listening test against a recording.
 
+## Learn it, level by level
+
+**1. Beginner.** Audio programming creates and shapes sound with code: music apps, game sound, voice calls, effects pedals. Sound is a wave, stored as numbers (samples), usually 44,100 or 48,000 per second.
+
+**2. Confident.** Learn to generate tones, mix signals, change volume (in decibels), and apply simple **filters** and effects such as echo. Python with NumPy is fine for learning; real-time audio is usually C++ (JUCE).
+
+**3. Advanced.** Advanced work: real-time constraints (a late buffer is a click you can hear), FFTs and spectral effects, synthesis methods, spatial audio, and plugin formats.
+
+**4. Master's level.** Master's level: digital signal processing theory, audio machine learning (source separation, generation) and psychoacoustics.
+
+## See it in code
+
+```python
+import math, struct, wave, os, tempfile
+
+rate, seconds = 22050, 1.5
+notes = [(261.63, 0.5), (329.63, 0.5), (392.00, 0.5)]     # C, E, G: a C major arpeggio
+samples = []
+for freq, dur in notes:
+    n = int(rate * dur)
+    for i in range(n):
+        envelope = min(1, i / 500, (n - i) / 500)          # fade in and out to avoid clicks
+        samples.append(0.4 * envelope * math.sin(2 * math.pi * freq * i / rate))
+
+path = os.path.join(tempfile.gettempdir(), "arpeggio.wav")
+with wave.open(path, "w") as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+    w.writeframes(b"".join(struct.pack("<h", int(s * 32767)) for s in samples))
+print(f"wrote {len(samples):,} samples ({len(samples) / rate:.1f} s) to {os.path.basename(path)}")
+```
+
+**What you should see:** A WAV file with three notes is written to your temp folder; open it in any music player. The short fade on each note is what stops the clicks you would otherwise hear.
+
+```text
+wrote 33,075 samples (1.5 s) to arpeggio.wav
+```
+
 ## Tools you will meet
 
 - JUCE

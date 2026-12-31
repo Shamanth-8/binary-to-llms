@@ -250,14 +250,35 @@
    "key": "1938",
    "year": 1938,
    "label": "1938",
-   "title": "1938: A computer in a living room",
+   "title": "1938: A computer in a living room, and logic in a switch",
    "era": 1,
    "story": "content/floors/1938.md",
-   "short": "A computer in a living room",
+   "short": "A computer in a living room, and logic in a switch",
    "file": "content/floors/1938.md",
-   "events": [],
-   "books": [],
-   "new_books": [],
+   "events": [
+    {
+     "label": "1938",
+     "year": 1938,
+     "text": "Zuse finishes the Z1 in Berlin; Shannon publishes his switching-circuit paper; Turing's Princeton thesis on ordinal logics; Polish code-breakers build the bomba",
+     "highlight": false,
+     "books": [
+      "M1",
+      "M2",
+      "C4",
+      "C7"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M1",
+    "M2",
+    "C4",
+    "C7"
+   ],
+   "new_books": [
+    "C4"
+   ],
    "landing": false
   },
   {
@@ -269,9 +290,28 @@
    "story": "content/floors/1939.md",
    "short": "Garages and code-breakers",
    "file": "content/floors/1939.md",
-   "events": [],
-   "books": [],
-   "new_books": [],
+   "events": [
+    {
+     "label": "1939",
+     "year": 1939,
+     "text": "Hewlett-Packard founded; Pyry meeting shares Polish Enigma work with Britain and France; war begins and Turing joins Bletchley Park; Atanasoff-Berry prototype; Stibitz starts a relay calculator at Bell Labs",
+     "highlight": false,
+     "books": [
+      "C10",
+      "M2",
+      "C4"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "C10",
+    "M2",
+    "C4"
+   ],
+   "new_books": [
+    "C10"
+   ],
    "landing": false
   },
   {
@@ -283,9 +323,28 @@
    "story": "content/floors/1940.md",
    "short": "Calculating over a phone line",
    "file": "content/floors/1940.md",
-   "events": [],
-   "books": [],
-   "new_books": [],
+   "events": [
+    {
+     "label": "1940",
+     "year": 1940,
+     "text": "Stibitz runs the Complex Number Calculator over a telephone line; first British Bombe in service at Bletchley Park; Zuse's relay-based Z2",
+     "highlight": false,
+     "books": [
+      "M2",
+      "C5",
+      "C10"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M2",
+    "C5",
+    "C10"
+   ],
+   "new_books": [
+    "C5"
+   ],
    "landing": false
   },
   {
@@ -297,8 +356,26 @@
    "story": "content/floors/1941.md",
    "short": "Zuse's Z3 works",
    "file": "content/floors/1941.md",
-   "events": [],
-   "books": [],
+   "events": [
+    {
+     "label": "1941",
+     "year": 1941,
+     "text": "Zuse's Z3, the first working programmable, fully automatic digital computer; Mauchly visits Atanasoff; Bletchley's code-breakers write to Churchill",
+     "highlight": false,
+     "books": [
+      "M1",
+      "C4",
+      "C10"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M1",
+    "M2",
+    "C4",
+    "C10"
+   ],
    "new_books": [],
    "landing": false
   },
@@ -388,8 +465,7 @@
     "C4"
    ],
    "new_books": [
-    "M3",
-    "C4"
+    "M3"
    ],
    "landing": false
   },
@@ -553,22 +629,25 @@
     {
      "label": "1952",
      "year": 1952,
-     "text": "Grace Hopper's A-0, an early compiler",
+     "text": "Grace Hopper's A-0, an early compiler; Markowitz's portfolio theory",
      "highlight": false,
      "books": [
       "M7",
-      "C6"
+      "C6",
+      "T15"
      ],
      "planned": []
     }
    ],
    "books": [
     "M7",
-    "C6"
+    "C6",
+    "T15"
    ],
    "new_books": [
     "M7",
-    "C6"
+    "C6",
+    "T15"
    ],
    "landing": false
   },
@@ -1077,8 +1156,21 @@
    "story": "content/floors/1973.md",
    "short": "The Alto and Ethernet",
    "file": "content/floors/1973.md",
-   "events": [],
-   "books": [],
+   "events": [
+    {
+     "label": "1973",
+     "year": 1973,
+     "text": "Black-Scholes option pricing; the Chicago Board Options Exchange opens",
+     "highlight": false,
+     "books": [
+      "T15"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "T15"
+   ],
    "new_books": [],
    "landing": false
   },
@@ -1108,9 +1200,7 @@
     "M11",
     "C5"
    ],
-   "new_books": [
-    "C5"
-   ],
+   "new_books": [],
    "landing": false
   },
   {
@@ -1164,9 +1254,7 @@
    "books": [
     "C10"
    ],
-   "new_books": [
-    "C10"
-   ],
+   "new_books": [],
    "landing": false
   },
   {
@@ -1593,17 +1681,19 @@
      "text": "Shor's algorithm shows a quantum computer could break RSA",
      "highlight": false,
      "books": [
-      "C10"
+      "C10",
+      "T14"
      ],
-     "planned": [
-      "quantum computing"
-     ]
+     "planned": []
     }
    ],
    "books": [
-    "C10"
+    "C10",
+    "T14"
    ],
-   "new_books": [],
+   "new_books": [
+    "T14"
+   ],
    "landing": false
   },
   {
@@ -1897,13 +1987,14 @@
     {
      "label": "2005",
      "year": 2005,
-     "text": "Git (you set it up in Lesson 0); Arduino; Unity engine; Django; AJAX named",
+     "text": "Git (you set it up in Lesson 0); Arduino; Unity engine; Django; AJAX named; Regev's learning with errors",
      "highlight": false,
      "books": [
       "M13",
       "T10",
       "T4",
-      "T1"
+      "T1",
+      "T14"
      ],
      "planned": []
     }
@@ -1912,7 +2003,8 @@
     "M13",
     "T10",
     "T4",
-    "T1"
+    "T1",
+    "T14"
    ],
    "new_books": [
     "M13",
@@ -1998,12 +2090,13 @@
     {
      "label": "2008",
      "year": 2008,
-     "text": "App Store and Android: mobile development becomes its own field; pandas; Chrome's V8 engine",
+     "text": "App Store and Android: mobile development becomes its own field; pandas; Chrome's V8 engine; the global financial crisis",
      "highlight": true,
      "books": [
       "T3",
       "T5",
-      "G3"
+      "G3",
+      "T15"
      ],
      "planned": []
     }
@@ -2011,7 +2104,8 @@
    "books": [
     "T3",
     "T5",
-    "G3"
+    "G3",
+    "T15"
    ],
    "new_books": [],
    "landing": false
@@ -2527,7 +2621,8 @@
       "M24",
       "M18",
       "M20",
-      "C10"
+      "C10",
+      "T14"
      ],
      "planned": []
     }
@@ -2536,7 +2631,8 @@
     "M24",
     "M18",
     "M20",
-    "C10"
+    "C10",
+    "T14"
    ],
    "new_books": [
     "M24"
@@ -2598,11 +2694,12 @@
     {
      "label": "2026",
      "year": 2026,
-     "text": "Agents open a large share of GitHub pull requests; coding-agent spending rises sharply",
+     "text": "Agents open a large share of GitHub pull requests; coding-agent spending rises sharply; NIST sets 2030 and 2035 end dates for RSA and elliptic-curve crypto; Ruby 4.1 ships post-quantum algorithms in its standard library; Linux 7.3 confirmed as the year's long-term support kernel",
      "highlight": false,
      "books": [
       "M22",
-      "M24"
+      "M24",
+      "T14"
      ],
      "planned": []
     },
@@ -2620,7 +2717,8 @@
    "books": [
     "M23",
     "M24",
-    "M22"
+    "M22",
+    "T14"
    ],
    "new_books": [],
    "landing": false
@@ -2640,7 +2738,7 @@
    "era": "",
    "reading_time": "about 45 minutes (plus install time)",
    "reading_short": "about 45 minutes",
-   "minutes": 25,
+   "minutes": 30,
    "audience": "complete beginners",
    "summary": [
     "What a terminal and a shell are, and why programmers still type commands",
@@ -2652,15 +2750,16 @@
     "Git: set your name, make your first repository, commit and read the log",
     "How to read an error message and search for it",
     "How the manual's code/ folder is laid out, and how to run an example",
+    "What the shell really does when you press Enter: PATH, fork, exec and exit codes",
     "Build along: a script that checks your whole setup and tells you what is missing"
    ],
-   "sections": 21,
-   "code_examples": 16,
+   "sections": 22,
+   "code_examples": 20,
    "code_dirs": [
     "code/00-setup"
    ],
    "has_check_yourself": true,
-   "words": 4772,
+   "words": 5883,
    "prereqs": [],
    "section": "How computers work",
    "timeline_years": [
@@ -2674,28 +2773,32 @@
    "part": "M",
    "title": "Binary, the language of on and off",
    "path": "content/books/main-path/01-binary-the-language-of-on-and-off.md",
-   "era": "ideas from 1679 to 1948",
-   "reading_time": "about 20 minutes",
-   "reading_short": "about 20 minutes",
-   "minutes": 5,
+   "era": "ideas from 1679 to 1950",
+   "reading_time": "about 40 minutes",
+   "reading_short": "about 40 minutes",
+   "minutes": 10,
    "audience": "",
    "summary": [
     "Why computers use only two symbols, 0 and 1",
     "How to count in binary and convert to normal numbers",
     "What bits and bytes are",
-    "How letters, colours, sound and pictures all become numbers"
+    "How letters, colours, sound and pictures all become numbers",
+    "How negative numbers and decimals are really stored, and why that causes bugs",
+    "How information is measured, and how codes detect and fix errors"
    ],
-   "sections": 10,
-   "code_examples": 2,
+   "sections": 13,
+   "code_examples": 8,
    "code_dirs": [],
    "has_check_yourself": true,
-   "words": 1119,
+   "words": 2414,
    "prereqs": [],
    "section": "How computers work",
    "timeline_years": [
     1679,
     1854,
     1937,
+    1938,
+    1941,
     1948
    ],
    "floor": "basement",
@@ -2729,6 +2832,9 @@
     1843,
     1936,
     1937,
+    1938,
+    1939,
+    1940,
     1945,
     1947,
     1958,
@@ -3612,11 +3718,14 @@
    ],
    "section": "CS core (the university syllabus, explained)",
    "timeline_years": [
+    1938,
+    1939,
+    1941,
     1945,
     1958,
     1965
    ],
-   "floor": "1945",
+   "floor": "1938",
    "placed_by": "timeline"
   },
   {
@@ -3651,12 +3760,13 @@
    ],
    "section": "CS core (the university syllabus, explained)",
    "timeline_years": [
+    1940,
     1974,
     1983,
     2015,
     2022
    ],
-   "floor": "1974",
+   "floor": "1940",
    "placed_by": "timeline"
   },
   {
@@ -3730,6 +3840,7 @@
    "section": "CS core (the university syllabus, explained)",
    "timeline_years": [
     1936,
+    1938,
     1971
    ],
    "floor": "1936",
@@ -3844,12 +3955,15 @@
    ],
    "section": "CS core (the university syllabus, explained)",
    "timeline_years": [
+    1939,
+    1940,
+    1941,
     1976,
     1994,
     2001,
     2024
    ],
-   "floor": "1976",
+   "floor": "1939",
    "placed_by": "timeline"
   },
   {
@@ -4588,6 +4702,80 @@
    ],
    "floor": "1963",
    "placed_by": "timeline"
+  },
+  {
+   "id": "T14",
+   "part": "T",
+   "title": "Post-quantum cryptography",
+   "path": "content/books/tracks/T14-post-quantum-cryptography.md",
+   "era": "1976 to today",
+   "reading_time": "about 60 minutes to read, 8 to 10 weeks for the roadmap",
+   "reading_short": "about 60 minutes",
+   "minutes": 15,
+   "audience": "anyone who wants to know how the internet's locks will survive quantum computers, from a curious beginner to a security or quantitative-finance student who needs the risk side",
+   "summary": [
+    "A toy RSA key, broken with the same recipe Shor's quantum algorithm uses",
+    "A tiny learning-with-errors (LWE) encryption, the idea inside the new ML-KEM standard",
+    "A hash-based one-time signature, the idea inside SLH-DSA",
+    "A quantum risk model: the chance that today's data is read later, and the expected loss, by Monte Carlo",
+    "A scanner that finds quantum-vulnerable crypto in a code base, the first step of a real migration"
+   ],
+   "sections": 25,
+   "code_examples": 5,
+   "code_dirs": [
+    "code/tracks/T14-pqc"
+   ],
+   "has_check_yourself": true,
+   "words": 3259,
+   "prereqs": [
+    "C10"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    1994,
+    2005,
+    2024,
+    2026
+   ],
+   "floor": "1994",
+   "placed_by": "timeline"
+  },
+  {
+   "id": "T15",
+   "part": "T",
+   "title": "Financial engineering",
+   "path": "content/books/tracks/T15-financial-engineering.md",
+   "era": "1900 to today",
+   "reading_time": "about 70 minutes to read, 10 to 12 weeks for the roadmap",
+   "reading_short": "about 70 minutes",
+   "minutes": 15,
+   "audience": "anyone who wants to understand how money is priced, protected and put at risk, from a complete beginner to a student preparing for a master's in financial engineering or a quant, risk or data role in finance",
+   "summary": [
+    "A loan and investment calculator: compounding, present value, NPV, IRR and a home-loan EMI",
+    "A returns and volatility report for any price series, with a test of how \"normal\" it really is",
+    "A portfolio tool: risk with correlation, the Sharpe ratio, the minimum-risk mix and a crisis stress test",
+    "An option pricer three ways (Black-Scholes, binomial tree, Monte Carlo) that agree with each other",
+    "A risk report: value at risk and expected shortfall three ways, with a backtest",
+    "A credit and bond desk: expected loss on a loan book, bond duration and convexity"
+   ],
+   "sections": 25,
+   "code_examples": 5,
+   "code_dirs": [
+    "code/tracks/T15-fin-eng"
+   ],
+   "has_check_yourself": true,
+   "words": 3433,
+   "prereqs": [
+    "C11"
+   ],
+   "section": "Build-along tracks by field",
+   "timeline_years": [
+    1952,
+    1973,
+    2008
+   ],
+   "floor": "1952",
+   "placed_by": "timeline"
   }
  ],
  "start_here": [
@@ -4714,14 +4902,29 @@
   },
   {
    "name": "Security",
-   "text": "M4, M8, M10 → C5, C10 → T8",
+   "text": "M4, M8, M10 → C5, C10 → T8 → T14",
    "books": [
     "M4",
     "M8",
     "M10",
     "C5",
     "C10",
-    "T8"
+    "T8",
+    "T14"
+   ]
+  },
+  {
+   "name": "Quant, risk and fintech",
+   "text": "M0, M11, M12 → G2 → C11 → T15 → T5 → T14 (sections 10 and 14)",
+   "books": [
+    "M0",
+    "M11",
+    "M12",
+    "G2",
+    "C11",
+    "T15",
+    "T5",
+    "T14"
    ]
   },
   {
@@ -4812,10 +5015,50 @@
    "group": "A to C"
   },
   {
+   "term": "Big O notation",
+   "definition": "how an algorithm's work grows with input size, such as O(n) or O(n log n).",
+   "books": [
+    "C3"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Binary search",
+   "definition": "finding an item in sorted data by repeatedly halving the range; about log₂ n checks.",
+   "books": [
+    "C3"
+   ],
+   "group": "A to C"
+  },
+  {
    "term": "Bit / byte",
    "definition": "one binary digit (0 or 1); a byte is 8 bits.",
    "books": [
     "M1"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Black-Scholes formula",
+   "definition": "a formula for the fair price of an option from the share price, strike, time, interest rate and volatility.",
+   "books": [
+    "T15"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Bombe / bomba",
+   "definition": "electromechanical machines that searched Enigma settings automatically; the Polish bomba came first (1938), the British Bombe followed (1940).",
+   "books": [
+    "C10"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Cache hit / miss",
+   "definition": "whether the data the CPU wants is already in its small fast memory (hit) or must be fetched from slower memory (miss).",
+   "books": [
+    "C4"
    ],
    "group": "A to C"
   },
@@ -4841,6 +5084,14 @@
    "definition": "predicting a category / a number / finding groups.",
    "books": [
     "M14"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Closure",
+   "definition": "a function that remembers the variables from where it was made.",
+   "books": [
+    "G3"
    ],
    "group": "A to C"
   },
@@ -4873,6 +5124,14 @@
    "definition": "how many tokens a model can look at in one go.",
    "books": [
     "M17"
+   ],
+   "group": "A to C"
+  },
+  {
+   "term": "Correlation",
+   "definition": "a number from -1 to +1 saying whether two things move together; it decides how much mixing assets lowers risk.",
+   "books": [
+    "T15"
    ],
    "group": "A to C"
   },
@@ -4910,10 +5169,26 @@
    "group": "D to L"
   },
   {
+   "term": "Dijkstra's algorithm",
+   "definition": "finds the cheapest path in a graph with non-negative edge weights.",
+   "books": [
+    "C3"
+   ],
+   "group": "D to L"
+  },
+  {
    "term": "DPO",
    "definition": "a simpler alternative to RLHF that learns directly from preferred vs rejected answers.",
    "books": [
     "M18"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Dynamic programming",
+   "definition": "solving a problem by storing answers to overlapping smaller problems.",
+   "books": [
+    "C3"
    ],
    "group": "D to L"
   },
@@ -4923,6 +5198,38 @@
    "books": [
     "M15",
     "M19"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Entropy (information)",
+   "definition": "the average information in an outcome, in bits; the limit on lossless compression.",
+   "books": [
+    "M1"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Event loop",
+   "definition": "how JavaScript runs one thing at a time, taking callbacks from queues.",
+   "books": [
+    "G3"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Exit code",
+   "definition": "the number a program returns when it finishes; 0 means success, anything else an error.",
+   "books": [
+    "M0"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Expected shortfall",
+   "definition": "the average loss on the worst days beyond the value at risk.",
+   "books": [
+    "T15"
    ],
    "group": "D to L"
   },
@@ -4948,6 +5255,14 @@
    "definition": "a model asking your code to run a function and give it the result.",
    "books": [
     "M20"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Generator",
+   "definition": "a Python function that uses yield to produce values one at a time instead of building a whole list.",
+   "books": [
+    "G2"
    ],
    "group": "D to L"
   },
@@ -4978,6 +5293,38 @@
    "group": "D to L"
   },
   {
+   "term": "Hamming code",
+   "definition": "an error-correcting code that adds parity bits so a single flipped bit can be found and fixed.",
+   "books": [
+    "M1"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Harvest now, decrypt later",
+   "definition": "recording encrypted data today to read it once a quantum computer exists.",
+   "books": [
+    "T14"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Index (database)",
+   "definition": "a sorted structure that lets a database jump to matching rows instead of reading the whole table.",
+   "books": [
+    "C8"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Induction (proof)",
+   "definition": "proving a statement for the first case, then from each case to the next.",
+   "books": [
+    "C1"
+   ],
+   "group": "D to L"
+  },
+  {
    "term": "Inference",
    "definition": "running a trained model to get answers, as opposed to training it.",
    "books": [
@@ -4987,10 +5334,26 @@
    "group": "D to L"
   },
   {
+   "term": "JOIN",
+   "definition": "an SQL operation that combines rows from two tables that match on a key.",
+   "books": [
+    "C8"
+   ],
+   "group": "D to L"
+  },
+  {
    "term": "Kubernetes",
    "definition": "software that runs and manages many containers across many machines.",
    "books": [
     "M13"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Learning with errors (LWE)",
+   "definition": "a hard problem of solving equations hidden by small noise; the base of ML-KEM and ML-DSA.",
+   "books": [
+    "T14"
    ],
    "group": "D to L"
   },
@@ -5060,6 +5423,22 @@
    "group": "M to R"
   },
   {
+   "term": "ML-KEM",
+   "definition": "the post-quantum key exchange standard (FIPS 203, 2024), built on module learning with errors.",
+   "books": [
+    "T14"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Mosca's inequality",
+   "definition": "if data lifetime plus migration time is longer than the time until a quantum computer, you are already at risk.",
+   "books": [
+    "T14"
+   ],
+   "group": "M to R"
+  },
+  {
    "term": "Multimodal",
    "definition": "handling more than one kind of input or output, such as text, images and audio.",
    "books": [
@@ -5080,6 +5459,14 @@
    "definition": "the single training task behind every GPT-style model.",
    "books": [
     "M17"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "NP-complete",
+   "definition": "problems whose answers are quick to check but, as far as anyone knows, slow to find.",
+   "books": [
+    "C7"
    ],
    "group": "M to R"
   },
@@ -5108,6 +5495,14 @@
    "group": "M to R"
   },
   {
+   "term": "Option",
+   "definition": "a contract giving the right, not the duty, to buy (call) or sell (put) at a set price.",
+   "books": [
+    "T15"
+   ],
+   "group": "M to R"
+  },
+  {
    "term": "Overfitting",
    "definition": "a model memorising its training data and doing badly on new data.",
    "books": [
@@ -5121,6 +5516,30 @@
    "books": [
     "M15",
     "M17"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "PATH",
+   "definition": "the list of folders the shell searches, in order, to find the program you typed.",
+   "books": [
+    "M0"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Post-quantum cryptography",
+   "definition": "public-key methods designed to resist attacks by quantum computers.",
+   "books": [
+    "T14"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Present value",
+   "definition": "what a future amount of money is worth today, after discounting.",
+   "books": [
+    "T15"
    ],
    "group": "M to R"
   },
@@ -5159,6 +5578,14 @@
    "group": "M to R"
   },
   {
+   "term": "Race condition",
+   "definition": "a bug where threads update shared data at the same time and lose changes.",
+   "books": [
+    "G1"
+   ],
+   "group": "M to R"
+  },
+  {
    "term": "RAG",
    "definition": "retrieval-augmented generation; finding relevant documents and giving them to the model.",
    "books": [
@@ -5171,6 +5598,14 @@
    "definition": "a model trained to think through a problem before answering.",
    "books": [
     "M18"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Recursion",
+   "definition": "a function that calls itself on a smaller version of the problem.",
+   "books": [
+    "C3"
    ],
    "group": "M to R"
   },
@@ -5213,6 +5648,22 @@
    "definition": "attention where a sequence looks at itself.",
    "books": [
     "M16"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Sharpe ratio",
+   "definition": "extra return over the risk-free rate, divided by volatility: return per unit of risk.",
+   "books": [
+    "T15"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Shor's algorithm",
+   "definition": "a quantum algorithm that factors large numbers quickly, which would break RSA and elliptic curves.",
+   "books": [
+    "T14"
    ],
    "group": "S to Z"
   },
@@ -5267,6 +5718,22 @@
    "group": "S to Z"
   },
   {
+   "term": "Two's complement",
+   "definition": "the standard way to store negative whole numbers in binary.",
+   "books": [
+    "M1"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Value at risk (VaR)",
+   "definition": "the loss you expect to exceed on only a small share of days, for example 1 day in 100.",
+   "books": [
+    "T15"
+   ],
+   "group": "S to Z"
+  },
+  {
    "term": "Vector database",
    "definition": "a database that finds items by closeness of their embeddings.",
    "books": [
@@ -5284,11 +5751,35 @@
    "group": "S to Z"
   },
   {
+   "term": "Virtual environment",
+   "definition": "a folder holding one project's own Python and packages, so projects don't clash.",
+   "books": [
+    "M0"
+   ],
+   "group": "S to Z"
+  },
+  {
    "term": "ViT",
    "definition": "vision transformer; treats image patches like words.",
    "books": [
     "M16",
     "M21"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Volatility",
+   "definition": "how much returns jump around, measured as their standard deviation.",
+   "books": [
+    "T15"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Window function",
+   "definition": "an SQL function that computes across related rows (a running total, a rank) without collapsing them.",
+   "books": [
+    "C8"
    ],
    "group": "S to Z"
   },
@@ -5299,6 +5790,12 @@
     "M15",
     "M19"
    ],
+   "group": "S to Z"
+  },
+  {
+   "term": "ZJIT",
+   "definition": "Ruby's newer just-in-time compiler, production-ready from Ruby 4.1 (December 2026).",
+   "books": [],
    "group": "S to Z"
   }
  ],
@@ -5328,7 +5825,18 @@
    "title": "About the daily notes"
   }
  ],
- "updates": [],
+ "updates": [
+  {
+   "date": "2026-12-31",
+   "title": "31 December 2026: a long-term kernel, faster Git and a smaller model",
+   "path": "content/updates/2026-12-31.md"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "30 December 2026: Ruby goes post-quantum, Linux heads to space",
+   "path": "content/updates/2026-12-30.md"
+  }
+ ],
  "paths": {
   "books": "content/books",
   "floors": "content/floors",
@@ -5372,24 +5880,26 @@
   "code/tracks/T10-embedded/README.md",
   "code/tracks/T11-kernel/README.md",
   "code/tracks/T12-cuda/README.md",
-  "code/tracks/T13-blender/README.md"
+  "code/tracks/T13-blender/README.md",
+  "code/tracks/T14-pqc/README.md",
+  "code/tracks/T15-fin-eng/README.md"
  ],
  "stats": {
   "floors": 92,
   "landings": 0,
   "floors_with_story": 92,
-  "floors_with_books": 68,
-  "events": 75,
-  "books": 54,
+  "floors_with_books": 73,
+  "events": 80,
+  "books": 56,
   "books_by_part": {
    "M": 25,
    "C": 11,
    "G": 5,
-   "T": 13
+   "T": 15
   },
   "books_placed_by_era": 0,
   "books_in_reference_wing": 3,
-  "glossary_terms": 67
+  "glossary_terms": 104
  },
  "warnings": []
 }

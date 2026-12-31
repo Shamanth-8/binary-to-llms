@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -86,6 +86,36 @@
 <li>Many languages in one model</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Build and share a small, well-documented data set for a language you speak, with a baseline.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Natural language processing lets computers work with human language: search, translation, chat, summaries. The first step is <strong>tokenising</strong>: splitting text into words or smaller pieces.</p>
+<p><strong>2. Confident.</strong> Classic NLP counts words (bag of words, TF-IDF) and uses simple models such as Naive Bayes, which still work well for spam and sentiment. <strong>Embeddings</strong> turn words into lists of numbers where similar meanings sit close together.</p>
+<p><strong>3. Advanced.</strong> Modern NLP uses <strong>transformers</strong> and large language models: pre-train on huge text, then fine-tune or prompt for a task. Advanced work covers evaluation, multilingual models (Indian languages included), and bias in training data.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: attention and model architecture, efficient training, retrieval-augmented generation, and how to evaluate language understanding honestly.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> math, re
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
+
+train = [(<span class="hljs-string">&quot;great food and fast delivery&quot;</span>, <span class="hljs-string">&quot;pos&quot;</span>), (<span class="hljs-string">&quot;loved the biryani&quot;</span>, <span class="hljs-string">&quot;pos&quot;</span>),
+         (<span class="hljs-string">&quot;cold food and late delivery&quot;</span>, <span class="hljs-string">&quot;neg&quot;</span>), (<span class="hljs-string">&quot;terrible service, never again&quot;</span>, <span class="hljs-string">&quot;neg&quot;</span>),
+         (<span class="hljs-string">&quot;fast and friendly&quot;</span>, <span class="hljs-string">&quot;pos&quot;</span>), (<span class="hljs-string">&quot;late and rude&quot;</span>, <span class="hljs-string">&quot;neg&quot;</span>)]
+words = <span class="hljs-keyword">lambda</span> t: re.findall(<span class="hljs-string">r&quot;[a-z]+&quot;</span>, t.lower())
+counts = {c: Counter() <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;pos&quot;</span>, <span class="hljs-string">&quot;neg&quot;</span>)}
+<span class="hljs-keyword">for</span> text, label <span class="hljs-keyword">in</span> train:
+    counts[label].update(words(text))
+vocab = <span class="hljs-built_in">set</span>(counts[<span class="hljs-string">&quot;pos&quot;</span>]) | <span class="hljs-built_in">set</span>(counts[<span class="hljs-string">&quot;neg&quot;</span>])
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">classify</span>(<span class="hljs-params">text</span>):                       <span class="hljs-comment"># Naive Bayes with add-one smoothing</span>
+    score = {}
+    <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> counts:
+        total = <span class="hljs-built_in">sum</span>(counts[c].values())
+        score[c] = <span class="hljs-built_in">sum</span>(math.log((counts[c][w] + <span class="hljs-number">1</span>) / (total + <span class="hljs-built_in">len</span>(vocab))) <span class="hljs-keyword">for</span> w <span class="hljs-keyword">in</span> words(text))
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">max</span>(score, key=score.get)
+
+<span class="hljs-keyword">for</span> review <span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;fast delivery, loved it&quot;</span>, <span class="hljs-string">&quot;food was cold and late&quot;</span>]:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{review!r}</span>: <span class="hljs-subst">{classify(review)}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The first review is labelled positive and the second negative, learned from six examples by counting words. Spam filters started this way.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">&#39;fast delivery, loved it&#39;: pos
+&#39;food was cold and late&#39;: neg</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Hugging Face Transformers</li>

@@ -87,7 +87,8 @@ for (const file of fs.readdirSync(DIR).filter((f) => f.endsWith(".md")).sort()) 
   const pairs = blocks.map((b, i) => ({ ...b, want: blocks[i + 1] && blocks[i + 1].lang === "text" && !md.slice(b.end, blocks[i + 1].start).trim() ? blocks[i + 1].code : null }));
   const missing = new Set();
   const can = (lang) => RUN[lang] && !RUN[lang].need.some((n) => !has(n, RUN[lang].args) && missing.add(n));
-  const sql = pairs.filter((b) => b.lang === "sql");
+  // Examples followed by "What you should see" stand alone, with their own tables and output style.
+  const sql = pairs.filter((b) => b.lang === "sql" && !/^\s*\*\*What you should see/.test(md.slice(b.end)));
   if (sql.some((b) => b.want !== null) && can("sql")) {
     jobs.push(async () => {
       const db = path.join(TMP, `${page}.db`);

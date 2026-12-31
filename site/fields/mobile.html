@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -86,6 +86,34 @@
 <li>Privacy of sensors and app data</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Measure how much battery three designs of the same feature use, and explain the result.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Mobile development builds apps for phones and tablets. Android apps are written in Kotlin, iPhone apps in Swift, and cross-platform tools (Flutter, React Native) build both from one code base.</p>
+<p><strong>2. Confident.</strong> Phones are different from computers: small screens, touch, a battery to save, patchy networks and strict app stores. Learn layouts, navigation between screens, lists, and fetching data from an API.</p>
+<p><strong>3. Advanced.</strong> Advanced work: offline storage and sync, push notifications, permissions and privacy, performance on cheap phones, accessibility, and automated testing and release (see Mobile DevOps).</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: platform internals, energy-aware design, on-device ML and large-scale app architecture (see T3).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># Offline-first: save actions locally, then sync when the network comes back.</span>
+queue, server = [], []
+network_up = [<span class="hljs-literal">False</span>, <span class="hljs-literal">False</span>, <span class="hljs-literal">True</span>, <span class="hljs-literal">True</span>]            <span class="hljs-comment"># signal over four moments</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">tap</span>(<span class="hljs-params">action</span>):
+    queue.append(action)                           <span class="hljs-comment"># the app reacts instantly</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;tapped: <span class="hljs-subst">{action:<span class="hljs-number">18</span>}</span> (queued: <span class="hljs-subst">{<span class="hljs-built_in">len</span>(queue)}</span>)&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">sync</span>(<span class="hljs-params">moment</span>):
+    <span class="hljs-keyword">if</span> network_up[moment] <span class="hljs-keyword">and</span> queue:
+        server.extend(queue); queue.clear()
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;moment <span class="hljs-subst">{moment}</span>: network back, synced -&gt; server has <span class="hljs-subst">{<span class="hljs-built_in">len</span>(server)}</span> actions&quot;</span>)
+
+<span class="hljs-keyword">for</span> moment, action <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>([<span class="hljs-string">&quot;like photo&quot;</span>, <span class="hljs-string">&quot;add to cart&quot;</span>, <span class="hljs-string">&quot;send message&quot;</span>, <span class="hljs-literal">None</span>]):
+    <span class="hljs-keyword">if</span> action:
+        tap(action)
+    sync(moment)</code></pre></div>
+<p><strong>What you should see:</strong> Taps work instantly even with no signal; the queued actions reach the server as soon as the network returns. Good apps feel fast because of this pattern.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">tapped: like photo         (queued: 1)
+tapped: add to cart        (queued: 2)
+tapped: send message       (queued: 3)
+moment 2: network back, synced -&gt; server has 3 actions</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Android Studio</li>

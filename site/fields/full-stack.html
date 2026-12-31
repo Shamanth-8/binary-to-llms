@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -86,6 +86,35 @@
 <li>Run a measured experiment on users with consent</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Build a notes app two people can edit at once, even offline, and prove that both copies end up the same.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> A full-stack developer builds the whole app: the page in the browser, the server, and the database. The skill is understanding how a click becomes a request, a query, a response and an updated screen.</p>
+<p><strong>2. Confident.</strong> Start with one simple stack (for example React or plain HTML, a Python or Node API, and PostgreSQL or SQLite) and build complete small apps: a to-do list, a booking form, a blog with login.</p>
+<p><strong>3. Advanced.</strong> Advanced work: authentication and sessions, file uploads, deployment, background jobs, testing across layers, and performance from database index to browser cache.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: architecture for large products, real-time collaboration, offline-first apps and the trade-offs of different stacks.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> sqlite3, json
+
+<span class="hljs-comment"># One request through the whole stack: form -&gt; API -&gt; database -&gt; JSON -&gt; page.</span>
+db = sqlite3.connect(<span class="hljs-string">&quot;:memory:&quot;</span>)
+db.execute(<span class="hljs-string">&quot;CREATE TABLE bookings (id INTEGER PRIMARY KEY, name TEXT, seats INTEGER)&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">api_create_booking</span>(<span class="hljs-params">body</span>):                         <span class="hljs-comment"># back end</span>
+    data = json.loads(body)
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> data.get(<span class="hljs-string">&quot;name&quot;</span>) <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> <span class="hljs-number">1</span> &lt;= data.get(<span class="hljs-string">&quot;seats&quot;</span>, <span class="hljs-number">0</span>) &lt;= <span class="hljs-number">6</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">400</span>, {<span class="hljs-string">&quot;error&quot;</span>: <span class="hljs-string">&quot;name and 1 to 6 seats needed&quot;</span>}
+    cur = db.execute(<span class="hljs-string">&quot;INSERT INTO bookings (name, seats) VALUES (?, ?)&quot;</span>, (data[<span class="hljs-string">&quot;name&quot;</span>], data[<span class="hljs-string">&quot;seats&quot;</span>]))
+    <span class="hljs-keyword">return</span> <span class="hljs-number">201</span>, {<span class="hljs-string">&quot;id&quot;</span>: cur.lastrowid, **data}
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">page_after</span>(<span class="hljs-params">status, reply</span>):                        <span class="hljs-comment"># front end</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;Booked! Ref #<span class="hljs-subst">{reply[<span class="hljs-string">&#x27;id&#x27;</span>]}</span> for <span class="hljs-subst">{reply[<span class="hljs-string">&#x27;seats&#x27;</span>]}</span> seats.&quot;</span> <span class="hljs-keyword">if</span> status == <span class="hljs-number">201</span> <span class="hljs-keyword">else</span> <span class="hljs-string">f&quot;Sorry: <span class="hljs-subst">{reply[<span class="hljs-string">&#x27;error&#x27;</span>]}</span>&quot;</span>
+
+<span class="hljs-keyword">for</span> form <span class="hljs-keyword">in</span> [<span class="hljs-string">&#x27;{&quot;name&quot;: &quot;Asha&quot;, &quot;seats&quot;: 2}&#x27;</span>, <span class="hljs-string">&#x27;{&quot;name&quot;: &quot;&quot;, &quot;seats&quot;: 9}&#x27;</span>]:
+    <span class="hljs-built_in">print</span>(page_after(*api_create_booking(form)))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;database now holds:&quot;</span>, db.execute(<span class="hljs-string">&quot;SELECT * FROM bookings&quot;</span>).fetchall())</code></pre></div>
+<p><strong>What you should see:</strong> A good booking flows through every layer and is saved; a bad one is rejected by the server with a clear message shown to the user.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Booked! Ref #1 for 2 seats.
+Sorry: name and 1 to 6 seats needed
+database now holds: [(1, &#39;Asha&#39;, 2)]</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Next.js or Django</li>

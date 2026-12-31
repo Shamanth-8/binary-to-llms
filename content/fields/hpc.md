@@ -54,6 +54,48 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Scale one solver from 1 to as many cores as you can use and explain exactly where it stops improving.
 
+## Learn it, level by level
+
+**1. Beginner.** High-performance computing (HPC) solves problems too big for one machine: weather forecasts, drug design, training giant AI models. Supercomputers join thousands of nodes with very fast networks.
+
+**2. Confident.** Two ideas matter first: **parallelism** (split the work) and **Amdahl's law** (the part you cannot split limits your speed-up). Learn processes and threads, then MPI for many machines and OpenMP for many cores.
+
+**3. Advanced.** Advanced topics: domain decomposition, load balancing, communication costs, GPU clusters, job schedulers (Slurm), and profiling at scale.
+
+**4. Master's level.** Master's level: exascale algorithms, fault tolerance, energy-aware computing and scientific software engineering.
+
+## See it in code
+
+```python
+from concurrent.futures import ProcessPoolExecutor
+import time
+
+def count_primes(span):
+    lo, hi = span
+    return sum(all(n % d for d in range(2, int(n ** 0.5) + 1)) for n in range(max(lo, 2), hi))
+
+if __name__ == "__main__":
+    N, parts = 200_000, 4
+    spans = [(i * N // parts, (i + 1) * N // parts) for i in range(parts)]
+    t = time.perf_counter(); serial = sum(map(count_primes, spans)); t1 = time.perf_counter() - t
+    t = time.perf_counter()
+    with ProcessPoolExecutor(parts) as ex:
+        parallel = sum(ex.map(count_primes, spans))
+    t2 = time.perf_counter() - t
+    print(f"primes below {N:,}: {serial} (serial {t1:.2f}s) = {parallel} (4 processes {t2:.2f}s)")
+    for p in (0.5, 0.9, 0.99):
+        print(f"Amdahl: if {p:.0%} of a job is parallel, 1,000 cores give at most {1 / ((1 - p) + p / 1000):.0f}x")
+```
+
+**What you should see:** The same count, done faster with four processes (the exact times depend on your machine), then Amdahl's law: even with 1,000 cores, a job that is 90% parallel speeds up only about 10 times.
+
+```text
+primes below 200,000: 17984 (serial 0.26s) = 17984 (4 processes 0.10s)
+Amdahl: if 50% of a job is parallel, 1,000 cores give at most 2x
+Amdahl: if 90% of a job is parallel, 1,000 cores give at most 10x
+Amdahl: if 99% of a job is parallel, 1,000 cores give at most 91x
+```
+
 ## Tools you will meet
 
 - MPI

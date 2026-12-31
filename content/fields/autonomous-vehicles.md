@@ -56,6 +56,59 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Build ten rare scenarios in a simulator and find which part of your system fails first.
 
+## Learn it, level by level
+
+**1. Beginner.** Autonomous vehicles (self-driving cars, drones, delivery robots) sense their surroundings, work out where they are, plan a path and control their motors, many times a second.
+
+**2. Confident.** Learn the pipeline: **perception** (cameras, lidar, radar), **localisation** (GPS plus sensors), **planning** (a safe path) and **control** (steering, speed). Simulators such as CARLA let you try it safely.
+
+**3. Advanced.** Advanced work: sensor fusion with Kalman filters, path-planning algorithms (A*, sampling-based planners), predicting what other road users will do, and testing for rare situations.
+
+**4. Master's level.** Master's level: end-to-end learning, safety verification, and the ethics and regulation of autonomy.
+
+## See it in code
+
+```python
+import heapq
+
+# A* path-finding on a small map: S = start, G = goal, # = obstacle.
+grid = ["S..#....",
+        ".#.#.##.",
+        ".#...#..",
+        ".####.#.",
+        "......#G"]
+rows, cols = len(grid), len(grid[0])
+start, goal = (0, 0), (4, 7)
+h = lambda p: abs(p[0] - goal[0]) + abs(p[1] - goal[1])
+frontier, came, cost = [(h(start), start)], {start: None}, {start: 0}
+while frontier:
+    _, cur = heapq.heappop(frontier)
+    if cur == goal:
+        break
+    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        nxt = (cur[0] + dr, cur[1] + dc)
+        if 0 <= nxt[0] < rows and 0 <= nxt[1] < cols and grid[nxt[0]][nxt[1]] != "#" and cost[cur] + 1 < cost.get(nxt, 99):
+            cost[nxt], came[nxt] = cost[cur] + 1, cur
+            heapq.heappush(frontier, (cost[nxt] + h(nxt), nxt))
+path, p = set(), goal
+while p:
+    path.add(p); p = came[p]
+for r in range(rows):
+    print("".join("*" if (r, c) in path and grid[r][c] == "." else grid[r][c] for c in range(cols)))
+print("steps:", cost[goal])
+```
+
+**What you should see:** The shortest route from S to G, drawn with stars, avoiding every obstacle. Robot and game path-finding both start from A*.
+
+```text
+S**#****
+.#*#*##*
+.#***#.*
+.####.#*
+......#G
+steps: 15
+```
+
 ## Tools you will meet
 
 - CARLA

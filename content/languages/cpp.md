@@ -191,6 +191,10 @@ Compile errors in C++ can run to a hundred lines. Fix **only the first one**, th
 
 **You are ready for level 2 when** you can write, without looking, a function that returns the largest number in a vector.
 
+#### Theory recap
+
+C++ adds classes, templates and a big standard library to C, while staying fast. Games, browsers, trading systems and engines use it. Start with types, loops, functions, `std::string` and `std::vector`.
+
 ### Level 2: Confident
 
 #### Classes that keep their promises
@@ -298,6 +302,58 @@ be=1 to=2
 
 > **Warning:** Adding to a vector can move it to a new place in memory. References and iterators to its items then point at the old place. Do not hold on to them while you add.
 
+#### Theory recap
+
+Learn classes, references, the standard containers (`vector`, `map`, `unordered_map`) and algorithms (`sort`, `find_if`), and **RAII**: objects that clean up after themselves when they go out of scope.
+
+#### Another program to read
+
+```cpp
+#include <algorithm>
+#include <iostream>
+#include <memory>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+struct Train {
+    std::string name;
+    int minutes;
+    ~Train() { std::cout << "  (freed " << name << ")\n"; }   // RAII: cleanup is automatic
+};
+
+int main() {
+    std::vector<std::unique_ptr<Train>> trains;
+    trains.push_back(std::make_unique<Train>(Train{"Shatabdi", 300}));
+    trains.push_back(std::make_unique<Train>(Train{"Vande Bharat", 270}));
+    trains.push_back(std::make_unique<Train>(Train{"Express", 420}));
+
+    std::sort(trains.begin(), trains.end(),
+              [](const auto& a, const auto& b) { return a->minutes < b->minutes; });
+    for (const auto& t : trains) std::cout << t->name << ": " << t->minutes << " min\n";
+
+    std::unordered_map<std::string, int> fares{{"sleeper", 450}, {"AC 3-tier", 1150}};
+    std::cout << "AC 3-tier fare: Rs " << fares["AC 3-tier"] << "\n";
+    std::cout << "leaving main...\n";
+}
+```
+
+**What you should see:** Trains sorted by travel time with a lambda, a quick map lookup, and then each train freed automatically when the program ends: no `delete` anywhere.
+
+```text
+  (freed Shatabdi)
+  (freed Vande Bharat)
+  (freed Express)
+Vande Bharat: 270 min
+Shatabdi: 300 min
+Express: 420 min
+AC 3-tier fare: Rs 1150
+leaving main...
+  (freed Vande Bharat)
+  (freed Shatabdi)
+  (freed Express)
+```
+
 ### Level 3: Advanced
 
 #### Moving instead of copying
@@ -383,6 +439,10 @@ int main() {
 
 Test with `-fsanitize=address,undefined`, and separately with `-fsanitize=thread`. Measure speed with `-O2`, never without it. A profiler such as `perf` shows where time goes. Often the winner is memory layout: a vector of values beats a list of scattered nodes, because the processor's cache loads neighbours together.
 
+#### Theory recap
+
+Advanced C++: smart pointers (`unique_ptr`, `shared_ptr`), move semantics, templates and concepts, lambdas, concurrency, and modern C++17 and C++20 style.
+
 ### Level 4: Master's level
 
 Here you stop asking "how do I use it?" and ask "why does it behave like this, and could it be different?"
@@ -427,6 +487,10 @@ Reports from large projects say that most of their serious security bugs were me
 - Which parts of a large program cause most of its compile time?
 
 **A master's-size project:** Build a small container library and compare it with the standard one for speed and error messages. Fix your benchmark before you tune anything. For the messages, give five people the same broken programs and time them.
+
+#### Theory recap
+
+The memory model, template metaprogramming, compiler behaviour and high-performance design (see M6).
 
 ## Project: a bank with a history, step by step
 

@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,31 @@
 <li>Learned models of physics</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Solve one equation with three methods and show how error shrinks as the step gets smaller.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> Scientific computing runs experiments inside a computer: weather, epidemics, bridges, molecules. It turns equations from science into numbers a computer can step through.</p>
+<p><strong>2. Confident.</strong> Learn NumPy and plotting, how to turn a rate of change into small time steps (<strong>numerical integration</strong>), and why step size matters for accuracy and stability. Always check results against a case you can solve by hand.</p>
+<p><strong>3. Advanced.</strong> Advanced work: solving differential equations, linear algebra at scale, Monte Carlo methods, uncertainty, and making simulations fast with vectorisation, compiled code or GPUs.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: numerical analysis, finite elements, high-performance simulation and machine learning surrogates for expensive models.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># An epidemic model (SIR) stepped through time: Susceptible, Infected, Recovered.</span>
+N, I, R = <span class="hljs-number">1_000_000</span>, <span class="hljs-number">10</span>, <span class="hljs-number">0</span>
+S = N - I
+beta, gamma, dt = <span class="hljs-number">0.3</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">1.0</span>                    <span class="hljs-comment"># infection and recovery rates per day</span>
+peak = (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>)
+<span class="hljs-keyword">for</span> day <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">161</span>):
+    new_inf = beta * S * I / N * dt
+    new_rec = gamma * I * dt
+    S, I, R = S - new_inf, I + new_inf - new_rec, R + new_rec
+    peak = <span class="hljs-built_in">max</span>(peak, (I, day))
+    <span class="hljs-keyword">if</span> day % <span class="hljs-number">40</span> == <span class="hljs-number">0</span>:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;day <span class="hljs-subst">{day:<span class="hljs-number">3</span>}</span>: infected <span class="hljs-subst">{I:<span class="hljs-number">9</span>,<span class="hljs-number">.0</span>f}</span>  recovered <span class="hljs-subst">{R:<span class="hljs-number">9</span>,<span class="hljs-number">.0</span>f}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;peak of <span class="hljs-subst">{peak[<span class="hljs-number">0</span>]:,<span class="hljs-number">.0</span>f}</span> infected on day <span class="hljs-subst">{peak[<span class="hljs-number">1</span>]}</span>; R0 = beta / gamma = <span class="hljs-subst">{beta / gamma:<span class="hljs-number">.1</span>f}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Infections rise, peak around day 66 and fall as people recover. Change <code>beta</code> (for example with masks or distancing) and watch the peak move and shrink.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">day  40: infected    14,303  recovered     7,253
+day  80: infected   169,079  recovered   726,840
+day 120: infected     5,987  recovered   939,529
+day 160: infected       180  recovered   946,457
+peak of 312,358 infected on day 66; R0 = beta / gamma = 3.0</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>NumPy and SciPy</li>
@@ -112,7 +137,7 @@
 </div>
 <aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/frontier.html">11: The frontier</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/julia.html">Julia</a>, <a href="../languages/fortran.html">Fortran</a>, <a href="../languages/python.html">Python</a>, <a href="../languages/matlab.html">MATLAB</a>, <a href="../languages/cpp.html">C++</a></dd></div></dl>
 
-<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a></div></aside></div>
+<h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a><a class="chip chip-topic" href="../fields/financial-engineering.html" data-book="F:financial-engineering" title="Maths and code that price money, measure risk and keep banks standing."><span class="chip-title">Financial engineering</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-C" href="../books/C11.html" data-book="C11">
 <span class="book-spine" aria-hidden="true"><span>C11</span></span>
 <span class="book-body"><span class="book-top"><span class="book-id">C11</span></span>

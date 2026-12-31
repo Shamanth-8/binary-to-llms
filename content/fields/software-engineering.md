@@ -56,6 +56,46 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Test one common belief about good code using data from open-source projects.
 
+## Learn it, level by level
+
+**1. Beginner.** Software engineering is building software with other people that still works years later. Code is read far more often than it is written, so clarity beats cleverness.
+
+**2. Confident.** Core habits: version control, small focused functions, meaningful names, **automated tests**, code review, and writing down decisions. Learn to break a big task into small changes that each keep the program working.
+
+**3. Advanced.** Advanced work: design principles (cohesion, coupling, SOLID), refactoring safely, managing technical debt, estimation, and working in a team process such as Scrum or Kanban.
+
+**4. Master's level.** Master's level: empirical software engineering research, large-scale codebases, and how AI coding tools change the work.
+
+## See it in code
+
+```python
+import unittest
+
+def gst_inclusive(price, rate=0.18):
+    """Price including GST, rounded to the paisa."""
+    if price < 0:
+        raise ValueError("price cannot be negative")
+    return round(price * (1 + rate), 2)
+
+class TestGst(unittest.TestCase):
+    def test_standard_rate(self):
+        self.assertEqual(gst_inclusive(100), 118.0)
+    def test_other_rate(self):
+        self.assertEqual(gst_inclusive(200, rate=0.05), 210.0)
+    def test_negative_rejected(self):
+        with self.assertRaises(ValueError):
+            gst_inclusive(-1)
+
+result = unittest.TextTestRunner(verbosity=0).run(unittest.defaultTestLoader.loadTestsFromTestCase(TestGst))
+print("all tests passed" if result.wasSuccessful() else "some tests failed")
+```
+
+**What you should see:** Three tests run and pass. When someone changes `gst_inclusive` later, these tests say at once whether they broke it. That safety net is what lets teams change code with confidence.
+
+```text
+all tests passed
+```
+
 ## Tools you will meet
 
 - Git

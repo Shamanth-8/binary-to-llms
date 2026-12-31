@@ -56,6 +56,46 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Reproduce the main table of one paper and report every place your numbers differ.
 
+## Learn it, level by level
+
+**1. Beginner.** Machine learning means learning a rule from examples instead of writing it by hand. In **supervised** learning every example has an answer (spam or not, a price); in **unsupervised** learning the program finds groups by itself.
+
+**2. Confident.** Split data into **training** and **test** sets and judge only on the test set. Know the basic models: linear and logistic regression, decision trees, k-nearest neighbours, k-means. **Overfitting** is memorising the training data instead of learning the pattern.
+
+**3. Advanced.** Advanced practice: feature engineering, cross-validation, regularisation, ensembles (random forests, gradient boosting), metrics that fit the problem (precision, recall, AUC), and handling data that drifts over time.
+
+**4. Master's level.** Master's level: learning theory (bias and variance, generalisation bounds), probabilistic models, optimisation, and fairness and robustness.
+
+## See it in code
+
+```python
+import random
+random.seed(3)
+
+# Made-up fruit: (weight in grams, sweetness 1-10) -> label
+def fruit(kind):
+    return ((random.gauss(150, 20), random.gauss(7, 1)), "apple") if kind == 0 else \
+           ((random.gauss(120, 15), random.gauss(4, 1)), "lemon")
+data = [fruit(i % 2) for i in range(200)]
+train, test = data[:150], data[150:]
+
+def knn(point, k=5):
+    near = sorted(train, key=lambda ex: (ex[0][0] - point[0]) ** 2 / 400 + (ex[0][1] - point[1]) ** 2)[:k]
+    labels = [label for _, label in near]
+    return max(set(labels), key=labels.count)
+
+correct = sum(knn(x) == y for x, y in test)
+print(f"k-nearest neighbours: {correct}/{len(test)} test fruits labelled correctly")
+print("a 140 g fruit with sweetness 6.5 looks like an", knn((140, 6.5)))
+```
+
+**What you should see:** Most test fruits labelled correctly by looking at the five most similar training fruits, and a sensible guess for a new one. That is supervised learning in twelve lines.
+
+```text
+k-nearest neighbours: 47/50 test fruits labelled correctly
+a 140 g fruit with sweetness 6.5 looks like an apple
+```
+
 ## Tools you will meet
 
 - scikit-learn

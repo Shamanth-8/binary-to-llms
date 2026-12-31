@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -86,6 +86,37 @@
 <li>Scaling laws and efficient training</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Remove one part of a published model, retrain it at small scale and measure what that part was worth.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> A neural network is many simple units in layers. Each unit multiplies its inputs by <strong>weights</strong>, adds them, and passes the result through a bend such as ReLU. Stack enough layers and the network can recognise faces, voices and words.</p>
+<p><strong>2. Confident.</strong> Training means nudging the weights to reduce a <strong>loss</strong> (how wrong the network is). <strong>Backpropagation</strong> works out which way to nudge each weight, and <strong>gradient descent</strong> takes small steps downhill. Use frameworks like PyTorch once you understand this loop.</p>
+<p><strong>3. Advanced.</strong> Advanced work: convolutional networks for images, transformers for text, normalisation, dropout, learning-rate schedules, transfer learning from pre-trained models, and training on GPUs.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: optimisation theory, generalisation in over-parameterised networks, scaling laws, interpretability and efficient architectures.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> math, random
+random.seed(<span class="hljs-number">0</span>)
+
+<span class="hljs-comment"># One neuron learns the OR function with gradient descent.</span>
+data = [((<span class="hljs-number">0</span>, <span class="hljs-number">0</span>), <span class="hljs-number">0</span>), ((<span class="hljs-number">0</span>, <span class="hljs-number">1</span>), <span class="hljs-number">1</span>), ((<span class="hljs-number">1</span>, <span class="hljs-number">0</span>), <span class="hljs-number">1</span>), ((<span class="hljs-number">1</span>, <span class="hljs-number">1</span>), <span class="hljs-number">1</span>)]
+w1, w2, b, lr = random.random(), random.random(), <span class="hljs-number">0.0</span>, <span class="hljs-number">1.0</span>
+sigmoid = <span class="hljs-keyword">lambda</span> z: <span class="hljs-number">1</span> / (<span class="hljs-number">1</span> + math.exp(-z))
+
+<span class="hljs-keyword">for</span> epoch <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2001</span>):
+    loss = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> (x1, x2), y <span class="hljs-keyword">in</span> data:
+        p = sigmoid(w1 * x1 + w2 * x2 + b)
+        loss += (p - y) ** <span class="hljs-number">2</span>
+        grad = <span class="hljs-number">2</span> * (p - y) * p * (<span class="hljs-number">1</span> - p)          <span class="hljs-comment"># backpropagation through the sigmoid</span>
+        w1, w2, b = w1 - lr * grad * x1, w2 - lr * grad * x2, b - lr * grad
+    <span class="hljs-keyword">if</span> epoch % <span class="hljs-number">500</span> == <span class="hljs-number">0</span>:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;epoch <span class="hljs-subst">{epoch:<span class="hljs-number">4</span>}</span>: loss <span class="hljs-subst">{loss:<span class="hljs-number">.4</span>f}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;predictions:&quot;</span>, [<span class="hljs-built_in">round</span>(sigmoid(w1 * a + w2 * c + b), <span class="hljs-number">2</span>) <span class="hljs-keyword">for</span> (a, c), _ <span class="hljs-keyword">in</span> data])</code></pre></div>
+<p><strong>What you should see:</strong> The loss falls steadily and the predictions end close to 0, 1, 1, 1. Every large network trains with this same loop, scaled up to billions of weights.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">epoch    0: loss 0.5060
+epoch  500: loss 0.0053
+epoch 1000: loss 0.0025
+epoch 1500: loss 0.0016
+epoch 2000: loss 0.0012
+predictions: [0.03, 0.98, 0.98, 1.0]</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>PyTorch</li>

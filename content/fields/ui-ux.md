@@ -56,6 +56,39 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Run a controlled comparison of two menu designs with at least twelve people and report the uncertainty honestly.
 
+## Learn it, level by level
+
+**1. Beginner.** UI (user interface) is how a product looks; UX (user experience) is how it feels to use. Good design makes the right action obvious and mistakes hard, for everyone including first-time users.
+
+**2. Confident.** Learn the basics: visual hierarchy, spacing, contrast, consistent patterns, clear labels and feedback after every action. Sketch, then make clickable prototypes (Figma), then **test with real users**, which beats arguing about opinions.
+
+**3. Advanced.** Advanced work: user research, information architecture, design systems, accessibility, measuring with analytics and A/B tests, and writing the words in the interface (UX writing).
+
+**4. Master's level.** Master's level: human-computer interaction research, cognitive psychology and design for new interfaces such as voice and AR.
+
+## See it in code
+
+```python
+# Fitts's law: how long it takes to hit a button depends on its distance and size.
+from math import log2
+
+def time_ms(distance_px, width_px, a=50, b=150):     # a and b are typical made-up constants
+    return a + b * log2(distance_px / width_px + 1)
+
+for name, dist, width in [("small far 'Pay' button", 600, 24),
+                          ("big near 'Pay' button", 200, 96),
+                          ("tiny 'x' close icon", 400, 12)]:
+    print(f"{name:24}: about {time_ms(dist, width):4.0f} ms to reach")
+```
+
+**What you should see:** Bigger, closer buttons are faster to hit, and tiny targets are slow and error-prone, especially on phones. This is why main actions get large buttons.
+
+```text
+small far 'Pay' button  : about  755 ms to reach
+big near 'Pay' button   : about  294 ms to reach
+tiny 'x' close icon     : about  815 ms to reach
+```
+
 ## Tools you will meet
 
 - Figma

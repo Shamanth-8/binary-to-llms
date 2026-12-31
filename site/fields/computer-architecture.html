@@ -13,9 +13,11 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-topic" data-up="library/foundations.html" data-down="index.html" data-next="fields/algorithms.html" data-level="1">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -43,9 +45,9 @@
 <div class="open-cover leather-3" aria-hidden="true"><span>Computer architecture</span></div>
 <article class="topic-page">
 <header class="topic-head"><h1>Computer architecture</h1><p class="lead">How a processor is organised, and why some code runs faster than other code.</p></header>
-<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-and-phd-level">Master&#39;s and PhD</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>A computer is a small set of parts working in step: a processor that follows instructions, fast little memories called caches, and slower main memory. Architects decide how those parts are arranged. Knowing the layout explains why two programs that do the same sum can differ greatly in speed.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A cook keeps salt on the counter, vegetables in the fridge and spare rice in the storeroom. Caches do the same for data.</p>
 </blockquote>
@@ -66,25 +68,244 @@
 <li>Measure how caches change speed</li>
 </ol>
 <p><strong>Build this first:</strong> Build a 4-bit adder in Logisim, then a tiny CPU that can add two numbers.</p>
+<h4 id="theory">Theory<a class="h-anchor" href="#theory" aria-label="Link to this section">#</a></h4>
+<p>Every computer, from a phone to a supercomputer, has the same parts. The <strong>CPU</strong> (processor) follows instructions. <strong>Memory</strong> (RAM) holds the instructions and data that are being used right now. <strong>Storage</strong> (an SSD or hard disk) keeps files when the power is off. <strong>Input and output</strong> devices connect it to the world: screen, keyboard, network, sensors.</p>
+<p>Inside, everything is <strong>binary</strong>: on or off, 1 or 0. Eight bits make a <strong>byte</strong>, which can hold a number from 0 to 255 or one letter of English text. Bigger numbers, pictures and sound are just more bytes with an agreed meaning.</p>
+<p>The CPU runs one loop forever: <strong>fetch</strong> the next instruction from memory, <strong>decode</strong> what it means, <strong>execute</strong> it, then move on. Instructions are tiny: add two numbers, copy a value, jump to another instruction if a value is zero. A <strong>clock</strong> ticks billions of times a second to keep every step in time; 3 GHz means 3 billion ticks per second.</p>
+<p>The CPU keeps a few values in <strong>registers</strong>, its own tiny, very fast storage. Memory is much slower than the CPU, and storage is slower still, which is why the hardware tries hard to keep useful data close.</p>
+<h4 id="worked-example">Worked example<a class="h-anchor" href="#worked-example" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> When you tap the calculator app on your phone and work out 1 + 2 + 3 + 4 + 5, the CPU does it as a short list of very small steps.</p>
+</blockquote>
+<ol>
+<li>Put 0 in a register as the running total, and 5 in another as a counter.</li>
+<li>Add the counter to the total.</li>
+<li>Take 1 off the counter.</li>
+<li>If the counter is not 0, jump back to step 2.</li>
+<li>Stop: the total is 15. The CPU below runs exactly this program.</li>
+</ol>
+<h4 id="code">Code<a class="h-anchor" href="#code" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A tiny CPU with 2 registers and 5 instructions: it adds 1+2+...+5.</span>
+program = [
+    (<span class="hljs-string">&quot;SET&quot;</span>, <span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-number">0</span>),      <span class="hljs-comment"># A = running total</span>
+    (<span class="hljs-string">&quot;SET&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-number">5</span>),      <span class="hljs-comment"># B = counter</span>
+    (<span class="hljs-string">&quot;ADD&quot;</span>, <span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>),    <span class="hljs-comment"># A = A + B          &lt;- address 2</span>
+    (<span class="hljs-string">&quot;DEC&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-literal">None</span>),   <span class="hljs-comment"># B = B - 1</span>
+    (<span class="hljs-string">&quot;JNZ&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-number">2</span>),      <span class="hljs-comment"># if B != 0 jump back to address 2</span>
+    (<span class="hljs-string">&quot;HALT&quot;</span>, <span class="hljs-literal">None</span>, <span class="hljs-literal">None</span>),
+]
+reg, pc, cycles = {<span class="hljs-string">&quot;A&quot;</span>: <span class="hljs-number">0</span>, <span class="hljs-string">&quot;B&quot;</span>: <span class="hljs-number">0</span>}, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+<span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+    op, x, y = program[pc]            <span class="hljs-comment"># fetch and decode</span>
+    cycles += <span class="hljs-number">1</span>
+    pc += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">if</span> op == <span class="hljs-string">&quot;SET&quot;</span>: reg[x] = y        <span class="hljs-comment"># execute</span>
+    <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;ADD&quot;</span>: reg[x] += reg[y]
+    <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;DEC&quot;</span>: reg[x] -= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;JNZ&quot;</span> <span class="hljs-keyword">and</span> reg[x] != <span class="hljs-number">0</span>: pc = y
+    <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;HALT&quot;</span>: <span class="hljs-keyword">break</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;A = <span class="hljs-subst">{reg[<span class="hljs-string">&#x27;A&#x27;</span>]}</span> after <span class="hljs-subst">{cycles}</span> instructions&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;the number 15 in binary:&quot;</span>, <span class="hljs-built_in">format</span>(<span class="hljs-number">15</span>, <span class="hljs-string">&quot;08b&quot;</span>), <span class="hljs-string">&quot;| the letter A as a byte:&quot;</span>, <span class="hljs-built_in">format</span>(<span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;A&quot;</span>), <span class="hljs-string">&quot;08b&quot;</span>))</code></pre></div>
+<p><strong>What you should see:</strong> <code>A = 15 after 18 instructions</code>, then 15 and the letter A written as 8-bit bytes. Real CPUs run this same loop billions of times a second.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">A = 15 after 18 instructions
+the number 15 in binary: 00001111 | the letter A as a byte: 01000001</code></pre></div>
+<h4 id="try-it-yourself">Try it yourself<a class="h-anchor" href="#try-it-yourself" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>How many different values can one byte hold? <details class="answer"><summary>Show answer</summary><span>256, from 0 to 255, because 8 bits give 2^8 combinations</span></details></li>
+<li>Change the program to add 1 to 10. What is A, and how many instructions run? <details class="answer"><summary>Show answer</summary><span>set B to 10; A becomes 55 and 33 instructions run (2 setup, 3 per loop round times 10, plus HALT)</span></details></li>
+</ol>
+<h4 id="common-mistakes">Common mistakes<a class="h-anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Mixing up memory (RAM, fast and temporary) with storage (SSD, slower and permanent).</li>
+<li>Thinking a higher clock speed always means a faster computer; work done per tick and waiting for memory matter as much.</li>
+<li>Believing computers understand numbers or text directly; everything is bits with an agreed meaning.</li>
+</ul>
+<h4 id="diagram">Diagram<a class="h-anchor" href="#diagram" aria-label="Link to this section">#</a></h4>
+<p>The fetch, decode, execute loop at the heart of every CPU:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    F[Fetch the instruction at the program counter] --&gt; D[Decode: which operation, which registers]
+    D --&gt; E[Execute: add, copy, compare or jump]
+    E --&gt; U[Move the program counter on]
+    U --&gt; F</pre></figure>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Follow one instruction through fetch, decode and execute</li>
 <li>Read simple assembly and predict what it does</li>
 <li>Explain why a loop over rows can beat a loop over columns</li>
 </ul>
+<h4 id="theory-1">Theory<a class="h-anchor" href="#theory-1" aria-label="Link to this section">#</a></h4>
+<p>Programs are written in high-level languages, but the CPU only understands its <strong>instruction set architecture (ISA)</strong>: x86-64 in most laptops, ARM in phones and new Macs, RISC-V in a growing number of chips. A <strong>compiler</strong> translates your code into these instructions, and <strong>assembly language</strong> is the readable form of them.</p>
+<p>Memory is a long row of numbered boxes; each box&#39;s number is its <strong>address</strong>. Loading a value from RAM takes around 100 nanoseconds, while an addition takes well under one. To hide that gap, CPUs keep copies of recently used data in <strong>caches</strong>: small, fast memories in levels (L1, L2, L3) between the registers and RAM.</p>
+<p>Caches work because programs have <strong>locality</strong>: they reuse the same data soon (temporal locality) and use data stored next to it (spatial locality). Reading an array in order is fast because each memory fetch brings in a whole <strong>cache line</strong> of neighbouring bytes.</p>
+<p>The whole set of storage forms a <strong>memory hierarchy</strong>: registers, caches, RAM, SSD, network. Each level is bigger, cheaper and slower than the one above. Good programmers keep the data they need near the top.</p>
+<h4 id="worked-example-1">Worked example<a class="h-anchor" href="#worked-example-1" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A library desk keeps the ten most-requested books on the counter, a few hundred on a shelf behind, and the rest in the stacks downstairs. A CPU cache works the same way.</p>
+</blockquote>
+<ol>
+<li>The first request for a book means a slow trip to the stacks (a <strong>cache miss</strong>).</li>
+<li>The librarian keeps it on the counter afterwards.</li>
+<li>The next request for it is instant (a <strong>cache hit</strong>).</li>
+<li>When the counter is full, the book not asked for longest goes back (<strong>least recently used</strong> replacement).</li>
+<li>The code below counts hits and misses for two reading patterns.</li>
+</ol>
+<h4 id="code-1">Code<a class="h-anchor" href="#code-1" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> OrderedDict
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>(<span class="hljs-params">addresses, cache_lines=<span class="hljs-number">4</span>, line_size=<span class="hljs-number">8</span></span>):
+    cache, hits = OrderedDict(), <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> addr <span class="hljs-keyword">in</span> addresses:
+        line = addr // line_size                 <span class="hljs-comment"># neighbours share a cache line</span>
+        <span class="hljs-keyword">if</span> line <span class="hljs-keyword">in</span> cache:
+            hits += <span class="hljs-number">1</span>
+            cache.move_to_end(line)              <span class="hljs-comment"># most recently used</span>
+        <span class="hljs-keyword">else</span>:
+            cache[line] = <span class="hljs-literal">True</span>
+            <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(cache) &gt; cache_lines:
+                cache.popitem(last=<span class="hljs-literal">False</span>)        <span class="hljs-comment"># evict least recently used</span>
+    <span class="hljs-keyword">return</span> hits / <span class="hljs-built_in">len</span>(addresses)
+
+in_order = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(<span class="hljs-number">256</span>))                      <span class="hljs-comment"># read an array start to end</span>
+jumping = [(i * <span class="hljs-number">64</span>) % <span class="hljs-number">4096</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">256</span>)]  <span class="hljs-comment"># jump 64 bytes every time</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;reading in order:   <span class="hljs-subst">{run(in_order):<span class="hljs-number">.0</span>%}</span> cache hits&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;jumping around:     <span class="hljs-subst">{run(jumping):<span class="hljs-number">.0</span>%}</span> cache hits&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Reading in order hits the cache about 88% of the time, because each miss brings in 8 neighbours. Jumping 64 bytes each time misses every time. Same data, very different speed.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">reading in order:   88% cache hits
+jumping around:     0% cache hits</code></pre></div>
+<h4 id="try-it-yourself-1">Try it yourself<a class="h-anchor" href="#try-it-yourself-1" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why does a bigger <code>line_size</code> help the in-order pattern? <details class="answer"><summary>Show answer</summary><span>each miss loads more neighbouring addresses, so more of the following reads are hits; with 8 bytes per line, 7 of every 8 reads hit</span></details></li>
+<li>A 2D array is stored row by row. Which loop order is faster: rows outer, columns inner, or the reverse? <details class="answer"><summary>Show answer</summary><span>rows outer and columns inner, because it walks memory in order and uses every byte of each cache line</span></details></li>
+</ol>
+<h4 id="common-mistakes-1">Common mistakes<a class="h-anchor" href="#common-mistakes-1" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Assuming every memory access costs the same; a cache miss can cost a hundred times more than a hit.</li>
+<li>Measuring speed on tiny inputs that fit in cache, then being surprised when real data is slow.</li>
+<li>Confusing the ISA (the instructions a CPU accepts) with the microarchitecture (how one chip carries them out).</li>
+</ul>
+<h4 id="diagram-1">Diagram<a class="h-anchor" href="#diagram-1" aria-label="Link to this section">#</a></h4>
+<p>The memory hierarchy, from fastest and smallest to slowest and largest:</p>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+    R[Registers: a few hundred bytes, under 1 ns] --&gt; L1[L1 cache: tens of KB, about 1 ns]
+    L1 --&gt; L2[L2 cache: about 1 MB, a few ns]
+    L2 --&gt; L3[L3 cache: tens of MB, about 10 ns]
+    L3 --&gt; RAM[RAM: GBs, about 100 ns]
+    RAM --&gt; SSD[SSD: TBs, tens of microseconds]</pre></figure>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Pipelines, hazards and branch prediction</li>
 <li>Cache design and cache coherence between cores</li>
 <li>Out-of-order execution</li>
 </ul>
-<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<h4 id="theory-2">Theory<a class="h-anchor" href="#theory-2" aria-label="Link to this section">#</a></h4>
+<p>Modern CPUs overlap work. A <strong>pipeline</strong> splits each instruction into stages (fetch, decode, execute, memory, write back), so five instructions can be in progress at once, like an assembly line. In the ideal case one instruction finishes every clock tick.</p>
+<p>Pipelines stall when an instruction needs a result that is not ready yet (a <strong>data hazard</strong>) or when the CPU does not know which way an <code>if</code> will go (a <strong>control hazard</strong>). <strong>Branch prediction</strong> guesses the direction and keeps working; a wrong guess throws that work away and costs around 15 to 20 ticks.</p>
+<p>CPUs also run instructions <strong>out of order</strong> when their inputs are ready, and issue several per tick (<strong>superscalar</strong>). They add <strong>SIMD</strong> units that apply one instruction to many numbers at once. Then they put many <strong>cores</strong> on one chip, so programs must be written in parallel to use them.</p>
+<p><strong>Amdahl&#39;s law</strong> limits the gain from parallelism: if a fraction p of the work can run in parallel on n cores, the speed-up is at most 1 / ((1 - p) + p / n). The serial part quickly dominates.</p>
+<h4 id="worked-example-2">Worked example<a class="h-anchor" href="#worked-example-2" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A dosa stall with one cook makes one dosa start to finish. With a line (one spreads batter, one adds filling, one folds and serves), three dosas are in progress at once. That is a pipeline.</p>
+</blockquote>
+<ol>
+<li>Each dosa still takes three steps.</li>
+<li>Once the line is full, one dosa leaves every step instead of every three.</li>
+<li>If the filling runs out, everyone after that station waits: a <strong>stall</strong>.</li>
+<li>If the cook guesses the next order is plain and it was masala, the guess is wasted: a <strong>misprediction</strong>.</li>
+</ol>
+<h4 id="code-2">Code<a class="h-anchor" href="#code-2" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">pipeline_ticks</span>(<span class="hljs-params">n_instr, stages=<span class="hljs-number">5</span>, stall_every=<span class="hljs-number">0</span>, stall_cost=<span class="hljs-number">0</span></span>):
+    ticks = stages + (n_instr - <span class="hljs-number">1</span>)                       <span class="hljs-comment"># fill the pipe, then one per tick</span>
+    <span class="hljs-keyword">if</span> stall_every:
+        ticks += (n_instr // stall_every) * stall_cost
+    <span class="hljs-keyword">return</span> ticks
+
+n = <span class="hljs-number">1000</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;no pipeline:          &quot;</span>, n * <span class="hljs-number">5</span>, <span class="hljs-string">&quot;ticks&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;ideal 5-stage pipeline:&quot;</span>, pipeline_ticks(n), <span class="hljs-string">&quot;ticks&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;1 bad branch guess in 20 (15-tick penalty):&quot;</span>, pipeline_ticks(n, stall_every=<span class="hljs-number">20</span>, stall_cost=<span class="hljs-number">15</span>), <span class="hljs-string">&quot;ticks&quot;</span>)
+
+<span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> (<span class="hljs-number">0.5</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">0.99</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Amdahl: <span class="hljs-subst">{p:<span class="hljs-number">.0</span>%}</span> parallel on 64 cores -&gt; at most <span class="hljs-subst">{<span class="hljs-number">1</span> / ((<span class="hljs-number">1</span> - p) + p / <span class="hljs-number">64</span>):<span class="hljs-number">.1</span>f}</span>x faster&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Pipelining cuts 5,000 ticks to about 1,000, mispredictions add back about 750, and Amdahl&#39;s law shows that even 64 cores give under 9 times the speed when a tenth of the work is serial.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">no pipeline:           5000 ticks
+ideal 5-stage pipeline: 1004 ticks
+1 bad branch guess in 20 (15-tick penalty): 1754 ticks
+Amdahl: 50% parallel on 64 cores -&gt; at most 2.0x faster
+Amdahl: 90% parallel on 64 cores -&gt; at most 8.8x faster
+Amdahl: 99% parallel on 64 cores -&gt; at most 39.3x faster</code></pre></div>
+<h4 id="try-it-yourself-2">Try it yourself<a class="h-anchor" href="#try-it-yourself-2" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why are branch predictors right more than 90% of the time on typical code? <details class="answer"><summary>Show answer</summary><span>most branches repeat a pattern, such as a loop condition that is true many times and false once, so predicting from recent history works well</span></details></li>
+<li>With p = 0.95, what is the most speed-up you can ever get, however many cores you add? <details class="answer"><summary>Show answer</summary><span>20 times, because the serial 5% still takes its full time: 1 / 0.05 = 20</span></details></li>
+</ol>
+<h4 id="common-mistakes-2">Common mistakes<a class="h-anchor" href="#common-mistakes-2" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Expecting n cores to make a program n times faster; serial parts and communication limit the speed-up.</li>
+<li>Writing unpredictable branches in hot loops (for example on random data), which keeps flushing the pipeline.</li>
+<li>Ignoring that out-of-order execution and caches make timing measurements noisy; repeat measurements and use proper benchmarks.</li>
+</ul>
+<h4 id="diagram-2">Diagram<a class="h-anchor" href="#diagram-2" aria-label="Link to this section">#</a></h4>
+<p>Five instructions moving through a five-stage pipeline, one stage per tick:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    subgraph Tick5[At tick 5]
+    I5[Instr 5: Fetch] --- I4[Instr 4: Decode] --- I3[Instr 3: Execute] --- I2[Instr 2: Memory] --- I1[Instr 1: Write back]
+    end</pre></figure>
+<h3 id="level-4-masters-and-phd-level">Level 4: Master&#39;s and PhD level<a class="h-anchor" href="#level-4-masters-and-phd-level" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Design and simulate a pipelined RISC-V core</li>
 <li>Compare designs with a simulator such as gem5</li>
 <li>Study memory consistency models and speculative execution attacks</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Build a small cache simulator, replay real program traces and test one replacement policy of your own.</p>
+<h4 id="theory-3">Theory<a class="h-anchor" href="#theory-3" aria-label="Link to this section">#</a></h4>
+<p>At master&#39;s and PhD level you study how the hardware itself is designed and proved correct. <strong>Memory consistency models</strong> define what values a core may see when several cores read and write shared memory; <strong>cache coherence protocols</strong> (such as MESI) keep each core&#39;s cached copies in agreement.</p>
+<p><strong>Speculative execution</strong> made CPUs fast, but the 2018 Spectre and Meltdown attacks showed that work thrown away after a misprediction can still leave traces in the cache, which an attacker can measure. Designing hardware that is both fast and leak-free is an active field.</p>
+<p>The end of easy clock-speed gains pushed the industry to <strong>domain-specific architectures</strong>: GPUs, tensor processors and other accelerators built for one kind of work, such as matrix multiplication for AI. Open ISAs such as RISC-V let universities and start-ups design their own chips.</p>
+<p>Research uses <strong>simulators</strong> (gem5), hardware description languages (Verilog, Chisel) and FPGAs to try ideas, and the <strong>roofline model</strong> to explain whether a program is limited by computation or by memory bandwidth.</p>
+<h4 id="worked-example-3">Worked example<a class="h-anchor" href="#worked-example-3" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A team designing an AI chip for phones must decide how much space to give to compute units and how much to on-chip memory.</p>
+</blockquote>
+<ol>
+<li>Measure the arithmetic intensity of the target models: operations per byte moved from memory.</li>
+<li>Use the roofline model: performance is the smaller of peak compute and bandwidth times intensity.</li>
+<li>If models sit under the bandwidth roof, more memory bandwidth helps more than more compute.</li>
+<li>Simulate both designs before committing silicon.</li>
+</ol>
+<h4 id="code-3">Code<a class="h-anchor" href="#code-3" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># The roofline model: attainable speed = min(peak compute, bandwidth x arithmetic intensity).</span>
+peak_gflops, bandwidth_gb_s = <span class="hljs-number">2000</span>, <span class="hljs-number">100</span>           <span class="hljs-comment"># a made-up accelerator</span>
+
+kernels = {
+    <span class="hljs-string">&quot;vector add (1 op per 12 bytes)&quot;</span>: <span class="hljs-number">1</span> / <span class="hljs-number">12</span>,
+    <span class="hljs-string">&quot;matrix-vector multiply&quot;</span>: <span class="hljs-number">0.5</span>,
+    <span class="hljs-string">&quot;large matrix multiply&quot;</span>: <span class="hljs-number">60</span>,
+    <span class="hljs-string">&quot;attention with tiling&quot;</span>: <span class="hljs-number">30</span>,
+}
+<span class="hljs-keyword">for</span> name, intensity <span class="hljs-keyword">in</span> kernels.items():
+    attainable = <span class="hljs-built_in">min</span>(peak_gflops, bandwidth_gb_s * intensity)
+    limit = <span class="hljs-string">&quot;memory-bound&quot;</span> <span class="hljs-keyword">if</span> attainable &lt; peak_gflops <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;compute-bound&quot;</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name:<span class="hljs-number">32</span>}</span> <span class="hljs-subst">{attainable:<span class="hljs-number">7.1</span>f}</span> GFLOP/s  (<span class="hljs-subst">{limit}</span>)&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;ridge point: <span class="hljs-subst">{peak_gflops / bandwidth_gb_s:<span class="hljs-number">.0</span>f}</span> operations per byte&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Vector add and matrix-vector multiply are limited by memory bandwidth, far below the chip&#39;s peak; large matrix multiply reaches the peak. The ridge point says how much reuse a kernel needs to use the hardware fully.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">vector add (1 op per 12 bytes)       8.3 GFLOP/s  (memory-bound)
+matrix-vector multiply              50.0 GFLOP/s  (memory-bound)
+large matrix multiply             2000.0 GFLOP/s  (compute-bound)
+attention with tiling             2000.0 GFLOP/s  (compute-bound)
+ridge point: 20 operations per byte</code></pre></div>
+<h4 id="try-it-yourself-3">Try it yourself<a class="h-anchor" href="#try-it-yourself-3" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>A kernel does 4 operations per byte on this chip. What limits it, and what is its speed? <details class="answer"><summary>Show answer</summary><span>memory bandwidth: 100 GB/s x 4 = 400 GFLOP/s, well below the 2,000 peak</span></details></li>
+<li>Why does tiling help attention reach a higher point on the roofline? <details class="answer"><summary>Show answer</summary><span>tiling reuses data from fast on-chip memory many times before going back to RAM, which raises the operations per byte moved</span></details></li>
+</ol>
+<h4 id="common-mistakes-3">Common mistakes<a class="h-anchor" href="#common-mistakes-3" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Comparing chips by peak numbers only; real programs rarely reach peak, and bandwidth often decides.</li>
+<li>Treating speculation bugs as software problems only; some need hardware changes.</li>
+<li>Trusting a simulator without checking it against real hardware on known benchmarks.</li>
+</ul>
+<h4 id="research-questions">Research questions<a class="h-anchor" href="#research-questions" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>How can processors keep the speed of speculative execution without leaking secrets through caches (see the Spectre line in Go deeper)?</li>
+<li>What should accelerators for future AI models look like when memory bandwidth, not compute, is the main limit?</li>
+<li>Can open RISC-V designs be formally verified end to end, from instruction set to gates?</li>
+</ul>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Logisim</li>
@@ -108,7 +329,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/foundations.html">1: Foundations</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/verilog.html">Verilog and SystemVerilog</a>, <a href="../languages/vhdl.html">VHDL</a>, <a href="../languages/c.html">C</a>, <a href="../languages/assembly.html">Assembly</a></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#the-main-ideas">The main ideas</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#theory">Theory</a></li><li class="toc-4"><a href="#worked-example">Worked example</a></li><li class="toc-4"><a href="#code">Code</a></li><li class="toc-4"><a href="#try-it-yourself">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-4"><a href="#diagram">Diagram</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#theory-1">Theory</a></li><li class="toc-4"><a href="#worked-example-1">Worked example</a></li><li class="toc-4"><a href="#code-1">Code</a></li><li class="toc-4"><a href="#try-it-yourself-1">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-1">Common mistakes</a></li><li class="toc-4"><a href="#diagram-1">Diagram</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#theory-2">Theory</a></li><li class="toc-4"><a href="#worked-example-2">Worked example</a></li><li class="toc-4"><a href="#code-2">Code</a></li><li class="toc-4"><a href="#try-it-yourself-2">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-2">Common mistakes</a></li><li class="toc-4"><a href="#diagram-2">Diagram</a></li><li class="toc-3"><a href="#level-4-masters-and-phd-level">Level 4: Master&#39;s and PhD level</a></li><li class="toc-4"><a href="#theory-3">Theory</a></li><li class="toc-4"><a href="#worked-example-3">Worked example</a></li><li class="toc-4"><a href="#code-3">Code</a></li><li class="toc-4"><a href="#try-it-yourself-3">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-3">Common mistakes</a></li><li class="toc-4"><a href="#research-questions">Research questions</a></li><li class="toc-2"><a href="#tools-you-will-meet">Tools you will meet</a></li><li class="toc-2"><a href="#where-it-can-lead">Where it can lead</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>Floor</dt><dd><a href="../library/foundations.html">1: Foundations</a></dd></div><div><dt>Languages</dt><dd><a href="../languages/verilog.html">Verilog and SystemVerilog</a>, <a href="../languages/vhdl.html">VHDL</a>, <a href="../languages/c.html">C</a>, <a href="../languages/assembly.html">Assembly</a></dd></div></dl>
 
 <h2>Also on this floor</h2><div class="chips"><a class="chip chip-topic" href="../fields/algorithms.html" data-book="F:algorithms" title="Good ways to store things, and good ways to find them again."><span class="chip-title">Algorithms and data structures</span></a><a class="chip chip-topic" href="../fields/discrete-maths.html" data-book="F:discrete-maths" title="The parts of maths that programmers really use."><span class="chip-title">Maths for computing</span></a><a class="chip chip-topic" href="../fields/theory-of-computation.html" data-book="F:theory-of-computation" title="What computers can do, what they never can, and what would take too long."><span class="chip-title">Theory of computation</span></a><a class="chip chip-topic" href="../fields/programming-basics.html" data-book="F:programming-basics" title="Turning an idea into exact steps a computer can follow."><span class="chip-title">Learning to program</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-C" href="../books/C4.html" data-book="C4">

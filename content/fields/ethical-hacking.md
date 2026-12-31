@@ -56,6 +56,42 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** In your own lab, reproduce one published weakness and write the best defence guide you can.
 
+## Learn it, level by level
+
+**1. Beginner.** Ethical hackers break in **with written permission**, so the owner can fix the holes before criminals find them. Testing anything you do not own or have permission for is a crime. Practise on your own machine or on legal training sites.
+
+**2. Confident.** Learn networks (IP, ports, TCP), Linux and the web first. A test has stages: **reconnaissance**, **scanning** (which services are open), finding **vulnerabilities**, proving impact safely, and **reporting** clearly with fixes.
+
+**3. Advanced.** Advanced work: web application testing (authentication, access control, injection), Active Directory attacks, privilege escalation, writing your own tools, and responsible disclosure and bug bounties.
+
+**4. Master's level.** Master's level: exploit development, fuzzing, red-team operations that test detection, and research on new attack classes.
+
+## See it in code
+
+```python
+import socket, threading, http.server
+
+# Start a tiny web server on YOUR OWN machine, then scan only 127.0.0.1.
+server = http.server.HTTPServer(("127.0.0.1", 0), http.server.SimpleHTTPRequestHandler)
+port = server.server_address[1]
+threading.Thread(target=server.serve_forever, daemon=True).start()
+
+def is_open(p):
+    with socket.socket() as s:
+        s.settimeout(0.2)
+        return s.connect_ex(("127.0.0.1", p)) == 0
+
+found = [p for p in range(port - 3, port + 4) if is_open(p)]
+print(f"open ports on 127.0.0.1 near {port}:", found)
+server.shutdown()
+```
+
+**What you should see:** The scanner finds the one port the test server opened. This is the idea behind tools like Nmap. Use it only on machines you own or have written permission to test.
+
+```text
+open ports on 127.0.0.1 near 32801: [32801]
+```
+
 ## Tools you will meet
 
 - Kali Linux

@@ -56,6 +56,45 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Write a tool that checks a set of access policies against one plain-English rule.
 
+## Learn it, level by level
+
+**1. Beginner.** In the cloud, the provider secures the buildings and hardware, and you secure what you put there: accounts, settings, data and code. This split is the **shared responsibility model**. Most cloud breaches are simple mistakes, such as a storage bucket left public.
+
+**2. Confident.** Use **least privilege**: give each person and program only the permissions it needs. Turn on multi-factor sign-in, encrypt data at rest and in transit, and keep logs of who did what. Never put access keys in code.
+
+**3. Advanced.** Advanced work: infrastructure as code with automatic policy checks, posture tools that scan for risky settings, network segmentation, workload identity instead of long-lived keys, and incident response playbooks for the cloud.
+
+**4. Master's level.** Master's level: formal verification of access policies, multi-tenant isolation (containers, micro-VMs, confidential computing) and supply-chain security for cloud builds.
+
+## See it in code
+
+```python
+# A tiny policy checker: flag risky settings before they reach the cloud.
+resources = [
+    {"name": "invoices-bucket", "type": "storage", "public": True, "encrypted": True},
+    {"name": "logs-bucket", "type": "storage", "public": False, "encrypted": False},
+    {"name": "ci-bot", "type": "role", "actions": ["*"]},
+    {"name": "web-app", "type": "role", "actions": ["storage:read"]},
+]
+rules = [
+    (lambda r: r.get("public"), "is open to the whole internet"),
+    (lambda r: r["type"] == "storage" and not r.get("encrypted"), "is not encrypted"),
+    (lambda r: "*" in r.get("actions", []), "can do everything (breaks least privilege)"),
+]
+for r in resources:
+    for check, problem in rules:
+        if check(r):
+            print(f"RISK: {r['name']} {problem}")
+```
+
+**What you should see:** Three warnings: a public bucket, an unencrypted bucket and an all-powerful role. Real tools such as policy-as-code checkers run rules like these on every change.
+
+```text
+RISK: invoices-bucket is open to the whole internet
+RISK: logs-bucket is not encrypted
+RISK: ci-bot can do everything (breaks least privilege)
+```
+
 ## Tools you will meet
 
 - Cloud provider security tools

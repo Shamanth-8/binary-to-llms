@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en" data-root="../" data-hall-src="../assets/hall.js?v=12e396eac6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T14: Post-quantum cryptography · Binary to LLMs</title>
+<meta name="description" content="Post-quantum cryptography. A toy RSA key, broken with the same recipe Shor&#39;s quantum algorithm uses; A tiny learning-with-errors (LWE) encryption, the idea inside the new ML-KEM standard; A hash-based one-time signature, the idea inside SLH-DSA; A quantum risk model: the chance that today&#39;s data is…">
+<meta property="og:title" content="T14: Post-quantum cryptography · Binary to LLMs">
+<meta property="og:description" content="Post-quantum cryptography. A toy RSA key, broken with the same recipe Shor&#39;s quantum algorithm uses; A tiny learning-with-errors (LWE) encryption, the idea inside the new ML-KEM standard; A hash-based one-time signature, the idea inside SLH-DSA; A quantum risk model: the chance that today&#39;s data is…">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
+<script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
+</head>
+<body class="page-book part-T" data-book="T14" data-floor="1994" data-pos="60" data-next="books/T15.html" data-prev="books/T13.html" data-up="floors/1995.html" data-down="floors/1993.html">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Binary to LLMs: back to the lobby">
+    <span class="brand-mark" aria-hidden="true">01</span>
+    <span class="brand-text"><strong>Binary to LLMs</strong><span>the computing library</span></span>
+  </a>
+  <nav class="topnav" aria-label="Main"><a href="../index.html">Entrance</a><a href="../start.html">Start here</a><a href="../library/languages.html">Languages</a><a href="../fields.html">Fields</a><a href="../catalogue.html">Full books</a><a href="../floors.html">History</a><a href="../glossary.html">Glossary</a></nav>
+  <div class="search" role="search">
+    <label class="visually-hidden" for="search-input">Search books, words and years</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the library  ( / )"
+      role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark (t)"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" type="button" id="help-toggle" aria-label="Help and keyboard shortcuts" title="Help (?)"><span aria-hidden="true">?</span></button>
+  </div>
+</header>
+<main id="main" class="main is-wide" tabindex="-1">
+<div class="book-layout">
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-how-this-field-got-here">1. How this field got here</a></li><li class="toc-2"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-2"><a href="#2-locks-on-the-internet-in-plain-words">2. Locks on the internet, in plain words</a></li><li class="toc-2"><a href="#3-what-a-quantum-computer-is">3. What a quantum computer is</a></li><li class="toc-2"><a href="#4-why-rsa-and-elliptic-curves-break">4. Why RSA and elliptic curves break</a></li><li class="toc-2"><a href="#5-what-survives-aes-and-hashes">5. What survives: AES and hashes</a></li><li class="toc-2"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-2"><a href="#6-lattices-and-learning-with-errors">6. Lattices and learning with errors</a></li><li class="toc-2"><a href="#7-ml-kem-the-new-key-exchange-fips-203">7. ML-KEM: the new key exchange (FIPS 203)</a></li><li class="toc-2"><a href="#8-signatures-ml-dsa-slh-dsa-and-fn-dsa">8. Signatures: ML-DSA, SLH-DSA and FN-DSA</a></li><li class="toc-2"><a href="#9-code-based-schemes-hqc-and-mceliece">9. Code-based schemes: HQC and McEliece</a></li><li class="toc-2"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-2"><a href="#10-quantum-risk-analysis-putting-a-number-on-the-threat">10. Quantum risk analysis: putting a number on the threat</a></li><li class="toc-2"><a href="#11-migrating-a-real-organisation">11. Migrating a real organisation</a></li><li class="toc-2"><a href="#12-where-finance-meets-post-quantum-crypto">12. Where finance meets post-quantum crypto</a></li><li class="toc-2"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-2"><a href="#13-proofs-parameters-and-attacks">13. Proofs, parameters and attacks</a></li><li class="toc-2"><a href="#14-the-other-side-quantum-computers-for-risk-analysis">14. The other side: quantum computers for risk analysis</a></li><li class="toc-2"><a href="#15-roadmap">15. Roadmap</a></li><li class="toc-2"><a href="#16-jobs-and-next-steps">16. Jobs and next steps</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
+<article class="book-page part-T" data-book-page="T14">
+<nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Entrance</a></li><li><a href="../floors.html">History tower</a></li><li><a href="../floors/1994.html">Floor 1994</a></li><li><span aria-current="page">T14: Post-quantum cryptography</span></li></ol></nav>
+<header class="book-head">
+  <p class="eyebrow"><span class="part-badge part-T">T</span> Build-along tracks · Build-along tracks by field</p>
+  <h1><span class="book-head-id">T14</span> Post-quantum cryptography</h1>
+  <p class="book-meta-line"><strong>For:</strong> anyone who wants to know how the internet&#39;s locks will survive quantum computers, from a curious beginner to a security or quantitative-finance student who needs the risk side · <strong>Before this:</strong> <a href="../books/C10.html">CS Core C10: Cryptography</a> helps, but section 2 starts from zero · <strong>Era:</strong> 1976 to today · <strong>Time:</strong> about 60 minutes to read, 8 to 10 weeks for the roadmap</p>
+  <div class="book-actions">
+    <button type="button" class="btn btn-accent mark-read" data-mark="T14" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
+    <a class="btn" href="../floors/1994.html" data-floor="1994" data-pos="60" data-label="1994"><span aria-hidden="true">▲▼</span> Back to floor 1994</a>
+    <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/books/tracks/T14-post-quantum-cryptography.md">View the Markdown on GitHub</a>
+  </div>
+</header>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll be able to build</h2><ul><li>A toy RSA key, broken with the same recipe Shor&#39;s quantum algorithm uses</li><li>A tiny learning-with-errors (LWE) encryption, the idea inside the new ML-KEM standard</li><li>A hash-based one-time signature, the idea inside SLH-DSA</li><li>A quantum risk model: the chance that today&#39;s data is read later, and the expected loss, by Monte Carlo</li><li>A scanner that finds quantum-vulnerable crypto in a code base, the first step of a real migration</li></ul></section>
+<aside class="callout callout-example real-life" aria-labelledby="example-title"><p class="callout-title" id="example-title"><span aria-hidden="true">🌍</span> Real-life example</p><p>When you pay a shop with UPI, your phone and your bank first agree on a secret key, then use it to scramble every message. Nobody listening on the Wi-Fi can read the amount or your PIN.</p><p><a href="#real-life-example">Read it in the book</a></p></aside>
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">Read first</span><div class="chips"><a class="chip part-C" href="../books/C10.html" data-book="C10" title="Cryptography for engineers"><span class="chip-id">C10</span><span class="chip-title">Cryptography for engineers</span></a></div></div><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/1994.html"><span class="chip-id">1994</span><span class="chip-title">Floor 1994</span></a><a class="chip chip-floor" href="../floors/2005.html"><span class="chip-id">2005</span><span class="chip-title">Floor 2005</span></a><a class="chip chip-floor" href="../floors/2024.html"><span class="chip-id">2024</span><span class="chip-title">Floor 2024</span></a><a class="chip chip-floor" href="../floors/2026.html"><span class="chip-id">2026</span><span class="chip-title">Floor 2026</span></a></div></div><div class="book-facts-row"><span class="facts-label">Code to run</span><div class="chips"><a class="chip chip-code ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/tree/main/code/tracks/T14-pqc"><span class="chip-id">&lt;/&gt;</span><span class="chip-title">code/tracks/T14-pqc</span></a></div></div></div>
+<div class="prose">
+<h2 id="1-how-this-field-got-here">1. How this field got here<a class="h-anchor" href="#1-how-this-field-got-here" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Year</th>
+<th>Milestone</th>
+<th>Why it matters</th>
+</tr></thead>
+<tbody><tr><td>1976</td>
+<td><strong>Diffie and Hellman</strong> publish public-key key exchange</td>
+<td>Two strangers can agree a secret over an open line</td>
+</tr>
+<tr><td>1977</td>
+<td><strong>RSA</strong></td>
+<td>Security rests on how hard it is to split a big number into its two prime factors</td>
+</tr>
+<tr><td>1978</td>
+<td><strong>McEliece</strong> code-based encryption</td>
+<td>An early scheme with no known quantum attack, still standing today</td>
+</tr>
+<tr><td>1979</td>
+<td><strong>Lamport and Merkle</strong> hash-based signatures</td>
+<td>Signatures that need only a hash function</td>
+</tr>
+<tr><td>1985</td>
+<td><strong>Elliptic-curve cryptography</strong></td>
+<td>Smaller keys than RSA; now in most phones and websites</td>
+</tr>
+<tr><td>1994</td>
+<td><strong>Shor&#39;s algorithm</strong></td>
+<td>A large enough quantum computer would break RSA, Diffie-Hellman and elliptic curves</td>
+</tr>
+<tr><td>1996</td>
+<td><strong>Grover&#39;s algorithm</strong> and <strong>NTRU</strong></td>
+<td>Grover speeds up brute-force search; NTRU is the first practical lattice scheme</td>
+</tr>
+<tr><td>2005</td>
+<td><strong>Regev&#39;s learning with errors</strong></td>
+<td>A hard problem with a proof behind it; the base of today&#39;s main standards</td>
+</tr>
+<tr><td>2016</td>
+<td><strong>NIST opens its post-quantum competition</strong></td>
+<td>82 submissions from around the world over the next years</td>
+</tr>
+<tr><td>2024 (Aug)</td>
+<td><strong>FIPS 203, 204 and 205</strong> published: ML-KEM, ML-DSA, SLH-DSA</td>
+<td>The first post-quantum standards</td>
+</tr>
+<tr><td>2025 (Mar)</td>
+<td><strong>HQC</strong> chosen as a backup key-exchange scheme</td>
+<td>A code-based scheme in case lattices are ever broken</td>
+</tr>
+<tr><td>2025 (May)</td>
+<td><strong>Gidney&#39;s new estimate</strong></td>
+<td>RSA-2048 could fall to fewer than a million noisy qubits in under a week, down from 20 million in 2019</td>
+</tr>
+<tr><td>2026 (Oct)</td>
+<td><strong>NIST IR 8547 final</strong></td>
+<td>RSA, ECDSA, EdDSA and Diffie-Hellman are discouraged after 2030 and no longer allowed in NIST standards after 2035</td>
+</tr>
+</tbody></table></div>
+<p>Facts in this table were checked in December 2026. FN-DSA (Falcon), the fourth signature standard, was still on its way
+through NIST&#39;s approval process in April 2026: check NIST&#39;s site for its current status.</p>
+<hr>
+<h2 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h2>
+<h2 id="2-locks-on-the-internet-in-plain-words">2. Locks on the internet, in plain words<a class="h-anchor" href="#2-locks-on-the-internet-in-plain-words" aria-label="Link to this section">#</a></h2>
+<blockquote id="real-life-example" class="callout callout-example"><p><strong>Real-life example:</strong> When you pay a shop with UPI, your phone and your bank first agree on a secret key, then use it to scramble every message. Nobody listening on the Wi-Fi can read the amount or your PIN.</p>
+</blockquote>
+<p>Two kinds of lock do this work.</p>
+<ul>
+<li><strong>Symmetric encryption</strong> (AES): one shared key locks and unlocks. Fast, used for the actual data. Like a house key that you and your family copy.</li>
+<li><strong>Public-key cryptography</strong> (RSA, elliptic curves): a <strong>public key</strong> anyone can use to lock, and a <strong>private key</strong> only you have to unlock. It solves the hard part: how do two strangers get a shared key in the first place? Like a post box: anyone can drop a letter in, only the owner has the key to open it.</li>
+<li><strong>Signatures</strong> (RSA, ECDSA): the reverse. Only you can sign, anyone can check. This is how your phone knows an app update really came from the maker.</li>
+</ul>
+<p>Every public-key scheme rests on a maths problem that is easy one way and very hard the other way. For RSA: multiplying two
+large primes takes a millisecond; splitting the result back into those primes would take ordinary computers longer than the
+age of the universe.</p>
+<h2 id="3-what-a-quantum-computer-is">3. What a quantum computer is<a class="h-anchor" href="#3-what-a-quantum-computer-is" aria-label="Link to this section">#</a></h2>
+<p>An ordinary computer stores <strong>bits</strong>, each 0 or 1. A quantum computer stores <strong>qubits</strong>. A qubit can be in a mix of 0 and 1
+(a <strong>superposition</strong>), and several qubits can be linked so that measuring one tells you about the others (<strong>entanglement</strong>).</p>
+<blockquote class="callout callout-note"><p><strong>Think of</strong> a maze. An ordinary computer walks one path at a time. A quantum computer sets up waves that travel all paths, and arranges them so that waves along wrong paths cancel out and waves along the right path add up. It does not &quot;try every answer at once and pick the best&quot;; it only helps for problems with a hidden pattern the waves can find.</p>
+</blockquote>
+<p>Today&#39;s machines have hundreds to a few thousand noisy qubits. Breaking RSA-2048 needs many more, kept stable for days.
+Nobody knows exactly when that will exist, which is why section 10 treats the date as a risk to be measured.</p>
+<h2 id="4-why-rsa-and-elliptic-curves-break">4. Why RSA and elliptic curves break<a class="h-anchor" href="#4-why-rsa-and-elliptic-curves-break" aria-label="Link to this section">#</a></h2>
+<p>Shor&#39;s algorithm turns factoring into <strong>finding a period</strong>. Pick a number <code>a</code>, and look at <code>a, a², a³, ...</code> taken mod <code>N</code>.
+The sequence repeats with some period <code>r</code>. Once you know <code>r</code>, a little school maths (<code>gcd</code>, the greatest common divisor)
+gives you the factors of <code>N</code>. Ordinary computers can only find <code>r</code> slowly. A quantum computer finds it fast with the
+<strong>quantum Fourier transform</strong>, which detects repeating patterns the way your ear picks out a note.</p>
+<p>Run <code>01_why_rsa_breaks.py</code>. It makes a toy RSA key, then splits <code>N</code> with Shor&#39;s recipe, doing the quantum step by brute force:</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Split 3233 = 61 x 53  (period of 552^x mod 3233 is 260)
+Attacker rebuilds d = 2753 and reads the message: 42</code></pre></div>
+<p>The same trick, with a different period, breaks Diffie-Hellman and elliptic curves. That is why every public-key system in
+use today needs replacing.</p>
+<h2 id="5-what-survives-aes-and-hashes">5. What survives: AES and hashes<a class="h-anchor" href="#5-what-survives-aes-and-hashes" aria-label="Link to this section">#</a></h2>
+<p>Grover&#39;s algorithm speeds up blind search: finding one key out of <code>2ⁿ</code> takes about <code>2^(n/2)</code> quantum steps instead of
+<code>2ⁿ</code>. That sounds scary, but those steps must run one after another on a huge, error-corrected machine. The standard
+answer is simple: <strong>use 256-bit keys</strong> (AES-256, SHA-256 or bigger) and keep going. Symmetric crypto and hashes stay.</p>
+<p>So the job is narrower than it first looks: replace <strong>key exchange</strong> and <strong>signatures</strong>, keep everything else.</p>
+<hr>
+<h2 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h2>
+<h2 id="6-lattices-and-learning-with-errors">6. Lattices and learning with errors<a class="h-anchor" href="#6-lattices-and-learning-with-errors" aria-label="Link to this section">#</a></h2>
+<blockquote class="callout callout-note"><p><strong>Picture</strong> a city laid out on a perfect grid of streets. Someone gives you a point slightly off the grid and asks for the nearest crossing. With a 2D map it is easy. With a grid in 700 dimensions and a deliberately skewed map, nobody knows a fast way, even with a quantum computer.</p>
+</blockquote>
+<p>That grid is a <strong>lattice</strong>. The problem used by the new standards is <strong>learning with errors (LWE)</strong>:</p>
+<ul>
+<li>There is a secret list of numbers <code>s</code>.</li>
+<li>You are given many equations <code>b = A·s + e (mod q)</code>, where <code>A</code> is random and <code>e</code> is a small <strong>error</strong> (noise).</li>
+<li>Find <code>s</code>.</li>
+</ul>
+<p>Without the noise this is school algebra (Gaussian elimination). With the small noise it becomes a hard lattice problem.
+Run <code>02_toy_lwe.py</code>:</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">No noise: secret recovered by linear algebra? True
+With noise: same attack recovers it?         False
+Huge noise: 31 of 300 decryptions wrong. Noise must be small but not zero.</code></pre></div>
+<p>The noise is the whole trick: small enough that the honest user can round it away, large enough to hide the secret.
+To encrypt a bit, the sender adds up a random selection of the public equations and adds <code>q/2</code> for a 1. The receiver
+subtracts what the secret predicts; what is left is near 0 (a 0 bit) or near <code>q/2</code> (a 1 bit).</p>
+<h2 id="7-ml-kem-the-new-key-exchange-fips-203">7. ML-KEM: the new key exchange (FIPS 203)<a class="h-anchor" href="#7-ml-kem-the-new-key-exchange-fips-203" aria-label="Link to this section">#</a></h2>
+<p>ML-KEM (built from the CRYSTALS-Kyber submission) is a <strong>key encapsulation mechanism (KEM)</strong>. Instead of &quot;encrypt any
+message&quot;, it does one job: give both sides the same random 32-byte secret.</p>
+<ol>
+<li><strong>KeyGen:</strong> Alice makes a public key and a private key.</li>
+<li><strong>Encaps:</strong> Bob uses Alice&#39;s public key to make a ciphertext and a shared secret.</li>
+<li><strong>Decaps:</strong> Alice opens the ciphertext with her private key and gets the same secret.</li>
+</ol>
+<p>The diagram shows who sends what. Only the public key and the ciphertext cross the network; the shared secret never does.</p>
+<figure class="diagram"><pre class="mermaid">sequenceDiagram
+    participant A as Alice (phone)
+    participant B as Bob (bank server)
+    A-&gt;&gt;A: KeyGen: public key + private key
+    A-&gt;&gt;B: public key (1,184 bytes)
+    B-&gt;&gt;B: Encaps: ciphertext + shared secret
+    B-&gt;&gt;A: ciphertext (1,088 bytes)
+    A-&gt;&gt;A: Decaps with private key: same shared secret
+    Note over A,B: Both now encrypt with AES-256 using the shared secret</pre></figure>
+<p>Its engine is <strong>module-LWE</strong>: LWE where the numbers are replaced by polynomials, which makes keys smaller and the maths
+faster. The modulus is <code>q = 3329</code>, the same one our toy uses.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Scheme</th>
+<th>Public key</th>
+<th>Ciphertext or share</th>
+<th>Breaks with Shor?</th>
+</tr></thead>
+<tbody><tr><td>X25519 (elliptic curve)</td>
+<td>32 bytes</td>
+<td>32 bytes</td>
+<td>Yes</td>
+</tr>
+<tr><td>RSA-2048</td>
+<td>256 bytes</td>
+<td>256 bytes</td>
+<td>Yes</td>
+</tr>
+<tr><td>ML-KEM-768</td>
+<td>1,184 bytes</td>
+<td>1,088 bytes</td>
+<td>No known attack</td>
+</tr>
+</tbody></table></div>
+<p>Bigger, but still small enough for the web. <code>06_ml_kem_real.py</code> runs the real thing if you install the Open Quantum Safe
+library.</p>
+<h2 id="8-signatures-ml-dsa-slh-dsa-and-fn-dsa">8. Signatures: ML-DSA, SLH-DSA and FN-DSA<a class="h-anchor" href="#8-signatures-ml-dsa-slh-dsa-and-fn-dsa" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>ML-DSA</strong> (FIPS 204, from CRYSTALS-Dilithium): lattice-based, the general-purpose choice. ML-DSA-65 has a 1,952-byte public key and a 3,309-byte signature.</li>
+<li><strong>SLH-DSA</strong> (FIPS 205, from SPHINCS+): only hash functions, so its security rests on the most trusted assumption there is. Signatures are big (7,856 bytes for the small, slow version).</li>
+<li><strong>FN-DSA</strong> (Falcon): lattice-based with very short signatures, harder to implement safely.</li>
+</ul>
+<p>The idea behind SLH-DSA is old. Run <code>03_lamport_signature.py</code>: a Lamport signature reveals one of two secrets for every bit
+of the message&#39;s hash. It is unforgeable, but only once: after two signatures, both secrets are known for about half the
+positions and forgeries get easy. SLH-DSA builds a huge tree of such one-time keys so it can sign many times.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A phone maker signs every software update. Phones last years, so a signature scheme picked today must still be trusted in 2040. That is why firmware signing is one of the first places hash-based signatures are being used.</p>
+</blockquote>
+<h2 id="9-code-based-schemes-hqc-and-mceliece">9. Code-based schemes: HQC and McEliece<a class="h-anchor" href="#9-code-based-schemes-hqc-and-mceliece" aria-label="Link to this section">#</a></h2>
+<p>Lattices are not the only hard problem. <strong>Error-correcting codes</strong> (the maths that lets a scratched DVD still play) give
+another: decoding a random code with errors is hard. <strong>Classic McEliece</strong> has stood since 1978 but has public keys of hundreds
+of kilobytes. <strong>HQC</strong> has smaller keys and was picked by NIST in 2025 as a backup KEM, so that the world is not betting
+everything on lattices.</p>
+<hr>
+<h2 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h2>
+<h2 id="10-quantum-risk-analysis-putting-a-number-on-the-threat">10. Quantum risk analysis: putting a number on the threat<a class="h-anchor" href="#10-quantum-risk-analysis-putting-a-number-on-the-threat" aria-label="Link to this section">#</a></h2>
+<p>Attackers can record encrypted traffic today and decrypt it once a quantum computer exists. This is <strong>harvest now, decrypt
+later</strong>. Michele Mosca turned the question &quot;should we worry yet?&quot; into an inequality:</p>
+<ul>
+<li><code>x</code> = years your data must stay secret</li>
+<li><code>y</code> = years you need to move to post-quantum crypto</li>
+<li><code>z</code> = years until a quantum computer can break today&#39;s public-key crypto</li>
+</ul>
+<p>If <code>x + y &gt; z</code>, you are already late: something you send today will be readable while it still matters.</p>
+<p>Nobody knows <code>z</code>, so a risk analyst treats it as a <strong>random variable</strong>, estimates its distribution, and computes the
+<strong>probability of exposure</strong> and the <strong>expected loss</strong> (probability times impact), exactly as a bank estimates credit or
+market risk. Run <code>04_mosca_risk.py</code>:</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">system                         x   y   P(x+y&gt;z)  expected loss (cr)
+UPI payment messages           1   4      0.00%                 0.0
+Bank customer KYC records     10   6     56.58%               113.2
+Health records                25   7    100.00%               150.0</code></pre></div>
+<p>The <code>z</code> distribution in the file is a teaching assumption, written at the top so you can change it. The method is the
+point: rank systems by expected loss and migrate the worst first. If you study financial engineering, this is the same toolkit
+as <a href="../books/T15.html">Track T15</a>: distributions, Monte Carlo, expected loss and stress scenarios.</p>
+<h2 id="11-migrating-a-real-organisation">11. Migrating a real organisation<a class="h-anchor" href="#11-migrating-a-real-organisation" aria-label="Link to this section">#</a></h2>
+<p>The whole migration at a glance, with the loop that keeps it going as standards change:</p>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+    A[Inventory: find RSA, ECC and DH in code, certificates, VPNs, devices] --&gt; B[Rank systems by quantum risk: Mosca x + y vs z]
+    B --&gt; C{Data must stay secret for years?}
+    C -- yes --&gt; D[Hybrid key exchange first: X25519 + ML-KEM]
+    C -- no --&gt; E[Schedule with normal upgrades]
+    D --&gt; F[Build crypto-agility: one setting picks the algorithm]
+    E --&gt; F
+    F --&gt; G[Test key sizes and speed on old network gear]
+    G --&gt; H[Replace signatures and certificate chains]
+    H --&gt; I[Monitor new standards and attacks]
+    I --&gt; A</pre></figure>
+<ol>
+<li><strong>Inventory.</strong> Find every place that uses RSA, elliptic curves or Diffie-Hellman: code, libraries, TLS settings,
+certificates, VPNs, hardware security modules, smart cards. <code>05_crypto_inventory.py</code> does the code part for a folder.</li>
+<li><strong>Rank</strong> by risk (section 10) and by how long the data or device lives.</li>
+<li><strong>Go hybrid first.</strong> Combine a classical scheme with a post-quantum one, so the connection is safe if either holds. The
+hybrid key exchange <code>X25519MLKEM768</code> has been on by default in Chrome since late 2024, so a large share of web traffic
+already uses it.</li>
+<li><strong>Build crypto-agility.</strong> Hide the algorithm behind one interface and one setting, so the next change is a config edit,
+not a rewrite.</li>
+<li><strong>Test sizes and speed.</strong> Bigger keys can break old network gear that expects small handshakes.</li>
+<li><strong>Replace signatures and certificates</strong> last, because whole chains of trust (certificate authorities, firmware, payment
+cards) have to move together.</li>
+</ol>
+<h2 id="12-where-finance-meets-post-quantum-crypto">12. Where finance meets post-quantum crypto<a class="h-anchor" href="#12-where-finance-meets-post-quantum-crypto" aria-label="Link to this section">#</a></h2>
+<p>Money systems keep data for decades (loans, KYC, contracts) and run on long chains of trust (card networks, interbank
+messaging, trading links). That makes them some of the most exposed systems in Mosca&#39;s sense, and banking regulators in several
+countries have asked banks for quantum-risk plans. Blockchains are a special case: many old coins sit at addresses whose
+public keys are visible, and changing a signature scheme needs the whole network to agree.</p>
+<hr>
+<h2 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h2>
+<h2 id="13-proofs-parameters-and-attacks">13. Proofs, parameters and attacks<a class="h-anchor" href="#13-proofs-parameters-and-attacks" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Reductions.</strong> Regev showed that solving random LWE is at least as hard as solving worst-case lattice problems (with a
+quantum reduction). Read what that does and does not promise: it is about families of parameters, not one concrete key size.</li>
+<li><strong>Concrete security.</strong> Real parameters are set with the best known attacks (BKZ lattice reduction, the primal and dual
+attacks) and tools like the lattice estimator, which turn &quot;hard&quot; into an estimated number of operations.</li>
+<li><strong>Fast arithmetic.</strong> The <strong>number-theoretic transform (NTT)</strong>, a Fourier transform over integers mod <code>q</code>, multiplies the
+polynomials in ML-KEM quickly; <code>q = 3329</code> was chosen so it works.</li>
+<li><strong>Side channels.</strong> A correct scheme can still leak through timing or power. In 2024 the &quot;KyberSlash&quot; findings showed
+timing leaks from a division step in several Kyber implementations. Constant-time code and masking are research fields of
+their own.</li>
+<li><strong>Formal verification.</strong> Teams now prove implementations correct with tools such as EasyCrypt and Jasmin.</li>
+</ul>
+<h2 id="14-the-other-side-quantum-computers-for-risk-analysis">14. The other side: quantum computers for risk analysis<a class="h-anchor" href="#14-the-other-side-quantum-computers-for-risk-analysis" aria-label="Link to this section">#</a></h2>
+<p>Quantum computers may also help the risk analyst. <strong>Quantum amplitude estimation</strong> can estimate a probability or an expected
+value with error shrinking like <code>1/M</code> in the number of runs <code>M</code>, instead of <code>1/√M</code> for ordinary Monte Carlo: a quadratic
+speed-up. Woerner and Egger showed how to compute value at risk this way. It needs error-corrected hardware to beat a
+classical computer, so it is research today, but it is a natural master&#39;s topic for someone in quantitative finance.</p>
+<h2 id="15-roadmap">15. Roadmap<a class="h-anchor" href="#15-roadmap" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Weeks</th>
+<th>Do</th>
+</tr></thead>
+<tbody><tr><td>1</td>
+<td>Sections 2 to 5. Run step 1. Explain to a friend why AES survives and RSA does not</td>
+</tr>
+<tr><td>2 to 3</td>
+<td>Linear algebra mod <code>q</code>, then sections 6 and 7. Change the noise in step 2 and find where decryption starts failing</td>
+</tr>
+<tr><td>4</td>
+<td>Signatures (section 8). Extend step 3 into a Merkle tree that signs 8 messages</td>
+</tr>
+<tr><td>5</td>
+<td>Risk (section 10). Replace the triangular <code>z</code> with your own distribution and add a stress scenario</td>
+</tr>
+<tr><td>6</td>
+<td>Inventory and hybrid TLS (section 11). Scan a real open-source project and write a one-page migration plan</td>
+</tr>
+<tr><td>7 to 8</td>
+<td>Install liboqs, run step 6, benchmark ML-KEM against X25519 on your laptop</td>
+</tr>
+<tr><td>9 to 10</td>
+<td>Pick a master&#39;s project from &quot;Try this next&quot;</td>
+</tr>
+</tbody></table></div>
+<h2 id="16-jobs-and-next-steps">16. Jobs and next steps<a class="h-anchor" href="#16-jobs-and-next-steps" aria-label="Link to this section">#</a></h2>
+<p>Post-quantum migration engineer, cryptography engineer, security architect, applied cryptography researcher and
+quantum-risk analyst in banks and consultancies. Strong candidates mix three skills: coding, enough maths to read a scheme,
+and the ability to explain risk to non-technical managers.</p>
+<h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Public-key cryptography</strong>, <strong>key exchange</strong>, <strong>signature</strong>, <strong>symmetric encryption</strong></li>
+<li><strong>Qubit</strong>, <strong>superposition</strong>, <strong>entanglement</strong>, <strong>Shor&#39;s algorithm</strong>, <strong>Grover&#39;s algorithm</strong>, <strong>quantum Fourier transform</strong></li>
+<li><strong>Lattice</strong>, <strong>learning with errors (LWE)</strong>, <strong>module-LWE</strong>, <strong>noise</strong>, <strong>NTT</strong></li>
+<li><strong>KEM</strong> (encaps, decaps), <strong>ML-KEM</strong>, <strong>ML-DSA</strong>, <strong>SLH-DSA</strong>, <strong>FN-DSA</strong>, <strong>HQC</strong>, <strong>Classic McEliece</strong></li>
+<li><strong>Harvest now, decrypt later</strong>, <strong>Mosca&#39;s inequality</strong>, <strong>expected loss</strong>, <strong>hybrid key exchange</strong>, <strong>crypto-agility</strong>, <strong>side channel</strong></li>
+</ul>
+<h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Why does a quantum computer threaten RSA but not AES-256? <details class="answer"><summary>Show answer</summary><span>Shor&#39;s algorithm finds the hidden period that factors RSA&#39;s modulus in polynomial time. For AES, Grover only gives a square-root speed-up on brute force, so a 256-bit key still needs about 2^128 sequential quantum steps.</span></details></li>
+<li>In LWE, what would happen if the error <code>e</code> were always 0? <details class="answer"><summary>Show answer</summary><span>the equations become ordinary linear algebra and Gaussian elimination recovers the secret, as step 2 shows.</span></details></li>
+<li>Your company stores medical records for 30 years and needs 6 years to migrate. Experts think a quantum computer is 15 years away. What does Mosca say? <details class="answer"><summary>Show answer</summary><span>x + y = 36 &gt; z = 15, so records sent today are already at risk; migration is overdue.</span></details></li>
+<li>Why do companies deploy hybrid key exchange instead of switching straight to ML-KEM? <details class="answer"><summary>Show answer</summary><span>the connection stays safe if either the classical or the post-quantum part holds, which protects against an unexpected break in the new scheme or a bug in its code.</span></details></li>
+</ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Merkle tree signatures.</strong> Turn the Lamport code into a scheme that signs 8 messages under one public key (the root of a hash tree).</li>
+<li><strong>A real risk model.</strong> In <code>04_mosca_risk.py</code>, replace the triangular distribution with one built from published expert surveys, add a cost range instead of one number, and report the 95th percentile loss, not only the mean.</li>
+<li><strong>Benchmark.</strong> With liboqs, time 1,000 ML-KEM-768 and X25519 key exchanges and compare bytes on the wire.</li>
+<li><strong>Master&#39;s-size project.</strong> Implement ML-KEM from FIPS 203 in Python for learning only, check it against the official test vectors, then measure whether its decapsulation time depends on the secret.</li>
+</ol>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
+<ol>
+<li><a href="https://arxiv.org/abs/quant-ph/9508027" class="ext" rel="noopener">Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer</a> (Shor, 1995). Read the introduction and the factoring section; redo the period-finding example by hand.</li>
+<li><a href="https://arxiv.org/abs/2401.03703" class="ext" rel="noopener">On Lattices, Learning with Errors, Random Linear Codes, and Cryptography</a> (Regev, journal version 2009). Read sections 1 and 5 (the encryption scheme), then compare it line by line with <code>02_toy_lwe.py</code>.</li>
+<li><a href="https://doi.org/10.6028/NIST.FIPS.203" class="ext" rel="noopener">FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard</a> (NIST, 2024). The standard itself; read the algorithms in section 6 and 7 with the code open.</li>
+<li><a href="https://ia.cr/2015/1075" class="ext" rel="noopener">Cybersecurity in an era with quantum computers: will we be ready?</a> (Mosca, 2015). Short; the source of the x, y, z inequality.</li>
+<li><a href="https://arxiv.org/abs/2505.15917" class="ext" rel="noopener">How to factor 2048 bit RSA integers with less than a million noisy qubits</a> (Gidney, 2025). Skim for the resource estimates and how they changed since 2019.</li>
+<li><a href="https://arxiv.org/abs/1806.06893" class="ext" rel="noopener">Quantum Risk Analysis</a> (Woerner and Egger, 2018). The bridge to finance: value at risk with amplitude estimation.</li>
+</ol>
+<p><strong>Back to:</strong> <a href="../contents.html">Contents</a></p>
+
+</div>
+<footer class="book-foot">
+  <button type="button" class="btn btn-accent mark-read" data-mark="T14" aria-pressed="false"><span class="mark-off">I've finished: mark as read</span><span class="mark-on">✓ Read</span></button>
+  <nav class="prev-next" aria-label="Previous and next book"><a class="pn pn-prev part-T" href="../books/T13.html" rel="prev" data-book="T13"><small>← Previous on the Build-along tracks wing</small><strong>T13: 3D graphics, animation and Blender</strong></a><a class="pn pn-next part-T" href="../books/T15.html" rel="next" data-book="T15"><small>Next → on the Build-along tracks wing</small><strong>T15: Financial engineering</strong></a></nav>
+  <p class="back-to-floor"><a class="btn" href="../floors/1994.html">Back to the shelf on floor 1994</a> <a class="btn btn-quiet" href="../index.html">Back to the lobby</a></p>
+</footer>
+</article>
+</div>
+<details class="lift-call"><summary class="lift-call-btn"><span aria-hidden="true">▲▼</span> Lift</summary>
+<div class="lift-call-panel crt"><div class="lift-screen" data-lift-screen><span class="ls-arrow" data-ls-arrow aria-hidden="true">◆</span><span class="ls-year" data-ls-year>1994</span><span class="ls-text"><span class="ls-title" data-ls-title>The web goes commercial</span><span class="ls-books" data-ls-books>Books: C10 · T14</span></span></div>
+<p class="visually-hidden" role="status" aria-live="polite" data-ls-live></p><nav class="lift-panel is-compact" aria-label="Lift buttons: one per floor" data-lift-panel><div class="lp-era era-8"><h3 class="lp-era-title"><span>The AI era</span><small>2022 to today</small></h3>
+<ol class="lp-buttons" role="list"><li><a class="floor-btn era-8" href="../floors/2026.html"
+ data-floor="2026" data-pos="92" data-label="2026" data-title="The floor still being built" data-books="M23 M24 M22 T14" data-tip="2026: The floor still being built · M23, M24, M22, T14" aria-label="2026: The floor still being built. Books: M23, M24, M22, T14."><span class="fb-year">2026</span><span class="fb-title">The floor still being built</span><span class="fb-books">M23 · M24 · M22 · T14</span></a></li><li><a class="floor-btn era-8" href="../floors/2025.html"
+ data-floor="2025" data-pos="91" data-label="2025" data-title="Vibe coding and terminal agents" data-books="M23 M22 T13" data-tip="2025: Vibe coding and terminal agents · M23, M22, T13" aria-label="2025: Vibe coding and terminal agents. Books: M23, M22, T13."><span class="fb-year">2025</span><span class="fb-title">Vibe coding and terminal agents</span><span class="fb-books">M23 · M22 · T13</span></a></li><li><a class="floor-btn era-8" href="../floors/2024.html"
+ data-floor="2024" data-pos="90" data-label="2024" data-title="Reasoning, agents and new rules" data-books="M24 M18 M20 C10 T14" data-tip="2024: Reasoning, agents and new rules · M24, M18, M20, C10, T14" aria-label="2024: Reasoning, agents and new rules. Books: M24, M18, M20, C10, T14."><span class="fb-year">2024</span><span class="fb-title">Reasoning, agents and new rules</span><span class="fb-books">M24 · M18 · M20 · C10 · T14</span></a></li><li><a class="floor-btn era-8" href="../floors/2023.html"
+ data-floor="2023" data-pos="89" data-label="2023" data-title="GPT-4 and open models" data-books="M17 M23 M20" data-tip="2023: GPT-4 and open models · M17, M23, M20" aria-label="2023: GPT-4 and open models. Books: M17, M23, M20."><span class="fb-year">2023</span><span class="fb-title">GPT-4 and open models</span><span class="fb-books">M17 · M23 · M20</span></a></li><li><a class="floor-btn era-8" href="../floors/2022.html"
+ data-floor="2022" data-pos="88" data-label="2022" data-title="The ChatGPT moment" data-books="M18 M21 C5 T11 M17" data-tip="2022: The ChatGPT moment · M18, M21, C5, T11, M17" aria-label="2022: The ChatGPT moment. Books: M18, M21, C5, T11, M17."><span class="fb-year">2022</span><span class="fb-title">The ChatGPT moment</span><span class="fb-books">M18 · M21 · C5 · T11 · M17</span></a></li></ol></div>
+<div class="lp-era era-7"><h3 class="lp-era-title"><span>Deep learning</span><small>2012 to 2021</small></h3>
+<ol class="lp-buttons" role="list"><li><a class="floor-btn era-7" href="../floors/2021.html"
+ data-floor="2021" data-pos="87" data-label="2021" data-title="Copilot, DALL-E and LoRA" data-books="M22 M21 M18" data-tip="2021: Copilot, DALL-E and LoRA · M22, M21, M18" aria-label="2021: Copilot, DALL-E and LoRA. Books: M22, M21, M18."><span class="fb-year">2021</span><span class="fb-title">Copilot, DALL-E and LoRA</span><span class="fb-books">M22 · M21 · M18</span></a></li><li><a class="floor-btn era-7" href="../floors/2020.html"
+ data-floor="2020" data-pos="86" data-label="2020" data-title="GPT-3 and AlphaFold 2" data-books="M17 M19 M21" data-tip="2020: GPT-3 and AlphaFold 2 · M17, M19, M21" aria-label="2020: GPT-3 and AlphaFold 2. Books: M17, M19, M21."><span class="fb-year">2020</span><span class="fb-title">GPT-3 and AlphaFold 2</span><span class="fb-books">M17 · M19 · M21</span></a></li><li><a class="floor-btn era-7" href="../floors/2019.html"
+ data-floor="2019" data-pos="85" data-label="2019" data-title="GPT-2 and quantum supremacy" data-books="M17" data-tip="2019: GPT-2 and quantum supremacy · M17" aria-label="2019: GPT-2 and quantum supremacy. Books: M17."><span class="fb-year">2019</span><span class="fb-title">GPT-2 and quantum supremacy</span><span class="fb-books">M17</span></a></li><li><a class="floor-btn era-7" href="../floors/2018.html"
+ data-floor="2018" data-pos="84" data-label="2018" data-title="BERT and GPT-1" data-books="M16 M17" data-tip="2018: BERT and GPT-1 · M16, M17" aria-label="2018: BERT and GPT-1. Books: M16, M17."><span class="fb-year">2018</span><span class="fb-title">BERT and GPT-1</span><span class="fb-books">M16 · M17</span></a></li><li><a class="floor-btn era-7" href="../floors/2017.html"
+ data-floor="2017" data-pos="83" data-label="2017" data-title="Attention is all you need" data-books="M16 T3 T12" data-tip="2017: Attention is all you need · M16, T3, T12" aria-label="2017: Attention is all you need. Books: M16, T3, T12."><span class="fb-year">2017</span><span class="fb-title">Attention is all you need</span><span class="fb-books">M16 · T3 · T12</span></a></li><li><a class="floor-btn era-7" href="../floors/2016.html"
+ data-floor="2016" data-pos="82" data-label="2016" data-title="AlphaGo" data-books="M15 T6" data-tip="2016: AlphaGo · M15, T6" aria-label="2016: AlphaGo. Books: M15, T6."><span class="fb-year">2016</span><span class="fb-title">AlphaGo</span><span class="fb-books">M15 · T6</span></a></li><li><a class="floor-btn era-7" href="../floors/2015.html"
+ data-floor="2015" data-pos="81" data-label="2015" data-title="Rust, TensorFlow and ResNet" data-books="G4 M15 T3 C5" data-tip="2015: Rust, TensorFlow and ResNet · G4, M15, T3, C5" aria-label="2015: Rust, TensorFlow and ResNet. Books: G4, M15, T3, C5."><span class="fb-year">2015</span><span class="fb-title">Rust, TensorFlow and ResNet</span><span class="fb-books">G4 · M15 · T3 · C5</span></a></li><li><a class="floor-btn era-7" href="../floors/2014.html"
+ data-floor="2014" data-pos="80" data-label="2014" data-title="Kubernetes, GANs and attention" data-books="T9 T3 C9 M16 T4" data-tip="2014: Kubernetes, GANs and attention · T9, T3, C9, M16, T4" aria-label="2014: Kubernetes, GANs and attention. Books: T9, T3, C9, M16, T4."><span class="fb-year">2014</span><span class="fb-title">Kubernetes, GANs and attention</span><span class="fb-books">T9 · T3 · C9 · M16 · T4</span></a></li><li><a class="floor-btn era-7" href="../floors/2013.html"
+ data-floor="2013" data-pos="79" data-label="2013" data-title="Docker, React and word2vec" data-books="T9 T1 M19 T8" data-tip="2013: Docker, React and word2vec · T9, T1, M19, T8" aria-label="2013: Docker, React and word2vec. Books: T9, T1, M19, T8."><span class="fb-year">2013</span><span class="fb-title">Docker, React and word2vec</span><span class="fb-books">T9 · T1 · M19 · T8</span></a></li><li><a class="floor-btn era-7" href="../floors/2012.html"
+ data-floor="2012" data-pos="78" data-label="2012" data-title="AlexNet wakes up deep learning" data-books="M15 T10 G3" data-tip="2012: AlexNet wakes up deep learning · M15, T10, G3" aria-label="2012: AlexNet wakes up deep learning. Books: M15, T10, G3."><span class="fb-year">2012</span><span class="fb-title">AlexNet wakes up deep learning</span><span class="fb-books">M15 · T10 · G3</span></a></li></ol></div>
+<div class="lp-era era-6"><h3 class="lp-era-title"><span>Mobile and cloud</span><small>2006 to 2011</small></h3>
+<ol class="lp-buttons" role="list"><li><a class="floor-btn era-6" href="../floors/2011.html"
+ data-floor="2011" data-pos="77" data-label="2011" data-title="Watson, Siri and Kotlin" data-books="T3" data-tip="2011: Watson, Siri and Kotlin · T3" aria-label="2011: Watson, Siri and Kotlin. Books: T3."><span class="fb-year">2011</span><span class="fb-title">Watson, Siri and Kotlin</span><span class="fb-books">T3</span></a></li><li><a class="floor-btn era-6" href="../floors/2010.html"
+ data-floor="2010" data-pos="76" data-label="2010" data-title="The iPad and Kaggle" data-books="G1 T6" data-tip="2010: The iPad and Kaggle · G1, T6" aria-label="2010: The iPad and Kaggle. Books: G1, T6."><span class="fb-year">2010</span><span class="fb-title">The iPad and Kaggle</span><span class="fb-books">G1 · T6</span></a></li><li><a class="floor-btn era-6" href="../floors/2009.html"
+ data-floor="2009" data-pos="75" data-label="2009" data-title="Node.js, DevOps and ImageNet" data-books="T2 T9 M15" data-tip="2009: Node.js, DevOps and ImageNet · T2, T9, M15" aria-label="2009: Node.js, DevOps and ImageNet. Books: T2, T9, M15."><span class="fb-year">2009</span><span class="fb-title">Node.js, DevOps and ImageNet</span><span class="fb-books">T2 · T9 · M15</span></a></li><li><a class="floor-btn era-6" href="../floors/2008.html"
+ data-floor="2008" data-pos="74" data-label="2008" data-title="App Store, Android and GitHub" data-books="T3 T5 G3 T15" data-tip="2008: App Store, Android and GitHub · T3, T5, G3, T15" aria-label="2008: App Store, Android and GitHub. Books: T3, T5, G3, T15."><span class="fb-year">2008</span><span class="fb-title">App Store, Android and GitHub</span><span class="fb-books">T3 · T5 · G3 · T15</span></a></li><li><a class="floor-btn era-6" href="../floors/2007.html"
+ data-floor="2007" data-pos="73" data-label="2007" data-title="The iPhone" data-books="T3 T12 G5" data-tip="2007: The iPhone · T3, T12, G5" aria-label="2007: The iPhone. Books: T3, T12, G5."><span class="fb-year">2007</span><span class="fb-title">The iPhone</span><span class="fb-books">T3 · T12 · G5</span></a></li><li><a class="floor-btn era-6" href="../floors/2006.html"
+ data-floor="2006" data-pos="72" data-label="2006" data-title="Renting computers, the cloud" data-books="M13 T9" data-tip="2006: Renting computers, the cloud · M13, T9" aria-label="2006: Renting computers, the cloud. Books: M13, T9."><span class="fb-year">2006</span><span class="fb-title">Renting computers, the cloud</span><span class="fb-books">M13 · T9</span></a></li></ol></div>
+<div class="lp-era era-5"><h3 class="lp-era-title"><span>The internet age</span><small>1991 to 2005</small></h3>
+<ol class="lp-buttons" role="list"><li><a class="floor-btn era-5" href="../floors/2005.html"
+ data-floor="2005" data-pos="71" data-label="2005" data-title="Git, YouTube and a busy year" data-books="M13 T10 T4 T1 T14" data-tip="2005: Git, YouTube and a busy year · M13, T10, T4, T1, T14" aria-label="2005: Git, YouTube and a busy year. Books: M13, T10, T4, T1, T14."><span class="fb-year">2005</span><span class="fb-title">Git, YouTube and a busy year</span><span class="fb-books">M13 · T10 · T4 · T1 · T14</span></a></li><li><a class="floor-btn era-5" href="../floors/2004.html"
+ data-floor="2004" data-pos="70" data-label="2004" data-title="Facebook, Gmail and MapReduce" data-books="C9 T2" data-tip="2004: Facebook, Gmail and MapReduce · C9, T2" aria-label="2004: Facebook, Gmail and MapReduce. Books: C9, T2."><span class="fb-year">2004</span><span class="fb-title">Facebook, Gmail and MapReduce</span><span class="fb-books">C9 · T2</span></a></li><li><a class="floor-btn era-5" href="../floors/2003.html"
+ data-floor="2003" data-pos="69" data-label="2003" data-title="Metasploit, Tableau and Skype" data-books="T8 T5" data-tip="2003: Metasploit, Tableau and Skype · T8, T5" aria-label="2003: Metasploit, Tableau and Skype. Books: T8, T5."><span class="fb-year">2003</span><span class="fb-title">Metasploit, Tableau and Skype</span><span class="fb-books">T8 · T5</span></a></li><li><a class="floor-btn era-5" href="../floors/2002.html"
+ data-floor="2002" data-pos="68" data-label="2002" data-title="Blender goes open source" data-books="T13" data-tip="2002: Blender goes open source · T13" aria-label="2002: Blender goes open source. Books: T13."><span class="fb-year">2002</span><span class="fb-title">Blender goes open source</span><span class="fb-books">T13</span></a></li><li><a class="floor-btn era-5" href="../floors/2001.html"
+ data-floor="2001" data-pos="67" data-label="2001" data-title="Wikipedia, AES and the iPod" data-books="C10 T8" data-tip="2001: Wikipedia, AES and the iPod · C10, T8" aria-label="2001: Wikipedia, AES and the iPod. Books: C10, T8."><span class="fb-year">2001</span><span class="fb-title">Wikipedia, AES and the iPod</span><span class="fb-books">C10 · T8</span></a></li><li><a class="floor-btn era-5 is-empty" href="../floors/2000.html"
+ data-floor="2000" data-pos="66" data-label="2000" data-title="Y2K passes and the dot-com crash" data-books="" data-tip="2000: Y2K passes and the dot-com crash · empty shelf" aria-label="2000: Y2K passes and the dot-com crash. Books: no books yet."><span class="fb-year">2000</span><span class="fb-title">Y2K passes and the dot-com crash</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-5" href="../floors/1999.html"
+ data-floor="1999" data-pos="65" data-label="1999" data-title="The GPU, Java at work and Y2K" data-books="T12 G1 T2" data-tip="1999: The GPU, Java at work and Y2K · T12, G1, T2" aria-label="1999: The GPU, Java at work and Y2K. Books: T12, G1, T2."><span class="fb-year">1999</span><span class="fb-title">The GPU, Java at work and Y2K</span><span class="fb-books">T12 · G1 · T2</span></a></li><li><a class="floor-btn era-5" href="../floors/1998.html"
+ data-floor="1998" data-pos="64" data-label="1998" data-title="Google and a free Blender" data-books="T13" data-tip="1998: Google and a free Blender · T13" aria-label="1998: Google and a free Blender. Books: T13."><span class="fb-year">1998</span><span class="fb-title">Google and a free Blender</span><span class="fb-books">T13</span></a></li><li><a class="floor-btn era-5" href="../floors/1997.html"
+ data-floor="1997" data-pos="63" data-label="1997" data-title="Deep Blue wins and LSTM" data-books="M14 M15 G1 T2" data-tip="1997: Deep Blue wins and LSTM · M14, M15, G1, T2" aria-label="1997: Deep Blue wins and LSTM. Books: M14, M15, G1, T2."><span class="fb-year">1997</span><span class="fb-title">Deep Blue wins and LSTM</span><span class="fb-books">M14 · M15 · G1 · T2</span></a></li><li><a class="floor-btn era-5 is-empty" href="../floors/1996.html"
+ data-floor="1996" data-pos="62" data-label="1996" data-title="Deep Blue&#39;s first match and CSS" data-books="" data-tip="1996: Deep Blue&#39;s first match and CSS · empty shelf" aria-label="1996: Deep Blue&#39;s first match and CSS. Books: no books yet."><span class="fb-year">1996</span><span class="fb-title">Deep Blue&#39;s first match and CSS</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-5" href="../floors/1995.html"
+ data-floor="1995" data-pos="61" data-label="1995" data-title="Java, JavaScript and Toy Story" data-books="G1 G3 T13" data-tip="1995: Java, JavaScript and Toy Story · G1, G3, T13" aria-label="1995: Java, JavaScript and Toy Story. Books: G1, G3, T13."><span class="fb-year">1995</span><span class="fb-title">Java, JavaScript and Toy Story</span><span class="fb-books">G1 · G3 · T13</span></a></li><li><a class="floor-btn era-5" href="../floors/1994.html" aria-current="page"
+ data-floor="1994" data-pos="60" data-label="1994" data-title="The web goes commercial" data-books="C10 T14" data-tip="1994: The web goes commercial · C10, T14" aria-label="1994: The web goes commercial. Books: C10, T14."><span class="fb-year">1994</span><span class="fb-title">The web goes commercial</span><span class="fb-books">C10 · T14</span></a></li><li><a class="floor-btn era-5" href="../floors/1993.html"
+ data-floor="1993" data-pos="59" data-label="1993" data-title="Mosaic and Doom" data-books="T4" data-tip="1993: Mosaic and Doom · T4" aria-label="1993: Mosaic and Doom. Books: T4."><span class="fb-year">1993</span><span class="fb-title">Mosaic and Doom</span><span class="fb-books">T4</span></a></li><li><a class="floor-btn era-5" href="../floors/1992.html"
+ data-floor="1992" data-pos="58" data-label="1992" data-title="OpenGL and the first text message" data-books="T13" data-tip="1992: OpenGL and the first text message · T13" aria-label="1992: OpenGL and the first text message. Books: T13."><span class="fb-year">1992</span><span class="fb-title">OpenGL and the first text message</span><span class="fb-books">T13</span></a></li><li><a class="floor-btn era-5" href="../floors/1991.html"
+ data-floor="1991" data-pos="57" data-label="1991" data-title="Linux, Python and the first website" data-books="T11 G2 M10" data-tip="1991: Linux, Python and the first website · T11, G2, M10" aria-label="1991: Linux, Python and the first website. Books: T11, G2, M10."><span class="fb-year">1991</span><span class="fb-title">Linux, Python and the first website</span><span class="fb-books">T11 · G2 · M10</span></a></li></ol></div>
+<div class="lp-era era-4"><h3 class="lp-era-title"><span>Personal computers</span><small>1977 to 1990</small></h3>
+<ol class="lp-buttons" role="list"><li><a class="floor-btn era-4 is-empty" href="../floors/1990.html"
+ data-floor="1990" data-pos="56" data-label="1990" data-title="Windows 3.0 and the first browser" data-books="" data-tip="1990: Windows 3.0 and the first browser · empty shelf" aria-label="1990: Windows 3.0 and the first browser. Books: no books yet."><span class="fb-year">1990</span><span class="fb-title">Windows 3.0 and the first browser</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-4" href="../floors/1989.html"
+ data-floor="1989" data-pos="55" data-label="1989" data-title="A proposal for the web" data-books="M10 T1" data-tip="1989: A proposal for the web · M10, T1" aria-label="1989: A proposal for the web. Books: M10, T1."><span class="fb-year">1989</span><span class="fb-title">A proposal for the web</span><span class="fb-books">M10 · T1</span></a></li><li><a class="floor-btn era-4" href="../floors/1988.html"
+ data-floor="1988" data-pos="54" data-label="1988" data-title="The Morris worm" data-books="T8" data-tip="1988: The Morris worm · T8" aria-label="1988: The Morris worm. Books: T8."><span class="fb-year">1988</span><span class="fb-title">The Morris worm</span><span class="fb-books">T8</span></a></li><li><a class="floor-btn era-4 is-empty" href="../floors/1987.html"
+ data-floor="1987" data-pos="53" data-label="1987" data-title="Perl, HyperCard and GIF" data-books="" data-tip="1987: Perl, HyperCard and GIF · empty shelf" aria-label="1987: Perl, HyperCard and GIF. Books: no books yet."><span class="fb-year">1987</span><span class="fb-title">Perl, HyperCard and GIF</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-4" href="../floors/1986.html"
+ data-floor="1986" data-pos="52" data-label="1986" data-title="Backpropagation" data-books="M15" data-tip="1986: Backpropagation · M15" aria-label="1986: Backpropagation. Books: M15."><span class="fb-year">1986</span><span class="fb-title">Backpropagation</span><span class="fb-books">M15</span></a></li><li><a class="floor-btn era-4" href="../floors/1985.html"
+ data-floor="1985" data-pos="51" data-label="1985" data-title="C++, Excel and Windows" data-books="M6 M9" data-tip="1985: C++, Excel and Windows · M6, M9" aria-label="1985: C++, Excel and Windows. Books: M6, M9."><span class="fb-year">1985</span><span class="fb-title">C++, Excel and Windows</span><span class="fb-books">M6 · M9</span></a></li><li><a class="floor-btn era-4 is-empty" href="../floors/1984.html"
+ data-floor="1984" data-pos="50" data-label="1984" data-title="Hello, Macintosh" data-books="" data-tip="1984: Hello, Macintosh · empty shelf" aria-label="1984: Hello, Macintosh. Books: no books yet."><span class="fb-year">1984</span><span class="fb-title">Hello, Macintosh</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-4" href="../floors/1983.html"
+ data-floor="1983" data-pos="49" data-label="1983" data-title="The internet&#39;s birthday" data-books="M10 C5" data-tip="1983: The internet&#39;s birthday · M10, C5" aria-label="1983: The internet&#39;s birthday. Books: M10, C5."><span class="fb-year">1983</span><span class="fb-title">The internet&#39;s birthday</span><span class="fb-books">M10 · C5</span></a></li><li><a class="floor-btn era-4 is-empty" href="../floors/1982.html"
+ data-floor="1982" data-pos="48" data-label="1982" data-title="The Commodore 64 and a smiley" data-books="" data-tip="1982: The Commodore 64 and a smiley · empty shelf" aria-label="1982: The Commodore 64 and a smiley. Books: no books yet."><span class="fb-year">1982</span><span class="fb-title">The Commodore 64 and a smiley</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-4" href="../floors/1981.html"
+ data-floor="1981" data-pos="47" data-label="1981" data-title="The IBM PC" data-books="M9" data-tip="1981: The IBM PC · M9" aria-label="1981: The IBM PC. Books: M9."><span class="fb-year">1981</span><span class="fb-title">The IBM PC</span><span class="fb-books">M9</span></a></li><li><a class="floor-btn era-4 is-empty" href="../floors/1980.html"
+ data-floor="1980" data-pos="46" data-label="1980" data-title="Pac-Man and cheap computers" data-books="" data-tip="1980: Pac-Man and cheap computers · empty shelf" aria-label="1980: Pac-Man and cheap computers. Books: no books yet."><span class="fb-year">1980</span><span class="fb-title">Pac-Man and cheap computers</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-4" href="../floors/1979.html"
+ data-floor="1979" data-pos="45" data-label="1979" data-title="VisiCalc and C with Classes" data-books="M6 T5" data-tip="1979: VisiCalc and C with Classes · M6, T5" aria-label="1979: VisiCalc and C with Classes. Books: M6, T5."><span class="fb-year">1979</span><span class="fb-title">VisiCalc and C with Classes</span><span class="fb-books">M6 · T5</span></a></li><li><a class="floor-btn era-4" href="../floors/1978.html"
+ data-floor="1978" data-pos="44" data-label="1978" data-title="Clocks, a famous book and the 8086" data-books="C9 M5" data-tip="1978: Clocks, a famous book and the 8086 · C9, M5" aria-label="1978: Clocks, a famous book and the 8086. Books: C9, M5."><span class="fb-year">1978</span><span class="fb-title">Clocks, a famous book and the 8086</span><span class="fb-books">C9 · M5</span></a></li><li><a class="floor-btn era-4" href="../floors/1977.html"
+ data-floor="1977" data-pos="43" data-label="1977" data-title="The year of the home computer" data-books="C10" data-tip="1977: The year of the home computer · C10" aria-label="1977: The year of the home computer. Books: C10."><span class="fb-year">1977</span><span class="fb-title">The year of the home computer</span><span class="fb-books">C10</span></a></li></ol></div>
+<div class="lp-era era-3"><h3 class="lp-era-title"><span>Minicomputers and Unix</span><small>1969 to 1976</small></h3>
+<ol class="lp-buttons" role="list"><li><a class="floor-btn era-3" href="../floors/1976.html"
+ data-floor="1976" data-pos="42" data-label="1976" data-title="Apple I and public keys" data-books="C10" data-tip="1976: Apple I and public keys · C10" aria-label="1976: Apple I and public keys. Books: C10."><span class="fb-year">1976</span><span class="fb-title">Apple I and public keys</span><span class="fb-books">C10</span></a></li><li><a class="floor-btn era-3" href="../floors/1975.html"
+ data-floor="1975" data-pos="41" data-label="1975" data-title="The Altair and a teapot" data-books="T13" data-tip="1975: The Altair and a teapot · T13" aria-label="1975: The Altair and a teapot. Books: T13."><span class="fb-year">1975</span><span class="fb-title">The Altair and a teapot</span><span class="fb-books">T13</span></a></li><li><a class="floor-btn era-3" href="../floors/1974.html"
+ data-floor="1974" data-pos="40" data-label="1974" data-title="SQL and TCP" data-books="M11 C5" data-tip="1974: SQL and TCP · M11, C5" aria-label="1974: SQL and TCP. Books: M11, C5."><span class="fb-year">1974</span><span class="fb-title">SQL and TCP</span><span class="fb-books">M11 · C5</span></a></li><li><a class="floor-btn era-3" href="../floors/1973.html"
+ data-floor="1973" data-pos="39" data-label="1973" data-title="The Alto and Ethernet" data-books="T15" data-tip="1973: The Alto and Ethernet · T15" aria-label="1973: The Alto and Ethernet. Books: T15."><span class="fb-year">1973</span><span class="fb-title">The Alto and Ethernet</span><span class="fb-books">T15</span></a></li><li><a class="floor-btn era-3" href="../floors/1972.html"
+ data-floor="1972" data-pos="38" data-label="1972" data-title="C and Pong" data-books="M5 T4" data-tip="1972: C and Pong · M5, T4" aria-label="1972: C and Pong. Books: M5, T4."><span class="fb-year">1972</span><span class="fb-title">C and Pong</span><span class="fb-books">M5 · T4</span></a></li><li><a class="floor-btn era-3" href="../floors/1971.html"
+ data-floor="1971" data-pos="37" data-label="1971" data-title="A computer on a chip" data-books="M2 C7 T8" data-tip="1971: A computer on a chip · M2, C7, T8" aria-label="1971: A computer on a chip. Books: M2, C7, T8."><span class="fb-year">1971</span><span class="fb-title">A computer on a chip</span><span class="fb-books">M2 · C7 · T8</span></a></li><li><a class="floor-btn era-3" href="../floors/1970.html"
+ data-floor="1970" data-pos="36" data-label="1970" data-title="Data gets organised" data-books="M11 C8 T8" data-tip="1970: Data gets organised · M11, C8, T8" aria-label="1970: Data gets organised. Books: M11, C8, T8."><span class="fb-year">1970</span><span class="fb-title">Data gets organised</span><span class="fb-books">M11 · C8 · T8</span></a></li><li><a class="floor-btn era-3" href="../floors/1969.html"
+ data-floor="1969" data-pos="35" data-label="1969" data-title="ARPANET and Unix" data-books="M8 M10 T11 M0" data-tip="1969: ARPANET and Unix · M8, M10, T11, M0" aria-label="1969: ARPANET and Unix. Books: M8, M10, T11, M0."><span class="fb-year">1969</span><span class="fb-title">ARPANET and Unix</span><span class="fb-books">M8 · M10 · T11 · M0</span></a></li></ol></div>
+<div class="lp-era era-2"><h3 class="lp-era-title"><span>Mainframes</span><small>1951 to 1968</small></h3>
+<ol class="lp-buttons" role="list"><li><a class="floor-btn era-2 is-empty" href="../floors/1968.html"
+ data-floor="1968" data-pos="34" data-label="1968" data-title="The Mother of All Demos" data-books="" data-tip="1968: The Mother of All Demos · empty shelf" aria-label="1968: The Mother of All Demos. Books: no books yet."><span class="fb-year">1968</span><span class="fb-title">The Mother of All Demos</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-2 is-empty" href="../floors/1967.html"
+ data-floor="1967" data-pos="33" data-label="1967" data-title="Objects and turtles" data-books="" data-tip="1967: Objects and turtles · empty shelf" aria-label="1967: Objects and turtles. Books: no books yet."><span class="fb-year">1967</span><span class="fb-title">Objects and turtles</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-2" href="../floors/1966.html"
+ data-floor="1966" data-pos="32" data-label="1966" data-title="ELIZA, the first chatbot" data-books="M14" data-tip="1966: ELIZA, the first chatbot · M14" aria-label="1966: ELIZA, the first chatbot. Books: M14."><span class="fb-year">1966</span><span class="fb-title">ELIZA, the first chatbot</span><span class="fb-books">M14</span></a></li><li><a class="floor-btn era-2" href="../floors/1965.html"
+ data-floor="1965" data-pos="31" data-label="1965" data-title="Moore&#39;s observation" data-books="C4" data-tip="1965: Moore&#39;s observation · C4" aria-label="1965: Moore&#39;s observation. Books: C4."><span class="fb-year">1965</span><span class="fb-title">Moore&#39;s observation</span><span class="fb-books">C4</span></a></li><li><a class="floor-btn era-2 is-empty" href="../floors/1964.html"
+ data-floor="1964" data-pos="30" data-label="1964" data-title="System/360 and BASIC" data-books="" data-tip="1964: System/360 and BASIC · empty shelf" aria-label="1964: System/360 and BASIC. Books: no books yet."><span class="fb-year">1964</span><span class="fb-title">System/360 and BASIC</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-2" href="../floors/1963.html"
+ data-floor="1963" data-pos="29" data-label="1963" data-title="Sketchpad and ASCII" data-books="T13" data-tip="1963: Sketchpad and ASCII · T13" aria-label="1963: Sketchpad and ASCII. Books: T13."><span class="fb-year">1963</span><span class="fb-title">Sketchpad and ASCII</span><span class="fb-books">T13</span></a></li><li><a class="floor-btn era-2" href="../floors/1962.html"
+ data-floor="1962" data-pos="28" data-label="1962" data-title="Spacewar!" data-books="T4" data-tip="1962: Spacewar! · T4" aria-label="1962: Spacewar!. Books: T4."><span class="fb-year">1962</span><span class="fb-title">Spacewar!</span><span class="fb-books">T4</span></a></li><li><a class="floor-btn era-2 is-empty" href="../floors/1961.html"
+ data-floor="1961" data-pos="27" data-label="1961" data-title="Sharing one computer" data-books="" data-tip="1961: Sharing one computer · empty shelf" aria-label="1961: Sharing one computer. Books: no books yet."><span class="fb-year">1961</span><span class="fb-title">Sharing one computer</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-2 is-empty" href="../floors/1960.html"
+ data-floor="1960" data-pos="26" data-label="1960" data-title="ALGOL and the friendly minicomputer" data-books="" data-tip="1960: ALGOL and the friendly minicomputer · empty shelf" aria-label="1960: ALGOL and the friendly minicomputer. Books: no books yet."><span class="fb-year">1960</span><span class="fb-title">ALGOL and the friendly minicomputer</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-2" href="../floors/1959.html"
+ data-floor="1959" data-pos="25" data-label="1959" data-title="COBOL and the shortest path" data-books="M7 C3 M2 C4" data-tip="1959: COBOL and the shortest path · M7, C3, M2, C4" aria-label="1959: COBOL and the shortest path. Books: M7, C3, M2, C4."><span class="fb-year">1959</span><span class="fb-title">COBOL and the shortest path</span><span class="fb-books">M7 · C3 · M2 · C4</span></a></li><li><a class="floor-btn era-2" href="../floors/1958.html"
+ data-floor="1958" data-pos="24" data-label="1958" data-title="The chip, LISP and the perceptron" data-books="M14 M15 M2 C4" data-tip="1958: The chip, LISP and the perceptron · M14, M15, M2, C4" aria-label="1958: The chip, LISP and the perceptron. Books: M14, M15, M2, C4."><span class="fb-year">1958</span><span class="fb-title">The chip, LISP and the perceptron</span><span class="fb-books">M14 · M15 · M2 · C4</span></a></li><li><a class="floor-btn era-2" href="../floors/1957.html"
+ data-floor="1957" data-pos="23" data-label="1957" data-title="FORTRAN arrives" data-books="M7" data-tip="1957: FORTRAN arrives · M7" aria-label="1957: FORTRAN arrives. Books: M7."><span class="fb-year">1957</span><span class="fb-title">FORTRAN arrives</span><span class="fb-books">M7</span></a></li><li><a class="floor-btn era-2" href="../floors/1956.html"
+ data-floor="1956" data-pos="22" data-label="1956" data-title="Dartmouth and the hard disk" data-books="M14" data-tip="1956: Dartmouth and the hard disk · M14" aria-label="1956: Dartmouth and the hard disk. Books: M14."><span class="fb-year">1956</span><span class="fb-title">Dartmouth and the hard disk</span><span class="fb-books">M14</span></a></li><li><a class="floor-btn era-2 is-empty" href="../floors/1955.html"
+ data-floor="1955" data-pos="21" data-label="1955" data-title="Sharing code and naming AI" data-books="" data-tip="1955: Sharing code and naming AI · empty shelf" aria-label="1955: Sharing code and naming AI. Books: no books yet."><span class="fb-year">1955</span><span class="fb-title">Sharing code and naming AI</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-2 is-empty" href="../floors/1954.html"
+ data-floor="1954" data-pos="20" data-label="1954" data-title="FORTRAN on the drawing board" data-books="" data-tip="1954: FORTRAN on the drawing board · empty shelf" aria-label="1954: FORTRAN on the drawing board. Books: no books yet."><span class="fb-year">1954</span><span class="fb-title">FORTRAN on the drawing board</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-2 is-empty" href="../floors/1953.html"
+ data-floor="1953" data-pos="19" data-label="1953" data-title="IBM&#39;s 701 and core memory" data-books="" data-tip="1953: IBM&#39;s 701 and core memory · empty shelf" aria-label="1953: IBM&#39;s 701 and core memory. Books: no books yet."><span class="fb-year">1953</span><span class="fb-title">IBM&#39;s 701 and core memory</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-2" href="../floors/1952.html"
+ data-floor="1952" data-pos="18" data-label="1952" data-title="Hopper&#39;s first compiler" data-books="M7 C6 T15" data-tip="1952: Hopper&#39;s first compiler · M7, C6, T15" aria-label="1952: Hopper&#39;s first compiler. Books: M7, C6, T15."><span class="fb-year">1952</span><span class="fb-title">Hopper&#39;s first compiler</span><span class="fb-books">M7 · C6 · T15</span></a></li><li><a class="floor-btn era-2 is-empty" href="../floors/1951.html"
+ data-floor="1951" data-pos="17" data-label="1951" data-title="Computers go on sale" data-books="" data-tip="1951: Computers go on sale · empty shelf" aria-label="1951: Computers go on sale. Books: no books yet."><span class="fb-year">1951</span><span class="fb-title">Computers go on sale</span><span class="fb-books">empty shelf</span></a></li></ol></div>
+<div class="lp-era era-1"><h3 class="lp-era-title"><span>Foundations</span><small>1936 to 1950</small></h3>
+<ol class="lp-buttons" role="list"><li><a class="floor-btn era-1" href="../floors/1950.html"
+ data-floor="1950" data-pos="16" data-label="1950" data-title="Can machines think?" data-books="M14" data-tip="1950: Can machines think? · M14" aria-label="1950: Can machines think?. Books: M14."><span class="fb-year">1950</span><span class="fb-title">Can machines think?</span><span class="fb-books">M14</span></a></li><li><a class="floor-btn era-1" href="../floors/1949.html"
+ data-floor="1949" data-pos="15" data-label="1949" data-title="EDSAC and the first assemblers" data-books="M3 M4" data-tip="1949: EDSAC and the first assemblers · M3, M4" aria-label="1949: EDSAC and the first assemblers. Books: M3, M4."><span class="fb-year">1949</span><span class="fb-title">EDSAC and the first assemblers</span><span class="fb-books">M3 · M4</span></a></li><li><a class="floor-btn era-1" href="../floors/1948.html"
+ data-floor="1948" data-pos="14" data-label="1948" data-title="The bit and the Baby" data-books="M1 C11" data-tip="1948: The bit and the Baby · M1, C11" aria-label="1948: The bit and the Baby. Books: M1, C11."><span class="fb-year">1948</span><span class="fb-title">The bit and the Baby</span><span class="fb-books">M1 · C11</span></a></li><li><a class="floor-btn era-1" href="../floors/1947.html"
+ data-floor="1947" data-pos="13" data-label="1947" data-title="The transistor" data-books="M2 M3 M4" data-tip="1947: The transistor · M2, M3, M4" aria-label="1947: The transistor. Books: M2, M3, M4."><span class="fb-year">1947</span><span class="fb-title">The transistor</span><span class="fb-books">M2 · M3 · M4</span></a></li><li><a class="floor-btn era-1 is-empty" href="../floors/1946.html"
+ data-floor="1946" data-pos="12" data-label="1946" data-title="ENIAC meets the public" data-books="" data-tip="1946: ENIAC meets the public · empty shelf" aria-label="1946: ENIAC meets the public. Books: no books yet."><span class="fb-year">1946</span><span class="fb-title">ENIAC meets the public</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-1" href="../floors/1945.html"
+ data-floor="1945" data-pos="11" data-label="1945" data-title="ENIAC and the stored program" data-books="M2 M3 C4" data-tip="1945: ENIAC and the stored program · M2, M3, C4" aria-label="1945: ENIAC and the stored program. Books: M2, M3, C4."><span class="fb-year">1945</span><span class="fb-title">ENIAC and the stored program</span><span class="fb-books">M2 · M3 · C4</span></a></li><li><a class="floor-btn era-1 is-empty" href="../floors/1944.html"
+ data-floor="1944" data-pos="10" data-label="1944" data-title="The Harvard Mark I" data-books="" data-tip="1944: The Harvard Mark I · empty shelf" aria-label="1944: The Harvard Mark I. Books: no books yet."><span class="fb-year">1944</span><span class="fb-title">The Harvard Mark I</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-1" href="../floors/1943.html"
+ data-floor="1943" data-pos="9" data-label="1943" data-title="Colossus and the first neuron" data-books="M15" data-tip="1943: Colossus and the first neuron · M15" aria-label="1943: Colossus and the first neuron. Books: M15."><span class="fb-year">1943</span><span class="fb-title">Colossus and the first neuron</span><span class="fb-books">M15</span></a></li><li><a class="floor-btn era-1 is-empty" href="../floors/1942.html"
+ data-floor="1942" data-pos="8" data-label="1942" data-title="Machines at war" data-books="" data-tip="1942: Machines at war · empty shelf" aria-label="1942: Machines at war. Books: no books yet."><span class="fb-year">1942</span><span class="fb-title">Machines at war</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-1" href="../floors/1941.html"
+ data-floor="1941" data-pos="7" data-label="1941" data-title="Zuse&#39;s Z3 works" data-books="M1 M2 C4 C10" data-tip="1941: Zuse&#39;s Z3 works · M1, M2, C4, C10" aria-label="1941: Zuse&#39;s Z3 works. Books: M1, M2, C4, C10."><span class="fb-year">1941</span><span class="fb-title">Zuse&#39;s Z3 works</span><span class="fb-books">M1 · M2 · C4 · C10</span></a></li><li><a class="floor-btn era-1" href="../floors/1940.html"
+ data-floor="1940" data-pos="6" data-label="1940" data-title="Calculating over a phone line" data-books="M2 C5 C10" data-tip="1940: Calculating over a phone line · M2, C5, C10" aria-label="1940: Calculating over a phone line. Books: M2, C5, C10."><span class="fb-year">1940</span><span class="fb-title">Calculating over a phone line</span><span class="fb-books">M2 · C5 · C10</span></a></li><li><a class="floor-btn era-1" href="../floors/1939.html"
+ data-floor="1939" data-pos="5" data-label="1939" data-title="Garages and code-breakers" data-books="C10 M2 C4" data-tip="1939: Garages and code-breakers · C10, M2, C4" aria-label="1939: Garages and code-breakers. Books: C10, M2, C4."><span class="fb-year">1939</span><span class="fb-title">Garages and code-breakers</span><span class="fb-books">C10 · M2 · C4</span></a></li><li><a class="floor-btn era-1" href="../floors/1938.html"
+ data-floor="1938" data-pos="4" data-label="1938" data-title="A computer in a living room, and logic in a switch" data-books="M1 M2 C4 C7" data-tip="1938: A computer in a living room, and logic in a switch · M1, M2, C4, C7" aria-label="1938: A computer in a living room, and logic in a switch. Books: M1, M2, C4, C7."><span class="fb-year">1938</span><span class="fb-title">A computer in a living room, and logic in a switch</span><span class="fb-books">M1 · M2 · C4 · C7</span></a></li><li><a class="floor-btn era-1" href="../floors/1937.html"
+ data-floor="1937" data-pos="3" data-label="1937" data-title="Logic meets the light switch" data-books="M1 M2" data-tip="1937: Logic meets the light switch · M1, M2" aria-label="1937: Logic meets the light switch. Books: M1, M2."><span class="fb-year">1937</span><span class="fb-title">Logic meets the light switch</span><span class="fb-books">M1 · M2</span></a></li><li><a class="floor-btn era-1" href="../floors/1936.html"
+ data-floor="1936" data-pos="2" data-label="1936" data-title="The machine on paper" data-books="M2 C7" data-tip="1936: The machine on paper · M2, C7" aria-label="1936: The machine on paper. Books: M2, C7."><span class="fb-year">1936</span><span class="fb-title">The machine on paper</span><span class="fb-books">M2 · C7</span></a></li></ol></div>
+<div class="lp-era lp-ground"><h3 class="lp-era-title"><span>Ground and below</span><small>the lobby and ideas before 1936</small></h3>
+<ol class="lp-buttons" role="list"><li><a class="floor-btn floor-btn-lobby" href="../index.html" data-floor="lobby" data-pos="1" data-label="G" data-title="Lobby" data-books="" data-tip="G: the lobby" aria-label="G: the lobby, ground floor"><span class="fb-year">G</span><span class="fb-title">Lobby</span><span class="fb-books">ground floor</span></a></li><li><a class="floor-btn era-1" href="../floors/basement.html"
+ data-floor="basement" data-pos="0" data-label="B" data-title="Ideas before 1936" data-books="M1 M2 C1" data-tip="Basement: Ideas before 1936 · M1, M2, C1" aria-label="Basement: Ideas before 1936. Books: M1, M2, C1."><span class="fb-year">B</span><span class="fb-title">Ideas before 1936</span><span class="fb-books">M1 · M2 · C1</span></a></li></ol></div>
+<div class="lp-era era-r"><h3 class="lp-era-title"><span>Side wing</span><small>books not tied to one year</small></h3><ol class="lp-buttons" role="list"><li><a class="floor-btn era-r" href="../floors/reference.html" data-floor="reference" data-pos="1" data-label="R" data-title="Reference wing" data-books="M12 C2 T7" data-tip="R: reference wing · M12, C2, T7" aria-label="Reference wing. Books: M12, C2, T7."><span class="fb-year">R</span><span class="fb-title">Reference wing</span><span class="fb-books">M12 · C2 · T7</span></a></li></ol></div></nav></div></details>
+</main>
+<footer class="footer">
+  <p><strong>Binary to LLMs</strong> is free and open (MIT licence). Every page is built from Markdown files in
+  <a class="ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms">the GitHub repository</a>, updated daily (see the <a href="../changelog.html">changelog</a>).</p>
+  <p class="footer-links"><a href="../contents.html">Table of contents</a> · <a href="../topics.html">Books still to write</a> · <a href="../changelog.html">Changelog</a> · <a href="../updates.html">Daily notes</a></p>
+</footer>
+<dialog class="help" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title">How the library works</h2>
+    <p>The library has 11 <strong>topic floors</strong>. Each holds short books: one for every programming language and one for every
+    software field. Take the <strong>lift</strong> to a floor and pull a book off the shelf. Longer, step-by-step courses are the <strong>full books</strong>.
+    The <strong>history tower</strong> next door has one floor for every year of computing.</p>
+    <p>New to computers? Read <a href="../guides/start-from-zero.html">Start from zero</a>, then follow <a href="../start.html">Start here</a>. Every short book climbs from beginner to master's level. Tick <em>Mark as read</em> as you go:
+    your marks stay in this browser only.</p>
+    <h3>Keyboard</h3>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>In the lift panel: move between floors</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Ride the lift to the chosen floor</dd></div>
+      <div><dt><kbd>]</kbd> or <kbd>k</kbd></dt><dd>Lift up: the next floor or year</dd></div>
+      <div><dt><kbd>[</kbd> or <kbd>j</kbd></dt><dd>Lift down: the floor or year below</dd></div>
+      <div><dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous book</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Mark this book as read</dd></div>
+      <div><dt><kbd>g</kbd> / <kbd>s</kbd></dt><dd>Entrance / Start here</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Light or dark</dd></div>
+    </dl>
+    <button class="btn btn-accent" value="close">Got it</button>
+  </form>
+</dialog>
+</body>
+</html>

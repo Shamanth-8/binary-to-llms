@@ -13,9 +13,11 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/zig.html" data-prev="languages/cpp.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -158,6 +160,132 @@ Hi Ravi</code></pre></div>
 <p><code>fruits[9]</code> would stop the program with a clear message (a <strong>panic</strong>). <code>get</code> gives <code>Some(value)</code> or <code>None</code> instead, and you decide. <code>{:?}</code> prints a value the way a programmer wants to see it.</p>
 <p>There are two kinds of text: <code>String</code> owns its letters and can grow, <code>&amp;str</code> only looks at text that lives somewhere else.</p>
 <p><strong>You are ready for level 2 when</strong> you can write, without looking, a function that takes a <code>&amp;[i32]</code> and returns the largest number.</p>
+<h4 id="theory-recap">Theory recap<a class="h-anchor" href="#theory-recap" aria-label="Link to this section">#</a></h4>
+<p>Rust is a compiled language that runs as fast as C and C++ but refuses to compile programs that would misuse memory. It is used for command-line tools, web servers, browsers, operating systems (parts of the Linux kernel and Windows), blockchains and game engines. You install it with <code>rustup</code>, which gives you the compiler <code>rustc</code> and the build tool <strong>Cargo</strong>.</p>
+<p>Variables are made with <code>let</code> and are <strong>immutable by default</strong>: <code>let x = 5;</code> cannot change, <code>let mut count = 0;</code> can. Rust infers most types, but you can write them: <code>let price: f64 = 9.5;</code>. Common types are integers (<code>i32</code>, <code>u64</code>, <code>usize</code>), floats (<code>f64</code>), <code>bool</code>, <code>char</code> and two kinds of text: <code>&amp;str</code> (a borrowed slice of text) and <code>String</code> (owned, growable text).</p>
+<p>Functions are written <code>fn area(w: f64, h: f64) -&gt; f64 { w * h }</code>; the last expression without a semicolon is the return value. Choices use <code>if</code> (which is an expression, so <code>let size = if n &gt; 10 { &quot;big&quot; } else { &quot;small&quot; };</code> works) and <strong><code>match</code></strong>, which checks a value against patterns and must cover every case. Loops are <code>loop</code>, <code>while</code> and <code>for x in 1..=5</code>.</p>
+<p>Rust&#39;s compiler messages are famously helpful: they show the exact code, explain the problem and often suggest the fix. Reading them slowly is the fastest way to learn the language. <code>cargo new myapp</code> makes a project, <code>cargo run</code> builds and runs it, and <code>cargo check</code> just checks for errors quickly.</p>
+<h4 id="worked-example">Worked example<a class="h-anchor" href="#worked-example" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A college club wants a tiny tool that reads a list of exam marks, gives each a grade and counts how many passed.</p>
+</blockquote>
+<ol>
+<li>Store marks in a vector (<code>vec!</code>), Rust&#39;s growable list.</li>
+<li>Write a function that turns a mark into a grade with <code>match</code> on ranges.</li>
+<li>Loop over the marks with <code>for</code>, using <code>mut</code> for the pass counter.</li>
+<li>Print with <code>println!</code>, Rust&#39;s formatting macro.</li>
+</ol>
+<h4 id="code">Code<a class="h-anchor" href="#code" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">grade</span>(mark: <span class="hljs-type">u32</span>) <span class="hljs-punctuation">-&gt;</span> &amp;<span class="hljs-symbol">&#x27;static</span> <span class="hljs-type">str</span> {
+    <span class="hljs-keyword">match</span> mark {
+        <span class="hljs-number">90</span>..=<span class="hljs-number">100</span> =&gt; <span class="hljs-string">&quot;A&quot;</span>,
+        <span class="hljs-number">75</span>..=<span class="hljs-number">89</span> =&gt; <span class="hljs-string">&quot;B&quot;</span>,
+        <span class="hljs-number">60</span>..=<span class="hljs-number">74</span> =&gt; <span class="hljs-string">&quot;C&quot;</span>,
+        <span class="hljs-number">40</span>..=<span class="hljs-number">59</span> =&gt; <span class="hljs-string">&quot;D&quot;</span>,
+        _ =&gt; <span class="hljs-string">&quot;F&quot;</span>,                       <span class="hljs-comment">// every other value</span>
+    }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">marks</span> = <span class="hljs-built_in">vec!</span>[<span class="hljs-number">92</span>, <span class="hljs-number">67</span>, <span class="hljs-number">38</span>, <span class="hljs-number">81</span>, <span class="hljs-number">55</span>, <span class="hljs-number">100</span>, <span class="hljs-number">74</span>];
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">passed</span> = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (i, &amp;m) <span class="hljs-keyword">in</span> marks.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">enumerate</span>() {
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">g</span> = <span class="hljs-title function_ invoke__">grade</span>(m);
+        <span class="hljs-keyword">if</span> g != <span class="hljs-string">&quot;F&quot;</span> {
+            passed += <span class="hljs-number">1</span>;
+        }
+        <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;student {}: {:&gt;3} -&gt; {}&quot;</span>, i + <span class="hljs-number">1</span>, m, g);
+    }
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">average</span> = marks.<span class="hljs-title function_ invoke__">iter</span>().sum::&lt;<span class="hljs-type">u32</span>&gt;() <span class="hljs-keyword">as</span> <span class="hljs-type">f64</span> / marks.<span class="hljs-title function_ invoke__">len</span>() <span class="hljs-keyword">as</span> <span class="hljs-type">f64</span>;
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;passed {} of {}, average {:.1}&quot;</span>, passed, marks.<span class="hljs-title function_ invoke__">len</span>(), average);
+}</code></pre></div>
+<p><strong>What you should see:</strong> Each student&#39;s mark and grade, then 6 of 7 passed and the class average.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">student 1:  92 -&gt; A
+student 2:  67 -&gt; C
+student 3:  38 -&gt; F
+student 4:  81 -&gt; B
+student 5:  55 -&gt; D
+student 6: 100 -&gt; A
+student 7:  74 -&gt; C
+passed 6 of 7, average 72.4</code></pre></div>
+<h4 id="try-it-yourself">Try it yourself<a class="h-anchor" href="#try-it-yourself" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>What happens if you remove <code>mut</code> from <code>let mut passed = 0;</code>? <details class="answer"><summary>Show answer</summary><span>the compiler refuses: <code>cannot assign twice to immutable variable</code>, and suggests adding <code>mut</code></span></details></li>
+<li>What happens if you delete the <code>_ =&gt; &quot;F&quot;</code> line? <details class="answer"><summary>Show answer</summary><span>the build fails because <code>match</code> must cover every possible <code>u32</code>; the error lists the missing values such as <code>101_u32..=u32::MAX</code></span></details></li>
+</ol>
+<h4 id="common-mistakes">Common mistakes<a class="h-anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Forgetting <code>mut</code> and then trying to change a variable.</li>
+<li>Adding a semicolon after a function&#39;s last expression, which turns the return value into <code>()</code> and causes a type error.</li>
+<li>Mixing integer types, such as adding an <code>i32</code> to a <code>u64</code>; convert explicitly with <code>as</code> or <code>into()</code>.</li>
+</ul>
+<h4 id="more-worked-examples">More worked examples<a class="h-anchor" href="#more-worked-examples" aria-label="Link to this section">#</a></h4>
+<h5 id="counting-words-in-text">Counting words in text<a class="h-anchor" href="#counting-words-in-text" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A writer wants to know which words they overuse in a blog post before publishing it.</p>
+</blockquote>
+<p><code>split_whitespace</code> breaks text into words, <code>trim_matches</code> strips punctuation, and a <code>HashMap</code> counts them. Sorting a vector of pairs by count, then by word, gives a stable top list.</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">use</span> std::collections::HashMap;
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">text</span> = <span class="hljs-string">&quot;Rust is fast. Rust is safe. Learning Rust is fun, and fast code is fun to write.&quot;</span>;
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">counts</span>: HashMap&lt;<span class="hljs-type">String</span>, <span class="hljs-type">u32</span>&gt; = HashMap::<span class="hljs-title function_ invoke__">new</span>();
+    <span class="hljs-keyword">for</span> <span class="hljs-variable">word</span> <span class="hljs-keyword">in</span> text.<span class="hljs-title function_ invoke__">split_whitespace</span>() {
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">w</span> = word.<span class="hljs-title function_ invoke__">trim_matches</span>(|c: <span class="hljs-type">char</span>| !c.<span class="hljs-title function_ invoke__">is_alphanumeric</span>()).<span class="hljs-title function_ invoke__">to_lowercase</span>();
+        *counts.<span class="hljs-title function_ invoke__">entry</span>(w).<span class="hljs-title function_ invoke__">or_insert</span>(<span class="hljs-number">0</span>) += <span class="hljs-number">1</span>;
+    }
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">pairs</span>: <span class="hljs-type">Vec</span>&lt;(<span class="hljs-type">String</span>, <span class="hljs-type">u32</span>)&gt; = counts.<span class="hljs-title function_ invoke__">into_iter</span>().<span class="hljs-title function_ invoke__">collect</span>();
+    pairs.<span class="hljs-title function_ invoke__">sort_by</span>(|a, b| b.<span class="hljs-number">1</span>.<span class="hljs-title function_ invoke__">cmp</span>(&amp;a.<span class="hljs-number">1</span>).<span class="hljs-title function_ invoke__">then</span>(a.<span class="hljs-number">0</span>.<span class="hljs-title function_ invoke__">cmp</span>(&amp;b.<span class="hljs-number">0</span>)));
+    <span class="hljs-keyword">for</span> (word, n) <span class="hljs-keyword">in</span> pairs.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">take</span>(<span class="hljs-number">4</span>) {
+        <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:&lt;6} {}&quot;</span>, word, n);
+    }
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;total words: {}&quot;</span>, text.<span class="hljs-title function_ invoke__">split_whitespace</span>().<span class="hljs-title function_ invoke__">count</span>());
+}</code></pre></div>
+<p><strong>What you should see:</strong> The four most used words (&quot;is&quot; first, then &quot;rust&quot;) with their counts, and the total number of words.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">is     4
+rust   3
+fast   2
+fun    2
+total words: 17</code></pre></div>
+<p><strong>Try it yourself.</strong> What does <code>*counts.entry(w).or_insert(0) += 1</code> do in plain words? <details class="answer"><summary>Show answer</summary><span>find the count for this word, insert 0 if it is new, then add 1 to it in place</span></details></p>
+<h5 id="tuples-arrays-and-shadowing-in-a-unit-converter">Tuples, arrays and shadowing in a unit converter<a class="h-anchor" href="#tuples-arrays-and-shadowing-in-a-unit-converter" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A weather app shows temperatures in both Celsius and Fahrenheit and keeps a week of readings.</p>
+</blockquote>
+<p>An array has a fixed length known at compile time; a tuple groups values of different types. <strong>Shadowing</strong> reuses a name with <code>let</code>, often to change a value&#39;s type, which is different from <code>mut</code>.</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">to_f</span>(c: <span class="hljs-type">f64</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">f64</span> {
+    c * <span class="hljs-number">9.0</span> / <span class="hljs-number">5.0</span> + <span class="hljs-number">32.0</span>
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">min_max</span>(readings: &amp;[<span class="hljs-type">f64</span>]) <span class="hljs-punctuation">-&gt;</span> (<span class="hljs-type">f64</span>, <span class="hljs-type">f64</span>) {
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">lo</span> = readings[<span class="hljs-number">0</span>];
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">hi</span> = readings[<span class="hljs-number">0</span>];
+    <span class="hljs-keyword">for</span> &amp;r <span class="hljs-keyword">in</span> readings {
+        <span class="hljs-keyword">if</span> r &lt; lo { lo = r; }
+        <span class="hljs-keyword">if</span> r &gt; hi { hi = r; }
+    }
+    (lo, hi)
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">week</span>: [<span class="hljs-type">f64</span>; <span class="hljs-number">7</span>] = [<span class="hljs-number">24.5</span>, <span class="hljs-number">26.0</span>, <span class="hljs-number">29.5</span>, <span class="hljs-number">31.0</span>, <span class="hljs-number">28.0</span>, <span class="hljs-number">22.5</span>, <span class="hljs-number">25.0</span>];
+    <span class="hljs-keyword">let</span> (lo, hi) = <span class="hljs-title function_ invoke__">min_max</span>(&amp;week);
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;coolest {:.1} C / {:.1} F, hottest {:.1} C / {:.1} F&quot;</span>, lo, <span class="hljs-title function_ invoke__">to_f</span>(lo), hi, <span class="hljs-title function_ invoke__">to_f</span>(hi));
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">input</span> = <span class="hljs-string">&quot;  27 &quot;</span>;
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">input</span>: <span class="hljs-type">f64</span> = input.<span class="hljs-title function_ invoke__">trim</span>().<span class="hljs-title function_ invoke__">parse</span>().<span class="hljs-title function_ invoke__">expect</span>(<span class="hljs-string">&quot;not a number&quot;</span>);   <span class="hljs-comment">// shadowing: text becomes a number</span>
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{} C is {} F&quot;</span>, input, <span class="hljs-title function_ invoke__">to_f</span>(input));
+}</code></pre></div>
+<p><strong>What you should see:</strong> The week&#39;s coolest and hottest temperatures in both units, then the text &quot;27&quot; turned into a number and converted.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">coolest 22.5 C / 72.5 F, hottest 31.0 C / 87.8 F
+27 C is 80.6 F</code></pre></div>
+<p><strong>Try it yourself.</strong> Why does <code>week</code> have the type <code>[f64; 7]</code> rather than <code>Vec&lt;f64&gt;</code>? <details class="answer"><summary>Show answer</summary><span>the readings are a fixed seven values known when writing the code; a <code>Vec</code> is for lists that can grow or shrink</span></details></p>
+<h4 id="project-for-this-level-a-word-count-command-line-tool">Project for this level: a word-count command-line tool<a class="h-anchor" href="#project-for-this-level-a-word-count-command-line-tool" aria-label="Link to this section">#</a></h4>
+<p>This is the &quot;Build this first&quot; project above, done the way real Rust tools are built.</p>
+<ol>
+<li>Run <code>cargo new wc_tool</code> and open <code>src/main.rs</code>.</li>
+<li>Read the file name from <code>std::env::args()</code> and the file with <code>std::fs::read_to_string</code>.</li>
+<li>Print lines, words and characters, like the Unix <code>wc</code> command.</li>
+<li>Handle a missing file with a clear message instead of a panic.</li>
+</ol>
+<p><strong>Done when:</strong> <code>cargo run -- notes.txt</code> prints the same counts as <code>wc notes.txt</code>.</p>
+<p><strong>Stretch goal:</strong> add a <code>--top 10</code> option that lists the most common words.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
 <h4 id="ownership">Ownership<a class="h-anchor" href="#ownership" aria-label="Link to this section">#</a></h4>
 <p>This is what makes Rust special. Three rules:</p>
@@ -270,6 +398,188 @@ Problem: invalid digit found in string</code></pre></div>
 <div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">5
 [4, 16, 36]</code></pre></div>
 <p><code>|n| n * n</code> is a <strong>closure</strong>, a small function without a name. The chain does nothing until something such as <code>collect</code> or <code>sum</code> asks, and it compiles to a loop as fast as one written by hand.</p>
+<h4 id="theory-recap-1">Theory recap<a class="h-anchor" href="#theory-recap-1" aria-label="Link to this section">#</a></h4>
+<p><strong>Ownership</strong> is Rust&#39;s central idea. Every value has exactly one owner; when the owner goes out of scope, the value is dropped and its memory freed. Assigning a <code>String</code> to another variable <strong>moves</strong> it, so the old name can no longer be used. Simple types like integers are <code>Copy</code> and are copied instead.</p>
+<p>Instead of moving, you can <strong>borrow</strong> a value with a reference: <code>&amp;s</code> lends it for reading, <code>&amp;mut s</code> for changing. The rule the compiler checks is: at any moment, either any number of shared <code>&amp;</code> borrows or exactly one <code>&amp;mut</code> borrow, and no reference may outlive the value. This rule is what rules out use-after-free bugs and data races at compile time.</p>
+<p>Rust has no <code>null</code> and no exceptions. A value that may be missing is an <code>Option&lt;T&gt;</code> (<code>Some(x)</code> or <code>None</code>), and an operation that may fail returns a <code>Result&lt;T, E&gt;</code> (<code>Ok(x)</code> or <code>Err(e)</code>). You handle them with <code>match</code>, with methods like <code>unwrap_or</code>, or pass errors up with the <code>?</code> operator.</p>
+<p><strong>Structs</strong> group data, <strong>enums</strong> list alternatives (each variant can hold data), and <strong>traits</strong> describe shared behaviour, like interfaces. <strong>Generics</strong> (<code>fn largest&lt;T: PartialOrd&gt;(items: &amp;[T]) -&gt; &amp;T</code>) let one function work for many types, and the compiler makes a fast specialised copy for each.</p>
+<h4 id="worked-example-1">Worked example<a class="h-anchor" href="#worked-example-1" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A small bank app keeps account balances. A withdrawal must never take a balance below zero, and an unknown account must be reported, not crash the program.</p>
+</blockquote>
+<ol>
+<li>Define an <code>Account</code> struct and a <code>BankError</code> enum for the ways a withdrawal can fail.</li>
+<li>Store accounts in a <code>HashMap</code>, Rust&#39;s dictionary.</li>
+<li>Write <code>withdraw</code> returning <code>Result&lt;u64, BankError&gt;</code>; borrow the map mutably to change a balance.</li>
+<li>Handle each outcome with <code>match</code>, and show a move versus a borrow.</li>
+</ol>
+<h4 id="code-1">Code<a class="h-anchor" href="#code-1" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">use</span> std::collections::HashMap;
+
+<span class="hljs-meta">#[derive(Debug)]</span>
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">BankError</span> {
+    <span class="hljs-title function_ invoke__">NoSuchAccount</span>(<span class="hljs-type">String</span>),
+    NotEnoughMoney { needed: <span class="hljs-type">u64</span>, available: <span class="hljs-type">u64</span> },
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Account</span> {
+    owner: <span class="hljs-type">String</span>,
+    balance: <span class="hljs-type">u64</span>,
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">withdraw</span>(accounts: &amp;<span class="hljs-keyword">mut</span> HashMap&lt;<span class="hljs-type">u32</span>, Account&gt;, id: <span class="hljs-type">u32</span>, amount: <span class="hljs-type">u64</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">Result</span>&lt;<span class="hljs-type">u64</span>, BankError&gt; {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">acc</span> = accounts.<span class="hljs-title function_ invoke__">get_mut</span>(&amp;id).<span class="hljs-title function_ invoke__">ok_or</span>(BankError::<span class="hljs-title function_ invoke__">NoSuchAccount</span>(<span class="hljs-built_in">format!</span>(<span class="hljs-string">&quot;#{}&quot;</span>, id)))?;
+    <span class="hljs-keyword">if</span> acc.balance &lt; amount {
+        <span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">Err</span>(BankError::NotEnoughMoney { needed: amount, available: acc.balance });
+    }
+    acc.balance -= amount;
+    <span class="hljs-title function_ invoke__">Ok</span>(acc.balance)
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">describe</span>(acc: &amp;Account) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">String</span> {         <span class="hljs-comment">// borrows, does not take ownership</span>
+    <span class="hljs-built_in">format!</span>(<span class="hljs-string">&quot;{} has Rs {}&quot;</span>, acc.owner, acc.balance)
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">accounts</span> = HashMap::<span class="hljs-title function_ invoke__">new</span>();
+    accounts.<span class="hljs-title function_ invoke__">insert</span>(<span class="hljs-number">1</span>, Account { owner: <span class="hljs-type">String</span>::<span class="hljs-title function_ invoke__">from</span>(<span class="hljs-string">&quot;Asha&quot;</span>), balance: <span class="hljs-number">5000</span> });
+    accounts.<span class="hljs-title function_ invoke__">insert</span>(<span class="hljs-number">2</span>, Account { owner: <span class="hljs-type">String</span>::<span class="hljs-title function_ invoke__">from</span>(<span class="hljs-string">&quot;Ravi&quot;</span>), balance: <span class="hljs-number">800</span> });
+
+    <span class="hljs-keyword">for</span> (id, amount) <span class="hljs-keyword">in</span> [(<span class="hljs-number">1</span>, <span class="hljs-number">1200</span>), (<span class="hljs-number">2</span>, <span class="hljs-number">1000</span>), (<span class="hljs-number">3</span>, <span class="hljs-number">50</span>)] {
+        <span class="hljs-keyword">match</span> <span class="hljs-title function_ invoke__">withdraw</span>(&amp;<span class="hljs-keyword">mut</span> accounts, id, amount) {
+            <span class="hljs-title function_ invoke__">Ok</span>(left) =&gt; <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;account {}: withdrew {}, Rs {} left&quot;</span>, id, amount, left),
+            <span class="hljs-title function_ invoke__">Err</span>(e) =&gt; <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;account {}: refused, {:?}&quot;</span>, id, e),
+        }
+    }
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{}&quot;</span>, <span class="hljs-title function_ invoke__">describe</span>(&amp;accounts[&amp;<span class="hljs-number">1</span>]));
+
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">name</span> = <span class="hljs-type">String</span>::<span class="hljs-title function_ invoke__">from</span>(<span class="hljs-string">&quot;Meera&quot;</span>);
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">moved</span> = name;                 <span class="hljs-comment">// ownership moves; `name` can no longer be used</span>
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;moved string: {}&quot;</span>, moved);
+}</code></pre></div>
+<p><strong>What you should see:</strong> Asha&#39;s withdrawal succeeds, Ravi&#39;s is refused with the amount needed and available, account 3 is reported as missing, then Asha&#39;s new balance and the moved string.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">account 1: withdrew 1200, Rs 3800 left
+account 2: refused, NotEnoughMoney { needed: 1000, available: 800 }
+account 3: refused, NoSuchAccount(&quot;#3&quot;)
+Asha has Rs 3800
+moved string: Meera</code></pre></div>
+<h4 id="try-it-yourself-1">Try it yourself<a class="h-anchor" href="#try-it-yourself-1" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Add <code>println!(&quot;{}&quot;, name);</code> after <code>let moved = name;</code>. What does the compiler say? <details class="answer"><summary>Show answer</summary><span><code>borrow of moved value: name</code>, pointing at the move and suggesting <code>.clone()</code> if you really need two copies</span></details></li>
+<li>What does the <code>?</code> after <code>ok_or(...)</code> do? <details class="answer"><summary>Show answer</summary><span>if the account is missing it returns the <code>Err</code> from <code>withdraw</code> straight away; otherwise it unwraps the <code>&amp;mut Account</code></span></details></li>
+</ol>
+<h4 id="common-mistakes-1">Common mistakes<a class="h-anchor" href="#common-mistakes-1" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Calling <code>.unwrap()</code> everywhere, which turns every error into a crash; handle <code>Result</code> properly or use <code>?</code>.</li>
+<li>Fighting the borrow checker by cloning everything; often the real fix is to borrow (<code>&amp;</code>) or to shorten how long a borrow lives.</li>
+<li>Holding a <code>&amp;mut</code> borrow from a map while trying to read another entry of the same map.</li>
+</ul>
+<h4 id="diagram">Diagram<a class="h-anchor" href="#diagram" aria-label="Link to this section">#</a></h4>
+<p>How the borrow rules decide what compiles:</p>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+    V[A value with one owner] --&gt; Q{What do you need?}
+    Q -- read it --&gt; S[Shared borrows: any number of &amp;]
+    Q -- change it --&gt; M[One &amp;mut borrow, nothing else at the same time]
+    Q -- give it away --&gt; MV[Move: old name becomes unusable]
+    S --&gt; E[Borrows must end before the owner is dropped]
+    M --&gt; E</pre></figure>
+<h4 id="more-worked-examples-1">More worked examples<a class="h-anchor" href="#more-worked-examples-1" aria-label="Link to this section">#</a></h4>
+<h5 id="traits-and-generics-for-shapes">Traits and generics for shapes<a class="h-anchor" href="#traits-and-generics-for-shapes" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A drawing app needs the area of every shape on the canvas, whatever kind it is.</p>
+</blockquote>
+<p>A trait describes behaviour that many types share. <code>Box&lt;dyn Shape&gt;</code> lets one vector hold different shapes (dynamic dispatch), while a generic function with a trait bound is specialised at compile time (static dispatch).</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">trait</span> <span class="hljs-title class_">Shape</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">area</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">f64</span>;
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">name</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">String</span>;
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Circle</span> { r: <span class="hljs-type">f64</span> }
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Rect</span> { w: <span class="hljs-type">f64</span>, h: <span class="hljs-type">f64</span> }
+
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">Shape</span> <span class="hljs-keyword">for</span> <span class="hljs-title class_">Circle</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">area</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">f64</span> { std::<span class="hljs-type">f64</span>::consts::PI * <span class="hljs-keyword">self</span>.r * <span class="hljs-keyword">self</span>.r }
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">name</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">String</span> { <span class="hljs-built_in">format!</span>(<span class="hljs-string">&quot;circle r={}&quot;</span>, <span class="hljs-keyword">self</span>.r) }
+}
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">Shape</span> <span class="hljs-keyword">for</span> <span class="hljs-title class_">Rect</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">area</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">f64</span> { <span class="hljs-keyword">self</span>.w * <span class="hljs-keyword">self</span>.h }
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">name</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">String</span> { <span class="hljs-built_in">format!</span>(<span class="hljs-string">&quot;rect {}x{}&quot;</span>, <span class="hljs-keyword">self</span>.w, <span class="hljs-keyword">self</span>.h) }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">largest</span>&lt;T: <span class="hljs-built_in">PartialOrd</span> + <span class="hljs-built_in">Copy</span>&gt;(items: &amp;[T]) <span class="hljs-punctuation">-&gt;</span> T {
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">best</span> = items[<span class="hljs-number">0</span>];
+    <span class="hljs-keyword">for</span> &amp;x <span class="hljs-keyword">in</span> items { <span class="hljs-keyword">if</span> x &gt; best { best = x; } }
+    best
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">canvas</span>: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">Box</span>&lt;<span class="hljs-keyword">dyn</span> Shape&gt;&gt; = <span class="hljs-built_in">vec!</span>[<span class="hljs-type">Box</span>::<span class="hljs-title function_ invoke__">new</span>(Circle { r: <span class="hljs-number">2.0</span> }), <span class="hljs-type">Box</span>::<span class="hljs-title function_ invoke__">new</span>(Rect { w: <span class="hljs-number">3.0</span>, h: <span class="hljs-number">4.5</span> }), <span class="hljs-type">Box</span>::<span class="hljs-title function_ invoke__">new</span>(Circle { r: <span class="hljs-number">1.0</span> })];
+    <span class="hljs-keyword">for</span> <span class="hljs-variable">s</span> <span class="hljs-keyword">in</span> &amp;canvas {
+        <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:&lt;12} area {:.2}&quot;</span>, s.<span class="hljs-title function_ invoke__">name</span>(), s.<span class="hljs-title function_ invoke__">area</span>());
+    }
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">total</span>: <span class="hljs-type">f64</span> = canvas.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">map</span>(|s| s.<span class="hljs-title function_ invoke__">area</span>()).<span class="hljs-title function_ invoke__">sum</span>();
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;total area {:.2}&quot;</span>, total);
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;largest number {}, largest letter {}&quot;</span>, <span class="hljs-title function_ invoke__">largest</span>(&amp;[<span class="hljs-number">3</span>, <span class="hljs-number">9</span>, <span class="hljs-number">4</span>]), <span class="hljs-title function_ invoke__">largest</span>(&amp;[<span class="hljs-string">&#x27;q&#x27;</span>, <span class="hljs-string">&#x27;z&#x27;</span>, <span class="hljs-string">&#x27;a&#x27;</span>]));
+}</code></pre></div>
+<p><strong>What you should see:</strong> Each shape&#39;s name and area, the total area, then one generic <code>largest</code> function working on both numbers and letters.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">circle r=2   area 12.57
+rect 3x4.5   area 13.50
+circle r=1   area 3.14
+total area 29.21
+largest number 9, largest letter z</code></pre></div>
+<p><strong>Try it yourself.</strong> What is the difference between <code>Vec&lt;Box&lt;dyn Shape&gt;&gt;</code> and a generic <code>fn f&lt;T: Shape&gt;</code>? <details class="answer"><summary>Show answer</summary><span>the boxed version picks the method at run time and can mix types in one list; the generic version is compiled separately for each type and is slightly faster but holds one type at a time</span></details></p>
+<h5 id="parsing-records-with-your-own-error-type">Parsing records with your own error type<a class="h-anchor" href="#parsing-records-with-your-own-error-type" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A school imports student records from a CSV export. Bad lines must be reported clearly, not crash the import.</p>
+</blockquote>
+<p>Implementing <code>Display</code> gives an error a readable message, and the <code>?</code> operator passes errors up. Collecting into <code>Result&lt;Vec&lt;_&gt;, _&gt;</code> stops at the first error; handling each line separately reports all of them.</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">use</span> std::fmt;
+
+<span class="hljs-meta">#[derive(Debug)]</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Student</span> { name: <span class="hljs-type">String</span>, age: <span class="hljs-type">u8</span> }
+
+<span class="hljs-meta">#[derive(Debug)]</span>
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">ParseError</span> { <span class="hljs-title function_ invoke__">MissingField</span>(<span class="hljs-type">usize</span>), <span class="hljs-title function_ invoke__">BadAge</span>(<span class="hljs-type">usize</span>, <span class="hljs-type">String</span>) }
+
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">fmt</span>::Display <span class="hljs-keyword">for</span> <span class="hljs-title class_">ParseError</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">fmt</span>(&amp;<span class="hljs-keyword">self</span>, f: &amp;<span class="hljs-keyword">mut</span> fmt::Formatter) <span class="hljs-punctuation">-&gt;</span> fmt::<span class="hljs-type">Result</span> {
+        <span class="hljs-keyword">match</span> <span class="hljs-keyword">self</span> {
+            ParseError::<span class="hljs-title function_ invoke__">MissingField</span>(line) =&gt; <span class="hljs-built_in">write!</span>(f, <span class="hljs-string">&quot;line {}: expected name,age&quot;</span>, line),
+            ParseError::<span class="hljs-title function_ invoke__">BadAge</span>(line, v) =&gt; <span class="hljs-built_in">write!</span>(f, <span class="hljs-string">&quot;line {}: &#x27;{}&#x27; is not a valid age&quot;</span>, line, v),
+        }
+    }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">parse_line</span>(n: <span class="hljs-type">usize</span>, line: &amp;<span class="hljs-type">str</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">Result</span>&lt;Student, ParseError&gt; {
+    <span class="hljs-keyword">let</span> (name, age) = line.<span class="hljs-title function_ invoke__">split_once</span>(<span class="hljs-string">&#x27;,&#x27;</span>).<span class="hljs-title function_ invoke__">ok_or</span>(ParseError::<span class="hljs-title function_ invoke__">MissingField</span>(n))?;
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">age</span>: <span class="hljs-type">u8</span> = age.<span class="hljs-title function_ invoke__">trim</span>().<span class="hljs-title function_ invoke__">parse</span>().<span class="hljs-title function_ invoke__">map_err</span>(|_| ParseError::<span class="hljs-title function_ invoke__">BadAge</span>(n, age.<span class="hljs-title function_ invoke__">trim</span>().<span class="hljs-title function_ invoke__">to_string</span>()))?;
+    <span class="hljs-title function_ invoke__">Ok</span>(Student { name: name.<span class="hljs-title function_ invoke__">trim</span>().<span class="hljs-title function_ invoke__">to_string</span>(), age })
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">csv</span> = <span class="hljs-string">&quot;Asha, 20\nRavi,twenty\nMeera,19\nKiran\nDev, 300&quot;</span>;
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">good</span> = <span class="hljs-type">Vec</span>::<span class="hljs-title function_ invoke__">new</span>();
+    <span class="hljs-keyword">for</span> (i, line) <span class="hljs-keyword">in</span> csv.<span class="hljs-title function_ invoke__">lines</span>().<span class="hljs-title function_ invoke__">enumerate</span>() {
+        <span class="hljs-keyword">match</span> <span class="hljs-title function_ invoke__">parse_line</span>(i + <span class="hljs-number">1</span>, line) {
+            <span class="hljs-title function_ invoke__">Ok</span>(s) =&gt; good.<span class="hljs-title function_ invoke__">push</span>(s),
+            <span class="hljs-title function_ invoke__">Err</span>(e) =&gt; <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;skipped {}&quot;</span>, e),
+        }
+    }
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;imported {:?}&quot;</span>, good.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">map</span>(|s| (&amp;s.name, s.age)).collect::&lt;<span class="hljs-type">Vec</span>&lt;_&gt;&gt;());
+}</code></pre></div>
+<p><strong>What you should see:</strong> Three bad lines reported with their line numbers and reasons (a word instead of a number, a missing field, and 300, which does not fit in a <code>u8</code>), then the two students imported.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">skipped line 2: &#39;twenty&#39; is not a valid age
+skipped line 4: expected name,age
+skipped line 5: &#39;300&#39; is not a valid age
+imported [(&quot;Asha&quot;, 20), (&quot;Meera&quot;, 19)]</code></pre></div>
+<p><strong>Try it yourself.</strong> Why is age 300 rejected even though it is a number? <details class="answer"><summary>Show answer</summary><span><code>u8</code> holds only 0 to 255, so <code>parse::&lt;u8&gt;</code> fails; the type itself rules out impossible ages</span></details></p>
+<h4 id="project-for-this-level-a-to-do-list-saved-to-a-file">Project for this level: a to-do list saved to a file<a class="h-anchor" href="#project-for-this-level-a-to-do-list-saved-to-a-file" aria-label="Link to this section">#</a></h4>
+<p>It practises structs, enums, <code>Result</code>, files and error handling together.</p>
+<ol>
+<li>Model a task as a struct with a title and an enum status (<code>Todo</code>, <code>Done</code>).</li>
+<li>Support <code>add</code>, <code>done &lt;n&gt;</code> and <code>list</code> commands from the command line.</li>
+<li>Save to a text file, one task per line, and load it at start-up.</li>
+<li>Return <code>Result</code> from every function that can fail, and print errors nicely in <code>main</code>.</li>
+</ol>
+<p><strong>Done when:</strong> tasks survive closing and reopening the program, and a broken file gives a clear message.</p>
+<p><strong>Stretch goal:</strong> switch the file format to JSON with the widely used <code>serde</code> and <code>serde_json</code> crates.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
 <h4 id="lifetimes">Lifetimes<a class="h-anchor" href="#lifetimes" aria-label="Link to this section">#</a></h4>
 <p>A reference must not outlive what it points at. Usually the compiler sees this alone. When a function takes several references and returns one, you must say which input the answer depends on.</p>
@@ -331,6 +641,187 @@ Problem: invalid digit found in string</code></pre></div>
 <h4 id="async-and-unsafe">Async and unsafe<a class="h-anchor" href="#async-and-unsafe" aria-label="Link to this section">#</a></h4>
 <p>An <code>async fn</code> returns a <strong>future</strong>, which does nothing until something runs it. Rust has no built-in runner, and most projects use the library Tokio. Do not calculate for long, or hold an ordinary lock, across an <code>.await</code>.</p>
 <p><code>unsafe</code> allows five extra actions, such as following a raw pointer. It does not switch off the other rules. It means: &quot;I have checked what the compiler cannot&quot;. Keep such blocks tiny, write a <code>// SAFETY:</code> comment saying why it is right, wrap them in a safe function, and run the tests under Miri, which detects many kinds of undefined behaviour.</p>
+<h4 id="theory-recap-2">Theory recap<a class="h-anchor" href="#theory-recap-2" aria-label="Link to this section">#</a></h4>
+<p><strong>Lifetimes</strong> name how long a reference is valid. Usually the compiler infers them, but when a function returns a reference you sometimes write them: <code>fn longest&lt;&#39;a&gt;(a: &amp;&#39;a str, b: &amp;&#39;a str) -&gt; &amp;&#39;a str</code> says the result lives no longer than both inputs. Lifetimes add no run-time cost; they are checks.</p>
+<p><strong>Iterators</strong> and <strong>closures</strong> give expressive, fast code: <code>orders.iter().filter(|o| o.paid).map(|o| o.amount).sum::&lt;u64&gt;()</code>. Rust&#39;s iterators are <strong>zero-cost abstractions</strong>: the compiler turns the chain into a loop as fast as one written by hand.</p>
+<p><strong>Fearless concurrency</strong>: the same ownership rules apply to threads. To share data between threads you wrap it in <code>Arc</code> (an atomically reference-counted pointer) and, to change it, in a <code>Mutex</code>. If you forget, the program does not compile, because types that are unsafe to share do not implement the <code>Send</code> and <code>Sync</code> traits. Channels (<code>std::sync::mpsc</code>) pass messages between threads.</p>
+<p><strong>Async</strong> Rust (<code>async fn</code>, <code>.await</code>) handles thousands of network connections on a few threads, using a runtime library such as Tokio. <strong>Unsafe</strong> blocks let you do what the compiler cannot check, such as calling C code or using raw pointers; good Rust keeps them small, documented and wrapped in a safe interface.</p>
+<h4 id="worked-example-2">Worked example<a class="h-anchor" href="#worked-example-2" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A video platform processes uploaded clips on all CPU cores at once and keeps a shared count of finished clips, without the data races that plague the same code in C.</p>
+</blockquote>
+<ol>
+<li>Make a list of clip sizes and split the work across 4 threads.</li>
+<li>Share a counter with <code>Arc&lt;Mutex&lt;u32&gt;&gt;</code>; each thread locks it to add its results.</li>
+<li>Send each thread&#39;s total back through a channel.</li>
+<li>Use an iterator chain to find the largest clip, and a function with lifetimes to return the longer of two titles.</li>
+</ol>
+<h4 id="code-2">Code<a class="h-anchor" href="#code-2" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">use</span> std::sync::{mpsc, Arc, Mutex};
+<span class="hljs-keyword">use</span> std::thread;
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">longest</span>&lt;<span class="hljs-symbol">&#x27;a</span>&gt;(a: &amp;<span class="hljs-symbol">&#x27;a</span> <span class="hljs-type">str</span>, b: &amp;<span class="hljs-symbol">&#x27;a</span> <span class="hljs-type">str</span>) <span class="hljs-punctuation">-&gt;</span> &amp;<span class="hljs-symbol">&#x27;a</span> <span class="hljs-type">str</span> {
+    <span class="hljs-keyword">if</span> a.<span class="hljs-title function_ invoke__">len</span>() &gt;= b.<span class="hljs-title function_ invoke__">len</span>() { a } <span class="hljs-keyword">else</span> { b }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">clips</span>: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">u64</span>&gt; = (<span class="hljs-number">1</span>..=<span class="hljs-number">20</span>).<span class="hljs-title function_ invoke__">map</span>(|n| n * <span class="hljs-number">37</span> % <span class="hljs-number">101</span> + <span class="hljs-number">10</span>).<span class="hljs-title function_ invoke__">collect</span>();   <span class="hljs-comment">// sizes in MB</span>
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">done</span> = Arc::<span class="hljs-title function_ invoke__">new</span>(Mutex::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-number">0u32</span>));
+    <span class="hljs-keyword">let</span> (tx, rx) = mpsc::<span class="hljs-title function_ invoke__">channel</span>();
+
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">handles</span> = <span class="hljs-type">Vec</span>::<span class="hljs-title function_ invoke__">new</span>();
+    <span class="hljs-keyword">for</span> (worker, chunk) <span class="hljs-keyword">in</span> clips.<span class="hljs-title function_ invoke__">chunks</span>(<span class="hljs-number">5</span>).<span class="hljs-title function_ invoke__">enumerate</span>() {
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">chunk</span> = chunk.<span class="hljs-title function_ invoke__">to_vec</span>();
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">done</span> = Arc::<span class="hljs-title function_ invoke__">clone</span>(&amp;done);
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">tx</span> = tx.<span class="hljs-title function_ invoke__">clone</span>();
+        handles.<span class="hljs-title function_ invoke__">push</span>(thread::<span class="hljs-title function_ invoke__">spawn</span>(<span class="hljs-keyword">move</span> || {
+            <span class="hljs-keyword">let</span> <span class="hljs-variable">total</span>: <span class="hljs-type">u64</span> = chunk.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">map</span>(|mb| mb * <span class="hljs-number">2</span>).<span class="hljs-title function_ invoke__">sum</span>();   <span class="hljs-comment">// pretend work</span>
+            *done.<span class="hljs-title function_ invoke__">lock</span>().<span class="hljs-title function_ invoke__">unwrap</span>() += chunk.<span class="hljs-title function_ invoke__">len</span>() <span class="hljs-keyword">as</span> <span class="hljs-type">u32</span>;
+            tx.<span class="hljs-title function_ invoke__">send</span>((worker, total)).<span class="hljs-title function_ invoke__">unwrap</span>();
+        }));
+    }
+    <span class="hljs-title function_ invoke__">drop</span>(tx);
+    <span class="hljs-keyword">for</span> <span class="hljs-variable">h</span> <span class="hljs-keyword">in</span> handles {
+        h.<span class="hljs-title function_ invoke__">join</span>().<span class="hljs-title function_ invoke__">unwrap</span>();
+    }
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">results</span>: <span class="hljs-type">Vec</span>&lt;(<span class="hljs-type">usize</span>, <span class="hljs-type">u64</span>)&gt; = rx.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">collect</span>();
+    results.<span class="hljs-title function_ invoke__">sort</span>();
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;per-worker output: {:?}&quot;</span>, results);
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;clips finished: {}&quot;</span>, *done.<span class="hljs-title function_ invoke__">lock</span>().<span class="hljs-title function_ invoke__">unwrap</span>());
+
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">biggest</span> = clips.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">copied</span>().<span class="hljs-title function_ invoke__">max</span>().<span class="hljs-title function_ invoke__">unwrap</span>();
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">small</span>: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">u64</span>&gt; = clips.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">filter</span>(|&amp;&amp;mb| mb &lt; <span class="hljs-number">30</span>).<span class="hljs-title function_ invoke__">copied</span>().<span class="hljs-title function_ invoke__">collect</span>();
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;largest clip {} MB, small clips {:?}&quot;</span>, biggest, small);
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;longer title: {}&quot;</span>, <span class="hljs-title function_ invoke__">longest</span>(<span class="hljs-string">&quot;Rust in 10 minutes&quot;</span>, <span class="hljs-string">&quot;Ownership&quot;</span>));
+}</code></pre></div>
+<p><strong>What you should see:</strong> Four workers&#39; totals collected through the channel and sorted, all 20 clips counted by the shared counter, the largest and the small clips from iterator chains, and the longer title.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">per-worker output: [(0, 604), (1, 636), (2, 466), (3, 700)]
+clips finished: 20
+largest clip 107 MB, small clips [20, 13, 23]
+longer title: Rust in 10 minutes</code></pre></div>
+<h4 id="try-it-yourself-2">Try it yourself<a class="h-anchor" href="#try-it-yourself-2" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Replace <code>Arc&lt;Mutex&lt;u32&gt;&gt;</code> with a plain <code>u32</code> that each thread adds to. What happens? <details class="answer"><summary>Show answer</summary><span>it does not compile: each thread would borrow the counter, but a thread may outlive the function that owns it, so the compiler reports that the variable does not live long enough; adding <code>move</code> instead gives each thread its own copy and the count is lost</span></details></li>
+<li>Why call <code>drop(tx)</code> before reading from <code>rx</code>? <details class="answer"><summary>Show answer</summary><span>the receiver&#39;s loop ends only when every sender is gone; the original <code>tx</code> would otherwise keep it waiting forever</span></details></li>
+</ol>
+<h4 id="common-mistakes-2">Common mistakes<a class="h-anchor" href="#common-mistakes-2" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Locking a <code>Mutex</code> and holding the guard across slow work, which makes threads wait.</li>
+<li>Using <code>Rc</code> instead of <code>Arc</code> between threads; the compiler rejects it because <code>Rc</code> is not <code>Send</code>.</li>
+<li>Writing large <code>unsafe</code> blocks without explaining why they are sound.</li>
+</ul>
+<h4 id="more-worked-examples-2">More worked examples<a class="h-anchor" href="#more-worked-examples-2" aria-label="Link to this section">#</a></h4>
+<h5 id="writing-your-own-iterator">Writing your own iterator<a class="h-anchor" href="#writing-your-own-iterator" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A finance app generates monthly instalment dates on demand rather than building a huge list in memory.</p>
+</blockquote>
+<p>Any type that implements the <code>Iterator</code> trait&#39;s <code>next</code> method gets every iterator adapter for free: <code>take</code>, <code>filter</code>, <code>map</code>, <code>sum</code> and the rest. Here a struct produces the Fibonacci sequence lazily.</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Fib</span> { a: <span class="hljs-type">u64</span>, b: <span class="hljs-type">u64</span> }
+
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">Iterator</span> <span class="hljs-keyword">for</span> <span class="hljs-title class_">Fib</span> {
+    <span class="hljs-keyword">type</span> <span class="hljs-title class_">Item</span> = <span class="hljs-type">u64</span>;
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">next</span>(&amp;<span class="hljs-keyword">mut</span> <span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">Option</span>&lt;<span class="hljs-type">u64</span>&gt; {
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">out</span> = <span class="hljs-keyword">self</span>.a;
+        <span class="hljs-keyword">self</span>.a = <span class="hljs-keyword">self</span>.b;
+        <span class="hljs-keyword">self</span>.b = <span class="hljs-keyword">self</span>.b.<span class="hljs-title function_ invoke__">checked_add</span>(out)?;     <span class="hljs-comment">// stop instead of overflowing</span>
+        <span class="hljs-title function_ invoke__">Some</span>(out)
+    }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">first</span>: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">u64</span>&gt; = Fib { a: <span class="hljs-number">0</span>, b: <span class="hljs-number">1</span> }.<span class="hljs-title function_ invoke__">take</span>(<span class="hljs-number">12</span>).<span class="hljs-title function_ invoke__">collect</span>();
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;first 12: {:?}&quot;</span>, first);
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">even_sum</span>: <span class="hljs-type">u64</span> = Fib { a: <span class="hljs-number">0</span>, b: <span class="hljs-number">1</span> }.<span class="hljs-title function_ invoke__">take_while</span>(|&amp;x| x &lt; <span class="hljs-number">4_000_000</span>).<span class="hljs-title function_ invoke__">filter</span>(|x| x % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>).<span class="hljs-title function_ invoke__">sum</span>();
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;sum of even terms below four million: {}&quot;</span>, even_sum);
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;terms before u64 overflows: {}&quot;</span>, Fib { a: <span class="hljs-number">0</span>, b: <span class="hljs-number">1</span> }.<span class="hljs-title function_ invoke__">count</span>());
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">threshold</span> = <span class="hljs-number">100</span>;
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">first_big</span> = Fib { a: <span class="hljs-number">0</span>, b: <span class="hljs-number">1</span> }.<span class="hljs-title function_ invoke__">find</span>(|&amp;x| x &gt; threshold);   <span class="hljs-comment">// a closure capturing `threshold`</span>
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;first term above {}: {:?}&quot;</span>, threshold, first_big);
+}</code></pre></div>
+<p><strong>What you should see:</strong> The first 12 Fibonacci numbers, the sum of even terms below four million (4,613,732), how many terms fit before a 64-bit overflow, and the first term above 100.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">first 12: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
+sum of even terms below four million: 4613732
+terms before u64 overflows: 92
+first term above 100: Some(144)</code></pre></div>
+<p><strong>Try it yourself.</strong> Why does <code>Fib { .. }.count()</code> finish instead of running forever? <details class="answer"><summary>Show answer</summary><span><code>checked_add</code> returns <code>None</code> on overflow, and the <code>?</code> then makes <code>next</code> return <code>None</code>, which ends the iterator</span></details></p>
+<h5 id="a-small-calculator-parser-with-enums-and-recursion">A small calculator parser with enums and recursion<a class="h-anchor" href="#a-small-calculator-parser-with-enums-and-recursion" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Spreadsheet apps parse formulas like <code>2 * (3 + 4)</code> before working them out. Compilers start the same way.</p>
+</blockquote>
+<p>An enum describes the shape of an expression tree, and <code>Box</code> lets the tree contain itself. A recursive-descent parser reads numbers, brackets and operators, respecting that <code>*</code> binds tighter than <code>+</code>.</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-meta">#[derive(Debug)]</span>
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Expr</span> { <span class="hljs-title function_ invoke__">Num</span>(<span class="hljs-type">f64</span>), <span class="hljs-title function_ invoke__">Add</span>(<span class="hljs-type">Box</span>&lt;Expr&gt;, <span class="hljs-type">Box</span>&lt;Expr&gt;), <span class="hljs-title function_ invoke__">Sub</span>(<span class="hljs-type">Box</span>&lt;Expr&gt;, <span class="hljs-type">Box</span>&lt;Expr&gt;), <span class="hljs-title function_ invoke__">Mul</span>(<span class="hljs-type">Box</span>&lt;Expr&gt;, <span class="hljs-type">Box</span>&lt;Expr&gt;), <span class="hljs-title function_ invoke__">Div</span>(<span class="hljs-type">Box</span>&lt;Expr&gt;, <span class="hljs-type">Box</span>&lt;Expr&gt;) }
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Parser</span> { chars: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">char</span>&gt;, pos: <span class="hljs-type">usize</span> }
+
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">Parser</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">peek</span>(&amp;<span class="hljs-keyword">mut</span> <span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">Option</span>&lt;<span class="hljs-type">char</span>&gt; {
+        <span class="hljs-keyword">while</span> <span class="hljs-keyword">self</span>.pos &lt; <span class="hljs-keyword">self</span>.chars.<span class="hljs-title function_ invoke__">len</span>() &amp;&amp; <span class="hljs-keyword">self</span>.chars[<span class="hljs-keyword">self</span>.pos] == <span class="hljs-string">&#x27; &#x27;</span> { <span class="hljs-keyword">self</span>.pos += <span class="hljs-number">1</span>; }
+        <span class="hljs-keyword">self</span>.chars.<span class="hljs-title function_ invoke__">get</span>(<span class="hljs-keyword">self</span>.pos).<span class="hljs-title function_ invoke__">copied</span>()
+    }
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">expr</span>(&amp;<span class="hljs-keyword">mut</span> <span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> Expr {                       <span class="hljs-comment">// expr := term ((&#x27;+&#x27;|&#x27;-&#x27;) term)*</span>
+        <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">left</span> = <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">term</span>();
+        <span class="hljs-keyword">while</span> <span class="hljs-keyword">let</span> <span class="hljs-variable">Some</span>(op) = <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">peek</span>() {
+            <span class="hljs-keyword">if</span> op != <span class="hljs-string">&#x27;+&#x27;</span> &amp;&amp; op != <span class="hljs-string">&#x27;-&#x27;</span> { <span class="hljs-keyword">break</span>; }
+            <span class="hljs-keyword">self</span>.pos += <span class="hljs-number">1</span>;
+            <span class="hljs-keyword">let</span> <span class="hljs-variable">right</span> = <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">term</span>();
+            left = <span class="hljs-keyword">if</span> op == <span class="hljs-string">&#x27;+&#x27;</span> { Expr::<span class="hljs-title function_ invoke__">Add</span>(<span class="hljs-type">Box</span>::<span class="hljs-title function_ invoke__">new</span>(left), <span class="hljs-type">Box</span>::<span class="hljs-title function_ invoke__">new</span>(right)) } <span class="hljs-keyword">else</span> { Expr::<span class="hljs-title function_ invoke__">Sub</span>(<span class="hljs-type">Box</span>::<span class="hljs-title function_ invoke__">new</span>(left), <span class="hljs-type">Box</span>::<span class="hljs-title function_ invoke__">new</span>(right)) };
+        }
+        left
+    }
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">term</span>(&amp;<span class="hljs-keyword">mut</span> <span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> Expr {                       <span class="hljs-comment">// term := factor ((&#x27;*&#x27;|&#x27;/&#x27;) factor)*</span>
+        <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">left</span> = <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">factor</span>();
+        <span class="hljs-keyword">while</span> <span class="hljs-keyword">let</span> <span class="hljs-variable">Some</span>(op) = <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">peek</span>() {
+            <span class="hljs-keyword">if</span> op != <span class="hljs-string">&#x27;*&#x27;</span> &amp;&amp; op != <span class="hljs-string">&#x27;/&#x27;</span> { <span class="hljs-keyword">break</span>; }
+            <span class="hljs-keyword">self</span>.pos += <span class="hljs-number">1</span>;
+            <span class="hljs-keyword">let</span> <span class="hljs-variable">right</span> = <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">factor</span>();
+            left = <span class="hljs-keyword">if</span> op == <span class="hljs-string">&#x27;*&#x27;</span> { Expr::<span class="hljs-title function_ invoke__">Mul</span>(<span class="hljs-type">Box</span>::<span class="hljs-title function_ invoke__">new</span>(left), <span class="hljs-type">Box</span>::<span class="hljs-title function_ invoke__">new</span>(right)) } <span class="hljs-keyword">else</span> { Expr::<span class="hljs-title function_ invoke__">Div</span>(<span class="hljs-type">Box</span>::<span class="hljs-title function_ invoke__">new</span>(left), <span class="hljs-type">Box</span>::<span class="hljs-title function_ invoke__">new</span>(right)) };
+        }
+        left
+    }
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">factor</span>(&amp;<span class="hljs-keyword">mut</span> <span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> Expr {                     <span class="hljs-comment">// factor := number | &#x27;(&#x27; expr &#x27;)&#x27;</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">peek</span>() == <span class="hljs-title function_ invoke__">Some</span>(<span class="hljs-string">&#x27;(&#x27;</span>) {
+            <span class="hljs-keyword">self</span>.pos += <span class="hljs-number">1</span>;
+            <span class="hljs-keyword">let</span> <span class="hljs-variable">e</span> = <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">expr</span>();
+            <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">peek</span>(); <span class="hljs-keyword">self</span>.pos += <span class="hljs-number">1</span>;                <span class="hljs-comment">// skip &#x27;)&#x27;</span>
+            <span class="hljs-keyword">return</span> e;
+        }
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">start</span> = <span class="hljs-keyword">self</span>.pos;
+        <span class="hljs-keyword">while</span> <span class="hljs-keyword">self</span>.pos &lt; <span class="hljs-keyword">self</span>.chars.<span class="hljs-title function_ invoke__">len</span>() &amp;&amp; (<span class="hljs-keyword">self</span>.chars[<span class="hljs-keyword">self</span>.pos].<span class="hljs-title function_ invoke__">is_ascii_digit</span>() || <span class="hljs-keyword">self</span>.chars[<span class="hljs-keyword">self</span>.pos] == <span class="hljs-string">&#x27;.&#x27;</span>) { <span class="hljs-keyword">self</span>.pos += <span class="hljs-number">1</span>; }
+        Expr::<span class="hljs-title function_ invoke__">Num</span>(<span class="hljs-keyword">self</span>.chars[start..<span class="hljs-keyword">self</span>.pos].<span class="hljs-title function_ invoke__">iter</span>().collect::&lt;<span class="hljs-type">String</span>&gt;().<span class="hljs-title function_ invoke__">parse</span>().<span class="hljs-title function_ invoke__">unwrap</span>())
+    }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">eval</span>(e: &amp;Expr) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">f64</span> {
+    <span class="hljs-keyword">match</span> e {
+        Expr::<span class="hljs-title function_ invoke__">Num</span>(n) =&gt; *n,
+        Expr::<span class="hljs-title function_ invoke__">Add</span>(a, b) =&gt; <span class="hljs-title function_ invoke__">eval</span>(a) + <span class="hljs-title function_ invoke__">eval</span>(b),
+        Expr::<span class="hljs-title function_ invoke__">Sub</span>(a, b) =&gt; <span class="hljs-title function_ invoke__">eval</span>(a) - <span class="hljs-title function_ invoke__">eval</span>(b),
+        Expr::<span class="hljs-title function_ invoke__">Mul</span>(a, b) =&gt; <span class="hljs-title function_ invoke__">eval</span>(a) * <span class="hljs-title function_ invoke__">eval</span>(b),
+        Expr::<span class="hljs-title function_ invoke__">Div</span>(a, b) =&gt; <span class="hljs-title function_ invoke__">eval</span>(a) / <span class="hljs-title function_ invoke__">eval</span>(b),
+    }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">for</span> <span class="hljs-variable">src</span> <span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;2 * (3 + 4)&quot;</span>, <span class="hljs-string">&quot;2 * 3 + 4&quot;</span>, <span class="hljs-string">&quot;100 / 8 - 2.5&quot;</span>] {
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">tree</span> = Parser { chars: src.<span class="hljs-title function_ invoke__">chars</span>().<span class="hljs-title function_ invoke__">collect</span>(), pos: <span class="hljs-number">0</span> }.<span class="hljs-title function_ invoke__">expr</span>();
+        <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:&lt;14} = {}&quot;</span>, src, <span class="hljs-title function_ invoke__">eval</span>(&amp;tree));
+    }
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:?}&quot;</span>, Parser { chars: <span class="hljs-string">&quot;1 + 2 * 3&quot;</span>.<span class="hljs-title function_ invoke__">chars</span>().<span class="hljs-title function_ invoke__">collect</span>(), pos: <span class="hljs-number">0</span> }.<span class="hljs-title function_ invoke__">expr</span>());
+}</code></pre></div>
+<p><strong>What you should see:</strong> Three formulas worked out correctly, with multiplication before addition unless brackets say otherwise, then the tree for 1 + 2 * 3 showing the multiplication nested inside the addition.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">2 * (3 + 4)    = 14
+2 * 3 + 4      = 10
+100 / 8 - 2.5  = 10
+Add(Num(1.0), Mul(Num(2.0), Num(3.0)))</code></pre></div>
+<p><strong>Try it yourself.</strong> Why does the enum need <code>Box&lt;Expr&gt;</code> instead of plain <code>Expr</code> inside <code>Add</code>? <details class="answer"><summary>Show answer</summary><span>a type cannot contain itself directly, because its size would be infinite; a <code>Box</code> is a fixed-size pointer to a value on the heap</span></details></p>
+<h4 id="project-for-this-level-a-multi-threaded-file-checksummer">Project for this level: a multi-threaded file checksummer<a class="h-anchor" href="#project-for-this-level-a-multi-threaded-file-checksummer" aria-label="Link to this section">#</a></h4>
+<p>It brings together threads, channels, iterators and real files.</p>
+<ol>
+<li>Walk a folder recursively and collect every file path.</li>
+<li>Split the paths across a pool of worker threads, one per CPU core.</li>
+<li>In each worker, read the file in chunks and compute a simple checksum (or SHA-256 with a well-known crate).</li>
+<li>Send results back over a channel and print duplicates: files with the same checksum.</li>
+</ol>
+<p><strong>Done when:</strong> it finds two copies of the same photo in a test folder, and gives the same results with 1 or 8 threads.</p>
+<p><strong>Stretch goal:</strong> rewrite the reading part with async and compare the speed.</p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
 <p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
 <h4 id="ownership-in-theory">Ownership in theory<a class="h-anchor" href="#ownership-in-theory" aria-label="Link to this section">#</a></h4>
@@ -348,6 +839,186 @@ Problem: invalid digit found in string</code></pre></div>
 <li>Which compiler messages help learners most? Measure it.</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Wrap an unsafe data structure in a safe interface and argue carefully why it can never be misused. Write the invariant first, then show for each public function that it holds before and after, and let Miri and a fuzzer try to prove you wrong.</p>
+<h4 id="theory-recap-3">Theory recap<a class="h-anchor" href="#theory-recap-3" aria-label="Link to this section">#</a></h4>
+<p>At master&#39;s and PhD level, Rust is a case study in type systems. Its ownership model is related to <strong>affine types</strong> (a value can be used at most once) and to <strong>region-based memory management</strong>, where lifetimes are regions of the program. The borrow checker in today&#39;s compiler uses <strong>non-lexical lifetimes</strong>, and its successor, <strong>Polonius</strong>, reformulates borrow checking as a dataflow problem over origins to accept more correct programs.</p>
+<p>Formal work proves that the rules really are sound. <strong>RustBelt</strong> (POPL 2018) built a machine-checked proof, in the Iris separation logic framework, that safe Rust is memory safe and that key standard library types using <code>unsafe</code> inside, such as <code>Arc</code>, <code>Mutex</code> and <code>RefCell</code>, are safe to use. <strong>Stacked Borrows</strong> and its successor <strong>Tree Borrows</strong> define precisely which pointer uses are allowed in unsafe code, and the <strong>Miri</strong> interpreter checks programs against them.</p>
+<p><strong>Verification tools</strong> go further: Prusti, Creusot, Verus and Kani let you prove functional properties such as &quot;this function never panics&quot; or &quot;this sort returns a sorted permutation&quot;. The Rust for Linux project and safety-critical industries (the Ferrocene qualified toolchain) push these ideas into practice.</p>
+<p>Compiler internals are also a rich topic: macros (declarative <code>macro_rules!</code> and procedural macros that transform syntax trees), trait resolution, monomorphisation of generics, and the MIR intermediate representation on which borrow checking runs before LLVM generates machine code.</p>
+<h4 id="worked-example-3">Worked example<a class="h-anchor" href="#worked-example-3" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A database team wraps a hand-written, unsafe ring buffer for its hot path. To keep the rest of the code safe, they expose only a safe interface and argue why no caller can misuse it.</p>
+</blockquote>
+<ol>
+<li>Store items in a fixed-size array of <code>Option&lt;T&gt;</code> with head and tail positions, all private.</li>
+<li>Expose only <code>push</code>, <code>pop</code> and <code>len</code>, which keep the invariant that <code>len &lt;= capacity</code> and positions stay in range.</li>
+<li>Write a declarative macro that builds a buffer from a list, showing compile-time code generation.</li>
+<li>Check the invariant after many operations.</li>
+</ol>
+<h4 id="code-3">Code<a class="h-anchor" href="#code-3" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Ring</span>&lt;T&gt; {
+    slots: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">Option</span>&lt;T&gt;&gt;,
+    head: <span class="hljs-type">usize</span>,      <span class="hljs-comment">// next item to pop</span>
+    len: <span class="hljs-type">usize</span>,       <span class="hljs-comment">// invariant: len &lt;= slots.len()</span>
+}
+
+<span class="hljs-keyword">impl</span>&lt;T&gt; Ring&lt;T&gt; {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">with_capacity</span>(cap: <span class="hljs-type">usize</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-keyword">Self</span> {
+        Ring { slots: (<span class="hljs-number">0</span>..cap).<span class="hljs-title function_ invoke__">map</span>(|_| <span class="hljs-literal">None</span>).<span class="hljs-title function_ invoke__">collect</span>(), head: <span class="hljs-number">0</span>, len: <span class="hljs-number">0</span> }
+    }
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">push</span>(&amp;<span class="hljs-keyword">mut</span> <span class="hljs-keyword">self</span>, item: T) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">Result</span>&lt;(), T&gt; {
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">self</span>.len == <span class="hljs-keyword">self</span>.slots.<span class="hljs-title function_ invoke__">len</span>() {
+            <span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">Err</span>(item);                          <span class="hljs-comment">// full: hand the item back</span>
+        }
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">tail</span> = (<span class="hljs-keyword">self</span>.head + <span class="hljs-keyword">self</span>.len) % <span class="hljs-keyword">self</span>.slots.<span class="hljs-title function_ invoke__">len</span>();
+        <span class="hljs-keyword">self</span>.slots[tail] = <span class="hljs-title function_ invoke__">Some</span>(item);
+        <span class="hljs-keyword">self</span>.len += <span class="hljs-number">1</span>;
+        <span class="hljs-title function_ invoke__">Ok</span>(())
+    }
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">pop</span>(&amp;<span class="hljs-keyword">mut</span> <span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">Option</span>&lt;T&gt; {
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">self</span>.len == <span class="hljs-number">0</span> {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>;
+        }
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">item</span> = <span class="hljs-keyword">self</span>.slots[<span class="hljs-keyword">self</span>.head].<span class="hljs-title function_ invoke__">take</span>();
+        <span class="hljs-keyword">self</span>.head = (<span class="hljs-keyword">self</span>.head + <span class="hljs-number">1</span>) % <span class="hljs-keyword">self</span>.slots.<span class="hljs-title function_ invoke__">len</span>();
+        <span class="hljs-keyword">self</span>.len -= <span class="hljs-number">1</span>;
+        item
+    }
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">len</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">usize</span> { <span class="hljs-keyword">self</span>.len }
+}
+
+<span class="hljs-built_in">macro_rules!</span> ring {
+    ($cap:expr; $($x:expr),* $(,)?) =&gt; {{
+        <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">r</span> = Ring::<span class="hljs-title function_ invoke__">with_capacity</span>($cap);
+        $( r.<span class="hljs-title function_ invoke__">push</span>($x).<span class="hljs-title function_ invoke__">ok</span>().<span class="hljs-title function_ invoke__">expect</span>(<span class="hljs-string">&quot;capacity too small&quot;</span>); )*
+        r
+    }};
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">r</span> = ring![<span class="hljs-number">3</span>; <span class="hljs-string">&quot;order-1&quot;</span>, <span class="hljs-string">&quot;order-2&quot;</span>];
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;push order-3: {:?}&quot;</span>, r.<span class="hljs-title function_ invoke__">push</span>(<span class="hljs-string">&quot;order-3&quot;</span>));
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;push order-4 when full: {:?}&quot;</span>, r.<span class="hljs-title function_ invoke__">push</span>(<span class="hljs-string">&quot;order-4&quot;</span>));
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;pop: {:?}, {:?}&quot;</span>, r.<span class="hljs-title function_ invoke__">pop</span>(), r.<span class="hljs-title function_ invoke__">pop</span>());
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">nums</span>: Ring&lt;<span class="hljs-type">u32</span>&gt; = Ring::<span class="hljs-title function_ invoke__">with_capacity</span>(<span class="hljs-number">4</span>);
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">accepted</span> = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> <span class="hljs-variable">i</span> <span class="hljs-keyword">in</span> <span class="hljs-number">0</span>..<span class="hljs-number">1000u32</span> {
+        <span class="hljs-keyword">if</span> i % <span class="hljs-number">3</span> == <span class="hljs-number">0</span> { nums.<span class="hljs-title function_ invoke__">pop</span>(); }
+        <span class="hljs-keyword">if</span> nums.<span class="hljs-title function_ invoke__">push</span>(i).<span class="hljs-title function_ invoke__">is_ok</span>() { accepted += <span class="hljs-number">1</span>; }
+        <span class="hljs-built_in">assert!</span>(nums.<span class="hljs-title function_ invoke__">len</span>() &lt;= <span class="hljs-number">4</span>);                       <span class="hljs-comment">// the invariant always holds</span>
+    }
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;accepted {} of 1000 pushes, final length {}&quot;</span>, accepted, nums.<span class="hljs-title function_ invoke__">len</span>());
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;size of Option&lt;Box&lt;u8&gt;&gt;: {} bytes, same as a pointer&quot;</span>, std::mem::size_of::&lt;<span class="hljs-type">Option</span>&lt;<span class="hljs-type">Box</span>&lt;<span class="hljs-type">u8</span>&gt;&gt;&gt;());
+}</code></pre></div>
+<p><strong>What you should see:</strong> A push that succeeds, a push refused when the buffer is full (the item is handed back in <code>Err</code>), two pops in order, the invariant holding through 1,000 operations, and Rust&#39;s niche optimisation storing <code>Option&lt;Box&lt;u8&gt;&gt;</code> in the size of one pointer.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">push order-3: Ok(())
+push order-4 when full: Err(&quot;order-4&quot;)
+pop: Some(&quot;order-1&quot;), Some(&quot;order-2&quot;)
+accepted 337 of 1000 pushes, final length 4
+size of Option&lt;Box&lt;u8&gt;&gt;: 8 bytes, same as a pointer</code></pre></div>
+<h4 id="try-it-yourself-3">Try it yourself<a class="h-anchor" href="#try-it-yourself-3" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why does <code>push</code> return <code>Result&lt;(), T&gt;</code> instead of panicking when full? <details class="answer"><summary>Show answer</summary><span>it hands ownership of the item back to the caller, so nothing is lost and the caller decides what to do</span></details></li>
+<li>Why is <code>Option&lt;Box&lt;u8&gt;&gt;</code> no larger than a pointer? <details class="answer"><summary>Show answer</summary><span>a <code>Box</code> can never be null, so the compiler uses the null value to mean <code>None</code>; this is called a niche optimisation</span></details></li>
+</ol>
+<h4 id="common-mistakes-3">Common mistakes<a class="h-anchor" href="#common-mistakes-3" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Making fields public, which lets callers break the invariant the safe interface relies on.</li>
+<li>Assuming code with no <code>unsafe</code> cannot panic; indexing and <code>unwrap</code> still can, and verification tools exist to prove they don&#39;t.</li>
+<li>Treating macros as functions; they expand to code at compile time and can produce confusing errors if written loosely.</li>
+</ul>
+<h4 id="diagram-1">Diagram<a class="h-anchor" href="#diagram-1" aria-label="Link to this section">#</a></h4>
+<p>Where Rust&#39;s checks happen in the compiler:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    S[source] --&gt; M[macro expansion]
+    M --&gt; T[type and trait checking]
+    T --&gt; MIR[MIR: borrow checking here]
+    MIR --&gt; MO[monomorphise generics]
+    MO --&gt; L[LLVM: optimise to machine code]</pre></figure>
+<h4 id="research-questions">Research questions<a class="h-anchor" href="#research-questions" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Can Polonius-style borrow checking accept common patterns that today&#39;s checker rejects, without slowing compilation?</li>
+<li>How much of a real codebase, such as Rust drivers in the Linux kernel, can be verified panic-free or functionally correct with tools like Verus or Kani?</li>
+<li>What is the right aliasing model for unsafe Rust: how do Stacked Borrows and Tree Borrows trade optimisation power against programs people actually write?</li>
+</ul>
+<h4 id="more-worked-examples-3">More worked examples<a class="h-anchor" href="#more-worked-examples-3" aria-label="Link to this section">#</a></h4>
+<h5 id="a-safe-interface-over-unsafe-code-split_at_mut">A safe interface over unsafe code: split_at_mut<a class="h-anchor" href="#a-safe-interface-over-unsafe-code-split_at_mut" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Image-processing code needs to change the left and right halves of one buffer at the same time, which the borrow checker cannot prove is safe on its own.</p>
+</blockquote>
+<p>The standard library&#39;s <code>split_at_mut</code> is built like this: an <code>unsafe</code> block creates two non-overlapping mutable slices from raw pointers, and the safe function around it checks the one condition that makes that sound. The <code>SAFETY</code> comment records the argument.</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">split_halves</span>(buf: &amp;<span class="hljs-keyword">mut</span> [<span class="hljs-type">u8</span>], mid: <span class="hljs-type">usize</span>) <span class="hljs-punctuation">-&gt;</span> (&amp;<span class="hljs-keyword">mut</span> [<span class="hljs-type">u8</span>], &amp;<span class="hljs-keyword">mut</span> [<span class="hljs-type">u8</span>]) {
+    <span class="hljs-built_in">assert!</span>(mid &lt;= buf.<span class="hljs-title function_ invoke__">len</span>(), <span class="hljs-string">&quot;mid out of range&quot;</span>);
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">len</span> = buf.<span class="hljs-title function_ invoke__">len</span>();
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">ptr</span> = buf.<span class="hljs-title function_ invoke__">as_mut_ptr</span>();
+    <span class="hljs-comment">// SAFETY: the two ranges [0, mid) and [mid, len) do not overlap and both lie</span>
+    <span class="hljs-comment">// inside `buf`, which stays mutably borrowed for the lifetime of the result.</span>
+    <span class="hljs-keyword">unsafe</span> {
+        (std::slice::<span class="hljs-title function_ invoke__">from_raw_parts_mut</span>(ptr, mid),
+         std::slice::<span class="hljs-title function_ invoke__">from_raw_parts_mut</span>(ptr.<span class="hljs-title function_ invoke__">add</span>(mid), len - mid))
+    }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">pixels</span>: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">u8</span>&gt; = (<span class="hljs-number">0</span>..<span class="hljs-number">8</span>).<span class="hljs-title function_ invoke__">map</span>(|i| i * <span class="hljs-number">10</span>).<span class="hljs-title function_ invoke__">collect</span>();
+    <span class="hljs-keyword">let</span> (left, right) = <span class="hljs-title function_ invoke__">split_halves</span>(&amp;<span class="hljs-keyword">mut</span> pixels, <span class="hljs-number">4</span>);
+    <span class="hljs-keyword">for</span> <span class="hljs-variable">p</span> <span class="hljs-keyword">in</span> left.<span class="hljs-title function_ invoke__">iter_mut</span>() { *p += <span class="hljs-number">1</span>; }           <span class="hljs-comment">// brighten the left half</span>
+    <span class="hljs-keyword">for</span> <span class="hljs-variable">p</span> <span class="hljs-keyword">in</span> right.<span class="hljs-title function_ invoke__">iter_mut</span>() { *p /= <span class="hljs-number">2</span>; }          <span class="hljs-comment">// dim the right half</span>
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:?}&quot;</span>, pixels);
+    <span class="hljs-keyword">let</span> (a, b) = pixels.<span class="hljs-title function_ invoke__">split_at_mut</span>(<span class="hljs-number">4</span>);            <span class="hljs-comment">// the standard library version</span>
+    a[<span class="hljs-number">0</span>] = b[<span class="hljs-number">0</span>];
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;after copying: first pixel {}&quot;</span>, pixels[<span class="hljs-number">0</span>]);
+}</code></pre></div>
+<p><strong>What you should see:</strong> The left half brightened and the right half dimmed in one buffer, then the standard library&#39;s own <code>split_at_mut</code> doing the same safely.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">[1, 11, 21, 31, 20, 25, 30, 35]
+after copying: first pixel 20</code></pre></div>
+<p><strong>Try it yourself.</strong> What would go wrong if the <code>assert!</code> were removed? <details class="answer"><summary>Show answer</summary><span>a caller could pass <code>mid</code> larger than the buffer, and the unsafe code would create a slice pointing past the end of the memory: undefined behaviour</span></details></p>
+<h5 id="zero-cost-types-with-phantomdata">Zero-cost types with PhantomData<a class="h-anchor" href="#zero-cost-types-with-phantomdata" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Engineering software once lost a spacecraft because one team used imperial units and another metric. Rust can make mixing units a compile error that costs nothing at run time.</p>
+</blockquote>
+<p>A generic struct with a <code>PhantomData</code> marker records a unit in the type only. Adding metres to feet does not compile, yet the struct is exactly the size of one <code>f64</code>.</p>
+<div class="code-block" data-lang="Rust"><pre><code class="hljs language-rust"><span class="hljs-keyword">use</span> std::marker::PhantomData;
+<span class="hljs-keyword">use</span> std::ops::Add;
+
+<span class="hljs-meta">#[derive(Debug, Clone, Copy)]</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Metres</span>;
+<span class="hljs-meta">#[derive(Debug, Clone, Copy)]</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Feet</span>;
+
+<span class="hljs-meta">#[derive(Debug, Clone, Copy)]</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Length</span>&lt;U&gt; { value: <span class="hljs-type">f64</span>, unit: PhantomData&lt;U&gt; }
+
+<span class="hljs-keyword">impl</span>&lt;U&gt; Length&lt;U&gt; {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">new</span>(value: <span class="hljs-type">f64</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-keyword">Self</span> { Length { value, unit: PhantomData } }
+}
+<span class="hljs-keyword">impl</span>&lt;U&gt; Add <span class="hljs-keyword">for</span> <span class="hljs-title class_">Length</span>&lt;U&gt; {                       <span class="hljs-comment">// only the same unit can be added</span>
+    <span class="hljs-keyword">type</span> <span class="hljs-title class_">Output</span> = Length&lt;U&gt;;
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">add</span>(<span class="hljs-keyword">self</span>, other: <span class="hljs-keyword">Self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-keyword">Self</span> { Length::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-keyword">self</span>.value + other.value) }
+}
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">Length</span>&lt;Feet&gt; {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">to_metres</span>(<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> Length&lt;Metres&gt; { Length::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-keyword">self</span>.value * <span class="hljs-number">0.3048</span>) }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">runway</span>: Length&lt;Metres&gt; = Length::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-number">2500.0</span>);
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">extension</span>: Length&lt;Feet&gt; = Length::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-number">1000.0</span>);
+    <span class="hljs-comment">// let wrong = runway + extension;            // does not compile: Metres vs Feet</span>
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">total</span> = runway + extension.<span class="hljs-title function_ invoke__">to_metres</span>();
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;total runway {:.1} m&quot;</span>, total.value);
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;size of Length&lt;Metres&gt;: {} bytes, size of f64: {} bytes&quot;</span>,
+             std::mem::size_of::&lt;Length&lt;Metres&gt;&gt;(), std::mem::size_of::&lt;<span class="hljs-type">f64</span>&gt;());
+}</code></pre></div>
+<p><strong>What you should see:</strong> The runway length after converting feet to metres first, and proof that the unit marker adds no bytes: both sizes are 8.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">total runway 2804.8 m
+size of Length&lt;Metres&gt;: 8 bytes, size of f64: 8 bytes</code></pre></div>
+<p><strong>Try it yourself.</strong> What happens if you uncomment the <code>wrong</code> line? <details class="answer"><summary>Show answer</summary><span>the compiler refuses with a type mismatch, expecting <code>Length&lt;Metres&gt;</code> but finding <code>Length&lt;Feet&gt;</code>; the bug is caught before the program exists</span></details></p>
+<h4 id="project-for-this-level-a-safe-wrapper-over-a-c-library-or-a-verified-function">Project for this level: a safe wrapper over a C library, or a verified function<a class="h-anchor" href="#project-for-this-level-a-safe-wrapper-over-a-c-library-or-a-verified-function" aria-label="Link to this section">#</a></h4>
+<p>Both are what research and industry mean by trustworthy systems code.</p>
+<ol>
+<li>Option A: pick a small C library (for example a checksum function), call it through <code>extern &quot;C&quot;</code>, and wrap every unsafe call in a safe Rust API.</li>
+<li>Write a <code>SAFETY</code> comment for each unsafe block and run the tests under Miri to catch undefined behaviour.</li>
+<li>Option B: take a function such as binary search and prove with Kani or Verus that it never panics and returns a correct index.</li>
+<li>Write a short report on what the tool proved, what it assumed, and what it could not check.</li>
+</ol>
+<p><strong>Done when:</strong> the tests pass under Miri, or the verifier proves the property you stated.</p>
+<p><strong>Stretch goal:</strong> compare the speed of your safe wrapper with calling the C function directly, and explain any difference.</p>
 <h2 id="project-a-task-list-for-the-terminal-step-by-step">Project: a task list for the terminal, step by step<a class="h-anchor" href="#project-a-task-list-for-the-terminal-step-by-step" aria-label="Link to this section">#</a></h2>
 <p>You will build a small tool that keeps tasks in a file, with clear errors and no crashes. For each step, <strong>try it yourself for ten minutes</strong>, then open the solution.</p>
 <p><strong>Step 1: a task.</strong> It has a text and is done or not. How do you write one as a single line in a file, and read it back? Which can fail?</p>
@@ -521,8 +1192,8 @@ println!(&quot;{first}&quot;);</code></pre><details class="answer"><summary>Show
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#run-your-first-program">Run your first program</a></li><li class="toc-4"><a href="#values-and-names">Values and names</a></li><li class="toc-4"><a href="#choices-and-loops">Choices and loops</a></li><li class="toc-4"><a href="#functions">Functions</a></li><li class="toc-4"><a href="#vectors-and-text">Vectors and text</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#ownership">Ownership</a></li><li class="toc-4"><a href="#borrowing">Borrowing</a></li><li class="toc-4"><a href="#structs-enums-and-match">Structs, enums and match</a></li><li class="toc-4"><a href="#errors-are-values">Errors are values</a></li><li class="toc-4"><a href="#traits-and-iterators">Traits and iterators</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#lifetimes">Lifetimes</a></li><li class="toc-4"><a href="#shared-ownership">Shared ownership</a></li><li class="toc-4"><a href="#fearless-threads">Fearless threads</a></li><li class="toc-4"><a href="#async-and-unsafe">Async and unsafe</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#ownership-in-theory">Ownership in theory</a></li><li class="toc-4"><a href="#is-rust-really-safe">Is Rust really safe?</a></li><li class="toc-4"><a href="#what-may-unsafe-code-do">What may unsafe code do?</a></li><li class="toc-4"><a href="#where-the-checker-is-too-strict">Where the checker is too strict</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-a-task-list-for-the-terminal-step-by-step">Project: a task list for the terminal, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/2015.html">2015</a></dd></div><div><dt>Made by</dt><dd>Graydon Hoare, then Mozilla and the community</dd></div><div><dt>Types</dt><dd>static, strong</dd></div><div><dt>How it runs</dt><dd>compiled to machine code</dd></div><div><dt>Files</dt><dd><code>.rs</code></dd></div></dl>
-<h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/game-engines.html" data-book="F:game-engines" title="Building the machine that games run on."><span class="chip-title">Game engine programming</span></a><a class="chip chip-topic" href="../fields/audio-programming.html" data-book="F:audio-programming" title="Creating and shaping sound with code."><span class="chip-title">Audio programming</span></a><a class="chip chip-topic" href="../fields/operating-systems.html" data-book="F:operating-systems" title="The program that lets every other program share one computer."><span class="chip-title">Operating systems and kernels</span></a><a class="chip chip-topic" href="../fields/embedded.html" data-book="F:embedded" title="Programs inside things that do not look like computers."><span class="chip-title">Embedded systems and IoT</span></a><a class="chip chip-topic" href="../fields/compilers.html" data-book="F:compilers" title="Programs that translate programs."><span class="chip-title">Compilers and language design</span></a><a class="chip chip-topic" href="../fields/networking.html" data-book="F:networking" title="How machines talk across a room or an ocean."><span class="chip-title">Computer networks</span></a><a class="chip chip-topic" href="../fields/databases.html" data-book="F:databases" title="Keeping data safe, organised and quick to find."><span class="chip-title">Databases</span></a><a class="chip chip-topic" href="../fields/search-engines.html" data-book="F:search-engines" title="Finding the right page among billions, in a blink."><span class="chip-title">Search and information retrieval</span></a><a class="chip chip-topic" href="../fields/distributed-systems.html" data-book="F:distributed-systems" title="Many computers acting as one, even when some of them fail."><span class="chip-title">Distributed systems</span></a><a class="chip chip-topic" href="../fields/edge-computing.html" data-book="F:edge-computing" title="Doing the work close to where the data is."><span class="chip-title">Edge computing</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a></div>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#run-your-first-program">Run your first program</a></li><li class="toc-4"><a href="#values-and-names">Values and names</a></li><li class="toc-4"><a href="#choices-and-loops">Choices and loops</a></li><li class="toc-4"><a href="#functions">Functions</a></li><li class="toc-4"><a href="#vectors-and-text">Vectors and text</a></li><li class="toc-4"><a href="#theory-recap">Theory recap</a></li><li class="toc-4"><a href="#worked-example">Worked example</a></li><li class="toc-4"><a href="#code">Code</a></li><li class="toc-4"><a href="#try-it-yourself">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-4"><a href="#more-worked-examples">More worked examples</a></li><li class="toc-4"><a href="#project-for-this-level-a-word-count-command-line-tool">Project for this level: a word-count command-line tool</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#ownership">Ownership</a></li><li class="toc-4"><a href="#borrowing">Borrowing</a></li><li class="toc-4"><a href="#structs-enums-and-match">Structs, enums and match</a></li><li class="toc-4"><a href="#errors-are-values">Errors are values</a></li><li class="toc-4"><a href="#traits-and-iterators">Traits and iterators</a></li><li class="toc-4"><a href="#theory-recap-1">Theory recap</a></li><li class="toc-4"><a href="#worked-example-1">Worked example</a></li><li class="toc-4"><a href="#code-1">Code</a></li><li class="toc-4"><a href="#try-it-yourself-1">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-1">Common mistakes</a></li><li class="toc-4"><a href="#diagram">Diagram</a></li><li class="toc-4"><a href="#more-worked-examples-1">More worked examples</a></li><li class="toc-4"><a href="#project-for-this-level-a-to-do-list-saved-to-a-file">Project for this level: a to-do list saved to a file</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#lifetimes">Lifetimes</a></li><li class="toc-4"><a href="#shared-ownership">Shared ownership</a></li><li class="toc-4"><a href="#fearless-threads">Fearless threads</a></li><li class="toc-4"><a href="#async-and-unsafe">Async and unsafe</a></li><li class="toc-4"><a href="#theory-recap-2">Theory recap</a></li><li class="toc-4"><a href="#worked-example-2">Worked example</a></li><li class="toc-4"><a href="#code-2">Code</a></li><li class="toc-4"><a href="#try-it-yourself-2">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-2">Common mistakes</a></li><li class="toc-4"><a href="#more-worked-examples-2">More worked examples</a></li><li class="toc-4"><a href="#project-for-this-level-a-multi-threaded-file-checksummer">Project for this level: a multi-threaded file checksummer</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#ownership-in-theory">Ownership in theory</a></li><li class="toc-4"><a href="#is-rust-really-safe">Is Rust really safe?</a></li><li class="toc-4"><a href="#what-may-unsafe-code-do">What may unsafe code do?</a></li><li class="toc-4"><a href="#where-the-checker-is-too-strict">Where the checker is too strict</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-4"><a href="#theory-recap-3">Theory recap</a></li><li class="toc-4"><a href="#worked-example-3">Worked example</a></li><li class="toc-4"><a href="#code-3">Code</a></li><li class="toc-4"><a href="#try-it-yourself-3">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-3">Common mistakes</a></li><li class="toc-4"><a href="#diagram-1">Diagram</a></li><li class="toc-4"><a href="#research-questions">Research questions</a></li><li class="toc-4"><a href="#more-worked-examples-3">More worked examples</a></li><li class="toc-4"><a href="#project-for-this-level-a-safe-wrapper-over-a-c-library-or-a-verified-function">Project for this level: a safe wrapper over a C library, or a verified function</a></li><li class="toc-2"><a href="#project-a-task-list-for-the-terminal-step-by-step">Project: a task list for the terminal, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/2015.html">2015</a></dd></div><div><dt>Made by</dt><dd>Graydon Hoare, then Mozilla and the community</dd></div><div><dt>Types</dt><dd>static, strong</dd></div><div><dt>How it runs</dt><dd>compiled to machine code</dd></div><div><dt>Files</dt><dd><code>.rs</code></dd></div></dl>
+<h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/game-engines.html" data-book="F:game-engines" title="Building the machine that games run on."><span class="chip-title">Game engine programming</span></a><a class="chip chip-topic" href="../fields/audio-programming.html" data-book="F:audio-programming" title="Creating and shaping sound with code."><span class="chip-title">Audio programming</span></a><a class="chip chip-topic" href="../fields/operating-systems.html" data-book="F:operating-systems" title="The program that lets every other program share one computer."><span class="chip-title">Operating systems and kernels</span></a><a class="chip chip-topic" href="../fields/embedded.html" data-book="F:embedded" title="Programs inside things that do not look like computers."><span class="chip-title">Embedded systems and IoT</span></a><a class="chip chip-topic" href="../fields/compilers.html" data-book="F:compilers" title="Programs that translate programs."><span class="chip-title">Compilers and language design</span></a><a class="chip chip-topic" href="../fields/networking.html" data-book="F:networking" title="How machines talk across a room or an ocean."><span class="chip-title">Computer networks</span></a><a class="chip chip-topic" href="../fields/databases.html" data-book="F:databases" title="Keeping data safe, organised and quick to find."><span class="chip-title">Databases</span></a><a class="chip chip-topic" href="../fields/search-engines.html" data-book="F:search-engines" title="Finding the right page among billions, in a blink."><span class="chip-title">Search and information retrieval</span></a><a class="chip chip-topic" href="../fields/distributed-systems.html" data-book="F:distributed-systems" title="Many computers acting as one, even when some of them fail."><span class="chip-title">Distributed systems</span></a><a class="chip chip-topic" href="../fields/edge-computing.html" data-book="F:edge-computing" title="Doing the work close to where the data is."><span class="chip-title">Edge computing</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/post-quantum-cryptography.html" data-book="F:post-quantum-cryptography" title="New locks for the internet that quantum computers cannot pick."><span class="chip-title">Post-quantum cryptography</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/assembly.html" data-book="L:assembly" title="The thinnest possible layer over the CPU: one line of text for one machine instruction."><span class="chip-title">Assembly</span></a><a class="chip chip-topic" href="../languages/c.html" data-book="L:c" title="The small, sharp language underneath operating systems and most other languages."><span class="chip-title">C</span></a><a class="chip chip-topic" href="../languages/cpp.html" data-book="L:cpp" title="C with classes, templates and a large toolbox, for big programs that must be fast."><span class="chip-title">C++</span></a><a class="chip chip-topic" href="../languages/zig.html" data-book="L:zig" title="A modern, simpler take on C with no hidden behaviour."><span class="chip-title">Zig</span></a><a class="chip chip-topic" href="../languages/d.html" data-book="L:d" title="A redesign of C++ with quicker compiling and optional garbage collection."><span class="chip-title">D</span></a><a class="chip chip-topic" href="../languages/nim.html" data-book="L:nim" title="Looks a lot like Python and runs like C."><span class="chip-title">Nim</span></a><a class="chip chip-topic" href="../languages/ada.html" data-book="L:ada" title="Built for software where a mistake could cost lives."><span class="chip-title">Ada</span></a><a class="chip chip-topic" href="../languages/fortran.html" data-book="L:fortran" title="The first widely used high-level language, still doing the world&#39;s heavy sums."><span class="chip-title">Fortran</span></a><a class="chip chip-topic" href="../languages/forth.html" data-book="L:forth" title="A tiny language where everything happens on a stack of numbers."><span class="chip-title">Forth</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-G" href="../books/G4.html" data-book="G4">
 <span class="book-spine" aria-hidden="true"><span>G4</span></span>

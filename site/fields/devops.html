@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,34 @@
 <li>Correct configuration</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Measure four delivery numbers for a real project, change one practice and measure again.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> DevOps is the set of habits that get code from a laptop to users quickly and safely. Developers and operations work as one team, and everything repeatable is automated.</p>
+<p><strong>2. Confident.</strong> Learn <strong>Git</strong>, then <strong>continuous integration</strong> (every change is built and tested automatically), <strong>containers</strong> (Docker packages an app with everything it needs), and <strong>continuous delivery</strong> (every passing change can be released).</p>
+<p><strong>3. Advanced.</strong> Advanced work: infrastructure as code, Kubernetes, blue-green and canary releases, secrets management, monitoring and alerting, and measuring delivery with the DORA metrics.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: platform design, large-scale release engineering, and research on software delivery performance (see T9).</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> subprocess, sys
+
+<span class="hljs-comment"># A tiny CI pipeline: run each stage; stop at the first failure, as real CI does.</span>
+stages = [
+    (<span class="hljs-string">&quot;lint&quot;</span>, [sys.executable, <span class="hljs-string">&quot;-c&quot;</span>, <span class="hljs-string">&quot;import ast; ast.parse(&#x27;x = 1 + 2&#x27;)&quot;</span>]),
+    (<span class="hljs-string">&quot;unit tests&quot;</span>, [sys.executable, <span class="hljs-string">&quot;-c&quot;</span>, <span class="hljs-string">&quot;assert sum([1, 2, 3]) == 6&quot;</span>]),
+    (<span class="hljs-string">&quot;build&quot;</span>, [sys.executable, <span class="hljs-string">&quot;-c&quot;</span>, <span class="hljs-string">&quot;print(&#x27;built app v1.4.2&#x27;)&quot;</span>]),
+    (<span class="hljs-string">&quot;smoke test&quot;</span>, [sys.executable, <span class="hljs-string">&quot;-c&quot;</span>, <span class="hljs-string">&quot;assert &#x27;v1&#x27; in &#x27;app v1.4.2&#x27;&quot;</span>]),
+]
+<span class="hljs-keyword">for</span> name, cmd <span class="hljs-keyword">in</span> stages:
+    ok = subprocess.run(cmd, capture_output=<span class="hljs-literal">True</span>).returncode == <span class="hljs-number">0</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name:<span class="hljs-number">10</span>}</span> <span class="hljs-subst">{<span class="hljs-string">&#x27;passed&#x27;</span> <span class="hljs-keyword">if</span> ok <span class="hljs-keyword">else</span> <span class="hljs-string">&#x27;FAILED&#x27;</span>}</span>&quot;</span>)
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> ok:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;pipeline stopped: nothing is deployed&quot;</span>); <span class="hljs-keyword">break</span>
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;all stages passed: ready to deploy&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Four stages pass one after another and the pipeline reports it is ready to deploy. Break the unit test (change 6 to 7) and watch it stop before deploying.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">lint       passed
+unit tests passed
+build      passed
+smoke test passed
+all stages passed: ready to deploy</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Git</li>

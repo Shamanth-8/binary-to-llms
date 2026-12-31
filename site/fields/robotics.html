@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -87,6 +87,38 @@
 <li>Moving from simulation to the real world</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Train or tune a controller in simulation, run it on hardware and measure what was lost on the way.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> A robot senses, thinks and acts in a loop. <strong>Sensors</strong> (cameras, distance sensors, encoders) measure the world, software decides, and <strong>actuators</strong> (motors) move. The real world is noisy, so every step must cope with error.</p>
+<p><strong>2. Confident.</strong> Start with a wheeled robot or a simulator: read distances, follow a line, avoid obstacles. Learn <strong>feedback control</strong> (PID), coordinate frames, and ROS, the common robot software framework.</p>
+<p><strong>3. Advanced.</strong> Advanced topics: localisation and mapping (SLAM), motion planning, kinematics for arms, sensor fusion with Kalman filters, and computer vision for robots.</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: learning-based control, legged robots, multi-robot systems and safety for robots working near people.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># A PID controller steering a robot to keep 50 cm from a wall.</span>
+target, distance, speed = <span class="hljs-number">50.0</span>, <span class="hljs-number">80.0</span>, <span class="hljs-number">0.0</span>
+kp, ki, kd = <span class="hljs-number">0.5</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">0.4</span>          <span class="hljs-comment"># ki = 0: position already adds up speed, so I is not needed here</span>
+integral, last_error = <span class="hljs-number">0.0</span>, target - distance
+<span class="hljs-keyword">for</span> step <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">12</span>):
+    error = target - distance
+    integral += error
+    derivative = error - last_error
+    command = kp * error + ki * integral + kd * derivative    <span class="hljs-comment"># how hard to steer</span>
+    last_error = error
+    speed = <span class="hljs-number">0.5</span> * speed + <span class="hljs-number">0.5</span> * command                       <span class="hljs-comment"># the robot cannot turn instantly</span>
+    distance += speed
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;step <span class="hljs-subst">{step:<span class="hljs-number">2</span>}</span>: distance <span class="hljs-subst">{distance:<span class="hljs-number">6.2</span>f}</span> cm&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The distance moves from 80 cm and settles at 50 cm. Try kd = 0 to see it overshoot and wobble, or add ki = 0.02 to see how the integral term can push it past the target.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">step  0: distance  72.50 cm
+step  1: distance  64.62 cm
+step  2: distance  58.61 cm
+step  3: distance  54.65 cm
+step  4: distance  52.30 cm
+step  5: distance  51.02 cm
+step  6: distance  50.38 cm
+step  7: distance  50.09 cm
+step  8: distance  49.98 cm
+step  9: distance  49.96 cm
+step 10: distance  49.96 cm
+step 11: distance  49.97 cm</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>ROS 2</li>

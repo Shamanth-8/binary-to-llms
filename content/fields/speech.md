@@ -55,6 +55,42 @@ Take one level at a time. Move up when you can do everything in a level without 
 
 **A master's-size project:** Measure how a popular recogniser treats several accents and test one way to narrow the gap.
 
+## Learn it, level by level
+
+**1. Beginner.** Speech technology turns talk into text (**speech recognition**) and text into talk (**speech synthesis**). Sound is a wave: air pressure measured thousands of times a second, stored as a list of numbers.
+
+**2. Confident.** The first step is usually a **spectrogram**: how much of each pitch is present over time. Models learn to map spectrograms to sounds, words and sentences. Indian languages and accents need their own training data to work well.
+
+**3. Advanced.** Advanced work: end-to-end models (Whisper-style transformers), voice activity detection, speaker identification, low-latency streaming, and evaluation with word error rate.
+
+**4. Master's level.** Master's level: self-supervised speech models, expressive and multilingual synthesis, deepfake voice detection and the ethics of voice cloning.
+
+## See it in code
+
+```python
+import math, cmath
+
+rate = 800                                          # samples per second (tiny, for speed)
+tone = [math.sin(2 * math.pi * 50 * t / rate) + 0.5 * math.sin(2 * math.pi * 120 * t / rate)
+        for t in range(rate)]                       # one second of a 50 Hz and a 120 Hz note mixed
+
+def strength(signal, freq):                         # one bin of a Fourier transform
+    return abs(sum(x * cmath.exp(-2j * math.pi * freq * t / rate) for t, x in enumerate(signal))) / len(signal)
+
+for f in (30, 50, 80, 120, 200):
+    print(f"{f:3} Hz: {'#' * int(strength(tone, f) * 60)}")
+```
+
+**What you should see:** Bars appear only at 50 Hz and 120 Hz, the two notes hidden in the wave. A spectrogram does this for every slice of time, and speech models start from it.
+
+```text
+ 30 Hz: 
+ 50 Hz: #############################
+ 80 Hz: 
+120 Hz: ###############
+200 Hz:
+```
+
 ## Tools you will meet
 
 - Whisper

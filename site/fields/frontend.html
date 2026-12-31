@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
+<link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
@@ -86,6 +86,30 @@
 <li>Research on perceived speed and usability</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Take a slow public page, rebuild it, and measure the difference on a cheap phone with real people.</p>
+<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Beginner.</strong> The front end is everything you see and touch in a website or web app. Three languages build it: <strong>HTML</strong> for structure (headings, buttons, forms), <strong>CSS</strong> for looks (colour, layout), and <strong>JavaScript</strong> for behaviour (what happens on a click).</p>
+<p><strong>2. Confident.</strong> Learn the <strong>DOM</strong> (the page as a tree your code can change), <strong>events</strong>, forms, and responsive layout with Flexbox and Grid so pages work on phones. Then a framework such as React, which rebuilds the page from data whenever the data changes.</p>
+<p><strong>3. Advanced.</strong> Advanced work: state management, routing, performance (loading less, rendering faster), accessibility, testing, and security in the browser (never put user input into the page as raw HTML).</p>
+<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: rendering engines and frameworks&#39; internals, web performance research, and design systems used by large teams.</p>
+<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> html
+
+<span class="hljs-comment"># Build a product list from data, the way a front-end framework renders a page.</span>
+products = [{<span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Masala chai&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">40</span>},
+            {<span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Filter coffee&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">35</span>},
+            {<span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;&lt;script&gt;alert(&#x27;hi&#x27;)&lt;/script&gt;&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">1</span>}]   <span class="hljs-comment"># hostile input from a user</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">render</span>(<span class="hljs-params">items</span>):
+    rows = <span class="hljs-string">&quot;\n&quot;</span>.join(<span class="hljs-string">f&#x27;  &lt;li&gt;<span class="hljs-subst">{html.escape(p[<span class="hljs-string">&quot;name&quot;</span>])}</span> - Rs <span class="hljs-subst">{p[<span class="hljs-string">&quot;price&quot;</span>]}</span>&lt;/li&gt;&#x27;</span> <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> items)
+    <span class="hljs-keyword">return</span> <span class="hljs-string">f&#x27;&lt;ul class=&quot;menu&quot;&gt;\n<span class="hljs-subst">{rows}</span>\n&lt;/ul&gt;&#x27;</span>
+
+<span class="hljs-built_in">print</span>(render(products))</code></pre></div>
+<p><strong>What you should see:</strong> An HTML list built from data. The hostile name is escaped into harmless text instead of running as a script: frameworks like React do this escaping for you.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">&lt;ul class=&quot;menu&quot;&gt;
+  &lt;li&gt;Masala chai - Rs 40&lt;/li&gt;
+  &lt;li&gt;Filter coffee - Rs 35&lt;/li&gt;
+  &lt;li&gt;&amp;lt;script&amp;gt;alert(&amp;#x27;hi&amp;#x27;)&amp;lt;/script&amp;gt; - Rs 1&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>VS Code</li>
