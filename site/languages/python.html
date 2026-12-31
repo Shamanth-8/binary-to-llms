@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
-<script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/javascript.html" data-prev="languages/crystal.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -44,8 +44,9 @@
 <article class="topic-page">
 <header class="topic-head"><h1>Python</h1><p class="lead">Reads almost like English, and is the first language of AI and data.</p></header>
 <nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p class="climb-tutor"><a class="btn btn-accent" href="#test-yourself">Find my level</a> Already know some Python? Five questions tell you where to start.</p>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>Python puts readability first. Indentation shows the structure, and a huge standard library covers most everyday jobs. Heavy number work is handed to fast C code underneath, which is why a slow language can train very large AI models.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Data teams, scientists and AI labs use Python every day; many people also use it to rename files or tidy spreadsheets.</p>
 </blockquote>
@@ -68,34 +69,452 @@
 <li>Managing versions and packages can be confusing</li>
 </ul>
 <h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
-<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<p>This page is a complete course. You need no other page and no earlier knowledge. Read one lesson, type its code yourself, and answer each &quot;Predict&quot; question before you open the answer. Guessing first, even wrongly, is what makes it stick.</p>
 <h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<h4 id="get-python-running">Get Python running<a class="h-anchor" href="#get-python-running" aria-label="Link to this section">#</a></h4>
+<p>Python is a program that reads your instructions from a file and carries them out. First you need that program on your computer.</p>
 <ol>
-<li>Install it and run the example above</li>
-<li>Change one line, guess what will happen, then run it again</li>
-<li>Learn variables, choices, loops and functions</li>
-<li>Read three error messages slowly and fix what they point at</li>
+<li>Go to python.org, download Python and install it. On Windows, tick <strong>Add python.exe to PATH</strong> in the first window. Linux usually has it already.</li>
+<li>Open a <strong>terminal</strong>: a window where you type commands. On Windows search for &quot;PowerShell&quot;, on a Mac for &quot;Terminal&quot;.</li>
+<li>Type <code>python3 --version</code> and press Enter. On Windows type <code>py --version</code>. You should see a number such as <code>Python 3.13</code>.</li>
+<li>In any plain text editor, make a file called <code>hello.py</code> with this one line and save it:</li>
 </ol>
-<p><strong>Build this first:</strong> A script that sorts your Downloads folder by file type.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Hello&quot;</span>)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hello</code></pre></div>
+<ol start="5">
+<li>In the terminal, go to the folder that holds the file (<code>cd Desktop</code>, for example) and type <code>python3 hello.py</code>.</li>
+</ol>
+<p><code>print</code> is an instruction that shows something on the screen. The round brackets hold what to show. The quotes say &quot;this is text, use it exactly as written&quot;.</p>
+<blockquote class="callout callout-warn"><p><strong>Warning:</strong> If you see &quot;can&#39;t open file&quot;, the terminal is looking in a different folder. The file is fine. Use <code>cd</code> to move to the right one.</p>
+</blockquote>
+<h4 id="values-and-names">Values and names<a class="h-anchor" href="#values-and-names" aria-label="Link to this section">#</a></h4>
+<p>A <strong>value</strong> is one piece of data: the number <code>40</code>, or the text <code>&quot;Asha&quot;</code>. A <strong>variable</strong> is a name you give to a value so that you can use it again.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A variable is a label on a jar. The label says &quot;sugar&quot;. You can empty the jar and refill it, and the label stays the same.</p>
+</blockquote>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">price = <span class="hljs-number">40</span>
+count = <span class="hljs-number">3</span>
+total = price * count
+<span class="hljs-built_in">print</span>(total)
+price = <span class="hljs-number">50</span>
+<span class="hljs-built_in">print</span>(total)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">120
+120</code></pre></div>
+<p>Read <code>=</code> as &quot;becomes&quot;, not as &quot;equals&quot;. Line 3 multiplies 40 by 3 (<code>*</code> means times) and stores the answer, 120. Line 5 changes <code>price</code>, but <code>total</code> was worked out earlier and stays 120. Python does each line once, from top to bottom, and never goes back.</p>
+<p>Every value has a <strong>type</strong>, which decides what you can do with it:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Type</th>
+<th>What it holds</th>
+<th>Example</th>
+</tr></thead>
+<tbody><tr><td><code>int</code></td>
+<td>a whole number</td>
+<td><code>40</code></td>
+</tr>
+<tr><td><code>float</code></td>
+<td>a number with a decimal point</td>
+<td><code>2.5</code></td>
+</tr>
+<tr><td><code>str</code></td>
+<td>text (a &quot;string&quot; of letters)</td>
+<td><code>&quot;Asha&quot;</code></td>
+</tr>
+<tr><td><code>bool</code></td>
+<td>yes or no</td>
+<td><code>True</code>, <code>False</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Predict:</strong> what does <code>print(&quot;3&quot; + &quot;4&quot;)</code> show? <details class="answer"><summary>Show answer</summary><span><code>34</code>. The quotes make them text, and <code>+</code> joins text. Without quotes, <code>3 + 4</code> gives 7.</span></details></p>
+<h4 id="text-and-input">Text and input<a class="h-anchor" href="#text-and-input" aria-label="Link to this section">#</a></h4>
+<p><code>input</code> asks the person a question and waits. What they type always comes back as text, even if it looks like a number. <code>int(...)</code> turns such text into a whole number.</p>
+<p>An <strong>f-string</strong> is text with an <code>f</code> in front. Anything inside curly brackets is worked out and put in place.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">name = <span class="hljs-string">&quot;Asha&quot;</span>            <span class="hljs-comment"># in a real program: name = input(&quot;Your name? &quot;)</span>
+year = <span class="hljs-built_in">int</span>(<span class="hljs-string">&quot;2001&quot;</span>)       <span class="hljs-comment"># in a real program: year = int(input(&quot;Birth year? &quot;))</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Hi <span class="hljs-subst">{name}</span>, you turn <span class="hljs-subst">{<span class="hljs-number">2026</span> - year}</span> in 2026&quot;</span>)
+<span class="hljs-built_in">print</span>(name.upper(), <span class="hljs-built_in">len</span>(name))</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hi Asha, you turn 25 in 2026
+ASHA 4</code></pre></div>
+<p>Everything after <code>#</code> is a <strong>comment</strong>: a note for people, which Python skips. <code>len</code> counts the letters. <code>name.upper()</code> asks the text for a copy of itself in capitals.</p>
+<p><strong>Predict:</strong> a user types 5 at <code>n = input(&quot;Number? &quot;)</code>. What does <code>print(n * 2)</code> show? <details class="answer"><summary>Show answer</summary><span><code>55</code>. <code>n</code> is the text &quot;5&quot;, and text times 2 repeats it. Write <code>int(input(...))</code> to get 10.</span></details></p>
+<h4 id="choices">Choices<a class="h-anchor" href="#choices" aria-label="Link to this section">#</a></h4>
+<p><code>if</code> runs some lines only when something is true. <code>elif</code> (&quot;else if&quot;) tries another test, and <code>else</code> catches everything left.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">marks = <span class="hljs-number">72</span>
+<span class="hljs-keyword">if</span> marks &gt;= <span class="hljs-number">90</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Excellent&quot;</span>)
+<span class="hljs-keyword">elif</span> marks &gt;= <span class="hljs-number">50</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Pass&quot;</span>)
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Try again&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Done&quot;</span>)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Pass
+Done</code></pre></div>
+<p>Two details matter. The line ends with a colon, and the lines that belong to it are pushed in by four spaces. That space is called <strong>indentation</strong>, and it is how Python knows what is inside the <code>if</code>. &quot;Done&quot; is not pushed in, so it always runs.</p>
+<p>To compare, use <code>==</code> (equal), <code>!=</code> (not equal), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. Join tests with <code>and</code>, <code>or</code> and <code>not</code>. One <code>=</code> stores a value and two compare: mixing them up is the most common beginner mistake.</p>
+<p><strong>Predict:</strong> change <code>marks</code> to 95. How many lines are printed? <details class="answer"><summary>Show answer</summary><span>two, &quot;Excellent&quot; and &quot;Done&quot;. Python takes the first true branch and skips the rest, although 95 is also more than 50.</span></details></p>
+<h4 id="loops">Loops<a class="h-anchor" href="#loops" aria-label="Link to this section">#</a></h4>
+<p>A loop repeats lines. Use <code>for</code> when you have a collection to walk through, and <code>while</code> when you repeat until something changes.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">for</span> day <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">4</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Day&quot;</span>, day)
+
+coins = <span class="hljs-number">10</span>
+<span class="hljs-keyword">while</span> coins &gt;= <span class="hljs-number">4</span>:
+    coins = coins - <span class="hljs-number">4</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Left:&quot;</span>, coins)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Day 1
+Day 2
+Day 3
+Left: 2</code></pre></div>
+<p><code>range(1, 4)</code> gives 1, 2, 3. The end number is left out. In the second loop, follow the value by hand: 10, then 6, then 2. Now <code>2 &gt;= 4</code> is false, so the loop ends.</p>
+<p><strong>Predict:</strong> what happens if you delete the line <code>coins = coins - 4</code>? <details class="answer"><summary>Show answer</summary><span><code>coins</code> stays 10, the test is always true and the program never ends. Press Ctrl+C to stop it.</span></details></p>
+<h4 id="lists-and-dictionaries">Lists and dictionaries<a class="h-anchor" href="#lists-and-dictionaries" aria-label="Link to this section">#</a></h4>
+<p>A <strong>list</strong> keeps values in order. A <strong>dictionary</strong> finds a value by a key, the way a phone finds a number by a name.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">fruits = [<span class="hljs-string">&quot;mango&quot;</span>, <span class="hljs-string">&quot;apple&quot;</span>]
+fruits.append(<span class="hljs-string">&quot;banana&quot;</span>)
+<span class="hljs-built_in">print</span>(fruits[<span class="hljs-number">0</span>], fruits[-<span class="hljs-number">1</span>], <span class="hljs-built_in">len</span>(fruits))
+
+stock = {<span class="hljs-string">&quot;mango&quot;</span>: <span class="hljs-number">12</span>, <span class="hljs-string">&quot;apple&quot;</span>: <span class="hljs-number">0</span>}
+stock[<span class="hljs-string">&quot;banana&quot;</span>] = <span class="hljs-number">30</span>
+<span class="hljs-keyword">for</span> name, amount <span class="hljs-keyword">in</span> stock.items():
+    <span class="hljs-built_in">print</span>(name, <span class="hljs-string">&quot;-&gt;&quot;</span>, amount)
+<span class="hljs-built_in">print</span>(stock.get(<span class="hljs-string">&quot;grape&quot;</span>, <span class="hljs-number">0</span>))</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">mango banana 3
+mango -&gt; 12
+apple -&gt; 0
+banana -&gt; 30
+0</code></pre></div>
+<p>Counting starts at 0, so <code>fruits[0]</code> is the first item. <code>fruits[-1]</code> is the last. <code>stock[&quot;grape&quot;]</code> would stop the program with a <code>KeyError</code>, because there is no such key. <code>stock.get(&quot;grape&quot;, 0)</code> says &quot;or 0 if it is missing&quot;.</p>
+<p><strong>Predict:</strong> the list has 3 items. What does <code>fruits[3]</code> give? <details class="answer"><summary>Show answer</summary><span>an <code>IndexError</code>. The positions are 0, 1 and 2.</span></details></p>
+<h4 id="functions">Functions<a class="h-anchor" href="#functions" aria-label="Link to this section">#</a></h4>
+<p>A <strong>function</strong> is a named set of instructions that you can run whenever you like. Values go in through the brackets, and <code>return</code> hands one back.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A juice machine is a function. Fruit goes in, juice comes out, and you do not need to know what happens inside.</p>
+</blockquote>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">with_tax</span>(<span class="hljs-params">price, rate=<span class="hljs-number">0.18</span></span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">round</span>(price * (<span class="hljs-number">1</span> + rate), <span class="hljs-number">2</span>)
+
+<span class="hljs-built_in">print</span>(with_tax(<span class="hljs-number">100</span>))
+<span class="hljs-built_in">print</span>(with_tax(<span class="hljs-number">100</span>, rate=<span class="hljs-number">0.05</span>))</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">118.0
+105.0</code></pre></div>
+<p><code>def</code> only defines the function. Nothing runs until you call it with brackets. <code>rate=0.18</code> is a default, used when you leave that value out.</p>
+<p><code>print</code> and <code>return</code> are different. <code>print</code> shows something to a person. <code>return</code> gives a value back to the program so that it can be used further.</p>
+<p><strong>Predict:</strong> a function ends without <code>return</code>, and you write <code>x = f()</code>. What is <code>x</code>? <details class="answer"><summary>Show answer</summary><span><code>None</code>, Python&#39;s value for &quot;nothing here&quot;.</span></details></p>
+<h4 id="reading-an-error-message">Reading an error message<a class="h-anchor" href="#reading-an-error-message" aria-label="Link to this section">#</a></h4>
+<p>Errors are normal. Read them from the bottom: the last line says what went wrong, and the line above says where.</p>
+<div class="code-block"><pre><code class="hljs">Traceback (most recent call last):
+  File &quot;shop.py&quot;, line 3, in &lt;module&gt;
+    print(&quot;Total: &quot; + total)
+TypeError: can only concatenate str (not &quot;int&quot;) to str</code></pre></div>
+<p>In plain words: on line 3 you tried to join text and a number. Fix it with <code>print(f&quot;Total: {total}&quot;)</code>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Message</th>
+<th>Usual cause</th>
+</tr></thead>
+<tbody><tr><td><code>SyntaxError</code></td>
+<td>a missing bracket, quote or colon, often on the line before</td>
+</tr>
+<tr><td><code>NameError</code></td>
+<td>a misspelt name, or one used before it was made</td>
+</tr>
+<tr><td><code>IndentationError</code></td>
+<td>uneven spaces at the start of a line</td>
+</tr>
+<tr><td><code>TypeError</code></td>
+<td>the wrong kind of value, often text instead of a number</td>
+</tr>
+</tbody></table></div>
+<p><strong>You are ready for level 2 when</strong> you can write, without looking, a program that asks for five numbers and prints the largest.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Lists, dictionaries and functions</li>
-<li>Read files and handle errors</li>
-<li>Use packages in a virtual environment</li>
-</ul>
+<h4 id="files-and-errors-you-expect">Files and errors you expect<a class="h-anchor" href="#files-and-errors-you-expect" aria-label="Link to this section">#</a></h4>
+<p>Files can be missing and people type nonsense. <code>try</code> runs risky lines, and <code>except</code> says what to do if one kind of error happens. <code>with</code> closes the file for you, even if something fails halfway.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+
+Path(<span class="hljs-string">&quot;marks.txt&quot;</span>).write_text(<span class="hljs-string">&quot;72\n95\nabsent\n&quot;</span>)
+
+total = <span class="hljs-number">0</span>
+<span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;marks.txt&quot;</span>) <span class="hljs-keyword">as</span> f:
+    <span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> f:
+        <span class="hljs-keyword">try</span>:
+            total += <span class="hljs-built_in">int</span>(line)
+        <span class="hljs-keyword">except</span> ValueError:
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Skipped:&quot;</span>, line.strip())
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Total:&quot;</span>, total)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Skipped: absent
+Total: 167</code></pre></div>
+<p>Name the error you expect. A bare <code>except:</code> hides every mistake, including your own typing errors.</p>
+<p><strong>Predict:</strong> if <code>int(line)</code> fails, is <code>total</code> changed? <details class="answer"><summary>Show answer</summary><span>no. The error happens before the addition, and Python jumps straight to <code>except</code>.</span></details></p>
+<h4 id="comprehensions">Comprehensions<a class="h-anchor" href="#comprehensions" aria-label="Link to this section">#</a></h4>
+<p>Building one list from another is so common that Python has a short form. Read it from the middle: for each <code>n</code> in <code>nums</code>, if it is even, take its square.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">nums = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>]
+squares = [n * n <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> nums <span class="hljs-keyword">if</span> n % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>]
+lengths = {word: <span class="hljs-built_in">len</span>(word) <span class="hljs-keyword">for</span> word <span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;tea&quot;</span>, <span class="hljs-string">&quot;milk&quot;</span>]}
+<span class="hljs-built_in">print</span>(squares, lengths)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">[4, 16] {&#39;tea&#39;: 3, &#39;milk&#39;: 4}</code></pre></div>
+<p><code>%</code> gives the remainder of a division, so <code>n % 2 == 0</code> means &quot;even&quot;. If a comprehension does not fit on one line, write an ordinary loop.</p>
+<h4 id="names-point-at-values">Names point at values<a class="h-anchor" href="#names-point-at-values" aria-label="Link to this section">#</a></h4>
+<p>This idea explains many strange bugs. A variable does not contain a list. It points at one. Two names can point at the same list.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">a = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]
+b = a
+c = a.copy()
+b.append(<span class="hljs-number">3</span>)
+<span class="hljs-built_in">print</span>(a, c)
+<span class="hljs-built_in">print</span>(a <span class="hljs-keyword">is</span> b, a <span class="hljs-keyword">is</span> c)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">[1, 2, 3] [1, 2]
+True False</code></pre></div>
+<p><code>b = a</code> copies the arrow, not the list. Values that can change in place, such as lists, dictionaries and sets, are <strong>mutable</strong>. Numbers, text and tuples cannot change, so sharing them is always safe.</p>
+<p><strong>Predict:</strong> <code>def add(x, box=[]): box.append(x); return box</code>. What do <code>add(1)</code> and then <code>add(2)</code> return? <details class="answer"><summary>Show answer</summary><span><code>[1]</code> and then <code>[1, 2]</code>. The default list is made once, when the function is defined, and every call shares it. Use <code>box=None</code> and make a new list inside.</span></details></p>
+<h4 id="classes">Classes<a class="h-anchor" href="#classes" aria-label="Link to this section">#</a></h4>
+<p>A <strong>class</strong> describes a kind of thing: what it knows and what it can do. An <strong>object</strong> is one thing of that kind. <code>self</code> means &quot;this object&quot;.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Account</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, owner</span>):
+        <span class="hljs-variable language_">self</span>.owner = owner
+        <span class="hljs-variable language_">self</span>.balance = <span class="hljs-number">0</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">deposit</span>(<span class="hljs-params">self, amount</span>):
+        <span class="hljs-keyword">if</span> amount &lt;= <span class="hljs-number">0</span>:
+            <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;deposit must be positive&quot;</span>)
+        <span class="hljs-variable language_">self</span>.balance += amount
+
+asha, ravi = Account(<span class="hljs-string">&quot;Asha&quot;</span>), Account(<span class="hljs-string">&quot;Ravi&quot;</span>)
+asha.deposit(<span class="hljs-number">500</span>)
+<span class="hljs-built_in">print</span>(asha.balance, ravi.balance)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">500 0</code></pre></div>
+<p><code>__init__</code> runs when an object is made. <code>raise</code> causes an error on purpose, so that a wrong deposit cannot slip through. Use a class when data and the rules about it belong together. If you only need a function, write a function.</p>
+<h4 id="packages-and-virtual-environments">Packages and virtual environments<a class="h-anchor" href="#packages-and-virtual-environments" aria-label="Link to this section">#</a></h4>
+<p>Other people&#39;s code comes in <strong>packages</strong>, from a public store called PyPI. A <strong>virtual environment</strong> is a private box of packages for one project, so that two projects can use different versions.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">python3 -m venv .venv            <span class="hljs-comment"># make the box, once</span>
+<span class="hljs-built_in">source</span> .venv/bin/activate        <span class="hljs-comment"># step inside (Windows: .venv\Scripts\activate)</span>
+pip install requests             <span class="hljs-comment"># now it goes into this box only</span>
+pip freeze &gt; requirements.txt    <span class="hljs-comment"># write down what you used</span></code></pre></div>
+<p><strong>You are ready for level 3 when</strong> you have finished the project further down and fixed a bug in it alone.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Generators, decorators and type hints</li>
-<li>Profile and speed up code</li>
-<li>Test and package a library</li>
-</ul>
+<h4 id="generators">Generators<a class="h-anchor" href="#generators" aria-label="Link to this section">#</a></h4>
+<p>A list holds everything at once. A <strong>generator</strong> makes one value at a time, when asked. <code>yield</code> hands out a value and pauses the function right there.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">countdown</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">while</span> n:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;making&quot;</span>, n)
+        <span class="hljs-keyword">yield</span> n
+        n -= <span class="hljs-number">1</span>
+
+g = countdown(<span class="hljs-number">3</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;nothing made yet&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">next</span>(g))
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">sum</span>(g))</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">nothing made yet
+making 3
+3
+making 2
+making 1
+3</code></pre></div>
+<p>This lets a program read a file of 50 GB with a few kilobytes of memory. A generator runs once: after <code>sum(g)</code> it is empty.</p>
+<p><strong>Predict:</strong> what does a second <code>sum(g)</code> give? <details class="answer"><summary>Show answer</summary><span>0. Nothing is left, and the sum of nothing is 0. There is no error, which makes this bug easy to miss.</span></details></p>
+<h4 id="decorators">Decorators<a class="h-anchor" href="#decorators" aria-label="Link to this section">#</a></h4>
+<p>Functions are values, so a function can take one and return another. A <strong>decorator</strong> wraps a function to add behaviour without touching its code. <code>@timed</code> above a function means <code>work = timed(work)</code>.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> functools
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">logged</span>(<span class="hljs-params">fn</span>):
+<span class="hljs-meta">    @functools.wraps(<span class="hljs-params">fn</span>)</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">wrapper</span>(<span class="hljs-params">*args, **kwargs</span>):
+        result = fn(*args, **kwargs)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{fn.__name__}</span><span class="hljs-subst">{args}</span> = <span class="hljs-subst">{result}</span>&quot;</span>)
+        <span class="hljs-keyword">return</span> result
+    <span class="hljs-keyword">return</span> wrapper
+
+<span class="hljs-meta">@logged</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">a, b</span>):
+    <span class="hljs-keyword">return</span> a + b
+
+add(<span class="hljs-number">2</span>, <span class="hljs-number">3</span>)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">add(2, 3) = 5</code></pre></div>
+<p><code>*args</code> and <code>**kwargs</code> collect whatever was passed in, so the wrapper fits any function. <code>wrapper</code> still remembers <code>fn</code> after <code>logged</code> has ended. A function that remembers names like this is called a <strong>closure</strong>.</p>
+<h4 id="type-hints-and-tests">Type hints and tests<a class="h-anchor" href="#type-hints-and-tests" aria-label="Link to this section">#</a></h4>
+<p>Python ignores type hints while running, but tools such as mypy and your editor read them and catch mistakes early. A <strong>test</strong> is a function that fails if the code is wrong.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">average</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">float</span>]</span>) -&gt; <span class="hljs-built_in">float</span> | <span class="hljs-literal">None</span>:
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(nums) / <span class="hljs-built_in">len</span>(nums) <span class="hljs-keyword">if</span> nums <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_average</span>():
+    <span class="hljs-keyword">assert</span> average([<span class="hljs-number">2</span>, <span class="hljs-number">4</span>]) == <span class="hljs-number">3</span>
+    <span class="hljs-keyword">assert</span> average([]) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
+
+test_average()
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;all passed&quot;</span>)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">all passed</code></pre></div>
+<p>With <code>pip install pytest</code>, the command <code>pytest</code> finds and runs every function whose name starts with <code>test_</code>. Test the edges first: empty, one item, negative, very large.</p>
+<h4 id="speed-and-doing-several-things-at-once">Speed and doing several things at once<a class="h-anchor" href="#speed-and-doing-several-things-at-once" aria-label="Link to this section">#</a></h4>
+<p>Measure before you change anything: <code>python3 -m cProfile -s cumtime app.py</code> shows where the time goes. Usually a better data structure wins. Asking <code>x in some_list</code> checks every item, while <code>x in some_set</code> jumps almost straight to the answer.</p>
+<p>Standard Python has a <strong>global interpreter lock</strong> (GIL): only one thread runs Python code at a time. So choose by the kind of work:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>The program is mostly</th>
+<th>Use</th>
+<th>Why</th>
+</tr></thead>
+<tbody><tr><td>Waiting for the network or disk</td>
+<td><code>asyncio</code> or threads</td>
+<td>the lock is released while waiting</td>
+</tr>
+<tr><td>Calculating in Python</td>
+<td><code>multiprocessing</code></td>
+<td>each process has its own lock</td>
+</tr>
+<tr><td>Calculating on arrays</td>
+<td>NumPy</td>
+<td>the work happens in compiled C</td>
+</tr>
+</tbody></table></div>
+<p><strong>Predict:</strong> four threads add up numbers in pure Python. Are they four times faster than one? <details class="answer"><summary>Show answer</summary><span>no, about the same or slower, because they take turns holding the lock. Four processes would help.</span></details></p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
+<h4 id="what-happens-when-a-line-runs">What happens when a line runs<a class="h-anchor" href="#what-happens-when-a-line-runs" aria-label="Link to this section">#</a></h4>
+<p>Python first compiles your file to <strong>bytecode</strong>, small instructions for an imaginary machine. Then a loop written in C reads them one by one. You can look:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> dis
+code = dis.Bytecode(<span class="hljs-keyword">lambda</span> a, b: a + b)
+<span class="hljs-built_in">print</span>([i.opname <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> code <span class="hljs-keyword">if</span> i.opname.startswith(<span class="hljs-string">&quot;BINARY&quot;</span>)])</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">[&#39;BINARY_OP&#39;]</code></pre></div>
+<p>That one <code>BINARY_OP</code> must find out at run time whether <code>a</code> and <code>b</code> are numbers, text or something else, look up what <code>+</code> means for them, and create a new object for the answer. In C the same addition is one machine instruction. That gap is why Python is slow, and it is also why it is flexible.</p>
+<h4 id="how-a-dynamic-language-gets-faster">How a dynamic language gets faster<a class="h-anchor" href="#how-a-dynamic-language-gets-faster" aria-label="Link to this section">#</a></h4>
+<p>Most code that could handle any type only ever sees one. Fast implementations bet on that:</p>
 <ul>
-<li>How interpreters and just-in-time compilers work</li>
-<li>Array computing</li>
-<li>Reproducible research code</li>
+<li><strong>Specialising.</strong> Since version 3.11, the standard interpreter swaps a general instruction for a special one after watching it run, for example &quot;add two ints&quot;, with a cheap check in front. If the check fails, it goes back to the general one.</li>
+<li><strong>Just-in-time compiling.</strong> PyPy records the path a hot loop really takes, across function calls, and turns that <strong>trace</strong> into machine code. Checks called <strong>guards</strong> jump back to the interpreter when reality differs. The first paper on the reading list explains the clever part: PyPy traces the interpreter itself, so any language written with its tools gets a compiler almost for free.</li>
+<li><strong>Moving the loop out.</strong> NumPy keeps numbers side by side in memory and runs the loop in compiled code. One type check then covers a million additions, and the processor&#39;s cache works well too.</li>
 </ul>
-<p><strong>A master&#39;s-size project:</strong> Speed up one real script in three ways, such as better algorithms, NumPy and compiled code, and explain each gain.</p>
+<h4 id="memory-and-the-lock">Memory and the lock<a class="h-anchor" href="#memory-and-the-lock" aria-label="Link to this section">#</a></h4>
+<p>Every object counts how many names point at it, and is freed when the count reaches zero. Counting is simple and frees memory at once, but two objects that point at each other never reach zero, so a second collector looks for such cycles. Counting is also the reason for the GIL: without it, two threads could change a count at the same moment and corrupt it. The free-threaded build described in PEP 703 replaces the plain counts with ones split between the owning thread and the others. The price is a little single-thread speed.</p>
+<h4 id="open-questions-to-work-on">Open questions to work on<a class="h-anchor" href="#open-questions-to-work-on" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>How much of a real program&#39;s time can specialisation remove, and what is left over?</li>
+<li>Can optional type hints be trusted enough to compile from, when nothing enforces them?</li>
+<li>Which published notebooks still give the same numbers a year later, and why do the others fail?</li>
+</ul>
+<p><strong>A master&#39;s-size project:</strong> Speed up one real script in three ways, such as better algorithms, NumPy and compiled code, and explain each gain. Predict every gain before you measure. Run each version at least ten times and report the spread, not only the best run.</p>
+<h2 id="project-an-expense-tracker-step-by-step">Project: an expense tracker, step by step<a class="h-anchor" href="#project-an-expense-tracker-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>You will build a program that remembers what you spend and shows where the money goes. It uses only what is on this page. For each step, read the goal, <strong>try it yourself for ten minutes</strong>, then open the solution and compare.</p>
+<p><strong>Step 1: describe one expense.</strong> Store what it was, its category and its price. Which type fits? You want to look things up by name, so use a dictionary.</p>
+<details class="answer"><summary>Show step 1</summary>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">expense = {<span class="hljs-string">&quot;what&quot;</span>: <span class="hljs-string">&quot;bus&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;travel&quot;</span>, <span class="hljs-string">&quot;amount&quot;</span>: <span class="hljs-number">30</span>}
+<span class="hljs-built_in">print</span>(expense[<span class="hljs-string">&quot;what&quot;</span>], expense[<span class="hljs-string">&quot;amount&quot;</span>])</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">bus 30</code></pre></div>
+</details>
+<p><strong>Step 2: keep many and add them up.</strong> Many expenses in order means a list. Write <code>total(expenses)</code>. What should it return for an empty list?</p>
+<details class="answer"><summary>Show step 2</summary>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">total</span>(<span class="hljs-params">expenses</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(e[<span class="hljs-string">&quot;amount&quot;</span>] <span class="hljs-keyword">for</span> e <span class="hljs-keyword">in</span> expenses)
+
+<span class="hljs-built_in">print</span>(total([{<span class="hljs-string">&quot;amount&quot;</span>: <span class="hljs-number">30</span>}, {<span class="hljs-string">&quot;amount&quot;</span>: <span class="hljs-number">120</span>}]), total([]))</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">150 0</code></pre></div>
+<p><code>sum</code> of nothing is 0, so the empty case works by itself.</p>
+</details>
+<p><strong>Step 3: total for each category.</strong> You want a dictionary from category to amount. The question to answer: what happens the first time a category appears?</p>
+<details class="answer"><summary>Show step 3</summary>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">by_category</span>(<span class="hljs-params">expenses</span>):
+    totals = {}
+    <span class="hljs-keyword">for</span> e <span class="hljs-keyword">in</span> expenses:
+        totals[e[<span class="hljs-string">&quot;category&quot;</span>]] = totals.get(e[<span class="hljs-string">&quot;category&quot;</span>], <span class="hljs-number">0</span>) + e[<span class="hljs-string">&quot;amount&quot;</span>]
+    <span class="hljs-keyword">return</span> totals
+
+<span class="hljs-built_in">print</span>(by_category([{<span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;food&quot;</span>, <span class="hljs-string">&quot;amount&quot;</span>: <span class="hljs-number">50</span>}, {<span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;food&quot;</span>, <span class="hljs-string">&quot;amount&quot;</span>: <span class="hljs-number">70</span>}]))</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">{&#39;food&#39;: 120}</code></pre></div>
+<p>The first time, <code>get</code> finds nothing and gives 0.</p>
+</details>
+<p><strong>Step 4: remember between runs.</strong> Variables vanish when a program ends, so save the list in a file. JSON is a text format for lists and dictionaries. What should loading do on the very first run, when there is no file?</p>
+<details class="answer"><summary>Show step 4</summary>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+
+FILE = Path(<span class="hljs-string">&quot;expenses.json&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">load</span>():
+    <span class="hljs-keyword">return</span> json.loads(FILE.read_text()) <span class="hljs-keyword">if</span> FILE.exists() <span class="hljs-keyword">else</span> []
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">save</span>(<span class="hljs-params">expenses</span>):
+    FILE.write_text(json.dumps(expenses, indent=<span class="hljs-number">2</span>))
+
+<span class="hljs-built_in">print</span>(load())
+save([{<span class="hljs-string">&quot;what&quot;</span>: <span class="hljs-string">&quot;tea&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;food&quot;</span>, <span class="hljs-string">&quot;amount&quot;</span>: <span class="hljs-number">15</span>}])
+<span class="hljs-built_in">print</span>(load())</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">[]
+[{&#39;what&#39;: &#39;tea&#39;, &#39;category&#39;: &#39;food&#39;, &#39;amount&#39;: 15}]</code></pre></div>
+</details>
+<p><strong>Step 5: put it together with commands.</strong> <code>sys.argv</code> is the list of words typed after <code>python3</code>. Refuse bad amounts with a clear message.</p>
+<details class="answer"><summary>Show the whole program</summary>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">import</span> sys
+<span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+
+FILE = Path(<span class="hljs-string">&quot;expenses.json&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">load</span>():
+    <span class="hljs-keyword">return</span> json.loads(FILE.read_text()) <span class="hljs-keyword">if</span> FILE.exists() <span class="hljs-keyword">else</span> []
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">save</span>(<span class="hljs-params">expenses</span>):
+    FILE.write_text(json.dumps(expenses, indent=<span class="hljs-number">2</span>))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">by_category</span>(<span class="hljs-params">expenses</span>):
+    totals = {}
+    <span class="hljs-keyword">for</span> e <span class="hljs-keyword">in</span> expenses:
+        totals[e[<span class="hljs-string">&quot;category&quot;</span>]] = totals.get(e[<span class="hljs-string">&quot;category&quot;</span>], <span class="hljs-number">0</span>) + e[<span class="hljs-string">&quot;amount&quot;</span>]
+    <span class="hljs-keyword">return</span> totals
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">what, category, amount</span>):
+    amount = <span class="hljs-built_in">float</span>(amount)
+    <span class="hljs-keyword">if</span> amount &lt;= <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;amount must be more than zero&quot;</span>)
+    save(load() + [{<span class="hljs-string">&quot;what&quot;</span>: what, <span class="hljs-string">&quot;category&quot;</span>: category, <span class="hljs-string">&quot;amount&quot;</span>: amount}])
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">report</span>():
+    totals = by_category(load())
+    biggest = <span class="hljs-built_in">max</span>(totals.values(), default=<span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> name, amount <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(totals.items(), key=<span class="hljs-keyword">lambda</span> pair: -pair[<span class="hljs-number">1</span>]):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name:&lt;<span class="hljs-number">8</span>}</span><span class="hljs-subst">{amount:&gt;<span class="hljs-number">8.2</span>f}</span> <span class="hljs-subst">{<span class="hljs-string">&#x27;#&#x27;</span> * <span class="hljs-built_in">round</span>(<span class="hljs-number">20</span> * amount / biggest)}</span>&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>(<span class="hljs-params">args</span>):
+    <span class="hljs-keyword">try</span>:
+        <span class="hljs-keyword">if</span> args[:<span class="hljs-number">1</span>] == [<span class="hljs-string">&quot;add&quot;</span>] <span class="hljs-keyword">and</span> <span class="hljs-built_in">len</span>(args) == <span class="hljs-number">4</span>:
+            add(*args[<span class="hljs-number">1</span>:])
+        <span class="hljs-keyword">elif</span> args == [<span class="hljs-string">&quot;report&quot;</span>]:
+            report()
+        <span class="hljs-keyword">else</span>:
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;use: add WHAT CATEGORY AMOUNT, or: report&quot;</span>)
+    <span class="hljs-keyword">except</span> ValueError <span class="hljs-keyword">as</span> error:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Problem:&quot;</span>, error)
+
+<span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(sys.argv) &gt; <span class="hljs-number">1</span>:
+    main(sys.argv[<span class="hljs-number">1</span>:])
+<span class="hljs-keyword">else</span>:  <span class="hljs-comment"># no command given: show a small demo</span>
+    <span class="hljs-keyword">for</span> command <span class="hljs-keyword">in</span> ([<span class="hljs-string">&quot;add&quot;</span>, <span class="hljs-string">&quot;bus&quot;</span>, <span class="hljs-string">&quot;travel&quot;</span>, <span class="hljs-string">&quot;30&quot;</span>], [<span class="hljs-string">&quot;add&quot;</span>, <span class="hljs-string">&quot;lunch&quot;</span>, <span class="hljs-string">&quot;food&quot;</span>, <span class="hljs-string">&quot;120&quot;</span>],
+                    [<span class="hljs-string">&quot;add&quot;</span>, <span class="hljs-string">&quot;gift&quot;</span>, <span class="hljs-string">&quot;other&quot;</span>, <span class="hljs-string">&quot;-5&quot;</span>], [<span class="hljs-string">&quot;report&quot;</span>]):
+        main(command)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Problem: amount must be more than zero
+food      120.00 ####################
+travel     30.00 #####</code></pre></div>
+<p>Run it with <code>python3 spend.py add tea food 15</code> and <code>python3 spend.py report</code>. In the report, <code>:&lt;8</code> pads on the right to 8 places, and <code>:&gt;8.2f</code> lines numbers up with two decimals.</p>
+</details>
+<p><strong>Step 6: make it yours.</strong> Pick at least two. Each one teaches something new.</p>
+<ol>
+<li>Beginner: add the date to each expense (<code>from datetime import date</code>, then <code>date.today().isoformat()</code>).</li>
+<li>Confident: add a <code>delete</code> command and write three tests for <code>by_category</code>.</li>
+<li>Advanced: money in <code>float</code> picks up tiny errors. Try <code>0.1 + 0.2</code>, then switch to whole paise or cents.</li>
+<li>Master&#39;s: store a million expenses. Compare one JSON file with SQLite for adding one item and for reporting. Predict the result first.</li>
+</ol>
+<h2 id="test-yourself">Test yourself<a class="h-anchor" href="#test-yourself" aria-label="Link to this section">#</a></h2>
+<div class="tutor" data-tutor="L:python"><div class="tutor-plain"><h3>Values and names</h3><ol><li><p>What does this print?</p><pre><code>x = 5
+y = x
+x = 9
+print(y)</code></pre><details class="answer"><summary>Show answer</summary><span><code>5</code>. <code>y = x</code> copied the value at that moment. Later changes to <code>x</code> do not reach back.</span></details></li><li><p>What does <code>print(&quot;2&quot; + &quot;2&quot;)</code> show?</p><details class="answer"><summary>Show answer</summary><span><code>22</code>. Quotes make text, and <code>+</code> joins text.</span></details></li><li><p>Which type is the value <code>3.0</code>?</p><details class="answer"><summary>Show answer</summary><span><code>float</code>. A decimal point makes a <code>float</code>, even when the part after it is zero.</span></details></li></ol><h3>Text and input</h3><ol><li><p>The user types 4 at <code>n = input()</code>. What does <code>print(n * 3)</code> show?</p><details class="answer"><summary>Show answer</summary><span><code>444</code>. <code>input</code> returns text, and text times 3 repeats it.</span></details></li><li><p>What does <code>print(f&quot;{2 + 3} cats&quot;)</code> show?</p><details class="answer"><summary>Show answer</summary><span><code>5 cats</code>. The part in curly brackets is worked out first, then placed in the text.</span></details></li><li><p>Which function turns the text <code>&quot;42&quot;</code> into a whole number?</p><details class="answer"><summary>Show answer</summary><span><code>int</code>. <code>int(&quot;42&quot;)</code> gives the number 42.</span></details></li></ol><h3>Choices</h3><ol><li><p>What does this print?</p><pre><code>n = 95
+if n &gt; 50:
+    print(&quot;A&quot;)
+elif n &gt; 90:
+    print(&quot;B&quot;)</code></pre><details class="answer"><summary>Show answer</summary><span><code>A</code>. The first true branch wins. To let <code>B</code> win, test the larger number first.</span></details></li><li><p>What is wrong with <code>if x = 3:</code>?</p><details class="answer"><summary>Show answer</summary><span>One <code>=</code> stores a value. Comparing needs <code>==</code>. Python stops with a <code>SyntaxError</code>, because <code>=</code> cannot be used as a test.</span></details></li><li><p>What does <code>print(not (True and False))</code> show?</p><details class="answer"><summary>Show answer</summary><span><code>True</code>. <code>True and False</code> is <code>False</code>, and <code>not</code> turns that into <code>True</code>.</span></details></li></ol><h3>Loops</h3><ol><li><p>How many times does <code>for i in range(2, 6):</code> repeat?</p><details class="answer"><summary>Show answer</summary><span><code>4</code>. It gives 2, 3, 4, 5. The end is left out.</span></details></li><li><p>What does this print?</p><pre><code>n = 20
+while n &gt; 5:
+    n = n // 2
+print(n)</code></pre><details class="answer"><summary>Show answer</summary><span><code>5</code>. 20, 10, 5. Then <code>5 &gt; 5</code> is false and the loop stops.</span></details></li><li><p>A <code>while</code> loop never ends. What is the most likely reason?</p><details class="answer"><summary>Show answer</summary><span>Nothing inside the loop changes the test. The test is checked before every round. If nothing in it changes, the answer never changes.</span></details></li></ol><h3>Lists and dictionaries</h3><ol><li><p><code>a = [10, 20, 30]</code>. What is <code>a[1]</code>?</p><details class="answer"><summary>Show answer</summary><span><code>20</code>. Positions start at 0, so position 1 is the second item.</span></details></li><li><p>Which gives 0 instead of an error when the key is missing?</p><details class="answer"><summary>Show answer</summary><span><code>d.get(&quot;x&quot;, 0)</code>. <code>get</code> takes a second value to fall back on. <code>d[&quot;x&quot;]</code> raises <code>KeyError</code>.</span></details></li><li><p>What does this print?</p><pre><code>a = [1]
+b = a
+b.append(2)
+print(a)</code></pre><details class="answer"><summary>Show answer</summary><span><code>[1, 2]</code>. There is one list with two names. Use <code>a.copy()</code> for a second one.</span></details></li></ol><h3>Functions</h3><ol><li><p>What does this print?</p><pre><code>def f(x):
+    x + 1
+print(f(3))</code></pre><details class="answer"><summary>Show answer</summary><span><code>None</code>. Without <code>return</code>, a function gives back <code>None</code>.</span></details></li><li><p><code>def greet(name=&quot;you&quot;):</code> is defined. Which call is an error?</p><details class="answer"><summary>Show answer</summary><span><code>greet(&quot;a&quot;, &quot;b&quot;)</code>. It takes at most one value, so two raise a <code>TypeError</code>.</span></details></li><li><p>What does the second call return?</p><pre><code>def add(x, box=[]):
+    box.append(x)
+    return box
+add(1); add(2)</code></pre><details class="answer"><summary>Show answer</summary><span><code>[1, 2]</code>. The default is made once, when <code>def</code> runs, and all calls share it.</span></details></li></ol><h3>Files and errors</h3><ol><li><p>Why is <code>with open(...) as f:</code> better than a plain <code>f = open(...)</code>?</p><details class="answer"><summary>Show answer</summary><span>The file is closed even if an error happens. <code>with</code> guarantees the clean-up.</span></details></li><li><p>Which error does <code>int(&quot;abc&quot;)</code> raise?</p><details class="answer"><summary>Show answer</summary><span><code>ValueError</code>. The type is right but its value makes no sense as a number: <code>ValueError</code>.</span></details></li><li><p>Why is a bare <code>except:</code> a bad habit?</p><details class="answer"><summary>Show answer</summary><span>It hides mistakes you did not expect. It would swallow a <code>NameError</code> too, and you would never see your own bug.</span></details></li></ol><h3>Generators and speed</h3><ol><li><p>What does this print?</p><pre><code>g = (n for n in [1, 2])
+print(sum(g), sum(g))</code></pre><details class="answer"><summary>Show answer</summary><span><code>3 0</code>. The first <code>sum</code> uses it up. The second adds nothing.</span></details></li><li><p>A 50 GB log file must be scanned. What keeps memory small?</p><details class="answer"><summary>Show answer</summary><span>Going through the file line by line. A file object hands out one line at a time, like a generator.</span></details></li><li><p>Heavy pure Python calculation, standard build. What uses four processor cores?</p><details class="answer"><summary>Show answer</summary><span>Four processes. Each process has its own global interpreter lock. Threads in one process share one.</span></details></li></ol></div><script type="application/json">{"topic":"Python","skills":[{"name":"Values and names","at":"values-and-names","qs":[{"id":"1ddf1d548a","q":"What does this print?","code":"x = 5\ny = x\nx = 9\nprint(y)","right":"","wrong":[],"typed":["5"],"hint":"Which line gave \u003ccode>y\u003c/code> its value, and what was \u003ccode>x\u003c/code> at that moment?","why":"\u003ccode>y = x\u003c/code> copied the value at that moment. Later changes to \u003ccode>x\u003c/code> do not reach back."},{"id":"5f924f9d29","q":"What does \u003ccode>print(&quot;2&quot; + &quot;2&quot;)\u003c/code> show?","code":"","right":"\u003ccode>22\u003c/code>","wrong":["\u003ccode>4\u003c/code>","An error"],"typed":[],"hint":"Look at the quotes. What type are the two values?","why":"Quotes make text, and \u003ccode>+\u003c/code> joins text."},{"id":"9900192d25","q":"Which type is the value \u003ccode>3.0\u003c/code>?","code":"","right":"","wrong":[],"typed":["float","a float"],"hint":"It is not a whole number type. What does the decimal point tell Python?","why":"A decimal point makes a \u003ccode>float\u003c/code>, even when the part after it is zero."}]},{"name":"Text and input","at":"text-and-input","qs":[{"id":"be408f1beb","q":"The user types 4 at \u003ccode>n = input()\u003c/code>. What does \u003ccode>print(n * 3)\u003c/code> show?","code":"","right":"","wrong":[],"typed":["444"],"hint":"\u003ccode>input\u003c/code> always returns the same type, whatever was typed. Which one?","why":"\u003ccode>input\u003c/code> returns text, and text times 3 repeats it."},{"id":"ebe0cf8734","q":"What does \u003ccode>print(f&quot;{2 + 3} cats&quot;)\u003c/code> show?","code":"","right":"","wrong":[],"typed":["5 cats"],"hint":"What happens to anything inside curly brackets in an f-string?","why":"The part in curly brackets is worked out first, then placed in the text."},{"id":"976731fd0e","q":"Which function turns the text \u003ccode>&quot;42&quot;\u003c/code> into a whole number?","code":"","right":"","wrong":[],"typed":["int","int()","int(\"42\")"],"hint":"It is named after the whole number type.","why":"\u003ccode>int(&quot;42&quot;)\u003c/code> gives the number 42."}]},{"name":"Choices","at":"choices","qs":[{"id":"0aca32cfee","q":"What does this print?","code":"n = 95\nif n > 50:\n    print(\"A\")\nelif n > 90:\n    print(\"B\")","right":"","wrong":[],"typed":["A"],"hint":"Python checks the tests from the top. Does it keep looking after one is true?","why":"The first true branch wins. To let \u003ccode>B\u003c/code> win, test the larger number first."},{"id":"5a9bd52111","q":"What is wrong with \u003ccode>if x = 3:\u003c/code>?","code":"","right":"One \u003ccode>=\u003c/code> stores a value. Comparing needs \u003ccode>==\u003c/code>","wrong":["\u003ccode>if\u003c/code> needs brackets around the test","Nothing is wrong"],"typed":[],"hint":"What does a single \u003ccode>=\u003c/code> do everywhere else in Python?","why":"Python stops with a \u003ccode>SyntaxError\u003c/code>, because \u003ccode>=\u003c/code> cannot be used as a test."},{"id":"4d4f669ba6","q":"What does \u003ccode>print(not (True and False))\u003c/code> show?","code":"","right":"","wrong":[],"typed":["True"],"hint":"Work out the inside of the brackets first. Are both sides true?","why":"\u003ccode>True and False\u003c/code> is \u003ccode>False\u003c/code>, and \u003ccode>not\u003c/code> turns that into \u003ccode>True\u003c/code>."}]},{"name":"Loops","at":"loops","qs":[{"id":"181c990e4a","q":"How many times does \u003ccode>for i in range(2, 6):\u003c/code> repeat?","code":"","right":"","wrong":[],"typed":["4","four"],"hint":"Write the numbers down. Is 6 one of them?","why":"It gives 2, 3, 4, 5. The end is left out."},{"id":"159df33211","q":"What does this print?","code":"n = 20\nwhile n > 5:\n    n = n // 2\nprint(n)","right":"","wrong":[],"typed":["5"],"hint":"\u003ccode>//\u003c/code> divides and drops the remainder. Follow \u003ccode>n\u003c/code> step by step and test it each time.","why":"20, 10, 5. Then \u003ccode>5 &gt; 5\u003c/code> is false and the loop stops."},{"id":"c52538de40","q":"A \u003ccode>while\u003c/code> loop never ends. What is the most likely reason?","code":"","right":"Nothing inside the loop changes the test","wrong":["The computer is too slow","\u003ccode>while\u003c/code> always needs \u003ccode>break\u003c/code>"],"typed":[],"hint":"When does Python decide to stop repeating?","why":"The test is checked before every round. If nothing in it changes, the answer never changes."}]},{"name":"Lists and dictionaries","at":"lists-and-dictionaries","qs":[{"id":"54cec965c6","q":"\u003ccode>a = [10, 20, 30]\u003c/code>. What is \u003ccode>a[1]\u003c/code>?","code":"","right":"","wrong":[],"typed":["20"],"hint":"What number does the first position have?","why":"Positions start at 0, so position 1 is the second item."},{"id":"e01384d421","q":"Which gives 0 instead of an error when the key is missing?","code":"","right":"\u003ccode>d.get(&quot;x&quot;, 0)\u003c/code>","wrong":["\u003ccode>d[&quot;x&quot;]\u003c/code>","\u003ccode>d[&quot;x&quot;, 0]\u003c/code>"],"typed":[],"hint":"One of these lets you say what to use instead.","why":"\u003ccode>get\u003c/code> takes a second value to fall back on. \u003ccode>d[&quot;x&quot;]\u003c/code> raises \u003ccode>KeyError\u003c/code>."},{"id":"4930729e33","q":"What does this print?","code":"a = [1]\nb = a\nb.append(2)\nprint(a)","right":"","wrong":[],"typed":["[1, 2]","[1,2]"],"hint":"How many lists were made? Count the square brackets.","why":"There is one list with two names. Use \u003ccode>a.copy()\u003c/code> for a second one."}]},{"name":"Functions","at":"functions","qs":[{"id":"eb29e88466","q":"What does this print?","code":"def f(x):\n    x + 1\nprint(f(3))","right":"","wrong":[],"typed":["None"],"hint":"Does the function hand anything back?","why":"Without \u003ccode>return\u003c/code>, a function gives back \u003ccode>None\u003c/code>."},{"id":"1de45d887e","q":"\u003ccode>def greet(name=&quot;you&quot;):\u003c/code> is defined. Which call is an error?","code":"","right":"\u003ccode>greet(&quot;a&quot;, &quot;b&quot;)\u003c/code>","wrong":["\u003ccode>greet()\u003c/code>","\u003ccode>greet(name=&quot;a&quot;)\u003c/code>"],"typed":[],"hint":"How many values can this function take?","why":"It takes at most one value, so two raise a \u003ccode>TypeError\u003c/code>."},{"id":"04d94588a4","q":"What does the second call return?","code":"def add(x, box=[]):\n    box.append(x)\n    return box\nadd(1); add(2)","right":"","wrong":[],"typed":["[1, 2]","[1,2]"],"hint":"When is the default list made: at every call, or once?","why":"The default is made once, when \u003ccode>def\u003c/code> runs, and all calls share it."}]},{"name":"Files and errors","at":"files-and-errors-you-expect","qs":[{"id":"4a58a37e71","q":"Why is \u003ccode>with open(...) as f:\u003c/code> better than a plain \u003ccode>f = open(...)\u003c/code>?","code":"","right":"The file is closed even if an error happens","wrong":["It reads faster","It creates the file if it is missing"],"typed":[],"hint":"Think about what happens when a line in the middle fails.","why":"\u003ccode>with\u003c/code> guarantees the clean-up."},{"id":"d1a74abc36","q":"Which error does \u003ccode>int(&quot;abc&quot;)\u003c/code> raise?","code":"","right":"","wrong":[],"typed":["ValueError"],"hint":"The type is fine, text is allowed. What about the text itself is wrong?","why":"The type is right but its value makes no sense as a number: \u003ccode>ValueError\u003c/code>."},{"id":"2c212bfa3e","q":"Why is a bare \u003ccode>except:\u003c/code> a bad habit?","code":"","right":"It hides mistakes you did not expect","wrong":["It is slower","It only works once"],"typed":[],"hint":"What would happen to a misspelt variable name inside the \u003ccode>try\u003c/code>?","why":"It would swallow a \u003ccode>NameError\u003c/code> too, and you would never see your own bug."}]},{"name":"Generators and speed","at":"generators","qs":[{"id":"fcebbdc44a","q":"What does this print?","code":"g = (n for n in [1, 2])\nprint(sum(g), sum(g))","right":"","wrong":[],"typed":["3 0"],"hint":"How often can you walk through a generator?","why":"The first \u003ccode>sum\u003c/code> uses it up. The second adds nothing."},{"id":"de0a9c7f46","q":"A 50 GB log file must be scanned. What keeps memory small?","code":"","right":"Going through the file line by line","wrong":["\u003ccode>f.read()\u003c/code>","\u003ccode>list(f)\u003c/code>"],"typed":[],"hint":"Which of these holds only one line at a time?","why":"A file object hands out one line at a time, like a generator."},{"id":"5d6ddb8ecf","q":"Heavy pure Python calculation, standard build. What uses four processor cores?","code":"","right":"Four processes","wrong":["Four threads","Four generators"],"typed":[],"hint":"What must a thread hold to run Python code, and how many are there per process?","why":"Each process has its own global interpreter lock. Threads in one process share one."}]}]}</script></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
@@ -106,7 +525,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1991.html">1991</a></dd></div><div><dt>Made by</dt><dd>Guido van Rossum</dd></div><div><dt>Types</dt><dd>dynamic, strong</dd></div><div><dt>How it runs</dt><dd>bytecode in an interpreter</dd></div><div><dt>Files</dt><dd><code>.py</code></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#get-python-running">Get Python running</a></li><li class="toc-4"><a href="#values-and-names">Values and names</a></li><li class="toc-4"><a href="#text-and-input">Text and input</a></li><li class="toc-4"><a href="#choices">Choices</a></li><li class="toc-4"><a href="#loops">Loops</a></li><li class="toc-4"><a href="#lists-and-dictionaries">Lists and dictionaries</a></li><li class="toc-4"><a href="#functions">Functions</a></li><li class="toc-4"><a href="#reading-an-error-message">Reading an error message</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#files-and-errors-you-expect">Files and errors you expect</a></li><li class="toc-4"><a href="#comprehensions">Comprehensions</a></li><li class="toc-4"><a href="#names-point-at-values">Names point at values</a></li><li class="toc-4"><a href="#classes">Classes</a></li><li class="toc-4"><a href="#packages-and-virtual-environments">Packages and virtual environments</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#generators">Generators</a></li><li class="toc-4"><a href="#decorators">Decorators</a></li><li class="toc-4"><a href="#type-hints-and-tests">Type hints and tests</a></li><li class="toc-4"><a href="#speed-and-doing-several-things-at-once">Speed and doing several things at once</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#what-happens-when-a-line-runs">What happens when a line runs</a></li><li class="toc-4"><a href="#how-a-dynamic-language-gets-faster">How a dynamic language gets faster</a></li><li class="toc-4"><a href="#memory-and-the-lock">Memory and the lock</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-an-expense-tracker-step-by-step">Project: an expense tracker, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1991.html">1991</a></dd></div><div><dt>Made by</dt><dd>Guido van Rossum</dd></div><div><dt>Types</dt><dd>dynamic, strong</dd></div><div><dt>How it runs</dt><dd>bytecode in an interpreter</dd></div><div><dt>Files</dt><dd><code>.py</code></dd></div></dl>
 <h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/algorithms.html" data-book="F:algorithms" title="Good ways to store things, and good ways to find them again."><span class="chip-title">Algorithms and data structures</span></a><a class="chip chip-topic" href="../fields/discrete-maths.html" data-book="F:discrete-maths" title="The parts of maths that programmers really use."><span class="chip-title">Maths for computing</span></a><a class="chip chip-topic" href="../fields/theory-of-computation.html" data-book="F:theory-of-computation" title="What computers can do, what they never can, and what would take too long."><span class="chip-title">Theory of computation</span></a><a class="chip chip-topic" href="../fields/programming-basics.html" data-book="F:programming-basics" title="Turning an idea into exact steps a computer can follow."><span class="chip-title">Learning to program</span></a><a class="chip chip-topic" href="../fields/backend.html" data-book="F:backend" title="The hidden half of an app that stores data and enforces the rules."><span class="chip-title">Back-end development</span></a><a class="chip chip-topic" href="../fields/full-stack.html" data-book="F:full-stack" title="Building the whole app yourself, from button to database."><span class="chip-title">Full-stack development</span></a><a class="chip chip-topic" href="../fields/desktop.html" data-book="F:desktop" title="Programs installed on a computer, with windows and menus."><span class="chip-title">Desktop applications</span></a><a class="chip chip-topic" href="../fields/animation-vfx.html" data-book="F:animation-vfx" title="Making things move, and mixing the unreal with the real."><span class="chip-title">Animation and visual effects</span></a><a class="chip chip-topic" href="../fields/audio-programming.html" data-book="F:audio-programming" title="Creating and shaping sound with code."><span class="chip-title">Audio programming</span></a><a class="chip chip-topic" href="../fields/creative-coding.html" data-book="F:creative-coding" title="Programming as a way to make art."><span class="chip-title">Creative coding</span></a><a class="chip chip-topic" href="../fields/embedded.html" data-book="F:embedded" title="Programs inside things that do not look like computers."><span class="chip-title">Embedded systems and IoT</span></a><a class="chip chip-topic" href="../fields/networking.html" data-book="F:networking" title="How machines talk across a room or an ocean."><span class="chip-title">Computer networks</span></a><a class="chip chip-topic" href="../fields/gpu-programming.html" data-book="F:gpu-programming" title="Using thousands of small cores at the same time."><span class="chip-title">GPU programming</span></a><a class="chip chip-topic" href="../fields/robotics.html" data-book="F:robotics" title="Software that senses the world and moves in it."><span class="chip-title">Robotics</span></a><a class="chip chip-topic" href="../fields/data-engineering.html" data-book="F:data-engineering" title="The plumbing that brings clean data to the people who need it."><span class="chip-title">Data engineering</span></a><a class="chip chip-topic" href="../fields/data-analysis.html" data-book="F:data-analysis" title="Turning rows of numbers into a decision."><span class="chip-title">Data analysis and BI</span></a><a class="chip chip-topic" href="../fields/data-science.html" data-book="F:data-science" title="Using statistics and code to find patterns and test ideas."><span class="chip-title">Data science</span></a><a class="chip chip-topic" href="../fields/search-engines.html" data-book="F:search-engines" title="Finding the right page among billions, in a blink."><span class="chip-title">Search and information retrieval</span></a><a class="chip chip-topic" href="../fields/big-data.html" data-book="F:big-data" title="Working with data that no single computer can hold."><span class="chip-title">Big data and streaming</span></a><a class="chip chip-topic" href="../fields/gis.html" data-book="F:gis" title="Everything that has a place on the Earth."><span class="chip-title">Maps and geographic data</span></a><a class="chip chip-topic" href="../fields/machine-learning.html" data-book="F:machine-learning" title="Programs that learn rules from examples instead of being told."><span class="chip-title">Machine learning</span></a><a class="chip chip-topic" href="../fields/deep-learning.html" data-book="F:deep-learning" title="Many simple layers that together can recognise a face or a voice."><span class="chip-title">Deep learning</span></a><a class="chip chip-topic" href="../fields/llm-engineering.html" data-book="F:llm-engineering" title="Building useful apps on top of large language models."><span class="chip-title">LLM and AI engineering</span></a><a class="chip chip-topic" href="../fields/computer-vision.html" data-book="F:computer-vision" title="Teaching computers to understand pictures and video."><span class="chip-title">Computer vision</span></a><a class="chip chip-topic" href="../fields/nlp.html" data-book="F:nlp" title="Computers working with human language."><span class="chip-title">Natural language processing</span></a><a class="chip chip-topic" href="../fields/speech.html" data-book="F:speech" title="Turning talk into text, and text into talk."><span class="chip-title">Speech and voice technology</span></a><a class="chip chip-topic" href="../fields/reinforcement-learning.html" data-book="F:reinforcement-learning" title="Learning by trying, with rewards for doing well."><span class="chip-title">Reinforcement learning</span></a><a class="chip chip-topic" href="../fields/mlops.html" data-book="F:mlops" title="Keeping AI models healthy after launch."><span class="chip-title">MLOps</span></a><a class="chip chip-topic" href="../fields/recommender-systems.html" data-book="F:recommender-systems" title="Choosing what to show you next."><span class="chip-title">Recommender systems</span></a><a class="chip chip-topic" href="../fields/ai-safety.html" data-book="F:ai-safety" title="Making sure AI does what people really want, safely."><span class="chip-title">AI safety and evaluation</span></a><a class="chip chip-topic" href="../fields/cloud.html" data-book="F:cloud" title="Renting computers by the minute instead of buying them."><span class="chip-title">Cloud computing</span></a><a class="chip chip-topic" href="../fields/devops.html" data-book="F:devops" title="Getting code from a laptop to users quickly and safely."><span class="chip-title">DevOps</span></a><a class="chip chip-topic" href="../fields/sre.html" data-book="F:sre" title="Keeping large services running, using engineering rather than heroics."><span class="chip-title">Site reliability engineering</span></a><a class="chip chip-topic" href="../fields/platform-engineering.html" data-book="F:platform-engineering" title="Building the inner tools that help other developers move faster."><span class="chip-title">Platform engineering</span></a><a class="chip chip-topic" href="../fields/observability.html" data-book="F:observability" title="Seeing what your software is doing while it runs."><span class="chip-title">Monitoring and observability</span></a><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/ethical-hacking.html" data-book="F:ethical-hacking" title="Breaking in with permission, so the owner can fix it."><span class="chip-title">Ethical hacking and penetration testing</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/digital-forensics.html" data-book="F:digital-forensics" title="Working out what happened after an attack."><span class="chip-title">Digital forensics and incident response</span></a><a class="chip chip-topic" href="../fields/malware-analysis.html" data-book="F:malware-analysis" title="Taking harmful programs apart to learn how to stop them."><span class="chip-title">Malware analysis and reverse engineering</span></a><a class="chip chip-topic" href="../fields/cloud-security.html" data-book="F:cloud-security" title="Protecting systems that live on rented computers."><span class="chip-title">Cloud security</span></a><a class="chip chip-topic" href="../fields/privacy.html" data-book="F:privacy" title="Treating people&#39;s information with care."><span class="chip-title">Privacy and data protection</span></a><a class="chip chip-topic" href="../fields/software-engineering.html" data-book="F:software-engineering" title="Building software with other people that still works years later."><span class="chip-title">Software engineering</span></a><a class="chip chip-topic" href="../fields/software-architecture.html" data-book="F:software-architecture" title="The big decisions that are hard to change later."><span class="chip-title">Software architecture and system design</span></a><a class="chip chip-topic" href="../fields/testing-qa.html" data-book="F:testing-qa" title="Finding problems before your users do."><span class="chip-title">Testing and quality assurance</span></a><a class="chip chip-topic" href="../fields/open-source.html" data-book="F:open-source" title="Software anyone can read, use and improve."><span class="chip-title">Open source</span></a><a class="chip chip-topic" href="../fields/quantum-computing.html" data-book="F:quantum-computing" title="Using the odd rules of very small things to compute."><span class="chip-title">Quantum computing</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/javascript.html" data-book="L:javascript" title="The language built into every web browser."><span class="chip-title">JavaScript</span></a><a class="chip chip-topic" href="../languages/typescript.html" data-book="L:typescript" title="JavaScript with labels that catch mistakes before the page loads."><span class="chip-title">TypeScript</span></a><a class="chip chip-topic" href="../languages/ruby.html" data-book="L:ruby" title="A language designed to make programmers happy."><span class="chip-title">Ruby</span></a><a class="chip chip-topic" href="../languages/php.html" data-book="L:php" title="Mix a little code into a web page and the server fills in the rest."><span class="chip-title">PHP</span></a><a class="chip chip-topic" href="../languages/perl.html" data-book="L:perl" title="The text-processing workhorse of early web and Unix work."><span class="chip-title">Perl</span></a><a class="chip chip-topic" href="../languages/lua.html" data-book="L:lua" title="A tiny language that lives inside other programs."><span class="chip-title">Lua</span></a><a class="chip chip-topic" href="../languages/bash.html" data-book="L:bash" title="The language you type into a terminal, saved in a file."><span class="chip-title">Bash and shell</span></a><a class="chip chip-topic" href="../languages/powershell.html" data-book="L:powershell" title="A shell that passes real objects between commands instead of plain text."><span class="chip-title">PowerShell</span></a><a class="chip chip-topic" href="../languages/awk.html" data-book="L:awk" title="One-line programs for text arranged in columns."><span class="chip-title">AWK</span></a><a class="chip chip-topic" href="../languages/tcl.html" data-book="L:tcl" title="A simple command language for controlling other tools."><span class="chip-title">Tcl</span></a><a class="chip chip-topic" href="../languages/groovy.html" data-book="L:groovy" title="A relaxed, script-like cousin of Java."><span class="chip-title">Groovy</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-G" href="../books/G2.html" data-book="G2">

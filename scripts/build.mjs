@@ -20,8 +20,8 @@
  * machine, so daily diffs stay small.
  *
  * Site address (used only for sitemap.xml and canonical links), first found:
- *   SITE_URL env var, Vercel's VERCEL_PROJECT_PRODUCTION_URL, Amplify's
- *   AWS_BRANCH + AWS_APP_ID, then "library.siteUrl" in package.json.
+ *   SITE_URL env var, Vercel's VERCEL_PROJECT_PRODUCTION_URL, then
+ *   "library.siteUrl" in package.json.
  */
 
 import { spawnSync } from "node:child_process";
@@ -70,7 +70,6 @@ function siteUrl() {
   const env = process.env;
   let u = env.SITE_URL || "";
   if (!u && env.VERCEL_PROJECT_PRODUCTION_URL) u = "https://" + env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (!u && env.AWS_APP_ID && env.AWS_BRANCH) u = `https://${env.AWS_BRANCH}.${env.AWS_APP_ID}.amplifyapp.com`;
   if (!u) u = CONF.siteUrl || "";
   return u.replace(/\/+$/, "");
 }
@@ -787,9 +786,11 @@ function spine(t, root) {
 }
 const spineShelf = (items, root) => `<div class="spines${items.length < 11 ? " is-few" : ""}" aria-hidden="true">${items.map((t) => spine(t, root)).join("")}</div>`;
 
+const hasCourse = (t) => /^```tutor$/m.test(t.body);
+
 function topicCard(t, root) {
   const d = dice(t.slug);
-  return `<li data-find="${esc(`${t.name} ${t.summary} ${t.by || ""} ${(t.languages || []).map((x) => langBySlug.get(x).name).join(" ")}`.toLowerCase())}"><a class="topic-card leather-${d(LEATHERS)}" href="${root}${t.url}" data-book="${t.key}" data-open-book><strong>${esc(t.name)}${t.year ? ` <small>${t.year}</small>` : ""}</strong><span>${esc(t.summary)}</span></a></li>`;
+  return `<li data-find="${esc(`${t.name} ${t.summary} ${t.by || ""} ${(t.languages || []).map((x) => langBySlug.get(x).name).join(" ")}`.toLowerCase())}"><a class="topic-card leather-${d(LEATHERS)}" href="${root}${t.url}" data-book="${t.key}" data-open-book><strong>${esc(t.name)}${t.year ? ` <small>${t.year}</small>` : ""}</strong>${hasCourse(t) ? '<b class="has-course">Full course</b>' : ""}<span>${esc(t.summary)}</span></a></li>`;
 }
 const topicList = (items, root) => `<ul class="topic-list" role="list">${items.map((t) => topicCard(t, root)).join("")}</ul>`;
 
@@ -854,7 +855,7 @@ function buildLobby() {
   <ul role="list">
     <li><a href="${GUIDES[0].url}"><strong>I know nothing about computers</strong><span>Read ${esc(GUIDES[0].title)}. In ${GUIDES[0].minutes} minutes it explains what a computer, a program and a language are, and what this library is for.</span></a></li>
     <li><a href="${first ? bookUrl(first) : "start.html"}" data-continue-card><strong>I have never written code</strong><span>Follow the beginner path: ${lib.start_here.length} books, in order, from setting up your computer.</span></a></li>
-    <li><a href="library/languages.html" ${liftTo(levelBySlug.get("languages"))}><strong>I want to pick a language</strong><span>Compare ${LANGS.length} of them. Each page shows real code and a first project.</span></a></li>
+    <li><a href="library/languages.html" ${liftTo(levelBySlug.get("languages"))}><strong>I want to pick a language</strong><span>Compare ${LANGS.length} of them. ${LANGS.filter(hasCourse).length} have a full course with a project and a tutor.</span></a></li>
     <li><a href="fields.html"><strong>I am choosing a career</strong><span>Read what each of the ${FIELDS.length} fields does, how to learn it and which jobs it leads to.</span></a></li>
     <li><a href="${GUIDES[1].url}"><strong>I want to reach master's level</strong><span>How the four levels work, a twelve-week project plan, and how to read a research paper.</span></a></li>
   </ul>
@@ -910,6 +911,68 @@ ${topicLift(root, lv)}`;
   searchIndex.push({ k: "floor", t: lv.title, s: `Floor ${lv.number}: ${lv.tagline}`, u: lv.url });
 }
 
+/*
+ * The tutor: a ```tutor block in a language or field page becomes one-question-at-a-time practice.
+ *   # Skill name -> heading-id     ? question     | a line of code     ~ hint     ! why
+ *   * right choice   - wrong choice      or      = typed answer || another accepted answer
+ * Three questions per skill, easiest first. Without JavaScript the same questions show as a plain list.
+ */
+function parseTutor(t) {
+  const m = t.body.match(/^```tutor\n([\s\S]*?)\n```$/m);
+  if (!m) return null;
+  const fail = (msg) => { throw new Error(`${t.file}: tutor block: ${msg}`); };
+  const skills = [];
+  let q = null;
+  for (const line of m[1].split("\n")) {
+    if (!line.trim()) continue;
+    const mark = line[0], text = line.slice(2);
+    if (mark === "#") {
+      const [name, at] = text.split(" -> ");
+      if (!at) fail(`"${text}" needs " -> heading-id"`);
+      skills.push({ name: name.trim(), at: at.trim(), qs: [] });
+      q = null;
+    } else if (mark === "?") {
+      if (!skills.length) fail("a question before the first skill");
+      q = { q: text, code: [], right: "", wrong: [], typed: [], hint: "", why: "" };
+      skills.at(-1).qs.push(q);
+    } else if (!q) fail(`"${line}" is outside a question`);
+    else if (mark === "|") q.code.push(text);
+    else if (mark === "*") { if (q.right) fail(`two right choices for "${q.q}"`); q.right = text; }
+    else if (mark === "-") q.wrong.push(text);
+    else if (mark === "=") q.typed = text.split(" || ").map((x) => x.trim());
+    else if (mark === "~") q.hint = text;
+    else if (mark === "!") q.why = text;
+    else fail(`can't read "${line}"`);
+  }
+  for (const s of skills) {
+    if (s.qs.length !== 3) fail(`"${s.name}" has ${s.qs.length} questions, expected 3`);
+    for (const x of s.qs) {
+      if (!x.hint || !x.why) fail(`"${x.q}" needs a hint (~) and a why (!)`);
+      if (x.typed.length ? x.right || x.wrong.length : !x.right || !x.wrong.length) fail(`"${x.q}" needs either = or both * and -`);
+    }
+  }
+  if (skills.length < 4 || skills.length > 10) fail(`${skills.length} skills, expected 4 to 10`);
+  return { block: m[0], skills };
+}
+
+function tutorHtml(t, tutor, headings, root) {
+  const at = new Set(headings.map((h) => h.id));
+  const md = (x) => renderInline(x, t.file, root);
+  const seen = new Set();
+  const skills = tutor.skills.map((s) => {
+    if (!at.has(s.at)) throw new Error(`${t.file}: tutor block: no heading with the id "${s.at}"`);
+    return { name: s.name, at: s.at, qs: s.qs.map((x) => {
+      const id = hash8(x.q + x.code.join("\n"));
+      if (seen.has(id)) throw new Error(`${t.file}: tutor block: "${x.q}" appears twice`);
+      seen.add(id);
+      return { id, q: md(x.q), code: x.code.join("\n"), right: x.right && md(x.right), wrong: x.wrong.map(md), typed: x.typed, hint: md(x.hint), why: md(x.why) };
+    }) };
+  });
+  const plain = skills.map((s) => `<h3>${esc(s.name)}</h3><ol>${s.qs.map((x) => `<li><p>${x.q}</p>${x.code ? `<pre><code>${esc(x.code)}</code></pre>` : ""}<details class="answer"><summary>Show answer</summary><span>${x.right || `<code>${esc(x.typed[0])}</code>`}. ${x.why}</span></details></li>`).join("")}</ol>`).join("");
+  const json = JSON.stringify({ topic: t.name, skills }).replace(/</g, "\\u003c");
+  return `<div class="tutor" data-tutor="${t.key}"><div class="tutor-plain">${plain}</div><script type="application/json">${json}</script></div>`;
+}
+
 function topicChip(t, root) {
   return `<a class="chip chip-topic" href="${root}${t.url}" data-book="${t.key}" title="${esc(t.summary)}"><span class="chip-title">${esc(t.name)}</span></a>`;
 }
@@ -918,7 +981,16 @@ function buildTopic(t) {
   const root = "../", isLang = t.kind === "language";
   const lv = levelBySlug.get(isLang ? "languages" : t.floor);
   const mates = onLevel(lv), i = mates.indexOf(t);
-  const r = render(t.body.replace(/^[^\n]+\n+/, ""), t.file, root);
+  const tutor = parseTutor(t);
+  const slot = "TUTORSLOT";
+  const r = render((tutor ? t.body.replace(tutor.block, () => slot) : t.body).replace(/^[^\n]+\n+/, ""), t.file, root);
+  // A text block right after code is what the code prints.
+  r.html = r.html.replace(/(<\/code><\/pre><\/div>\n<div class="code-block" data-lang=")Text"/g, '$1Output"');
+  if (tutor) r.html = r.html.replace(`<p>${slot}</p>`, () => tutorHtml(t, tutor, r.headings, root));
+  // A page with lessons inside its levels is long, so it gets a table of contents.
+  const lessons = r.headings.filter((h) => h.depth === 4);
+  const toc = lessons.length ? `<details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol>${r.headings.filter((h) => h.depth > 1 && h.depth < 5).map((h) =>
+    `<li class="toc-${h.depth}"><a href="#${h.id}">${esc(h.text)}</a></li>`).join("")}</ol></nav></details>` : "";
   const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "");
   const usedIn = isLang ? FIELDS.filter((f) => f.languages.includes(t.slug)) : t.languages.map((x) => langBySlug.get(x));
   const near = isLang ? LANGS.filter((l) => l.shelf === t.shelf && l !== t) : mates.filter((f) => f !== t);
@@ -933,9 +1005,9 @@ function buildTopic(t) {
 <div class="open-cover ${leather}" aria-hidden="true"><span>${esc(t.name)}</span></div>
 <article class="topic-page">
 <header class="topic-head"><h1>${esc(t.name)}</h1><p class="lead">${esc(t.summary)}</p></header>
-${climb(t, r.headings)}
-<div class="topic-cols"><div class="prose">${r.html}</div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card">${facts}</dl>
+${climb(t, r.headings, tutor)}
+<div class="topic-cols${toc ? " has-toc" : ""}"><div class="prose">${r.html}</div>
+<aside class="topic-side" aria-label="At a glance">${toc}<dl class="index-card">${facts}</dl>
 ${isLang && usedIn.length ? `<h2>Used in</h2><div class="chips">${usedIn.map((x) => topicChip(x, root)).join("")}</div>` : ""}
 <h2>${isLang ? "On the same shelf" : "Also on this floor"}</h2><div class="chips">${near.map((x) => topicChip(x, root)).join("")}</div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2>${shelf(t.books, root)}</section>
@@ -948,16 +1020,18 @@ ${topicLift(root, lv)}`;
     data: { up: lv.url, down: "index.html", next: mates[i + 1] ? mates[i + 1].url : "", prev: mates[i - 1] ? mates[i - 1].url : "", level: lv.number },
   }));
   searchIndex.push({ k: t.kind, t: t.name, s: t.summary, u: t.url });
+  for (const h of lessons) searchIndex.push({ k: "section", t: h.text.replace(/^[\d.]+\s*/, ""), s: `${t.name}: a lesson`, u: `${t.url}#${h.id}` });
 }
 
 /** The stairs at the top of a topic: jump to your level. */
-function climb(t, headings) {
+function climb(t, headings, tutor) {
   const at = headings.filter((h) => /^Level \d:/.test(h.text));
   const deep = headings.find((h) => /^Go deeper/.test(h.text));
   if (at.length !== 4 || !deep) throw new Error(`${t.file}: needs "Level 1:" to "Level 4:" headings and a "Go deeper (MTech / PhD level)" list`);
   const steps = [...at.map((h) => [h.id, h.text.replace(/^Level \d:\s*/, "").replace(/ level$/, "")]), [deep.id, "Research"]];
   return `<nav class="climb" aria-label="Jump to your level"><ol role="list">${steps.map(([id, text], i) => `<li style="--step:${i}"><a href="#${id}">${esc(text)}</a></li>`).join("")}</ol>
-<p>Never studied computers? Read <a href="../${GUIDES[0].url}">${esc(GUIDES[0].title)}</a> first. It takes ${GUIDES[0].minutes} minutes.</p></nav>`;
+${tutor ? `<p class="climb-tutor"><a class="btn btn-accent" href="#${headings.find((h) => /^Test yourself/.test(h.text)).id}">Find my level</a> Already know some ${esc(t.name)}? Five questions tell you where to start.</p>\n`
+  : t.kind === "language" ? `<p>This page is a short overview. For lessons from zero, take a full course: ${LANGS.filter(hasCourse).map((l) => `<a href="${l.slug}.html">${esc(l.name)}</a>`).join(", ")}.</p>\n` : ""}<p>Never studied computers? Read <a href="../${GUIDES[0].url}">${esc(GUIDES[0].title)}</a> first. It takes ${GUIDES[0].minutes} minutes.</p></nav>`;
 }
 
 /** Guides: how to begin, how to climb and how to read research. */
@@ -1383,7 +1457,7 @@ function writeAll() {
 
   const urls = [...new Set(sitemap)].sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a < b ? -1 : 1));
   const loc = (u) => `${SITE_URL}/${publicPath(u)}`;
-  files.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n${SITE_URL ? "" : "<!-- Set library.siteUrl in package.json (or the SITE_URL variable) to make these addresses absolute. Vercel and Amplify builds fill it in by themselves. -->\n"}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(loc(u))}</loc></url>`).join("\n")}\n</urlset>\n`);
+  files.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n${SITE_URL ? "" : "<!-- Set library.siteUrl in package.json (or the SITE_URL variable) to make these addresses absolute. Vercel builds fill it in by themselves. -->\n"}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(loc(u))}</loc></url>`).join("\n")}\n</urlset>\n`);
   // Vercel settings. The Vercel project's Root Directory is site/, so its vercel.json lives here.
   files.set("vercel.json", JSON.stringify({
     $schema: "https://openapi.vercel.sh/vercel.json",

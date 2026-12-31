@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
-<script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/ruby.html" data-prev="languages/javascript.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -44,8 +44,9 @@
 <article class="topic-page">
 <header class="topic-head"><h1>TypeScript</h1><p class="lead">JavaScript with labels that catch mistakes before the page loads.</p></header>
 <nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p class="climb-tutor"><a class="btn btn-accent" href="#test-yourself">Find my level</a> Already know some TypeScript? Five questions tell you where to start.</p>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>TypeScript adds types to JavaScript: you say that a price is a number, and the editor warns you if you hand it text. The types are then removed, leaving plain JavaScript that any browser can run.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Large web apps, including the VS Code editor, are written in TypeScript.</p>
 </blockquote>
@@ -72,34 +73,322 @@
 <li>Advanced types can become puzzles</li>
 </ul>
 <h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
-<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<p>This page is a complete course. It starts from zero: you do not need to know JavaScript first, because everything used here is explained. Read one lesson, type its code yourself, and answer each &quot;Predict&quot; question before you open the answer.</p>
 <h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<h4 id="run-your-first-program">Run your first program<a class="h-anchor" href="#run-your-first-program" aria-label="Link to this section">#</a></h4>
+<p>TypeScript is JavaScript plus notes about what kind of data goes where. A checker reads the notes, warns you about mistakes, and removes them. What is left is JavaScript, which runs in browsers and in Node.js.</p>
 <ol>
-<li>Install it and run the example above</li>
-<li>Change one line, guess what will happen, then run it again</li>
-<li>Learn variables, choices, loops and functions</li>
-<li>Read three error messages slowly and fix what they point at</li>
+<li>To try it with nothing installed, open the <strong>Playground</strong> on typescriptlang.org.</li>
+<li>To work on your computer, install Node.js from nodejs.org. Make a folder, open a terminal in it, and type <code>npm init -y</code>, then <code>npm install --save-dev typescript tsx</code>.</li>
+<li>Save the line below as <code>hello.ts</code> and type <code>npx tsx hello.ts</code>.</li>
 </ol>
-<p><strong>Build this first:</strong> Convert a small JavaScript project and count the bugs it finds.</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Hello&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hello</code></pre></div>
+<p><code>console.log</code> shows something on the screen. The quotes say &quot;this is text&quot;.</p>
+<blockquote class="callout callout-warn"><p><strong>Warning:</strong> <code>tsx</code> only removes the types and runs the code. It does not check them. Your editor checks while you type, and <code>npx tsc --noEmit --strict hello.ts</code> checks everything. Use both.</p>
+</blockquote>
+<h4 id="values-names-and-types">Values, names and types<a class="h-anchor" href="#values-names-and-types" aria-label="Link to this section">#</a></h4>
+<p>A <strong>variable</strong> is a name for a value. <code>const</code> makes a name that keeps its value, and <code>let</code> one that may change. After a colon you can write the <strong>type</strong>: what kind of value belongs there.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A type is the label on a bin: glass, paper, food. The label does no work itself. It stops you from throwing a banana into the glass bin, before the truck arrives.</p>
+</blockquote>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">const</span> <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span> = <span class="hljs-string">&quot;Binary&quot;</span>;
+<span class="hljs-keyword">let</span> <span class="hljs-attr">pages</span>: <span class="hljs-built_in">number</span> = <span class="hljs-number">40</span>;
+<span class="hljs-keyword">const</span> inStock = <span class="hljs-literal">true</span>;
+pages = pages + <span class="hljs-number">5</span>;
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(title, pages, inStock);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Binary 45 true</code></pre></div>
+<p><code>string</code> is text, <code>number</code> is any number and <code>boolean</code> is <code>true</code> or <code>false</code>. <code>inStock</code> has no note, yet TypeScript knows it is a boolean from the value. This is <strong>inference</strong>. Write types on what goes into a function, and let inference do most of the rest.</p>
+<p><strong>Predict:</strong> what happens at <code>pages = &quot;many&quot;</code>? <details class="answer"><summary>Show answer</summary><span>the checker says &quot;Type &#39;string&#39; is not assignable to type &#39;number&#39;&quot;. You see it in the editor, before the program ever runs.</span></details></p>
+<h4 id="choices-and-loops">Choices and loops<a class="h-anchor" href="#choices-and-loops" aria-label="Link to this section">#</a></h4>
+<p><code>if</code> runs lines only when a test is true. <code>for ... of</code> walks through a list.</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">const</span> <span class="hljs-attr">marks</span>: <span class="hljs-built_in">number</span>[] = [<span class="hljs-number">35</span>, <span class="hljs-number">72</span>, <span class="hljs-number">95</span>];
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> m <span class="hljs-keyword">of</span> marks) {
+  <span class="hljs-keyword">if</span> (m &gt;= <span class="hljs-number">90</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(m, <span class="hljs-string">&quot;excellent&quot;</span>);
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (m &gt;= <span class="hljs-number">50</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(m, <span class="hljs-string">&quot;pass&quot;</span>);
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(m, <span class="hljs-string">&quot;try again&quot;</span>);
+  }
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">35 try again
+72 pass
+95 excellent</code></pre></div>
+<p><code>number[]</code> means &quot;a list of numbers&quot;. Compare with <code>===</code> (same) and <code>!==</code> (different). One <code>=</code> stores, three compare.</p>
+<p><strong>Predict:</strong> swap the first two tests so that <code>m &gt;= 50</code> comes first. What is printed for 95? <details class="answer"><summary>Show answer</summary><span>&quot;pass&quot;. The first true test wins and the rest are skipped.</span></details></p>
+<h4 id="functions">Functions<a class="h-anchor" href="#functions" aria-label="Link to this section">#</a></h4>
+<p>A <strong>function</strong> is a named set of instructions. Say what goes in and what comes out.</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">withTax</span>(<span class="hljs-params"><span class="hljs-attr">price</span>: <span class="hljs-built_in">number</span>, rate = <span class="hljs-number">0.18</span></span>): <span class="hljs-built_in">number</span> {
+  <span class="hljs-keyword">return</span> price * (<span class="hljs-number">1</span> + rate);
+}
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">shout</span> = (<span class="hljs-params"><span class="hljs-attr">text</span>: <span class="hljs-built_in">string</span></span>) =&gt; text.<span class="hljs-title function_">toUpperCase</span>() + <span class="hljs-string">&quot;!&quot;</span>;
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">withTax</span>(<span class="hljs-number">100</span>), <span class="hljs-title function_">shout</span>(<span class="hljs-string">&quot;hi&quot;</span>));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">118 HI!</code></pre></div>
+<p><code>: number</code> after the brackets is the type of the answer. The second form is an arrow function, a short way to write small functions. <code>rate = 0.18</code> is a default, so its type is inferred.</p>
+<p>Now <code>withTax(&quot;100&quot;)</code> is an error in your editor. In plain JavaScript the same mistake runs, and can give a wrong number without a word.</p>
+<h4 id="objects">Objects<a class="h-anchor" href="#objects" aria-label="Link to this section">#</a></h4>
+<p>An <strong>object</strong> keeps several values under names. <code>type</code> gives that shape a name of its own.</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Book</span> = {
+  <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">pages</span>: <span class="hljs-built_in">number</span>;
+  <span class="hljs-attr">author</span>?: <span class="hljs-built_in">string</span>;
+};
+
+<span class="hljs-keyword">const</span> <span class="hljs-attr">book</span>: <span class="hljs-title class_">Book</span> = { <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Logic&quot;</span>, <span class="hljs-attr">pages</span>: <span class="hljs-number">60</span> };
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(book.<span class="hljs-property">title</span>, book.<span class="hljs-property">author</span> ?? <span class="hljs-string">&quot;unknown author&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Logic unknown author</code></pre></div>
+<p>The question mark means &quot;may be missing&quot;. TypeScript then makes you deal with the missing case: <code>book.author.length</code> is an error until you check. <code>??</code> means &quot;or this, if missing&quot;.</p>
+<p><strong>Predict:</strong> you write <code>book.titel</code>. When do you find out? <details class="answer"><summary>Show answer</summary><span>at once, in the editor: &quot;Property &#39;titel&#39; does not exist&quot;. In JavaScript you would get <code>undefined</code> while the program runs, perhaps in front of a customer.</span></details></p>
+<h4 id="reading-an-error-message">Reading an error message<a class="h-anchor" href="#reading-an-error-message" aria-label="Link to this section">#</a></h4>
+<p>Long messages are nested: the first line is the summary and the last line is the exact spot. Read the first and the last.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Message</th>
+<th>What it means</th>
+</tr></thead>
+<tbody><tr><td><code>Type &#39;X&#39; is not assignable to type &#39;Y&#39;</code></td>
+<td>you put an X where a Y belongs</td>
+</tr>
+<tr><td><code>Object is possibly &#39;undefined&#39;</code></td>
+<td>check for the missing case first</td>
+</tr>
+<tr><td><code>Property &#39;x&#39; does not exist on type &#39;Y&#39;</code></td>
+<td>misspelt, or the type is too narrow</td>
+</tr>
+<tr><td><code>Parameter &#39;x&#39; implicitly has an &#39;any&#39; type</code></td>
+<td>write a type after the name</td>
+</tr>
+</tbody></table></div>
+<p><strong>You are ready for level 2 when</strong> you can write, without looking, a typed function that takes a list of books and returns the total pages.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Types for objects and functions</li>
-<li>Union types and narrowing</li>
-<li>Turn on strict mode</li>
-</ul>
+<h4 id="either-this-or-that">Either this or that<a class="h-anchor" href="#either-this-or-that" aria-label="Link to this section">#</a></h4>
+<p>A <strong>union</strong> says that a value is one of several things. Inside an <code>if</code>, TypeScript works out which one it must be. That is called <strong>narrowing</strong>.</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">show</span>(<span class="hljs-params"><span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span> | <span class="hljs-built_in">number</span></span>): <span class="hljs-built_in">string</span> {
+  <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> id === <span class="hljs-string">&quot;number&quot;</span>) {
+    <span class="hljs-keyword">return</span> id.<span class="hljs-title function_">toFixed</span>(<span class="hljs-number">1</span>);
+  }
+  <span class="hljs-keyword">return</span> id.<span class="hljs-title function_">toUpperCase</span>();
+}
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">show</span>(<span class="hljs-number">7</span>), <span class="hljs-title function_">show</span>(<span class="hljs-string">&quot;ab&quot;</span>));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">7.0 AB</code></pre></div>
+<p>Before the <code>if</code>, <code>id.toFixed</code> is an error, because <code>id</code> might be text. After the <code>return</code>, only text is left.</p>
+<h4 id="make-wrong-states-impossible">Make wrong states impossible<a class="h-anchor" href="#make-wrong-states-impossible" aria-label="Link to this section">#</a></h4>
+<p>Give each case a fixed label, and put on it only what belongs to it. This is the most useful pattern in the language.</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Order</span> =
+  | { <span class="hljs-attr">state</span>: <span class="hljs-string">&quot;waiting&quot;</span> }
+  | { <span class="hljs-attr">state</span>: <span class="hljs-string">&quot;shipped&quot;</span>; <span class="hljs-attr">tracking</span>: <span class="hljs-built_in">string</span> }
+  | { <span class="hljs-attr">state</span>: <span class="hljs-string">&quot;cancelled&quot;</span>; <span class="hljs-attr">reason</span>: <span class="hljs-built_in">string</span> };
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">describe</span>(<span class="hljs-params"><span class="hljs-attr">o</span>: <span class="hljs-title class_">Order</span></span>): <span class="hljs-built_in">string</span> {
+  <span class="hljs-keyword">switch</span> (o.<span class="hljs-property">state</span>) {
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;waiting&quot;</span>: <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Packing your order&quot;</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;shipped&quot;</span>: <span class="hljs-keyword">return</span> <span class="hljs-string">`On its way: <span class="hljs-subst">${o.tracking}</span>`</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;cancelled&quot;</span>: <span class="hljs-keyword">return</span> <span class="hljs-string">`Cancelled: <span class="hljs-subst">${o.reason}</span>`</span>;
+    <span class="hljs-attr">default</span>: {
+      <span class="hljs-keyword">const</span> <span class="hljs-attr">missed</span>: <span class="hljs-built_in">never</span> = o;
+      <span class="hljs-keyword">return</span> missed;
+    }
+  }
+}
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">describe</span>({ <span class="hljs-attr">state</span>: <span class="hljs-string">&quot;shipped&quot;</span>, <span class="hljs-attr">tracking</span>: <span class="hljs-string">&quot;IN42&quot;</span> }));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">On its way: IN42</code></pre></div>
+<p>A waiting order with a tracking number cannot even be written down. <code>never</code> is the type with no values. If you later add a state and forget it here, <code>o</code> is no longer <code>never</code> and the checker points at this line.</p>
+<p><strong>Predict:</strong> why not use one type with <code>tracking?</code> and <code>reason?</code>? <details class="answer"><summary>Show answer</summary><span>it would allow nonsense, such as a cancelled order with a tracking number, and every use would need extra checks.</span></details></p>
+<h4 id="data-from-outside">Data from outside<a class="h-anchor" href="#data-from-outside" aria-label="Link to this section">#</a></h4>
+<p>Types vanish before the program runs. So they cannot check what a server sends. <code>as Book</code> is a promise you make to the checker, not a test. Take outside data as <code>unknown</code> and look at it.</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Book</span> = { <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">pages</span>: <span class="hljs-built_in">number</span> };
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">isBook</span>(<span class="hljs-params"><span class="hljs-attr">x</span>: <span class="hljs-built_in">unknown</span></span>): x is <span class="hljs-title class_">Book</span> {
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">typeof</span> x === <span class="hljs-string">&quot;object&quot;</span> &amp;&amp; x !== <span class="hljs-literal">null</span>
+    &amp;&amp; <span class="hljs-string">&quot;title&quot;</span> <span class="hljs-keyword">in</span> x &amp;&amp; <span class="hljs-keyword">typeof</span> x.<span class="hljs-property">title</span> === <span class="hljs-string">&quot;string&quot;</span>
+    &amp;&amp; <span class="hljs-string">&quot;pages&quot;</span> <span class="hljs-keyword">in</span> x &amp;&amp; <span class="hljs-keyword">typeof</span> x.<span class="hljs-property">pages</span> === <span class="hljs-string">&quot;number&quot;</span>;
+}
+
+<span class="hljs-keyword">const</span> <span class="hljs-attr">data</span>: <span class="hljs-built_in">unknown</span> = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-string">&#x27;{&quot;title&quot;:&quot;Binary&quot;,&quot;pages&quot;:&quot;forty&quot;}&#x27;</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">isBook</span>(data) ? data.<span class="hljs-property">pages</span> + <span class="hljs-number">1</span> : <span class="hljs-string">&quot;not a book&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">not a book</code></pre></div>
+<p><code>x is Book</code> tells the checker what a <code>true</code> answer proves. <code>any</code> is the opposite of <code>unknown</code>: it switches checking off for everything it touches. Avoid it.</p>
+<h4 id="turn-on-strict-mode">Turn on strict mode<a class="h-anchor" href="#turn-on-strict-mode" aria-label="Link to this section">#</a></h4>
+<p>Run <code>npx tsc --init</code> to create <code>tsconfig.json</code>, and make sure it contains <code>&quot;strict&quot;: true</code>. Without it, <code>null</code> and <code>undefined</code> slip through everywhere. Add <code>&quot;noUncheckedIndexedAccess&quot;: true</code> as well: then <code>list[0]</code> may be <code>undefined</code>, which is the truth for an empty list.</p>
+<p><strong>You are ready for level 3 when</strong> you have finished the project further down with no <code>any</code> in it.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Generics</li>
-<li>Conditional and mapped types</li>
-<li>Types for old code</li>
-</ul>
+<h4 id="generics">Generics<a class="h-anchor" href="#generics" aria-label="Link to this section">#</a></h4>
+<p>A <strong>generic</strong> function works for many types and keeps track of which one it got. <code>T</code> is a blank that is filled in at each call.</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">function</span> groupBy&lt;T, K <span class="hljs-keyword">extends</span> <span class="hljs-built_in">string</span>&gt;(<span class="hljs-attr">items</span>: T[], <span class="hljs-attr">key</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">item</span>: T</span>) =&gt;</span> K): <span class="hljs-title class_">Map</span>&lt;K, T[]&gt; {
+  <span class="hljs-keyword">const</span> groups = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>&lt;K, T[]&gt;();
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> item <span class="hljs-keyword">of</span> items) {
+    <span class="hljs-keyword">const</span> k = <span class="hljs-title function_">key</span>(item);
+    groups.<span class="hljs-title function_">set</span>(k, [...(groups.<span class="hljs-title function_">get</span>(k) ?? []), item]);
+  }
+  <span class="hljs-keyword">return</span> groups;
+}
+<span class="hljs-keyword">const</span> g = <span class="hljs-title function_">groupBy</span>([<span class="hljs-number">3</span>, <span class="hljs-number">8</span>, <span class="hljs-number">5</span>], <span class="hljs-function">(<span class="hljs-params">n</span>) =&gt;</span> (n % <span class="hljs-number">2</span> ? <span class="hljs-string">&quot;odd&quot;</span> : <span class="hljs-string">&quot;even&quot;</span>));
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(g.<span class="hljs-title function_">get</span>(<span class="hljs-string">&quot;odd&quot;</span>), g.<span class="hljs-title function_">get</span>(<span class="hljs-string">&quot;even&quot;</span>));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">[ 3, 5 ] [ 8 ]</code></pre></div>
+<p>Here <code>T</code> became <code>number</code> and <code>K</code> became <code>&quot;odd&quot; | &quot;even&quot;</code>. So <code>g.get(&quot;od&quot;)</code> is an error: the typing mistake is caught. <code>extends string</code> limits what may fill the blank.</p>
+<p>A useful test: if a type parameter appears only once in the signature, you do not need it.</p>
+<h4 id="types-made-from-types">Types made from types<a class="h-anchor" href="#types-made-from-types" aria-label="Link to this section">#</a></h4>
+<p>Types can be calculated. A <strong>mapped type</strong> walks over the fields of another type. A <strong>conditional type</strong> chooses with a question mark.</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">User</span> = { <span class="hljs-attr">id</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span> };
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Changes</span>&lt;T&gt; = { [K <span class="hljs-keyword">in</span> keyof T]?: T[K] };
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Item</span>&lt;T&gt; = T <span class="hljs-title function_">extends</span> (infer E)[] ? E : T;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">update</span>(<span class="hljs-params"><span class="hljs-attr">user</span>: <span class="hljs-title class_">User</span>, <span class="hljs-attr">changes</span>: <span class="hljs-title class_">Changes</span>&lt;<span class="hljs-title class_">User</span>&gt;</span>): <span class="hljs-title class_">User</span> {
+  <span class="hljs-keyword">return</span> { ...user, ...changes };
+}
+<span class="hljs-keyword">const</span> <span class="hljs-attr">first</span>: <span class="hljs-title class_">Item</span>&lt;<span class="hljs-built_in">string</span>[]&gt; = <span class="hljs-string">&quot;only text fits here&quot;</span>;
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">update</span>({ <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Asha&quot;</span> }, { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Asha R&quot;</span> }), first.<span class="hljs-property">length</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">{ id: 1, name: &#39;Asha R&#39; } 19</code></pre></div>
+<p><code>keyof T</code> is the union of the field names. <code>infer E</code> says &quot;find what stands here and call it E&quot;. <code>Changes</code> already exists in the language as <code>Partial</code>, together with <code>Pick</code>, <code>Omit</code>, <code>Record</code> and <code>ReturnType</code>. Look there before you write your own.</p>
+<h4 id="types-that-fit-by-shape">Types that fit by shape<a class="h-anchor" href="#types-that-fit-by-shape" aria-label="Link to this section">#</a></h4>
+<p>TypeScript compares shapes, not names. If an object has the needed fields, it fits, whatever it is called. This is <strong>structural typing</strong>, and it can be too generous: a customer id and an order id are both numbers and fit each other. The usual trick is a <strong>brand</strong>, a field that exists only in the type:</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">UserId</span> = <span class="hljs-built_in">number</span> &amp; { <span class="hljs-keyword">readonly</span> <span class="hljs-attr">__brand</span>: <span class="hljs-string">&quot;UserId&quot;</span> };
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">userId</span> = (<span class="hljs-params"><span class="hljs-attr">n</span>: <span class="hljs-built_in">number</span></span>) =&gt; n <span class="hljs-keyword">as</span> <span class="hljs-title class_">UserId</span>;
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">greet</span> = (<span class="hljs-params"><span class="hljs-attr">id</span>: <span class="hljs-title class_">UserId</span></span>) =&gt; <span class="hljs-string">`user <span class="hljs-subst">${id}</span>`</span>;
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">greet</span>(<span class="hljs-title function_">userId</span>(<span class="hljs-number">7</span>)));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">user 7</code></pre></div>
+<p><code>greet(7)</code> is now an error.</p>
+<h4 id="move-an-old-project-over">Move an old project over<a class="h-anchor" href="#move-an-old-project-over" aria-label="Link to this section">#</a></h4>
+<p>Do it in small steps. Allow both languages with <code>allowJs</code>, rename one file at a time starting with those that depend on nothing, and turn on strict checks file by file. Packages without types often have them in <code>@types/name</code>.</p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
+<h4 id="the-checker-is-allowed-to-be-wrong">The checker is allowed to be wrong<a class="h-anchor" href="#the-checker-is-allowed-to-be-wrong" aria-label="Link to this section">#</a></h4>
+<p>A type system is <strong>sound</strong> if a program that passes can never have a type error while running. TypeScript is unsound on purpose. Here is a program that passes every check and still fails:</p>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">const</span> <span class="hljs-attr">cats</span>: { <span class="hljs-attr">meow</span>: <span class="hljs-built_in">string</span> }[] = [{ <span class="hljs-attr">meow</span>: <span class="hljs-string">&quot;miau&quot;</span> }];
+<span class="hljs-keyword">const</span> <span class="hljs-attr">things</span>: <span class="hljs-built_in">object</span>[] = cats;
+things.<span class="hljs-title function_">push</span>({});
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(cats[<span class="hljs-number">1</span>]!.<span class="hljs-property">meow</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">undefined</code></pre></div>
+<p>The type promised a string. The hole is in line 2: a list you can write to should not be treated as a list of something wider. Forbidding it would reject a great deal of ordinary JavaScript. The designers chose usefulness and speed over a guarantee, and say so in their goals. The paper &quot;Understanding TypeScript&quot; splits the language into a sound core and the extra rules that break soundness, so you can see exactly what each convenience costs.</p>
+<h4 id="gradual-typing">Gradual typing<a class="h-anchor" href="#gradual-typing" aria-label="Link to this section">#</a></h4>
+<p>Mixing typed and untyped code is called <strong>gradual typing</strong>. The type <code>any</code> is not &quot;every value&quot;. It is &quot;do not ask&quot;, and it fits both ways. In a sound gradual language, checks run at every border between typed and untyped code, so that errors are blamed on the right side. Those checks can cost a lot of time, and measuring that cost, then reducing it, is an active line of research. TypeScript avoids it by removing the types completely: nothing is slower, and nothing is enforced.</p>
+<h4 id="a-programming-language-inside-the-types">A programming language inside the types<a class="h-anchor" href="#a-programming-language-inside-the-types" aria-label="Link to this section">#</a></h4>
+<p>Conditional types can call themselves, so the type level can calculate anything a computer can. The checker therefore needs a depth limit, or it might never finish. Try it: write a type that adds two numbers by joining tuples and reading <code>length</code>. Then ask whether it should ever be in real code.</p>
+<h4 id="open-questions-to-work-on">Open questions to work on<a class="h-anchor" href="#open-questions-to-work-on" aria-label="Link to this section">#</a></h4>
 <ul>
-<li>Gradual typing theory</li>
-<li>Soundness trade-offs</li>
-<li>Compiler internals</li>
+<li>Which bugs in real projects would types have caught, and which kinds never?</li>
+<li>Where do <code>any</code> and <code>as</code> gather in a project, and do bugs gather there too?</li>
+<li>What would it cost to check the types only at the borders of a program?</li>
 </ul>
-<p><strong>A master&#39;s-size project:</strong> Take bugs from an open-source JavaScript project and count how many types would have caught.</p>
+<p><strong>A master&#39;s-size project:</strong> Take bugs from an open-source JavaScript project and count how many types would have caught. Decide the rules first: how much effort a person may put into the types, and who judges. Two people should label the same bugs, and you report how often they agree.</p>
+<h2 id="project-a-typed-shopping-cart-step-by-step">Project: a typed shopping cart, step by step<a class="h-anchor" href="#project-a-typed-shopping-cart-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>You will build the heart of a shop: a cart with prices, discount codes and clear errors. The types will do half of the work. For each step, <strong>try it yourself for ten minutes</strong>, then open the solution.</p>
+<p><strong>Step 1: the shapes.</strong> A product has a name and a price. A line in the cart has a product and a quantity. Keep money in whole paise or cents, because decimals pick up tiny errors.</p>
+<details class="answer"><summary>Show step 1</summary>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Product</span> = { <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">paise</span>: <span class="hljs-built_in">number</span> };
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Line</span> = { <span class="hljs-attr">product</span>: <span class="hljs-title class_">Product</span>; <span class="hljs-attr">qty</span>: <span class="hljs-built_in">number</span> };
+<span class="hljs-keyword">const</span> <span class="hljs-attr">pen</span>: <span class="hljs-title class_">Product</span> = { <span class="hljs-attr">id</span>: <span class="hljs-string">&quot;p1&quot;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pen&quot;</span>, <span class="hljs-attr">paise</span>: <span class="hljs-number">1050</span> };
+<span class="hljs-keyword">const</span> <span class="hljs-attr">line</span>: <span class="hljs-title class_">Line</span> = { <span class="hljs-attr">product</span>: pen, <span class="hljs-attr">qty</span>: <span class="hljs-number">2</span> };
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(line.<span class="hljs-property">product</span>.<span class="hljs-property">paise</span> * line.<span class="hljs-property">qty</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">2100</code></pre></div>
+</details>
+<p><strong>Step 2: discounts.</strong> There are two kinds: a percentage, and an amount off when the cart is large enough. How do you make sure that nobody creates a percentage discount with a minimum amount?</p>
+<details class="answer"><summary>Show step 2</summary>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Discount</span> =
+  | { <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;percent&quot;</span>; <span class="hljs-attr">percent</span>: <span class="hljs-built_in">number</span> }
+  | { <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;amount&quot;</span>; <span class="hljs-attr">paise</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">minimum</span>: <span class="hljs-built_in">number</span> };
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">reduction</span>(<span class="hljs-params"><span class="hljs-attr">d</span>: <span class="hljs-title class_">Discount</span>, <span class="hljs-attr">subtotal</span>: <span class="hljs-built_in">number</span></span>): <span class="hljs-built_in">number</span> {
+  <span class="hljs-keyword">switch</span> (d.<span class="hljs-property">kind</span>) {
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;percent&quot;</span>: <span class="hljs-keyword">return</span> <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>(subtotal * d.<span class="hljs-property">percent</span> / <span class="hljs-number">100</span>);
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;amount&quot;</span>: <span class="hljs-keyword">return</span> subtotal &gt;= d.<span class="hljs-property">minimum</span> ? <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(d.<span class="hljs-property">paise</span>, subtotal) : <span class="hljs-number">0</span>;
+  }
+}
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">reduction</span>({ <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;percent&quot;</span>, <span class="hljs-attr">percent</span>: <span class="hljs-number">10</span> }, <span class="hljs-number">2100</span>));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">210</code></pre></div>
+<p>A union with a label for each kind. There is no <code>default</code>, and the checker still knows that every case is covered.</p>
+</details>
+<p><strong>Step 3: results instead of surprises.</strong> Looking up a code can fail. Return a value that says so, and the caller is forced to look.</p>
+<details class="answer"><summary>Show step 3</summary>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Result</span>&lt;T&gt; = { <span class="hljs-attr">ok</span>: <span class="hljs-literal">true</span>; <span class="hljs-attr">value</span>: T } | { <span class="hljs-attr">ok</span>: <span class="hljs-literal">false</span>; <span class="hljs-attr">error</span>: <span class="hljs-built_in">string</span> };
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">find</span>(<span class="hljs-params"><span class="hljs-attr">codes</span>: <span class="hljs-title class_">Record</span>&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">number</span>&gt;, <span class="hljs-attr">code</span>: <span class="hljs-built_in">string</span></span>): <span class="hljs-title class_">Result</span>&lt;<span class="hljs-built_in">number</span>&gt; {
+  <span class="hljs-keyword">const</span> value = codes[code.<span class="hljs-title function_">toUpperCase</span>()];
+  <span class="hljs-keyword">return</span> value === <span class="hljs-literal">undefined</span> ? { <span class="hljs-attr">ok</span>: <span class="hljs-literal">false</span>, <span class="hljs-attr">error</span>: <span class="hljs-string">`No such code: <span class="hljs-subst">${code}</span>`</span> } : { <span class="hljs-attr">ok</span>: <span class="hljs-literal">true</span>, value };
+}
+<span class="hljs-keyword">const</span> r = <span class="hljs-title function_">find</span>({ <span class="hljs-title class_">SAVE10</span>: <span class="hljs-number">10</span> }, <span class="hljs-string">&quot;save5&quot;</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(r.<span class="hljs-property">ok</span> ? r.<span class="hljs-property">value</span> : r.<span class="hljs-property">error</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">No such code: save5</code></pre></div>
+<p><code>r.value</code> cannot be read before <code>r.ok</code> is checked.</p>
+</details>
+<p><strong>Step 4: put it together.</strong></p>
+<details class="answer"><summary>Show the whole program</summary>
+<div class="code-block" data-lang="TypeScript"><pre><code class="hljs language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Product</span> = { <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">paise</span>: <span class="hljs-built_in">number</span> };
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Line</span> = { <span class="hljs-attr">product</span>: <span class="hljs-title class_">Product</span>; <span class="hljs-attr">qty</span>: <span class="hljs-built_in">number</span> };
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Discount</span> =
+  | { <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;percent&quot;</span>; <span class="hljs-attr">percent</span>: <span class="hljs-built_in">number</span> }
+  | { <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;amount&quot;</span>; <span class="hljs-attr">paise</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">minimum</span>: <span class="hljs-built_in">number</span> };
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Result</span>&lt;T&gt; = { <span class="hljs-attr">ok</span>: <span class="hljs-literal">true</span>; <span class="hljs-attr">value</span>: T } | { <span class="hljs-attr">ok</span>: <span class="hljs-literal">false</span>; <span class="hljs-attr">error</span>: <span class="hljs-built_in">string</span> };
+
+<span class="hljs-keyword">const</span> <span class="hljs-attr">CODES</span>: <span class="hljs-title class_">Record</span>&lt;<span class="hljs-built_in">string</span>, <span class="hljs-title class_">Discount</span>&gt; = {
+  <span class="hljs-title class_">SAVE10</span>: { <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;percent&quot;</span>, <span class="hljs-attr">percent</span>: <span class="hljs-number">10</span> },
+  <span class="hljs-title class_">FLAT50</span>: { <span class="hljs-attr">kind</span>: <span class="hljs-string">&quot;amount&quot;</span>, <span class="hljs-attr">paise</span>: <span class="hljs-number">5000</span>, <span class="hljs-attr">minimum</span>: <span class="hljs-number">20000</span> },
+};
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">rupees</span> = (<span class="hljs-params"><span class="hljs-attr">paise</span>: <span class="hljs-built_in">number</span></span>) =&gt; <span class="hljs-string">`Rs <span class="hljs-subst">${(paise / <span class="hljs-number">100</span>).toFixed(<span class="hljs-number">2</span>)}</span>`</span>;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">add</span>(<span class="hljs-params"><span class="hljs-attr">cart</span>: <span class="hljs-keyword">readonly</span> <span class="hljs-title class_">Line</span>[], <span class="hljs-attr">product</span>: <span class="hljs-title class_">Product</span>, <span class="hljs-attr">qty</span>: <span class="hljs-built_in">number</span></span>): <span class="hljs-title class_">Result</span>&lt;<span class="hljs-title class_">Line</span>[]&gt; {
+  <span class="hljs-keyword">if</span> (!<span class="hljs-title class_">Number</span>.<span class="hljs-title function_">isInteger</span>(qty) || qty &lt; <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> { <span class="hljs-attr">ok</span>: <span class="hljs-literal">false</span>, <span class="hljs-attr">error</span>: <span class="hljs-string">`Bad quantity: <span class="hljs-subst">${qty}</span>`</span> };
+  <span class="hljs-keyword">const</span> found = cart.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">l</span>) =&gt;</span> l.<span class="hljs-property">product</span>.<span class="hljs-property">id</span> === product.<span class="hljs-property">id</span>);
+  <span class="hljs-keyword">return</span> {
+    <span class="hljs-attr">ok</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-attr">value</span>: found
+      ? cart.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">l</span>) =&gt;</span> (l === found ? { ...l, <span class="hljs-attr">qty</span>: l.<span class="hljs-property">qty</span> + qty } : l))
+      : [...cart, { product, qty }],
+  };
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">reduction</span>(<span class="hljs-params"><span class="hljs-attr">d</span>: <span class="hljs-title class_">Discount</span>, <span class="hljs-attr">subtotal</span>: <span class="hljs-built_in">number</span></span>): <span class="hljs-built_in">number</span> {
+  <span class="hljs-keyword">switch</span> (d.<span class="hljs-property">kind</span>) {
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;percent&quot;</span>: <span class="hljs-keyword">return</span> <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>(subtotal * d.<span class="hljs-property">percent</span> / <span class="hljs-number">100</span>);
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;amount&quot;</span>: <span class="hljs-keyword">return</span> subtotal &gt;= d.<span class="hljs-property">minimum</span> ? <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(d.<span class="hljs-property">paise</span>, subtotal) : <span class="hljs-number">0</span>;
+  }
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">total</span>(<span class="hljs-params"><span class="hljs-attr">cart</span>: <span class="hljs-keyword">readonly</span> <span class="hljs-title class_">Line</span>[], <span class="hljs-attr">code</span>?: <span class="hljs-built_in">string</span></span>): <span class="hljs-title class_">Result</span>&lt;<span class="hljs-built_in">number</span>&gt; {
+  <span class="hljs-keyword">const</span> subtotal = cart.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, l</span>) =&gt;</span> sum + l.<span class="hljs-property">product</span>.<span class="hljs-property">paise</span> * l.<span class="hljs-property">qty</span>, <span class="hljs-number">0</span>);
+  <span class="hljs-keyword">if</span> (code === <span class="hljs-literal">undefined</span>) <span class="hljs-keyword">return</span> { <span class="hljs-attr">ok</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">value</span>: subtotal };
+  <span class="hljs-keyword">const</span> discount = <span class="hljs-variable constant_">CODES</span>[code.<span class="hljs-title function_">toUpperCase</span>()];
+  <span class="hljs-keyword">if</span> (!discount) <span class="hljs-keyword">return</span> { <span class="hljs-attr">ok</span>: <span class="hljs-literal">false</span>, <span class="hljs-attr">error</span>: <span class="hljs-string">`No such code: <span class="hljs-subst">${code}</span>`</span> };
+  <span class="hljs-keyword">return</span> { <span class="hljs-attr">ok</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">value</span>: subtotal - <span class="hljs-title function_">reduction</span>(discount, subtotal) };
+}
+
+<span class="hljs-keyword">const</span> <span class="hljs-attr">pen</span>: <span class="hljs-title class_">Product</span> = { <span class="hljs-attr">id</span>: <span class="hljs-string">&quot;p1&quot;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pen&quot;</span>, <span class="hljs-attr">paise</span>: <span class="hljs-number">1050</span> };
+<span class="hljs-keyword">const</span> <span class="hljs-attr">book</span>: <span class="hljs-title class_">Product</span> = { <span class="hljs-attr">id</span>: <span class="hljs-string">&quot;b1&quot;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Book&quot;</span>, <span class="hljs-attr">paise</span>: <span class="hljs-number">25000</span> };
+<span class="hljs-keyword">let</span> <span class="hljs-attr">cart</span>: <span class="hljs-title class_">Line</span>[] = [];
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> [product, qty] <span class="hljs-keyword">of</span> [[pen, <span class="hljs-number">2</span>], [book, <span class="hljs-number">1</span>], [pen, <span class="hljs-number">1</span>], [book, <span class="hljs-number">0</span>]] <span class="hljs-keyword">as</span> <span class="hljs-keyword">const</span>) {
+  <span class="hljs-keyword">const</span> r = <span class="hljs-title function_">add</span>(cart, product, qty);
+  <span class="hljs-keyword">if</span> (r.<span class="hljs-property">ok</span>) cart = r.<span class="hljs-property">value</span>;
+  <span class="hljs-keyword">else</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Problem:&quot;</span>, r.<span class="hljs-property">error</span>);
+}
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> l <span class="hljs-keyword">of</span> cart) <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(l.<span class="hljs-property">qty</span>, l.<span class="hljs-property">product</span>.<span class="hljs-property">name</span>, <span class="hljs-title function_">rupees</span>(l.<span class="hljs-property">product</span>.<span class="hljs-property">paise</span> * l.<span class="hljs-property">qty</span>));
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> code <span class="hljs-keyword">of</span> [<span class="hljs-literal">undefined</span>, <span class="hljs-string">&quot;save10&quot;</span>, <span class="hljs-string">&quot;flat50&quot;</span>, <span class="hljs-string">&quot;free&quot;</span>]) {
+  <span class="hljs-keyword">const</span> r = <span class="hljs-title function_">total</span>(cart, code);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(code ?? <span class="hljs-string">&quot;no code&quot;</span>, <span class="hljs-string">&quot;-&gt;&quot;</span>, r.<span class="hljs-property">ok</span> ? <span class="hljs-title function_">rupees</span>(r.<span class="hljs-property">value</span>) : r.<span class="hljs-property">error</span>);
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Problem: Bad quantity: 0
+3 Pen Rs 31.50
+1 Book Rs 250.00
+no code -&gt; Rs 281.50
+save10 -&gt; Rs 253.35
+flat50 -&gt; Rs 231.50
+free -&gt; No such code: free</code></pre></div>
+<p><code>readonly Line[]</code> promises that the function will not change the cart it was given.</p>
+</details>
+<p><strong>Step 5: make it yours.</strong></p>
+<ol>
+<li>Beginner: add <code>remove(cart, id)</code>.</li>
+<li>Confident: add a &quot;buy 2, get 1 free&quot; discount. Let the checker&#39;s errors lead you to every place that must change.</li>
+<li>Advanced: load <code>CODES</code> from a JSON file as <code>unknown</code> and check it before use.</li>
+<li>Master&#39;s: state three rules, such as &quot;a total is never negative&quot;, and test them with thousands of random carts.</li>
+</ol>
+<h2 id="test-yourself">Test yourself<a class="h-anchor" href="#test-yourself" aria-label="Link to this section">#</a></h2>
+<div class="tutor" data-tutor="L:typescript"><div class="tutor-plain"><h3>Values and types</h3><ol><li><p><code>let n = 5;</code> Which type does <code>n</code> get?</p><details class="answer"><summary>Show answer</summary><span><code>number</code>. The type is inferred from the value.</span></details></li><li><p><code>let n = 5; n = &quot;six&quot;;</code> When do you see the problem?</p><details class="answer"><summary>Show answer</summary><span>While typing, before the program runs. The checker compares <code>string</code> with <code>number</code> without running anything.</span></details></li><li><p>What is left of the types when the program runs?</p><details class="answer"><summary>Show answer</summary><span>Nothing. The notes are removed. What runs is plain JavaScript.</span></details></li></ol><h3>Functions and objects</h3><ol><li><p>What does the <code>?</code> in <code>author?: string</code> mean?</p><details class="answer"><summary>Show answer</summary><span>The field may be missing. Optional: the type becomes <code>string | undefined</code>.</span></details></li><li><p><code>list</code> is <code>string[]</code>. Which type is <code>list.length</code>?</p><details class="answer"><summary>Show answer</summary><span><code>number</code>. The length is a count.</span></details></li><li><p>What does <code>undefined ?? &quot;x&quot;</code> give?</p><details class="answer"><summary>Show answer</summary><span><code>x</code>. It uses the right side if the left is <code>null</code> or <code>undefined</code>.</span></details></li></ol><h3>Unions and narrowing</h3><ol><li><p><code>id: string | number</code>. Why is <code>id.toUpperCase()</code> an error?</p><details class="answer"><summary>Show answer</summary><span><code>id</code> might be a number. Only what all members share is allowed until you narrow it.</span></details></li><li><p>After <code>if (typeof id === &quot;string&quot;) return;</code> which type is left?</p><pre><code>function f(id: string | number) {
+  if (typeof id === &quot;string&quot;) return;
+  id;
+}</code></pre><details class="answer"><summary>Show answer</summary><span><code>number</code>. Text has returned, so only <code>number</code> remains.</span></details></li><li><p>What does assigning to <code>const missed: never = o</code> check?</p><details class="answer"><summary>Show answer</summary><span>That every case was handled. <code>o</code> fits <code>never</code> only if no case is left. A forgotten case gives an error.</span></details></li></ol><h3>Outside data</h3><ol><li><p>What does <code>JSON.parse(text) as Book</code> check while running?</p><details class="answer"><summary>Show answer</summary><span>Nothing. <code>as</code> only silences the checker. Wrong data goes straight through.</span></details></li><li><p>Which type forces you to look before you use a value?</p><details class="answer"><summary>Show answer</summary><span><code>unknown</code>. <code>unknown</code> accepts everything and allows nothing until you narrow it.</span></details></li><li><p>What does the return type <code>x is Book</code> add to a plain <code>boolean</code>?</p><details class="answer"><summary>Show answer</summary><span>The checker narrows <code>x</code> when the answer is true. It links the answer to the type. The test inside must still be correct.</span></details></li></ol><h3>Generics</h3><ol><li><p><code>function first&lt;T&gt;(xs: T[]): T | undefined</code>. What is <code>T</code> in <code>first([&quot;a&quot;])</code>?</p><details class="answer"><summary>Show answer</summary><span><code>string</code>. <code>T</code> is filled in from the argument.</span></details></li><li><p>Which signature does not need its type parameter?</p><details class="answer"><summary>Show answer</summary><span><code>function log&lt;T&gt;(x: T): void</code>. A parameter that appears once connects nothing. <code>unknown</code> would do.</span></details></li><li><p><code>type P = Partial&lt;{ a: number }&gt;</code>. Which value does not fit?</p><details class="answer"><summary>Show answer</summary><span><code>{ a: &quot;1&quot; }</code>. Fields become optional, but their types stay.</span></details></li></ol><h3>Soundness</h3><ol><li><p>What does it mean that a type system is unsound?</p><details class="answer"><summary>Show answer</summary><span>A checked program can still have a type error while running. Sound means &quot;passes&quot; implies &quot;no type errors&quot;. TypeScript gives that up on purpose.</span></details></li><li><p>Why does TypeScript allow a <code>Cat[]</code> to be used as <code>object[]</code>?</p><details class="answer"><summary>Show answer</summary><span>Forbidding it would reject much ordinary JavaScript. It is a trade: usefulness on existing code instead of a guarantee.</span></details></li><li><p>Two ids are both <code>number</code>. What stops you from mixing them up?</p><details class="answer"><summary>Show answer</summary><span>A brand on the type. An alias is only another name. A brand adds a field to the type, so the shapes differ.</span></details></li></ol></div><script type="application/json">{"topic":"TypeScript","skills":[{"name":"Values and types","at":"values-names-and-types","qs":[{"id":"316e603555","q":"\u003ccode>let n = 5;\u003c/code> Which type does \u003ccode>n\u003c/code> get?","code":"","right":"","wrong":[],"typed":["number"],"hint":"There is no note. What can the checker see on the right?","why":"The type is inferred from the value."},{"id":"5c78d23cbc","q":"\u003ccode>let n = 5; n = &quot;six&quot;;\u003c/code> When do you see the problem?","code":"","right":"While typing, before the program runs","wrong":["When the line runs","Never"],"typed":[],"hint":"What does the checker do, and when does it do it?","why":"The checker compares \u003ccode>string\u003c/code> with \u003ccode>number\u003c/code> without running anything."},{"id":"ed990dc7b5","q":"What is left of the types when the program runs?","code":"","right":"Nothing","wrong":["Everything","Only types of functions"],"typed":[],"hint":"What language does Node or the browser actually run?","why":"The notes are removed. What runs is plain JavaScript."}]},{"name":"Functions and objects","at":"objects","qs":[{"id":"140c21645d","q":"What does the \u003ccode>?\u003c/code> in \u003ccode>author?: string\u003c/code> mean?","code":"","right":"The field may be missing","wrong":["The field may have any type","The field is private"],"typed":[],"hint":"Does it change the kind of value, or whether there is one?","why":"Optional: the type becomes \u003ccode>string | undefined\u003c/code>."},{"id":"7924458f96","q":"\u003ccode>list\u003c/code> is \u003ccode>string[]\u003c/code>. Which type is \u003ccode>list.length\u003c/code>?","code":"","right":"","wrong":[],"typed":["number"],"hint":"It answers &quot;how many?&quot;.","why":"The length is a count."},{"id":"223a3443eb","q":"What does \u003ccode>undefined ?? &quot;x&quot;\u003c/code> give?","code":"","right":"","wrong":[],"typed":["x"],"hint":"When does \u003ccode>??\u003c/code> use its right side?","why":"It uses the right side if the left is \u003ccode>null\u003c/code> or \u003ccode>undefined\u003c/code>."}]},{"name":"Unions and narrowing","at":"either-this-or-that","qs":[{"id":"70f5eea950","q":"\u003ccode>id: string | number\u003c/code>. Why is \u003ccode>id.toUpperCase()\u003c/code> an error?","code":"","right":"\u003ccode>id\u003c/code> might be a number","wrong":["\u003ccode>toUpperCase\u003c/code> does not exist","Unions cannot be used"],"typed":[],"hint":"Does every member of the union have this method?","why":"Only what all members share is allowed until you narrow it."},{"id":"850b25f5bc","q":"After \u003ccode>if (typeof id === &quot;string&quot;) return;\u003c/code> which type is left?","code":"function f(id: string | number) {\n  if (typeof id === \"string\") return;\n  id;\n}","right":"","wrong":[],"typed":["number"],"hint":"Cross out what has already left the function.","why":"Text has returned, so only \u003ccode>number\u003c/code> remains."},{"id":"7bd7041539","q":"What does assigning to \u003ccode>const missed: never = o\u003c/code> check?","code":"","right":"That every case was handled","wrong":["That \u003ccode>o\u003c/code> is not null","That \u003ccode>o\u003c/code> is a constant"],"typed":[],"hint":"Which values does the type \u003ccode>never\u003c/code> have? When does \u003ccode>o\u003c/code> fit it?","why":"\u003ccode>o\u003c/code> fits \u003ccode>never\u003c/code> only if no case is left. A forgotten case gives an error."}]},{"name":"Outside data","at":"data-from-outside","qs":[{"id":"a385303572","q":"What does \u003ccode>JSON.parse(text) as Book\u003c/code> check while running?","code":"","right":"Nothing","wrong":["The names of the fields","The names and types of the fields"],"typed":[],"hint":"Is \u003ccode>as\u003c/code> a test or a promise?","why":"\u003ccode>as\u003c/code> only silences the checker. Wrong data goes straight through."},{"id":"b6e3015123","q":"Which type forces you to look before you use a value?","code":"","right":"","wrong":[],"typed":["unknown"],"hint":"Two types accept everything. One turns checking off, the other demands proof.","why":"\u003ccode>unknown\u003c/code> accepts everything and allows nothing until you narrow it."},{"id":"47025d25a6","q":"What does the return type \u003ccode>x is Book\u003c/code> add to a plain \u003ccode>boolean\u003c/code>?","code":"","right":"The checker narrows \u003ccode>x\u003c/code> when the answer is true","wrong":["It checks \u003ccode>x\u003c/code> by itself","It converts \u003ccode>x\u003c/code> to a Book"],"typed":[],"hint":"What does the caller know after \u003ccode>if (isBook(x))\u003c/code>?","why":"It links the answer to the type. The test inside must still be correct."}]},{"name":"Generics","at":"generics","qs":[{"id":"14537caecc","q":"\u003ccode>function first&lt;T&gt;(xs: T[]): T | undefined\u003c/code>. What is \u003ccode>T\u003c/code> in \u003ccode>first([&quot;a&quot;])\u003c/code>?","code":"","right":"","wrong":[],"typed":["string"],"hint":"What are the items of that list?","why":"\u003ccode>T\u003c/code> is filled in from the argument."},{"id":"d463cb28f4","q":"Which signature does not need its type parameter?","code":"","right":"\u003ccode>function log&lt;T&gt;(x: T): void\u003c/code>","wrong":["\u003ccode>function same&lt;T&gt;(x: T): T\u003c/code>","\u003ccode>function pair&lt;T&gt;(a: T, b: T): T[]\u003c/code>"],"typed":[],"hint":"Count how often \u003ccode>T\u003c/code> appears in each.","why":"A parameter that appears once connects nothing. \u003ccode>unknown\u003c/code> would do."},{"id":"80e055a3cb","q":"\u003ccode>type P = Partial&lt;{ a: number }&gt;\u003c/code>. Which value does not fit?","code":"","right":"\u003ccode>{ a: &quot;1&quot; }\u003c/code>","wrong":["\u003ccode>{}\u003c/code>","\u003ccode>{ a: 1 }\u003c/code>"],"typed":[],"hint":"\u003ccode>Partial\u003c/code> changes one thing about each field. Is it the type?","why":"Fields become optional, but their types stay."}]},{"name":"Soundness","at":"the-checker-is-allowed-to-be-wrong","qs":[{"id":"14437cda52","q":"What does it mean that a type system is unsound?","code":"","right":"A checked program can still have a type error while running","wrong":["It reports errors that do not exist","It has bugs"],"typed":[],"hint":"Which direction fails: missed problems or false alarms?","why":"Sound means &quot;passes&quot; implies &quot;no type errors&quot;. TypeScript gives that up on purpose."},{"id":"cc41812c29","q":"Why does TypeScript allow a \u003ccode>Cat[]\u003c/code> to be used as \u003ccode>object[]\u003c/code>?","code":"","right":"Forbidding it would reject much ordinary JavaScript","wrong":["It is a mistake that will be fixed","It is always safe"],"typed":[],"hint":"What was the language made to describe?","why":"It is a trade: usefulness on existing code instead of a guarantee."},{"id":"642d86dd7b","q":"Two ids are both \u003ccode>number\u003c/code>. What stops you from mixing them up?","code":"","right":"A brand on the type","wrong":["Two type aliases for \u003ccode>number\u003c/code>","\u003ccode>const\u003c/code>"],"typed":[],"hint":"Types fit by shape here. What makes two shapes differ?","why":"An alias is only another name. A brand adds a field to the type, so the shapes differ."}]}]}</script></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
@@ -108,7 +397,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/2012.html">2012</a></dd></div><div><dt>Made by</dt><dd>Anders Hejlsberg&#39;s team at Microsoft</dd></div><div><dt>Types</dt><dd>static, gradual</dd></div><div><dt>How it runs</dt><dd>translated to JavaScript</dd></div><div><dt>Files</dt><dd><code>.ts, .tsx</code></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#run-your-first-program">Run your first program</a></li><li class="toc-4"><a href="#values-names-and-types">Values, names and types</a></li><li class="toc-4"><a href="#choices-and-loops">Choices and loops</a></li><li class="toc-4"><a href="#functions">Functions</a></li><li class="toc-4"><a href="#objects">Objects</a></li><li class="toc-4"><a href="#reading-an-error-message">Reading an error message</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#either-this-or-that">Either this or that</a></li><li class="toc-4"><a href="#make-wrong-states-impossible">Make wrong states impossible</a></li><li class="toc-4"><a href="#data-from-outside">Data from outside</a></li><li class="toc-4"><a href="#turn-on-strict-mode">Turn on strict mode</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#generics">Generics</a></li><li class="toc-4"><a href="#types-made-from-types">Types made from types</a></li><li class="toc-4"><a href="#types-that-fit-by-shape">Types that fit by shape</a></li><li class="toc-4"><a href="#move-an-old-project-over">Move an old project over</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#the-checker-is-allowed-to-be-wrong">The checker is allowed to be wrong</a></li><li class="toc-4"><a href="#gradual-typing">Gradual typing</a></li><li class="toc-4"><a href="#a-programming-language-inside-the-types">A programming language inside the types</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-a-typed-shopping-cart-step-by-step">Project: a typed shopping cart, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/2012.html">2012</a></dd></div><div><dt>Made by</dt><dd>Anders Hejlsberg&#39;s team at Microsoft</dd></div><div><dt>Types</dt><dd>static, gradual</dd></div><div><dt>How it runs</dt><dd>translated to JavaScript</dd></div><div><dt>Files</dt><dd><code>.ts, .tsx</code></dd></div></dl>
 <h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/frontend.html" data-book="F:frontend" title="Everything you see and touch on a website."><span class="chip-title">Front-end development</span></a><a class="chip chip-topic" href="../fields/full-stack.html" data-book="F:full-stack" title="Building the whole app yourself, from button to database."><span class="chip-title">Full-stack development</span></a><a class="chip chip-topic" href="../fields/llm-engineering.html" data-book="F:llm-engineering" title="Building useful apps on top of large language models."><span class="chip-title">LLM and AI engineering</span></a><a class="chip chip-topic" href="../fields/software-engineering.html" data-book="F:software-engineering" title="Building software with other people that still works years later."><span class="chip-title">Software engineering</span></a><a class="chip chip-topic" href="../fields/testing-qa.html" data-book="F:testing-qa" title="Finding problems before your users do."><span class="chip-title">Testing and quality assurance</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/python.html" data-book="L:python" title="Reads almost like English, and is the first language of AI and data."><span class="chip-title">Python</span></a><a class="chip chip-topic" href="../languages/javascript.html" data-book="L:javascript" title="The language built into every web browser."><span class="chip-title">JavaScript</span></a><a class="chip chip-topic" href="../languages/ruby.html" data-book="L:ruby" title="A language designed to make programmers happy."><span class="chip-title">Ruby</span></a><a class="chip chip-topic" href="../languages/php.html" data-book="L:php" title="Mix a little code into a web page and the server fills in the rest."><span class="chip-title">PHP</span></a><a class="chip chip-topic" href="../languages/perl.html" data-book="L:perl" title="The text-processing workhorse of early web and Unix work."><span class="chip-title">Perl</span></a><a class="chip chip-topic" href="../languages/lua.html" data-book="L:lua" title="A tiny language that lives inside other programs."><span class="chip-title">Lua</span></a><a class="chip chip-topic" href="../languages/bash.html" data-book="L:bash" title="The language you type into a terminal, saved in a file."><span class="chip-title">Bash and shell</span></a><a class="chip chip-topic" href="../languages/powershell.html" data-book="L:powershell" title="A shell that passes real objects between commands instead of plain text."><span class="chip-title">PowerShell</span></a><a class="chip chip-topic" href="../languages/awk.html" data-book="L:awk" title="One-line programs for text arranged in columns."><span class="chip-title">AWK</span></a><a class="chip chip-topic" href="../languages/tcl.html" data-book="L:tcl" title="A simple command language for controlling other tools."><span class="chip-title">Tcl</span></a><a class="chip chip-topic" href="../languages/groovy.html" data-book="L:groovy" title="A relaxed, script-like cousin of Java."><span class="chip-title">Groovy</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-G" href="../books/G3.html" data-book="G3">

@@ -3,7 +3,6 @@ node_modules/
 
 # Local tools and caches
 .vercel/
-.amplify-hosting/
 .cache/
 *.log
 npm-debug.log*

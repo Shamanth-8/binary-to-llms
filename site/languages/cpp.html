@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
-<script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/rust.html" data-prev="languages/c.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -44,8 +44,9 @@
 <article class="topic-page">
 <header class="topic-head"><h1>C++</h1><p class="lead">C with classes, templates and a large toolbox, for big programs that must be fast.</p></header>
 <nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p class="climb-tutor"><a class="btn btn-accent" href="#test-yourself">Find my level</a> Already know some C++? Five questions tell you where to start.</p>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>Stroustrup wanted the speed of C with better ways to organise large programs. C++ added classes, then templates, then smart pointers that clean up memory for you. It is one of the largest languages in use, and most teams agree on a smaller set of features to stick to.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Many of the biggest video games, web browsers and film effects tools are built in C++.</p>
 </blockquote>
@@ -73,34 +74,425 @@
 <li>Long compile times and difficult error messages</li>
 </ul>
 <h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
-<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<p>This page is a complete course. You do not need to know C first. Read one lesson, type its code yourself, and answer each &quot;Predict&quot; question before you open the answer. Guessing first, even wrongly, is what makes it stick.</p>
 <h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<h4 id="from-text-to-a-running-program">From text to a running program<a class="h-anchor" href="#from-text-to-a-running-program" aria-label="Link to this section">#</a></h4>
+<p>A computer&#39;s chip cannot read C++. A <strong>compiler</strong> translates your file into the numbers the chip understands. You write, you compile, you run.</p>
 <ol>
-<li>Install it and run the example above</li>
-<li>Change one line, guess what will happen, then run it again</li>
-<li>Learn variables, choices, loops and functions</li>
-<li>Read three error messages slowly and fix what they point at</li>
+<li>Get a compiler. Linux: install <code>g++</code>. Mac: type <code>xcode-select --install</code> in the Terminal. Windows: install Visual Studio Community and tick &quot;Desktop development with C++&quot;, or install WSL and then <code>g++</code> inside it.</li>
+<li>Save this as <code>hello.cpp</code>:</li>
 </ol>
-<p><strong>Build this first:</strong> A small inventory program that stores items in a vector and sorts them by price.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::cout &lt;&lt; <span class="hljs-string">&quot;Hello\n&quot;</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hello</code></pre></div>
+<ol start="3">
+<li>In a terminal, in the same folder: <code>g++ -std=c++20 -Wall -Wextra hello.cpp -o hello</code></li>
+<li>Run it: <code>./hello</code></li>
+</ol>
+<p><code>#include &lt;iostream&gt;</code> brings in printing and reading. Every program starts at <code>main</code>. <code>std::cout</code> is the screen, and <code>&lt;&lt;</code> sends things to it. <code>std::</code> means &quot;from the standard library&quot;. <code>\n</code> starts a new line. <code>-Wall -Wextra</code> asks for warnings: read every one.</p>
+<h4 id="values-and-names">Values and names<a class="h-anchor" href="#values-and-names" aria-label="Link to this section">#</a></h4>
+<p>A <strong>variable</strong> is a named box in memory. In C++ each box has a <strong>type</strong> that never changes.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Boxes in a kitchen: an egg tray holds eggs, a bottle holds milk. You can swap the eggs for other eggs, but you cannot pour milk into the egg tray.</p>
+</blockquote>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-type">int</span> price = <span class="hljs-number">40</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">double</span> rate = <span class="hljs-number">0.18</span>;
+std::string name = <span class="hljs-string">&quot;Asha&quot;</span>;
+<span class="hljs-type">bool</span> member = <span class="hljs-literal">true</span>;
+<span class="hljs-keyword">auto</span> total = price * <span class="hljs-number">3</span>;
+price = <span class="hljs-number">99</span>;
+std::cout &lt;&lt; name &lt;&lt; <span class="hljs-string">&quot; pays &quot;</span> &lt;&lt; total &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; member &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+std::cout &lt;&lt; <span class="hljs-number">7</span> / <span class="hljs-number">2</span> &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; <span class="hljs-number">7</span> / <span class="hljs-number">2.0</span> &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; rate &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Asha pays 120 1
+3 3.5 0.18</code></pre></div>
+<p>(From here on, short pieces like this one go inside <code>main</code>.)</p>
+<p><code>int</code> is a whole number, <code>double</code> a decimal, <code>std::string</code> text, <code>bool</code> yes or no (printed as 1 or 0). <code>auto</code> says &quot;work out the type from the value&quot;. <code>const</code> seals the box. Two whole numbers divide to a whole number and drop the rest.</p>
+<p><strong>Predict:</strong> <code>int x; std::cout &lt;&lt; x;</code> What is printed? <details class="answer"><summary>Show answer</summary><span>nobody knows. A plain <code>int</code> is not cleaned for you, and reading it is an error. Write <code>int x{};</code> or <code>int x = 0;</code>.</span></details></p>
+<h4 id="choices-and-loops">Choices and loops<a class="h-anchor" href="#choices-and-loops" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp">std::vector&lt;<span class="hljs-type">int</span>&gt; marks{<span class="hljs-number">35</span>, <span class="hljs-number">72</span>, <span class="hljs-number">95</span>};
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> m : marks) {
+    <span class="hljs-keyword">if</span> (m &gt;= <span class="hljs-number">90</span>) {
+        std::cout &lt;&lt; m &lt;&lt; <span class="hljs-string">&quot; excellent\n&quot;</span>;
+    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (m &gt;= <span class="hljs-number">50</span>) {
+        std::cout &lt;&lt; m &lt;&lt; <span class="hljs-string">&quot; pass\n&quot;</span>;
+    } <span class="hljs-keyword">else</span> {
+        std::cout &lt;&lt; m &lt;&lt; <span class="hljs-string">&quot; try again\n&quot;</span>;
+    }
+}
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">3</span>; i &gt; <span class="hljs-number">0</span>; --i) std::cout &lt;&lt; i &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;
+std::cout &lt;&lt; <span class="hljs-string">&quot;go\n&quot;</span>;</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">35 try again
+72 pass
+95 excellent
+3 2 1 go</code></pre></div>
+<p>The first loop reads &quot;for each <code>m</code> in <code>marks</code>&quot;. The second has three parts: start, continue while, step. Compare with <code>==</code>: a single <code>=</code> stores a value.</p>
+<p><strong>Predict:</strong> swap the first two tests, so that <code>m &gt;= 50</code> comes first. What does 95 print? <details class="answer"><summary>Show answer</summary><span>&quot;pass&quot;. The first true branch wins.</span></details></p>
+<h4 id="vectors-and-text">Vectors and text<a class="h-anchor" href="#vectors-and-text" aria-label="Link to this section">#</a></h4>
+<p>A <code>std::vector</code> is a row of values that can grow. It is the container to use unless you have a reason not to.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp">std::vector&lt;std::string&gt; fruits{<span class="hljs-string">&quot;mango&quot;</span>, <span class="hljs-string">&quot;apple&quot;</span>};
+fruits.<span class="hljs-built_in">push_back</span>(<span class="hljs-string">&quot;banana&quot;</span>);
+std::cout &lt;&lt; fruits[<span class="hljs-number">0</span>] &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; fruits.<span class="hljs-built_in">back</span>() &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; fruits.<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+std::string s = fruits[<span class="hljs-number">1</span>] + <span class="hljs-string">&quot;!&quot;</span>;
+std::cout &lt;&lt; s &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; s.<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">mango banana 3
+apple! 6</code></pre></div>
+<p>Counting starts at 0. <code>fruits[9]</code> is not checked: it reads memory that is not yours. <code>fruits.at(9)</code> checks and reports an error. While you learn, use <code>at</code>.</p>
+<h4 id="functions">Functions<a class="h-anchor" href="#functions" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">with_copy</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span> </span>{ n += <span class="hljs-number">1</span>; <span class="hljs-keyword">return</span> n; }
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">with_reference</span><span class="hljs-params">(<span class="hljs-type">int</span>&amp; n)</span> </span>{ n += <span class="hljs-number">1</span>; }
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">greet</span><span class="hljs-params">(<span class="hljs-type">const</span> std::string&amp; name)</span> </span>{ std::cout &lt;&lt; <span class="hljs-string">&quot;Hi &quot;</span> &lt;&lt; name &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>; }
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">int</span> x = <span class="hljs-number">5</span>;
+    <span class="hljs-built_in">with_copy</span>(x);
+    std::cout &lt;&lt; x &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+    <span class="hljs-built_in">with_reference</span>(x);
+    std::cout &lt;&lt; x &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+    <span class="hljs-built_in">greet</span>(<span class="hljs-string">&quot;Ravi&quot;</span>);
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">5
+6
+Hi Ravi</code></pre></div>
+<p>Normally a function gets a <strong>copy</strong>. The <code>&amp;</code> after a type makes a <strong>reference</strong>: another name for the same box, so changes reach the original.</p>
+<p>A rule that serves well: small things (<code>int</code>, <code>double</code>) as a copy, large things you only read as <code>const T&amp;</code>, and <code>T&amp;</code> when changing the original is the purpose.</p>
+<p><strong>Predict:</strong> you pass a vector with a million items as <code>std::vector&lt;int&gt; v</code>. What is wrong? <details class="answer"><summary>Show answer</summary><span>nothing breaks, but all million items are copied at every call. Write <code>const std::vector&lt;int&gt;&amp; v</code>.</span></details></p>
+<h4 id="reading-an-error-message">Reading an error message<a class="h-anchor" href="#reading-an-error-message" aria-label="Link to this section">#</a></h4>
+<p>Compile errors in C++ can run to a hundred lines. Fix <strong>only the first one</strong>, then compile again: the rest are often echoes.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Message</th>
+<th>What it means</th>
+</tr></thead>
+<tbody><tr><td><code>expected &#39;;&#39; before ...</code></td>
+<td>the line above has no semicolon</td>
+</tr>
+<tr><td><code>&#39;x&#39; was not declared in this scope</code></td>
+<td>misspelt, or a missing <code>#include</code> or <code>std::</code></td>
+</tr>
+<tr><td><code>undefined reference to ...</code></td>
+<td>declared but never written, or a file is missing from the compile command</td>
+</tr>
+<tr><td><code>Segmentation fault</code> while running</td>
+<td>the program touched memory that is not its own</td>
+</tr>
+</tbody></table></div>
+<p><strong>You are ready for level 2 when</strong> you can write, without looking, a function that returns the largest number in a vector.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Use the standard containers</li>
-<li>Let objects clean up after themselves</li>
-<li>Pass by value, reference and pointer</li>
-</ul>
+<h4 id="classes-that-keep-their-promises">Classes that keep their promises<a class="h-anchor" href="#classes-that-keep-their-promises" aria-label="Link to this section">#</a></h4>
+<p>A <strong>class</strong> joins data with the only functions allowed to touch it. So a rule, such as &quot;the balance is never negative&quot;, is enforced in one place.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdexcept&gt;</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Account</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-keyword">explicit</span> <span class="hljs-title">Account</span><span class="hljs-params">(<span class="hljs-type">int</span> start)</span> : balance_{</span>start} {
+        <span class="hljs-keyword">if</span> (start &lt; <span class="hljs-number">0</span>) <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;negative start&quot;</span>);
+    }
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">withdraw</span><span class="hljs-params">(<span class="hljs-type">int</span> amount)</span> </span>{
+        <span class="hljs-keyword">if</span> (amount &gt; balance_) <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">runtime_error</span>(<span class="hljs-string">&quot;not enough money&quot;</span>);
+        balance_ -= amount;
+    }
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">balance</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> balance_; }
+
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-type">int</span> balance_;
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    Account a{<span class="hljs-number">100</span>};
+    a.<span class="hljs-built_in">withdraw</span>(<span class="hljs-number">30</span>);
+    <span class="hljs-keyword">try</span> {
+        a.<span class="hljs-built_in">withdraw</span>(<span class="hljs-number">500</span>);
+    } <span class="hljs-built_in">catch</span> (<span class="hljs-type">const</span> std::exception&amp; e) {
+        std::cout &lt;&lt; <span class="hljs-string">&quot;Problem: &quot;</span> &lt;&lt; e.<span class="hljs-built_in">what</span>() &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+    }
+    std::cout &lt;&lt; a.<span class="hljs-built_in">balance</span>() &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Problem: not enough money
+70</code></pre></div>
+<p>The function with the class&#39;s own name is the <strong>constructor</strong>, which sets up a new object. <code>const</code> after <code>balance()</code> promises that asking changes nothing. <code>throw</code> reports an error, and <code>catch</code> handles it.</p>
+<h4 id="objects-that-clean-up-after-themselves">Objects that clean up after themselves<a class="h-anchor" href="#objects-that-clean-up-after-themselves" aria-label="Link to this section">#</a></h4>
+<p>This is the most important idea in C++. When an object goes out of scope (at its closing bracket), its <strong>destructor</strong> runs by itself, even if an error is thrown. So tie every resource to an object: memory, files, locks. The idea is called <strong>RAII</strong>.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;memory&gt;</span></span>
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Door</span> {
+    <span class="hljs-built_in">Door</span>() { std::cout &lt;&lt; <span class="hljs-string">&quot;open\n&quot;</span>; }
+    ~<span class="hljs-built_in">Door</span>() { std::cout &lt;&lt; <span class="hljs-string">&quot;close\n&quot;</span>; }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    {
+        <span class="hljs-keyword">auto</span> d = std::<span class="hljs-built_in">make_unique</span>&lt;Door&gt;();
+        std::cout &lt;&lt; <span class="hljs-string">&quot;inside\n&quot;</span>;
+    }
+    std::cout &lt;&lt; <span class="hljs-string">&quot;after\n&quot;</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">open
+inside
+close
+after</code></pre></div>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A hotel door that locks itself when you walk out. You cannot forget it, not even when you run out because of a fire alarm.</p>
+</blockquote>
+<p><code>std::unique_ptr</code> owns one object and deletes it at the end. <code>std::shared_ptr</code> counts its owners, and the last one deletes. With these and <code>std::vector</code>, you should almost never write <code>new</code> or <code>delete</code> yourself.</p>
+<p><strong>Predict:</strong> you write <code>auto e = d;</code> for a <code>unique_ptr</code>. What happens? <details class="answer"><summary>Show answer</summary><span>it does not compile. There can be only one owner. <code>std::move(d)</code> hands the ownership over, and <code>d</code> is empty afterwards.</span></details></p>
+<h4 id="the-standard-library-does-the-work">The standard library does the work<a class="h-anchor" href="#the-standard-library-does-the-work" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::vector&lt;<span class="hljs-type">int</span>&gt; v{<span class="hljs-number">5</span>, <span class="hljs-number">2</span>, <span class="hljs-number">9</span>, <span class="hljs-number">2</span>};
+    std::<span class="hljs-built_in">sort</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>());
+    <span class="hljs-keyword">auto</span> big = std::<span class="hljs-built_in">count_if</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>(), [](<span class="hljs-type">int</span> n) { <span class="hljs-keyword">return</span> n &gt; <span class="hljs-number">2</span>; });
+    std::cout &lt;&lt; v.<span class="hljs-built_in">front</span>() &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; v.<span class="hljs-built_in">back</span>() &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; big &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+
+    std::map&lt;std::string, <span class="hljs-type">int</span>&gt; count;
+    <span class="hljs-keyword">for</span> (std::string w : {<span class="hljs-string">&quot;to&quot;</span>, <span class="hljs-string">&quot;be&quot;</span>, <span class="hljs-string">&quot;to&quot;</span>}) ++count[w];
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; [word, n] : count) std::cout &lt;&lt; word &lt;&lt; <span class="hljs-string">&quot;=&quot;</span> &lt;&lt; n &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;
+    std::cout &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">2 9 2
+be=1 to=2</code></pre></div>
+<p><code>[](int n) { return n &gt; 2; }</code> is a <strong>lambda</strong>, a small function without a name. <code>std::map</code> keeps its keys sorted, and <code>std::unordered_map</code> is usually faster when order does not matter.</p>
+<blockquote class="callout callout-warn"><p><strong>Warning:</strong> Adding to a vector can move it to a new place in memory. References and iterators to its items then point at the old place. Do not hold on to them while you add.</p>
+</blockquote>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Templates and concepts</li>
-<li>Move semantics</li>
-<li>Threads and atomics</li>
-</ul>
+<h4 id="moving-instead-of-copying">Moving instead of copying<a class="h-anchor" href="#moving-instead-of-copying" aria-label="Link to this section">#</a></h4>
+<p>Copying a vector copies all its items. <strong>Moving</strong> takes over its inner pointer and leaves the old one empty, which is quick for any size.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">a</span><span class="hljs-params">(<span class="hljs-number">1000</span>, <span class="hljs-number">7</span>)</span></span>;
+std::vector&lt;<span class="hljs-type">int</span>&gt; b = std::<span class="hljs-built_in">move</span>(a);
+std::cout &lt;&lt; b.<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; a.<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">1000 0</code></pre></div>
+<p><code>std::move</code> moves nothing by itself. It only marks <code>a</code> as &quot;may be emptied&quot;, and the vector&#39;s <strong>move constructor</strong> does the work. In general, a moved-from object of the standard library is valid but in an unspecified state: give it a new value or let it go. (For vectors made this way, empty is guaranteed.)</p>
+<p>If your class has only members that manage themselves, write no copy, move or destructor at all. This is the <strong>rule of zero</strong>. If you need one of the five, think about all five.</p>
+<h4 id="templates-and-concepts">Templates and concepts<a class="h-anchor" href="#templates-and-concepts" aria-label="Link to this section">#</a></h4>
+<p>A <strong>template</strong> is a pattern from which the compiler makes a real function for each type used. A <strong>concept</strong> states what the type must be able to do, and turns a page of errors into one line.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;concepts&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+
+<span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-keyword">concept</span> Addable = <span class="hljs-built_in">requires</span>(T a, T b) {
+    { a + b } -&gt; std::convertible_to&lt;T&gt;;
+};
+
+<span class="hljs-keyword">template</span> &lt;Addable T&gt;
+<span class="hljs-function">T <span class="hljs-title">sum</span><span class="hljs-params">(T a, T b)</span> </span>{ <span class="hljs-keyword">return</span> a + b; }
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::cout &lt;&lt; <span class="hljs-built_in">sum</span>(<span class="hljs-number">2</span>, <span class="hljs-number">3</span>) &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; <span class="hljs-built_in">sum</span>(std::<span class="hljs-built_in">string</span>(<span class="hljs-string">&quot;ab&quot;</span>), std::<span class="hljs-built_in">string</span>(<span class="hljs-string">&quot;c&quot;</span>)) &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">5 abc</code></pre></div>
+<p>There is no cost while running, because each version is as good as one written by hand. You pay in compile time and program size.</p>
+<h4 id="threads">Threads<a class="h-anchor" href="#threads" aria-label="Link to this section">#</a></h4>
+<p>Two threads that touch the same variable at once, one of them writing, make a <strong>data race</strong>: the program then has no defined meaning. Protect shared data with a mutex, or use an atomic for one simple value.</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;mutex&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;thread&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">long</span> count = <span class="hljs-number">0</span>;
+    std::mutex m;
+    {
+        std::vector&lt;std::jthread&gt; threads;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> t = <span class="hljs-number">0</span>; t &lt; <span class="hljs-number">4</span>; ++t) {
+            threads.<span class="hljs-built_in">emplace_back</span>([&amp;] {
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10000</span>; ++i) {
+                    std::scoped_lock <span class="hljs-built_in">lock</span>(m);
+                    ++count;
+                }
+            });
+        }
+    }
+    std::cout &lt;&lt; count &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">40000</code></pre></div>
+<p><code>scoped_lock</code> unlocks at its closing bracket, and <code>jthread</code> waits for its thread to finish at its own. That is RAII again.</p>
+<p><strong>Predict:</strong> why are the inner brackets around <code>threads</code> there? <details class="answer"><summary>Show answer</summary><span>at their end the <code>jthread</code> objects are destroyed, which waits for all of them. Without the brackets, <code>count</code> would be printed while threads were still working.</span></details></p>
+<h4 id="find-bugs-and-measure">Find bugs and measure<a class="h-anchor" href="#find-bugs-and-measure" aria-label="Link to this section">#</a></h4>
+<p>Test with <code>-fsanitize=address,undefined</code>, and separately with <code>-fsanitize=thread</code>. Measure speed with <code>-O2</code>, never without it. A profiler such as <code>perf</code> shows where time goes. Often the winner is memory layout: a vector of values beats a list of scattered nodes, because the processor&#39;s cache loads neighbours together.</p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
+<h4 id="zero-overhead-and-what-it-costs-elsewhere">Zero overhead, and what it costs elsewhere<a class="h-anchor" href="#zero-overhead-and-what-it-costs-elsewhere" aria-label="Link to this section">#</a></h4>
+<p>The guiding rule of C++ is: what you do not use, you do not pay for, and what you do use, you could not write better by hand. It explains much that looks odd. Array positions are not checked, because a check would cost everyone. Functions are not virtual by default, because the lookup would cost everyone. The bill is paid in other ways: a large language, undefined behaviour and slow builds.</p>
+<p>The rule is not perfectly kept either. Passing a <code>unique_ptr</code> to a function can be slower than a raw pointer on common systems, because the calling convention forces it through memory. Finding and measuring such gaps is good small research.</p>
+<h4 id="running-code-while-compiling">Running code while compiling<a class="h-anchor" href="#running-code-while-compiling" aria-label="Link to this section">#</a></h4>
+<p><code>constexpr</code> functions can run inside the compiler:</p>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-keyword">constexpr</span> <span class="hljs-keyword">auto</span> power = [](<span class="hljs-type">long</span> base, <span class="hljs-type">int</span> n) {
+    <span class="hljs-type">long</span> r = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (n-- &gt; <span class="hljs-number">0</span>) r *= base;
+    <span class="hljs-keyword">return</span> r;
+};
+<span class="hljs-built_in">static_assert</span>(<span class="hljs-built_in">power</span>(<span class="hljs-number">2</span>, <span class="hljs-number">10</span>) == <span class="hljs-number">1024</span>);
+std::cout &lt;&lt; <span class="hljs-built_in">power</span>(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>) &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">81</code></pre></div>
+<p><code>static_assert</code> is checked before the program exists. Templates were found, by accident, to be a complete programming language, and <code>constexpr</code> made that power readable. The next step is <strong>reflection</strong>: code that asks about types and generates more code. It was voted into C++26.</p>
+<h4 id="memory-order">Memory order<a class="h-anchor" href="#memory-order" aria-label="Link to this section">#</a></h4>
+<p>By default atomics behave as if all threads agreed on one order (<code>seq_cst</code>). Weaker orders are quicker on some chips. A <code>release</code> store seen by an <code>acquire</code> load makes everything written before it visible. Lock-free code built from weaker orders is easy to get wrong, and tests on x86 hide mistakes that show on ARM, because x86 reorders less. Researchers check such code with formal models and tools that explore every allowed order.</p>
+<h4 id="can-c-become-memory-safe">Can C++ become memory safe?<a class="h-anchor" href="#can-c-become-memory-safe" aria-label="Link to this section">#</a></h4>
+<p>Reports from large projects say that most of their serious security bugs were memory errors. Proposed answers include checked standard containers, &quot;profiles&quot; that forbid risky features, borrow checking in the style of Rust, and rewriting in another language. Each trades old code, speed and guarantees differently. Stroustrup&#39;s 2020 paper on the reading list shows how the language has chosen between compatibility and change for decades. Read it with this argument in mind.</p>
+<h4 id="open-questions-to-work-on">Open questions to work on<a class="h-anchor" href="#open-questions-to-work-on" aria-label="Link to this section">#</a></h4>
 <ul>
-<li>Compile-time programming</li>
-<li>Memory ordering proofs</li>
-<li>Language evolution</li>
+<li>Which safety checks can stay on in production, and what do they really cost?</li>
+<li>Do concepts make error messages easier for learners? By how much, measured on people?</li>
+<li>Which parts of a large program cause most of its compile time?</li>
 </ul>
-<p><strong>A master&#39;s-size project:</strong> Build a small container library and compare it with the standard one for speed and error messages.</p>
+<p><strong>A master&#39;s-size project:</strong> Build a small container library and compare it with the standard one for speed and error messages. Fix your benchmark before you tune anything. For the messages, give five people the same broken programs and time them.</p>
+<h2 id="project-a-bank-with-a-history-step-by-step">Project: a bank with a history, step by step<a class="h-anchor" href="#project-a-bank-with-a-history-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>You will build a small bank that keeps every transaction, refuses impossible ones and can print a statement. For each step, <strong>try it yourself for ten minutes</strong>, then open the solution.</p>
+<p><strong>Step 1: money.</strong> Decimals cannot store 0.1 exactly, so keep whole cents or paise. How do you print 1050 as 10.50, and 1005 as 10.05?</p>
+<details class="answer"><summary>Show step 1</summary>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;format&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-function">std::string <span class="hljs-title">show</span><span class="hljs-params">(<span class="hljs-type">long</span> paise)</span> </span>{
+    <span class="hljs-keyword">return</span> std::format(<span class="hljs-string">&quot;{}{}.{:02}&quot;</span>, paise &lt; <span class="hljs-number">0</span> ? <span class="hljs-string">&quot;-&quot;</span> : <span class="hljs-string">&quot;&quot;</span>, std::<span class="hljs-built_in">abs</span>(paise) / <span class="hljs-number">100</span>, std::<span class="hljs-built_in">abs</span>(paise) % <span class="hljs-number">100</span>);
+}
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{ std::cout &lt;&lt; <span class="hljs-built_in">show</span>(<span class="hljs-number">1050</span>) &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; <span class="hljs-built_in">show</span>(<span class="hljs-number">1005</span>) &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; <span class="hljs-built_in">show</span>(<span class="hljs-number">-5</span>) &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>; }</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">10.50 10.05 -0.05</code></pre></div>
+<p><code>{:02}</code> pads with a zero to two digits. <code>std::format</code> needs a recent compiler, such as GCC 13 or newer.</p>
+</details>
+<p><strong>Step 2: an account that keeps its history.</strong> If you store the balance <strong>and</strong> the list, they can disagree. What if you store only the list and work out the balance?</p>
+<details class="answer"><summary>Show step 2</summary>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Entry</span> { std::string what; <span class="hljs-type">long</span> paise; };
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Account</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">add</span><span class="hljs-params">(std::string what, <span class="hljs-type">long</span> paise)</span> </span>{ entries_.<span class="hljs-built_in">push_back</span>({std::<span class="hljs-built_in">move</span>(what), paise}); }
+    <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-title">balance</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{
+        <span class="hljs-keyword">return</span> std::<span class="hljs-built_in">accumulate</span>(entries_.<span class="hljs-built_in">begin</span>(), entries_.<span class="hljs-built_in">end</span>(), <span class="hljs-number">0L</span>,
+                               [](<span class="hljs-type">long</span> sum, <span class="hljs-type">const</span> Entry&amp; e) { <span class="hljs-keyword">return</span> sum + e.paise; });
+    }
+<span class="hljs-keyword">private</span>:
+    std::vector&lt;Entry&gt; entries_;
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    Account a;
+    a.<span class="hljs-built_in">add</span>(<span class="hljs-string">&quot;salary&quot;</span>, <span class="hljs-number">5000</span>);
+    a.<span class="hljs-built_in">add</span>(<span class="hljs-string">&quot;tea&quot;</span>, <span class="hljs-number">-150</span>);
+    std::cout &lt;&lt; a.<span class="hljs-built_in">balance</span>() &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">4850</code></pre></div>
+<p>There is one source of truth, so nothing can disagree.</p>
+</details>
+<p><strong>Step 3: transfers that never lose money.</strong> A transfer is two changes. If the second fails, the first must not remain. In which order do you check and change?</p>
+<details class="answer"><summary>Show the whole program</summary>
+<div class="code-block" data-lang="C++"><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;format&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdexcept&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-function">std::string <span class="hljs-title">show</span><span class="hljs-params">(<span class="hljs-type">long</span> paise)</span> </span>{
+    <span class="hljs-keyword">return</span> std::format(<span class="hljs-string">&quot;{}{}.{:02}&quot;</span>, paise &lt; <span class="hljs-number">0</span> ? <span class="hljs-string">&quot;-&quot;</span> : <span class="hljs-string">&quot;&quot;</span>, std::<span class="hljs-built_in">abs</span>(paise) / <span class="hljs-number">100</span>, std::<span class="hljs-built_in">abs</span>(paise) % <span class="hljs-number">100</span>);
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Entry</span> { std::string what; <span class="hljs-type">long</span> paise; };
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Account</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">add</span><span class="hljs-params">(std::string what, <span class="hljs-type">long</span> paise)</span> </span>{ entries_.<span class="hljs-built_in">push_back</span>({std::<span class="hljs-built_in">move</span>(what), paise}); }
+    <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-title">balance</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{
+        <span class="hljs-keyword">return</span> std::<span class="hljs-built_in">accumulate</span>(entries_.<span class="hljs-built_in">begin</span>(), entries_.<span class="hljs-built_in">end</span>(), <span class="hljs-number">0L</span>,
+                               [](<span class="hljs-type">long</span> sum, <span class="hljs-type">const</span> Entry&amp; e) { <span class="hljs-keyword">return</span> sum + e.paise; });
+    }
+    <span class="hljs-function"><span class="hljs-type">const</span> std::vector&lt;Entry&gt;&amp; <span class="hljs-title">entries</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> entries_; }
+<span class="hljs-keyword">private</span>:
+    std::vector&lt;Entry&gt; entries_;
+};
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Bank</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">open</span><span class="hljs-params">(<span class="hljs-type">const</span> std::string&amp; name)</span> </span>{
+        <span class="hljs-keyword">if</span> (!accounts_.<span class="hljs-built_in">try_emplace</span>(name).second) <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">invalid_argument</span>(name + <span class="hljs-string">&quot; already exists&quot;</span>);
+    }
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">deposit</span><span class="hljs-params">(<span class="hljs-type">const</span> std::string&amp; name, <span class="hljs-type">long</span> paise)</span> </span>{
+        <span class="hljs-built_in">check</span>(paise);
+        <span class="hljs-built_in">find</span>(name).<span class="hljs-built_in">add</span>(<span class="hljs-string">&quot;deposit&quot;</span>, paise);
+    }
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">transfer</span><span class="hljs-params">(<span class="hljs-type">const</span> std::string&amp; from, <span class="hljs-type">const</span> std::string&amp; to, <span class="hljs-type">long</span> paise)</span> </span>{
+        <span class="hljs-built_in">check</span>(paise);
+        Account&amp; a = <span class="hljs-built_in">find</span>(from);
+        Account&amp; b = <span class="hljs-built_in">find</span>(to);
+        <span class="hljs-keyword">if</span> (a.<span class="hljs-built_in">balance</span>() &lt; paise) <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">runtime_error</span>(from + <span class="hljs-string">&quot; has only &quot;</span> + <span class="hljs-built_in">show</span>(a.<span class="hljs-built_in">balance</span>()));
+        a.<span class="hljs-built_in">add</span>(<span class="hljs-string">&quot;to &quot;</span> + to, -paise);
+        b.<span class="hljs-built_in">add</span>(<span class="hljs-string">&quot;from &quot;</span> + from, paise);
+    }
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">statement</span><span class="hljs-params">(<span class="hljs-type">const</span> std::string&amp; name)</span> </span>{
+        <span class="hljs-type">const</span> Account&amp; a = <span class="hljs-built_in">find</span>(name);
+        std::cout &lt;&lt; name &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; [what, paise] : a.<span class="hljs-built_in">entries</span>()) std::cout &lt;&lt; std::format(<span class="hljs-string">&quot;  {:&lt;12}{:&gt;9}\n&quot;</span>, what, <span class="hljs-built_in">show</span>(paise));
+        std::cout &lt;&lt; std::format(<span class="hljs-string">&quot;  {:&lt;12}{:&gt;9}\n&quot;</span>, <span class="hljs-string">&quot;balance&quot;</span>, <span class="hljs-built_in">show</span>(a.<span class="hljs-built_in">balance</span>()));
+    }
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title">check</span><span class="hljs-params">(<span class="hljs-type">long</span> paise)</span> </span>{
+        <span class="hljs-keyword">if</span> (paise &lt;= <span class="hljs-number">0</span>) <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;amount must be positive&quot;</span>);
+    }
+    <span class="hljs-function">Account&amp; <span class="hljs-title">find</span><span class="hljs-params">(<span class="hljs-type">const</span> std::string&amp; name)</span> </span>{
+        <span class="hljs-keyword">auto</span> it = accounts_.<span class="hljs-built_in">find</span>(name);
+        <span class="hljs-keyword">if</span> (it == accounts_.<span class="hljs-built_in">end</span>()) <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;no account for &quot;</span> + name);
+        <span class="hljs-keyword">return</span> it-&gt;second;
+    }
+    std::map&lt;std::string, Account&gt; accounts_;
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    Bank bank;
+    bank.<span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;Asha&quot;</span>);
+    bank.<span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;Ravi&quot;</span>);
+    bank.<span class="hljs-built_in">deposit</span>(<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-number">50000</span>);
+    bank.<span class="hljs-built_in">transfer</span>(<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-number">12550</span>);
+    <span class="hljs-keyword">auto</span> attempt = [](<span class="hljs-keyword">auto</span> action) {
+        <span class="hljs-keyword">try</span> {
+            <span class="hljs-built_in">action</span>();
+        } <span class="hljs-built_in">catch</span> (<span class="hljs-type">const</span> std::exception&amp; e) {
+            std::cout &lt;&lt; <span class="hljs-string">&quot;Refused: &quot;</span> &lt;&lt; e.<span class="hljs-built_in">what</span>() &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+        }
+    };
+    <span class="hljs-built_in">attempt</span>([&amp;] { bank.<span class="hljs-built_in">transfer</span>(<span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-number">99900</span>); });
+    <span class="hljs-built_in">attempt</span>([&amp;] { bank.<span class="hljs-built_in">transfer</span>(<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-string">&quot;Meera&quot;</span>, <span class="hljs-number">100</span>); });
+    bank.<span class="hljs-built_in">statement</span>(<span class="hljs-string">&quot;Asha&quot;</span>);
+    bank.<span class="hljs-built_in">statement</span>(<span class="hljs-string">&quot;Ravi&quot;</span>);
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Refused: Ravi has only 125.50
+Refused: no account for Meera
+Asha
+  deposit        500.00
+  to Ravi       -125.50
+  balance        374.50
+Ravi
+  from Asha      125.50
+  balance        125.50</code></pre></div>
+<p><code>transfer</code> looks up both accounts and checks the balance before it changes anything. A missing receiver is found while nothing has happened yet.</p>
+</details>
+<p><strong>Step 4: make it yours.</strong></p>
+<ol>
+<li>Beginner: add <code>withdraw</code>.</li>
+<li>Confident: save the entries to a file and load them again.</li>
+<li>Advanced: <code>b.add</code> could run out of memory after <code>a.add</code> worked. Make <code>transfer</code> all or nothing even then.</li>
+<li>Master&#39;s: let several threads transfer at once. Find a lock order that cannot deadlock, and argue why.</li>
+</ol>
+<h2 id="test-yourself">Test yourself<a class="h-anchor" href="#test-yourself" aria-label="Link to this section">#</a></h2>
+<div class="tutor" data-tutor="L:cpp"><div class="tutor-plain"><h3>Values and types</h3><ol><li><p>What is <code>9 / 2</code> in C++?</p><details class="answer"><summary>Show answer</summary><span><code>4</code>. Whole number division drops the rest.</span></details></li><li><p>What type does <code>auto x = 2.5;</code> give?</p><details class="answer"><summary>Show answer</summary><span><code>double</code>. <code>auto</code> takes the type of the value, and <code>2.5</code> is a <code>double</code>.</span></details></li><li><p>Which line leaves <code>x</code> with an unknown value?</p><details class="answer"><summary>Show answer</summary><span><code>int x;</code>. A plain local <code>int</code> is not cleaned. Empty curly brackets mean zero.</span></details></li></ol><h3>Functions and references</h3><ol><li><p>What does this print?</p><pre><code>void f(int n) { n = 9; }
+int x = 1; f(x);
+std::cout &lt;&lt; x;</code></pre><details class="answer"><summary>Show answer</summary><span><code>1</code>. Without <code>&amp;</code>, the function changes its own copy.</span></details></li><li><p>Best way to pass a large vector that is only read?</p><details class="answer"><summary>Show answer</summary><span><code>const std::vector&lt;int&gt;&amp;</code>. A const reference is quick and safe.</span></details></li><li><p>What is wrong here?</p><pre><code>int&amp; f() { int x = 5; return x; }</code></pre><details class="answer"><summary>Show answer</summary><span>The reference points at a variable that is gone. <code>x</code> ends with the function. Return the value instead.</span></details></li></ol><h3>Vectors</h3><ol><li><p><code>std::vector&lt;int&gt; v{4, 5, 6};</code> What is <code>v[1]</code>?</p><details class="answer"><summary>Show answer</summary><span><code>5</code>. Positions start at 0.</span></details></li><li><p>Which one reports an error for a wrong position?</p><details class="answer"><summary>Show answer</summary><span><code>v.at(10)</code>. <code>at</code> throws <code>std::out_of_range</code>. <code>[]</code> does not look.</span></details></li><li><p>Why can <code>v.push_back(x)</code> break a reference to <code>v[0]</code>?</p><details class="answer"><summary>Show answer</summary><span>The vector may move to a new place in memory. It moves everything to a bigger block, and the old one is freed.</span></details></li></ol><h3>Cleaning up</h3><ol><li><p>When does the destructor of a local object run?</p><details class="answer"><summary>Show answer</summary><span>At the closing bracket of its scope. At the end of the scope, also when an error is thrown.</span></details></li><li><p>Which pointer allows exactly one owner?</p><details class="answer"><summary>Show answer</summary><span><code>std::unique_ptr</code>. It cannot be copied, only moved.</span></details></li><li><p>Two objects hold a <code>shared_ptr</code> to each other. What happens at the end?</p><details class="answer"><summary>Show answer</summary><span>They are never freed. Each keeps the other alive. Use a <code>weak_ptr</code> for one direction.</span></details></li></ol><h3>Moving and templates</h3><ol><li><p>What does <code>std::move(a)</code> do by itself?</p><details class="answer"><summary>Show answer</summary><span>It only marks <code>a</code> as something that may be emptied. It is a cast. The move constructor or assignment does the moving.</span></details></li><li><p>Your class has a <code>std::string</code> and a <code>std::vector</code>. How many of the five special functions should you write?</p><details class="answer"><summary>Show answer</summary><span><code>0</code>. The rule of zero: the compiler&#39;s versions are right.</span></details></li><li><p>What do concepts improve most?</p><details class="answer"><summary>Show answer</summary><span>Error messages and clear requirements. They are checked while compiling and say what a type is missing.</span></details></li></ol><h3>Threads and memory order</h3><ol><li><p>What is a data race?</p><details class="answer"><summary>Show answer</summary><span>Two threads use one variable at once without protection, and one writes. It makes the whole program undefined, not just the value.</span></details></li><li><p>Why use <code>scoped_lock</code> instead of <code>m.lock()</code> and <code>m.unlock()</code>?</p><details class="answer"><summary>Show answer</summary><span>It unlocks even if an error is thrown. RAII: the unlock is tied to the end of the scope.</span></details></li><li><p>Lock-free code passes all tests on x86. Is it right on ARM?</p><details class="answer"><summary>Show answer</summary><span>Not necessarily, because ARM reorders more. x86 hides missing <code>acquire</code> and <code>release</code>. Check against the model, not one chip.</span></details></li></ol></div><script type="application/json">{"topic":"C++","skills":[{"name":"Values and types","at":"values-and-names","qs":[{"id":"8fb167b120","q":"What is \u003ccode>9 / 2\u003c/code> in C++?","code":"","right":"","wrong":[],"typed":["4"],"hint":"Both sides are whole numbers.","why":"Whole number division drops the rest."},{"id":"01647c604a","q":"What type does \u003ccode>auto x = 2.5;\u003c/code> give?","code":"","right":"","wrong":[],"typed":["double"],"hint":"Which type do decimal numbers have by default?","why":"\u003ccode>auto\u003c/code> takes the type of the value, and \u003ccode>2.5\u003c/code> is a \u003ccode>double\u003c/code>."},{"id":"4318bdeec3","q":"Which line leaves \u003ccode>x\u003c/code> with an unknown value?","code":"","right":"\u003ccode>int x;\u003c/code>","wrong":["\u003ccode>int x{};\u003c/code>","\u003ccode>int x = 0;\u003c/code>"],"typed":[],"hint":"Which one does not say what should be inside?","why":"A plain local \u003ccode>int\u003c/code> is not cleaned. Empty curly brackets mean zero."}]},{"name":"Functions and references","at":"functions","qs":[{"id":"a7202e741a","q":"What does this print?","code":"void f(int n) { n = 9; }\nint x = 1; f(x);\nstd::cout \u003c\u003c x;","right":"","wrong":[],"typed":["1"],"hint":"Does \u003ccode>f\u003c/code> get the box or a copy of what is in it?","why":"Without \u003ccode>&amp;\u003c/code>, the function changes its own copy."},{"id":"2a848dce70","q":"Best way to pass a large vector that is only read?","code":"","right":"\u003ccode>const std::vector&lt;int&gt;&amp;\u003c/code>","wrong":["\u003ccode>std::vector&lt;int&gt;\u003c/code>","\u003ccode>std::vector&lt;int&gt;*\u003c/code>"],"typed":[],"hint":"Which one avoids the copy, promises not to change it, and cannot be null?","why":"A const reference is quick and safe."},{"id":"074b9f8051","q":"What is wrong here?","code":"int& f() { int x = 5; return x; }","right":"The reference points at a variable that is gone","wrong":["\u003ccode>int&amp;\u003c/code> cannot be returned","\u003ccode>x\u003c/code> must be \u003ccode>const\u003c/code>"],"typed":[],"hint":"How long does \u003ccode>x\u003c/code> live?","why":"\u003ccode>x\u003c/code> ends with the function. Return the value instead."}]},{"name":"Vectors","at":"vectors-and-text","qs":[{"id":"764550e763","q":"\u003ccode>std::vector&lt;int&gt; v{4, 5, 6};\u003c/code> What is \u003ccode>v[1]\u003c/code>?","code":"","right":"","wrong":[],"typed":["5"],"hint":"What position does the first item have?","why":"Positions start at 0."},{"id":"a168410540","q":"Which one reports an error for a wrong position?","code":"","right":"\u003ccode>v.at(10)\u003c/code>","wrong":["\u003ccode>v[10]\u003c/code>","Both"],"typed":[],"hint":"One of them was made for speed, the other checks.","why":"\u003ccode>at\u003c/code> throws \u003ccode>std::out_of_range\u003c/code>. \u003ccode>[]\u003c/code> does not look."},{"id":"8836d9ef0b","q":"Why can \u003ccode>v.push_back(x)\u003c/code> break a reference to \u003ccode>v[0]\u003c/code>?","code":"","right":"The vector may move to a new place in memory","wrong":["It sorts the items","References last only one line"],"typed":[],"hint":"What must a vector do when its reserved space is full?","why":"It moves everything to a bigger block, and the old one is freed."}]},{"name":"Cleaning up","at":"objects-that-clean-up-after-themselves","qs":[{"id":"644238500e","q":"When does the destructor of a local object run?","code":"","right":"At the closing bracket of its scope","wrong":["When the program ends","When you call \u003ccode>delete\u003c/code>"],"typed":[],"hint":"Think of the hotel door.","why":"At the end of the scope, also when an error is thrown."},{"id":"b6eceb5fe9","q":"Which pointer allows exactly one owner?","code":"","right":"","wrong":[],"typed":["std::unique_ptr","unique_ptr"],"hint":"Its name says &quot;one of a kind&quot;.","why":"It cannot be copied, only moved."},{"id":"e19e3cd8ce","q":"Two objects hold a \u003ccode>shared_ptr\u003c/code> to each other. What happens at the end?","code":"","right":"They are never freed","wrong":["Both are freed","The program crashes"],"typed":[],"hint":"The last owner frees. Can either count reach zero?","why":"Each keeps the other alive. Use a \u003ccode>weak_ptr\u003c/code> for one direction."}]},{"name":"Moving and templates","at":"moving-instead-of-copying","qs":[{"id":"ed42e707af","q":"What does \u003ccode>std::move(a)\u003c/code> do by itself?","code":"","right":"It only marks \u003ccode>a\u003c/code> as something that may be emptied","wrong":["It copies \u003ccode>a\u003c/code>","It deletes \u003ccode>a\u003c/code>"],"typed":[],"hint":"Which function does the real work?","why":"It is a cast. The move constructor or assignment does the moving."},{"id":"816dece551","q":"Your class has a \u003ccode>std::string\u003c/code> and a \u003ccode>std::vector\u003c/code>. How many of the five special functions should you write?","code":"","right":"","wrong":[],"typed":["0","zero","none"],"hint":"Do the members already manage themselves?","why":"The rule of zero: the compiler&#39;s versions are right."},{"id":"10eb528b29","q":"What do concepts improve most?","code":"","right":"Error messages and clear requirements","wrong":["Speed while running","Program size"],"typed":[],"hint":"When are they checked?","why":"They are checked while compiling and say what a type is missing."}]},{"name":"Threads and memory order","at":"threads","qs":[{"id":"1e6a5877f5","q":"What is a data race?","code":"","right":"Two threads use one variable at once without protection, and one writes","wrong":["Two threads wait for each other","One thread is slower than the other"],"typed":[],"hint":"One of these is called a deadlock. Which one is about reading and writing?","why":"It makes the whole program undefined, not just the value."},{"id":"68f66596be","q":"Why use \u003ccode>scoped_lock\u003c/code> instead of \u003ccode>m.lock()\u003c/code> and \u003ccode>m.unlock()\u003c/code>?","code":"","right":"It unlocks even if an error is thrown","wrong":["It is faster","It works with more threads"],"typed":[],"hint":"Which big idea of C++ is this?","why":"RAII: the unlock is tied to the end of the scope."},{"id":"688e2735b0","q":"Lock-free code passes all tests on x86. Is it right on ARM?","code":"","right":"Not necessarily, because ARM reorders more","wrong":["Yes, C++ hides the chip","Yes, if it compiles"],"typed":[],"hint":"Do both chips keep memory operations in the same order?","why":"x86 hides missing \u003ccode>acquire\u003c/code> and \u003ccode>release\u003c/code>. Check against the model, not one chip."}]}]}</script></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
@@ -110,7 +502,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1985.html">1985</a></dd></div><div><dt>Made by</dt><dd>Bjarne Stroustrup</dd></div><div><dt>Types</dt><dd>static</dd></div><div><dt>How it runs</dt><dd>compiled to machine code</dd></div><div><dt>Files</dt><dd><code>.cpp, .hpp</code></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#from-text-to-a-running-program">From text to a running program</a></li><li class="toc-4"><a href="#values-and-names">Values and names</a></li><li class="toc-4"><a href="#choices-and-loops">Choices and loops</a></li><li class="toc-4"><a href="#vectors-and-text">Vectors and text</a></li><li class="toc-4"><a href="#functions">Functions</a></li><li class="toc-4"><a href="#reading-an-error-message">Reading an error message</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#classes-that-keep-their-promises">Classes that keep their promises</a></li><li class="toc-4"><a href="#objects-that-clean-up-after-themselves">Objects that clean up after themselves</a></li><li class="toc-4"><a href="#the-standard-library-does-the-work">The standard library does the work</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#moving-instead-of-copying">Moving instead of copying</a></li><li class="toc-4"><a href="#templates-and-concepts">Templates and concepts</a></li><li class="toc-4"><a href="#threads">Threads</a></li><li class="toc-4"><a href="#find-bugs-and-measure">Find bugs and measure</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#zero-overhead-and-what-it-costs-elsewhere">Zero overhead, and what it costs elsewhere</a></li><li class="toc-4"><a href="#running-code-while-compiling">Running code while compiling</a></li><li class="toc-4"><a href="#memory-order">Memory order</a></li><li class="toc-4"><a href="#can-c-become-memory-safe">Can C++ become memory safe?</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-a-bank-with-a-history-step-by-step">Project: a bank with a history, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1985.html">1985</a></dd></div><div><dt>Made by</dt><dd>Bjarne Stroustrup</dd></div><div><dt>Types</dt><dd>static</dd></div><div><dt>How it runs</dt><dd>compiled to machine code</dd></div><div><dt>Files</dt><dd><code>.cpp, .hpp</code></dd></div></dl>
 <h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/algorithms.html" data-book="F:algorithms" title="Good ways to store things, and good ways to find them again."><span class="chip-title">Algorithms and data structures</span></a><a class="chip chip-topic" href="../fields/desktop.html" data-book="F:desktop" title="Programs installed on a computer, with windows and menus."><span class="chip-title">Desktop applications</span></a><a class="chip chip-topic" href="../fields/game-development.html" data-book="F:game-development" title="Rules, art and sound working together, sixty times a second."><span class="chip-title">Game development</span></a><a class="chip chip-topic" href="../fields/game-engines.html" data-book="F:game-engines" title="Building the machine that games run on."><span class="chip-title">Game engine programming</span></a><a class="chip chip-topic" href="../fields/computer-graphics.html" data-book="F:computer-graphics" title="Turning numbers into pictures that look real."><span class="chip-title">3D graphics and rendering</span></a><a class="chip chip-topic" href="../fields/ar-vr.html" data-book="F:ar-vr" title="Digital things placed around you, or a whole world to step into."><span class="chip-title">AR, VR and spatial computing</span></a><a class="chip chip-topic" href="../fields/audio-programming.html" data-book="F:audio-programming" title="Creating and shaping sound with code."><span class="chip-title">Audio programming</span></a><a class="chip chip-topic" href="../fields/embedded.html" data-book="F:embedded" title="Programs inside things that do not look like computers."><span class="chip-title">Embedded systems and IoT</span></a><a class="chip chip-topic" href="../fields/compilers.html" data-book="F:compilers" title="Programs that translate programs."><span class="chip-title">Compilers and language design</span></a><a class="chip chip-topic" href="../fields/gpu-programming.html" data-book="F:gpu-programming" title="Using thousands of small cores at the same time."><span class="chip-title">GPU programming</span></a><a class="chip chip-topic" href="../fields/hpc.html" data-book="F:hpc" title="Joining many computers to solve one enormous problem."><span class="chip-title">High-performance computing</span></a><a class="chip chip-topic" href="../fields/robotics.html" data-book="F:robotics" title="Software that senses the world and moves in it."><span class="chip-title">Robotics</span></a><a class="chip chip-topic" href="../fields/databases.html" data-book="F:databases" title="Keeping data safe, organised and quick to find."><span class="chip-title">Databases</span></a><a class="chip chip-topic" href="../fields/search-engines.html" data-book="F:search-engines" title="Finding the right page among billions, in a blink."><span class="chip-title">Search and information retrieval</span></a><a class="chip chip-topic" href="../fields/machine-learning.html" data-book="F:machine-learning" title="Programs that learn rules from examples instead of being told."><span class="chip-title">Machine learning</span></a><a class="chip chip-topic" href="../fields/deep-learning.html" data-book="F:deep-learning" title="Many simple layers that together can recognise a face or a voice."><span class="chip-title">Deep learning</span></a><a class="chip chip-topic" href="../fields/computer-vision.html" data-book="F:computer-vision" title="Teaching computers to understand pictures and video."><span class="chip-title">Computer vision</span></a><a class="chip chip-topic" href="../fields/speech.html" data-book="F:speech" title="Turning talk into text, and text into talk."><span class="chip-title">Speech and voice technology</span></a><a class="chip chip-topic" href="../fields/reinforcement-learning.html" data-book="F:reinforcement-learning" title="Learning by trying, with rewards for doing well."><span class="chip-title">Reinforcement learning</span></a><a class="chip chip-topic" href="../fields/scientific-computing.html" data-book="F:scientific-computing" title="Running experiments inside a computer."><span class="chip-title">Scientific computing and simulation</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/autonomous-vehicles.html" data-book="F:autonomous-vehicles" title="Machines that find their own way."><span class="chip-title">Self-driving and drones</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/assembly.html" data-book="L:assembly" title="The thinnest possible layer over the CPU: one line of text for one machine instruction."><span class="chip-title">Assembly</span></a><a class="chip chip-topic" href="../languages/c.html" data-book="L:c" title="The small, sharp language underneath operating systems and most other languages."><span class="chip-title">C</span></a><a class="chip chip-topic" href="../languages/rust.html" data-book="L:rust" title="As fast as C, but the compiler refuses programs that would misuse memory."><span class="chip-title">Rust</span></a><a class="chip chip-topic" href="../languages/zig.html" data-book="L:zig" title="A modern, simpler take on C with no hidden behaviour."><span class="chip-title">Zig</span></a><a class="chip chip-topic" href="../languages/d.html" data-book="L:d" title="A redesign of C++ with quicker compiling and optional garbage collection."><span class="chip-title">D</span></a><a class="chip chip-topic" href="../languages/nim.html" data-book="L:nim" title="Looks a lot like Python and runs like C."><span class="chip-title">Nim</span></a><a class="chip chip-topic" href="../languages/ada.html" data-book="L:ada" title="Built for software where a mistake could cost lives."><span class="chip-title">Ada</span></a><a class="chip chip-topic" href="../languages/fortran.html" data-book="L:fortran" title="The first widely used high-level language, still doing the world&#39;s heavy sums."><span class="chip-title">Fortran</span></a><a class="chip chip-topic" href="../languages/forth.html" data-book="L:forth" title="A tiny language where everything happens on a stack of numbers."><span class="chip-title">Forth</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-M" href="../books/M6.html" data-book="M6">

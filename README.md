@@ -9,12 +9,14 @@ languages, web and apps, games and graphics, systems, data, AI, cloud, security,
 - **73 programming languages and 75 software fields**, one short book each.
 - **Every short book has the same ladder:** beginner, confident, advanced, master's level, then a list of real papers and books to
   follow, in order, with what to do for each.
+- **Full courses on one page** for the most used languages (Python, JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, SQL, HTML, CSS, Bash):
+  lessons from zero, a project with solutions and a tutor that finds your level.
 - **54 full books** that teach a subject step by step, with code you can run.
 - **A history tower** next door, with one floor for every year from 1936 to today.
 
 **Never studied computers?** Read [Start from zero](content/guides/start-from-zero.md). It takes ten minutes and needs no maths or code.
 Then see [From zero to master's level](content/guides/from-zero-to-masters.md) and
-[How to read a research paper](content/guides/how-to-read-a-paper.md).
+[How to read a research paper](content/guides/how-to-read-a-paper.md). [How the tutor works](content/guides/how-the-tutor-works.md) explains the questions on the course pages.
 
 ## What is where
 
@@ -40,8 +42,7 @@ binary-to-llms/
 ├── site/                 the built website (plain HTML, made by npm run build; Vercel serves this folder)
 ├── docs/                 how to contribute, how the site is built, how to deploy
 ├── CHANGELOG.md          what was added, by date
-├── package.json          build commands
-└── amplify.yml           AWS Amplify settings
+└── package.json          build commands
 ```
 
 ## The four labels
@@ -70,14 +71,15 @@ You need [Node.js](https://nodejs.org/) 20 or newer. Python 3 is used too when i
 npm ci          # once: installs the build tools
 npm run build   # Markdown -> site/
 npm run check   # every link, page and anchor must work
+npm run check:code   # runs the code on the language pages (needs the languages installed)
 npm run serve   # then open http://localhost:8000
 ```
 
 ## Deploy
 
 The website is plain files in `site/`, so any static host works. **Vercel is recommended**: import the repository and press
-Deploy, and every push to `main` (including the daily update) goes live by itself. AWS Amplify works too.
-Step-by-step instructions for both are in [docs/DEPLOY.md](docs/DEPLOY.md).
+Deploy, and every push to `main` (including the daily update) goes live by itself.
+Step-by-step instructions are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Contributing
 

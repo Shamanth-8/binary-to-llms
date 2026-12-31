@@ -80,6 +80,20 @@ Copy the page of a similar one and change it. The build makes its page, puts it 
 - End with `## Go deeper (MTech / PhD level)`: a numbered list in reading order. Say what to do with each item. Open every paper's
   link and check its title, authors and year before you add it. Never add a reference from memory.
 
+### Turn a language page into a full course
+
+Readers often read one page only, so a course must need no other page. Copy the shape of [python.md](../content/languages/python.md):
+
+- Lessons are `####` headings inside the four levels. Each has a plain explanation, short code, its real output and often a
+  **Predict:** question with the answer folded in `*(Answer: ...)*`. Level 4 explains ideas and open questions, not only names.
+- `## Project: ...` builds one program in steps. Each step says "try it yourself" and folds its solution in `<details>`.
+- `## Test yourself` holds one `tutor` code block. Its format is described above `parseTutor` in [build.mjs](../scripts/build.mjs):
+  4 to 10 skills, three questions each from easy to hard, every one with a hint that asks a smaller question and a reason.
+- Put a `text` block directly after a code block to show its output. `npm run check:code -- python` runs the code and compares.
+  It skips a language whose tools are missing and says so. For TypeScript, set `TSC` to your `tsc` if it is not on the path.
+  Its settings cover the languages that have a course today: add a line to `RUN` in
+  [check-examples.mjs](../scripts/check-examples.mjs) for a new one.
+
 ## Add to a year in the history tower
 
 Every year is one Markdown file in `content/floors/`: `basement.md`, then `1936.md` to the newest year. Each starts with front matter:
@@ -129,7 +143,7 @@ The repository is updated every morning. A day's update:
    npm run check                       # must say "site check passed"
    ```
 
-5. Commits the Markdown, `scripts/library.json` and `site/` together and pushes to `main`. Vercel (or Amplify) redeploys by itself.
+5. Commits the Markdown, `scripts/library.json` and `site/` together and pushes to `main`. Vercel redeploys by itself.
 
 Nothing in `web/` or `scripts/` needs to change when books or floors are added. How the build works is in [HOW-IT-WORKS.md](HOW-IT-WORKS.md).
 

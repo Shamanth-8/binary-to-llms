@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
-<script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/typescript.html" data-prev="languages/python.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -44,8 +44,9 @@
 <article class="topic-page">
 <header class="topic-head"><h1>JavaScript</h1><p class="lead">The language built into every web browser.</p></header>
 <nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p class="climb-tutor"><a class="btn btn-accent" href="#test-yourself">Find my level</a> Already know some JavaScript? Five questions tell you where to start.</p>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>Eich wrote the first version in ten days so that web pages could react to clicks. It is still the everyday language of every browser, and with Node.js it runs on servers too. Despite the name, it is not related to Java.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> When a page updates without reloading, such as a like count going up, that is JavaScript.</p>
 </blockquote>
@@ -67,34 +68,334 @@
 <li>Tools and frameworks change quickly</li>
 </ul>
 <h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
-<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<p>This page is a complete course. You need no other page and no earlier knowledge. Read one lesson, type its code yourself, and answer each &quot;Predict&quot; question before you open the answer. Guessing first, even wrongly, is what makes it stick.</p>
 <h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<h4 id="run-your-first-line">Run your first line<a class="h-anchor" href="#run-your-first-line" aria-label="Link to this section">#</a></h4>
+<p>You already have JavaScript: it is inside your web browser.</p>
 <ol>
-<li>Install it and run the example above</li>
-<li>Change one line, guess what will happen, then run it again</li>
-<li>Learn variables, choices, loops and functions</li>
-<li>Read three error messages slowly and fix what they point at</li>
+<li>Open any web page on a computer and press <strong>F12</strong> (on a Mac, Cmd+Option+J in Chrome). Choose <strong>Console</strong>.</li>
+<li>Click beside the small arrow, type the line below and press Enter.</li>
 </ol>
-<p><strong>Build this first:</strong> A tip calculator on a web page.</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Hello&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hello</code></pre></div>
+<p><code>console.log</code> shows something in the console. The round brackets hold what to show. The quotes say &quot;this is text&quot;. The semicolon ends the instruction, like a full stop.</p>
+<p>To keep programs in files, install Node.js from nodejs.org. It runs JavaScript outside the browser. Save the line in <code>hello.js</code>, open a terminal in that folder and type <code>node hello.js</code>.</p>
+<h4 id="values-and-names">Values and names<a class="h-anchor" href="#values-and-names" aria-label="Link to this section">#</a></h4>
+<p>A <strong>value</strong> is one piece of data, such as the number <code>40</code> or the text <code>&quot;Asha&quot;</code>. A <strong>variable</strong> is a name for a value, so that you can use it again.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A variable is a label on a jar. With <code>let</code> you may refill the jar. With <code>const</code> the lid is sealed: that label stays on that content.</p>
+</blockquote>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> price = <span class="hljs-number">40</span>;
+<span class="hljs-keyword">let</span> count = <span class="hljs-number">3</span>;
+<span class="hljs-keyword">let</span> total = price * count;
+count = <span class="hljs-number">5</span>;
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(total, count);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-keyword">typeof</span> price, <span class="hljs-keyword">typeof</span> <span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-keyword">typeof</span> <span class="hljs-literal">true</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">120 5
+number string boolean</code></pre></div>
+<p>Read <code>=</code> as &quot;becomes&quot;. <code>total</code> was worked out when <code>count</code> was 3, and it does not change by itself later. The program runs once, from top to bottom.</p>
+<p>Use <code>const</code> by default and <code>let</code> only when the value must change. You will meet <code>var</code> in old code: it has confusing rules, so do not write it.</p>
+<p><code>typeof</code> tells you the kind of value. JavaScript has one kind of number for both <code>3</code> and <code>2.5</code>. Text is called a <strong>string</strong>. Yes or no is a <strong>boolean</strong>. A variable with no value yet holds <code>undefined</code>.</p>
+<p><strong>Predict:</strong> what does <code>&quot;3&quot; + 4</code> give, and what does <code>&quot;3&quot; * 4</code> give? <details class="answer"><summary>Show answer</summary><span><code>&quot;34&quot;</code> and <code>12</code>. With text on one side <code>+</code> joins, but <code>*</code> only makes sense for numbers, so JavaScript converts the text for you. Convert it yourself with <code>Number(&quot;3&quot;)</code> and there are no surprises.</span></details></p>
+<h4 id="choices">Choices<a class="h-anchor" href="#choices" aria-label="Link to this section">#</a></h4>
+<p><code>if</code> runs the lines in its curly brackets only when the test is true.</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> marks = <span class="hljs-number">72</span>;
+<span class="hljs-keyword">if</span> (marks &gt;= <span class="hljs-number">90</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Excellent&quot;</span>);
+} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (marks &gt;= <span class="hljs-number">50</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Pass&quot;</span>);
+} <span class="hljs-keyword">else</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Try again&quot;</span>);
+}
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">5</span> == <span class="hljs-string">&quot;5&quot;</span>, <span class="hljs-number">5</span> === <span class="hljs-string">&quot;5&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Pass
+true false</code></pre></div>
+<p>Compare with <code>===</code> (same) and <code>!==</code> (different). The shorter <code>==</code> converts types before comparing, which hides mistakes. Join tests with <code>&amp;&amp;</code> (and), <code>||</code> (or) and <code>!</code> (not).</p>
+<p>In a test, these count as false: <code>false</code>, <code>0</code>, <code>&quot;&quot;</code>, <code>null</code>, <code>undefined</code> and <code>NaN</code> (&quot;not a number&quot;). Everything else counts as true.</p>
+<p><strong>Predict:</strong> <code>const items = []; if (items) console.log(&quot;yes&quot;);</code> Does it print? <details class="answer"><summary>Show answer</summary><span>yes. An empty list is not on the false list. Ask <code>items.length &gt; 0</code> instead.</span></details></p>
+<h4 id="loops">Loops<a class="h-anchor" href="#loops" aria-label="Link to this section">#</a></h4>
+<p>A loop repeats lines. Use <code>for ... of</code> to walk through a list and a counting <code>for</code> when you need numbers.</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> fruit <span class="hljs-keyword">of</span> [<span class="hljs-string">&quot;mango&quot;</span>, <span class="hljs-string">&quot;apple&quot;</span>]) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(fruit);
+}
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">3</span>; i++) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Day&quot;</span>, i);
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">mango
+apple
+Day 1
+Day 2
+Day 3</code></pre></div>
+<p>The brackets of the second loop have three parts: start with <code>i = 1</code>, continue while <code>i &lt;= 3</code>, add one after each round. <code>i++</code> means &quot;add one to i&quot;.</p>
+<p><strong>Predict:</strong> you write <code>i &gt;= 3</code> instead of <code>i &lt;= 3</code>. How many rounds run? <details class="answer"><summary>Show answer</summary><span>none. The test is false at the very start, so the loop never begins.</span></details></p>
+<h4 id="lists-and-objects">Lists and objects<a class="h-anchor" href="#lists-and-objects" aria-label="Link to this section">#</a></h4>
+<p>An <strong>array</strong> is a list in order. An <strong>object</strong> stores values under names, like a form with labelled boxes.</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> fruits = [<span class="hljs-string">&quot;mango&quot;</span>, <span class="hljs-string">&quot;apple&quot;</span>];
+fruits.<span class="hljs-title function_">push</span>(<span class="hljs-string">&quot;banana&quot;</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(fruits[<span class="hljs-number">0</span>], fruits.<span class="hljs-property">length</span>, fruits[<span class="hljs-number">9</span>]);
+
+<span class="hljs-keyword">const</span> book = { <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Binary&quot;</span>, <span class="hljs-attr">pages</span>: <span class="hljs-number">40</span> };
+book.<span class="hljs-property">pages</span> += <span class="hljs-number">5</span>;
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(book.<span class="hljs-property">title</span>, book.<span class="hljs-property">pages</span>, book.<span class="hljs-property">author</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">mango 3 undefined
+Binary 45 undefined</code></pre></div>
+<p>Counting starts at 0. Asking for something that is not there gives <code>undefined</code>, not an error. The error comes one step later, for example when you ask <code>undefined</code> for its length.</p>
+<p><code>const</code> seals the label, not the contents, so you may still push into a <code>const</code> array.</p>
+<p><strong>Predict:</strong> <code>const a = [1]; const b = a; b.push(2);</code> What is <code>a.length</code>? <details class="answer"><summary>Show answer</summary><span>2. There is one array with two names. <code>[...a]</code> makes a copy.</span></details></p>
+<h4 id="functions">Functions<a class="h-anchor" href="#functions" aria-label="Link to this section">#</a></h4>
+<p>A <strong>function</strong> is a named set of instructions. Values go in through the brackets, and <code>return</code> hands one back.</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">withTax</span>(<span class="hljs-params">price, rate = <span class="hljs-number">0.18</span></span>) {
+  <span class="hljs-keyword">return</span> price * (<span class="hljs-number">1</span> + rate);
+}
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">double</span> = (<span class="hljs-params">n</span>) =&gt; n * <span class="hljs-number">2</span>;
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">withTax</span>(<span class="hljs-number">100</span>), <span class="hljs-title function_">double</span>(<span class="hljs-number">21</span>));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">118 42</code></pre></div>
+<p>The second form is an <strong>arrow function</strong>. When it has one expression, it returns it without the word <code>return</code>. <code>rate = 0.18</code> is a default for when you leave it out.</p>
+<p><strong>Predict:</strong> a function has no <code>return</code>. What does calling it give? <details class="answer"><summary>Show answer</summary><span><code>undefined</code>.</span></details></p>
+<h4 id="reading-an-error-message">Reading an error message<a class="h-anchor" href="#reading-an-error-message" aria-label="Link to this section">#</a></h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Message</th>
+<th>What it means</th>
+</tr></thead>
+<tbody><tr><td><code>ReferenceError: x is not defined</code></td>
+<td>misspelt name, or used outside the brackets where it was made</td>
+</tr>
+<tr><td><code>TypeError: Cannot read properties of undefined</code></td>
+<td>the thing <strong>before</strong> the dot was missing</td>
+</tr>
+<tr><td><code>TypeError: x is not a function</code></td>
+<td>you put brackets after something that is not a function</td>
+</tr>
+<tr><td><code>SyntaxError: Unexpected token</code></td>
+<td>a bracket, comma or quote is missing, often just before</td>
+</tr>
+</tbody></table></div>
+<p>Under the message is a file name and line number. Go there first and print the value before the dot.</p>
+<p><strong>You are ready for level 2 when</strong> you can write, without looking, a function that takes an array of numbers and returns the largest.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Functions, arrays and objects</li>
-<li>Promises and fetch</li>
-<li>Change a page with code</li>
-</ul>
+<h4 id="work-with-whole-lists">Work with whole lists<a class="h-anchor" href="#work-with-whole-lists" aria-label="Link to this section">#</a></h4>
+<p>Three methods replace most loops. Each takes a function and runs it on every item.</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> cart = [
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;pen&quot;</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">10</span>, <span class="hljs-attr">qty</span>: <span class="hljs-number">3</span> },
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;book&quot;</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">250</span>, <span class="hljs-attr">qty</span>: <span class="hljs-number">1</span> },
+];
+<span class="hljs-keyword">const</span> names = cart.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">item</span>) =&gt;</span> item.<span class="hljs-property">name</span>);
+<span class="hljs-keyword">const</span> cheap = cart.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">item</span>) =&gt;</span> item.<span class="hljs-property">price</span> &lt; <span class="hljs-number">100</span>);
+<span class="hljs-keyword">const</span> total = cart.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, item</span>) =&gt;</span> sum + item.<span class="hljs-property">price</span> * item.<span class="hljs-property">qty</span>, <span class="hljs-number">0</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(names, cheap.<span class="hljs-property">length</span>, total);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">[ &#39;pen&#39;, &#39;book&#39; ] 1 280</code></pre></div>
+<p><code>map</code> changes every item, <code>filter</code> keeps some, and <code>reduce</code> boils the list down to one value, starting here from 0. None of them touches the original.</p>
+<p><strong>Predict:</strong> what does <code>[10, 9, 1].sort()</code> give? <details class="answer"><summary>Show answer</summary><span><code>[1, 10, 9]</code>. By default <code>sort</code> compares as text, and &quot;10&quot; comes before &quot;9&quot;. Use <code>.sort((a, b) =&gt; a - b)</code>.</span></details></p>
+<h4 id="change-a-web-page">Change a web page<a class="h-anchor" href="#change-a-web-page" aria-label="Link to this section">#</a></h4>
+<p>The browser turns HTML into a tree of objects called the <strong>DOM</strong>. Your code finds an object, changes it, and the page follows. Save this as <code>counter.html</code> and open it in a browser:</p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;like&quot;</span>&gt;</span>Likes: 0<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> likes = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">const</span> button = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#like&quot;</span>);
+  button.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    likes += <span class="hljs-number">1</span>;
+    button.<span class="hljs-property">textContent</span> = <span class="hljs-string">`Likes: <span class="hljs-subst">${likes}</span>`</span>;
+  });
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p><code>querySelector</code> finds the button by its id. <code>addEventListener</code> says &quot;when this happens, run that function&quot;. Text in backticks may contain <code>${...}</code>, which is worked out and put in place.</p>
+<blockquote class="callout callout-warn"><p><strong>Warning:</strong> Put a visitor&#39;s text on the page with <code>textContent</code>, not <code>innerHTML</code>. With <code>innerHTML</code>, a visitor can type HTML that runs as code. That attack is called cross-site scripting.</p>
+</blockquote>
+<h4 id="waiting-without-freezing">Waiting without freezing<a class="h-anchor" href="#waiting-without-freezing" aria-label="Link to this section">#</a></h4>
+<p>Fetching something over the internet takes time. JavaScript does not stop and wait. It gives you a <strong>promise</strong>: an object that will hold the result later. <code>await</code> pauses this one function until the promise is ready, while the page keeps working.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A promise is the token you get at a food counter. You sit down and do other things, and the token is later swapped for food, or for &quot;sorry, sold out&quot;.</p>
+</blockquote>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">wait</span> = (<span class="hljs-params">ms</span>) =&gt; <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">done</span>) =&gt;</span> <span class="hljs-built_in">setTimeout</span>(done, ms));
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">order</span>(<span class="hljs-params">dish</span>) {
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">wait</span>(<span class="hljs-number">10</span>);
+  <span class="hljs-keyword">if</span> (dish === <span class="hljs-string">&quot;soup&quot;</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;sold out&quot;</span>);
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${dish}</span> is ready`</span>;
+}
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-keyword">await</span> <span class="hljs-title function_">order</span>(<span class="hljs-string">&quot;dosa&quot;</span>));
+<span class="hljs-keyword">try</span> {
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">order</span>(<span class="hljs-string">&quot;soup&quot;</span>);
+} <span class="hljs-keyword">catch</span> (error) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Sorry:&quot;</span>, error.<span class="hljs-property">message</span>);
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">dosa is ready
+Sorry: sold out</code></pre></div>
+<p>With a real address, use <code>fetch</code>. It fails only when there is no answer at all, so check <code>response.ok</code> too: a &quot;404 not found&quot; page still counts as an answer.</p>
+<p><strong>Predict:</strong> you forget <code>await</code> and write <code>console.log(order(&quot;dosa&quot;))</code>. What is printed? <details class="answer"><summary>Show answer</summary><span><code>Promise { &lt;pending&gt; }</code>. You printed the token, not the food.</span></details></p>
+<h4 id="split-code-into-files">Split code into files<a class="h-anchor" href="#split-code-into-files" aria-label="Link to this section">#</a></h4>
+<p>A file can share names with <code>export</code>, and another can take them with <code>import</code>. Files used this way are <strong>modules</strong>. In Node, name them <code>.mjs</code> or put <code>&quot;type&quot;: &quot;module&quot;</code> in <code>package.json</code>.</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-comment">// money.mjs</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">rupees</span> = (<span class="hljs-params">n</span>) =&gt; <span class="hljs-string">`₹<span class="hljs-subst">${n.toFixed(<span class="hljs-number">2</span>)}</span>`</span>;
+
+<span class="hljs-comment">// shop.mjs</span>
+<span class="hljs-keyword">import</span> { rupees } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./money.mjs&quot;</span>;</code></pre></div>
+<p><code>npm init</code> starts a project, and <code>npm install name</code> adds a package that others wrote. Check who maintains a package before you add it: its code runs with your permissions.</p>
+<p><strong>You are ready for level 3 when</strong> you have finished the project further down and fixed a bug in it alone.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Closures and the event loop</li>
-<li>Memory leaks</li>
-<li>Build and test tools</li>
-</ul>
+<h4 id="closures">Closures<a class="h-anchor" href="#closures" aria-label="Link to this section">#</a></h4>
+<p>A function remembers the variables that were around it when it was made, even after the outer function has ended. The function and its memory together are a <strong>closure</strong>.</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">makeCounter</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> count = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> ++count;
+}
+<span class="hljs-keyword">const</span> a = <span class="hljs-title function_">makeCounter</span>();
+<span class="hljs-keyword">const</span> b = <span class="hljs-title function_">makeCounter</span>();
+<span class="hljs-title function_">a</span>();
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">a</span>(), <span class="hljs-title function_">b</span>());</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">2 1</code></pre></div>
+<p>Each call to <code>makeCounter</code> creates a fresh <code>count</code>. Nobody outside can reach it except through the returned function, which makes it a simple way to keep data private. The same feature causes leaks: an event listener that is never removed keeps everything it remembers in memory.</p>
+<h4 id="the-event-loop">The event loop<a class="h-anchor" href="#the-event-loop" aria-label="Link to this section">#</a></h4>
+<p>Your code runs on one thread, one piece at a time. Waiting work sits in queues. When the current piece is finished, the engine first empties the <strong>microtask</strong> queue (promises), and then takes one <strong>task</strong> (timers, clicks, network events).</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;1&quot;</span>);
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;timer&quot;</span>), <span class="hljs-number">0</span>);
+<span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>().<span class="hljs-title function_">then</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;promise&quot;</span>));
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;2&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">1
+2
+promise
+timer</code></pre></div>
+<p>&quot;0 milliseconds&quot; means &quot;as soon as the queue lets you&quot;, not &quot;now&quot;. This has a practical result: a loop that calculates for two seconds freezes the whole page, because no click can be handled in between. Move such work to a <strong>Web Worker</strong> or cut it into pieces.</p>
+<p><strong>Predict:</strong> you <code>await</code> ten downloads one after another, each taking 1 second. How long is that, and how long with <code>Promise.all</code>? <details class="answer"><summary>Show answer</summary><span>about 10 seconds against about 1. <code>await</code> in a loop waits for each before starting the next. <code>Promise.all</code> starts all of them first.</span></details></p>
+<h4 id="objects-behind-objects">Objects behind objects<a class="h-anchor" href="#objects-behind-objects" aria-label="Link to this section">#</a></h4>
+<p>Every object has a hidden link to another object, its <strong>prototype</strong>. If a property is missing, JavaScript looks there, then in the prototype&#39;s prototype. <code>class</code> is a tidy way to set this up.</p>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Account</span> {
+  #balance = <span class="hljs-number">0</span>;
+  <span class="hljs-title function_">deposit</span>(<span class="hljs-params">amount</span>) {
+    <span class="hljs-keyword">if</span> (amount &lt;= <span class="hljs-number">0</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">RangeError</span>(<span class="hljs-string">&quot;must be positive&quot;</span>);
+    <span class="hljs-variable language_">this</span>.#balance += amount;
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>;
+  }
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">balance</span>() { <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#balance; }
+}
+<span class="hljs-keyword">const</span> acc = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Account</span>().<span class="hljs-title function_">deposit</span>(<span class="hljs-number">50</span>).<span class="hljs-title function_">deposit</span>(<span class="hljs-number">25</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(acc.<span class="hljs-property">balance</span>, <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">hasOwn</span>(acc, <span class="hljs-string">&quot;deposit&quot;</span>));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">75 false</code></pre></div>
+<p><code>deposit</code> is not stored on <code>acc</code>. It is found on the prototype, so a million accounts share one function. The <code>#</code> makes a field truly private.</p>
+<p><code>this</code> depends on how a function is <strong>called</strong>, not on where it is written. After <code>const d = acc.deposit</code>, calling <code>d(5)</code> fails, because nothing stands before the dot. Arrow functions have no <code>this</code> of their own and use the one around them.</p>
+<h4 id="test-it">Test it<a class="h-anchor" href="#test-it" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">import</span> test <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;node:test&quot;</span>;
+<span class="hljs-keyword">import</span> assert <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;node:assert/strict&quot;</span>;
+
+<span class="hljs-title function_">test</span>(<span class="hljs-string">&quot;adds up&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+  assert.<span class="hljs-title function_">equal</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>].<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a + b, <span class="hljs-number">0</span>), <span class="hljs-number">3</span>);
+});</code></pre></div>
+<p>Run <code>node --test</code>. Nothing needs installing. Test the edges first: empty list, one item, missing value, very large number.</p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
+<h4 id="how-engines-make-it-fast">How engines make it fast<a class="h-anchor" href="#how-engines-make-it-fast" aria-label="Link to this section">#</a></h4>
+<p>A property lookup such as <code>point.x</code> looks as if it needs a search by name each time. Engines avoid that. Objects built in the same way share a <strong>hidden class</strong> (also called a shape) that says &quot;x is stored first, y second&quot;. At each place in the code the engine remembers the last shape it saw, an <strong>inline cache</strong>. If the next object has the same shape, <code>point.x</code> becomes one check and one memory read.</p>
+<p>Hot functions are then compiled to machine code that assumes the shapes and types stay as they were. When the assumption breaks, the engine <strong>deoptimises</strong>: it throws that machine code away and returns to the slow path. This explains two habits of fast code: set all fields in the constructor in the same order, and do not mix numbers and text in one array.</p>
+<h4 id="why-the-odd-corners-can-never-be-fixed">Why the odd corners can never be fixed<a class="h-anchor" href="#why-the-odd-corners-can-never-be-fixed" aria-label="Link to this section">#</a></h4>
+<p><code>typeof null</code> gives <code>&quot;object&quot;</code>, a mistake from the first version. A repair was discussed and dropped, because real pages depend on it. &quot;Don&#39;t break the web&quot; is the first rule of TC39, the committee that decides on changes. Proposals climb through numbered stages and need working implementations before they enter the standard. The history paper on the reading list shows how a language can be shaped more by what already exists than by what would be best.</p>
+<h4 id="analysing-programs-that-can-do-anything">Analysing programs that can do anything<a class="h-anchor" href="#analysing-programs-that-can-do-anything" aria-label="Link to this section">#</a></h4>
+<p>Property names can be computed, objects can change at any time, and <code>eval</code> runs text as code. A tool that must be right about every possible run is forced to say &quot;it could be anything&quot; almost everywhere. So practical tools give up a guarantee. Some are <strong>unsound</strong> on purpose: they may miss a bug, in return for few false alarms. Choosing what to give up, and measuring what it costs, is a research field of its own.</p>
+<h4 id="open-questions-to-work-on">Open questions to work on<a class="h-anchor" href="#open-questions-to-work-on" aria-label="Link to this section">#</a></h4>
 <ul>
-<li>How engines optimise</li>
-<li>Language history and standards</li>
-<li>Program analysis of dynamic code</li>
+<li>How much of a page&#39;s start-up time is parsing and compiling code that is never used?</li>
+<li>How often do shapes change in real programs, and which coding habits cause it?</li>
+<li>Can a package&#39;s permissions be limited without breaking the packages that depend on it?</li>
 </ul>
-<p><strong>A master&#39;s-size project:</strong> Write a small promise library that passes a public test suite, then explain the event loop with it.</p>
+<p><strong>A master&#39;s-size project:</strong> Write a small promise library that passes a public test suite (Promises/A+ has one), then explain the event loop with it. Before each test group, write down which queue you expect every callback to wait in.</p>
+<h2 id="project-a-to-do-app-step-by-step">Project: a to-do app, step by step<a class="h-anchor" href="#project-a-to-do-app-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>You will build a to-do list that survives closing the browser. Put the thinking part in plain functions first and the page around it later: that makes it easy to test. For each step, <strong>try it yourself for ten minutes</strong>, then open the solution.</p>
+<p><strong>Step 1: describe a task.</strong> What must you know about one task? Its text, whether it is done, and something that tells two equal texts apart.</p>
+<details class="answer"><summary>Show step 1</summary>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> task = { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">text</span>: <span class="hljs-string">&quot;Buy milk&quot;</span>, <span class="hljs-attr">done</span>: <span class="hljs-literal">false</span> };
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(task.<span class="hljs-property">text</span>, task.<span class="hljs-property">done</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Buy milk false</code></pre></div>
+</details>
+<p><strong>Step 2: add and toggle without changing the old list.</strong> Each function takes a list and returns a new one. The old list stays as it was, so undo becomes easy later. Which array method changes one item and keeps the rest?</p>
+<details class="answer"><summary>Show step 2</summary>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">add</span> = (<span class="hljs-params">tasks, text</span>) =&gt; {
+  <span class="hljs-keyword">const</span> clean = text.<span class="hljs-title function_">trim</span>();
+  <span class="hljs-keyword">if</span> (!clean) <span class="hljs-keyword">return</span> tasks;
+  <span class="hljs-keyword">const</span> id = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">max</span>(<span class="hljs-number">0</span>, ...tasks.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">t</span>) =&gt;</span> t.<span class="hljs-property">id</span>)) + <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">return</span> [...tasks, { id, <span class="hljs-attr">text</span>: clean, <span class="hljs-attr">done</span>: <span class="hljs-literal">false</span> }];
+};
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">toggle</span> = (<span class="hljs-params">tasks, id</span>) =&gt; tasks.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">t</span>) =&gt;</span> (t.<span class="hljs-property">id</span> === id ? { ...t, <span class="hljs-attr">done</span>: !t.<span class="hljs-property">done</span> } : t));
+
+<span class="hljs-keyword">let</span> tasks = <span class="hljs-title function_">add</span>([], <span class="hljs-string">&quot; Buy milk &quot;</span>);
+tasks = <span class="hljs-title function_">add</span>(tasks, <span class="hljs-string">&quot;   &quot;</span>);
+tasks = <span class="hljs-title function_">toggle</span>(<span class="hljs-title function_">add</span>(tasks, <span class="hljs-string">&quot;Call Ravi&quot;</span>), <span class="hljs-number">2</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(tasks.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">t</span>) =&gt;</span> <span class="hljs-string">`<span class="hljs-subst">${t.id}</span> <span class="hljs-subst">${t.text}</span> <span class="hljs-subst">${t.done}</span>`</span>));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">[ &#39;1 Buy milk false&#39;, &#39;2 Call Ravi true&#39; ]</code></pre></div>
+<p><code>...tasks</code> spreads the old items into the new list. <code>{ ...t, done: !t.done }</code> copies a task and changes one field. The text of only spaces was ignored.</p>
+</details>
+<p><strong>Step 3: draw the list.</strong> Write <code>render()</code> that empties the list on the page and draws every task again. It is simpler than finding what changed, and quick enough for hundreds of tasks.</p>
+<p><strong>Step 4: remember.</strong> <code>localStorage</code> keeps text in the browser. Turn the list into text with <code>JSON.stringify</code> and back with <code>JSON.parse</code>. What should happen on the first visit, when nothing is stored?</p>
+<p><strong>Step 5: the whole app.</strong> Save it as <code>todo.html</code> and open it.</p>
+<details class="answer"><summary>Show the whole app</summary>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;en&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>To do<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>To do<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;form&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>New task <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;text&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;off&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span>&gt;</span>Add<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;list&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;left&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">add</span> = (<span class="hljs-params">tasks, text</span>) =&gt; {
+    <span class="hljs-keyword">const</span> clean = text.<span class="hljs-title function_">trim</span>();
+    <span class="hljs-keyword">if</span> (!clean) <span class="hljs-keyword">return</span> tasks;
+    <span class="hljs-keyword">const</span> id = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">max</span>(<span class="hljs-number">0</span>, ...tasks.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">t</span>) =&gt;</span> t.<span class="hljs-property">id</span>)) + <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">return</span> [...tasks, { id, <span class="hljs-attr">text</span>: clean, <span class="hljs-attr">done</span>: <span class="hljs-literal">false</span> }];
+  };
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">toggle</span> = (<span class="hljs-params">tasks, id</span>) =&gt; tasks.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">t</span>) =&gt;</span> (t.<span class="hljs-property">id</span> === id ? { ...t, <span class="hljs-attr">done</span>: !t.<span class="hljs-property">done</span> } : t));
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">$</span> = (<span class="hljs-params">selector</span>) =&gt; <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(selector);
+  <span class="hljs-keyword">let</span> tasks = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-string">&quot;tasks&quot;</span>) ?? <span class="hljs-string">&quot;[]&quot;</span>);
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">update</span>(<span class="hljs-params">next</span>) {
+    tasks = next;
+    <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-string">&quot;tasks&quot;</span>, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(tasks));
+    <span class="hljs-title function_">render</span>();
+  }
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">render</span>(<span class="hljs-params"></span>) {
+    $(<span class="hljs-string">&quot;#list&quot;</span>).<span class="hljs-title function_">replaceChildren</span>(...tasks.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">t</span>) =&gt;</span> {
+      <span class="hljs-keyword">const</span> item = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;li&quot;</span>);
+      <span class="hljs-keyword">const</span> label = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;label&quot;</span>);
+      <span class="hljs-keyword">const</span> box = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;input&quot;</span>);
+      box.<span class="hljs-property">type</span> = <span class="hljs-string">&quot;checkbox&quot;</span>;
+      box.<span class="hljs-property">checked</span> = t.<span class="hljs-property">done</span>;
+      box.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;change&quot;</span>, <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">update</span>(<span class="hljs-title function_">toggle</span>(tasks, t.<span class="hljs-property">id</span>)));
+      label.<span class="hljs-title function_">append</span>(box, <span class="hljs-string">&quot; &quot;</span>, t.<span class="hljs-property">text</span>);
+      item.<span class="hljs-title function_">append</span>(label);
+      <span class="hljs-keyword">return</span> item;
+    }));
+    $(<span class="hljs-string">&quot;#left&quot;</span>).<span class="hljs-property">textContent</span> = <span class="hljs-string">`<span class="hljs-subst">${tasks.filter((t) =&gt; !t.done).length}</span> left`</span>;
+  }
+
+  $(<span class="hljs-string">&quot;#form&quot;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;submit&quot;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+    event.<span class="hljs-title function_">preventDefault</span>();
+    <span class="hljs-title function_">update</span>(<span class="hljs-title function_">add</span>(tasks, $(<span class="hljs-string">&quot;#text&quot;</span>).<span class="hljs-property">value</span>));
+    $(<span class="hljs-string">&quot;#text&quot;</span>).<span class="hljs-property">value</span> = <span class="hljs-string">&quot;&quot;</span>;
+  });
+  <span class="hljs-title function_">render</span>();
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<p><code>??</code> means &quot;use the right side if the left is null or undefined&quot;: that is the first visit. <code>event.preventDefault()</code> stops the browser from reloading the page when the form is sent.</p>
+</details>
+<p><strong>Step 6: make it yours.</strong></p>
+<ol>
+<li>Beginner: add a &quot;Clear finished&quot; button with <code>filter</code>.</li>
+<li>Confident: add All, Active and Done views, and three tests for <code>add</code> with <code>node --test</code>.</li>
+<li>Advanced: add undo by keeping the earlier lists in an array.</li>
+<li>Master&#39;s: draw 10,000 tasks. Measure redrawing everything against changing only what differs. Predict the ratio first.</li>
+</ol>
+<h2 id="test-yourself">Test yourself<a class="h-anchor" href="#test-yourself" aria-label="Link to this section">#</a></h2>
+<div class="tutor" data-tutor="L:javascript"><div class="tutor-plain"><h3>Values and names</h3><ol><li><p>What does <code>console.log(&quot;3&quot; + 4)</code> show?</p><details class="answer"><summary>Show answer</summary><span><code>34</code>. With text on either side, <code>+</code> joins.</span></details></li><li><p>What does this print?</p><pre><code>let n = 2;
+const m = n * 10;
+n = 7;
+console.log(m);</code></pre><details class="answer"><summary>Show answer</summary><span><code>20</code>. <code>m</code> was calculated once. Changing <code>n</code> later does not touch it.</span></details></li><li><p><code>const a = [1]; a.push(2);</code> What happens?</p><details class="answer"><summary>Show answer</summary><span>It works, and <code>a</code> has two items. <code>const</code> stops you from giving the name a new value. The array itself may change.</span></details></li></ol><h3>Choices</h3><ol><li><p>What is <code>5 === &quot;5&quot;</code>?</p><details class="answer"><summary>Show answer</summary><span><code>false</code>. <code>===</code> never converts, and a number is not a text.</span></details></li><li><p>Which of these counts as true in an <code>if</code>?</p><details class="answer"><summary>Show answer</summary><span><code>[]</code>. Every object counts as true, even an empty one.</span></details></li><li><p>What does <code>null ?? &quot;none&quot;</code> give?</p><details class="answer"><summary>Show answer</summary><span><code>none</code>. <code>??</code> uses the right side when the left is <code>null</code> or <code>undefined</code>.</span></details></li></ol><h3>Lists and objects</h3><ol><li><p><code>const f = [&quot;a&quot;, &quot;b&quot;];</code> What is <code>f[2]</code>?</p><details class="answer"><summary>Show answer</summary><span><code>undefined</code>. Positions are 0 and 1. A missing item gives <code>undefined</code>, not an error.</span></details></li><li><p>What does <code>[1, 2, 3].filter((n) =&gt; n &gt; 1).length</code> give?</p><details class="answer"><summary>Show answer</summary><span><code>2</code>. 2 and 3 pass, so the new list has two items.</span></details></li><li><p>What does <code>[10, 9, 1].sort()</code> start with?</p><details class="answer"><summary>Show answer</summary><span><code>1</code>. The result is <code>[1, 10, 9]</code>: text order, not number order.</span></details></li></ol><h3>Functions and closures</h3><ol><li><p>What does <code>((n) =&gt; { n * 2; })(4)</code> return?</p><details class="answer"><summary>Show answer</summary><span><code>undefined</code>. With curly brackets an arrow function needs <code>return</code>.</span></details></li><li><p>What does this print?</p><pre><code>const make = () =&gt; { let c = 0; return () =&gt; ++c; };
+const x = make(), y = make();
+x(); x();
+console.log(y());</code></pre><details class="answer"><summary>Show answer</summary><span><code>1</code>. Every call to <code>make</code> creates its own <code>c</code>, and <code>y</code> was called once.</span></details></li><li><p><code>const d = acc.deposit; d(5);</code> Why does it fail?</p><details class="answer"><summary>Show answer</summary><span><code>this</code> is lost, because nothing stands before the dot. <code>this</code> comes from the call. <code>acc.deposit(5)</code> has an object before the dot, <code>d(5)</code> does not.</span></details></li></ol><h3>Waiting</h3><ol><li><p>What does <code>console.log(fetch(&quot;/data&quot;))</code> show?</p><details class="answer"><summary>Show answer</summary><span>A promise. You get the promise at once. <code>await</code> gives you what it delivers.</span></details></li><li><p><code>fetch</code> gets a &quot;404 not found&quot; answer. What happens?</p><details class="answer"><summary>Show answer</summary><span>It succeeds, and <code>response.ok</code> is false. <code>fetch</code> fails only when there is no answer. Check <code>response.ok</code> yourself.</span></details></li><li><p>Five independent 1-second requests. What takes about 1 second in total?</p><details class="answer"><summary>Show answer</summary><span><code>await Promise.all(requests)</code>. <code>Promise.all</code> waits for requests that are already running side by side.</span></details></li></ol><h3>The event loop</h3><ol><li><p>What is printed last?</p><pre><code>setTimeout(() =&gt; console.log(&quot;A&quot;), 0);
+Promise.resolve().then(() =&gt; console.log(&quot;B&quot;));
+console.log(&quot;C&quot;);</code></pre><details class="answer"><summary>Show answer</summary><span><code>A</code>. C, then promises (B), then timers (A).</span></details></li><li><p>A loop calculates for 3 seconds. What happens to clicks in that time?</p><details class="answer"><summary>Show answer</summary><span>They wait until the loop is done. One thread, one piece at a time. The clicks wait in a queue.</span></details></li><li><p>Where should a long calculation go so that the page stays usable?</p><details class="answer"><summary>Show answer</summary><span>A Web Worker. <code>async</code> and promises only organise waiting. A worker has its own thread.</span></details></li></ol></div><script type="application/json">{"topic":"JavaScript","skills":[{"name":"Values and names","at":"values-and-names","qs":[{"id":"3291761ffa","q":"What does \u003ccode>console.log(&quot;3&quot; + 4)\u003c/code> show?","code":"","right":"","wrong":[],"typed":["34"],"hint":"One side is text. What does \u003ccode>+\u003c/code> do with text?","why":"With text on either side, \u003ccode>+\u003c/code> joins."},{"id":"ba0c66dd94","q":"What does this print?","code":"let n = 2;\nconst m = n * 10;\nn = 7;\nconsole.log(m);","right":"","wrong":[],"typed":["20"],"hint":"When was \u003ccode>m\u003c/code> worked out? What was \u003ccode>n\u003c/code> then?","why":"\u003ccode>m\u003c/code> was calculated once. Changing \u003ccode>n\u003c/code> later does not touch it."},{"id":"fc7aa8f78f","q":"\u003ccode>const a = [1]; a.push(2);\u003c/code> What happens?","code":"","right":"It works, and \u003ccode>a\u003c/code> has two items","wrong":["An error, because \u003ccode>a\u003c/code> is \u003ccode>const\u003c/code>","\u003ccode>a\u003c/code> stays \u003ccode>[1]\u003c/code>"],"typed":[],"hint":"What exactly does \u003ccode>const\u003c/code> seal: the label or what it is stuck on?","why":"\u003ccode>const\u003c/code> stops you from giving the name a new value. The array itself may change."}]},{"name":"Choices","at":"choices","qs":[{"id":"0524bea271","q":"What is \u003ccode>5 === &quot;5&quot;\u003c/code>?","code":"","right":"","wrong":[],"typed":["false"],"hint":"Are the two sides the same type?","why":"\u003ccode>===\u003c/code> never converts, and a number is not a text."},{"id":"a53325e50b","q":"Which of these counts as true in an \u003ccode>if\u003c/code>?","code":"","right":"\u003ccode>[]\u003c/code>","wrong":["\u003ccode>0\u003c/code>","\u003ccode>&quot;&quot;\u003c/code>"],"typed":[],"hint":"Only a short list of values counts as false. Is an empty array on it?","why":"Every object counts as true, even an empty one."},{"id":"52adc679fb","q":"What does \u003ccode>null ?? &quot;none&quot;\u003c/code> give?","code":"","right":"","wrong":[],"typed":["none"],"hint":"\u003ccode>??\u003c/code> looks for two special values on its left. Is \u003ccode>null\u003c/code> one of them?","why":"\u003ccode>??\u003c/code> uses the right side when the left is \u003ccode>null\u003c/code> or \u003ccode>undefined\u003c/code>."}]},{"name":"Lists and objects","at":"lists-and-objects","qs":[{"id":"15ffbdb4a0","q":"\u003ccode>const f = [&quot;a&quot;, &quot;b&quot;];\u003c/code> What is \u003ccode>f[2]\u003c/code>?","code":"","right":"","wrong":[],"typed":["undefined"],"hint":"Where does counting start, and is there anything at that position?","why":"Positions are 0 and 1. A missing item gives \u003ccode>undefined\u003c/code>, not an error."},{"id":"8125c0e603","q":"What does \u003ccode>[1, 2, 3].filter((n) =&gt; n &gt; 1).length\u003c/code> give?","code":"","right":"","wrong":[],"typed":["2"],"hint":"How many of the numbers pass the test?","why":"2 and 3 pass, so the new list has two items."},{"id":"e0f32979f5","q":"What does \u003ccode>[10, 9, 1].sort()\u003c/code> start with?","code":"","right":"","wrong":[],"typed":["1"],"hint":"It compares as text. Which text comes first in a dictionary: &quot;1&quot;, &quot;10&quot; or &quot;9&quot;?","why":"The result is \u003ccode>[1, 10, 9]\u003c/code>: text order, not number order."}]},{"name":"Functions and closures","at":"functions","qs":[{"id":"50d8cb166f","q":"What does \u003ccode>((n) =&gt; { n * 2; })(4)\u003c/code> return?","code":"","right":"","wrong":[],"typed":["undefined"],"hint":"The body has curly brackets. Is there a \u003ccode>return\u003c/code>?","why":"With curly brackets an arrow function needs \u003ccode>return\u003c/code>."},{"id":"03b8a94863","q":"What does this print?","code":"const make = () => { let c = 0; return () => ++c; };\nconst x = make(), y = make();\nx(); x();\nconsole.log(y());","right":"","wrong":[],"typed":["1"],"hint":"How many separate \u003ccode>c\u003c/code> variables exist?","why":"Every call to \u003ccode>make\u003c/code> creates its own \u003ccode>c\u003c/code>, and \u003ccode>y\u003c/code> was called once."},{"id":"3321a4e3b0","q":"\u003ccode>const d = acc.deposit; d(5);\u003c/code> Why does it fail?","code":"","right":"\u003ccode>this\u003c/code> is lost, because nothing stands before the dot","wrong":["Methods cannot be stored in variables","\u003ccode>d\u003c/code> is a copy that has no body"],"typed":[],"hint":"What decides the value of \u003ccode>this\u003c/code>: where a function is written or how it is called?","why":"\u003ccode>this\u003c/code> comes from the call. \u003ccode>acc.deposit(5)\u003c/code> has an object before the dot, \u003ccode>d(5)\u003c/code> does not."}]},{"name":"Waiting","at":"waiting-without-freezing","qs":[{"id":"49a10d2279","q":"What does \u003ccode>console.log(fetch(&quot;/data&quot;))\u003c/code> show?","code":"","right":"A promise","wrong":["The data","\u003ccode>undefined\u003c/code>"],"typed":[],"hint":"Does the program stop at that line until the network answers?","why":"You get the promise at once. \u003ccode>await\u003c/code> gives you what it delivers."},{"id":"470af2e4d0","q":"\u003ccode>fetch\u003c/code> gets a &quot;404 not found&quot; answer. What happens?","code":"","right":"It succeeds, and \u003ccode>response.ok\u003c/code> is false","wrong":["It throws an error","It returns \u003ccode>null\u003c/code>"],"typed":[],"hint":"Did the server answer at all?","why":"\u003ccode>fetch\u003c/code> fails only when there is no answer. Check \u003ccode>response.ok\u003c/code> yourself."},{"id":"c6a0912f64","q":"Five independent 1-second requests. What takes about 1 second in total?","code":"","right":"\u003ccode>await Promise.all(requests)\u003c/code>","wrong":["\u003ccode>await\u003c/code> each one inside a loop","Leaving out \u003ccode>await\u003c/code>"],"typed":[],"hint":"Which one starts all of them before waiting for any?","why":"\u003ccode>Promise.all\u003c/code> waits for requests that are already running side by side."}]},{"name":"The event loop","at":"the-event-loop","qs":[{"id":"63bdd8d5d9","q":"What is printed last?","code":"setTimeout(() => console.log(\"A\"), 0);\nPromise.resolve().then(() => console.log(\"B\"));\nconsole.log(\"C\");","right":"","wrong":[],"typed":["A"],"hint":"First the running code, then one of two queues. Which queue goes first?","why":"C, then promises (B), then timers (A)."},{"id":"669bc88a72","q":"A loop calculates for 3 seconds. What happens to clicks in that time?","code":"","right":"They wait until the loop is done","wrong":["They are handled in between","They are lost"],"typed":[],"hint":"How many threads run your page&#39;s code?","why":"One thread, one piece at a time. The clicks wait in a queue."},{"id":"4c35bd7638","q":"Where should a long calculation go so that the page stays usable?","code":"","right":"A Web Worker","wrong":["An \u003ccode>async\u003c/code> function","A promise"],"typed":[],"hint":"Which of these really runs on another thread?","why":"\u003ccode>async\u003c/code> and promises only organise waiting. A worker has its own thread."}]}]}</script></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
@@ -104,7 +405,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1995.html">1995</a></dd></div><div><dt>Made by</dt><dd>Brendan Eich at Netscape</dd></div><div><dt>Types</dt><dd>dynamic, weak</dd></div><div><dt>How it runs</dt><dd>compiled on the fly in a browser or Node.js</dd></div><div><dt>Files</dt><dd><code>.js, .mjs</code></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#run-your-first-line">Run your first line</a></li><li class="toc-4"><a href="#values-and-names">Values and names</a></li><li class="toc-4"><a href="#choices">Choices</a></li><li class="toc-4"><a href="#loops">Loops</a></li><li class="toc-4"><a href="#lists-and-objects">Lists and objects</a></li><li class="toc-4"><a href="#functions">Functions</a></li><li class="toc-4"><a href="#reading-an-error-message">Reading an error message</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#work-with-whole-lists">Work with whole lists</a></li><li class="toc-4"><a href="#change-a-web-page">Change a web page</a></li><li class="toc-4"><a href="#waiting-without-freezing">Waiting without freezing</a></li><li class="toc-4"><a href="#split-code-into-files">Split code into files</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#closures">Closures</a></li><li class="toc-4"><a href="#the-event-loop">The event loop</a></li><li class="toc-4"><a href="#objects-behind-objects">Objects behind objects</a></li><li class="toc-4"><a href="#test-it">Test it</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#how-engines-make-it-fast">How engines make it fast</a></li><li class="toc-4"><a href="#why-the-odd-corners-can-never-be-fixed">Why the odd corners can never be fixed</a></li><li class="toc-4"><a href="#analysing-programs-that-can-do-anything">Analysing programs that can do anything</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-a-to-do-app-step-by-step">Project: a to-do app, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1995.html">1995</a></dd></div><div><dt>Made by</dt><dd>Brendan Eich at Netscape</dd></div><div><dt>Types</dt><dd>dynamic, weak</dd></div><div><dt>How it runs</dt><dd>compiled on the fly in a browser or Node.js</dd></div><div><dt>Files</dt><dd><code>.js, .mjs</code></dd></div></dl>
 <h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/programming-basics.html" data-book="F:programming-basics" title="Turning an idea into exact steps a computer can follow."><span class="chip-title">Learning to program</span></a><a class="chip chip-topic" href="../fields/frontend.html" data-book="F:frontend" title="Everything you see and touch on a website."><span class="chip-title">Front-end development</span></a><a class="chip chip-topic" href="../fields/full-stack.html" data-book="F:full-stack" title="Building the whole app yourself, from button to database."><span class="chip-title">Full-stack development</span></a><a class="chip chip-topic" href="../fields/accessibility.html" data-book="F:accessibility" title="Software that works for everyone, including people with disabilities."><span class="chip-title">Accessibility</span></a><a class="chip chip-topic" href="../fields/computer-graphics.html" data-book="F:computer-graphics" title="Turning numbers into pictures that look real."><span class="chip-title">3D graphics and rendering</span></a><a class="chip chip-topic" href="../fields/creative-coding.html" data-book="F:creative-coding" title="Programming as a way to make art."><span class="chip-title">Creative coding</span></a><a class="chip chip-topic" href="../fields/gis.html" data-book="F:gis" title="Everything that has a place on the Earth."><span class="chip-title">Maps and geographic data</span></a><a class="chip chip-topic" href="../fields/edge-computing.html" data-book="F:edge-computing" title="Doing the work close to where the data is."><span class="chip-title">Edge computing</span></a><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/testing-qa.html" data-book="F:testing-qa" title="Finding problems before your users do."><span class="chip-title">Testing and quality assurance</span></a><a class="chip chip-topic" href="../fields/open-source.html" data-book="F:open-source" title="Software anyone can read, use and improve."><span class="chip-title">Open source</span></a><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/python.html" data-book="L:python" title="Reads almost like English, and is the first language of AI and data."><span class="chip-title">Python</span></a><a class="chip chip-topic" href="../languages/typescript.html" data-book="L:typescript" title="JavaScript with labels that catch mistakes before the page loads."><span class="chip-title">TypeScript</span></a><a class="chip chip-topic" href="../languages/ruby.html" data-book="L:ruby" title="A language designed to make programmers happy."><span class="chip-title">Ruby</span></a><a class="chip chip-topic" href="../languages/php.html" data-book="L:php" title="Mix a little code into a web page and the server fills in the rest."><span class="chip-title">PHP</span></a><a class="chip chip-topic" href="../languages/perl.html" data-book="L:perl" title="The text-processing workhorse of early web and Unix work."><span class="chip-title">Perl</span></a><a class="chip chip-topic" href="../languages/lua.html" data-book="L:lua" title="A tiny language that lives inside other programs."><span class="chip-title">Lua</span></a><a class="chip chip-topic" href="../languages/bash.html" data-book="L:bash" title="The language you type into a terminal, saved in a file."><span class="chip-title">Bash and shell</span></a><a class="chip chip-topic" href="../languages/powershell.html" data-book="L:powershell" title="A shell that passes real objects between commands instead of plain text."><span class="chip-title">PowerShell</span></a><a class="chip chip-topic" href="../languages/awk.html" data-book="L:awk" title="One-line programs for text arranged in columns."><span class="chip-title">AWK</span></a><a class="chip chip-topic" href="../languages/tcl.html" data-book="L:tcl" title="A simple command language for controlling other tools."><span class="chip-title">Tcl</span></a><a class="chip chip-topic" href="../languages/groovy.html" data-book="L:groovy" title="A relaxed, script-like cousin of Java."><span class="chip-title">Groovy</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-G" href="../books/G3.html" data-book="G3">

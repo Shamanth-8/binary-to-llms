@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Set library.siteUrl in package.json (or the SITE_URL variable) to make these addresses absolute. Vercel and Amplify builds fill it in by themselves. -->
+<!-- Set library.siteUrl in package.json (or the SITE_URL variable) to make these addresses absolute. Vercel builds fill it in by themselves. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>/</loc></url>
   <url><loc>/books/C1.html</loc></url>
@@ -231,6 +231,7 @@
   <url><loc>/floors/reference.html</loc></url>
   <url><loc>/glossary.html</loc></url>
   <url><loc>/guides/from-zero-to-masters.html</loc></url>
+  <url><loc>/guides/how-the-tutor-works.html</loc></url>
   <url><loc>/guides/how-to-read-a-paper.html</loc></url>
   <url><loc>/guides/start-from-zero.html</loc></url>
   <url><loc>/languages/abap.html</loc></url>

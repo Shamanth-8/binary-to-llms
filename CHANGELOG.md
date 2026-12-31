@@ -2,6 +2,8 @@
 
 One line per change, newest first.
 
+- 2026-12-31: Thirteen language pages are now full courses on one page: Python, JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, SQL, HTML, CSS and Bash. Each has lessons from zero to master's level, "Predict" questions, a project with folded solutions, and a tutor (diagnostic, skill map from 0 to 5, hints, surprise reviews, final test) based on Jane Street's socratic-tutor skill. New: `npm run check:code` runs the samples and compares them with the page. Removed the AWS Amplify settings, because the site is hosted on Vercel.
+
 - 2026-12-29: The website is now a library you walk into. The entrance explains the project in 3D, and a working lift serves eleven topic floors. New: 73 language pages, 75 software field pages, and three guides (Start from zero, From zero to master's level, How to read a research paper). Every language and field climbs from beginner to master's level and ends with an ordered reading list; the papers were checked against Crossref and arXiv. The year-by-year tower moved to the History page.
 
 - 2026-12-29: The library became a building you can walk into: a 3D tower with a lift in the lobby (one button per floor, showing its title and books), a room with a bookcase on every floor, and a story file for every year in content/floors/. The repository was tidied into content/, code/, web/, scripts/, site/ and docs/, with every link updated.

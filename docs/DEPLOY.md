@@ -4,9 +4,9 @@ The website is plain files in `site/`, already built and committed (the daily up
 So the host has nothing to install or build: it only serves `site/`. Every push to `main` goes live by itself.
 No keys, secrets or environment variables are needed.
 
-## Recommended: Vercel
+## Vercel
 
-Vercel is the simpler choice for this repository: it serves the `site/` folder as plain files, gives each pull request
+The library is hosted on Vercel. It serves the `site/` folder as plain files, gives each pull request
 its own preview address, and its free Hobby plan covers a site like this. Its settings live in
 [site/vercel.json](../site/vercel.json), so they apply once the Root Directory is `site`.
 
@@ -17,20 +17,10 @@ its own preview address, and its free Hobby plan covers a site like this. Its se
 5. Press **Deploy**. The address appears in under a minute.
 6. Optional: add your own domain under **Settings → Domains**.
 
-## Alternative: AWS Amplify Hosting
-
-Settings come from [amplify.yml](../amplify.yml).
-
-1. In the AWS console open **AWS Amplify** and choose **Create new app**.
-2. Choose **GitHub**, allow Amplify to read the repository, then pick `binary-to-llms` and the `main` branch.
-3. Amplify finds amplify.yml by itself (no build step, output folder `site`). If it asks about a monorepo or app root, leave the root as the repository root. Press **Save and deploy**.
-4. For the "page not found" page: open **Hosting → Rewrites and redirects → Manage redirects** and add
-   source `/<*>`, target `/404.html`, type **404 (Rewrite)**.
-
 ## The site address
 
 Pages use relative links, so they work at any address. Only `sitemap.xml` and the canonical links need the full address.
-Vercel and Amplify builds fill it in by themselves. To set it for the committed `site/` too, put it in `package.json`
+A Vercel build fills it in by itself. To set it for the committed `site/` too, put it in `package.json`
 under `"library": { "siteUrl": "https://your-address" }`, or set the `SITE_URL` variable when building.
 
 ## Check before you push

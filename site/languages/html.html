@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
-<script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/css.html" data-prev="languages/sas.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -44,8 +44,9 @@
 <article class="topic-page">
 <header class="topic-head"><h1>HTML</h1><p class="lead">The skeleton of every web page.</p></header>
 <nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p class="climb-tutor"><a class="btn btn-accent" href="#test-yourself">Find my level</a> Already know some HTML? Five questions tell you where to start.</p>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>HTML labels each piece of a page: this is a heading, this is a paragraph, this is a link. The browser uses the labels to show the page, and screen readers use them to read it aloud. It describes content and does not calculate.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> The page you are reading right now is an HTML file.</p>
 </blockquote>
@@ -74,34 +75,305 @@
 <li>Needs JavaScript to do much by itself</li>
 </ul>
 <h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
-<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<p>This page is a complete course. You need no other page and no earlier knowledge, and nothing to install. Read one lesson, type its code yourself, and answer each &quot;Predict&quot; question before you open the answer. Guessing first, even wrongly, is what makes it stick.</p>
 <h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<h4 id="make-your-first-page">Make your first page<a class="h-anchor" href="#make-your-first-page" aria-label="Link to this section">#</a></h4>
 <ol>
-<li>Write a heading and a paragraph</li>
-<li>Add a link and a picture</li>
-<li>Make a list</li>
-<li>Open the page in a browser</li>
+<li>Open a plain text editor. On Windows that is Notepad. On a Mac, open TextEdit and choose Format, then Make Plain Text.</li>
+<li>Type this and save it as <code>index.html</code>.</li>
 </ol>
-<p><strong>Build this first:</strong> A page about yourself with a photo, a list and three links.</p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>My first page<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Hello, world.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre></div>
+<ol start="3">
+<li>Double-click the file. Your browser opens it and shows a large heading and a line of text.</li>
+<li>Change a word, save, and press reload (F5) in the browser. This loop, change and reload, is how pages are made.</li>
+</ol>
+<h4 id="tags-and-elements">Tags and elements<a class="h-anchor" href="#tags-and-elements" aria-label="Link to this section">#</a></h4>
+<p><code>&lt;p&gt;</code> is a <strong>tag</strong>. It says &quot;a paragraph starts here&quot;, and <code>&lt;/p&gt;</code> says &quot;it ends here&quot;. The two tags and what is between them are an <strong>element</strong>. The browser does not show the tags. It uses them to understand the text.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Think of sticky labels on moving boxes: &quot;kitchen&quot;, &quot;books&quot;, &quot;fragile&quot;. The labels are not the things. They tell the movers what each box is, and so where it goes.</p>
+</blockquote>
+<p>Elements can sit inside each other. Close the inner one first, like nested boxes:</p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>This is <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>very important<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span> to know.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre></div>
+<p><strong>Predict:</strong> you press Enter five times in the middle of a paragraph. What does the page show? <details class="answer"><summary>Show answer</summary><span>one space. HTML treats any run of spaces and line breaks as a single space. A new paragraph needs a new <code>&lt;p&gt;</code>.</span></details></p>
+<h4 id="the-skeleton-of-every-page">The skeleton of every page<a class="h-anchor" href="#the-skeleton-of-every-page" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;en&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Asha&#x27;s bakery<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Asha&#x27;s bakery<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Fresh bread every morning.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Line</th>
+<th>Why it is there</th>
+</tr></thead>
+<tbody><tr><td><code>&lt;!doctype html&gt;</code></td>
+<td>asks for modern behaviour; without it, browsers imitate the 1990s</td>
+</tr>
+<tr><td><code>lang=&quot;en&quot;</code></td>
+<td>tells screen readers which language to speak</td>
+</tr>
+<tr><td><code>&lt;head&gt;</code></td>
+<td>facts about the page, not shown on it</td>
+</tr>
+<tr><td><code>charset=&quot;utf-8&quot;</code></td>
+<td>lets all alphabets show correctly</td>
+</tr>
+<tr><td><code>viewport</code></td>
+<td>makes the page fit a phone</td>
+</tr>
+<tr><td><code>&lt;title&gt;</code></td>
+<td>the name on the browser tab and in search results</td>
+</tr>
+<tr><td><code>&lt;body&gt;</code></td>
+<td>everything you see</td>
+</tr>
+</tbody></table></div>
+<p>Words such as <code>lang=&quot;en&quot;</code> inside a tag are <strong>attributes</strong>: extra facts about that element.</p>
+<h4 id="text-lists-links-and-pictures">Text, lists, links and pictures<a class="h-anchor" href="#text-lists-links-and-pictures" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Our breads<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Naan<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Rye<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>How to order<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">ol</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Choose a bread.<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;order.html&quot;</span>&gt;</span>Fill in the form<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>.<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ol</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;shop.jpg&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;A small shop with a blue door&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;600&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;400&quot;</span>&gt;</span></code></pre></div>
+<p><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> are headings by importance, not by size. Do not skip levels: they are the table of contents for people who cannot see the page. <code>&lt;ul&gt;</code> is a list with dots, <code>&lt;ol&gt;</code> one with numbers.</p>
+<p><code>&lt;a href=&quot;...&quot;&gt;</code> is a link. <code>order.html</code> is a file in the same folder. An address that starts with <code>https://</code> goes to another site.</p>
+<p><code>alt</code> describes the picture for people who cannot see it, and shows when it fails to load. If a picture is only decoration, write <code>alt=&quot;&quot;</code>. Giving width and height keeps the page from jumping while the picture loads.</p>
+<p><strong>Predict:</strong> the picture shows as a broken icon. What do you check first? <details class="answer"><summary>Show answer</summary><span>the name and the folder. <code>Shop.JPG</code> and <code>shop.jpg</code> are different files on most web servers, although they may be the same on your computer.</span></details></p>
+<p><strong>You are ready for level 2 when</strong> you can write, without looking, a page with a heading, a list, a link and a picture.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
+<h4 id="use-elements-for-their-meaning">Use elements for their meaning<a class="h-anchor" href="#use-elements-for-their-meaning" aria-label="Link to this section">#</a></h4>
+<p>You could build everything from <code>&lt;div&gt;</code>, an element that means nothing. It would look the same and work badly. Elements with a meaning give you things for free.</p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Main&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;index.html&quot;</span>&gt;</span>Home<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;order.html&quot;</span>&gt;</span>Order<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">main</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Order bread<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">article</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Today&#x27;s special<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Rye with walnuts.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">footer</span>&gt;</span>Open from 7 to 12.<span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span></code></pre></div>
+<p>With <code>&lt;main&gt;</code> and <code>&lt;nav&gt;</code>, a screen reader user jumps straight to the content. A <code>&lt;button&gt;</code> can be reached with the Tab key and pressed with Enter or Space. A <code>&lt;div&gt;</code> that looks like a button can do none of that.</p>
+<p>A simple rule: <code>&lt;a&gt;</code> <strong>goes</strong> somewhere, <code>&lt;button&gt;</code> <strong>does</strong> something.</p>
+<p><strong>Predict:</strong> you want large text, so you use <code>&lt;h1&gt;</code> for a slogan in the footer. What is wrong? <details class="answer"><summary>Show answer</summary><span>the outline now claims that the slogan is the topic of the page. Size is the job of CSS.</span></details></p>
+<h4 id="forms">Forms<a class="h-anchor" href="#forms" aria-label="Link to this section">#</a></h4>
+<p>A form collects answers and sends them to an address.</p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">action</span>=<span class="hljs-string">&quot;/order&quot;</span> <span class="hljs-attr">method</span>=<span class="hljs-string">&quot;post&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;name&quot;</span>&gt;</span>Name<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;name&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;name&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;name&quot;</span> <span class="hljs-attr">required</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;email&quot;</span>&gt;</span>Email<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">required</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">fieldset</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">legend</span>&gt;</span>Bread<span class="hljs-tag">&lt;/<span class="hljs-name">legend</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;radio&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;bread&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;naan&quot;</span> <span class="hljs-attr">checked</span>&gt;</span> Naan<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;radio&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;bread&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;rye&quot;</span>&gt;</span> Rye<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">fieldset</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span>&gt;</span>Send order<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span></code></pre></div>
 <ul>
-<li>Use elements for their meaning</li>
-<li>Build a form</li>
-<li>Check the page with a validator</li>
+<li>Each field needs a <code>&lt;label&gt;</code>. <code>for</code> matches the field&#39;s <code>id</code>. A click on the label then enters the field, and a screen reader reads it aloud. A placeholder is not a label: it disappears when you type.</li>
+<li><code>name</code> is the key under which the answer is sent. Without it, the answer is not sent at all.</li>
+<li><code>type=&quot;email&quot;</code> checks the format and shows a suitable keyboard on phones.</li>
+<li>Radio buttons with the same <code>name</code> belong together, and only one can be chosen.</li>
+<li>Use <code>method=&quot;get&quot;</code> for searching and <code>&quot;post&quot;</code> for changing something.</li>
 </ul>
+<blockquote class="callout callout-warn"><p><strong>Warning:</strong> The browser&#39;s checks help honest visitors. Anybody can get around them. The server must check everything again.</p>
+</blockquote>
+<h4 id="tables">Tables<a class="h-anchor" href="#tables" aria-label="Link to this section">#</a></h4>
+<p>Use a table for data with rows and columns, never for layout.</p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">table</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">caption</span>&gt;</span>Prices in rupees<span class="hljs-tag">&lt;/<span class="hljs-name">caption</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">thead</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">scope</span>=<span class="hljs-string">&quot;col&quot;</span>&gt;</span>Bread<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">scope</span>=<span class="hljs-string">&quot;col&quot;</span>&gt;</span>Small<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">scope</span>=<span class="hljs-string">&quot;col&quot;</span>&gt;</span>Large<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">thead</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">tbody</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">scope</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>Naan<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>20<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>35<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">scope</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>Rye<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>60<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>110<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tbody</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span></code></pre></div>
+<p><code>scope</code> tells a screen reader which heading belongs to a number, so it can say &quot;Rye, Large, 110&quot;.</p>
+<h4 id="check-your-work">Check your work<a class="h-anchor" href="#check-your-work" aria-label="Link to this section">#</a></h4>
+<p>The <strong>validator</strong> at validator.w3.org finds unclosed tags and wrong nesting. Browsers repair such mistakes silently, and each repair is a guess. In the browser, right-click and choose <strong>Inspect</strong> to see the page as the browser understood it.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Accessible forms and tables</li>
-<li>Metadata for search and sharing</li>
-<li>Custom elements</li>
-</ul>
+<h4 id="accessible-by-design">Accessible by design<a class="h-anchor" href="#accessible-by-design" aria-label="Link to this section">#</a></h4>
+<p>Test with your own hands. Put the mouse away and use only Tab, Shift+Tab, Enter and Space. Can you reach everything, see where you are, and get out again? Then turn on a screen reader (NVDA on Windows, VoiceOver on a Mac) and close your eyes.</p>
+<p><strong>ARIA</strong> attributes add meaning where HTML has none. The first rule of ARIA is not to use it when an HTML element does the job. It changes only what is <strong>announced</strong>. <code>role=&quot;button&quot;</code> on a <code>&lt;div&gt;</code> promises a button and gives no keyboard support.</p>
+<p>HTML already has some interactive parts:</p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">details</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">summary</span>&gt;</span>Do you deliver?<span class="hljs-tag">&lt;/<span class="hljs-name">summary</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Yes, within 5 km.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">details</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">popovertarget</span>=<span class="hljs-string">&quot;hours&quot;</span>&gt;</span>Opening hours<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;hours&quot;</span> <span class="hljs-attr">popover</span>&gt;</span>Every day from 7 to 12.<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>Neither needs JavaScript. For a window that must be answered first, use <code>&lt;dialog&gt;</code> with its <code>showModal()</code> method, which keeps the keyboard focus inside for you.</p>
+<h4 id="what-others-see-of-your-page">What others see of your page<a class="h-anchor" href="#what-others-see-of-your-page" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;description&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;Fresh bread in Mysuru, baked every morning.&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;canonical&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://example.com/bakery&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">property</span>=<span class="hljs-string">&quot;og:title&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;Asha&#x27;s bakery&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">property</span>=<span class="hljs-string">&quot;og:image&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;https://example.com/share.jpg&quot;</span>&gt;</span></code></pre></div>
+<p>The description may be shown under the title in search results. <code>canonical</code> names the main address when a page has several. The <code>og:</code> lines decide what appears when someone shares the link in a chat.</p>
+<h4 id="loading-fast">Loading fast<a class="h-anchor" href="#loading-fast" aria-label="Link to this section">#</a></h4>
+<p>The browser reads from top to bottom. A plain <code>&lt;script src&gt;</code> in the head stops everything while it loads. <code>defer</code> lets reading go on and runs the script afterwards, in order.</p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;app.js&quot;</span> <span class="hljs-attr">defer</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;oven-800.jpg&quot;</span> <span class="hljs-attr">srcset</span>=<span class="hljs-string">&quot;oven-400.jpg 400w, oven-800.jpg 800w&quot;</span>
+     <span class="hljs-attr">sizes</span>=<span class="hljs-string">&quot;(max-width: 600px) 100vw, 800px&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;The oven&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;800&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;600&quot;</span> <span class="hljs-attr">loading</span>=<span class="hljs-string">&quot;lazy&quot;</span>&gt;</span></code></pre></div>
+<p><code>srcset</code> offers several sizes, and the browser picks one that fits. <code>loading=&quot;lazy&quot;</code> waits until the picture is nearly in view. Do <strong>not</strong> use it for the large picture at the top: that one should come first.</p>
+<p><strong>Predict:</strong> which is quicker for a picture at the top of the page, with or without <code>lazy</code>? <details class="answer"><summary>Show answer</summary><span>without. With <code>lazy</code> the browser waits for the layout before it even asks for the file.</span></details></p>
+<h4 id="your-own-elements">Your own elements<a class="h-anchor" href="#your-own-elements" aria-label="Link to this section">#</a></h4>
+<p>A name with a hyphen can become a <strong>custom element</strong>, whose behaviour is written in JavaScript:</p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">price-tag</span> <span class="hljs-attr">rupees</span>=<span class="hljs-string">&quot;60&quot;</span>&gt;</span>Rs 60<span class="hljs-tag">&lt;/<span class="hljs-name">price-tag</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  customElements.<span class="hljs-title function_">define</span>(<span class="hljs-string">&quot;price-tag&quot;</span>, <span class="hljs-keyword">class</span> <span class="hljs-title class_">extends</span> <span class="hljs-title class_">HTMLElement</span> {
+    <span class="hljs-title function_">connectedCallback</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-keyword">const</span> amount = <span class="hljs-title class_">Number</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&quot;rupees&quot;</span>));
+      <span class="hljs-variable language_">this</span>.<span class="hljs-property">textContent</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Intl</span>.<span class="hljs-title class_">NumberFormat</span>(<span class="hljs-string">&quot;en-IN&quot;</span>, { <span class="hljs-attr">style</span>: <span class="hljs-string">&quot;currency&quot;</span>, <span class="hljs-attr">currency</span>: <span class="hljs-string">&quot;INR&quot;</span> }).<span class="hljs-title function_">format</span>(amount);
+    }
+  });
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>The text inside is what people see until the script runs, or if it never does.</p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
+<h4 id="a-parser-that-never-says-no">A parser that never says no<a class="h-anchor" href="#a-parser-that-never-says-no" aria-label="Link to this section">#</a></h4>
+<p>Most languages reject a broken file. An HTML parser must accept <strong>every</strong> text, because the web is full of broken pages. For years each browser repaired them in its own way. The HTML standard solved it by describing the repairs exactly, as a state machine with a stack of open elements. So <code>&lt;b&gt;&lt;i&gt;text&lt;/b&gt;&lt;/i&gt;</code> gives the same tree in every browser, through a procedure whose official name is the &quot;adoption agency algorithm&quot;.</p>
+<p>This has an effect on security. A tool that cleans up visitors&#39; HTML has to understand it exactly as the browser will. If the two differ in one corner, text that looked harmless becomes code. This is called <strong>mutation XSS</strong>, and it is why cleaning is moving into the browser itself.</p>
+<h4 id="reading-ahead">Reading ahead<a class="h-anchor" href="#reading-ahead" aria-label="Link to this section">#</a></h4>
+<p>The parser stops at a blocking script, because the script may write new HTML. Browsers therefore run a second, simple scanner ahead of it, only to find files that will be needed. Hiding pictures and styles from this scanner, by adding them with JavaScript, is a common reason for slow pages. You can measure it on any site.</p>
+<h4 id="who-decides-what-html-is">Who decides what HTML is?<a class="h-anchor" href="#who-decides-what-html-is" aria-label="Link to this section">#</a></h4>
+<p>The WHATWG, a group led by browser makers, keeps a <strong>living standard</strong> with no version numbers. A feature needs interest from more than one browser engine, and automatic tests shared by all. Almost nothing is ever removed: the first web page still works. The 1994 paper on the reading list lets you compare what the inventors planned (every reader would also be an editor) with what happened.</p>
+<h4 id="what-accessibility-research-asks">What accessibility research asks<a class="h-anchor" href="#what-accessibility-research-asks" aria-label="Link to this section">#</a></h4>
+<p>Automatic checkers find only part of the problems. They see that <code>alt</code> is missing, but not that it is wrong. Large yearly scans of home pages find errors on most of them, year after year. The interesting question is no longer &quot;what is right?&quot; but &quot;why does it not happen?&quot; Is it the tools, the training, the law or the money?</p>
+<h4 id="open-questions-to-work-on">Open questions to work on<a class="h-anchor" href="#open-questions-to-work-on" aria-label="Link to this section">#</a></h4>
 <ul>
-<li>How browsers parse pages</li>
-<li>Web standards process</li>
-<li>Accessibility research</li>
+<li>How often are pictures described wrongly rather than not at all, now that software writes descriptions?</li>
+<li>Which ARIA patterns do more harm than good in real use?</li>
+<li>How much of a typical page would work with no JavaScript?</li>
 </ul>
-<p><strong>A master&#39;s-size project:</strong> Check a hundred public pages for misuse of elements and show what it costs screen reader users.</p>
+<p><strong>A master&#39;s-size project:</strong> Check a hundred public pages for misuse of elements and show what it costs screen reader users. Choose the pages by a fixed rule, label a sample by hand, and watch at least three screen reader users do the same task on a good and a bad version. Ask for their consent and pay them.</p>
+<h2 id="project-a-page-for-a-small-shop-step-by-step">Project: a page for a small shop, step by step<a class="h-anchor" href="#project-a-page-for-a-small-shop-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>You will build a complete page with no CSS and no JavaScript. It will look plain and work for everyone, on every device. For each step, <strong>try it yourself for ten minutes</strong>, then open the solution.</p>
+<p><strong>Step 1: write the outline.</strong> Before any tag, list the headings on paper. Would somebody who hears only the headings understand the page?</p>
+<details class="answer"><summary>Show step 1</summary>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Asha&#x27;s bakery<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Our breads<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Questions<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Order<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span></code></pre></div>
+</details>
+<p><strong>Step 2: add the frame.</strong> Which parts repeat on every page, and which part is the main content? What could a keyboard user skip?</p>
+<p><strong>Step 3: add the content.</strong> Prices are rows and columns. Questions with answers can fold. An order needs a name, a bread, an amount and a day. Which type fits each field?</p>
+<p><strong>Step 4: the whole page.</strong> Save it as <code>bakery.html</code>.</p>
+<details class="answer"><summary>Show the whole page</summary>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;en&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Asha&#x27;s bakery: fresh bread in Mysuru<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;description&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;Fresh bread in Mysuru, baked every morning. See prices and order for tomorrow.&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#main&quot;</span>&gt;</span>Skip to the content<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Main&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#breads&quot;</span>&gt;</span>Breads<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#questions&quot;</span>&gt;</span>Questions<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#order&quot;</span>&gt;</span>Order<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;main&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Asha&#x27;s bakery<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Fresh bread in Mysuru, <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>every morning from 7 to 12<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">aria-labelledby</span>=<span class="hljs-string">&quot;breads&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;breads&quot;</span>&gt;</span>Our breads<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">table</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">caption</span>&gt;</span>Prices in rupees<span class="hljs-tag">&lt;/<span class="hljs-name">caption</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">thead</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">scope</span>=<span class="hljs-string">&quot;col&quot;</span>&gt;</span>Bread<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">scope</span>=<span class="hljs-string">&quot;col&quot;</span>&gt;</span>Small<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">scope</span>=<span class="hljs-string">&quot;col&quot;</span>&gt;</span>Large<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">thead</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">tbody</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">scope</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>Naan<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>20<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>35<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">scope</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>Rye<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>60<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>110<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">tbody</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">aria-labelledby</span>=<span class="hljs-string">&quot;questions&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;questions&quot;</span>&gt;</span>Questions<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">details</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">summary</span>&gt;</span>Do you deliver?<span class="hljs-tag">&lt;/<span class="hljs-name">summary</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Yes, within 5 km, for orders above 200 rupees.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">details</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">details</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">summary</span>&gt;</span>Is there anything without nuts?<span class="hljs-tag">&lt;/<span class="hljs-name">summary</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Our naan is made without nuts, in a kitchen that also uses nuts.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">details</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">aria-labelledby</span>=<span class="hljs-string">&quot;order&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;order&quot;</span>&gt;</span>Order for tomorrow<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">action</span>=<span class="hljs-string">&quot;https://example.com/order&quot;</span> <span class="hljs-attr">method</span>=<span class="hljs-string">&quot;post&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;name&quot;</span>&gt;</span>Name<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;name&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;name&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;name&quot;</span> <span class="hljs-attr">required</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;phone&quot;</span>&gt;</span>Phone<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;phone&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;phone&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;tel&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;tel&quot;</span> <span class="hljs-attr">required</span> <span class="hljs-attr">aria-describedby</span>=<span class="hljs-string">&quot;phone-help&quot;</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">small</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;phone-help&quot;</span>&gt;</span>We call only if something is sold out.<span class="hljs-tag">&lt;/<span class="hljs-name">small</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">fieldset</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">legend</span>&gt;</span>Bread<span class="hljs-tag">&lt;/<span class="hljs-name">legend</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;radio&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;bread&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;naan&quot;</span> <span class="hljs-attr">checked</span>&gt;</span> Naan<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;radio&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;bread&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;rye&quot;</span>&gt;</span> Rye<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">fieldset</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;amount&quot;</span>&gt;</span>How many?<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;amount&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;amount&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;number&quot;</span> <span class="hljs-attr">min</span>=<span class="hljs-string">&quot;1&quot;</span> <span class="hljs-attr">max</span>=<span class="hljs-string">&quot;20&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;1&quot;</span> <span class="hljs-attr">required</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">button</span>&gt;</span>Send order<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">footer</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>12 Market Road, Mysuru<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<p>The first link lets keyboard users jump over the menu. The address in <code>action</code> is only an example: a real shop needs a server that receives the order.</p>
+</details>
+<p><strong>Step 5: test it like a visitor.</strong> Go through the page with only the keyboard. Make the window as narrow as a phone. Send the form empty. Run the validator.</p>
+<p><strong>Step 6: make it yours.</strong></p>
+<ol>
+<li>Beginner: change it into a page for something you care about.</li>
+<li>Confident: add a second page and link both ways.</li>
+<li>Advanced: listen to the page with a screen reader, and note three things that surprised you.</li>
+<li>Master&#39;s: ask three people to order rye by keyboard only. Write down where each one stops, and change one thing at a time.</li>
+</ol>
+<h2 id="test-yourself">Test yourself<a class="h-anchor" href="#test-yourself" aria-label="Link to this section">#</a></h2>
+<div class="tutor" data-tutor="L:html"><div class="tutor-plain"><h3>Tags</h3><ol><li><p>Which tag ends a paragraph?</p><details class="answer"><summary>Show answer</summary><span><code>&lt;/p&gt;</code>. The slash means &quot;end&quot;.</span></details></li><li><p>What do ten spaces between two words look like on the page?</p><details class="answer"><summary>Show answer</summary><span>One space. They are merged into one.</span></details></li><li><p>Which nesting is right?</p><details class="answer"><summary>Show answer</summary><span><code>&lt;p&gt;&lt;b&gt;Hi&lt;/b&gt;&lt;/p&gt;</code>. The element opened last closes first.</span></details></li></ol><h3>Page skeleton</h3><ol><li><p>Where does the text on the browser tab come from?</p><details class="answer"><summary>Show answer</summary><span><code>&lt;title&gt;</code>. <code>&lt;title&gt;</code> is also used in search results.</span></details></li><li><p>What does <code>lang=&quot;en&quot;</code> change?</p><details class="answer"><summary>Show answer</summary><span>How screen readers pronounce the page. It names the language of the text.</span></details></li><li><p>A page looks tiny on a phone. Which line is probably missing?</p><details class="answer"><summary>Show answer</summary><span>The <code>viewport</code> line. Without it, phones pretend to be a wide screen and shrink the page.</span></details></li></ol><h3>Links and pictures</h3><ol><li><p>Which attribute describes a picture in words?</p><details class="answer"><summary>Show answer</summary><span><code>alt</code>. <code>alt</code> is read aloud, and shown if the picture fails.</span></details></li><li><p>What is the best <code>alt</code> for a purely decorative line?</p><details class="answer"><summary>Show answer</summary><span><code>alt=&quot;&quot;</code>. Empty means &quot;skip it&quot;. With no <code>alt</code>, some readers say the file name.</span></details></li><li><p>Why give a picture a width and height?</p><details class="answer"><summary>Show answer</summary><span>The page does not jump while loading. It can keep the right space free.</span></details></li></ol><h3>Meaning</h3><ol><li><p>A click opens a menu on the same page. Which element?</p><details class="answer"><summary>Show answer</summary><span><code>&lt;button&gt;</code>. It does something. <code>&lt;a&gt;</code> is for going to an address.</span></details></li><li><p>What does a real button have that a styled <code>&lt;div&gt;</code> lacks?</p><details class="answer"><summary>Show answer</summary><span>It works with the keyboard and is announced as a button. Focus, keys and meaning are built in.</span></details></li><li><p>How many <code>&lt;main&gt;</code> elements should be visible on a page?</p><details class="answer"><summary>Show answer</summary><span><code>1</code>. One, so that people can jump to it.</span></details></li></ol><h3>Forms</h3><ol><li><p>A field&#39;s answer never arrives at the server. Which attribute is probably missing?</p><details class="answer"><summary>Show answer</summary><span><code>name</code>. Without <code>name</code> a field is not sent.</span></details></li><li><p>What links <code>&lt;label for=&quot;mail&quot;&gt;</code> to its field?</p><details class="answer"><summary>Show answer</summary><span>The field&#39;s <code>id=&quot;mail&quot;</code>. <code>for</code> points at an <code>id</code>.</span></details></li><li><p>The field has <code>required</code>. May the server skip its own check?</p><details class="answer"><summary>Show answer</summary><span>No, anyone can get around the browser. Checks in the browser are a comfort, not a protection.</span></details></li></ol><h3>Deeper</h3><ol><li><p>What does <code>role=&quot;button&quot;</code> add to a <code>&lt;div&gt;</code>?</p><details class="answer"><summary>Show answer</summary><span>Only what is announced. It makes a promise. You must keep it with your own code.</span></details></li><li><p>What does <code>defer</code> do to a script?</p><details class="answer"><summary>Show answer</summary><span>It runs after the page is read. Reading goes on, and the script runs afterwards, in order.</span></details></li><li><p>Why does the standard describe how to repair broken HTML?</p><details class="answer"><summary>Show answer</summary><span>So that all browsers build the same tree. The same broken page looked different everywhere.</span></details></li></ol></div><script type="application/json">{"topic":"HTML","skills":[{"name":"Tags","at":"tags-and-elements","qs":[{"id":"683f06c2b7","q":"Which tag ends a paragraph?","code":"","right":"","wrong":[],"typed":["\u003c/p>"],"hint":"It is the opening tag with one more sign.","why":"The slash means &quot;end&quot;."},{"id":"c0f4297982","q":"What do ten spaces between two words look like on the page?","code":"","right":"One space","wrong":["Ten spaces","A new line"],"typed":[],"hint":"How does HTML treat runs of white space?","why":"They are merged into one."},{"id":"d528c440b9","q":"Which nesting is right?","code":"","right":"\u003ccode>&lt;p&gt;&lt;b&gt;Hi&lt;/b&gt;&lt;/p&gt;\u003c/code>","wrong":["\u003ccode>&lt;p&gt;&lt;b&gt;Hi&lt;/p&gt;&lt;/b&gt;\u003c/code>","\u003ccode>&lt;p&gt;&lt;b&gt;Hi&lt;/p&gt;\u003c/code>"],"typed":[],"hint":"Think of boxes inside boxes.","why":"The element opened last closes first."}]},{"name":"Page skeleton","at":"the-skeleton-of-every-page","qs":[{"id":"a45198e9f5","q":"Where does the text on the browser tab come from?","code":"","right":"","wrong":[],"typed":["\u003ctitle>","title"],"hint":"It stands in the head.","why":"\u003ccode>&lt;title&gt;\u003c/code> is also used in search results."},{"id":"53de795a71","q":"What does \u003ccode>lang=&quot;en&quot;\u003c/code> change?","code":"","right":"How screen readers pronounce the page","wrong":["It translates the page","The keyboard of the visitor"],"typed":[],"hint":"Who reads the page aloud?","why":"It names the language of the text."},{"id":"ffd23be206","q":"A page looks tiny on a phone. Which line is probably missing?","code":"","right":"The \u003ccode>viewport\u003c/code> line","wrong":["\u003ccode>&lt;!doctype html&gt;\u003c/code>","\u003ccode>&lt;title&gt;\u003c/code>"],"typed":[],"hint":"Which line talks about width?","why":"Without it, phones pretend to be a wide screen and shrink the page."}]},{"name":"Links and pictures","at":"text-lists-links-and-pictures","qs":[{"id":"83294ecd46","q":"Which attribute describes a picture in words?","code":"","right":"","wrong":[],"typed":["alt"],"hint":"It is short for &quot;alternative&quot;.","why":"\u003ccode>alt\u003c/code> is read aloud, and shown if the picture fails."},{"id":"9d8728f433","q":"What is the best \u003ccode>alt\u003c/code> for a purely decorative line?","code":"","right":"\u003ccode>alt=&quot;&quot;\u003c/code>","wrong":["No \u003ccode>alt\u003c/code> at all","\u003ccode>alt=&quot;decorative line&quot;\u003c/code>"],"typed":[],"hint":"Should a screen reader say anything here?","why":"Empty means &quot;skip it&quot;. With no \u003ccode>alt\u003c/code>, some readers say the file name."},{"id":"6ed7200c13","q":"Why give a picture a width and height?","code":"","right":"The page does not jump while loading","wrong":["The file gets smaller","Browsers refuse pictures without them"],"typed":[],"hint":"What does the browser know before the file arrives?","why":"It can keep the right space free."}]},{"name":"Meaning","at":"use-elements-for-their-meaning","qs":[{"id":"e131c55523","q":"A click opens a menu on the same page. Which element?","code":"","right":"","wrong":[],"typed":["\u003cbutton>","button"],"hint":"Does it go somewhere, or do something?","why":"It does something. \u003ccode>&lt;a&gt;\u003c/code> is for going to an address."},{"id":"8d5ee3df40","q":"What does a real button have that a styled \u003ccode>&lt;div&gt;\u003c/code> lacks?","code":"","right":"It works with the keyboard and is announced as a button","wrong":["It loads faster","It can have a colour"],"typed":[],"hint":"Put the mouse away.","why":"Focus, keys and meaning are built in."},{"id":"ba9607dd71","q":"How many \u003ccode>&lt;main&gt;\u003c/code> elements should be visible on a page?","code":"","right":"","wrong":[],"typed":["1","one"],"hint":"It marks \u003cstrong>the\u003c/strong> main content.","why":"One, so that people can jump to it."}]},{"name":"Forms","at":"forms","qs":[{"id":"97625469c6","q":"A field&#39;s answer never arrives at the server. Which attribute is probably missing?","code":"","right":"","wrong":[],"typed":["name"],"hint":"Under which key would the answer be sent?","why":"Without \u003ccode>name\u003c/code> a field is not sent."},{"id":"7e84e5b64d","q":"What links \u003ccode>&lt;label for=&quot;mail&quot;&gt;\u003c/code> to its field?","code":"","right":"The field&#39;s \u003ccode>id=&quot;mail&quot;\u003c/code>","wrong":["The field&#39;s \u003ccode>name=&quot;mail&quot;\u003c/code>","Its place in the page"],"typed":[],"hint":"Which attribute is unique on a page?","why":"\u003ccode>for\u003c/code> points at an \u003ccode>id\u003c/code>."},{"id":"2c439d43f9","q":"The field has \u003ccode>required\u003c/code>. May the server skip its own check?","code":"","right":"No, anyone can get around the browser","wrong":["Yes","Only for email"],"typed":[],"hint":"Who controls the browser?","why":"Checks in the browser are a comfort, not a protection."}]},{"name":"Deeper","at":"accessible-by-design","qs":[{"id":"751dfa1116","q":"What does \u003ccode>role=&quot;button&quot;\u003c/code> add to a \u003ccode>&lt;div&gt;\u003c/code>?","code":"","right":"Only what is announced","wrong":["Keyboard support","A click effect"],"typed":[],"hint":"What does ARIA change, and what not?","why":"It makes a promise. You must keep it with your own code."},{"id":"6af1939f44","q":"What does \u003ccode>defer\u003c/code> do to a script?","code":"","right":"It runs after the page is read","wrong":["It never runs","It runs before everything else"],"typed":[],"hint":"To defer means to put off.","why":"Reading goes on, and the script runs afterwards, in order."},{"id":"f8fb39ea7c","q":"Why does the standard describe how to repair broken HTML?","code":"","right":"So that all browsers build the same tree","wrong":["To punish mistakes","To make files smaller"],"typed":[],"hint":"What happened when every browser guessed for itself?","why":"The same broken page looked different everywhere."}]}]}</script></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
@@ -111,7 +383,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1993.html">1993</a></dd></div><div><dt>Made by</dt><dd>Tim Berners-Lee</dd></div><div><dt>Types</dt><dd>markup, not programming</dd></div><div><dt>How it runs</dt><dd>read by a browser</dd></div><div><dt>Files</dt><dd><code>.html</code></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#make-your-first-page">Make your first page</a></li><li class="toc-4"><a href="#tags-and-elements">Tags and elements</a></li><li class="toc-4"><a href="#the-skeleton-of-every-page">The skeleton of every page</a></li><li class="toc-4"><a href="#text-lists-links-and-pictures">Text, lists, links and pictures</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#use-elements-for-their-meaning">Use elements for their meaning</a></li><li class="toc-4"><a href="#forms">Forms</a></li><li class="toc-4"><a href="#tables">Tables</a></li><li class="toc-4"><a href="#check-your-work">Check your work</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#accessible-by-design">Accessible by design</a></li><li class="toc-4"><a href="#what-others-see-of-your-page">What others see of your page</a></li><li class="toc-4"><a href="#loading-fast">Loading fast</a></li><li class="toc-4"><a href="#your-own-elements">Your own elements</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#a-parser-that-never-says-no">A parser that never says no</a></li><li class="toc-4"><a href="#reading-ahead">Reading ahead</a></li><li class="toc-4"><a href="#who-decides-what-html-is">Who decides what HTML is?</a></li><li class="toc-4"><a href="#what-accessibility-research-asks">What accessibility research asks</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-a-page-for-a-small-shop-step-by-step">Project: a page for a small shop, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1993.html">1993</a></dd></div><div><dt>Made by</dt><dd>Tim Berners-Lee</dd></div><div><dt>Types</dt><dd>markup, not programming</dd></div><div><dt>How it runs</dt><dd>read by a browser</dd></div><div><dt>Files</dt><dd><code>.html</code></dd></div></dl>
 <h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/frontend.html" data-book="F:frontend" title="Everything you see and touch on a website."><span class="chip-title">Front-end development</span></a><a class="chip chip-topic" href="../fields/full-stack.html" data-book="F:full-stack" title="Building the whole app yourself, from button to database."><span class="chip-title">Full-stack development</span></a><a class="chip chip-topic" href="../fields/ui-ux.html" data-book="F:ui-ux" title="Making software easy and pleasant to use."><span class="chip-title">UI and UX design</span></a><a class="chip chip-topic" href="../fields/accessibility.html" data-book="F:accessibility" title="Software that works for everyone, including people with disabilities."><span class="chip-title">Accessibility</span></a><a class="chip chip-topic" href="../fields/technical-writing.html" data-book="F:technical-writing" title="Explaining complicated things so that people can use them."><span class="chip-title">Technical writing</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/css.html" data-book="L:css" title="The clothes on the skeleton: colour, spacing, layout and movement."><span class="chip-title">CSS</span></a><a class="chip chip-topic" href="../languages/webassembly.html" data-book="L:webassembly" title="A compact machine-like format that lets fast languages run in the browser."><span class="chip-title">WebAssembly</span></a><a class="chip chip-topic" href="../languages/graphql.html" data-book="L:graphql" title="Ask an API for exactly the fields you want."><span class="chip-title">GraphQL</span></a><a class="chip chip-topic" href="../languages/regex.html" data-book="L:regex" title="A tiny pattern language for finding text."><span class="chip-title">Regular expressions</span></a><a class="chip chip-topic" href="../languages/markdown.html" data-book="L:markdown" title="Plain text that becomes a tidy web page."><span class="chip-title">Markdown</span></a><a class="chip chip-topic" href="../languages/latex.html" data-book="L:latex" title="Beautiful documents, above all when there is maths in them."><span class="chip-title">LaTeX</span></a><a class="chip chip-topic" href="../languages/json-yaml.html" data-book="L:json-yaml" title="Two plain-text ways for programs to write down data."><span class="chip-title">JSON and YAML</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-M" href="../books/M10.html" data-book="M10">

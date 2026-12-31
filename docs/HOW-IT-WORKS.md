@@ -60,12 +60,14 @@ shows the pages that really changed.
 | [`scripts/library.json`](../scripts/library.json) | The catalogue: floors (title, era, books, story file), events, books, start-here path, routes, glossary. **Generated: don't edit it by hand.** |
 | [`scripts/build.mjs`](../scripts/build.mjs) | Renders every page into `site/` with [marked](https://marked.js.org/) (Markdown) and [highlight.js](https://highlightjs.org/) (code colours), both pinned in `package.json`. |
 | [`scripts/check-site.mjs`](../scripts/check-site.mjs) | Checks the built site (every internal link, asset and `#anchor`, links into this repository on GitHub, one page per book and floor, valid JSON and sitemap) and every relative link in the Markdown. |
+| [`scripts/check-examples.mjs`](../scripts/check-examples.mjs) | Runs the code on the language pages and compares its output with the page. Not part of the build. |
+| [`web/theme/tutor.js`](../web/theme/tutor.js), [`tutor.css`](../web/theme/tutor.css) | The tutor on course pages. Its questions are the `tutor` block in the page's Markdown. Without JavaScript they show as a list with folded answers. |
 | [`web/theme/style.css`](../web/theme/style.css) | The base looks: wood, brass, CRT screens and neon; light and dark; phone layouts; print. |
 | [`web/theme/library-3d.css`](../web/theme/library-3d.css) | The 3D building: the tower and lift console, the rooms, the books you pull off the shelf, the lift doors. |
 | [`web/theme/app.js`](../web/theme/app.js) | Small extras on top of working HTML: read marks, search, keyboard shortcuts, theme switch, reading progress, copy buttons. |
 | [`web/theme/lift.js`](../web/theme/lift.js) | The lift ride: the cabin moves, the display counts the years, the doors close, then the floor opens. |
 | [`site/`](../site/) | The built website. **Generated and committed**, so the HTML pages are in the repository. Don't edit it by hand. |
-| [`site/vercel.json`](../site/vercel.json), [`amplify.yml`](../amplify.yml) | Hosting settings for Vercel and AWS Amplify (see [DEPLOY.md](DEPLOY.md)). |
+| [`site/vercel.json`](../site/vercel.json) | Hosting settings for Vercel (see [DEPLOY.md](DEPLOY.md)). |
 | [`.github/workflows/build.yml`](../.github/workflows/build.yml) | On every push and pull request: install, catalogue check, build, link check, and a check that the committed `site/` matches the Markdown. |
 
 The build bundles every `.css` file in `web/theme/` into `site/assets/style.css` (`style.css` first) and every `.js` file into
@@ -106,7 +108,7 @@ Nothing in `web/` or `scripts/` needs to change when books or floors are added.
 
 The pages use relative links, so they work at a domain's root, under a sub-folder (GitHub Pages) or from a local server.
 Only `sitemap.xml` and the canonical links need the full address. The build takes it from, in order: the `SITE_URL` variable,
-Vercel's own production address, Amplify's branch address, then `library.siteUrl` in `package.json`.
+Vercel's own production address, then `library.siteUrl` in `package.json`.
 With none of them (for example on your own computer) the sitemap uses paths starting with `/`.
 
 ## Run it on your own computer

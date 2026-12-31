@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
-<script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/webassembly.html" data-prev="languages/html.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -44,8 +44,9 @@
 <article class="topic-page">
 <header class="topic-head"><h1>CSS</h1><p class="lead">The clothes on the skeleton: colour, spacing, layout and movement.</p></header>
 <nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p class="climb-tutor"><a class="btn btn-accent" href="#test-yourself">Find my level</a> Already know some CSS? Five questions tell you where to start.</p>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>A CSS file is a list of rules. Each rule picks some parts of the page and says how they should look. When rules disagree, the cascade decides which one wins. Modern CSS handles layout for every screen size and even 3D animation.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> The same shopping page fits your phone and your laptop because of CSS.</p>
 </blockquote>
@@ -72,34 +73,346 @@
 <li>Large sites need discipline</li>
 </ul>
 <h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
-<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<p>This page is a complete course. You need no earlier knowledge: the little HTML that you need is explained here. Read one lesson, type its code yourself, and answer each &quot;Predict&quot; question before you open the answer. Guessing first, even wrongly, is what makes it stick.</p>
 <h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<h4 id="see-your-first-style">See your first style<a class="h-anchor" href="#see-your-first-style" aria-label="Link to this section">#</a></h4>
+<p>A web page has two parts. HTML says <strong>what</strong> things are: <code>&lt;h1&gt;</code> a heading, <code>&lt;p&gt;</code> a paragraph. CSS says <strong>how</strong> they look.</p>
 <ol>
-<li>Change colours and fonts</li>
-<li>Space things with margin and padding</li>
-<li>Style by class</li>
-<li>Look at the box model in the browser</li>
+<li>In any plain text editor, make a file called <code>page.html</code> with this text:</li>
 </ol>
-<p><strong>Build this first:</strong> Style your HTML page so it looks good on a phone.</p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;en&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Practice<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+  <span class="hljs-selector-tag">h1</span> { <span class="hljs-attribute">color</span>: darkred; }
+  <span class="hljs-selector-class">.note</span> { <span class="hljs-attribute">background</span>: khaki; }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>My page<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>An ordinary paragraph.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;note&quot;</span>&gt;</span>A paragraph with the class &quot;note&quot;.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<ol start="2">
+<li>Double-click it. The heading is dark red, and only the last paragraph has a yellow background.</li>
+<li>Change a colour, save, and reload the page (F5).</li>
+</ol>
+<p>For larger sites, put the rules in a file <code>style.css</code> and write <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code> instead of the <code>&lt;style&gt;</code> part.</p>
+<h4 id="rules">Rules<a class="h-anchor" href="#rules" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-selector-class">.note</span> {
+  <span class="hljs-attribute">color</span>: darkgreen;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#fff8dc</span>;
+}</code></pre></div>
+<p>This is one <strong>rule</strong>. <code>.note</code> is the <strong>selector</strong>: which elements it applies to. In the curly brackets are <strong>declarations</strong>, each with a property, a colon, a value and a semicolon.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A school dress code. &quot;All students: blue shirt. Prefects: also a badge. Asha: a red cap today.&quot; Some rules are for everyone, some for a group, and some for one person. When two disagree, the more specific one wins.</p>
+</blockquote>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Selector</th>
+<th>Picks</th>
+</tr></thead>
+<tbody><tr><td><code>p</code></td>
+<td>every paragraph</td>
+</tr>
+<tr><td><code>.note</code></td>
+<td>everything with <code>class=&quot;note&quot;</code></td>
+</tr>
+<tr><td><code>#top</code></td>
+<td>the one element with <code>id=&quot;top&quot;</code></td>
+</tr>
+<tr><td><code>nav a</code></td>
+<td>links somewhere inside <code>nav</code></td>
+</tr>
+<tr><td><code>a:hover</code></td>
+<td>a link while the mouse is over it</td>
+</tr>
+<tr><td><code>li:first-child</code></td>
+<td>the first item of a list</td>
+</tr>
+</tbody></table></div>
+<p><code>#fff8dc</code> is a colour in number form: two digits each for red, green and blue.</p>
+<p><strong>Predict:</strong> you misspell one property, <code>colr: red;</code>. What happens? <details class="answer"><summary>Show answer</summary><span>nothing at all, and no message. The browser skips that line and goes on. Look in the browser: right-click, choose Inspect, and the bad line is crossed out.</span></details></p>
+<h4 id="every-element-is-a-box">Every element is a box<a class="h-anchor" href="#every-element-is-a-box" aria-label="Link to this section">#</a></h4>
+<p>This picture explains most layout puzzles. From inside to outside: <strong>content</strong>, <strong>padding</strong> (space inside the border), <strong>border</strong>, <strong>margin</strong> (space outside).</p>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css">* { <span class="hljs-attribute">box-sizing</span>: border-box; }
+
+<span class="hljs-selector-class">.card</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">300px</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">20px</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid gray;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">16px</span>;
+}</code></pre></div>
+<p>Without the first line, <code>width</code> means only the content. The box above would then be 300 + 20 + 20 + 1 + 1 = 342 pixels wide. With <code>border-box</code> it is 300, as you would expect. Put that line at the top of every project.</p>
+<p><strong>Predict:</strong> two paragraphs lie one above the other, each with <code>margin: 16px</code>. How much space is between them? <details class="answer"><summary>Show answer</summary><span>16, not 32. Vertical margins of neighbours overlap, and the larger one counts. This is called margin collapse. It does not happen in flex and grid.</span></details></p>
+<h4 id="sizes-and-text">Sizes and text<a class="h-anchor" href="#sizes-and-text" aria-label="Link to this section">#</a></h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Unit</th>
+<th>Means</th>
+<th>Good for</th>
+</tr></thead>
+<tbody><tr><td><code>px</code></td>
+<td>a fixed step</td>
+<td>borders</td>
+</tr>
+<tr><td><code>rem</code></td>
+<td>the page&#39;s basic text size, usually 16px</td>
+<td>text and spacing</td>
+</tr>
+<tr><td><code>em</code></td>
+<td>this element&#39;s text size</td>
+<td>spacing that grows with the text</td>
+</tr>
+<tr><td><code>%</code></td>
+<td>a part of the parent</td>
+<td>widths</td>
+</tr>
+<tr><td><code>vw</code>, <code>vh</code></td>
+<td>a hundredth of the window</td>
+<td>full-screen parts</td>
+</tr>
+<tr><td><code>ch</code></td>
+<td>about one digit wide</td>
+<td>line length</td>
+</tr>
+</tbody></table></div>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">font-family</span>: system-ui, sans-serif;
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.6</span>;
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-number">65ch</span>;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> auto;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">1rem</span>;
+}</code></pre></div>
+<p>With <code>rem</code>, your page respects people who set larger text in their browser. Lines of about 65 letters are comfortable to read. <code>margin: 0 auto</code> centres the box: the space left over is shared between left and right.</p>
+<p><strong>You are ready for level 2 when</strong> you can write, without looking, a centred card with a border, inner space and a coloured heading.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Flexbox and grid</li>
-<li>Fit phones and desktops</li>
-<li>Variables</li>
-</ul>
+<h4 id="which-rule-wins">Which rule wins?<a class="h-anchor" href="#which-rule-wins" aria-label="Link to this section">#</a></h4>
+<p>Several rules may set the same property. The browser decides in this order:</p>
+<ol>
+<li><code>!important</code> beats everything normal. Avoid it: the only answer to it is another one.</li>
+<li>Cascade layers, if you use them (level 3).</li>
+<li>The more <strong>specific</strong> selector: an id beats any number of classes, and a class beats any number of element names.</li>
+<li>If still equal, the later rule.</li>
+</ol>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-selector-tag">p</span> { <span class="hljs-attribute">color</span>: black; }
+<span class="hljs-selector-class">.note</span> { <span class="hljs-attribute">color</span>: green; }
+<span class="hljs-selector-id">#top</span> { <span class="hljs-attribute">color</span>: blue; }</code></pre></div>
+<p>Some properties, mostly those about text, are <strong>inherited</strong> by the elements inside. Any rule aimed at an element itself, however weak, beats an inherited value.</p>
+<p><strong>Predict:</strong> <code>&lt;p class=&quot;note&quot; id=&quot;top&quot;&gt;</code> with the rules above. Which colour? And if you move the <code>p</code> rule to the end? <details class="answer"><summary>Show answer</summary><span>blue both times. Order matters only between selectors of equal weight.</span></details></p>
+<h4 id="flexbox-things-in-a-line">Flexbox: things in a line<a class="h-anchor" href="#flexbox-things-in-a-line" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-selector-class">.bar</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">align-items</span>: center;
+  <span class="hljs-attribute">flex-wrap</span>: wrap;
+}
+<span class="hljs-selector-class">.bar</span> <span class="hljs-selector-class">.search</span> { <span class="hljs-attribute">flex</span>: <span class="hljs-number">1</span>; }</code></pre></div>
+<p><code>display: flex</code> on the parent puts its children in a row. <code>gap</code> is the space between them. <code>align-items</code> lines them up across the row. <code>flex: 1</code> says &quot;take the space left over&quot;, and <code>flex-wrap</code> lets them move to a new line.</p>
+<p><code>justify-content</code> works <strong>along</strong> the row, <code>align-items</code> <strong>across</strong> it. With <code>flex-direction: column</code> the two swap directions.</p>
+<h4 id="grid-rows-and-columns">Grid: rows and columns<a class="h-anchor" href="#grid-rows-and-columns" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-selector-class">.gallery</span> {
+  <span class="hljs-attribute">display</span>: grid;
+  <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(auto-fill, <span class="hljs-built_in">minmax</span>(<span class="hljs-number">12rem</span>, <span class="hljs-number">1</span>fr));
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">1rem</span>;
+}
+<span class="hljs-selector-class">.page</span> {
+  <span class="hljs-attribute">display</span>: grid;
+  <span class="hljs-attribute">grid-template</span>: <span class="hljs-string">&quot;head head&quot;</span> auto
+                 <span class="hljs-string">&quot;side main&quot;</span> <span class="hljs-number">1</span>fr / <span class="hljs-number">14rem</span> <span class="hljs-number">1</span>fr;
+}
+<span class="hljs-selector-class">.page</span> &gt; <span class="hljs-selector-tag">header</span> { <span class="hljs-attribute">grid-area</span>: head; }</code></pre></div>
+<p><code>1fr</code> is one share of the free space. The gallery line reads: &quot;as many columns as fit, each at least 12rem wide, sharing the rest equally&quot;. It adapts to every screen on its own. The second example draws the page as a map.</p>
+<p>Use flexbox when the content decides the sizes, and grid when the layout does.</p>
+<p><strong>Predict:</strong> the window is 40rem wide, and the gap is 1rem. How many gallery columns fit? <details class="answer"><summary>Show answer</summary><span>three. Three times 12 plus two gaps is 38. A fourth would need 51.</span></details></p>
+<h4 id="fit-every-screen">Fit every screen<a class="h-anchor" href="#fit-every-screen" aria-label="Link to this section">#</a></h4>
+<p>Start with the phone, the simple case, and add for wider screens:</p>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-selector-class">.page</span> { <span class="hljs-attribute">display</span>: block; }
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">50rem</span>) {
+  <span class="hljs-selector-class">.page</span> { <span class="hljs-attribute">display</span>: grid; <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">14rem</span> <span class="hljs-number">1</span>fr; }
+}
+<span class="hljs-selector-tag">img</span> { <span class="hljs-attribute">max-width</span>: <span class="hljs-number">100%</span>; <span class="hljs-attribute">height</span>: auto; }</code></pre></div>
+<p>The page also needs <code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code> in its HTML. Do not design for named devices. Make the window narrower until it looks bad, and put the change there.</p>
+<h4 id="variables">Variables<a class="h-anchor" href="#variables" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-selector-pseudo">:root</span> { <span class="hljs-attr">--paper</span>: <span class="hljs-number">#fffdf7</span>; <span class="hljs-attr">--ink</span>: <span class="hljs-number">#222</span>; <span class="hljs-attr">--accent</span>: <span class="hljs-number">#8a3b12</span>; }
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">prefers-color-scheme</span>: dark) {
+  <span class="hljs-selector-pseudo">:root</span> { <span class="hljs-attr">--paper</span>: <span class="hljs-number">#1b1a17</span>; <span class="hljs-attr">--ink</span>: <span class="hljs-number">#eee</span>; <span class="hljs-attr">--accent</span>: <span class="hljs-number">#ffb27a</span>; }
+}
+<span class="hljs-selector-tag">body</span> { <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--paper); <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--ink); }
+<span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--accent); }</code></pre></div>
+<p>A name that starts with <code>--</code> holds a value that <code>var()</code> fetches. Change it in one place, and the whole site follows. That is how dark mode takes four lines.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Cascade layers and container queries</li>
-<li>Smooth animation</li>
-<li>Styles for a large site</li>
-</ul>
+<h4 id="keep-a-large-site-under-control">Keep a large site under control<a class="h-anchor" href="#keep-a-large-site-under-control" aria-label="Link to this section">#</a></h4>
+<p>Fights over specificity make large style sheets painful. <strong>Cascade layers</strong> let you say which group wins, whatever the selectors are:</p>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-keyword">@layer</span> reset, base, parts, helpers;
+
+<span class="hljs-keyword">@layer</span> base { <span class="hljs-selector-id">#content</span> <span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">color</span>: blue; } }
+<span class="hljs-keyword">@layer</span> parts { <span class="hljs-selector-class">.button</span> { <span class="hljs-attribute">color</span>: white; } }</code></pre></div>
+<p>A link with the class <code>button</code> inside <code>#content</code> is white. <code>parts</code> comes later in the first line, so it wins, although an id is more specific. Rules outside all layers beat those inside.</p>
+<p><code>:where(...)</code> picks elements without adding any weight, and rules can be <strong>nested</strong>: <code>.card { &amp; h2 { ... } }</code>.</p>
+<h4 id="ask-the-container-not-the-window">Ask the container, not the window<a class="h-anchor" href="#ask-the-container-not-the-window" aria-label="Link to this section">#</a></h4>
+<p>A card may stand in a wide column or a narrow one on the same screen. A <strong>container query</strong> looks at the space the card really has:</p>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-selector-class">.slot</span> { <span class="hljs-attribute">container-type</span>: inline-size; }
+
+<span class="hljs-keyword">@container</span> (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">30rem</span>) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">display</span>: flex; }
+}</code></pre></div>
+<p>With <code>:has()</code>, an element can react to what it contains: <code>form:has(:invalid) button { opacity: 0.5; }</code>.</p>
+<h4 id="smooth-movement">Smooth movement<a class="h-anchor" href="#smooth-movement" aria-label="Link to this section">#</a></h4>
+<p>To draw a frame, the browser goes through steps: <strong>style</strong> (which rules apply), <strong>layout</strong> (where things are), <strong>paint</strong> (the pixels) and <strong>composite</strong> (stacking the layers). For smooth movement it has about 16 milliseconds, or 8 on a fast screen.</p>
+<p>Changing <code>width</code> or <code>top</code> starts again at layout. <code>transform</code> and <code>opacity</code> usually need only the last step, on the graphics chip. So move things with <code>transform</code>.</p>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">transition</span>: transform <span class="hljs-number">0.2s</span> ease-out; }
+<span class="hljs-selector-class">.card</span><span class="hljs-selector-pseudo">:hover</span> { <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translateY</span>(-<span class="hljs-number">4px</span>); }
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">prefers-reduced-motion</span>: reduce) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">transition</span>: none; }
+}</code></pre></div>
+<p>The last part respects people who get dizzy or sick from movement.</p>
+<p><strong>Predict:</strong> you put <code>will-change: transform</code> on every element &quot;to make it faster&quot;. What happens? <details class="answer"><summary>Show answer</summary><span>usually it gets slower. Each such element may get its own layer in graphics memory, and there can be too many.</span></details></p>
+<h4 id="check-it">Check it<a class="h-anchor" href="#check-it" aria-label="Link to this section">#</a></h4>
+<p>Text needs a contrast of at least 4.5 to 1 against its background, and the browser&#39;s inspector shows the number. Never remove the focus outline without a better one: <code>:focus-visible { outline: 3px solid var(--accent); }</code>. Zoom to 200 percent, and try the page in another language, where words are longer.</p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
+<h4 id="layout-as-an-algorithm">Layout as an algorithm<a class="h-anchor" href="#layout-as-an-algorithm" aria-label="Link to this section">#</a></h4>
+<p>You write constraints, and the browser solves them. In simple block layout, widths flow <strong>down</strong> the tree (a child asks its parent) and heights flow <strong>up</strong> (a parent asks its children). So one walk down and one up is enough. Trouble starts when both directions meet: a percentage height inside a parent whose height depends on its content is a circle, and the standard has to say how it is broken.</p>
+<p>Flexbox and grid first ask how small and how large each item could be, and then share out the space. In a careless engine each level of nesting asks twice, and the time doubles with each level. Engines cache such answers. Rebuilding this effect with a toy engine teaches a great deal.</p>
+<h4 id="matching-from-right-to-left">Matching from right to left<a class="h-anchor" href="#matching-from-right-to-left" aria-label="Link to this section">#</a></h4>
+<p>For <code>nav ul li a</code>, engines start at the <code>a</code> and walk up to its parents, because most elements fail at the first test. With each change they also need to know which elements <strong>might</strong> be affected. That is why <code>:has()</code> was thought to be too slow for years. It became possible by keeping summaries of what lies below each element and by limiting how far a change is followed.</p>
+<h4 id="doing-it-in-parallel">Doing it in parallel<a class="h-anchor" href="#doing-it-in-parallel" aria-label="Link to this section">#</a></h4>
+<p>Meyerovich and Bodík (2010, on the reading list) asked whether laying out a page can be spread over several cores. They wrote parts of CSS as an <strong>attribute grammar</strong>: values at the nodes of a tree, with rules for which depends on which. From that, a tool can work out which parts may run side by side. Servo, a browser engine in Rust, was built around such ideas, and its parallel style system has been part of Firefox since 2017. Layout is harder, because floats let one box influence later ones.</p>
+<h4 id="can-we-prove-something-about-a-style-sheet">Can we prove something about a style sheet?<a class="h-anchor" href="#can-we-prove-something-about-a-style-sheet" aria-label="Link to this section">#</a></h4>
+<p>CSS has no loops or recursion, so many questions can be answered exactly. Can this rule ever match? Do two texts overlap at <strong>some</strong> window width? Researchers have written parts of the standard in logic and let a solver search for a size at which the layout breaks. The gap between the part covered and the CSS people really write is still wide.</p>
+<h4 id="open-questions-to-work-on">Open questions to work on<a class="h-anchor" href="#open-questions-to-work-on" aria-label="Link to this section">#</a></h4>
 <ul>
-<li>Layout algorithms</li>
-<li>Browser rendering</li>
-<li>Design systems research</li>
+<li>Which part of the styles on real sites is never used, and can a tool prove it?</li>
+<li>Do utility classes or named parts lead to fewer mistakes over years? How would you test it fairly?</li>
+<li>Can a layout be repaired automatically for longer languages or larger text?</li>
 </ul>
-<p><strong>A master&#39;s-size project:</strong> Write a tiny layout engine for one part of CSS and compare its output with a browser.</p>
+<p><strong>A master&#39;s-size project:</strong> Write a tiny layout engine for one part of CSS and compare its output with a browser. Choose blocks and margins, or one line of flexbox. Generate a thousand random small pages, compare every box with <code>getBoundingClientRect()</code>, and explain each kind of difference from the standard&#39;s text.</p>
+<h2 id="project-a-recipe-page-that-fits-every-screen-step-by-step">Project: a recipe page that fits every screen, step by step<a class="h-anchor" href="#project-a-recipe-page-that-fits-every-screen-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>You will style a recipe, from plain text to a finished page with a dark mode. For each step, <strong>try it yourself for ten minutes</strong>, then open the solution.</p>
+<p><strong>Step 1: the text comes first.</strong> Start with this file, <code>recipe.html</code>. The page must make sense with no style at all.</p>
+<div class="code-block" data-lang="HTML"><pre><code class="hljs language-xml"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;en&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Lemon rice<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;recipe.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;recipe&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Lemon rice<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;facts&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>20 minutes<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span> <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>2 people<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span> <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>Easy<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;needs&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>You need<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>2 cups of cooked rice<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>1 lemon<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>1 teaspoon of mustard seeds<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>A few curry leaves<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;steps&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>What to do<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">ol</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Heat the oil and add the mustard seeds.<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>When they pop, add the curry leaves.<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Stir in the rice and the juice of the lemon.<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">ol</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<p><strong>Step 2: make it readable.</strong> Set the text size, line height, width and colours. Which values will you need again later? Make them variables.</p>
+<details class="answer"><summary>Show step 2</summary>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-selector-pseudo">:root</span> { <span class="hljs-attr">--paper</span>: <span class="hljs-number">#fffdf7</span>; <span class="hljs-attr">--ink</span>: <span class="hljs-number">#26221c</span>; <span class="hljs-attr">--accent</span>: <span class="hljs-number">#8a5a00</span>; <span class="hljs-attr">--line</span>: <span class="hljs-number">#e4dac4</span>; }
+* { <span class="hljs-attribute">box-sizing</span>: border-box; }
+<span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--paper);
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--ink);
+  <span class="hljs-attribute">font</span>: <span class="hljs-number">1.05rem</span>/<span class="hljs-number">1.6</span> system-ui, sans-serif;
+}
+<span class="hljs-selector-class">.recipe</span> { <span class="hljs-attribute">max-width</span>: <span class="hljs-number">60rem</span>; <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> auto; <span class="hljs-attribute">padding</span>: <span class="hljs-number">1.5rem</span>; }
+<span class="hljs-selector-tag">h1</span> { <span class="hljs-attribute">font-size</span>: <span class="hljs-built_in">clamp</span>(<span class="hljs-number">2rem</span>, <span class="hljs-number">6vw</span>, <span class="hljs-number">3.5rem</span>); <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.1</span>; }</code></pre></div>
+<p><code>clamp</code> gives a smallest size, a wish that depends on the window, and a largest size.</p>
+</details>
+<p><strong>Step 3: the small facts in a row.</strong> They should sit side by side and wrap on a narrow phone. Flexbox or grid?</p>
+<details class="answer"><summary>Show step 3</summary>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-selector-class">.facts</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">flex-wrap</span>: wrap; <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.5rem</span>; <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>; }
+<span class="hljs-selector-class">.facts</span> <span class="hljs-selector-tag">span</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.2rem</span> <span class="hljs-number">0.8rem</span>; <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--line); <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">99px</span>; }</code></pre></div>
+<p>Flexbox: the length of each word decides its size.</p>
+</details>
+<p><strong>Step 4: two columns when there is room.</strong> On a wide screen the ingredients stand at the left and stay in view while you scroll.</p>
+<p><strong>Step 5: the whole style sheet.</strong> Save it as <code>recipe.css</code>.</p>
+<details class="answer"><summary>Show the whole style sheet</summary>
+<div class="code-block" data-lang="CSS"><pre><code class="hljs language-css"><span class="hljs-selector-pseudo">:root</span> {
+  <span class="hljs-attr">--paper</span>: <span class="hljs-number">#fffdf7</span>;
+  <span class="hljs-attr">--ink</span>: <span class="hljs-number">#26221c</span>;
+  <span class="hljs-attr">--accent</span>: <span class="hljs-number">#8a5a00</span>;
+  <span class="hljs-attr">--line</span>: <span class="hljs-number">#e4dac4</span>;
+}
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">prefers-color-scheme</span>: dark) {
+  <span class="hljs-selector-pseudo">:root</span> { <span class="hljs-attr">--paper</span>: <span class="hljs-number">#1c1a16</span>; <span class="hljs-attr">--ink</span>: <span class="hljs-number">#f1ead9</span>; <span class="hljs-attr">--accent</span>: <span class="hljs-number">#ffcf70</span>; <span class="hljs-attr">--line</span>: <span class="hljs-number">#463f31</span>; }
+}
+
+* { <span class="hljs-attribute">box-sizing</span>: border-box; }
+<span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--paper);
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--ink);
+  <span class="hljs-attribute">font</span>: <span class="hljs-number">1.05rem</span>/<span class="hljs-number">1.6</span> system-ui, sans-serif;
+}
+<span class="hljs-selector-class">.recipe</span> { <span class="hljs-attribute">max-width</span>: <span class="hljs-number">60rem</span>; <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> auto; <span class="hljs-attribute">padding</span>: <span class="hljs-number">1.5rem</span>; }
+
+<span class="hljs-selector-tag">h1</span> { <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">font-size</span>: <span class="hljs-built_in">clamp</span>(<span class="hljs-number">2rem</span>, <span class="hljs-number">6vw</span>, <span class="hljs-number">3.5rem</span>); <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.1</span>; }
+<span class="hljs-selector-tag">h2</span> { <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0.5rem</span>; <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--accent); }
+
+<span class="hljs-selector-class">.facts</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">flex-wrap</span>: wrap; <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.5rem</span>; <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>; }
+<span class="hljs-selector-class">.facts</span> <span class="hljs-selector-tag">span</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.2rem</span> <span class="hljs-number">0.8rem</span>; <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--line); <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">99px</span>; }
+
+<span class="hljs-selector-class">.needs</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-number">1rem</span> <span class="hljs-number">1.25rem</span>; <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--line); <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">0.75rem</span>; }
+<span class="hljs-selector-class">.needs</span> <span class="hljs-selector-tag">ul</span> { <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">padding-left</span>: <span class="hljs-number">1.2rem</span>; }
+
+<span class="hljs-selector-class">.steps</span> { <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">2rem</span>; }
+<span class="hljs-selector-class">.steps</span> <span class="hljs-selector-tag">ol</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">list-style</span>: none; <span class="hljs-attribute">counter-reset</span>: step; }
+<span class="hljs-selector-class">.steps</span> <span class="hljs-selector-tag">li</span> { <span class="hljs-attribute">counter-increment</span>: step; <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">gap</span>: <span class="hljs-number">1rem</span>; <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">1.2rem</span>; }
+<span class="hljs-selector-class">.steps</span> <span class="hljs-selector-tag">li</span><span class="hljs-selector-pseudo">::before</span> {
+  <span class="hljs-attribute">content</span>: <span class="hljs-built_in">counter</span>(step);
+  <span class="hljs-attribute">flex</span>: none;
+  <span class="hljs-attribute">display</span>: grid;
+  <span class="hljs-attribute">place-items</span>: center;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">2rem</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">2rem</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--accent);
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--paper);
+  <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">700</span>;
+}
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">48rem</span>) {
+  <span class="hljs-selector-class">.recipe</span> { <span class="hljs-attribute">display</span>: grid; <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">18rem</span> <span class="hljs-number">1</span>fr; <span class="hljs-attribute">gap</span>: <span class="hljs-number">2rem</span> <span class="hljs-number">3rem</span>; <span class="hljs-attribute">align-items</span>: start; }
+  <span class="hljs-selector-class">.recipe</span> &gt; <span class="hljs-selector-tag">header</span> { <span class="hljs-attribute">grid-column</span>: <span class="hljs-number">1</span> / -<span class="hljs-number">1</span>; }
+  <span class="hljs-selector-class">.needs</span> { <span class="hljs-attribute">position</span>: sticky; <span class="hljs-attribute">top</span>: <span class="hljs-number">1.5rem</span>; }
+  <span class="hljs-selector-class">.steps</span> { <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">0</span>; }
+}
+
+<span class="hljs-keyword">@media</span> print {
+  <span class="hljs-selector-tag">body</span> { <span class="hljs-attribute">background</span>: white; <span class="hljs-attribute">color</span>: black; }
+  <span class="hljs-selector-class">.needs</span> { <span class="hljs-attribute">position</span>: static; }
+}</code></pre></div>
+<p>The numbers are drawn with a <strong>counter</strong>, so they stay right when you add a step. <code>::before</code> makes a small extra box that is not in the HTML.</p>
+</details>
+<p><strong>Step 6: make it yours.</strong></p>
+<ol>
+<li>Beginner: choose your own colours, and check their contrast.</li>
+<li>Confident: add a photo that keeps its shape (<code>aspect-ratio</code>, <code>object-fit: cover</code>).</li>
+<li>Advanced: make a page with twenty recipe cards that react to their own width with a container query.</li>
+<li>Master&#39;s: find the narrowest window at which nothing overflows. Then write a small script that finds it by itself for any page.</li>
+</ol>
+<h2 id="test-yourself">Test yourself<a class="h-anchor" href="#test-yourself" aria-label="Link to this section">#</a></h2>
+<div class="tutor" data-tutor="L:css"><div class="tutor-plain"><h3>Rules and selectors</h3><ol><li><p>Which selector picks elements with <code>class=&quot;note&quot;</code>?</p><details class="answer"><summary>Show answer</summary><span><code>.note</code>. A dot means class, <code>#</code> means id.</span></details></li><li><p>You write <code>colr: red;</code>. What does the browser do?</p><details class="answer"><summary>Show answer</summary><span>It skips that line. Unknown lines are ignored, so new features never break old browsers.</span></details></li><li><p>What does <code>nav a</code> pick?</p><details class="answer"><summary>Show answer</summary><span>Links anywhere inside <code>nav</code>. A space means &quot;somewhere inside&quot;. A comma would mean &quot;and also&quot;.</span></details></li></ol><h3>Boxes</h3><ol><li><p><code>width: 200px; padding: 10px;</code> with <code>border-box</code>. How wide is the box, in px?</p><details class="answer"><summary>Show answer</summary><span><code>200</code>. With <code>border-box</code>, padding and border are inside the width.</span></details></li><li><p>The same box without <code>border-box</code>, and no border. How wide, in px?</p><details class="answer"><summary>Show answer</summary><span><code>220</code>. 200 plus 10 left and 10 right.</span></details></li><li><p>Two blocks lie one above the other: the first has <code>margin-bottom: 30px</code>, the second <code>margin-top: 20px</code>. How many px are between them?</p><details class="answer"><summary>Show answer</summary><span><code>30</code>. Vertical margins collapse, and the larger one counts.</span></details></li></ol><h3>Which rule wins</h3><ol><li><p><code>#top</code> and <code>.a.b.c</code> set the same colour. Which wins?</p><details class="answer"><summary>Show answer</summary><span><code>#top</code>. No number of classes beats an id.</span></details></li><li><p><code>.a { color: red }</code> and later <code>.b { color: blue }</code>, on <code>class=&quot;b a&quot;</code>. Which colour?</p><details class="answer"><summary>Show answer</summary><span><code>blue</code>. Equal weight, so the later <strong>rule</strong> wins. The order in the class attribute does not matter.</span></details></li><li><p>The body has a colour with an id selector. A paragraph has <code>p { color: black }</code>. What colour is the paragraph?</p><details class="answer"><summary>Show answer</summary><span><code>black</code>. A direct rule beats every inherited value.</span></details></li></ol><h3>Flexbox and grid</h3><ol><li><p>In a flex row, which property lines items up across the row, from top to bottom?</p><details class="answer"><summary>Show answer</summary><span><code>align-items</code>. <code>align-items: center</code> centres them vertically in a row.</span></details></li><li><p><code>grid-template-columns: 1fr 3fr</code> in 400px without a gap. How wide is the first column, in px?</p><details class="answer"><summary>Show answer</summary><span><code>100</code>. Four shares of 100px.</span></details></li><li><p><code>repeat(auto-fill, minmax(10rem, 1fr))</code>, gap 0, width 35rem. How many columns?</p><details class="answer"><summary>Show answer</summary><span><code>3</code>. Three times 10 fits in 35, four times does not.</span></details></li></ol><h3>Every screen</h3><ol><li><p>Which unit follows the text size a visitor chose in the browser?</p><details class="answer"><summary>Show answer</summary><span><code>rem</code>. <code>1rem</code> is the basic text size of the page.</span></details></li><li><p>A layout changes at 48rem. How should you find such a number?</p><details class="answer"><summary>Show answer</summary><span>Where the content starts to look bad. Let the content decide, not the devices.</span></details></li><li><p>The card must react to its own column. Which feature fits?</p><details class="answer"><summary>Show answer</summary><span>A container query. <code>@container</code> asks the container.</span></details></li></ol><h3>Movement and engines</h3><ol><li><p>Which property is cheapest to animate?</p><details class="answer"><summary>Show answer</summary><span><code>transform</code>. <code>transform</code> usually needs only the last step.</span></details></li><li><p>Which media query respects people who get sick from movement?</p><details class="answer"><summary>Show answer</summary><span><code>prefers-reduced-motion</code>. With <code>reduce</code>, switch off or shorten the movement.</span></details></li><li><p>Why do engines match selectors from right to left?</p><details class="answer"><summary>Show answer</summary><span>Most elements fail at the first test. Starting with the element itself ends most checks early.</span></details></li></ol></div><script type="application/json">{"topic":"CSS","skills":[{"name":"Rules and selectors","at":"rules","qs":[{"id":"cc8337d5f4","q":"Which selector picks elements with \u003ccode>class=&quot;note&quot;\u003c/code>?","code":"","right":"","wrong":[],"typed":[".note"],"hint":"One sign stands for classes and another for ids.","why":"A dot means class, \u003ccode>#\u003c/code> means id."},{"id":"9b31f1c9f0","q":"You write \u003ccode>colr: red;\u003c/code>. What does the browser do?","code":"","right":"It skips that line","wrong":["It stops reading the file","It shows an error on the page"],"typed":[],"hint":"What would the web look like if every mistake stopped the page?","why":"Unknown lines are ignored, so new features never break old browsers."},{"id":"9f32464eef","q":"What does \u003ccode>nav a\u003c/code> pick?","code":"","right":"Links anywhere inside \u003ccode>nav\u003c/code>","wrong":["\u003ccode>nav\u003c/code> and all links","Links right after \u003ccode>nav\u003c/code>"],"typed":[],"hint":"What does a space between two selectors mean?","why":"A space means &quot;somewhere inside&quot;. A comma would mean &quot;and also&quot;."}]},{"name":"Boxes","at":"every-element-is-a-box","qs":[{"id":"52be49c288","q":"\u003ccode>width: 200px; padding: 10px;\u003c/code> with \u003ccode>border-box\u003c/code>. How wide is the box, in px?","code":"","right":"","wrong":[],"typed":["200","200px"],"hint":"What does \u003ccode>width\u003c/code> include now?","why":"With \u003ccode>border-box\u003c/code>, padding and border are inside the width."},{"id":"e056967505","q":"The same box without \u003ccode>border-box\u003c/code>, and no border. How wide, in px?","code":"","right":"","wrong":[],"typed":["220","220px"],"hint":"Now \u003ccode>width\u003c/code> is only the content. What comes on top, and on how many sides?","why":"200 plus 10 left and 10 right."},{"id":"fa2556cddd","q":"Two blocks lie one above the other: the first has \u003ccode>margin-bottom: 30px\u003c/code>, the second \u003ccode>margin-top: 20px\u003c/code>. How many px are between them?","code":"","right":"","wrong":[],"typed":["30","30px"],"hint":"Do they add up?","why":"Vertical margins collapse, and the larger one counts."}]},{"name":"Which rule wins","at":"which-rule-wins","qs":[{"id":"8b26979bc3","q":"\u003ccode>#top\u003c/code> and \u003ccode>.a.b.c\u003c/code> set the same colour. Which wins?","code":"","right":"\u003ccode>#top\u003c/code>","wrong":["\u003ccode>.a.b.c\u003c/code>","The later one"],"typed":[],"hint":"How many classes equal one id?","why":"No number of classes beats an id."},{"id":"23421a28a3","q":"\u003ccode>.a { color: red }\u003c/code> and later \u003ccode>.b { color: blue }\u003c/code>, on \u003ccode>class=&quot;b a&quot;\u003c/code>. Which colour?","code":"","right":"","wrong":[],"typed":["blue"],"hint":"Are they equally specific? Does the order in the HTML count?","why":"Equal weight, so the later \u003cstrong>rule\u003c/strong> wins. The order in the class attribute does not matter."},{"id":"c713fc2bd8","q":"The body has a colour with an id selector. A paragraph has \u003ccode>p { color: black }\u003c/code>. What colour is the paragraph?","code":"","right":"","wrong":[],"typed":["black"],"hint":"Is the first colour aimed at the paragraph or only inherited?","why":"A direct rule beats every inherited value."}]},{"name":"Flexbox and grid","at":"flexbox-things-in-a-line","qs":[{"id":"9bc32dab6f","q":"In a flex row, which property lines items up across the row, from top to bottom?","code":"","right":"","wrong":[],"typed":["align-items"],"hint":"\u003ccode>justify-content\u003c/code> works along the row. Which one is for the other direction?","why":"\u003ccode>align-items: center\u003c/code> centres them vertically in a row."},{"id":"02c7eb36af","q":"\u003ccode>grid-template-columns: 1fr 3fr\u003c/code> in 400px without a gap. How wide is the first column, in px?","code":"","right":"","wrong":[],"typed":["100","100px"],"hint":"How many shares are there in total?","why":"Four shares of 100px."},{"id":"15f8dc8426","q":"\u003ccode>repeat(auto-fill, minmax(10rem, 1fr))\u003c/code>, gap 0, width 35rem. How many columns?","code":"","right":"","wrong":[],"typed":["3","three"],"hint":"How often does the smallest width fit?","why":"Three times 10 fits in 35, four times does not."}]},{"name":"Every screen","at":"fit-every-screen","qs":[{"id":"00ede7b889","q":"Which unit follows the text size a visitor chose in the browser?","code":"","right":"","wrong":[],"typed":["rem"],"hint":"The &quot;r&quot; stands for &quot;root&quot;.","why":"\u003ccode>1rem\u003c/code> is the basic text size of the page."},{"id":"272c90df2c","q":"A layout changes at 48rem. How should you find such a number?","code":"","right":"Where the content starts to look bad","wrong":["From a list of phones","Always use the same three numbers"],"typed":[],"hint":"How many different devices are there?","why":"Let the content decide, not the devices."},{"id":"4d54ed5106","q":"The card must react to its own column. Which feature fits?","code":"","right":"A container query","wrong":["A media query","\u003ccode>:hover\u003c/code>"],"typed":[],"hint":"Which one measures the space of the card and not of the window?","why":"\u003ccode>@container\u003c/code> asks the container."}]},{"name":"Movement and engines","at":"smooth-movement","qs":[{"id":"1a5d4095ac","q":"Which property is cheapest to animate?","code":"","right":"\u003ccode>transform\u003c/code>","wrong":["\u003ccode>width\u003c/code>","\u003ccode>top\u003c/code>"],"typed":[],"hint":"Which one does not start again at layout?","why":"\u003ccode>transform\u003c/code> usually needs only the last step."},{"id":"8c690b295d","q":"Which media query respects people who get sick from movement?","code":"","right":"","wrong":[],"typed":["prefers-reduced-motion","prefers-reduced-motion: reduce","@media (prefers-reduced-motion: reduce)"],"hint":"It says what these people prefer.","why":"With \u003ccode>reduce\u003c/code>, switch off or shorten the movement."},{"id":"8fde3b1f05","q":"Why do engines match selectors from right to left?","code":"","right":"Most elements fail at the first test","wrong":["CSS is read backwards","It gives a different result"],"typed":[],"hint":"Which part of \u003ccode>nav ul li a\u003c/code> rules out the most elements at once?","why":"Starting with the element itself ends most checks early."}]}]}</script></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
@@ -109,7 +422,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1996.html">1996</a></dd></div><div><dt>Made by</dt><dd>Håkon Wium Lie and Bert Bos</dd></div><div><dt>Types</dt><dd>style rules</dd></div><div><dt>How it runs</dt><dd>read by a browser</dd></div><div><dt>Files</dt><dd><code>.css</code></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#see-your-first-style">See your first style</a></li><li class="toc-4"><a href="#rules">Rules</a></li><li class="toc-4"><a href="#every-element-is-a-box">Every element is a box</a></li><li class="toc-4"><a href="#sizes-and-text">Sizes and text</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#which-rule-wins">Which rule wins?</a></li><li class="toc-4"><a href="#flexbox-things-in-a-line">Flexbox: things in a line</a></li><li class="toc-4"><a href="#grid-rows-and-columns">Grid: rows and columns</a></li><li class="toc-4"><a href="#fit-every-screen">Fit every screen</a></li><li class="toc-4"><a href="#variables">Variables</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#keep-a-large-site-under-control">Keep a large site under control</a></li><li class="toc-4"><a href="#ask-the-container-not-the-window">Ask the container, not the window</a></li><li class="toc-4"><a href="#smooth-movement">Smooth movement</a></li><li class="toc-4"><a href="#check-it">Check it</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#layout-as-an-algorithm">Layout as an algorithm</a></li><li class="toc-4"><a href="#matching-from-right-to-left">Matching from right to left</a></li><li class="toc-4"><a href="#doing-it-in-parallel">Doing it in parallel</a></li><li class="toc-4"><a href="#can-we-prove-something-about-a-style-sheet">Can we prove something about a style sheet?</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-a-recipe-page-that-fits-every-screen-step-by-step">Project: a recipe page that fits every screen, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1996.html">1996</a></dd></div><div><dt>Made by</dt><dd>Håkon Wium Lie and Bert Bos</dd></div><div><dt>Types</dt><dd>style rules</dd></div><div><dt>How it runs</dt><dd>read by a browser</dd></div><div><dt>Files</dt><dd><code>.css</code></dd></div></dl>
 <h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/frontend.html" data-book="F:frontend" title="Everything you see and touch on a website."><span class="chip-title">Front-end development</span></a><a class="chip chip-topic" href="../fields/ui-ux.html" data-book="F:ui-ux" title="Making software easy and pleasant to use."><span class="chip-title">UI and UX design</span></a><a class="chip chip-topic" href="../fields/accessibility.html" data-book="F:accessibility" title="Software that works for everyone, including people with disabilities."><span class="chip-title">Accessibility</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/html.html" data-book="L:html" title="The skeleton of every web page."><span class="chip-title">HTML</span></a><a class="chip chip-topic" href="../languages/webassembly.html" data-book="L:webassembly" title="A compact machine-like format that lets fast languages run in the browser."><span class="chip-title">WebAssembly</span></a><a class="chip chip-topic" href="../languages/graphql.html" data-book="L:graphql" title="Ask an API for exactly the fields you want."><span class="chip-title">GraphQL</span></a><a class="chip chip-topic" href="../languages/regex.html" data-book="L:regex" title="A tiny pattern language for finding text."><span class="chip-title">Regular expressions</span></a><a class="chip chip-topic" href="../languages/markdown.html" data-book="L:markdown" title="Plain text that becomes a tidy web page."><span class="chip-title">Markdown</span></a><a class="chip chip-topic" href="../languages/latex.html" data-book="L:latex" title="Beautiful documents, above all when there is maths in them."><span class="chip-title">LaTeX</span></a><a class="chip chip-topic" href="../languages/json-yaml.html" data-book="L:json-yaml" title="Two plain-text ways for programs to write down data."><span class="chip-title">JSON and YAML</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-T" href="../books/T1.html" data-book="T1">

@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
-<script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/cpp.html" data-prev="languages/assembly.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -44,8 +44,9 @@
 <article class="topic-page">
 <header class="topic-head"><h1>C</h1><p class="lead">The small, sharp language underneath operating systems and most other languages.</p></header>
 <nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p class="climb-tutor"><a class="btn btn-accent" href="#test-yourself">Find my level</a> Already know some C? Five questions tell you where to start.</p>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>C was made to write the Unix operating system without writing it all in assembly. It gives you variables, functions and direct access to memory through pointers, and almost nothing else. That smallness is why nearly every computer ever sold can run C.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Linux, the engine inside Python, and the software in many washing machines and cars are written in C.</p>
 </blockquote>
@@ -75,34 +76,402 @@
 <li>Very little built in for text or lists</li>
 </ul>
 <h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
-<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<p>This page is a complete course. You need no other page and no earlier knowledge. Read one lesson, type its code yourself, and answer each &quot;Predict&quot; question before you open the answer. Guessing first, even wrongly, is what makes it stick.</p>
 <h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<h4 id="from-text-to-a-running-program">From text to a running program<a class="h-anchor" href="#from-text-to-a-running-program" aria-label="Link to this section">#</a></h4>
+<p>A computer&#39;s chip cannot read C. A <strong>compiler</strong> is a program that translates your file into the numbers the chip understands. You write, you compile, you run.</p>
 <ol>
-<li>Install it and run the example above</li>
-<li>Change one line, guess what will happen, then run it again</li>
-<li>Learn variables, choices, loops and functions</li>
-<li>Read three error messages slowly and fix what they point at</li>
+<li>Get a compiler. Linux: install <code>gcc</code>. Mac: type <code>xcode-select --install</code> in the Terminal. Windows: install WSL (type <code>wsl --install</code> in PowerShell), then <code>sudo apt install gcc</code> inside it.</li>
+<li>Save this as <code>hello.c</code>:</li>
 </ol>
-<p><strong>Build this first:</strong> A program that reads numbers from a file and prints the smallest, largest and average.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Hello\n&quot;</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hello</code></pre></div>
+<ol start="3">
+<li>In the terminal, in the same folder, type <code>gcc -Wall -Wextra hello.c -o hello</code>. This makes a new file, <code>hello</code>.</li>
+<li>Run it with <code>./hello</code>.</li>
+</ol>
+<p>Line by line: <code>#include &lt;stdio.h&gt;</code> brings in the instructions for printing. <code>main</code> is where every C program starts. The curly brackets hold its instructions, and each one ends with a semicolon. <code>\n</code> means &quot;new line&quot;. <code>return 0</code> tells the system that all went well.</p>
+<p><code>-Wall -Wextra</code> asks for warnings. In C, treat every warning as an error: the compiler often sees the bug before you do.</p>
+<h4 id="values-and-names">Values and names<a class="h-anchor" href="#values-and-names" aria-label="Link to this section">#</a></h4>
+<p>A <strong>variable</strong> is a named box in memory. In C you must say what kind of value it holds, because the kind decides how big the box is.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Think of numbered lockers in a station. <code>int</code> books four lockers in a row, <code>char</code> books one. The name is the note in your pocket that says which locker is yours.</p>
+</blockquote>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">int</span> price = <span class="hljs-number">40</span>;
+<span class="hljs-type">double</span> rate = <span class="hljs-number">0.18</span>;
+<span class="hljs-type">char</span> grade = <span class="hljs-string">&#x27;A&#x27;</span>;
+<span class="hljs-type">int</span> total = price * <span class="hljs-number">3</span>;
+price = <span class="hljs-number">99</span>;
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %.2f %c\n&quot;</span>, total, rate, grade);
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %.1f\n&quot;</span>, <span class="hljs-number">7</span> / <span class="hljs-number">2</span>, <span class="hljs-number">7</span> / <span class="hljs-number">2.0</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">120 0.18 A
+3 3.5</code></pre></div>
+<p>(From here on, short pieces like this one go inside <code>main</code>.)</p>
+<p><code>printf</code> prints a pattern. Each <code>%</code> mark is a gap to fill from the list behind it: <code>%d</code> a whole number, <code>%f</code> a decimal (<code>%.2f</code> with two places), <code>%c</code> one letter, <code>%s</code> text.</p>
+<p>Two whole numbers divide to a whole number, and the rest is thrown away. To get 3.5, one side must be a decimal.</p>
+<p><strong>Predict:</strong> <code>int x; printf(&quot;%d\n&quot;, x);</code> What is printed? <details class="answer"><summary>Show answer</summary><span>nobody knows. C does not clean the box before giving it to you, so it holds whatever was there. The rules allow anything at all to happen. Always give a first value: <code>int x = 0;</code>.</span></details></p>
+<h4 id="choices-and-loops">Choices and loops<a class="h-anchor" href="#choices-and-loops" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">15</span>; i++) {
+    <span class="hljs-keyword">if</span> (i % <span class="hljs-number">15</span> == <span class="hljs-number">0</span>) {
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;FizzBuzz\n&quot;</span>);
+    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (i % <span class="hljs-number">5</span> == <span class="hljs-number">0</span>) {
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Buzz &quot;</span>);
+    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (i % <span class="hljs-number">3</span> == <span class="hljs-number">0</span>) {
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Fizz &quot;</span>);
+    } <span class="hljs-keyword">else</span> {
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d &quot;</span>, i);
+    }
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz</code></pre></div>
+<p>The <code>for</code> line has three parts: start at 1, go on while <code>i &lt;= 15</code>, add one after each round. <code>%</code> between two numbers gives the remainder, so <code>i % 5 == 0</code> means &quot;divides by 5&quot;. <code>while (test) { ... }</code> repeats as long as the test is true.</p>
+<p>Compare with <code>==</code>. One <code>=</code> stores a value, and <code>if (x = 5)</code> stores 5 and then counts as true. With <code>-Wall</code> the compiler warns you.</p>
+<p><strong>Predict:</strong> why is 15 tested first? <details class="answer"><summary>Show answer</summary><span>15 also divides by 5 and by 3. The first true branch wins, so the most special case must come first.</span></details></p>
+<h4 id="functions">Functions<a class="h-anchor" href="#functions" aria-label="Link to this section">#</a></h4>
+<p>A <strong>function</strong> is a named piece of work. You state the type of what goes in and of what comes out.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">largest</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> {
+    <span class="hljs-keyword">if</span> (a &gt; b) {
+        <span class="hljs-keyword">return</span> a;
+    }
+    <span class="hljs-keyword">return</span> b;
+}
+
+<span class="hljs-type">void</span> <span class="hljs-title function_">add_one</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span> {
+    n = n + <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {
+    <span class="hljs-type">int</span> x = <span class="hljs-number">5</span>;
+    add_one(x);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %d\n&quot;</span>, largest(<span class="hljs-number">3</span>, <span class="hljs-number">8</span>), x);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">8 5</code></pre></div>
+<p><code>void</code> means &quot;nothing&quot;. <code>x</code> is still 5, because a function gets a <strong>copy</strong> of each value. The next two lessons show how to let a function change the original.</p>
+<h4 id="arrays-and-text">Arrays and text<a class="h-anchor" href="#arrays-and-text" aria-label="Link to this section">#</a></h4>
+<p>An <strong>array</strong> is a row of boxes of the same kind. Counting starts at 0.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">int</span> marks[<span class="hljs-number">3</span>] = {<span class="hljs-number">72</span>, <span class="hljs-number">95</span>, <span class="hljs-number">40</span>};
+<span class="hljs-type">int</span> sum = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">3</span>; i++) {
+    sum += marks[i];
+}
+<span class="hljs-type">char</span> name[] = <span class="hljs-string">&quot;Asha&quot;</span>;
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %s %zu %zu\n&quot;</span>, sum, name, <span class="hljs-built_in">strlen</span>(name), <span class="hljs-keyword">sizeof</span> name);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">207 Asha 4 5</code></pre></div>
+<p>C has no real text type. A <strong>string</strong> is an array of <code>char</code> that ends with a hidden zero, written <code>&#39;\0&#39;</code>. So &quot;Asha&quot; needs 5 boxes: 4 letters and the end mark. <code>strlen</code> (from <code>&lt;string.h&gt;</code>) counts up to that mark.</p>
+<p>C does not check positions. <code>marks[3]</code> does not exist, but C will read or write whatever lies there. This mistake, called a <strong>buffer overflow</strong>, has caused some of the worst security holes in history.</p>
+<p><strong>Predict:</strong> the loop says <code>i &lt;= 3</code> instead of <code>i &lt; 3</code>. What happens? <details class="answer"><summary>Show answer</summary><span>it reads a fourth box that is not yours. You may get a wrong sum, a crash, or the right answer today and a wrong one tomorrow.</span></details></p>
+<p><strong>You are ready for level 2 when</strong> you can write, without looking, a function that finds the largest number in an array.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Use pointers, arrays and structs</li>
-<li>Free every piece of memory you ask for</li>
-<li>Split a program into several files</li>
-</ul>
+<h4 id="pointers">Pointers<a class="h-anchor" href="#pointers" aria-label="Link to this section">#</a></h4>
+<p>Every box in memory has an address, like a house number. A <strong>pointer</strong> is a variable that holds an address. <code>&amp;x</code> is &quot;the address of x&quot;, and <code>*p</code> is &quot;what is at the address in p&quot;.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+
+<span class="hljs-type">void</span> <span class="hljs-title function_">add_one</span><span class="hljs-params">(<span class="hljs-type">int</span> *p)</span> {
+    *p = *p + <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {
+    <span class="hljs-type">int</span> x = <span class="hljs-number">5</span>;
+    add_one(&amp;x);
+    <span class="hljs-type">int</span> *p = &amp;x;
+    *p *= <span class="hljs-number">10</span>;
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, x);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">60</code></pre></div>
+<p>The function got a copy of the address, and through it reached the real <code>x</code>. That is why <code>scanf(&quot;%d&quot;, &amp;x)</code> needs the <code>&amp;</code>: it has to know where to put the number.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Give a friend a photo of your room and they can paint on the photo. Give them your address and they can paint the room.</p>
+</blockquote>
+<p>An array used in an expression turns into a pointer to its first box, and <code>a[i]</code> means <code>*(a + i)</code>. So a function that receives an array does not know its length. Pass the length too.</p>
+<p><strong>Predict:</strong> <code>int *p = NULL; *p = 3;</code> What happens? <details class="answer"><summary>Show answer</summary><span><code>NULL</code> means &quot;no address&quot;. Writing there normally stops the program with &quot;Segmentation fault&quot;. Check a pointer before you follow it if it may be NULL.</span></details></p>
+<h4 id="structs">Structs<a class="h-anchor" href="#structs" aria-label="Link to this section">#</a></h4>
+<p>A <code>struct</code> groups values that belong together.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+
+<span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> {</span>
+    <span class="hljs-type">char</span> title[<span class="hljs-number">32</span>];
+    <span class="hljs-type">int</span> pages;
+} Book;
+
+<span class="hljs-type">void</span> <span class="hljs-title function_">tear_out</span><span class="hljs-params">(Book *b, <span class="hljs-type">int</span> pages)</span> {
+    b-&gt;pages -= pages;
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {
+    Book b = {<span class="hljs-string">&quot;Binary&quot;</span>, <span class="hljs-number">40</span>};
+    tear_out(&amp;b, <span class="hljs-number">2</span>);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%s %d\n&quot;</span>, b.title, b.pages);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Binary 38</code></pre></div>
+<p>Use a dot on the struct itself and <code>-&gt;</code> on a pointer to one.</p>
+<h4 id="memory-you-ask-for-yourself">Memory you ask for yourself<a class="h-anchor" href="#memory-you-ask-for-yourself" aria-label="Link to this section">#</a></h4>
+<p>Ordinary variables live on the <strong>stack</strong> and vanish when their function ends. If you need memory that lives longer, or whose size you learn only while running, ask for it on the <strong>heap</strong> with <code>malloc</code>, and give it back with <code>free</code>.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-type">int</span> n = <span class="hljs-number">5</span>;
+<span class="hljs-type">int</span> *squares = <span class="hljs-built_in">malloc</span>(n * <span class="hljs-keyword">sizeof</span> *squares);
+<span class="hljs-keyword">if</span> (squares == <span class="hljs-literal">NULL</span>) {
+    <span class="hljs-built_in">fprintf</span>(<span class="hljs-built_in">stderr</span>, <span class="hljs-string">&quot;out of memory\n&quot;</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+}
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+    squares[i] = i * i;
+}
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, squares[<span class="hljs-number">4</span>]);
+<span class="hljs-built_in">free</span>(squares);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">16</code></pre></div>
+<p>There are four classic mistakes: forgetting <code>free</code> (a leak), using memory after <code>free</code>, freeing twice, and writing past the end. For each <code>malloc</code>, decide at once who frees it, and write that in a comment.</p>
+<p><strong>Predict:</strong> a function returns the address of its own local array. Is that all right? <details class="answer"><summary>Show answer</summary><span>no. The array is gone when the function ends, and the address points at memory that will be reused. Return <code>malloc</code>ed memory, or let the caller pass the array in.</span></details></p>
+<h4 id="several-files-and-make">Several files and make<a class="h-anchor" href="#several-files-and-make" aria-label="Link to this section">#</a></h4>
+<p>Put declarations in a header (<code>stack.h</code>) and the code in <code>stack.c</code>. Others write <code>#include &quot;stack.h&quot;</code>. A <code>Makefile</code> rebuilds only what changed. The line under the target must start with a real Tab character.</p>
+<div class="code-block" data-lang="Makefile"><pre><code class="hljs language-makefile">CFLAGS = -std=c17 -Wall -Wextra -g -fsanitize=address,undefined
+
+<span class="hljs-section">app: main.o stack.o</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CFLAGS)</span> <span class="hljs-variable">$^</span> -o <span class="hljs-variable">$@</span>
+
+main.o stack.o: stack.h</code></pre></div>
+<p><code>$^</code> means all the inputs and <code>$@</code> the target.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Find memory errors with sanitizers</li>
-<li>Undefined behaviour and why it bites</li>
-<li>Threads and system calls</li>
-</ul>
+<h4 id="let-tools-find-the-bugs">Let tools find the bugs<a class="h-anchor" href="#let-tools-find-the-bugs" aria-label="Link to this section">#</a></h4>
+<p><code>-fsanitize=address,undefined</code> builds checks into your program. When you write past an array or use freed memory, it stops at that line and tells you where the memory came from. Use it for every test run. <code>gdb ./app</code> lets you stop and look around, and <code>valgrind ./app</code> finds leaks without rebuilding.</p>
+<h4 id="undefined-behaviour">Undefined behaviour<a class="h-anchor" href="#undefined-behaviour" aria-label="Link to this section">#</a></h4>
+<p>The C standard leaves some actions without any meaning: reading past an array, overflowing an <code>int</code>, using a freed pointer. The compiler may <strong>assume they never happen</strong>, and it builds on that.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;limits.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">add_would_overflow</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> {
+    <span class="hljs-keyword">return</span> (b &gt; <span class="hljs-number">0</span> &amp;&amp; a &gt; INT_MAX - b) || (b &lt; <span class="hljs-number">0</span> &amp;&amp; a &lt; INT_MIN - b);
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %d\n&quot;</span>, add_would_overflow(INT_MAX, <span class="hljs-number">1</span>), add_would_overflow(<span class="hljs-number">2</span>, <span class="hljs-number">3</span>));
+    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> u = <span class="hljs-number">0</span>;
+    u = u - <span class="hljs-number">1</span>;
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, u == UINT_MAX);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">1 0
+1</code></pre></div>
+<p>The tempting test <code>if (a + 1 &lt; a)</code> is useless. Signed overflow &quot;cannot happen&quot;, so the compiler may delete the test. Check <strong>before</strong> you add, as above. Unsigned numbers are different: they are defined to wrap around.</p>
+<p><strong>Predict:</strong> a program prints the right answer with <code>-O0</code> and a wrong one with <code>-O2</code>. Is the compiler broken? <details class="answer"><summary>Show answer</summary><span>almost never. The program very likely has undefined behaviour, and the optimiser used it.</span></details></p>
+<h4 id="threads">Threads<a class="h-anchor" href="#threads" aria-label="Link to this section">#</a></h4>
+<p>Several threads share the same memory. If two touch the same variable at once and one writes, you have a <strong>data race</strong>, which is also undefined behaviour. A <strong>mutex</strong> lets one thread in at a time.</p>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;pthread.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+
+<span class="hljs-type">static</span> <span class="hljs-type">long</span> count = <span class="hljs-number">0</span>;
+<span class="hljs-type">static</span> <span class="hljs-type">pthread_mutex_t</span> lock = PTHREAD_MUTEX_INITIALIZER;
+
+<span class="hljs-type">static</span> <span class="hljs-type">void</span> *<span class="hljs-title function_">work</span><span class="hljs-params">(<span class="hljs-type">void</span> *unused)</span> {
+    (<span class="hljs-type">void</span>)unused;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">100000</span>; i++) {
+        pthread_mutex_lock(&amp;lock);
+        count++;
+        pthread_mutex_unlock(&amp;lock);
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {
+    <span class="hljs-type">pthread_t</span> t[<span class="hljs-number">4</span>];
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">4</span>; i++) pthread_create(&amp;t[i], <span class="hljs-literal">NULL</span>, work, <span class="hljs-literal">NULL</span>);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">4</span>; i++) pthread_join(t[i], <span class="hljs-literal">NULL</span>);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%ld\n&quot;</span>, count);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">400000</code></pre></div>
+<p>Without the lock the total is usually lower. <code>count++</code> is really three steps (read, add, write), and two threads can read the same old value. Build with <code>-pthread</code>, and look for races with <code>-fsanitize=thread</code>.</p>
+<h4 id="talking-to-the-system">Talking to the system<a class="h-anchor" href="#talking-to-the-system" aria-label="Link to this section">#</a></h4>
+<p><code>open</code>, <code>read</code>, <code>write</code> and <code>close</code> are <strong>system calls</strong>: requests to the operating system. They can fail or do only part of the job. <code>write</code> may write fewer bytes than you asked, so real code calls it in a loop and checks every result. When a call returns -1, <code>perror(&quot;open&quot;)</code> explains why.</p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
+<h4 id="what-memory-really-looks-like">What memory really looks like<a class="h-anchor" href="#what-memory-really-looks-like" aria-label="Link to this section">#</a></h4>
+<p>In your head, threads take turns on one memory. Real chips have store buffers and several caches, and compilers reorder your code, so two threads can see the same writes in different orders. The C11 <strong>memory model</strong> says what you may rely on. A <code>release</code> write that is seen by an <code>acquire</code> read guarantees that everything written before the first is visible after the second. This pair is enough to hand over data without a lock. <code>relaxed</code> promises only that the one variable is not torn. <code>seq_cst</code>, the default, gives a single order that all threads agree on, at some cost.</p>
+<p>The model still has a known hole. It has trouble ruling out values that appear &quot;out of thin air&quot;, where two threads each justify the other&#39;s guess. Several repairs have been published, and none is in the standard yet.</p>
+<h4 id="what-does-a-pointer-mean">What does a pointer mean?<a class="h-anchor" href="#what-does-a-pointer-mean" aria-label="Link to this section">#</a></h4>
+<p>It looks like a number, but optimisers also track <strong>where it came from</strong>, its provenance. Two pointers can hold the same address and still not be interchangeable, because one was made from an object that has been freed. How exactly this should work when pointers are turned into integers and back is still argued about, with real effects on real compilers.</p>
+<h4 id="making-old-c-safer">Making old C safer<a class="h-anchor" href="#making-old-c-safer" aria-label="Link to this section">#</a></h4>
 <ul>
-<li>The C memory model</li>
-<li>Static analysis</li>
-<li>Safer designs for old C code</li>
+<li><strong>Find bugs:</strong> static analysers read the code without running it, and fuzzers throw millions of odd inputs at it. Analysers miss nothing only if they accept false alarms (Rice&#39;s theorem says no tool can be perfect).</li>
+<li><strong>Limit the damage:</strong> random memory layout, stack canaries, and hardware such as CHERI, where a pointer carries its bounds and permissions and the chip checks each use.</li>
+<li><strong>Prove it:</strong> seL4 is an operating system kernel in C with a machine-checked proof that it matches its specification. CompCert is a C compiler with a proof that translation keeps the meaning.</li>
+<li><strong>Replace parts:</strong> new modules in Rust next to the old C, with care at the border.</li>
 </ul>
-<p><strong>A master&#39;s-size project:</strong> Rewrite one part of a small C program in a safer style and measure bugs found, speed and size.</p>
+<h4 id="open-questions-to-work-on">Open questions to work on<a class="h-anchor" href="#open-questions-to-work-on" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>How much of an old C program can be translated to a safe language automatically, and what must a person decide?</li>
+<li>How much speed would we really lose if signed overflow were defined?</li>
+<li>Which bugs do sanitizers and fuzzers leave behind?</li>
+</ul>
+<p><strong>A master&#39;s-size project:</strong> Rewrite one part of a small C program in a safer style and measure bugs found, speed and size. Choose the part before you look for its bugs, use the same fuzzing time on both versions, and report what the change cost you in hours.</p>
+<h2 id="project-count-the-words-in-a-file-step-by-step">Project: count the words in a file, step by step<a class="h-anchor" href="#project-count-the-words-in-a-file-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>You will build a small version of a real Unix tool: it reads text and prints the most common words. On the way you write your own hash table. For each step, <strong>try it yourself for ten minutes</strong>, then open the solution.</p>
+<p><strong>Step 1: read one word.</strong> A word is a run of letters. Read one character at a time with <code>fgetc</code>, which returns <code>EOF</code> at the end of the file. What do you do with a word longer than your array?</p>
+<details class="answer"><summary>Show step 1</summary>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">read_word</span><span class="hljs-params">(FILE *in, <span class="hljs-type">char</span> *word, <span class="hljs-type">size_t</span> size)</span> {
+    <span class="hljs-type">int</span> c;
+    <span class="hljs-keyword">while</span> ((c = fgetc(in)) != EOF &amp;&amp; !<span class="hljs-built_in">isalpha</span>(c)) { }
+    <span class="hljs-type">size_t</span> n = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (; c != EOF &amp;&amp; <span class="hljs-built_in">isalpha</span>(c); c = fgetc(in)) {
+        <span class="hljs-keyword">if</span> (n + <span class="hljs-number">1</span> &lt; size) word[n++] = (<span class="hljs-type">char</span>)<span class="hljs-built_in">tolower</span>(c);
+    }
+    word[n] = <span class="hljs-string">&#x27;\0&#x27;</span>;
+    <span class="hljs-keyword">return</span> n &gt; <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {
+    FILE *f = tmpfile();
+    <span class="hljs-keyword">if</span> (f == <span class="hljs-literal">NULL</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+    <span class="hljs-built_in">fputs</span>(<span class="hljs-string">&quot;To be, or NOT&quot;</span>, f);
+    rewind(f);
+    <span class="hljs-type">char</span> w[<span class="hljs-number">4</span>];
+    <span class="hljs-keyword">while</span> (read_word(f, w, <span class="hljs-keyword">sizeof</span> w)) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;[%s]&quot;</span>, w);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
+    fclose(f);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">[to][be][or][not]</code></pre></div>
+<p><code>c</code> is an <code>int</code>, not a <code>char</code>, because <code>EOF</code> must be different from every possible character. Letters that do not fit are dropped, and there is always room for the end mark.</p>
+</details>
+<p><strong>Step 2: count with a hash table.</strong> Searching a list for each word gets slow. A <strong>hash</strong> turns a word into a number that picks one of many short lists. Which struct do you need for one entry in such a list?</p>
+<details class="answer"><summary>Show step 2</summary>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Entry</span> {</span>
+    <span class="hljs-type">char</span> *word;
+    <span class="hljs-type">int</span> count;
+    <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Entry</span> *<span class="hljs-title">next</span>;</span>
+} Entry;
+Entry e = {<span class="hljs-string">&quot;to&quot;</span>, <span class="hljs-number">1</span>, <span class="hljs-literal">NULL</span>};
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%s %d %s\n&quot;</span>, e.word, e.count, e.next == <span class="hljs-literal">NULL</span> ? <span class="hljs-string">&quot;end&quot;</span> : <span class="hljs-string">&quot;more&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">to 1 end</code></pre></div>
+<p><code>next</code> points to the following entry in the same list, or is NULL at the end.</p>
+</details>
+<p><strong>Step 3: sort and print.</strong> Copy pointers to all entries into one array and use <code>qsort</code>. In what order should two words with the same count appear, so that the output is always the same?</p>
+<details class="answer"><summary>Show the whole program</summary>
+<div class="code-block" data-lang="C"><pre><code class="hljs language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> BUCKETS 1024</span>
+
+<span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Entry</span> {</span>
+    <span class="hljs-type">char</span> *word;
+    <span class="hljs-type">int</span> count;
+    <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Entry</span> *<span class="hljs-title">next</span>;</span>
+} Entry;
+
+<span class="hljs-type">static</span> Entry *table[BUCKETS];
+<span class="hljs-type">static</span> <span class="hljs-type">size_t</span> entries = <span class="hljs-number">0</span>;
+
+<span class="hljs-type">static</span> <span class="hljs-type">void</span> *<span class="hljs-title function_">must</span><span class="hljs-params">(<span class="hljs-type">void</span> *p)</span> {
+    <span class="hljs-keyword">if</span> (p == <span class="hljs-literal">NULL</span>) {
+        <span class="hljs-built_in">fprintf</span>(<span class="hljs-built_in">stderr</span>, <span class="hljs-string">&quot;out of memory\n&quot;</span>);
+        <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>);
+    }
+    <span class="hljs-keyword">return</span> p;
+}
+
+<span class="hljs-type">static</span> <span class="hljs-type">unsigned</span> <span class="hljs-title function_">hash</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *s)</span> {
+    <span class="hljs-type">unsigned</span> h = <span class="hljs-number">2166136261u</span>;
+    <span class="hljs-keyword">for</span> (; *s; s++) h = (h ^ (<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span>)*s) * <span class="hljs-number">16777619u</span>;
+    <span class="hljs-keyword">return</span> h % BUCKETS;
+}
+
+<span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">count_word</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *word)</span> {
+    <span class="hljs-type">unsigned</span> b = hash(word);
+    <span class="hljs-keyword">for</span> (Entry *e = table[b]; e != <span class="hljs-literal">NULL</span>; e = e-&gt;next) {
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">strcmp</span>(e-&gt;word, word) == <span class="hljs-number">0</span>) {
+            e-&gt;count++;
+            <span class="hljs-keyword">return</span>;
+        }
+    }
+    Entry *e = must(<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span> *e));
+    e-&gt;word = must(<span class="hljs-built_in">malloc</span>(<span class="hljs-built_in">strlen</span>(word) + <span class="hljs-number">1</span>));
+    <span class="hljs-built_in">strcpy</span>(e-&gt;word, word);
+    e-&gt;count = <span class="hljs-number">1</span>;
+    e-&gt;next = table[b];
+    table[b] = e;
+    entries++;
+}
+
+<span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">read_word</span><span class="hljs-params">(FILE *in, <span class="hljs-type">char</span> *word, <span class="hljs-type">size_t</span> size)</span> {
+    <span class="hljs-type">int</span> c;
+    <span class="hljs-keyword">while</span> ((c = fgetc(in)) != EOF &amp;&amp; !<span class="hljs-built_in">isalpha</span>(c)) { }
+    <span class="hljs-type">size_t</span> n = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (; c != EOF &amp;&amp; <span class="hljs-built_in">isalpha</span>(c); c = fgetc(in)) {
+        <span class="hljs-keyword">if</span> (n + <span class="hljs-number">1</span> &lt; size) word[n++] = (<span class="hljs-type">char</span>)<span class="hljs-built_in">tolower</span>(c);
+    }
+    word[n] = <span class="hljs-string">&#x27;\0&#x27;</span>;
+    <span class="hljs-keyword">return</span> n &gt; <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">by_count</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">void</span> *a, <span class="hljs-type">const</span> <span class="hljs-type">void</span> *b)</span> {
+    <span class="hljs-type">const</span> Entry *x = *(Entry *<span class="hljs-type">const</span> *)a, *y = *(Entry *<span class="hljs-type">const</span> *)b;
+    <span class="hljs-keyword">if</span> (x-&gt;count != y-&gt;count) <span class="hljs-keyword">return</span> x-&gt;count &lt; y-&gt;count ? <span class="hljs-number">1</span> : <span class="hljs-number">-1</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">strcmp</span>(x-&gt;word, y-&gt;word);
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">int</span> argc, <span class="hljs-type">char</span> **argv)</span> {
+    FILE *in;
+    <span class="hljs-keyword">if</span> (argc &gt; <span class="hljs-number">1</span>) {
+        in = fopen(argv[<span class="hljs-number">1</span>], <span class="hljs-string">&quot;r&quot;</span>);
+    } <span class="hljs-keyword">else</span> {
+        in = tmpfile();
+        <span class="hljs-keyword">if</span> (in != <span class="hljs-literal">NULL</span>) {
+            <span class="hljs-built_in">fputs</span>(<span class="hljs-string">&quot;To be, or not to be: that is the question. To be!&quot;</span>, in);
+            rewind(in);
+        }
+    }
+    <span class="hljs-keyword">if</span> (in == <span class="hljs-literal">NULL</span>) {
+        perror(<span class="hljs-string">&quot;open&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+    }
+
+    <span class="hljs-type">char</span> word[<span class="hljs-number">64</span>];
+    <span class="hljs-keyword">while</span> (read_word(in, word, <span class="hljs-keyword">sizeof</span> word)) count_word(word);
+    fclose(in);
+
+    Entry **all = must(<span class="hljs-built_in">malloc</span>((entries + <span class="hljs-number">1</span>) * <span class="hljs-keyword">sizeof</span> *all));
+    <span class="hljs-type">size_t</span> n = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> b = <span class="hljs-number">0</span>; b &lt; BUCKETS; b++) {
+        <span class="hljs-keyword">for</span> (Entry *e = table[b]; e != <span class="hljs-literal">NULL</span>; e = e-&gt;next) all[n++] = e;
+    }
+    qsort(all, n, <span class="hljs-keyword">sizeof</span> *all, by_count);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>; i &lt; n &amp;&amp; i &lt; <span class="hljs-number">4</span>; i++) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%3d %s\n&quot;</span>, all[i]-&gt;count, all[i]-&gt;word);
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+        <span class="hljs-built_in">free</span>(all[i]-&gt;word);
+        <span class="hljs-built_in">free</span>(all[i]);
+    }
+    <span class="hljs-built_in">free</span>(all);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">  3 be
+  3 to
+  1 is
+  1 not</code></pre></div>
+<p>Run it on a real file with <code>./words book.txt</code>. With no file name it counts a sample sentence. Notice that every <code>malloc</code> has its <code>free</code>.</p>
+</details>
+<p><strong>Step 4: make it yours.</strong></p>
+<ol>
+<li>Beginner: let the user choose how many words to show.</li>
+<li>Confident: split it into <code>table.h</code>, <code>table.c</code> and <code>main.c</code> with a Makefile.</li>
+<li>Advanced: let the table grow when it gets full, and measure the time on a large book before and after.</li>
+<li>Master&#39;s: fuzz <code>read_word</code> with random bytes for an hour under the sanitizers. Write down what you find, or argue why there is nothing to find.</li>
+</ol>
+<h2 id="test-yourself">Test yourself<a class="h-anchor" href="#test-yourself" aria-label="Link to this section">#</a></h2>
+<div class="tutor" data-tutor="L:c"><div class="tutor-plain"><h3>Compile and run</h3><ol><li><p>What does <code>gcc hello.c -o hello</code> do?</p><details class="answer"><summary>Show answer</summary><span>It translates the file and makes a program called <code>hello</code>. Compiling and running are two steps. <code>./hello</code> runs it.</span></details></li><li><p>What is <code>7 / 2</code> in C?</p><details class="answer"><summary>Show answer</summary><span><code>3</code>. Whole number division drops the rest.</span></details></li><li><p>What is in <code>int x;</code> before you store anything?</p><details class="answer"><summary>Show answer</summary><span>Nobody knows. It holds leftovers, and reading it is a bug.</span></details></li></ol><h3>Arrays and text</h3><ol><li><p><code>int a[5];</code> What is the last valid position?</p><details class="answer"><summary>Show answer</summary><span><code>4</code>. Positions run from 0 to 4.</span></details></li><li><p>How many bytes does the string &quot;cat&quot; need?</p><details class="answer"><summary>Show answer</summary><span><code>4</code>. Three letters and the end mark <code>&#39;\0&#39;</code>.</span></details></li><li><p>You write to <code>a[5]</code> in an array of 5. What does C promise?</p><details class="answer"><summary>Show answer</summary><span>Nothing at all. It is undefined behaviour: silent damage, a crash or nothing visible.</span></details></li></ol><h3>Pointers</h3><ol><li><p><code>int x = 5; int *p = &amp;x; *p = 9;</code> What is <code>x</code>?</p><details class="answer"><summary>Show answer</summary><span><code>9</code>. Writing to <code>*p</code> writes to <code>x</code> itself.</span></details></li><li><p>Why does <code>scanf(&quot;%d&quot;, &amp;n)</code> need the <code>&amp;</code>?</p><details class="answer"><summary>Show answer</summary><span><code>scanf</code> must know where to store the number. With the address it can reach the real <code>n</code>.</span></details></li><li><p><code>int a[4]</code>, <code>int *p = a;</code> Which is the same as <code>p[2]</code>?</p><details class="answer"><summary>Show answer</summary><span><code>*(p + 2)</code>. Move two boxes on, then read. <code>*p + 2</code> reads the first box and adds 2.</span></details></li></ol><h3>Memory</h3><ol><li><p>What must follow every successful <code>malloc</code>, sooner or later?</p><details class="answer"><summary>Show answer</summary><span><code>free</code>. One <code>free</code> for each <code>malloc</code>, neither zero nor two.</span></details></li><li><p>What is wrong here?</p><pre><code>char *name(void) {
+    char s[10] = &quot;Asha&quot;;
+    return s;
+}</code></pre><details class="answer"><summary>Show answer</summary><span><code>s</code> is gone when the function ends. The address points at memory that will be reused.</span></details></li><li><p><code>int *a = malloc(10);</code> How many <code>int</code> values surely fit, if an <code>int</code> has 4 bytes?</p><details class="answer"><summary>Show answer</summary><span><code>2</code>. Ten bytes hold two whole ints. Write <code>malloc(10 * sizeof *a)</code>.</span></details></li></ol><h3>Undefined behaviour</h3><ol><li><p>What happens when an <code>unsigned int</code> 0 has 1 subtracted?</p><details class="answer"><summary>Show answer</summary><span>It wraps to the largest value. Unsigned arithmetic is defined to wrap around.</span></details></li><li><p>Why may a compiler delete <code>if (x + 1 &lt; x)</code> for an <code>int</code>?</p><details class="answer"><summary>Show answer</summary><span>It may assume that signed overflow never happens. Only overflow makes it true, and overflow has no meaning in C.</span></details></li><li><p>Right with <code>-O0</code>, wrong with <code>-O2</code>. What do you suspect first?</p><details class="answer"><summary>Show answer</summary><span>Undefined behaviour in the program. It uses the promise that undefined things never happen. Run the sanitizers.</span></details></li></ol><h3>Threads and memory order</h3><ol><li><p>Why can two threads doing <code>count++</code> lose an update?</p><details class="answer"><summary>Show answer</summary><span>It is read, add and write, and both may read the same old value. The steps can mix. A mutex or an atomic variable keeps them together.</span></details></li><li><p>Which tool option looks for data races?</p><details class="answer"><summary>Show answer</summary><span><code>-fsanitize=thread</code>. ThreadSanitizer watches memory accesses while the program runs.</span></details></li><li><p>What does an <code>acquire</code> read guarantee after it sees a <code>release</code> write?</p><details class="answer"><summary>Show answer</summary><span>Everything written before the release is visible. The pair orders the earlier writes before the later reads.</span></details></li></ol></div><script type="application/json">{"topic":"C","skills":[{"name":"Compile and run","at":"from-text-to-a-running-program","qs":[{"id":"7cd5f32b99","q":"What does \u003ccode>gcc hello.c -o hello\u003c/code> do?","code":"","right":"It translates the file and makes a program called \u003ccode>hello\u003c/code>","wrong":["It runs \u003ccode>hello.c\u003c/code>","It checks the file for mistakes only"],"typed":[],"hint":"Does anything appear on the screen from your program after this command?","why":"Compiling and running are two steps. \u003ccode>./hello\u003c/code> runs it."},{"id":"48166fe79f","q":"What is \u003ccode>7 / 2\u003c/code> in C?","code":"","right":"","wrong":[],"typed":["3"],"hint":"Both are whole numbers. What type is the answer?","why":"Whole number division drops the rest."},{"id":"e8614a9064","q":"What is in \u003ccode>int x;\u003c/code> before you store anything?","code":"","right":"Nobody knows","wrong":["0","NULL"],"typed":[],"hint":"Does C clean a box before giving it to you?","why":"It holds leftovers, and reading it is a bug."}]},{"name":"Arrays and text","at":"arrays-and-text","qs":[{"id":"fb14820364","q":"\u003ccode>int a[5];\u003c/code> What is the last valid position?","code":"","right":"","wrong":[],"typed":["4"],"hint":"Where does counting start?","why":"Positions run from 0 to 4."},{"id":"2d240298e7","q":"How many bytes does the string &quot;cat&quot; need?","code":"","right":"","wrong":[],"typed":["4"],"hint":"How does C know where the text ends?","why":"Three letters and the end mark \u003ccode>&#39;\\0&#39;\u003c/code>."},{"id":"49a2dbea23","q":"You write to \u003ccode>a[5]\u003c/code> in an array of 5. What does C promise?","code":"","right":"Nothing at all","wrong":["An error message","The write is ignored"],"typed":[],"hint":"Does C check positions while running?","why":"It is undefined behaviour: silent damage, a crash or nothing visible."}]},{"name":"Pointers","at":"pointers","qs":[{"id":"0f5c362736","q":"\u003ccode>int x = 5; int *p = &amp;x; *p = 9;\u003c/code> What is \u003ccode>x\u003c/code>?","code":"","right":"","wrong":[],"typed":["9"],"hint":"What does \u003ccode>*p\u003c/code> stand for when \u003ccode>p\u003c/code> holds the address of \u003ccode>x\u003c/code>?","why":"Writing to \u003ccode>*p\u003c/code> writes to \u003ccode>x\u003c/code> itself."},{"id":"fb41d5474c","q":"Why does \u003ccode>scanf(&quot;%d&quot;, &amp;n)\u003c/code> need the \u003ccode>&amp;\u003c/code>?","code":"","right":"\u003ccode>scanf\u003c/code> must know where to store the number","wrong":["It makes reading faster","\u003ccode>n\u003c/code> is a string"],"typed":[],"hint":"A function gets copies. What would it do with a copy of \u003ccode>n\u003c/code>?","why":"With the address it can reach the real \u003ccode>n\u003c/code>."},{"id":"ada59ace39","q":"\u003ccode>int a[4]\u003c/code>, \u003ccode>int *p = a;\u003c/code> Which is the same as \u003ccode>p[2]\u003c/code>?","code":"","right":"\u003ccode>*(p + 2)\u003c/code>","wrong":["\u003ccode>*p + 2\u003c/code>","\u003ccode>&amp;p + 2\u003c/code>"],"typed":[],"hint":"Do you move the address first, or read first?","why":"Move two boxes on, then read. \u003ccode>*p + 2\u003c/code> reads the first box and adds 2."}]},{"name":"Memory","at":"memory-you-ask-for-yourself","qs":[{"id":"05411e53e9","q":"What must follow every successful \u003ccode>malloc\u003c/code>, sooner or later?","code":"","right":"","wrong":[],"typed":["free","free()","a free"],"hint":"Who gives the memory back?","why":"One \u003ccode>free\u003c/code> for each \u003ccode>malloc\u003c/code>, neither zero nor two."},{"id":"7a9779be02","q":"What is wrong here?","code":"char *name(void) {\n    char s[10] = \"Asha\";\n    return s;\n}","right":"\u003ccode>s\u003c/code> is gone when the function ends","wrong":["The array is too small","\u003ccode>return\u003c/code> needs \u003ccode>&amp;s\u003c/code>"],"typed":[],"hint":"Where does a local array live, and for how long?","why":"The address points at memory that will be reused."},{"id":"2c39454d98","q":"\u003ccode>int *a = malloc(10);\u003c/code> How many \u003ccode>int\u003c/code> values surely fit, if an \u003ccode>int\u003c/code> has 4 bytes?","code":"","right":"","wrong":[],"typed":["2","two"],"hint":"\u003ccode>malloc\u003c/code> counts bytes, not items.","why":"Ten bytes hold two whole ints. Write \u003ccode>malloc(10 * sizeof *a)\u003c/code>."}]},{"name":"Undefined behaviour","at":"undefined-behaviour","qs":[{"id":"9a7f6506ca","q":"What happens when an \u003ccode>unsigned int\u003c/code> 0 has 1 subtracted?","code":"","right":"It wraps to the largest value","wrong":["It becomes -1","It is undefined behaviour"],"typed":[],"hint":"Can an unsigned number be negative? Is its wrapping defined?","why":"Unsigned arithmetic is defined to wrap around."},{"id":"034f4444c6","q":"Why may a compiler delete \u003ccode>if (x + 1 &lt; x)\u003c/code> for an \u003ccode>int\u003c/code>?","code":"","right":"It may assume that signed overflow never happens","wrong":["The test is always true","It is too slow"],"typed":[],"hint":"When could the test be true? Is that case allowed?","why":"Only overflow makes it true, and overflow has no meaning in C."},{"id":"fffa66b4fd","q":"Right with \u003ccode>-O0\u003c/code>, wrong with \u003ccode>-O2\u003c/code>. What do you suspect first?","code":"","right":"Undefined behaviour in the program","wrong":["A compiler bug","Broken memory chips"],"typed":[],"hint":"What does the optimiser build on?","why":"It uses the promise that undefined things never happen. Run the sanitizers."}]},{"name":"Threads and memory order","at":"threads","qs":[{"id":"224facbad3","q":"Why can two threads doing \u003ccode>count++\u003c/code> lose an update?","code":"","right":"It is read, add and write, and both may read the same old value","wrong":["\u003ccode>++\u003c/code> is not allowed in threads","Each thread has its own \u003ccode>count\u003c/code>"],"typed":[],"hint":"How many steps is \u003ccode>count++\u003c/code> for the chip?","why":"The steps can mix. A mutex or an atomic variable keeps them together."},{"id":"c290626b85","q":"Which tool option looks for data races?","code":"","right":"\u003ccode>-fsanitize=thread\u003c/code>","wrong":["\u003ccode>-Wall\u003c/code>","\u003ccode>-O2\u003c/code>"],"typed":[],"hint":"Races happen while running. Which option adds checks to the running program?","why":"ThreadSanitizer watches memory accesses while the program runs."},{"id":"bdc7f25ca1","q":"What does an \u003ccode>acquire\u003c/code> read guarantee after it sees a \u003ccode>release\u003c/code> write?","code":"","right":"Everything written before the release is visible","wrong":["No other thread is running","All variables are now atomic"],"typed":[],"hint":"Think of handing over a parcel. What must be inside before you hand it over?","why":"The pair orders the earlier writes before the later reads."}]}]}</script></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
@@ -112,7 +481,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1972.html">1972</a></dd></div><div><dt>Made by</dt><dd>Dennis Ritchie at Bell Labs</dd></div><div><dt>Types</dt><dd>static, weak</dd></div><div><dt>How it runs</dt><dd>compiled to machine code</dd></div><div><dt>Files</dt><dd><code>.c, .h</code></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#from-text-to-a-running-program">From text to a running program</a></li><li class="toc-4"><a href="#values-and-names">Values and names</a></li><li class="toc-4"><a href="#choices-and-loops">Choices and loops</a></li><li class="toc-4"><a href="#functions">Functions</a></li><li class="toc-4"><a href="#arrays-and-text">Arrays and text</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#pointers">Pointers</a></li><li class="toc-4"><a href="#structs">Structs</a></li><li class="toc-4"><a href="#memory-you-ask-for-yourself">Memory you ask for yourself</a></li><li class="toc-4"><a href="#several-files-and-make">Several files and make</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#let-tools-find-the-bugs">Let tools find the bugs</a></li><li class="toc-4"><a href="#undefined-behaviour">Undefined behaviour</a></li><li class="toc-4"><a href="#threads">Threads</a></li><li class="toc-4"><a href="#talking-to-the-system">Talking to the system</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#what-memory-really-looks-like">What memory really looks like</a></li><li class="toc-4"><a href="#what-does-a-pointer-mean">What does a pointer mean?</a></li><li class="toc-4"><a href="#making-old-c-safer">Making old C safer</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-count-the-words-in-a-file-step-by-step">Project: count the words in a file, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1972.html">1972</a></dd></div><div><dt>Made by</dt><dd>Dennis Ritchie at Bell Labs</dd></div><div><dt>Types</dt><dd>static, weak</dd></div><div><dt>How it runs</dt><dd>compiled to machine code</dd></div><div><dt>Files</dt><dd><code>.c, .h</code></dd></div></dl>
 <h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/computer-architecture.html" data-book="F:computer-architecture" title="How a processor is organised, and why some code runs faster than other code."><span class="chip-title">Computer architecture</span></a><a class="chip chip-topic" href="../fields/game-engines.html" data-book="F:game-engines" title="Building the machine that games run on."><span class="chip-title">Game engine programming</span></a><a class="chip chip-topic" href="../fields/audio-programming.html" data-book="F:audio-programming" title="Creating and shaping sound with code."><span class="chip-title">Audio programming</span></a><a class="chip chip-topic" href="../fields/operating-systems.html" data-book="F:operating-systems" title="The program that lets every other program share one computer."><span class="chip-title">Operating systems and kernels</span></a><a class="chip chip-topic" href="../fields/embedded.html" data-book="F:embedded" title="Programs inside things that do not look like computers."><span class="chip-title">Embedded systems and IoT</span></a><a class="chip chip-topic" href="../fields/compilers.html" data-book="F:compilers" title="Programs that translate programs."><span class="chip-title">Compilers and language design</span></a><a class="chip chip-topic" href="../fields/networking.html" data-book="F:networking" title="How machines talk across a room or an ocean."><span class="chip-title">Computer networks</span></a><a class="chip chip-topic" href="../fields/hpc.html" data-book="F:hpc" title="Joining many computers to solve one enormous problem."><span class="chip-title">High-performance computing</span></a><a class="chip chip-topic" href="../fields/robotics.html" data-book="F:robotics" title="Software that senses the world and moves in it."><span class="chip-title">Robotics</span></a><a class="chip chip-topic" href="../fields/databases.html" data-book="F:databases" title="Keeping data safe, organised and quick to find."><span class="chip-title">Databases</span></a><a class="chip chip-topic" href="../fields/ethical-hacking.html" data-book="F:ethical-hacking" title="Breaking in with permission, so the owner can fix it."><span class="chip-title">Ethical hacking and penetration testing</span></a><a class="chip chip-topic" href="../fields/cryptography.html" data-book="F:cryptography" title="Keeping messages secret, and proving who sent them."><span class="chip-title">Cryptography</span></a><a class="chip chip-topic" href="../fields/malware-analysis.html" data-book="F:malware-analysis" title="Taking harmful programs apart to learn how to stop them."><span class="chip-title">Malware analysis and reverse engineering</span></a><a class="chip chip-topic" href="../fields/open-source.html" data-book="F:open-source" title="Software anyone can read, use and improve."><span class="chip-title">Open source</span></a><a class="chip chip-topic" href="../fields/space-software.html" data-book="F:space-software" title="Code for places where nobody can press restart."><span class="chip-title">Space and aerospace software</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/assembly.html" data-book="L:assembly" title="The thinnest possible layer over the CPU: one line of text for one machine instruction."><span class="chip-title">Assembly</span></a><a class="chip chip-topic" href="../languages/cpp.html" data-book="L:cpp" title="C with classes, templates and a large toolbox, for big programs that must be fast."><span class="chip-title">C++</span></a><a class="chip chip-topic" href="../languages/rust.html" data-book="L:rust" title="As fast as C, but the compiler refuses programs that would misuse memory."><span class="chip-title">Rust</span></a><a class="chip chip-topic" href="../languages/zig.html" data-book="L:zig" title="A modern, simpler take on C with no hidden behaviour."><span class="chip-title">Zig</span></a><a class="chip chip-topic" href="../languages/d.html" data-book="L:d" title="A redesign of C++ with quicker compiling and optional garbage collection."><span class="chip-title">D</span></a><a class="chip chip-topic" href="../languages/nim.html" data-book="L:nim" title="Looks a lot like Python and runs like C."><span class="chip-title">Nim</span></a><a class="chip chip-topic" href="../languages/ada.html" data-book="L:ada" title="Built for software where a mistake could cost lives."><span class="chip-title">Ada</span></a><a class="chip chip-topic" href="../languages/fortran.html" data-book="L:fortran" title="The first widely used high-level language, still doing the world&#39;s heavy sums."><span class="chip-title">Fortran</span></a><a class="chip chip-topic" href="../languages/forth.html" data-book="L:forth" title="A tiny language where everything happens on a stack of numbers."><span class="chip-title">Forth</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-M" href="../books/M5.html" data-book="M5">

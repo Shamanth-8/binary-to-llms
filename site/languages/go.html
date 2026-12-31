@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
-<script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/kotlin.html" data-prev="languages/csharp.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -44,8 +44,9 @@
 <article class="topic-page">
 <header class="topic-head"><h1>Go</h1><p class="lead">A small, plain language for servers and cloud tools.</p></header>
 <nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p class="climb-tutor"><a class="btn btn-accent" href="#test-yourself">Find my level</a> Already know some Go? Five questions tell you where to start.</p>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>Go was designed so a new team member could read any codebase within days. It has very few features, compiles in seconds to one file, and starts thousands of tasks at once with the word go.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Docker and Kubernetes, the tools that run much of the cloud, are written in Go.</p>
 </blockquote>
@@ -73,34 +74,399 @@
 <li>Deliberately short on features</li>
 </ul>
 <h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
-<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<p>This page is a complete course. You need no other page and no earlier knowledge. Read one lesson, type its code yourself, and answer each &quot;Predict&quot; question before you open the answer. Guessing first, even wrongly, is what makes it stick.</p>
 <h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<h4 id="run-your-first-program">Run your first program<a class="h-anchor" href="#run-your-first-program" aria-label="Link to this section">#</a></h4>
 <ol>
-<li>Install it and run the example above</li>
-<li>Change one line, guess what will happen, then run it again</li>
-<li>Learn variables, choices, loops and functions</li>
-<li>Read three error messages slowly and fix what they point at</li>
+<li>Install Go from go.dev/dl.</li>
+<li>Open a terminal and type <code>go version</code>. You should see a number.</li>
+<li>Make a folder, go into it, and type <code>go mod init hello</code>. This creates <code>go.mod</code>, a small file with the name of your project.</li>
+<li>Save this as <code>main.go</code>, then type <code>go run .</code> (the dot means &quot;this folder&quot;).</li>
 </ol>
-<p><strong>Build this first:</strong> A web server that answers with the current time.</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;fmt&quot;</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	fmt.Println(<span class="hljs-string">&quot;Hello&quot;</span>)
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hello</code></pre></div>
+<p>Line by line: <code>package main</code> says that this is a program and not a library. <code>import &quot;fmt&quot;</code> brings in the tools for printing. The program starts at <code>func main()</code>. <code>fmt.Println</code> shows a line.</p>
+<p>An unused variable or import is an error in Go, not a warning. It feels strict at first and keeps programs tidy.</p>
+<p>In the lessons below, short pieces go inside <code>main</code>.</p>
+<h4 id="values-and-names">Values and names<a class="h-anchor" href="#values-and-names" aria-label="Link to this section">#</a></h4>
+<p><code>:=</code> makes a new variable and works out its type from the value. A plain <code>=</code> changes one that already exists.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> <code>:=</code> is buying a jar and writing its label. <code>=</code> is refilling the jar you have. What kind of thing goes in never changes.</p>
+</blockquote>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">price := <span class="hljs-number">40</span>
+name := <span class="hljs-string">&quot;Asha&quot;</span>
+rate := <span class="hljs-number">0.18</span>
+total := price * <span class="hljs-number">3</span>
+price = <span class="hljs-number">99</span>
+<span class="hljs-keyword">var</span> count <span class="hljs-type">int</span>
+fmt.Println(name, <span class="hljs-string">&quot;pays&quot;</span>, total, <span class="hljs-string">&quot;count&quot;</span>, count)
+fmt.Println(<span class="hljs-number">7</span>/<span class="hljs-number">2</span>, <span class="hljs-number">7</span>/<span class="hljs-number">2.0</span>, <span class="hljs-type">float64</span>(price)*rate)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Asha pays 120 count 0
+3 3.5 17.82</code></pre></div>
+<p><code>int</code> is a whole number, <code>float64</code> a decimal, <code>string</code> text, <code>bool</code> true or false. <code>var count int</code> gives no value, so it gets the <strong>zero value</strong>: 0 for numbers, <code>&quot;&quot;</code> for text, <code>false</code> for bool. There are no leftovers from memory in Go.</p>
+<p>Go never mixes number types by itself. That is why <code>price</code> had to be converted with <code>float64(price)</code>.</p>
+<p><strong>Predict:</strong> <code>total</code> was worked out before <code>price</code> became 99. What is <code>total</code> now? <details class="answer"><summary>Show answer</summary><span>still 120. Instructions run once, from top to bottom.</span></details></p>
+<h4 id="choices-and-loops">Choices and loops<a class="h-anchor" href="#choices-and-loops" aria-label="Link to this section">#</a></h4>
+<p>Go has one loop word, <code>for</code>, and it does everything.</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">marks := []<span class="hljs-type">int</span>{<span class="hljs-number">35</span>, <span class="hljs-number">72</span>, <span class="hljs-number">95</span>}
+<span class="hljs-keyword">for</span> i, m := <span class="hljs-keyword">range</span> marks {
+	<span class="hljs-keyword">if</span> m &gt;= <span class="hljs-number">90</span> {
+		fmt.Println(i, m, <span class="hljs-string">&quot;excellent&quot;</span>)
+	} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> m &gt;= <span class="hljs-number">50</span> {
+		fmt.Println(i, m, <span class="hljs-string">&quot;pass&quot;</span>)
+	} <span class="hljs-keyword">else</span> {
+		fmt.Println(i, m, <span class="hljs-string">&quot;try again&quot;</span>)
+	}
+}
+<span class="hljs-keyword">for</span> i := <span class="hljs-number">3</span>; i &gt; <span class="hljs-number">0</span>; i-- {
+	fmt.Print(i, <span class="hljs-string">&quot; &quot;</span>)
+}
+coins := <span class="hljs-number">10</span>
+<span class="hljs-keyword">for</span> coins &gt;= <span class="hljs-number">4</span> {
+	coins -= <span class="hljs-number">4</span>
+}
+fmt.Println(<span class="hljs-string">&quot;left&quot;</span>, coins)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">0 35 try again
+1 72 pass
+2 95 excellent
+3 2 1 left 2</code></pre></div>
+<p><code>range</code> gives the position and the value. If you do not need the position, write <code>_</code> in its place. The second loop has start, test and step. The third has only a test and repeats while it is true.</p>
+<p><strong>Predict:</strong> test <code>m &gt;= 50</code> first. What does 95 print? <details class="answer"><summary>Show answer</summary><span>&quot;pass&quot;. The first true branch wins.</span></details></p>
+<h4 id="functions-and-errors">Functions and errors<a class="h-anchor" href="#functions-and-errors" aria-label="Link to this section">#</a></h4>
+<p>A function can return several values. Go uses this for errors: the last value says what went wrong, and <code>nil</code> means &quot;nothing did&quot;.</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> (
+	<span class="hljs-string">&quot;errors&quot;</span>
+	<span class="hljs-string">&quot;fmt&quot;</span>
+)
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">divide</span><span class="hljs-params">(a, b <span class="hljs-type">int</span>)</span></span> (<span class="hljs-type">int</span>, <span class="hljs-type">error</span>) {
+	<span class="hljs-keyword">if</span> b == <span class="hljs-number">0</span> {
+		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>, errors.New(<span class="hljs-string">&quot;cannot divide by zero&quot;</span>)
+	}
+	<span class="hljs-keyword">return</span> a / b, <span class="hljs-literal">nil</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">for</span> _, b := <span class="hljs-keyword">range</span> []<span class="hljs-type">int</span>{<span class="hljs-number">2</span>, <span class="hljs-number">0</span>} {
+		answer, err := divide(<span class="hljs-number">10</span>, b)
+		<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+			fmt.Println(<span class="hljs-string">&quot;Problem:&quot;</span>, err)
+			<span class="hljs-keyword">continue</span>
+		}
+		fmt.Println(answer)
+	}
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">5
+Problem: cannot divide by zero</code></pre></div>
+<p>You will write <code>if err != nil</code> very often. It is the price for seeing every place where something can fail.</p>
+<h4 id="slices-and-maps">Slices and maps<a class="h-anchor" href="#slices-and-maps" aria-label="Link to this section">#</a></h4>
+<p>A <strong>slice</strong> is a list that can grow. A <strong>map</strong> finds a value by its key.</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">fruits := []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;mango&quot;</span>, <span class="hljs-string">&quot;apple&quot;</span>}
+fruits = <span class="hljs-built_in">append</span>(fruits, <span class="hljs-string">&quot;banana&quot;</span>)
+fmt.Println(fruits[<span class="hljs-number">0</span>], <span class="hljs-built_in">len</span>(fruits), fruits[<span class="hljs-number">1</span>:])
+
+stock := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-type">int</span>{<span class="hljs-string">&quot;mango&quot;</span>: <span class="hljs-number">12</span>}
+stock[<span class="hljs-string">&quot;apple&quot;</span>] = <span class="hljs-number">0</span>
+amount, ok := stock[<span class="hljs-string">&quot;grape&quot;</span>]
+fmt.Println(amount, ok, <span class="hljs-built_in">len</span>(stock))</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">mango 3 [apple banana]
+0 false 2</code></pre></div>
+<p>Counting starts at 0. <code>fruits[1:]</code> means &quot;from position 1 to the end&quot;. Reading a missing key gives the zero value, and the second result, usually called <code>ok</code>, tells you whether the key was there.</p>
+<p><strong>Predict:</strong> you write <code>append(fruits, &quot;kiwi&quot;)</code> without <code>fruits =</code>. What happens? <details class="answer"><summary>Show answer</summary><span>a compile error. <code>append</code> returns the new slice, and you must keep it.</span></details></p>
+<p><strong>You are ready for level 2 when</strong> you can write, without looking, a function that returns the largest number in a slice, and an error for an empty one.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Structs, slices and errors</li>
-<li>Interfaces</li>
-<li>Goroutines and channels</li>
-</ul>
+<h4 id="structs-methods-and-pointers">Structs, methods and pointers<a class="h-anchor" href="#structs-methods-and-pointers" aria-label="Link to this section">#</a></h4>
+<p>A <strong>struct</strong> groups values. A <strong>method</strong> is a function that belongs to a type. The part before the name, <code>(a *Account)</code>, is the <strong>receiver</strong>.</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;fmt&quot;</span>
+
+<span class="hljs-keyword">type</span> Account <span class="hljs-keyword">struct</span> {
+	Owner   <span class="hljs-type">string</span>
+	balance <span class="hljs-type">int</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(a *Account)</span></span> Deposit(amount <span class="hljs-type">int</span>) { a.balance += amount }
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(a Account)</span></span> Broken(amount <span class="hljs-type">int</span>)   { a.balance += amount }
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	a := Account{Owner: <span class="hljs-string">&quot;Asha&quot;</span>}
+	a.Deposit(<span class="hljs-number">500</span>)
+	a.Broken(<span class="hljs-number">999</span>)
+	fmt.Println(a.Owner, a.balance)
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Asha 500</code></pre></div>
+<p><code>*Account</code> means &quot;the address of an Account&quot;, a <strong>pointer</strong>. With it, the method reaches the original. <code>Broken</code> got a copy, changed it and threw it away.</p>
+<p>A name that starts with a capital letter can be seen from other packages. <code>balance</code> cannot.</p>
+<h4 id="interfaces">Interfaces<a class="h-anchor" href="#interfaces" aria-label="Link to this section">#</a></h4>
+<p>An interface lists methods. Any type that has them fits, without saying so.</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;fmt&quot;</span>
+
+<span class="hljs-keyword">type</span> Shape <span class="hljs-keyword">interface</span>{ Area() <span class="hljs-type">float64</span> }
+
+<span class="hljs-keyword">type</span> Square <span class="hljs-keyword">struct</span>{ Side <span class="hljs-type">float64</span> }
+<span class="hljs-keyword">type</span> Circle <span class="hljs-keyword">struct</span>{ R <span class="hljs-type">float64</span> }
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(s Square)</span></span> Area() <span class="hljs-type">float64</span> { <span class="hljs-keyword">return</span> s.Side * s.Side }
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(c Circle)</span></span> Area() <span class="hljs-type">float64</span> { <span class="hljs-keyword">return</span> <span class="hljs-number">3.14</span> * c.R * c.R }
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	<span class="hljs-keyword">for</span> _, s := <span class="hljs-keyword">range</span> []Shape{Square{<span class="hljs-number">2</span>}, Circle{<span class="hljs-number">1</span>}} {
+		fmt.Printf(<span class="hljs-string">&quot;%T %.2f\n&quot;</span>, s, s.Area())
+	}
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">main.Square 4.00
+main.Circle 3.14</code></pre></div>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A wall socket does not ask which brand the lamp is. Anything with the right plug fits.</p>
+</blockquote>
+<p>Keep interfaces small, and define them where they are <strong>used</strong>. <code>io.Reader</code> has one method, and files, network connections and compressed data all fit it.</p>
+<h4 id="goroutines-and-channels">Goroutines and channels<a class="h-anchor" href="#goroutines-and-channels" aria-label="Link to this section">#</a></h4>
+<p><code>go f()</code> starts <code>f</code> and does not wait for it. That is a <strong>goroutine</strong>, so light that a program can have a hundred thousand. A <strong>channel</strong> passes values between them.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> The shelf between kitchen and waiters. A cook puts a plate down, a waiter takes it, and neither needs to know the other.</p>
+</blockquote>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">results := <span class="hljs-built_in">make</span>(<span class="hljs-keyword">chan</span> <span class="hljs-type">int</span>)
+<span class="hljs-keyword">for</span> _, n := <span class="hljs-keyword">range</span> []<span class="hljs-type">int</span>{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>} {
+	<span class="hljs-keyword">go</span> <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> { results &lt;- n * n }()
+}
+sum := <span class="hljs-number">0</span>
+<span class="hljs-keyword">for</span> <span class="hljs-keyword">range</span> <span class="hljs-number">3</span> {
+	sum += &lt;-results
+}
+fmt.Println(sum)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">14</code></pre></div>
+<p><code>results &lt;- x</code> sends, <code>&lt;-results</code> receives. An ordinary channel makes the sender wait until someone receives. The three answers may come in any order, but their sum is always the same.</p>
+<p><strong>Predict:</strong> you receive four times instead of three. What happens? <details class="answer"><summary>Show answer</summary><span>&quot;fatal error: all goroutines are asleep - deadlock!&quot; The fourth receive waits for a value that nobody will send.</span></details></p>
+<h4 id="tests">Tests<a class="h-anchor" href="#tests" aria-label="Link to this section">#</a></h4>
+<p>Tests are built in. Put this in <code>math_test.go</code> and type <code>go test ./...</code>:</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">TestDivide</span><span class="hljs-params">(t *testing.T)</span></span> {
+	cases := []<span class="hljs-keyword">struct</span>{ a, b, want <span class="hljs-type">int</span> }{{<span class="hljs-number">10</span>, <span class="hljs-number">2</span>, <span class="hljs-number">5</span>}, {<span class="hljs-number">9</span>, <span class="hljs-number">2</span>, <span class="hljs-number">4</span>}, {<span class="hljs-number">0</span>, <span class="hljs-number">3</span>, <span class="hljs-number">0</span>}}
+	<span class="hljs-keyword">for</span> _, c := <span class="hljs-keyword">range</span> cases {
+		got, err := divide(c.a, c.b)
+		<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> || got != c.want {
+			t.Errorf(<span class="hljs-string">&quot;divide(%d, %d) = %d, %v; want %d&quot;</span>, c.a, c.b, got, err, c.want)
+		}
+	}
+}</code></pre></div>
+<p>This table style is the custom in Go: a new case is one more line. <code>gofmt</code> settles all questions of layout.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Find races</li>
-<li>Profile memory</li>
-<li>Design services that stop cleanly</li>
-</ul>
+<h4 id="slices-share-memory">Slices share memory<a class="h-anchor" href="#slices-share-memory" aria-label="Link to this section">#</a></h4>
+<p>A slice is three things: an address, a length and a capacity. Two slices can look at the same array.</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">a := []<span class="hljs-type">int</span>{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>}
+b := a[:<span class="hljs-number">2</span>]
+b = <span class="hljs-built_in">append</span>(b, <span class="hljs-number">99</span>)
+fmt.Println(a)
+c := <span class="hljs-built_in">append</span>([]<span class="hljs-type">int</span>(<span class="hljs-literal">nil</span>), a[:<span class="hljs-number">2</span>]...)
+c[<span class="hljs-number">0</span>] = <span class="hljs-number">7</span>
+fmt.Println(a[<span class="hljs-number">0</span>], <span class="hljs-built_in">len</span>(b), <span class="hljs-built_in">cap</span>(b))</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">[1 2 99 4]
+1 3 4</code></pre></div>
+<p><code>b</code> had room for more (capacity 4), so <code>append</code> wrote straight into <code>a</code>. When the room runs out, <code>append</code> moves to a new array and the sharing ends. Make a real copy, as with <code>c</code>, before you give a slice to code you do not control.</p>
+<h4 id="races-and-two-ways-to-stop-them">Races, and two ways to stop them<a class="h-anchor" href="#races-and-two-ways-to-stop-them" aria-label="Link to this section">#</a></h4>
+<p>If two goroutines use one variable and one writes, the result is a <strong>data race</strong>. Run tests with <code>go test -race</code>, which reports races that really happen.</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">var</span> mu sync.Mutex
+<span class="hljs-keyword">var</span> wg sync.WaitGroup
+count := <span class="hljs-number">0</span>
+<span class="hljs-keyword">for</span> <span class="hljs-keyword">range</span> <span class="hljs-number">1000</span> {
+	wg.Add(<span class="hljs-number">1</span>)
+	<span class="hljs-keyword">go</span> <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> {
+		<span class="hljs-keyword">defer</span> wg.Done()
+		mu.Lock()
+		<span class="hljs-keyword">defer</span> mu.Unlock()
+		count++
+	}()
+}
+wg.Wait()
+fmt.Println(count)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">1000</code></pre></div>
+<p><code>defer</code> runs a line when the function ends, whatever happens. A rule of thumb: use a mutex to guard data, and a channel to hand data over.</p>
+<h4 id="stop-cleanly">Stop cleanly<a class="h-anchor" href="#stop-cleanly" aria-label="Link to this section">#</a></h4>
+<p>A goroutine that waits forever is a <strong>leak</strong>. Give each one a way to end. The usual way is a <code>context</code>, passed as the first argument.</p>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">ctx, cancel := context.WithTimeout(context.Background(), <span class="hljs-number">20</span>*time.Millisecond)
+<span class="hljs-keyword">defer</span> cancel()
+<span class="hljs-keyword">select</span> {
+<span class="hljs-keyword">case</span> &lt;-time.After(time.Second):
+	fmt.Println(<span class="hljs-string">&quot;finished&quot;</span>)
+<span class="hljs-keyword">case</span> &lt;-ctx.Done():
+	fmt.Println(<span class="hljs-string">&quot;gave up:&quot;</span>, ctx.Err())
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">gave up: context deadline exceeded</code></pre></div>
+<p><code>select</code> waits for whichever comes first. A web server passes such a context to each request, so work stops when the visitor leaves.</p>
+<h4 id="wrap-errors-and-measure">Wrap errors, and measure<a class="h-anchor" href="#wrap-errors-and-measure" aria-label="Link to this section">#</a></h4>
+<p><code>fmt.Errorf(&quot;load config: %w&quot;, err)</code> adds a story to an error and keeps the original inside. <code>errors.Is(err, os.ErrNotExist)</code> looks through all layers.</p>
+<p>Benchmarks are functions such as <code>func BenchmarkX(b *testing.B)</code>, run with <code>go test -bench . -benchmem</code>. For a running service, <code>net/http/pprof</code> shows where time and memory go. <code>go build -gcflags=-m</code> tells you which variables &quot;escape&quot; to the heap and cost the collector work.</p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
+<h4 id="from-a-paper-to-a-keyword">From a paper to a keyword<a class="h-anchor" href="#from-a-paper-to-a-keyword" aria-label="Link to this section">#</a></h4>
+<p>In 1978 Tony Hoare described programs as separate processes that share nothing and meet to exchange values. That is <strong>communicating sequential processes</strong> (CSP). Go&#39;s unbuffered channel is that meeting: sender and receiver both arrive before either goes on. Go differs from the paper in one useful way: channels are values, so you can send a channel through a channel.</p>
+<p>In CSP you can <strong>prove</strong> that a system never gets stuck. In Go you cannot in general, but researchers extract a simplified model from Go code and check that. Studies of real Go programs found that message passing causes many blocking bugs too, so channels are not safer by themselves. That is an unexpected result, and a good example of why to measure beliefs.</p>
+<h4 id="the-scheduler">The scheduler<a class="h-anchor" href="#the-scheduler" aria-label="Link to this section">#</a></h4>
+<p>Go runs many goroutines (G) on few system threads (M), using one queue per processor slot (P). A P whose queue is empty <strong>steals</strong> half of another&#39;s. When a goroutine blocks in a system call, its P moves to another thread and goes on working. Since Go 1.14 a signal can interrupt a goroutine that calculates too long, so a tight loop no longer starves the others.</p>
+<h4 id="the-collector">The collector<a class="h-anchor" href="#the-collector" aria-label="Link to this section">#</a></h4>
+<p>The collector works while your program runs, marking objects with three colours: white (not seen), grey (seen, its pointers not yet followed) and black (done). The danger is that the program hides a white object behind a black one. A <strong>write barrier</strong>, a little extra code at each pointer write, prevents it. Pauses stay very short. The price is processor time and extra memory, tuned with <code>GOGC</code> and <code>GOMEMLIMIT</code>. Go chose not to move objects, which keeps pointers simple and gives up fast allocation from one end.</p>
+<h4 id="what-the-memory-model-promises">What the memory model promises<a class="h-anchor" href="#what-the-memory-model-promises" aria-label="Link to this section">#</a></h4>
+<p>A send on a channel happens before the matching receive completes. An unlock happens before the next lock. Without such an edge, one goroutine may never see another&#39;s write. Go&#39;s model, revised in 2022, follows the same lines as those of C++ and Java, but offers only the simplest kind of atomics on purpose.</p>
+<h4 id="open-questions-to-work-on">Open questions to work on<a class="h-anchor" href="#open-questions-to-work-on" aria-label="Link to this section">#</a></h4>
 <ul>
-<li>Theory of message passing</li>
-<li>Scheduler and collector internals</li>
-<li>Program checking</li>
+<li>Which concurrency bugs could be found while compiling, with few false alarms?</li>
+<li>What do goroutine leaks look like in real services, and can the collector detect them?</li>
+<li>When does work stealing hurt, because the data is in another core&#39;s cache?</li>
 </ul>
-<p><strong>A master&#39;s-size project:</strong> Write a small work-stealing scheduler in Go and compare it with plain goroutines.</p>
+<p><strong>A master&#39;s-size project:</strong> Write a small work-stealing scheduler in Go and compare it with plain goroutines. Use three loads: many tiny tasks, few large ones, and tasks that create tasks. Predict the winner in each.</p>
+<h2 id="project-a-link-checker-step-by-step">Project: a link checker, step by step<a class="h-anchor" href="#project-a-link-checker-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>You will build a tool that checks many web addresses at the same time and reports which are broken. For each step, <strong>try it yourself for ten minutes</strong>, then open the solution.</p>
+<p><strong>Step 1: one result.</strong> What do you want to know about one address? Whether it works, the status number, and what went wrong if there was no answer.</p>
+<details class="answer"><summary>Show step 1</summary>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">type</span> Result <span class="hljs-keyword">struct</span> {
+	URL    <span class="hljs-type">string</span>
+	Status <span class="hljs-type">int</span>
+	Err    <span class="hljs-type">error</span>
+}
+r := Result{URL: <span class="hljs-string">&quot;https://example.com&quot;</span>, Status: <span class="hljs-number">200</span>}
+fmt.Println(r.Err == <span class="hljs-literal">nil</span> &amp;&amp; r.Status &lt; <span class="hljs-number">400</span>)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">true</code></pre></div>
+<p>Status numbers from 400 up mean trouble: 404 is &quot;not found&quot;, 500 &quot;the server failed&quot;.</p>
+</details>
+<p><strong>Step 2: make it testable.</strong> A test should not depend on the internet. What if <code>check</code> receives the fetching function as an argument?</p>
+<details class="answer"><summary>Show step 2</summary>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go">fetch := <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(url <span class="hljs-type">string</span>)</span></span> (<span class="hljs-type">int</span>, <span class="hljs-type">error</span>) {
+	<span class="hljs-keyword">if</span> strings.Contains(url, <span class="hljs-string">&quot;missing&quot;</span>) {
+		<span class="hljs-keyword">return</span> <span class="hljs-number">404</span>, <span class="hljs-literal">nil</span>
+	}
+	<span class="hljs-keyword">return</span> <span class="hljs-number">200</span>, <span class="hljs-literal">nil</span>
+}
+<span class="hljs-keyword">for</span> _, u := <span class="hljs-keyword">range</span> []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;/home&quot;</span>, <span class="hljs-string">&quot;/missing&quot;</span>} {
+	status, err := fetch(u)
+	fmt.Println(u, status, err)
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">/home 200 &lt;nil&gt;
+/missing 404 &lt;nil&gt;</code></pre></div>
+</details>
+<p><strong>Step 3: many at once, but not too many.</strong> A thousand requests at the same moment are rude and may get you blocked. Start a fixed number of workers that take addresses from one channel. Who closes which channel, and when?</p>
+<details class="answer"><summary>Show the whole program</summary>
+<div class="code-block" data-lang="Go"><pre><code class="hljs language-go"><span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> (
+	<span class="hljs-string">&quot;errors&quot;</span>
+	<span class="hljs-string">&quot;fmt&quot;</span>
+	<span class="hljs-string">&quot;net/http&quot;</span>
+	<span class="hljs-string">&quot;os&quot;</span>
+	<span class="hljs-string">&quot;sort&quot;</span>
+	<span class="hljs-string">&quot;strings&quot;</span>
+	<span class="hljs-string">&quot;sync&quot;</span>
+	<span class="hljs-string">&quot;time&quot;</span>
+)
+
+<span class="hljs-keyword">type</span> Result <span class="hljs-keyword">struct</span> {
+	URL    <span class="hljs-type">string</span>
+	Status <span class="hljs-type">int</span>
+	Err    <span class="hljs-type">error</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(r Result)</span></span> OK() <span class="hljs-type">bool</span> { <span class="hljs-keyword">return</span> r.Err == <span class="hljs-literal">nil</span> &amp;&amp; r.Status &lt; <span class="hljs-number">400</span> }
+
+<span class="hljs-keyword">type</span> Fetch <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(url <span class="hljs-type">string</span>)</span></span> (<span class="hljs-type">int</span>, <span class="hljs-type">error</span>)
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">CheckAll</span><span class="hljs-params">(urls []<span class="hljs-type">string</span>, workers <span class="hljs-type">int</span>, fetch Fetch)</span></span> []Result {
+	jobs := <span class="hljs-built_in">make</span>(<span class="hljs-keyword">chan</span> <span class="hljs-type">string</span>)
+	results := <span class="hljs-built_in">make</span>(<span class="hljs-keyword">chan</span> Result)
+	<span class="hljs-keyword">var</span> wg sync.WaitGroup
+	<span class="hljs-keyword">for</span> <span class="hljs-keyword">range</span> workers {
+		wg.Add(<span class="hljs-number">1</span>)
+		<span class="hljs-keyword">go</span> <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> {
+			<span class="hljs-keyword">defer</span> wg.Done()
+			<span class="hljs-keyword">for</span> url := <span class="hljs-keyword">range</span> jobs {
+				status, err := fetch(url)
+				results &lt;- Result{url, status, err}
+			}
+		}()
+	}
+	<span class="hljs-keyword">go</span> <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> {
+		<span class="hljs-keyword">for</span> _, u := <span class="hljs-keyword">range</span> urls {
+			jobs &lt;- u
+		}
+		<span class="hljs-built_in">close</span>(jobs)
+		wg.Wait()
+		<span class="hljs-built_in">close</span>(results)
+	}()
+
+	<span class="hljs-keyword">var</span> all []Result
+	<span class="hljs-keyword">for</span> r := <span class="hljs-keyword">range</span> results {
+		all = <span class="hljs-built_in">append</span>(all, r)
+	}
+	sort.Slice(all, <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(i, j <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">bool</span> { <span class="hljs-keyword">return</span> all[i].URL &lt; all[j].URL })
+	<span class="hljs-keyword">return</span> all
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">realFetch</span><span class="hljs-params">(url <span class="hljs-type">string</span>)</span></span> (<span class="hljs-type">int</span>, <span class="hljs-type">error</span>) {
+	client := http.Client{Timeout: <span class="hljs-number">10</span> * time.Second}
+	resp, err := client.Get(url)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>, err
+	}
+	<span class="hljs-keyword">defer</span> resp.Body.Close()
+	<span class="hljs-keyword">return</span> resp.StatusCode, <span class="hljs-literal">nil</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">pretendFetch</span><span class="hljs-params">(url <span class="hljs-type">string</span>)</span></span> (<span class="hljs-type">int</span>, <span class="hljs-type">error</span>) {
+	time.Sleep(<span class="hljs-number">10</span> * time.Millisecond)
+	<span class="hljs-keyword">switch</span> {
+	<span class="hljs-keyword">case</span> strings.Contains(url, <span class="hljs-string">&quot;missing&quot;</span>):
+		<span class="hljs-keyword">return</span> <span class="hljs-number">404</span>, <span class="hljs-literal">nil</span>
+	<span class="hljs-keyword">case</span> strings.Contains(url, <span class="hljs-string">&quot;down&quot;</span>):
+		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>, errors.New(<span class="hljs-string">&quot;no answer&quot;</span>)
+	}
+	<span class="hljs-keyword">return</span> <span class="hljs-number">200</span>, <span class="hljs-literal">nil</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+	urls, fetch := os.Args[<span class="hljs-number">1</span>:], Fetch(realFetch)
+	<span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(urls) == <span class="hljs-number">0</span> {
+		urls, fetch = []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;/home&quot;</span>, <span class="hljs-string">&quot;/missing&quot;</span>, <span class="hljs-string">&quot;/down&quot;</span>, <span class="hljs-string">&quot;/about&quot;</span>}, pretendFetch
+	}
+	broken := <span class="hljs-number">0</span>
+	<span class="hljs-keyword">for</span> _, r := <span class="hljs-keyword">range</span> CheckAll(urls, <span class="hljs-number">4</span>, fetch) {
+		<span class="hljs-keyword">switch</span> {
+		<span class="hljs-keyword">case</span> r.OK():
+			fmt.Println(<span class="hljs-string">&quot;ok    &quot;</span>, r.URL)
+		<span class="hljs-keyword">case</span> r.Err != <span class="hljs-literal">nil</span>:
+			broken++
+			fmt.Println(<span class="hljs-string">&quot;BROKEN&quot;</span>, r.URL, r.Err)
+		<span class="hljs-keyword">default</span>:
+			broken++
+			fmt.Println(<span class="hljs-string">&quot;BROKEN&quot;</span>, r.URL, r.Status)
+		}
+	}
+	fmt.Println(broken, <span class="hljs-string">&quot;broken&quot;</span>)
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">ok     /about
+BROKEN /down no answer
+ok     /home
+BROKEN /missing 404
+2 broken</code></pre></div>
+<p>Closing <code>jobs</code> ends the workers&#39; loops. When all workers are done, nobody can send any more, and only then is <code>results</code> closed. Rule: the sending side closes.</p>
+<p>Try it for real with <code>go run . https://go.dev https://go.dev/nothing-here</code>.</p>
+</details>
+<p><strong>Step 4: make it yours.</strong></p>
+<ol>
+<li>Beginner: print how long each address took.</li>
+<li>Confident: read the addresses from a file, and write a test with a pretend fetch.</li>
+<li>Advanced: stop everything on Ctrl+C with <code>signal.NotifyContext</code>, and prove with a test that no goroutine is left.</li>
+<li>Master&#39;s: allow at most two requests at a time to each site, and find the fastest fair order.</li>
+</ol>
+<h2 id="test-yourself">Test yourself<a class="h-anchor" href="#test-yourself" aria-label="Link to this section">#</a></h2>
+<div class="tutor" data-tutor="L:go"><div class="tutor-plain"><h3>Values and types</h3><ol><li><p>What is <code>7 / 2</code> in Go?</p><details class="answer"><summary>Show answer</summary><span><code>3</code>. Whole number division drops the rest.</span></details></li><li><p><code>var s int</code> has no value given. What is in it?</p><details class="answer"><summary>Show answer</summary><span><code>0</code>. Every type has a zero value, and for numbers it is 0.</span></details></li><li><p><code>n</code> is an <code>int</code>. Why does <code>n * 1.5</code> fail to compile when <code>n := 3</code>?</p><details class="answer"><summary>Show answer</summary><span>Go never converts number types by itself. Write <code>float64(n) * 1.5</code>.</span></details></li></ol><h3>Errors</h3><ol><li><p>What does <code>err == nil</code> mean?</p><details class="answer"><summary>Show answer</summary><span>Nothing went wrong. <code>nil</code> is &quot;no error&quot;.</span></details></li><li><p>How many values may a Go function return?</p><details class="answer"><summary>Show answer</summary><span>As many as it declares. Several values are normal, usually a result and an error.</span></details></li><li><p>Which verb in <code>fmt.Errorf</code> keeps the original error inside?</p><details class="answer"><summary>Show answer</summary><span><code>%w</code>. With <code>%w</code>, <code>errors.Is</code> can still find the original.</span></details></li></ol><h3>Slices and maps</h3><ol><li><p><code>f := []int{4, 5, 6}</code>. What is <code>f[1:]</code>?</p><details class="answer"><summary>Show answer</summary><span><code>[5 6]</code>. From position 1 to the end.</span></details></li><li><p>How do you learn whether a key is in a map?</p><details class="answer"><summary>Show answer</summary><span><code>v, ok := m[k]</code>. The second value says whether the key was there.</span></details></li><li><p>What does this print?</p><pre><code>a := []int{1, 2, 3}
+b := a[:1]
+b = append(b, 9)
+fmt.Println(a[1])</code></pre><details class="answer"><summary>Show answer</summary><span><code>9</code>. <code>b</code> shares the array of <code>a</code> and had capacity, so <code>append</code> wrote into it.</span></details></li></ol><h3>Structs and interfaces</h3><ol><li><p>Why did <code>Broken</code> not change the balance?</p><pre><code>func (a Account) Broken(n int) { a.balance += n }</code></pre><details class="answer"><summary>Show answer</summary><span>It works on a copy. Without a pointer receiver, the method gets a copy.</span></details></li><li><p>How does a type say that it fits an interface?</p><details class="answer"><summary>Show answer</summary><span>It does not: having the methods is enough. Fitting is automatic in Go.</span></details></li><li><p>Which name can other packages see?</p><details class="answer"><summary>Show answer</summary><span><code>Balance</code>. A capital letter exports the name.</span></details></li></ol><h3>Goroutines and channels</h3><ol><li><p>What does <code>go f()</code> do?</p><details class="answer"><summary>Show answer</summary><span>It starts <code>f</code> and goes on at once. The goroutine runs beside the rest.</span></details></li><li><p>An unbuffered channel, and nobody receives. What does the sender do?</p><details class="answer"><summary>Show answer</summary><span>It waits. Sending ends only when someone receives.</span></details></li><li><p>Who should close a channel?</p><details class="answer"><summary>Show answer</summary><span>The side that sends. Sending on a closed channel panics, so only the sender knows when it is safe.</span></details></li></ol><h3>Races and clean stops</h3><ol><li><p>Which option finds data races in tests?</p><details class="answer"><summary>Show answer</summary><span><code>-race</code>. <code>go test -race</code> reports races that happen during the run.</span></details></li><li><p><code>go test -race</code> finds nothing. Is the program free of races?</p><details class="answer"><summary>Show answer</summary><span>Not certain: it sees only what happened in this run. Code that did not run was not checked.</span></details></li><li><p>What is the usual way to tell a goroutine to stop?</p><details class="answer"><summary>Show answer</summary><span>Cancel a <code>context</code> that it watches. It has to watch <code>ctx.Done()</code> and end by itself.</span></details></li></ol></div><script type="application/json">{"topic":"Go","skills":[{"name":"Values and types","at":"values-and-names","qs":[{"id":"0c0edd9d88","q":"What is \u003ccode>7 / 2\u003c/code> in Go?","code":"","right":"","wrong":[],"typed":["3"],"hint":"Both are whole numbers. What type is the answer?","why":"Whole number division drops the rest."},{"id":"3b36cb69b4","q":"\u003ccode>var s int\u003c/code> has no value given. What is in it?","code":"","right":"","wrong":[],"typed":["0"],"hint":"Go has a rule for variables without a value.","why":"Every type has a zero value, and for numbers it is 0."},{"id":"ee258c9c40","q":"\u003ccode>n\u003c/code> is an \u003ccode>int\u003c/code>. Why does \u003ccode>n * 1.5\u003c/code> fail to compile when \u003ccode>n := 3\u003c/code>?","code":"","right":"Go never converts number types by itself","wrong":["1.5 is text","\u003ccode>n\u003c/code> cannot change"],"typed":[],"hint":"Which type is \u003ccode>n\u003c/code>, and can it hold 1.5?","why":"Write \u003ccode>float64(n) * 1.5\u003c/code>."}]},{"name":"Errors","at":"functions-and-errors","qs":[{"id":"e80104bef3","q":"What does \u003ccode>err == nil\u003c/code> mean?","code":"","right":"Nothing went wrong","wrong":["The error is empty text","The function was not called"],"typed":[],"hint":"What is returned in the last line of \u003ccode>divide\u003c/code>?","why":"\u003ccode>nil\u003c/code> is &quot;no error&quot;."},{"id":"57470e59db","q":"How many values may a Go function return?","code":"","right":"As many as it declares","wrong":["One","At most two"],"typed":[],"hint":"\u003ccode>divide\u003c/code> returned more than one. Is there a stated limit?","why":"Several values are normal, usually a result and an error."},{"id":"3aff939f78","q":"Which verb in \u003ccode>fmt.Errorf\u003c/code> keeps the original error inside?","code":"","right":"","wrong":[],"typed":["%w"],"hint":"It stands for &quot;wrap&quot;.","why":"With \u003ccode>%w\u003c/code>, \u003ccode>errors.Is\u003c/code> can still find the original."}]},{"name":"Slices and maps","at":"slices-and-maps","qs":[{"id":"9d787eec3d","q":"\u003ccode>f := []int{4, 5, 6}\u003c/code>. What is \u003ccode>f[1:]\u003c/code>?","code":"","right":"","wrong":[],"typed":["[5 6]","[5, 6]","5 6","5, 6"],"hint":"Which position does it start from, and what is there?","why":"From position 1 to the end."},{"id":"9f88c6063b","q":"How do you learn whether a key is in a map?","code":"","right":"\u003ccode>v, ok := m[k]\u003c/code>","wrong":["\u003ccode>m[k] == nil\u003c/code>","\u003ccode>m.has(k)\u003c/code>"],"typed":[],"hint":"A missing key gives the zero value. Is that enough to know?","why":"The second value says whether the key was there."},{"id":"dd8b87a786","q":"What does this print?","code":"a := []int{1, 2, 3}\nb := a[:1]\nb = append(b, 9)\nfmt.Println(a[1])","right":"","wrong":[],"typed":["9"],"hint":"Did \u003ccode>b\u003c/code> have room left? Whose memory is it?","why":"\u003ccode>b\u003c/code> shares the array of \u003ccode>a\u003c/code> and had capacity, so \u003ccode>append\u003c/code> wrote into it."}]},{"name":"Structs and interfaces","at":"structs-methods-and-pointers","qs":[{"id":"b975fd905b","q":"Why did \u003ccode>Broken\u003c/code> not change the balance?","code":"func (a Account) Broken(n int) { a.balance += n }","right":"It works on a copy","wrong":["\u003ccode>balance\u003c/code> starts with a small letter","Methods cannot change fields"],"typed":[],"hint":"Is there a star before \u003ccode>Account\u003c/code>?","why":"Without a pointer receiver, the method gets a copy."},{"id":"ed53412e63","q":"How does a type say that it fits an interface?","code":"","right":"It does not: having the methods is enough","wrong":["With \u003ccode>implements\u003c/code>","With an \u003ccode>import\u003c/code>"],"typed":[],"hint":"Think of the plug and the socket.","why":"Fitting is automatic in Go."},{"id":"3472acb42b","q":"Which name can other packages see?","code":"","right":"\u003ccode>Balance\u003c/code>","wrong":["\u003ccode>balance\u003c/code>","\u003ccode>_balance\u003c/code>"],"typed":[],"hint":"Look at the first letter.","why":"A capital letter exports the name."}]},{"name":"Goroutines and channels","at":"goroutines-and-channels","qs":[{"id":"ed8ddae0ff","q":"What does \u003ccode>go f()\u003c/code> do?","code":"","right":"It starts \u003ccode>f\u003c/code> and goes on at once","wrong":["It runs \u003ccode>f\u003c/code> and waits","It runs \u003ccode>f\u003c/code> when the program ends"],"typed":[],"hint":"Does the next line wait?","why":"The goroutine runs beside the rest."},{"id":"24188f16f5","q":"An unbuffered channel, and nobody receives. What does the sender do?","code":"","right":"It waits","wrong":["It drops the value","It fails with an error"],"typed":[],"hint":"Think of two people who must meet to hand something over.","why":"Sending ends only when someone receives."},{"id":"861abe7603","q":"Who should close a channel?","code":"","right":"The side that sends","wrong":["The side that receives","Both"],"typed":[],"hint":"What happens if someone sends on a closed channel?","why":"Sending on a closed channel panics, so only the sender knows when it is safe."}]},{"name":"Races and clean stops","at":"races-and-two-ways-to-stop-them","qs":[{"id":"b4ad601ba8","q":"Which option finds data races in tests?","code":"","right":"","wrong":[],"typed":["-race","go test -race","race"],"hint":"It is named after the bug.","why":"\u003ccode>go test -race\u003c/code> reports races that happen during the run."},{"id":"eabc0a5e55","q":"\u003ccode>go test -race\u003c/code> finds nothing. Is the program free of races?","code":"","right":"Not certain: it sees only what happened in this run","wrong":["Yes","Only on one processor"],"typed":[],"hint":"Does it read the code or watch the run?","why":"Code that did not run was not checked."},{"id":"daef84e0bc","q":"What is the usual way to tell a goroutine to stop?","code":"","right":"Cancel a \u003ccode>context\u003c/code> that it watches","wrong":["Kill it by its number","Set it to \u003ccode>nil\u003c/code>"],"typed":[],"hint":"Can a goroutine be stopped from outside?","why":"It has to watch \u003ccode>ctx.Done()\u003c/code> and end by itself."}]}]}</script></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
@@ -110,7 +476,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/2009.html">2009</a></dd></div><div><dt>Made by</dt><dd>Robert Griesemer, Rob Pike and Ken Thompson at Google</dd></div><div><dt>Types</dt><dd>static, strong</dd></div><div><dt>How it runs</dt><dd>compiled to machine code</dd></div><div><dt>Files</dt><dd><code>.go</code></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#run-your-first-program">Run your first program</a></li><li class="toc-4"><a href="#values-and-names">Values and names</a></li><li class="toc-4"><a href="#choices-and-loops">Choices and loops</a></li><li class="toc-4"><a href="#functions-and-errors">Functions and errors</a></li><li class="toc-4"><a href="#slices-and-maps">Slices and maps</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#structs-methods-and-pointers">Structs, methods and pointers</a></li><li class="toc-4"><a href="#interfaces">Interfaces</a></li><li class="toc-4"><a href="#goroutines-and-channels">Goroutines and channels</a></li><li class="toc-4"><a href="#tests">Tests</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#slices-share-memory">Slices share memory</a></li><li class="toc-4"><a href="#races-and-two-ways-to-stop-them">Races, and two ways to stop them</a></li><li class="toc-4"><a href="#stop-cleanly">Stop cleanly</a></li><li class="toc-4"><a href="#wrap-errors-and-measure">Wrap errors, and measure</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#from-a-paper-to-a-keyword">From a paper to a keyword</a></li><li class="toc-4"><a href="#the-scheduler">The scheduler</a></li><li class="toc-4"><a href="#the-collector">The collector</a></li><li class="toc-4"><a href="#what-the-memory-model-promises">What the memory model promises</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-a-link-checker-step-by-step">Project: a link checker, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/2009.html">2009</a></dd></div><div><dt>Made by</dt><dd>Robert Griesemer, Rob Pike and Ken Thompson at Google</dd></div><div><dt>Types</dt><dd>static, strong</dd></div><div><dt>How it runs</dt><dd>compiled to machine code</dd></div><div><dt>Files</dt><dd><code>.go</code></dd></div></dl>
 <h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/backend.html" data-book="F:backend" title="The hidden half of an app that stores data and enforces the rules."><span class="chip-title">Back-end development</span></a><a class="chip chip-topic" href="../fields/networking.html" data-book="F:networking" title="How machines talk across a room or an ocean."><span class="chip-title">Computer networks</span></a><a class="chip chip-topic" href="../fields/databases.html" data-book="F:databases" title="Keeping data safe, organised and quick to find."><span class="chip-title">Databases</span></a><a class="chip chip-topic" href="../fields/mlops.html" data-book="F:mlops" title="Keeping AI models healthy after launch."><span class="chip-title">MLOps</span></a><a class="chip chip-topic" href="../fields/cloud.html" data-book="F:cloud" title="Renting computers by the minute instead of buying them."><span class="chip-title">Cloud computing</span></a><a class="chip chip-topic" href="../fields/devops.html" data-book="F:devops" title="Getting code from a laptop to users quickly and safely."><span class="chip-title">DevOps</span></a><a class="chip chip-topic" href="../fields/sre.html" data-book="F:sre" title="Keeping large services running, using engineering rather than heroics."><span class="chip-title">Site reliability engineering</span></a><a class="chip chip-topic" href="../fields/distributed-systems.html" data-book="F:distributed-systems" title="Many computers acting as one, even when some of them fail."><span class="chip-title">Distributed systems</span></a><a class="chip chip-topic" href="../fields/platform-engineering.html" data-book="F:platform-engineering" title="Building the inner tools that help other developers move faster."><span class="chip-title">Platform engineering</span></a><a class="chip chip-topic" href="../fields/observability.html" data-book="F:observability" title="Seeing what your software is doing while it runs."><span class="chip-title">Monitoring and observability</span></a><a class="chip chip-topic" href="../fields/edge-computing.html" data-book="F:edge-computing" title="Doing the work close to where the data is."><span class="chip-title">Edge computing</span></a><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/cloud-security.html" data-book="F:cloud-security" title="Protecting systems that live on rented computers."><span class="chip-title">Cloud security</span></a><a class="chip chip-topic" href="../fields/software-architecture.html" data-book="F:software-architecture" title="The big decisions that are hard to change later."><span class="chip-title">Software architecture and system design</span></a><a class="chip chip-topic" href="../fields/blockchain.html" data-book="F:blockchain" title="A shared record book that no single person controls."><span class="chip-title">Blockchain and Web3</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/java.html" data-book="L:java" title="Write it once and run it on any machine that has a Java Virtual Machine."><span class="chip-title">Java</span></a><a class="chip chip-topic" href="../languages/csharp.html" data-book="L:csharp" title="Microsoft&#39;s general-purpose language, and the language of the Unity game engine."><span class="chip-title">C#</span></a><a class="chip chip-topic" href="../languages/kotlin.html" data-book="L:kotlin" title="A shorter, safer Java, and Google&#39;s preferred language for Android."><span class="chip-title">Kotlin</span></a><a class="chip chip-topic" href="../languages/swift.html" data-book="L:swift" title="Apple&#39;s language for iPhone, iPad, Mac and Watch apps."><span class="chip-title">Swift</span></a><a class="chip chip-topic" href="../languages/dart.html" data-book="L:dart" title="The language of Flutter, which makes one app for many kinds of screen."><span class="chip-title">Dart</span></a><a class="chip chip-topic" href="../languages/scala.html" data-book="L:scala" title="Object-oriented and functional programming combined, on the Java platform."><span class="chip-title">Scala</span></a><a class="chip chip-topic" href="../languages/objective-c.html" data-book="L:objective-c" title="C plus Smalltalk-style messages: the language of early iPhone apps."><span class="chip-title">Objective-C</span></a><a class="chip chip-topic" href="../languages/visual-basic.html" data-book="L:visual-basic" title="Drag a button onto a window, then write what happens when it is clicked."><span class="chip-title">Visual Basic</span></a><a class="chip chip-topic" href="../languages/pascal.html" data-book="L:pascal" title="A tidy teaching language that grew into a serious tool for desktop apps."><span class="chip-title">Pascal and Delphi</span></a><a class="chip chip-topic" href="../languages/cobol.html" data-book="L:cobol" title="Business programs written in near-English, still handling a great deal of money."><span class="chip-title">COBOL</span></a><a class="chip chip-topic" href="../languages/crystal.html" data-book="L:crystal" title="The friendly look of Ruby with the speed of a compiled language."><span class="chip-title">Crystal</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-G" href="../books/G5.html" data-book="G5">

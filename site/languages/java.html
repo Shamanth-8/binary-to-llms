@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
-<script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/csharp.html" data-prev="languages/forth.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -44,8 +44,9 @@
 <article class="topic-page">
 <header class="topic-head"><h1>Java</h1><p class="lead">Write it once and run it on any machine that has a Java Virtual Machine.</p></header>
 <nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p class="climb-tutor"><a class="btn btn-accent" href="#test-yourself">Find my level</a> Already know some Java? Five questions tell you where to start.</p>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>Java compiles to bytecode, a language for an imaginary computer called the JVM. Any real computer with a JVM can run it. Memory is cleaned up automatically, and the language changes slowly and carefully, which big companies like.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Many banks run their account systems on Java, and Android was built around it.</p>
 </blockquote>
@@ -74,34 +75,353 @@
 <li>Slower to start than native programs</li>
 </ul>
 <h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
-<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<p>This page is a complete course. You need no other page and no earlier knowledge. Read one lesson, type its code yourself, and answer each &quot;Predict&quot; question before you open the answer. Guessing first, even wrongly, is what makes it stick.</p>
 <h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<h4 id="run-your-first-program">Run your first program<a class="h-anchor" href="#run-your-first-program" aria-label="Link to this section">#</a></h4>
 <ol>
-<li>Install it and run the example above</li>
-<li>Change one line, guess what will happen, then run it again</li>
-<li>Learn variables, choices, loops and functions</li>
-<li>Read three error messages slowly and fix what they point at</li>
+<li>Install a JDK (Java Development Kit), version 21 or newer, for example from adoptium.net.</li>
+<li>Open a terminal and type <code>java --version</code>. You should see the number.</li>
+<li>Save this as <code>Hello.java</code>. The file name matches the class name, capital letter included.</li>
 </ol>
-<p><strong>Build this first:</strong> A small library system: add a book, lend it, return it.</p>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Hello</span> {
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> {
+        System.out.println(<span class="hljs-string">&quot;Hello&quot;</span>);
+    }
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hello</code></pre></div>
+<ol start="4">
+<li>In the same folder, type <code>java Hello.java</code>.</li>
+</ol>
+<p>That is a lot of words for one line of output. For now you need only this: Java code lives inside a <code>class</code>, and the program starts at the line with <code>main</code>. <code>System.out.println</code> shows a line of text. Each instruction ends with a semicolon. The other words are explained in level 2, where they start to matter.</p>
+<p>In the lessons below, short pieces go inside the curly brackets of <code>main</code>. Those that use lists also need <code>import java.util.*;</code> as the first line of the file.</p>
+<h4 id="values-and-names">Values and names<a class="h-anchor" href="#values-and-names" aria-label="Link to this section">#</a></h4>
+<p>A <strong>variable</strong> is a named box. In Java you say what kind of thing goes in, and that never changes.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A form has a box marked &quot;Age&quot; and one marked &quot;Name&quot;. Nobody lets you write your name in the age box. Java checks this before the program runs.</p>
+</blockquote>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-type">int</span> <span class="hljs-variable">price</span> <span class="hljs-operator">=</span> <span class="hljs-number">40</span>;
+<span class="hljs-type">double</span> <span class="hljs-variable">rate</span> <span class="hljs-operator">=</span> <span class="hljs-number">0.18</span>;
+<span class="hljs-type">String</span> <span class="hljs-variable">name</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;Asha&quot;</span>;
+<span class="hljs-type">boolean</span> <span class="hljs-variable">member</span> <span class="hljs-operator">=</span> <span class="hljs-literal">true</span>;
+<span class="hljs-type">int</span> <span class="hljs-variable">total</span> <span class="hljs-operator">=</span> price * <span class="hljs-number">3</span>;
+price = <span class="hljs-number">99</span>;
+System.out.println(name + <span class="hljs-string">&quot; pays &quot;</span> + total + <span class="hljs-string">&quot;, member: &quot;</span> + member);
+System.out.println(<span class="hljs-number">7</span> / <span class="hljs-number">2</span> + <span class="hljs-string">&quot; and &quot;</span> + <span class="hljs-number">7</span> / <span class="hljs-number">2.0</span> + <span class="hljs-string">&quot;, rate &quot;</span> + rate);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Asha pays 120, member: true
+3 and 3.5, rate 0.18</code></pre></div>
+<p><code>int</code> is a whole number, <code>double</code> a decimal, <code>String</code> text, <code>boolean</code> true or false. <code>total</code> keeps 120, because it was worked out before <code>price</code> changed. Two whole numbers divide to a whole number.</p>
+<p><strong>Predict:</strong> what does <code>&quot;Sum: &quot; + 2 + 3</code> give? <details class="answer"><summary>Show answer</summary><span><code>Sum: 23</code>. Java goes from left to right, and once text is involved, <code>+</code> joins. Write <code>&quot;Sum: &quot; + (2 + 3)</code>.</span></details></p>
+<h4 id="choices-and-loops">Choices and loops<a class="h-anchor" href="#choices-and-loops" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-type">int</span>[] marks = {<span class="hljs-number">35</span>, <span class="hljs-number">72</span>, <span class="hljs-number">95</span>};
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> m : marks) {
+    <span class="hljs-keyword">if</span> (m &gt;= <span class="hljs-number">90</span>) {
+        System.out.println(m + <span class="hljs-string">&quot; excellent&quot;</span>);
+    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (m &gt;= <span class="hljs-number">50</span>) {
+        System.out.println(m + <span class="hljs-string">&quot; pass&quot;</span>);
+    } <span class="hljs-keyword">else</span> {
+        System.out.println(m + <span class="hljs-string">&quot; try again&quot;</span>);
+    }
+}
+<span class="hljs-type">int</span> <span class="hljs-variable">coins</span> <span class="hljs-operator">=</span> <span class="hljs-number">10</span>;
+<span class="hljs-keyword">while</span> (coins &gt;= <span class="hljs-number">4</span>) {
+    coins -= <span class="hljs-number">4</span>;
+}
+System.out.println(<span class="hljs-string">&quot;Left: &quot;</span> + coins);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">35 try again
+72 pass
+95 excellent
+Left: 2</code></pre></div>
+<p>The <code>for</code> line reads &quot;for each <code>m</code> in <code>marks</code>&quot;. <code>while</code> repeats as long as its test is true. Compare numbers with <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. Join tests with <code>&amp;&amp;</code> (and), <code>||</code> (or), <code>!</code> (not).</p>
+<p><strong>Predict:</strong> <code>String a = new String(&quot;hi&quot;), b = new String(&quot;hi&quot;);</code> What is <code>a == b</code>? <details class="answer"><summary>Show answer</summary><span>false. For objects, <code>==</code> asks &quot;is it the same object?&quot;. For &quot;the same letters&quot;, write <code>a.equals(b)</code>. This is the most common mistake of Java beginners.</span></details></p>
+<h4 id="methods">Methods<a class="h-anchor" href="#methods" aria-label="Link to this section">#</a></h4>
+<p>A <strong>method</strong> is a named piece of work. It says what goes in and what comes out.</p>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Shop</span> {
+    <span class="hljs-keyword">static</span> <span class="hljs-type">double</span> <span class="hljs-title function_">withTax</span><span class="hljs-params">(<span class="hljs-type">double</span> price)</span> {
+        <span class="hljs-keyword">return</span> price * <span class="hljs-number">1.18</span>;
+    }
+
+    <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">greet</span><span class="hljs-params">(String name)</span> {
+        System.out.println(<span class="hljs-string">&quot;Hi &quot;</span> + name);
+    }
+
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> {
+        greet(<span class="hljs-string">&quot;Ravi&quot;</span>);
+        System.out.println(withTax(<span class="hljs-number">100</span>));
+    }
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hi Ravi
+118.0</code></pre></div>
+<p>The word before the name is the type of the answer. <code>void</code> means there is none. <code>static</code> means &quot;belongs to the class itself, no object needed&quot;.</p>
+<h4 id="lists-and-maps">Lists and maps<a class="h-anchor" href="#lists-and-maps" aria-label="Link to this section">#</a></h4>
+<p>An <code>ArrayList</code> is a row of values that can grow. A <code>HashMap</code> finds a value by its key, as a phone finds a number by a name.</p>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java">List&lt;String&gt; fruits = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;(List.of(<span class="hljs-string">&quot;mango&quot;</span>, <span class="hljs-string">&quot;apple&quot;</span>));
+fruits.add(<span class="hljs-string">&quot;banana&quot;</span>);
+System.out.println(fruits.get(<span class="hljs-number">0</span>) + <span class="hljs-string">&quot; &quot;</span> + fruits.size());
+
+Map&lt;String, Integer&gt; stock = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+stock.put(<span class="hljs-string">&quot;mango&quot;</span>, <span class="hljs-number">12</span>);
+System.out.println(stock.get(<span class="hljs-string">&quot;mango&quot;</span>) + <span class="hljs-string">&quot; &quot;</span> + stock.get(<span class="hljs-string">&quot;grape&quot;</span>) + <span class="hljs-string">&quot; &quot;</span> + stock.getOrDefault(<span class="hljs-string">&quot;grape&quot;</span>, <span class="hljs-number">0</span>));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">mango 3
+12 null 0</code></pre></div>
+<p><code>&lt;String&gt;</code> says what the list holds. Counting starts at 0. A missing key gives <code>null</code>, which means &quot;nothing here&quot;.</p>
+<p><strong>Predict:</strong> <code>int n = stock.get(&quot;grape&quot;);</code> What happens? <details class="answer"><summary>Show answer</summary><span>a <code>NullPointerException</code>. Java tries to turn &quot;nothing&quot; into a number. Use <code>getOrDefault</code>.</span></details></p>
+<h4 id="reading-an-error-message">Reading an error message<a class="h-anchor" href="#reading-an-error-message" aria-label="Link to this section">#</a></h4>
+<p>Java has two kinds. <strong>Compile errors</strong> come before the program starts, with a file and a line. <strong>Exceptions</strong> come while it runs, with a list of calls called the stack trace. Read its first line, then find the first line below it that names one of <strong>your</strong> files.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Message</th>
+<th>What it means</th>
+</tr></thead>
+<tbody><tr><td><code>cannot find symbol</code></td>
+<td>misspelt, or an <code>import</code> is missing</td>
+</tr>
+<tr><td><code>incompatible types</code></td>
+<td>the value does not fit in that box</td>
+</tr>
+<tr><td><code>NullPointerException</code></td>
+<td>you used something that was <code>null</code>; the message says what</td>
+</tr>
+<tr><td><code>ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3</code></td>
+<td>positions end at length minus one</td>
+</tr>
+</tbody></table></div>
+<p><strong>You are ready for level 2 when</strong> you can write, without looking, a method that takes a list of numbers and returns the largest.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Classes, interfaces and collections</li>
-<li>Streams and lambdas</li>
-<li>Write unit tests</li>
-</ul>
+<h4 id="classes-and-objects">Classes and objects<a class="h-anchor" href="#classes-and-objects" aria-label="Link to this section">#</a></h4>
+<p>A <strong>class</strong> is a plan, and an <strong>object</strong> is a thing built from it. Fields hold the data, methods work on it. <code>private</code> keeps others from touching the data directly, so the rules live in one place.</p>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Account</span> {
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> String owner;
+    <span class="hljs-keyword">private</span> <span class="hljs-type">long</span> <span class="hljs-variable">paise</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+
+    Account(String owner) {
+        <span class="hljs-built_in">this</span>.owner = owner;
+    }
+
+    <span class="hljs-keyword">void</span> <span class="hljs-title function_">deposit</span><span class="hljs-params">(<span class="hljs-type">long</span> amount)</span> {
+        <span class="hljs-keyword">if</span> (amount &lt;= <span class="hljs-number">0</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">IllegalArgumentException</span>(<span class="hljs-string">&quot;amount must be positive&quot;</span>);
+        paise += amount;
+    }
+
+    <span class="hljs-type">long</span> <span class="hljs-title function_">balance</span><span class="hljs-params">()</span> {
+        <span class="hljs-keyword">return</span> paise;
+    }
+
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> {
+        <span class="hljs-type">Account</span> <span class="hljs-variable">asha</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Account</span>(<span class="hljs-string">&quot;Asha&quot;</span>), ravi = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Account</span>(<span class="hljs-string">&quot;Ravi&quot;</span>);
+        asha.deposit(<span class="hljs-number">500</span>);
+        System.out.println(asha.owner + <span class="hljs-string">&quot; &quot;</span> + asha.balance() + <span class="hljs-string">&quot;, &quot;</span> + ravi.owner + <span class="hljs-string">&quot; &quot;</span> + ravi.balance());
+    }
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Asha 500, Ravi 0</code></pre></div>
+<p>The part with the class&#39;s own name is the <strong>constructor</strong>: it runs at <code>new</code>. <code>this.owner</code> is the field, <code>owner</code> the value passed in. <code>final</code> means it is set once.</p>
+<p>For plain data, write a <strong>record</strong> and get the constructor, <code>equals</code> and <code>toString</code> for free: <code>record Point(int x, int y) {}</code>.</p>
+<h4 id="interfaces">Interfaces<a class="h-anchor" href="#interfaces" aria-label="Link to this section">#</a></h4>
+<p>An <strong>interface</strong> is a promise: &quot;I can do this&quot;. Code that relies only on the promise works with every class that keeps it, including ones written next year.</p>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">Shape</span> { <span class="hljs-type">double</span> <span class="hljs-title function_">area</span><span class="hljs-params">()</span>; }
+<span class="hljs-keyword">record</span> <span class="hljs-title class_">Circle</span><span class="hljs-params">(<span class="hljs-type">double</span> r)</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Shape</span> { <span class="hljs-keyword">public</span> <span class="hljs-type">double</span> <span class="hljs-title function_">area</span><span class="hljs-params">()</span> { <span class="hljs-keyword">return</span> Math.PI * r * r; } }
+<span class="hljs-keyword">record</span> <span class="hljs-title class_">Square</span><span class="hljs-params">(<span class="hljs-type">double</span> side)</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Shape</span> { <span class="hljs-keyword">public</span> <span class="hljs-type">double</span> <span class="hljs-title function_">area</span><span class="hljs-params">()</span> { <span class="hljs-keyword">return</span> side * side; } }
+
+List&lt;Shape&gt; shapes = List.of(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Circle</span>(<span class="hljs-number">1</span>), <span class="hljs-keyword">new</span> <span class="hljs-title class_">Square</span>(<span class="hljs-number">2</span>));
+<span class="hljs-keyword">for</span> (Shape s : shapes) System.out.printf(<span class="hljs-string">&quot;%.2f%n&quot;</span>, s.area());</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">3.14
+4.00</code></pre></div>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A wall socket is an interface. The lamp does not care which power station is behind it.</p>
+</blockquote>
+<p>Java also has <strong>inheritance</strong> (<code>class Dog extends Animal</code>), which takes over code from a parent. Prefer interfaces plus fields: a deep family tree of classes is hard to change later.</p>
+<h4 id="streams">Streams<a class="h-anchor" href="#streams" aria-label="Link to this section">#</a></h4>
+<p>A <strong>stream</strong> describes what you want from a collection, step by step.</p>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-keyword">record</span> <span class="hljs-title class_">Sale</span><span class="hljs-params">(String item, <span class="hljs-type">int</span> qty, <span class="hljs-type">int</span> price)</span> {}
+<span class="hljs-type">var</span> <span class="hljs-variable">sales</span> <span class="hljs-operator">=</span> List.of(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Sale</span>(<span class="hljs-string">&quot;pen&quot;</span>, <span class="hljs-number">3</span>, <span class="hljs-number">10</span>), <span class="hljs-keyword">new</span> <span class="hljs-title class_">Sale</span>(<span class="hljs-string">&quot;book&quot;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">250</span>), <span class="hljs-keyword">new</span> <span class="hljs-title class_">Sale</span>(<span class="hljs-string">&quot;pen&quot;</span>, <span class="hljs-number">2</span>, <span class="hljs-number">10</span>));
+
+<span class="hljs-type">int</span> <span class="hljs-variable">total</span> <span class="hljs-operator">=</span> sales.stream().mapToInt(s -&gt; s.qty() * s.price()).sum();
+Map&lt;String, Integer&gt; byItem = sales.stream()
+    .collect(Collectors.groupingBy(Sale::item, TreeMap::<span class="hljs-keyword">new</span>, Collectors.summingInt(Sale::qty)));
+System.out.println(total + <span class="hljs-string">&quot; &quot;</span> + byItem);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">300 {book=1, pen=5}</code></pre></div>
+<p><code>s -&gt; s.qty() * s.price()</code> is a <strong>lambda</strong>, a small function without a name. <code>Sale::item</code> is short for <code>s -&gt; s.item()</code>. <code>TreeMap</code> keeps its keys sorted. This piece also needs <code>import java.util.stream.*;</code>.</p>
+<p><strong>Predict:</strong> you write <code>sales.stream().filter(s -&gt; { System.out.println(&quot;x&quot;); return true; });</code> and nothing else. How many times is x printed? <details class="answer"><summary>Show answer</summary><span>never. A stream does nothing until a final step such as <code>toList()</code> or <code>sum()</code> asks for a result.</span></details></p>
+<h4 id="errors-files-and-tests">Errors, files and tests<a class="h-anchor" href="#errors-files-and-tests" aria-label="Link to this section">#</a></h4>
+<p>Use <code>try</code> with the resource in brackets, and it is closed for you, even after an error:</p>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-type">var</span> <span class="hljs-variable">path</span> <span class="hljs-operator">=</span> java.nio.file.Files.createTempFile(<span class="hljs-string">&quot;marks&quot;</span>, <span class="hljs-string">&quot;.txt&quot;</span>);
+java.nio.file.Files.writeString(path, <span class="hljs-string">&quot;72\nabsent\n95\n&quot;</span>);
+<span class="hljs-type">int</span> <span class="hljs-variable">sum</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+<span class="hljs-keyword">try</span> (<span class="hljs-type">var</span> <span class="hljs-variable">lines</span> <span class="hljs-operator">=</span> java.nio.file.Files.newBufferedReader(path)) {
+    <span class="hljs-keyword">for</span> (String line; (line = lines.readLine()) != <span class="hljs-literal">null</span>; ) {
+        <span class="hljs-keyword">try</span> {
+            sum += Integer.parseInt(line);
+        } <span class="hljs-keyword">catch</span> (NumberFormatException e) {
+            System.out.println(<span class="hljs-string">&quot;Skipped: &quot;</span> + line);
+        }
+    }
+}
+System.out.println(sum);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Skipped: absent
+167</code></pre></div>
+<p>Real projects use a build tool, Maven or Gradle, which fetches libraries and runs tests. A JUnit test is a method marked <code>@Test</code> with a line such as <code>assertEquals(3, average(List.of(2, 4)));</code>.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Threads and the memory model</li>
-<li>Tune the garbage collector</li>
-<li>Design large programs</li>
-</ul>
+<h4 id="equality-and-hashing">Equality and hashing<a class="h-anchor" href="#equality-and-hashing" aria-label="Link to this section">#</a></h4>
+<p><code>HashMap</code> finds a key in two steps: <code>hashCode</code> picks a bucket, then <code>equals</code> compares inside it. So two equal objects must have the same hash code. Break this rule, and your key vanishes inside the map. Records do it right by themselves. Never change a field that takes part in the hash while the object is a key.</p>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Bad</span> {
+    <span class="hljs-keyword">final</span> <span class="hljs-type">int</span> id;
+    Bad(<span class="hljs-type">int</span> id) { <span class="hljs-built_in">this</span>.id = id; }
+    <span class="hljs-meta">@Override</span> <span class="hljs-keyword">public</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">equals</span><span class="hljs-params">(Object o)</span> { <span class="hljs-keyword">return</span> o <span class="hljs-keyword">instanceof</span> Bad b &amp;&amp; b.id == id; }
+}
+<span class="hljs-keyword">record</span> <span class="hljs-title class_">Good</span><span class="hljs-params">(<span class="hljs-type">int</span> id)</span> {}
+System.out.println(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Bad</span>(<span class="hljs-number">1</span>).equals(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Bad</span>(<span class="hljs-number">1</span>)) + <span class="hljs-string">&quot; &quot;</span> + Set.of(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Good</span>(<span class="hljs-number">1</span>)).contains(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Good</span>(<span class="hljs-number">1</span>)));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">true true</code></pre></div>
+<p><code>Set.of(new Bad(1)).contains(new Bad(1))</code> would almost always be false, although the two are equal: they land in different buckets.</p>
+<h4 id="generics-and-wildcards">Generics and wildcards<a class="h-anchor" href="#generics-and-wildcards" aria-label="Link to this section">#</a></h4>
+<p><code>List&lt;Integer&gt;</code> is <strong>not</strong> a <code>List&lt;Number&gt;</code>. If it were, someone could add a <code>Double</code> to your list of integers. When a method only reads, say so with a wildcard:</p>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-keyword">import</span> java.util.*;
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Wild</span> {
+    <span class="hljs-keyword">static</span> <span class="hljs-type">double</span> <span class="hljs-title function_">sum</span><span class="hljs-params">(List&lt;? extends Number&gt; xs)</span> {
+        <span class="hljs-type">double</span> <span class="hljs-variable">total</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (Number x : xs) total += x.doubleValue();
+        <span class="hljs-keyword">return</span> total;
+    }
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> {
+        System.out.println(sum(List.of(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>)) + sum(List.of(<span class="hljs-number">0.5</span>)));
+    }
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">3.5</code></pre></div>
+<p>Remember it as PECS: producer <code>extends</code>, consumer <code>super</code>. A list that gives you values is a producer.</p>
+<h4 id="threads">Threads<a class="h-anchor" href="#threads" aria-label="Link to this section">#</a></h4>
+<p><code>count++</code> is three steps: read, add, write. Two threads can read the same old value, and one addition is lost. Use the tools in <code>java.util.concurrent</code> and build as little as possible yourself.</p>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-type">var</span> <span class="hljs-variable">hits</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">java</span>.util.concurrent.atomic.AtomicInteger();
+<span class="hljs-keyword">try</span> (<span class="hljs-type">var</span> <span class="hljs-variable">pool</span> <span class="hljs-operator">=</span> java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()) {
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10_000</span>; i++) pool.submit(hits::incrementAndGet);
+}
+System.out.println(hits.get());</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">10000</code></pre></div>
+<p><strong>Virtual threads</strong> (Java 21) are so cheap that each request can have its own. While one waits for the network, its real thread serves another. They do not make calculations faster.</p>
+<p><code>volatile</code> guarantees that other threads see a write, but it does not make <code>count++</code> one step.</p>
+<p><strong>Predict:</strong> thread A holds lock 1 and wants lock 2. Thread B holds lock 2 and wants lock 1. What happens? <details class="answer"><summary>Show answer</summary><span>both wait forever, a <strong>deadlock</strong>. Always take locks in the same order.</span></details></p>
+<h4 id="memory-and-the-collector">Memory and the collector<a class="h-anchor" href="#memory-and-the-collector" aria-label="Link to this section">#</a></h4>
+<p>Objects live on the <strong>heap</strong>, and a <strong>garbage collector</strong> frees those that can no longer be reached. Most objects die young, so the heap is split: the young part is cleaned often and quickly. A leak in Java is an object that you no longer need but still reach, usually through a forgotten static map or a listener.</p>
+<p>Look before you tune: <code>java -Xlog:gc App</code> prints the pauses, and Java Flight Recorder shows what allocates. Then choose: G1 is the balanced default, ZGC aims for pauses below a millisecond, and Parallel gives the most work per second.</p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
+<h4 id="how-the-jvm-makes-it-fast">How the JVM makes it fast<a class="h-anchor" href="#how-the-jvm-makes-it-fast" aria-label="Link to this section">#</a></h4>
+<p><code>javac</code> does little: it writes bytecode. The JVM first interprets it and counts. Hot methods go to a quick compiler (C1), and the hottest to an optimising one (C2). C2 uses what it has <strong>seen</strong>. If a call <code>shape.area()</code> has only ever met <code>Circle</code>, it inlines that code behind a cheap check. Should a <code>Square</code> arrive, the machine code is thrown away and the method falls back to the interpreter: <strong>deoptimisation</strong>.</p>
+<p>Two lessons follow. A naive benchmark measures the warm-up, or code the compiler has removed because nobody uses its result, so use JMH. And small, simple methods are fast, because inlining makes everything after it possible.</p>
+<h4 id="what-the-types-promise">What the types promise<a class="h-anchor" href="#what-the-types-promise" aria-label="Link to this section">#</a></h4>
+<p><strong>Featherweight Java</strong>, the first paper on the reading list, shrinks the language to classes, fields, methods and casts, small enough to prove on a few pages that a program which passes the type checker does not go wrong. Then it adds generics and proves it again. It also explains <strong>erasure</strong>: generics are removed when compiling, so <code>List&lt;String&gt;</code> and <code>List&lt;Integer&gt;</code> are the same class at run time. That kept old code working, and it is why you cannot write <code>new T[10]</code>.</p>
+<p>Full Java is larger than the model, and there are holes. Arrays are covariant, so <code>Object[] a = new String[1]; a[0] = 1;</code> compiles and fails while running with an <code>ArrayStoreException</code>. In 2016 Amin and Tate showed that wildcards together with <code>null</code> make the generic type system itself unsound.</p>
+<h4 id="the-memory-model">The memory model<a class="h-anchor" href="#the-memory-model" aria-label="Link to this section">#</a></h4>
+<p>What may one thread see of another&#39;s work? The Java Memory Model (2004) answers with a relation called <strong>happens-before</strong>. If an unlock happens before a later lock of the same object, all writes before the unlock are visible after the lock. The same holds for writing and reading a <code>volatile</code>. Without such an edge, a loop like <code>while (!done) {}</code> may run forever, because the compiler may read <code>done</code> once.</p>
+<h4 id="collector-research">Collector research<a class="h-anchor" href="#collector-research" aria-label="Link to this section">#</a></h4>
+<p>Every collector gives up something: throughput, pause time or memory. ZGC and Shenandoah move objects <strong>while the program runs</strong>, and use a small check at each pointer load so that nobody sees the old copy. That check is the price. Comparisons are hard because the heap size changes everything, so good papers show whole curves instead of one number.</p>
+<h4 id="open-questions-to-work-on">Open questions to work on<a class="h-anchor" href="#open-questions-to-work-on" aria-label="Link to this section">#</a></h4>
 <ul>
-<li>Type system theory</li>
-<li>How the virtual machine compiles code</li>
-<li>Collector research</li>
+<li>Can we state fairly what a garbage collector costs, compared with a perfect one?</li>
+<li>How much of the warm-up can be saved from one run and reused in the next?</li>
+<li>Where does code written for ordinary threads break or slow down on virtual ones?</li>
 </ul>
-<p><strong>A master&#39;s-size project:</strong> Compare two garbage collectors on a realistic service and explain the pauses you see.</p>
+<p><strong>A master&#39;s-size project:</strong> Compare two garbage collectors on a realistic service and explain the pauses you see. Fix the request rate, vary the heap from tight to generous, and report the slowest 1 in 100 and 1 in 1000 requests, not the average.</p>
+<h2 id="project-a-library-desk-step-by-step">Project: a library desk, step by step<a class="h-anchor" href="#project-a-library-desk-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>You will build the program behind a library&#39;s front desk: lend books, take them back and list what is late. For each step, <strong>try it yourself for ten minutes</strong>, then open the solution.</p>
+<p><strong>Step 1: what is a loan?</strong> Write down the facts: which book, who has it, when it is due. The facts never change once written. Which kind of type fits?</p>
+<details class="answer"><summary>Show step 1</summary>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-keyword">record</span> <span class="hljs-title class_">Loan</span><span class="hljs-params">(String book, String member, java.time.LocalDate due)</span> {
+    <span class="hljs-type">boolean</span> <span class="hljs-title function_">isLate</span><span class="hljs-params">(java.time.LocalDate today)</span> { <span class="hljs-keyword">return</span> today.isAfter(due); }
+}
+<span class="hljs-type">var</span> <span class="hljs-variable">loan</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Loan</span>(<span class="hljs-string">&quot;Binary&quot;</span>, <span class="hljs-string">&quot;Asha&quot;</span>, java.time.LocalDate.of(<span class="hljs-number">2026</span>, <span class="hljs-number">3</span>, <span class="hljs-number">15</span>));
+System.out.println(loan.isLate(java.time.LocalDate.of(<span class="hljs-number">2026</span>, <span class="hljs-number">3</span>, <span class="hljs-number">15</span>)) + <span class="hljs-string">&quot; &quot;</span> + loan.isLate(java.time.LocalDate.of(<span class="hljs-number">2026</span>, <span class="hljs-number">3</span>, <span class="hljs-number">16</span>)));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">false true</code></pre></div>
+<p><code>today</code> is passed in. If the method asked the clock itself, you could not test it.</p>
+</details>
+<p><strong>Step 2: which collection?</strong> The desk&#39;s most common question is &quot;who has this book?&quot;. Which collection answers that without searching through everything?</p>
+<details class="answer"><summary>Show step 2</summary>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java">Map&lt;String, String&gt; holder = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+holder.put(<span class="hljs-string">&quot;Binary&quot;</span>, <span class="hljs-string">&quot;Asha&quot;</span>);
+System.out.println(holder.containsKey(<span class="hljs-string">&quot;Binary&quot;</span>) + <span class="hljs-string">&quot; &quot;</span> + holder.containsKey(<span class="hljs-string">&quot;Logic&quot;</span>));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">true false</code></pre></div>
+<p>A map from the title to the loan. Finding a title takes about the same time with ten books or ten million.</p>
+</details>
+<p><strong>Step 3: the desk.</strong> Write <code>lend</code>, <code>giveBack</code> and <code>late</code>. List what can go wrong before you start: an unknown book, a book that is already out, a member with too many books.</p>
+<details class="answer"><summary>Show the whole program</summary>
+<div class="code-block" data-lang="Java"><pre><code class="hljs language-java"><span class="hljs-keyword">import</span> java.time.LocalDate;
+<span class="hljs-keyword">import</span> java.util.*;
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">LibraryDesk</span> {
+    <span class="hljs-keyword">record</span> <span class="hljs-title class_">Loan</span><span class="hljs-params">(String book, String member, LocalDate due)</span> {
+        <span class="hljs-type">boolean</span> <span class="hljs-title function_">isLate</span><span class="hljs-params">(LocalDate today)</span> { <span class="hljs-keyword">return</span> today.isAfter(due); }
+    }
+
+    <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">DeskException</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">RuntimeException</span> {
+        DeskException(String message) { <span class="hljs-built_in">super</span>(message); }
+    }
+
+    <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Desk</span> {
+        <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-type">int</span> <span class="hljs-variable">MAX_LOANS</span> <span class="hljs-operator">=</span> <span class="hljs-number">2</span>;
+        <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-type">int</span> <span class="hljs-variable">DAYS</span> <span class="hljs-operator">=</span> <span class="hljs-number">14</span>;
+        <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> Set&lt;String&gt; books;
+        <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> Map&lt;String, Loan&gt; loans = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+
+        Desk(Collection&lt;String&gt; books) { <span class="hljs-built_in">this</span>.books = Set.copyOf(books); }
+
+        Loan <span class="hljs-title function_">lend</span><span class="hljs-params">(String book, String member, LocalDate today)</span> {
+            <span class="hljs-keyword">if</span> (!books.contains(book)) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">DeskException</span>(<span class="hljs-string">&quot;we do not own &quot;</span> + book);
+            <span class="hljs-type">Loan</span> <span class="hljs-variable">old</span> <span class="hljs-operator">=</span> loans.get(book);
+            <span class="hljs-keyword">if</span> (old != <span class="hljs-literal">null</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">DeskException</span>(book + <span class="hljs-string">&quot; is out until &quot;</span> + old.due());
+            <span class="hljs-type">long</span> <span class="hljs-variable">has</span> <span class="hljs-operator">=</span> loans.values().stream().filter(l -&gt; l.member().equals(member)).count();
+            <span class="hljs-keyword">if</span> (has &gt;= MAX_LOANS) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">DeskException</span>(member + <span class="hljs-string">&quot; already has &quot;</span> + has + <span class="hljs-string">&quot; books&quot;</span>);
+            <span class="hljs-type">Loan</span> <span class="hljs-variable">loan</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Loan</span>(book, member, today.plusDays(DAYS));
+            loans.put(book, loan);
+            <span class="hljs-keyword">return</span> loan;
+        }
+
+        <span class="hljs-keyword">void</span> <span class="hljs-title function_">giveBack</span><span class="hljs-params">(String book)</span> {
+            <span class="hljs-keyword">if</span> (loans.remove(book) == <span class="hljs-literal">null</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">DeskException</span>(book + <span class="hljs-string">&quot; was not lent&quot;</span>);
+        }
+
+        List&lt;Loan&gt; <span class="hljs-title function_">late</span><span class="hljs-params">(LocalDate today)</span> {
+            <span class="hljs-keyword">return</span> loans.values().stream()
+                .filter(l -&gt; l.isLate(today))
+                .sorted(Comparator.comparing(Loan::due).thenComparing(Loan::book))
+                .toList();
+        }
+    }
+
+    <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">attempt</span><span class="hljs-params">(Runnable action)</span> {
+        <span class="hljs-keyword">try</span> {
+            action.run();
+        } <span class="hljs-keyword">catch</span> (DeskException e) {
+            System.out.println(<span class="hljs-string">&quot;Sorry: &quot;</span> + e.getMessage());
+        }
+    }
+
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> {
+        <span class="hljs-type">Desk</span> <span class="hljs-variable">desk</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Desk</span>(List.of(<span class="hljs-string">&quot;Binary&quot;</span>, <span class="hljs-string">&quot;Logic&quot;</span>, <span class="hljs-string">&quot;Java&quot;</span>, <span class="hljs-string">&quot;Networks&quot;</span>));
+        <span class="hljs-type">LocalDate</span> <span class="hljs-variable">day</span> <span class="hljs-operator">=</span> LocalDate.of(<span class="hljs-number">2026</span>, <span class="hljs-number">3</span>, <span class="hljs-number">1</span>);
+        System.out.println(desk.lend(<span class="hljs-string">&quot;Binary&quot;</span>, <span class="hljs-string">&quot;Asha&quot;</span>, day));
+        desk.lend(<span class="hljs-string">&quot;Logic&quot;</span>, <span class="hljs-string">&quot;Asha&quot;</span>, day.plusDays(<span class="hljs-number">3</span>));
+        attempt(() -&gt; desk.lend(<span class="hljs-string">&quot;Java&quot;</span>, <span class="hljs-string">&quot;Asha&quot;</span>, day.plusDays(<span class="hljs-number">3</span>)));
+        attempt(() -&gt; desk.lend(<span class="hljs-string">&quot;Binary&quot;</span>, <span class="hljs-string">&quot;Ravi&quot;</span>, day.plusDays(<span class="hljs-number">4</span>)));
+        attempt(() -&gt; desk.lend(<span class="hljs-string">&quot;Magic&quot;</span>, <span class="hljs-string">&quot;Ravi&quot;</span>, day.plusDays(<span class="hljs-number">4</span>)));
+        desk.giveBack(<span class="hljs-string">&quot;Logic&quot;</span>);
+        attempt(() -&gt; desk.giveBack(<span class="hljs-string">&quot;Logic&quot;</span>));
+        <span class="hljs-keyword">for</span> (Loan l : desk.late(day.plusDays(<span class="hljs-number">20</span>))) System.out.println(<span class="hljs-string">&quot;Late: &quot;</span> + l.book() + <span class="hljs-string">&quot;, &quot;</span> + l.member());
+    }
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Loan[book=Binary, member=Asha, due=2026-03-15]
+Sorry: Asha already has 2 books
+Sorry: Binary is out until 2026-03-15
+Sorry: we do not own Magic
+Sorry: Logic was not lent
+Late: Binary, Asha</code></pre></div>
+<p>All checks come before the first change, so a refused request leaves nothing half done.</p>
+</details>
+<p><strong>Step 4: make it yours.</strong></p>
+<ol>
+<li>Beginner: add a fine of 2 rupees for each late day.</li>
+<li>Confident: move the classes to their own files, and write five JUnit tests, one for each way to fail.</li>
+<li>Advanced: let two desks work at once. First write a test that lends one book twice, then fix it.</li>
+<li>Master&#39;s: keep every event (&quot;lent&quot;, &quot;returned&quot;) and work out the state from them. Compare memory and start-up time with the simple version.</li>
+</ol>
+<h2 id="test-yourself">Test yourself<a class="h-anchor" href="#test-yourself" aria-label="Link to this section">#</a></h2>
+<div class="tutor" data-tutor="L:java"><div class="tutor-plain"><h3>Values and types</h3><ol><li><p>What does <code>System.out.println(&quot;1&quot; + 2 + 3);</code> show?</p><details class="answer"><summary>Show answer</summary><span><code>123</code>. Text plus anything is text, so everything is joined.</span></details></li><li><p>What is <code>9 / 2</code>?</p><details class="answer"><summary>Show answer</summary><span><code>4</code>. Whole number division drops the rest.</span></details></li><li><p>Which type holds yes or no?</p><details class="answer"><summary>Show answer</summary><span><code>boolean</code>. <code>boolean</code> has two values, <code>true</code> and <code>false</code>.</span></details></li></ol><h3>Comparing and loops</h3><ol><li><p>How do you test whether two Strings have the same letters?</p><details class="answer"><summary>Show answer</summary><span><code>a.equals(b)</code>. <code>==</code> compares objects, <code>equals</code> compares content.</span></details></li><li><p>What does this print?</p><pre><code>int n = 20;
+while (n &gt; 5) n = n / 2;
+System.out.println(n);</code></pre><details class="answer"><summary>Show answer</summary><span><code>5</code>. 20, 10, 5. Then <code>5 &gt; 5</code> is false.</span></details></li><li><p>An array has length 3. What does position 3 give?</p><details class="answer"><summary>Show answer</summary><span>An <code>ArrayIndexOutOfBoundsException</code>. Positions are 0, 1 and 2, and Java checks every use.</span></details></li></ol><h3>Lists and maps</h3><ol><li><p>What does <code>map.get(&quot;x&quot;)</code> give if &quot;x&quot; is not there?</p><details class="answer"><summary>Show answer</summary><span><code>null</code>. A missing key gives <code>null</code>. <code>getOrDefault</code> lets you choose.</span></details></li><li><p>Why does <code>int n = map.get(&quot;x&quot;);</code> crash if &quot;x&quot; is missing?</p><details class="answer"><summary>Show answer</summary><span><code>null</code> cannot become an <code>int</code>. It calls a method on <code>null</code>: <code>NullPointerException</code>.</span></details></li><li><p>You change a field of a key that is already in a <code>HashMap</code>. What can happen?</p><details class="answer"><summary>Show answer</summary><span>The map no longer finds it. The bucket was chosen from the old hash code.</span></details></li></ol><h3>Classes and interfaces</h3><ol><li><p>What runs when you write <code>new Account(&quot;Asha&quot;)</code>?</p><details class="answer"><summary>Show answer</summary><span>The constructor. The constructor sets up the new object.</span></details></li><li><p>Why make fields <code>private</code>?</p><details class="answer"><summary>Show answer</summary><span>So that the rules about the data live in one place. Others must go through your methods, and the methods check.</span></details></li><li><p>What does an interface contain?</p><details class="answer"><summary>Show answer</summary><span>What a class promises to be able to do. It lists methods. Classes that implement it supply them.</span></details></li></ol><h3>Streams and generics</h3><ol><li><p><code>list.stream().map(x -&gt; x + 1);</code> with nothing after it. What happens?</p><details class="answer"><summary>Show answer</summary><span>Nothing is calculated. Without a final step such as <code>toList()</code>, no item is touched.</span></details></li><li><p>Is a <code>List&lt;Integer&gt;</code> a <code>List&lt;Number&gt;</code>?</p><details class="answer"><summary>Show answer</summary><span>No. You could then add a <code>Double</code> to a list of integers.</span></details></li><li><p>A method only reads numbers from a list. Which parameter fits best?</p><details class="answer"><summary>Show answer</summary><span><code>List&lt;? extends Number&gt;</code>. It produces values, so <code>extends</code>. Lists of <code>Integer</code> and <code>Double</code> both fit.</span></details></li></ol><h3>Threads and the JVM</h3><ol><li><p>Is <code>volatile int c; c++;</code> safe with two threads?</p><details class="answer"><summary>Show answer</summary><span>No, an update can be lost. <code>volatile</code> makes writes visible. Use <code>AtomicInteger</code> for one step.</span></details></li><li><p>What do virtual threads improve?</p><details class="answer"><summary>Show answer</summary><span>Handling many tasks that mostly wait. The real thread is free to serve another task. Cores do not become faster.</span></details></li><li><p>Why does a method get faster after running thousands of times?</p><details class="answer"><summary>Show answer</summary><span>The JVM compiles hot methods to machine code. The JVM counts calls and sends hot methods to its compilers.</span></details></li></ol></div><script type="application/json">{"topic":"Java","skills":[{"name":"Values and types","at":"values-and-names","qs":[{"id":"8e99cfb514","q":"What does \u003ccode>System.out.println(&quot;1&quot; + 2 + 3);\u003c/code> show?","code":"","right":"","wrong":[],"typed":["123"],"hint":"Go from left to right. What is the type after the first \u003ccode>+\u003c/code>?","why":"Text plus anything is text, so everything is joined."},{"id":"7d028d8ee8","q":"What is \u003ccode>9 / 2\u003c/code>?","code":"","right":"","wrong":[],"typed":["4"],"hint":"Both are \u003ccode>int\u003c/code>. What type is the answer?","why":"Whole number division drops the rest."},{"id":"28a41ca2ed","q":"Which type holds yes or no?","code":"","right":"","wrong":[],"typed":["boolean"],"hint":"It is named after the mathematician George Boole.","why":"\u003ccode>boolean\u003c/code> has two values, \u003ccode>true\u003c/code> and \u003ccode>false\u003c/code>."}]},{"name":"Comparing and loops","at":"choices-and-loops","qs":[{"id":"14a11146a1","q":"How do you test whether two Strings have the same letters?","code":"","right":"\u003ccode>a.equals(b)\u003c/code>","wrong":["\u003ccode>a == b\u003c/code>","\u003ccode>a = b\u003c/code>"],"typed":[],"hint":"One of these asks whether it is the same object. Which asks about the content?","why":"\u003ccode>==\u003c/code> compares objects, \u003ccode>equals\u003c/code> compares content."},{"id":"01d25513f6","q":"What does this print?","code":"int n = 20;\nwhile (n > 5) n = n / 2;\nSystem.out.println(n);","right":"","wrong":[],"typed":["5"],"hint":"Follow \u003ccode>n\u003c/code>: 20, then what? When does the test fail?","why":"20, 10, 5. Then \u003ccode>5 &gt; 5\u003c/code> is false."},{"id":"3978e0ea4c","q":"An array has length 3. What does position 3 give?","code":"","right":"An \u003ccode>ArrayIndexOutOfBoundsException\u003c/code>","wrong":["\u003ccode>null\u003c/code>","0"],"typed":[],"hint":"Which positions exist?","why":"Positions are 0, 1 and 2, and Java checks every use."}]},{"name":"Lists and maps","at":"lists-and-maps","qs":[{"id":"f9df04caeb","q":"What does \u003ccode>map.get(&quot;x&quot;)\u003c/code> give if &quot;x&quot; is not there?","code":"","right":"","wrong":[],"typed":["null"],"hint":"It is Java&#39;s word for &quot;nothing here&quot;.","why":"A missing key gives \u003ccode>null\u003c/code>. \u003ccode>getOrDefault\u003c/code> lets you choose."},{"id":"22979cbdbe","q":"Why does \u003ccode>int n = map.get(&quot;x&quot;);\u003c/code> crash if &quot;x&quot; is missing?","code":"","right":"\u003ccode>null\u003c/code> cannot become an \u003ccode>int\u003c/code>","wrong":["The map is empty","\u003ccode>get\u003c/code> needs two arguments"],"typed":[],"hint":"What must Java do to put an \u003ccode>Integer\u003c/code> object into an \u003ccode>int\u003c/code>?","why":"It calls a method on \u003ccode>null\u003c/code>: \u003ccode>NullPointerException\u003c/code>."},{"id":"eeb4a4f841","q":"You change a field of a key that is already in a \u003ccode>HashMap\u003c/code>. What can happen?","code":"","right":"The map no longer finds it","wrong":["The map moves it to the right place","A compile error"],"typed":[],"hint":"When is the bucket chosen?","why":"The bucket was chosen from the old hash code."}]},{"name":"Classes and interfaces","at":"classes-and-objects","qs":[{"id":"8769b99aa6","q":"What runs when you write \u003ccode>new Account(&quot;Asha&quot;)\u003c/code>?","code":"","right":"The constructor","wrong":["\u003ccode>main\u003c/code>","\u003ccode>toString\u003c/code>"],"typed":[],"hint":"Which part has the same name as the class?","why":"The constructor sets up the new object."},{"id":"86eb2969ca","q":"Why make fields \u003ccode>private\u003c/code>?","code":"","right":"So that the rules about the data live in one place","wrong":["To make the program faster","So that nobody can read the source"],"typed":[],"hint":"If any code could change the balance, where would you put the check?","why":"Others must go through your methods, and the methods check."},{"id":"928fb88522","q":"What does an interface contain?","code":"","right":"What a class promises to be able to do","wrong":["The private data of a class","A finished object"],"typed":[],"hint":"Think of the wall socket.","why":"It lists methods. Classes that implement it supply them."}]},{"name":"Streams and generics","at":"streams","qs":[{"id":"e103217952","q":"\u003ccode>list.stream().map(x -&gt; x + 1);\u003c/code> with nothing after it. What happens?","code":"","right":"Nothing is calculated","wrong":["The list is changed","A new list is printed"],"typed":[],"hint":"What starts a stream?","why":"Without a final step such as \u003ccode>toList()\u003c/code>, no item is touched."},{"id":"6c1beebfdf","q":"Is a \u003ccode>List&lt;Integer&gt;\u003c/code> a \u003ccode>List&lt;Number&gt;\u003c/code>?","code":"","right":"No","wrong":["Yes","Only if it is empty"],"typed":[],"hint":"What could you add through the second type?","why":"You could then add a \u003ccode>Double\u003c/code> to a list of integers."},{"id":"408ea85f47","q":"A method only reads numbers from a list. Which parameter fits best?","code":"","right":"\u003ccode>List&lt;? extends Number&gt;\u003c/code>","wrong":["\u003ccode>List&lt;Number&gt;\u003c/code>","\u003ccode>List&lt;? super Number&gt;\u003c/code>"],"typed":[],"hint":"PECS: is this list a producer or a consumer?","why":"It produces values, so \u003ccode>extends\u003c/code>. Lists of \u003ccode>Integer\u003c/code> and \u003ccode>Double\u003c/code> both fit."}]},{"name":"Threads and the JVM","at":"threads","qs":[{"id":"544a68c275","q":"Is \u003ccode>volatile int c; c++;\u003c/code> safe with two threads?","code":"","right":"No, an update can be lost","wrong":["Yes, \u003ccode>volatile\u003c/code> makes it one step","It does not compile"],"typed":[],"hint":"How many steps is \u003ccode>c++\u003c/code>? Does being visible join them together?","why":"\u003ccode>volatile\u003c/code> makes writes visible. Use \u003ccode>AtomicInteger\u003c/code> for one step."},{"id":"ae3315757e","q":"What do virtual threads improve?","code":"","right":"Handling many tasks that mostly wait","wrong":["Speed of heavy calculation","Garbage collection"],"typed":[],"hint":"What happens to the real thread while a virtual one waits?","why":"The real thread is free to serve another task. Cores do not become faster."},{"id":"5c139dde4d","q":"Why does a method get faster after running thousands of times?","code":"","right":"The JVM compiles hot methods to machine code","wrong":["The file is cached on disk","\u003ccode>javac\u003c/code> compiles it again"],"typed":[],"hint":"Who counts how often a method runs?","why":"The JVM counts calls and sends hot methods to its compilers."}]}]}</script></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
@@ -111,7 +431,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1995.html">1995</a></dd></div><div><dt>Made by</dt><dd>James Gosling at Sun Microsystems</dd></div><div><dt>Types</dt><dd>static, strong</dd></div><div><dt>How it runs</dt><dd>bytecode on the Java Virtual Machine</dd></div><div><dt>Files</dt><dd><code>.java</code></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#run-your-first-program">Run your first program</a></li><li class="toc-4"><a href="#values-and-names">Values and names</a></li><li class="toc-4"><a href="#choices-and-loops">Choices and loops</a></li><li class="toc-4"><a href="#methods">Methods</a></li><li class="toc-4"><a href="#lists-and-maps">Lists and maps</a></li><li class="toc-4"><a href="#reading-an-error-message">Reading an error message</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#classes-and-objects">Classes and objects</a></li><li class="toc-4"><a href="#interfaces">Interfaces</a></li><li class="toc-4"><a href="#streams">Streams</a></li><li class="toc-4"><a href="#errors-files-and-tests">Errors, files and tests</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#equality-and-hashing">Equality and hashing</a></li><li class="toc-4"><a href="#generics-and-wildcards">Generics and wildcards</a></li><li class="toc-4"><a href="#threads">Threads</a></li><li class="toc-4"><a href="#memory-and-the-collector">Memory and the collector</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#how-the-jvm-makes-it-fast">How the JVM makes it fast</a></li><li class="toc-4"><a href="#what-the-types-promise">What the types promise</a></li><li class="toc-4"><a href="#the-memory-model">The memory model</a></li><li class="toc-4"><a href="#collector-research">Collector research</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-a-library-desk-step-by-step">Project: a library desk, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1995.html">1995</a></dd></div><div><dt>Made by</dt><dd>James Gosling at Sun Microsystems</dd></div><div><dt>Types</dt><dd>static, strong</dd></div><div><dt>How it runs</dt><dd>bytecode on the Java Virtual Machine</dd></div><div><dt>Files</dt><dd><code>.java</code></dd></div></dl>
 <h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/algorithms.html" data-book="F:algorithms" title="Good ways to store things, and good ways to find them again."><span class="chip-title">Algorithms and data structures</span></a><a class="chip chip-topic" href="../fields/backend.html" data-book="F:backend" title="The hidden half of an app that stores data and enforces the rules."><span class="chip-title">Back-end development</span></a><a class="chip chip-topic" href="../fields/mobile.html" data-book="F:mobile" title="Apps for phones and tablets."><span class="chip-title">Mobile app development</span></a><a class="chip chip-topic" href="../fields/creative-coding.html" data-book="F:creative-coding" title="Programming as a way to make art."><span class="chip-title">Creative coding</span></a><a class="chip chip-topic" href="../fields/data-engineering.html" data-book="F:data-engineering" title="The plumbing that brings clean data to the people who need it."><span class="chip-title">Data engineering</span></a><a class="chip chip-topic" href="../fields/search-engines.html" data-book="F:search-engines" title="Finding the right page among billions, in a blink."><span class="chip-title">Search and information retrieval</span></a><a class="chip chip-topic" href="../fields/big-data.html" data-book="F:big-data" title="Working with data that no single computer can hold."><span class="chip-title">Big data and streaming</span></a><a class="chip chip-topic" href="../fields/recommender-systems.html" data-book="F:recommender-systems" title="Choosing what to show you next."><span class="chip-title">Recommender systems</span></a><a class="chip chip-topic" href="../fields/distributed-systems.html" data-book="F:distributed-systems" title="Many computers acting as one, even when some of them fail."><span class="chip-title">Distributed systems</span></a><a class="chip chip-topic" href="../fields/application-security.html" data-book="F:application-security" title="Building software that is hard to misuse."><span class="chip-title">Application security</span></a><a class="chip chip-topic" href="../fields/software-engineering.html" data-book="F:software-engineering" title="Building software with other people that still works years later."><span class="chip-title">Software engineering</span></a><a class="chip chip-topic" href="../fields/software-architecture.html" data-book="F:software-architecture" title="The big decisions that are hard to change later."><span class="chip-title">Software architecture and system design</span></a><a class="chip chip-topic" href="../fields/testing-qa.html" data-book="F:testing-qa" title="Finding problems before your users do."><span class="chip-title">Testing and quality assurance</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/csharp.html" data-book="L:csharp" title="Microsoft&#39;s general-purpose language, and the language of the Unity game engine."><span class="chip-title">C#</span></a><a class="chip chip-topic" href="../languages/go.html" data-book="L:go" title="A small, plain language for servers and cloud tools."><span class="chip-title">Go</span></a><a class="chip chip-topic" href="../languages/kotlin.html" data-book="L:kotlin" title="A shorter, safer Java, and Google&#39;s preferred language for Android."><span class="chip-title">Kotlin</span></a><a class="chip chip-topic" href="../languages/swift.html" data-book="L:swift" title="Apple&#39;s language for iPhone, iPad, Mac and Watch apps."><span class="chip-title">Swift</span></a><a class="chip chip-topic" href="../languages/dart.html" data-book="L:dart" title="The language of Flutter, which makes one app for many kinds of screen."><span class="chip-title">Dart</span></a><a class="chip chip-topic" href="../languages/scala.html" data-book="L:scala" title="Object-oriented and functional programming combined, on the Java platform."><span class="chip-title">Scala</span></a><a class="chip chip-topic" href="../languages/objective-c.html" data-book="L:objective-c" title="C plus Smalltalk-style messages: the language of early iPhone apps."><span class="chip-title">Objective-C</span></a><a class="chip chip-topic" href="../languages/visual-basic.html" data-book="L:visual-basic" title="Drag a button onto a window, then write what happens when it is clicked."><span class="chip-title">Visual Basic</span></a><a class="chip chip-topic" href="../languages/pascal.html" data-book="L:pascal" title="A tidy teaching language that grew into a serious tool for desktop apps."><span class="chip-title">Pascal and Delphi</span></a><a class="chip chip-topic" href="../languages/cobol.html" data-book="L:cobol" title="Business programs written in near-English, still handling a great deal of money."><span class="chip-title">COBOL</span></a><a class="chip chip-topic" href="../languages/crystal.html" data-book="L:crystal" title="The friendly look of Ruby with the speed of a compiled language."><span class="chip-title">Crystal</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-G" href="../books/G1.html" data-book="G1">

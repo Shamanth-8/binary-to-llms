@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
-<script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/powershell.html" data-prev="languages/lua.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -44,8 +44,9 @@
 <article class="topic-page">
 <header class="topic-head"><h1>Bash and shell</h1><p class="lead">The language you type into a terminal, saved in a file.</p></header>
 <nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p class="climb-tutor"><a class="btn btn-accent" href="#test-yourself">Find my level</a> Already know some Bash and shell? Five questions tell you where to start.</p>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>A shell starts other programs and connects them. Bash scripts save those commands so that a job can be repeated. The pipe symbol sends the output of one program straight into the next.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Automatic backups, server setup and app releases are very often a shell script.</p>
 </blockquote>
@@ -70,34 +71,269 @@
 <li>Hard to manage beyond a hundred lines</li>
 </ul>
 <h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
-<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<p>This page is a complete course. You need no other page and no earlier knowledge. Read one lesson, type its commands yourself, and answer each &quot;Predict&quot; question before you open the answer. Guessing first, even wrongly, is what makes it stick.</p>
 <h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
-<ol>
-<li>Install it and run the example above</li>
-<li>Change one line, guess what will happen, then run it again</li>
-<li>Learn variables, choices, loops and functions</li>
-<li>Read three error messages slowly and fix what they point at</li>
-</ol>
-<p><strong>Build this first:</strong> A script that makes a dated backup of a folder.</p>
+<h4 id="open-a-shell">Open a shell<a class="h-anchor" href="#open-a-shell" aria-label="Link to this section">#</a></h4>
+<p>A <strong>shell</strong> is a program that reads a line you type, runs it and shows the result. Bash is the most common one. The window it lives in is the <strong>terminal</strong>.</p>
+<ul>
+<li>Linux: open &quot;Terminal&quot;.</li>
+<li>Mac: open &quot;Terminal&quot; and type <code>bash</code>. The Mac&#39;s own Bash is an old version, so a few level 2 and 3 examples need a newer one from Homebrew (<code>brew install bash</code>).</li>
+<li>Windows: open PowerShell, type <code>wsl --install</code>, restart, and open &quot;Ubuntu&quot;.</li>
+</ul>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Hello&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hello</code></pre></div>
+<p>The first word is the command. The rest are its <strong>arguments</strong>, separated by spaces. <code>echo</code> repeats what it is given.</p>
+<h4 id="find-your-way-around">Find your way around<a class="h-anchor" href="#find-your-way-around" aria-label="Link to this section">#</a></h4>
+<p>Files live in folders, folders in folders. You are always &quot;in&quot; one of them.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Command</th>
+<th>What it does</th>
+</tr></thead>
+<tbody><tr><td><code>pwd</code></td>
+<td>shows where you are</td>
+</tr>
+<tr><td><code>ls</code></td>
+<td>lists what is here (<code>ls -l</code> with details)</td>
+</tr>
+<tr><td><code>cd photos</code></td>
+<td>goes into the folder <code>photos</code></td>
+</tr>
+<tr><td><code>cd ..</code></td>
+<td>goes one folder up</td>
+</tr>
+<tr><td><code>cat notes.txt</code></td>
+<td>shows a file</td>
+</tr>
+<tr><td><code>man ls</code></td>
+<td>explains a command (<code>q</code> leaves)</td>
+</tr>
+</tbody></table></div>
+<p>Press Tab to complete a name, the up arrow for earlier commands, and Ctrl+C to stop something.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">mkdir</span> -p shop/old
+<span class="hljs-built_in">cd</span> shop
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;pen 10&quot;</span> &gt; prices.txt
+<span class="hljs-built_in">cp</span> prices.txt old/
+<span class="hljs-built_in">ls</span>
+<span class="hljs-built_in">cat</span> old/prices.txt</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">old
+prices.txt
+pen 10</code></pre></div>
+<p><code>mkdir</code> makes a folder, <code>cp</code> copies, <code>mv</code> moves or renames, and <code>rm notes.txt</code> deletes a file. <code>&gt;</code> sends output into a file and replaces what was there. <code>&gt;&gt;</code> adds to the end.</p>
+<blockquote class="callout callout-warn"><p><strong>Warning:</strong> Deleting in a terminal is final. There is no bin to take things back from. Look with <code>ls</code> before you delete, and never paste a command that you do not understand.</p>
+</blockquote>
+<h4 id="names-for-values">Names for values<a class="h-anchor" href="#names-for-values" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">name=<span class="hljs-string">&quot;Asha&quot;</span>
+count=3
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$name</span> has <span class="hljs-variable">$count</span> books and <span class="hljs-subst">$((count * 2)</span>) pens&quot;</span>
+today=$(<span class="hljs-built_in">date</span> +%Y)
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">${#today}</span> digits&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Asha has 3 books and 6 pens
+4 digits</code></pre></div>
+<p>No spaces around <code>=</code>. The <code>$</code> fetches the value. <code>$(( ))</code> calculates with whole numbers, and <code>$( )</code> runs a command and puts its output there. <code>${#today}</code> is the length of the text.</p>
+<p><strong>Predict:</strong> what does <code>name = &quot;Asha&quot;</code> do, with spaces? <details class="answer"><summary>Show answer</summary><span>&quot;name: command not found&quot;. The shell takes the first word as a command, and <code>=</code> as its first argument.</span></details></p>
+<h4 id="connect-commands-with-pipes">Connect commands with pipes<a class="h-anchor" href="#connect-commands-with-pipes" aria-label="Link to this section">#</a></h4>
+<p>This is the great idea of the shell. <code>|</code> sends the output of one command into the next.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A conveyor belt in a factory. Each worker does one simple thing and passes the piece on.</p>
+</blockquote>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">printf</span> <span class="hljs-string">&#x27;%s\n&#x27;</span> tea milk tea bread tea milk | <span class="hljs-built_in">sort</span> | <span class="hljs-built_in">uniq</span> -c | <span class="hljs-built_in">sort</span> -rn | <span class="hljs-built_in">head</span> -n 2</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">      3 tea
+      2 milk</code></pre></div>
+<p>Step by step: <code>printf</code> prints one word per line, <code>sort</code> puts equal ones together, <code>uniq -c</code> counts neighbours that are equal, <code>sort -rn</code> sorts by number with the largest first, and <code>head -n 2</code> keeps two lines. Build such a line piece by piece, and look at the result after each step.</p>
+<p><strong>Predict:</strong> what happens without the first <code>sort</code>? <details class="answer"><summary>Show answer</summary><span><code>uniq</code> only merges neighbours, so tea would show up several times, each with a count of 1.</span></details></p>
+<h4 id="your-first-script">Your first script<a class="h-anchor" href="#your-first-script" aria-label="Link to this section">#</a></h4>
+<p>Save commands in a file, and you can repeat them. Put this in <code>hello.sh</code> and run <code>bash hello.sh</code>, then <code>bash hello.sh Ravi</code>:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Hi <span class="hljs-variable">${1:-friend}</span>, you gave <span class="hljs-variable">$#</span> arguments&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hi friend, you gave 0 arguments</code></pre></div>
+<p><code>$1</code> is the first argument, <code>$#</code> how many there are. <code>${1:-friend}</code> means &quot;or friend, if there is none&quot;.</p>
+<p><strong>You are ready for level 2 when</strong> you can write, without looking, a pipeline that shows the five largest files in a folder.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Pipes and redirection</li>
-<li>Loops and tests</li>
-<li>Quote every variable</li>
-</ul>
+<h4 id="quote-every-variable">Quote every variable<a class="h-anchor" href="#quote-every-variable" aria-label="Link to this section">#</a></h4>
+<p>This is the most important habit in the shell. Without quotes, the value is <strong>split at spaces</strong>, and <code>*</code> in it is replaced by file names.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-function"><span class="hljs-title">count</span></span>() { <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$#</span> arguments&quot;</span>; }
+file=<span class="hljs-string">&quot;my holiday.jpg&quot;</span>
+count <span class="hljs-variable">$file</span>
+count <span class="hljs-string">&quot;<span class="hljs-variable">$file</span>&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">2 arguments
+1 arguments</code></pre></div>
+<p>Without quotes, a command would look for two files, <code>my</code> and <code>holiday.jpg</code>. Double quotes keep the value whole and still fetch variables. Single quotes switch everything off: <code>&#39;$file&#39;</code> is just those five characters.</p>
+<p><strong>Predict:</strong> <code>dir</code> is empty by accident, and a script runs <code>ls &quot;$dir&quot;/*</code>. Which folder is listed? <details class="answer"><summary>Show answer</summary><span>the top of the whole disk, because the shell sees only <code>/*</code>. With <code>ls</code> that is harmless. In a script that deletes, the same slip has wiped entire computers. Write <code>&quot;${dir:?}&quot;</code>, which stops with an error if <code>dir</code> is empty.</span></details></p>
+<h4 id="tests-and-loops">Tests and loops<a class="h-anchor" href="#tests-and-loops" aria-label="Link to this section">#</a></h4>
+<p>Every command ends with a number, its <strong>exit status</strong>. 0 means success and anything else is a failure. <code>if</code> looks at that number.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-keyword">for</span> f <span class="hljs-keyword">in</span> report.txt notes.md; <span class="hljs-keyword">do</span>
+  <span class="hljs-keyword">if</span> [[ <span class="hljs-variable">$f</span> == *.txt ]]; <span class="hljs-keyword">then</span>
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$f</span> is text&quot;</span>
+  <span class="hljs-keyword">else</span>
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$f</span> is something else&quot;</span>
+  <span class="hljs-keyword">fi</span>
+<span class="hljs-keyword">done</span>
+grep -q <span class="hljs-string">&quot;lamp&quot;</span> &lt;&lt;&lt; <span class="hljs-string">&quot;pen and paper&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;status $?&quot;</span>
+n=3
+<span class="hljs-keyword">while</span> (( n &gt; <span class="hljs-number">0</span> )); <span class="hljs-keyword">do</span> <span class="hljs-built_in">printf</span> <span class="hljs-string">&#x27;%s &#x27;</span> <span class="hljs-string">&quot;<span class="hljs-variable">$n</span>&quot;</span>; n=$((n - <span class="hljs-number">1</span>)); <span class="hljs-keyword">done</span>
+<span class="hljs-built_in">echo</span> go</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">report.txt is text
+notes.md is something else
+status 1
+3 2 1 go</code></pre></div>
+<p><code>[[ ]]</code> tests text and files: <code>-f</code> is a file, <code>-d</code> a folder, <code>-z</code> empty. <code>(( ))</code> tests numbers. <code>&lt;&lt;&lt;</code> hands a text to a command as its input. <code>$?</code> is the exit status of the last command: <code>grep</code> found no lamp, so it reports 1.</p>
+<p>To walk through files, use <code>for f in *.txt</code>. Never loop over the output of <code>ls</code>: names with spaces fall apart.</p>
+<h4 id="where-output-goes">Where output goes<a class="h-anchor" href="#where-output-goes" aria-label="Link to this section">#</a></h4>
+<p>Every program has two outputs: number 1 for results and number 2 for messages. That keeps errors out of your data.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-function"><span class="hljs-title">work</span></span>() { <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;result&quot;</span>; <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;warning&quot;</span> &gt;&amp;2; }
+work 2&gt; messages.txt
+<span class="hljs-built_in">cat</span> messages.txt
+work &gt; /dev/null 2&gt;&amp;1
+<span class="hljs-built_in">echo</span> <span class="hljs-keyword">done</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">result
+warning
+done</code></pre></div>
+<p><code>2&gt;</code> catches the messages. <code>/dev/null</code> throws everything away. <code>2&gt;&amp;1</code> means &quot;send 2 to wherever 1 goes now&quot;, so its place in the line matters.</p>
+<h4 id="read-a-file-line-by-line">Read a file line by line<a class="h-anchor" href="#read-a-file-line-by-line" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">printf</span> <span class="hljs-string">&#x27;pen,10\nlamp,900\n&#x27;</span> &gt; prices.csv
+total=0
+<span class="hljs-keyword">while</span> IFS=, <span class="hljs-built_in">read</span> -r name price; <span class="hljs-keyword">do</span>
+  total=$((total + price))
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$name</span> costs <span class="hljs-variable">$price</span>&quot;</span>
+<span class="hljs-keyword">done</span> &lt; prices.csv
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;total <span class="hljs-variable">$total</span>&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">pen costs 10
+lamp costs 900
+total 910</code></pre></div>
+<p><code>IFS=,</code> splits at commas, and <code>-r</code> leaves backslashes alone.</p>
+<p><strong>Predict:</strong> you write <code>cat prices.csv | while ...</code> instead. What is <code>total</code> after the loop? <details class="answer"><summary>Show answer</summary><span>0. Each part of a pipe runs in a copy of the shell, and the copy&#39;s variables vanish with it.</span></details></p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Safe error handling</li>
-<li>Traps and jobs</li>
-<li>Test scripts</li>
-</ul>
+<h4 id="fail-loudly-clean-up-always">Fail loudly, clean up always<a class="h-anchor" href="#fail-loudly-clean-up-always" aria-label="Link to this section">#</a></h4>
+<p>Normally a script carries on after an error. This opening makes it careful:</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+tmp=$(<span class="hljs-built_in">mktemp</span>)
+<span class="hljs-built_in">trap</span> <span class="hljs-string">&#x27;rm -- &quot;$tmp&quot;; echo &quot;cleaned up&quot;&#x27;</span> EXIT
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;data&quot;</span> &gt; <span class="hljs-string">&quot;<span class="hljs-variable">$tmp</span>&quot;</span>
+<span class="hljs-built_in">cat</span> <span class="hljs-string">&quot;<span class="hljs-variable">$tmp</span>&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">data
+cleaned up</code></pre></div>
+<p><code>mktemp</code> makes a new empty file with a name nobody else uses. <code>-e</code> stops at an error, <code>-u</code> treats an unset variable as an error, and <code>pipefail</code> lets a pipe fail if any part fails. <code>trap ... EXIT</code> runs at the end, also after an error. Clean up only what your script made itself, by its exact name.</p>
+<p>Know the holes in <code>-e</code>. It is ignored inside an <code>if</code> test, and in every function called from there. <code>local x=$(false)</code> also hides the failure, because <code>local</code> itself succeeded: write <code>local x; x=$(false)</code>.</p>
+<h4 id="arrays">Arrays<a class="h-anchor" href="#arrays" aria-label="Link to this section">#</a></h4>
+<p>Use an array whenever you have a list, above all a list of arguments.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">files=(<span class="hljs-string">&quot;my notes.txt&quot;</span> <span class="hljs-string">&quot;plan.txt&quot;</span>)
+files+=(<span class="hljs-string">&quot;to do.txt&quot;</span>)
+<span class="hljs-built_in">printf</span> <span class="hljs-string">&#x27;&lt;%s&gt; &#x27;</span> <span class="hljs-string">&quot;<span class="hljs-variable">${files[@]}</span>&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">${#files[@]}</span>&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">&lt;my notes.txt&gt; &lt;plan.txt&gt; &lt;to do.txt&gt; 3</code></pre></div>
+<p><code>&quot;${files[@]}&quot;</code>, with the quotes, gives each item whole.</p>
+<h4 id="do-several-things-at-once">Do several things at once<a class="h-anchor" href="#do-several-things-at-once" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-function"><span class="hljs-title">job</span></span>() { <span class="hljs-built_in">sleep</span> <span class="hljs-string">&quot;0.<span class="hljs-variable">$1</span>&quot;</span>; <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;job <span class="hljs-variable">$1</span> done&quot;</span>; }
+job 5 &amp; a=$!
+job 1 &amp; b=$!
+<span class="hljs-built_in">wait</span> <span class="hljs-string">&quot;<span class="hljs-variable">$a</span>&quot;</span> <span class="hljs-string">&quot;<span class="hljs-variable">$b</span>&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;all finished&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">job 1 done
+job 5 done
+all finished</code></pre></div>
+<p><code>&amp;</code> starts a command in the background, and <code>$!</code> is its number. <code>wait</code> with a number also gives you that job&#39;s exit status. For many files, <code>find . -name &#39;*.png&#39; -print0 | xargs -0 -P 4 -n 1 optipng</code> runs four at a time. <code>-print0</code> and <code>-0</code> keep strange file names whole.</p>
+<h4 id="check-your-scripts">Check your scripts<a class="h-anchor" href="#check-your-scripts" aria-label="Link to this section">#</a></h4>
+<p>Run <strong>ShellCheck</strong> on every script: it knows hundreds of traps. <code>bash -n script.sh</code> checks the grammar, and <code>bash -x script.sh</code> shows each command as it runs. The tool Bats lets you write tests. And know when to stop: with nested data, or above about a hundred lines, move to Python or Go.</p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
+<h4 id="small-programs-one-agreement">Small programs, one agreement<a class="h-anchor" href="#small-programs-one-agreement" aria-label="Link to this section">#</a></h4>
+<p>The 1974 Unix paper describes a system in which a file, a keyboard and a program&#39;s output all look the same: a stream of bytes. So any program can feed any other. A pipe is a small buffer in the kernel. If the reader is slow, the writer is paused, and all parts run at the same time. That is why <code>yes | head -n 1</code> ends at once: <code>head</code> leaves, and <code>yes</code> gets a signal at its next write.</p>
+<p>The price is that text has no agreed structure, so every program cuts it up again by guesswork. PowerShell and Nushell pass objects instead. Think about what each choice gains and loses.</p>
+<h4 id="what-does-a-script-mean">What does a script mean?<a class="h-anchor" href="#what-does-a-script-mean" aria-label="Link to this section">#</a></h4>
+<p>For decades the shell&#39;s meaning was defined by prose and by what the programs did. <strong>Word expansion</strong> is the hard part: <code>$x</code> is first replaced, then split, then matched with file names, in an order that depends on quotes and on settings. Greenberg and Blatt wrote this down as an executable semantics (Smoosh, on the reading list), which can run the tests of real shells. In doing so they found bugs in shells and unclear points in the standard. With an exact meaning, tools can start to <strong>prove</strong> things about scripts.</p>
+<h4 id="pipelines-that-run-in-parallel-by-themselves">Pipelines that run in parallel by themselves<a class="h-anchor" href="#pipelines-that-run-in-parallel-by-themselves" aria-label="Link to this section">#</a></h4>
+<p><code>grep</code> can be cut into pieces: search each part and join the results. <code>sort</code> can too, if you merge at the end. <code>head</code> cannot. Systems such as PaSh use notes about each command to split a pipeline safely over many cores. The notes are the difficult part: commands have options that change everything, and nobody can annotate them all. Learning them by testing the command as a closed box is one idea being tried.</p>
+<h4 id="open-questions-to-work-on">Open questions to work on<a class="h-anchor" href="#open-questions-to-work-on" aria-label="Link to this section">#</a></h4>
 <ul>
-<li>Formal meaning of the shell</li>
-<li>Automatic parallel pipelines</li>
-<li>Reliability of operations scripts</li>
+<li>Can a tool say <strong>before</strong> a script runs which files it might delete?</li>
+<li>Which errors does <code>set -e</code> miss in real scripts, and how often?</li>
+<li>How do we make installation scripts safe to run twice?</li>
 </ul>
-<p><strong>A master&#39;s-size project:</strong> Collect fifty public scripts, find their most common mistakes and measure how many a checker finds.</p>
+<p><strong>A master&#39;s-size project:</strong> Collect fifty public scripts, find their most common mistakes and measure how many a checker finds. Label a sample by hand, with a second person, before you run any tool. Report both false alarms and misses.</p>
+<h2 id="project-a-backup-you-can-trust-step-by-step">Project: a backup you can trust, step by step<a class="h-anchor" href="#project-a-backup-you-can-trust-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>You will write a script that saves a folder and proves that the copy is good. For each step, <strong>try it yourself for ten minutes</strong>, then open the solution.</p>
+<p><strong>Step 1: make one archive.</strong> <code>tar -czf backup.tar.gz -C folder .</code> packs a folder into one file. Test it on a small folder that you can lose. How do you see what is inside?</p>
+<details class="answer"><summary>Show step 1</summary>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">mkdir</span> -p notes &amp;&amp; <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;buy tea&quot;</span> &gt; notes/list.txt
+tar -czf backup.tar.gz -C notes .
+tar -tzf backup.tar.gz | grep txt</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">./list.txt</code></pre></div>
+<p><code>-c</code> creates, <code>-t</code> lists, <code>-x</code> extracts. <code>-z</code> compresses and <code>-f</code> names the file. <code>-C</code> goes into the folder first.</p>
+</details>
+<p><strong>Step 2: what can go wrong?</strong> Make a list before you go on. The folder does not exist, the disk is full halfway, two backups start in the same second. For &quot;full halfway&quot;, think about this: when should the file get its final name?</p>
+<p><strong>Step 3: prove that the copy is good.</strong> A backup that was never read back is only a hope. <code>tar -xzOf archive ./name</code> prints one file from the archive without writing it to disk. How do you compare every file with the original?</p>
+<details class="answer"><summary>Show step 3</summary>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-built_in">mkdir</span> -p notes &amp;&amp; <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;buy tea&quot;</span> &gt; <span class="hljs-string">&quot;notes/to do.txt&quot;</span> &amp;&amp; <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;call Ravi&quot;</span> &gt; notes/calls.txt
+tar -czf backup.tar.gz -C notes .
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;changed later&quot;</span> &gt;&gt; notes/calls.txt
+<span class="hljs-keyword">while</span> IFS= <span class="hljs-built_in">read</span> -r -d <span class="hljs-string">&#x27;&#x27;</span> name; <span class="hljs-keyword">do</span>
+  <span class="hljs-keyword">if</span> tar -xzOf backup.tar.gz <span class="hljs-string">&quot;<span class="hljs-variable">$name</span>&quot;</span> | cmp -s - <span class="hljs-string">&quot;notes/<span class="hljs-variable">$name</span>&quot;</span>; <span class="hljs-keyword">then</span>
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;same    <span class="hljs-variable">$name</span>&quot;</span>
+  <span class="hljs-keyword">else</span>
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;differs <span class="hljs-variable">$name</span>&quot;</span>
+  <span class="hljs-keyword">fi</span>
+<span class="hljs-keyword">done</span> &lt; &lt;(<span class="hljs-built_in">cd</span> notes &amp;&amp; find . -<span class="hljs-built_in">type</span> f -print0 | <span class="hljs-built_in">sort</span> -z)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">differs ./calls.txt
+same    ./to do.txt</code></pre></div>
+<p><code>cmp</code> compares byte by byte. <code>-print0</code> and <code>read -d &#39;&#39;</code> keep names with spaces, and even line breaks, whole. <code>&lt; &lt;(...)</code> feeds the loop without a pipe, so its variables survive.</p>
+</details>
+<p><strong>Step 4: the whole script.</strong></p>
+<details class="answer"><summary>Show the whole script</summary>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># use: backup.sh FOLDER TARGET</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+<span class="hljs-function"><span class="hljs-title">die</span></span>() { <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;backup: $*&quot;</span> &gt;&amp;2; <span class="hljs-built_in">exit</span> 1; }
+
+<span class="hljs-function"><span class="hljs-title">check</span></span>() {  <span class="hljs-comment"># compare every file in the folder with the archive</span>
+  <span class="hljs-built_in">local</span> <span class="hljs-built_in">source</span>=<span class="hljs-variable">$1</span> archive=<span class="hljs-variable">$2</span> name n=0
+  <span class="hljs-keyword">while</span> IFS= <span class="hljs-built_in">read</span> -r -d <span class="hljs-string">&#x27;&#x27;</span> name; <span class="hljs-keyword">do</span>
+    tar -xzOf <span class="hljs-string">&quot;<span class="hljs-variable">$archive</span>&quot;</span> <span class="hljs-string">&quot;<span class="hljs-variable">$name</span>&quot;</span> | cmp -s - <span class="hljs-string">&quot;<span class="hljs-variable">$source</span>/<span class="hljs-variable">$name</span>&quot;</span> || die <span class="hljs-string">&quot;<span class="hljs-variable">$name</span> differs from the original&quot;</span>
+    n=$((n + <span class="hljs-number">1</span>))
+  <span class="hljs-keyword">done</span> &lt; &lt;(<span class="hljs-built_in">cd</span> -- <span class="hljs-string">&quot;<span class="hljs-variable">$source</span>&quot;</span> &amp;&amp; find . -<span class="hljs-built_in">type</span> f -print0)
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$n</span> files checked&quot;</span>
+}
+
+<span class="hljs-function"><span class="hljs-title">backup</span></span>() {
+  <span class="hljs-built_in">local</span> <span class="hljs-built_in">source</span>=<span class="hljs-variable">$1</span> target=<span class="hljs-variable">$2</span> stamp part final
+  [[ -d <span class="hljs-variable">$source</span> ]] || die <span class="hljs-string">&quot;no such folder: <span class="hljs-variable">$source</span>&quot;</span>
+  <span class="hljs-built_in">mkdir</span> -p -- <span class="hljs-string">&quot;<span class="hljs-variable">$target</span>&quot;</span>
+  stamp=$(<span class="hljs-built_in">date</span> +%Y%m%d-%H%M%S)-$$-<span class="hljs-variable">$RANDOM</span>
+  part=<span class="hljs-string">&quot;<span class="hljs-variable">$target</span>/.part-<span class="hljs-variable">$stamp</span>&quot;</span>
+  final=<span class="hljs-string">&quot;<span class="hljs-variable">$target</span>/backup-<span class="hljs-variable">$stamp</span>.tar.gz&quot;</span>
+  tar -czf <span class="hljs-string">&quot;<span class="hljs-variable">$part</span>&quot;</span> -C <span class="hljs-string">&quot;<span class="hljs-variable">$source</span>&quot;</span> .
+  check <span class="hljs-string">&quot;<span class="hljs-variable">$source</span>&quot;</span> <span class="hljs-string">&quot;<span class="hljs-variable">$part</span>&quot;</span>
+  <span class="hljs-built_in">mv</span> -- <span class="hljs-string">&quot;<span class="hljs-variable">$part</span>&quot;</span> <span class="hljs-string">&quot;<span class="hljs-variable">$final</span>&quot;</span>
+}
+
+<span class="hljs-keyword">if</span> (( <span class="hljs-variable">$#</span> == <span class="hljs-number">2</span> )); <span class="hljs-keyword">then</span>
+  backup <span class="hljs-string">&quot;<span class="hljs-variable">$1</span>&quot;</span> <span class="hljs-string">&quot;<span class="hljs-variable">$2</span>&quot;</span>
+<span class="hljs-keyword">else</span>  <span class="hljs-comment"># a demo in the current folder</span>
+  <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&quot;my notes/work&quot;</span>
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;buy tea&quot;</span> &gt; <span class="hljs-string">&quot;my notes/to do.txt&quot;</span>
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;finish report&quot;</span> &gt; <span class="hljs-string">&quot;my notes/work/list.txt&quot;</span>
+  backup <span class="hljs-string">&quot;my notes&quot;</span> copies
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;and milk&quot;</span> &gt;&gt; <span class="hljs-string">&quot;my notes/to do.txt&quot;</span>
+  backup <span class="hljs-string">&quot;my notes&quot;</span> copies
+  <span class="hljs-built_in">ls</span> copies | <span class="hljs-built_in">wc</span> -l | <span class="hljs-built_in">tr</span> -d <span class="hljs-string">&#x27; &#x27;</span>
+  (backup nothing copies) 2&gt;&amp;1 || <span class="hljs-literal">true</span>
+<span class="hljs-keyword">fi</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">2 files checked
+2 files checked
+2
+backup: no such folder: nothing</code></pre></div>
+<p>The archive is written under a hidden name, checked, and only then renamed. Renaming within one disk happens in one step, so a file called <code>backup-...</code> is always complete.</p>
+</details>
+<p><strong>Step 5: make it yours.</strong></p>
+<ol>
+<li>Beginner: print the size of the new backup with <code>du -h</code>.</li>
+<li>Confident: run it every night with <code>crontab -e</code>, and write the output to a log file. Then add a command that <strong>lists</strong> backups older than 30 days, and delete them by hand after a look.</li>
+<li>Advanced: stop two runs at the same time with <code>flock</code>, and write three Bats tests.</li>
+<li>Master&#39;s: copy only what changed (<code>rsync --link-dest</code>). Stop the script at a hundred random moments, and show that no broken backup is ever visible.</li>
+</ol>
+<h2 id="test-yourself">Test yourself<a class="h-anchor" href="#test-yourself" aria-label="Link to this section">#</a></h2>
+<div class="tutor" data-tutor="L:bash"><div class="tutor-plain"><h3>Moving around</h3><ol><li><p>Which command goes one folder up?</p><details class="answer"><summary>Show answer</summary><span><code>cd ..</code>. <code>cd ..</code> moves you up. <code>pwd</code> shows where you are.</span></details></li><li><p>What does <code>&gt;</code> do to a file that already has content?</p><details class="answer"><summary>Show answer</summary><span>It replaces the content. <code>&gt;</code> starts again from empty, <code>&gt;&gt;</code> adds.</span></details></li><li><p>How do you get back a file that you deleted in the terminal?</p><details class="answer"><summary>Show answer</summary><span>You do not, unless you have a backup. Deleting there is final. Look with <code>ls</code> first.</span></details></li></ol><h3>Values</h3><ol><li><p>What does <code>x = 5</code> do?</p><details class="answer"><summary>Show answer</summary><span>It looks for a command called <code>x</code>. Spaces separate words, so write <code>x=5</code>.</span></details></li><li><p>What does <code>echo $((7 / 2))</code> print?</p><details class="answer"><summary>Show answer</summary><span><code>3</code>. Whole numbers only.</span></details></li><li><p><code>word=&quot;shell&quot;</code>. What does <code>echo ${#word}</code> print?</p><details class="answer"><summary>Show answer</summary><span><code>5</code>. Five letters.</span></details></li></ol><h3>Pipes</h3><ol><li><p>Which sign sends output into the next command?</p><details class="answer"><summary>Show answer</summary><span><code>|</code>. A pipe connects output to input.</span></details></li><li><p>Why does <code>sort</code> stand before <code>uniq</code>?</p><details class="answer"><summary>Show answer</summary><span><code>uniq</code> only merges equal neighbours. It looks only at the line before.</span></details></li><li><p>After <code>cat f | while read -r l; do n=$((n+1)); done</code>, why is <code>n</code> unchanged?</p><details class="answer"><summary>Show answer</summary><span>The loop ran in a copy of the shell. In a subshell. Use <code>done &lt; f</code>.</span></details></li></ol><h3>Quoting</h3><ol><li><p><code>f=&quot;a b&quot;</code>. How many arguments does <code>ls $f</code> pass?</p><details class="answer"><summary>Show answer</summary><span><code>2</code>. It is split at the space.</span></details></li><li><p>What does <code>echo &#39;$HOME&#39;</code> print?</p><details class="answer"><summary>Show answer</summary><span><code>$HOME</code>. Single quotes switch off all special signs.</span></details></li><li><p>What does <code>&quot;${dir:?}&quot;</code> do if <code>dir</code> is empty?</p><details class="answer"><summary>Show answer</summary><span>It stops with an error. The script stops before the command runs with a wrong path.</span></details></li></ol><h3>Tests and output</h3><ol><li><p>Which exit status means success?</p><details class="answer"><summary>Show answer</summary><span><code>0</code>. 0 is success, 1 to 255 are failures.</span></details></li><li><p>Where do error messages normally go?</p><details class="answer"><summary>Show answer</summary><span>Output number 2. Messages use 2, so data on 1 stays clean.</span></details></li><li><p>How should you loop over all text files?</p><details class="answer"><summary>Show answer</summary><span><code>for f in *.txt</code>. The pattern gives whole names. Quotes would switch the pattern off.</span></details></li></ol><h3>Robust scripts</h3><ol><li><p>Which option treats an unset variable as an error?</p><details class="answer"><summary>Show answer</summary><span><code>-u</code>. <code>set -u</code> stops at the misspelt name.</span></details></li><li><p>When does a <code>trap &#39;...&#39; EXIT</code> run its command?</p><details class="answer"><summary>Show answer</summary><span>When the script ends, also after an error. It runs at the end in both cases. Only a forced kill cannot be caught.</span></details></li><li><p>Why write a backup under a temporary name first?</p><details class="answer"><summary>Show answer</summary><span>The final name then always means a complete file. Renaming on one disk is a single step, so nobody sees half a file.</span></details></li></ol></div><script type="application/json">{"topic":"Bash and shell","skills":[{"name":"Moving around","at":"find-your-way-around","qs":[{"id":"82c23a6f96","q":"Which command goes one folder up?","code":"","right":"","wrong":[],"typed":["cd .."],"hint":"Two dots stand for the folder above.","why":"\u003ccode>cd ..\u003c/code> moves you up. \u003ccode>pwd\u003c/code> shows where you are."},{"id":"3910001953","q":"What does \u003ccode>&gt;\u003c/code> do to a file that already has content?","code":"","right":"It replaces the content","wrong":["It adds to the end","It asks first"],"typed":[],"hint":"There is a second form with two signs. What would that one be for?","why":"\u003ccode>&gt;\u003c/code> starts again from empty, \u003ccode>&gt;&gt;\u003c/code> adds."},{"id":"4d63fa7568","q":"How do you get back a file that you deleted in the terminal?","code":"","right":"You do not, unless you have a backup","wrong":["From the bin","With the up arrow"],"typed":[],"hint":"Does the terminal use the desktop&#39;s bin?","why":"Deleting there is final. Look with \u003ccode>ls\u003c/code> first."}]},{"name":"Values","at":"names-for-values","qs":[{"id":"9a1e938712","q":"What does \u003ccode>x = 5\u003c/code> do?","code":"","right":"It looks for a command called \u003ccode>x\u003c/code>","wrong":["It stores 5 in \u003ccode>x\u003c/code>","It compares \u003ccode>x\u003c/code> with 5"],"typed":[],"hint":"What is the first word of a line?","why":"Spaces separate words, so write \u003ccode>x=5\u003c/code>."},{"id":"b0fd876590","q":"What does \u003ccode>echo $((7 / 2))\u003c/code> print?","code":"","right":"","wrong":[],"typed":["3"],"hint":"Which numbers can the shell calculate with?","why":"Whole numbers only."},{"id":"caf1596570","q":"\u003ccode>word=&quot;shell&quot;\u003c/code>. What does \u003ccode>echo ${#word}\u003c/code> print?","code":"","right":"","wrong":[],"typed":["5"],"hint":"The \u003ccode>#\u003c/code> inside the brackets asks how long it is.","why":"Five letters."}]},{"name":"Pipes","at":"connect-commands-with-pipes","qs":[{"id":"5d84faf182","q":"Which sign sends output into the next command?","code":"","right":"","wrong":[],"typed":["|","pipe"],"hint":"It looks like a standing line.","why":"A pipe connects output to input."},{"id":"5d6121f3b0","q":"Why does \u003ccode>sort\u003c/code> stand before \u003ccode>uniq\u003c/code>?","code":"","right":"\u003ccode>uniq\u003c/code> only merges equal neighbours","wrong":["\u003ccode>uniq\u003c/code> needs numbers","\u003ccode>sort\u003c/code> removes empty lines"],"typed":[],"hint":"What does \u003ccode>uniq\u003c/code> compare each line with?","why":"It looks only at the line before."},{"id":"79634ffa5a","q":"After \u003ccode>cat f | while read -r l; do n=$((n+1)); done\u003c/code>, why is \u003ccode>n\u003c/code> unchanged?","code":"","right":"The loop ran in a copy of the shell","wrong":["\u003ccode>read\u003c/code> resets \u003ccode>n\u003c/code>","\u003ccode>n\u003c/code> is text"],"typed":[],"hint":"Where does each part of a pipe run?","why":"In a subshell. Use \u003ccode>done &lt; f\u003c/code>."}]},{"name":"Quoting","at":"quote-every-variable","qs":[{"id":"490186173d","q":"\u003ccode>f=&quot;a b&quot;\u003c/code>. How many arguments does \u003ccode>ls $f\u003c/code> pass?","code":"","right":"","wrong":[],"typed":["2","two"],"hint":"What happens to a value without quotes?","why":"It is split at the space."},{"id":"997737aa80","q":"What does \u003ccode>echo &#39;$HOME&#39;\u003c/code> print?","code":"","right":"","wrong":[],"typed":["$HOME"],"hint":"Which kind of quotes are these?","why":"Single quotes switch off all special signs."},{"id":"0a3e95d11e","q":"What does \u003ccode>&quot;${dir:?}&quot;\u003c/code> do if \u003ccode>dir\u003c/code> is empty?","code":"","right":"It stops with an error","wrong":["It uses the current folder","It uses \u003ccode>?\u003c/code>"],"typed":[],"hint":"Would you want a script to go on with an empty folder name?","why":"The script stops before the command runs with a wrong path."}]},{"name":"Tests and output","at":"tests-and-loops","qs":[{"id":"c25540f510","q":"Which exit status means success?","code":"","right":"","wrong":[],"typed":["0","zero"],"hint":"There is one way to succeed and many to fail.","why":"0 is success, 1 to 255 are failures."},{"id":"8d5eb3544d","q":"Where do error messages normally go?","code":"","right":"Output number 2","wrong":["Output number 1","A log file"],"typed":[],"hint":"Why does \u003ccode>2&gt;\u003c/code> exist?","why":"Messages use 2, so data on 1 stays clean."},{"id":"3a3e9cd774","q":"How should you loop over all text files?","code":"","right":"\u003ccode>for f in *.txt\u003c/code>","wrong":["\u003ccode>for f in $(ls *.txt)\u003c/code>","\u003ccode>for f in &quot;*.txt&quot;\u003c/code>"],"typed":[],"hint":"Which one survives a name with a space, and is still expanded?","why":"The pattern gives whole names. Quotes would switch the pattern off."}]},{"name":"Robust scripts","at":"fail-loudly-clean-up-always","qs":[{"id":"c1bd4be8a9","q":"Which option treats an unset variable as an error?","code":"","right":"","wrong":[],"typed":["-u","set -u","u","nounset"],"hint":"It is the first letter of &quot;unset&quot;.","why":"\u003ccode>set -u\u003c/code> stops at the misspelt name."},{"id":"25f3b5238b","q":"When does a \u003ccode>trap &#39;...&#39; EXIT\u003c/code> run its command?","code":"","right":"When the script ends, also after an error","wrong":["At once","Only when all went well"],"typed":[],"hint":"Why would you want to clean up after a failure too?","why":"It runs at the end in both cases. Only a forced kill cannot be caught."},{"id":"742cd5cd63","q":"Why write a backup under a temporary name first?","code":"","right":"The final name then always means a complete file","wrong":["It is faster","It saves space"],"typed":[],"hint":"What would another program see if the disk filled up halfway?","why":"Renaming on one disk is a single step, so nobody sees half a file."}]}]}</script></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
@@ -107,7 +343,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1989.html">1989</a></dd></div><div><dt>Made by</dt><dd>Brian Fox, following Stephen Bourne&#39;s shell</dd></div><div><dt>Types</dt><dd>untyped, all text</dd></div><div><dt>How it runs</dt><dd>interpreted</dd></div><div><dt>Files</dt><dd><code>.sh</code></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#open-a-shell">Open a shell</a></li><li class="toc-4"><a href="#find-your-way-around">Find your way around</a></li><li class="toc-4"><a href="#names-for-values">Names for values</a></li><li class="toc-4"><a href="#connect-commands-with-pipes">Connect commands with pipes</a></li><li class="toc-4"><a href="#your-first-script">Your first script</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#quote-every-variable">Quote every variable</a></li><li class="toc-4"><a href="#tests-and-loops">Tests and loops</a></li><li class="toc-4"><a href="#where-output-goes">Where output goes</a></li><li class="toc-4"><a href="#read-a-file-line-by-line">Read a file line by line</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#fail-loudly-clean-up-always">Fail loudly, clean up always</a></li><li class="toc-4"><a href="#arrays">Arrays</a></li><li class="toc-4"><a href="#do-several-things-at-once">Do several things at once</a></li><li class="toc-4"><a href="#check-your-scripts">Check your scripts</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#small-programs-one-agreement">Small programs, one agreement</a></li><li class="toc-4"><a href="#what-does-a-script-mean">What does a script mean?</a></li><li class="toc-4"><a href="#pipelines-that-run-in-parallel-by-themselves">Pipelines that run in parallel by themselves</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-a-backup-you-can-trust-step-by-step">Project: a backup you can trust, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1989.html">1989</a></dd></div><div><dt>Made by</dt><dd>Brian Fox, following Stephen Bourne&#39;s shell</dd></div><div><dt>Types</dt><dd>untyped, all text</dd></div><div><dt>How it runs</dt><dd>interpreted</dd></div><div><dt>Files</dt><dd><code>.sh</code></dd></div></dl>
 <h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/mlops.html" data-book="F:mlops" title="Keeping AI models healthy after launch."><span class="chip-title">MLOps</span></a><a class="chip chip-topic" href="../fields/cloud.html" data-book="F:cloud" title="Renting computers by the minute instead of buying them."><span class="chip-title">Cloud computing</span></a><a class="chip chip-topic" href="../fields/devops.html" data-book="F:devops" title="Getting code from a laptop to users quickly and safely."><span class="chip-title">DevOps</span></a><a class="chip chip-topic" href="../fields/sre.html" data-book="F:sre" title="Keeping large services running, using engineering rather than heroics."><span class="chip-title">Site reliability engineering</span></a><a class="chip chip-topic" href="../fields/mobile-devops.html" data-book="F:mobile-devops" title="Building, signing and releasing phone apps without the stress."><span class="chip-title">Mobile DevOps</span></a><a class="chip chip-topic" href="../fields/ethical-hacking.html" data-book="F:ethical-hacking" title="Breaking in with permission, so the owner can fix it."><span class="chip-title">Ethical hacking and penetration testing</span></a><a class="chip chip-topic" href="../fields/digital-forensics.html" data-book="F:digital-forensics" title="Working out what happened after an attack."><span class="chip-title">Digital forensics and incident response</span></a><a class="chip chip-topic" href="../fields/version-control.html" data-book="F:version-control" title="A time machine and a shared workspace for code."><span class="chip-title">Git and version control</span></a><a class="chip chip-topic" href="../fields/bioinformatics.html" data-book="F:bioinformatics" title="Reading the code of life with computer code."><span class="chip-title">Bioinformatics</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/python.html" data-book="L:python" title="Reads almost like English, and is the first language of AI and data."><span class="chip-title">Python</span></a><a class="chip chip-topic" href="../languages/javascript.html" data-book="L:javascript" title="The language built into every web browser."><span class="chip-title">JavaScript</span></a><a class="chip chip-topic" href="../languages/typescript.html" data-book="L:typescript" title="JavaScript with labels that catch mistakes before the page loads."><span class="chip-title">TypeScript</span></a><a class="chip chip-topic" href="../languages/ruby.html" data-book="L:ruby" title="A language designed to make programmers happy."><span class="chip-title">Ruby</span></a><a class="chip chip-topic" href="../languages/php.html" data-book="L:php" title="Mix a little code into a web page and the server fills in the rest."><span class="chip-title">PHP</span></a><a class="chip chip-topic" href="../languages/perl.html" data-book="L:perl" title="The text-processing workhorse of early web and Unix work."><span class="chip-title">Perl</span></a><a class="chip chip-topic" href="../languages/lua.html" data-book="L:lua" title="A tiny language that lives inside other programs."><span class="chip-title">Lua</span></a><a class="chip chip-topic" href="../languages/powershell.html" data-book="L:powershell" title="A shell that passes real objects between commands instead of plain text."><span class="chip-title">PowerShell</span></a><a class="chip chip-topic" href="../languages/awk.html" data-book="L:awk" title="One-line programs for text arranged in columns."><span class="chip-title">AWK</span></a><a class="chip chip-topic" href="../languages/tcl.html" data-book="L:tcl" title="A simple command language for controlling other tools."><span class="chip-title">Tcl</span></a><a class="chip chip-topic" href="../languages/groovy.html" data-book="L:groovy" title="A relaxed, script-like cousin of Java."><span class="chip-title">Groovy</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-M" href="../books/M0.html" data-book="M0">

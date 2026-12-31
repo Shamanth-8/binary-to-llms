@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=f6b85dfd97">
+<link rel="stylesheet" href="../assets/style.css?v=21b238837a">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
-<script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script defer src="../assets/app.js?v=2722b4e881"></script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/go.html" data-prev="languages/java.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -44,8 +44,9 @@
 <article class="topic-page">
 <header class="topic-head"><h1>C#</h1><p class="lead">Microsoft&#39;s general-purpose language, and the language of the Unity game engine.</p></header>
 <nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p class="climb-tutor"><a class="btn btn-accent" href="#test-yourself">Find my level</a> Already know some C#? Five questions tell you where to start.</p>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>C# (say &quot;C sharp&quot;) began close to Java and then grew its own ideas, such as LINQ for querying any list as if it were a database, and async and await for waiting without freezing. It runs on .NET, which is open source and works on Windows, Linux and Mac.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A very large share of mobile and indie games are made in Unity, whose scripts are written in C#.</p>
 </blockquote>
@@ -72,34 +73,315 @@
 <li>Many ways to do the same thing</li>
 </ul>
 <h2 id="your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level<a class="h-anchor" href="#your-path-from-zero-to-masters-level" aria-label="Link to this section">#</a></h2>
-<p>Take one level at a time. Move up when you can do everything in a level without looking it up.</p>
+<p>This page is a complete course. You need no other page and no earlier knowledge. Read one lesson, type its code yourself, and answer each &quot;Predict&quot; question before you open the answer. Guessing first, even wrongly, is what makes it stick.</p>
 <h3 id="level-1-beginner">Level 1: Beginner<a class="h-anchor" href="#level-1-beginner" aria-label="Link to this section">#</a></h3>
+<h4 id="run-your-first-program">Run your first program<a class="h-anchor" href="#run-your-first-program" aria-label="Link to this section">#</a></h4>
 <ol>
-<li>Install it and run the example above</li>
-<li>Change one line, guess what will happen, then run it again</li>
-<li>Learn variables, choices, loops and functions</li>
-<li>Read three error messages slowly and fix what they point at</li>
+<li>Install the <strong>.NET SDK</strong> from dotnet.microsoft.com. It works on Windows, Mac and Linux.</li>
+<li>Open a terminal and type these three lines. They make a project folder, enter it and run it.</li>
 </ol>
-<p><strong>Build this first:</strong> A text adventure with three rooms.</p>
+<div class="code-block" data-lang="Terminal"><pre><code class="hljs language-bash">dotnet new console -o Hello
+<span class="hljs-built_in">cd</span> Hello
+dotnet run</code></pre></div>
+<ol start="3">
+<li>Open <code>Program.cs</code> in any editor. Replace what is there with this line, save, and type <code>dotnet run</code> again.</li>
+</ol>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp">Console.WriteLine(<span class="hljs-string">&quot;Hello&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hello</code></pre></div>
+<p><code>Console.WriteLine</code> shows a line of text. The quotes say &quot;this is text&quot;, and the semicolon ends the instruction. Each example on this page is a complete <code>Program.cs</code>.</p>
+<h4 id="values-and-names">Values and names<a class="h-anchor" href="#values-and-names" aria-label="Link to this section">#</a></h4>
+<p>A <strong>variable</strong> is a named box for a value. Each box has a <strong>type</strong> that never changes. <code>var</code> means &quot;work out the type from the value&quot;.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A form has a box marked &quot;Age&quot; and one marked &quot;Name&quot;. Nobody lets you write your name in the age box. C# checks this before the program runs.</p>
+</blockquote>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-built_in">int</span> price = <span class="hljs-number">40</span>;
+<span class="hljs-built_in">decimal</span> rate = <span class="hljs-number">0.18</span>m;
+<span class="hljs-built_in">string</span> name = <span class="hljs-string">&quot;Asha&quot;</span>;
+<span class="hljs-built_in">bool</span> member = <span class="hljs-literal">true</span>;
+<span class="hljs-keyword">var</span> total = price * <span class="hljs-number">3</span>;
+price = <span class="hljs-number">99</span>;
+Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{name}</span> pays <span class="hljs-subst">{total}</span>, member: <span class="hljs-subst">{member}</span>, rate <span class="hljs-subst">{rate}</span>&quot;</span>);
+Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{<span class="hljs-number">7</span> / <span class="hljs-number">2</span>}</span> and <span class="hljs-subst">{<span class="hljs-number">7</span> / <span class="hljs-number">2.0</span>}</span>&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Asha pays 120, member: True, rate 0.18
+3 and 3.5</code></pre></div>
+<p><code>int</code> is a whole number, <code>double</code> a decimal, <code>decimal</code> (with an <code>m</code>) an exact decimal for money, <code>string</code> text, <code>bool</code> true or false. A <code>$</code> before the quotes lets you put values in curly brackets.</p>
+<p><strong>Predict:</strong> <code>total</code> was worked out before <code>price</code> became 99. What is <code>total</code> now? <details class="answer"><summary>Show answer</summary><span>still 120. Instructions run once, from top to bottom, and nothing is recalculated.</span></details></p>
+<h4 id="choices-and-loops">Choices and loops<a class="h-anchor" href="#choices-and-loops" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-built_in">int</span>[] marks = [<span class="hljs-number">35</span>, <span class="hljs-number">72</span>, <span class="hljs-number">95</span>];
+<span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> m <span class="hljs-keyword">in</span> marks)
+{
+    <span class="hljs-keyword">if</span> (m &gt;= <span class="hljs-number">90</span>)
+    {
+        Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{m}</span> excellent&quot;</span>);
+    }
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (m &gt;= <span class="hljs-number">50</span>)
+    {
+        Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{m}</span> pass&quot;</span>);
+    }
+    <span class="hljs-keyword">else</span>
+    {
+        Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{m}</span> try again&quot;</span>);
+    }
+}
+<span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">3</span>; i &gt; <span class="hljs-number">0</span>; i--) Console.Write(<span class="hljs-string">$&quot;<span class="hljs-subst">{i}</span> &quot;</span>);
+Console.WriteLine(<span class="hljs-string">&quot;go&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">35 try again
+72 pass
+95 excellent
+3 2 1 go</code></pre></div>
+<p><code>foreach</code> walks through a collection. The <code>for</code> line has three parts: start, continue while, step. Compare with <code>==</code>. Join tests with <code>&amp;&amp;</code> (and), <code>||</code> (or), <code>!</code> (not).</p>
+<p><strong>Predict:</strong> if you test <code>m &gt;= 50</code> first, what does 95 print? <details class="answer"><summary>Show answer</summary><span>&quot;pass&quot;. The first true branch wins.</span></details></p>
+<h4 id="methods">Methods<a class="h-anchor" href="#methods" aria-label="Link to this section">#</a></h4>
+<p>A <strong>method</strong> is a named piece of work. State the type of what goes in and of what comes out.</p>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-function"><span class="hljs-built_in">decimal</span> <span class="hljs-title">WithTax</span>(<span class="hljs-params"><span class="hljs-built_in">decimal</span> price, <span class="hljs-built_in">decimal</span> rate = <span class="hljs-number">0.18</span>m</span>)</span> =&gt; price * (<span class="hljs-number">1</span> + rate);
+
+<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Greet</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> who</span>)</span>
+{
+    Console.WriteLine(<span class="hljs-string">$&quot;Hi <span class="hljs-subst">{who}</span>&quot;</span>);
+}
+
+Greet(<span class="hljs-string">&quot;Ravi&quot;</span>);
+Console.WriteLine(WithTax(<span class="hljs-number">100</span>));
+Console.WriteLine(WithTax(<span class="hljs-number">100</span>, rate: <span class="hljs-number">0.05</span>m));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Hi Ravi
+118.00
+105.00</code></pre></div>
+<p><code>void</code> means &quot;gives nothing back&quot;. <code>=&gt;</code> is short for a body with one <code>return</code>.</p>
+<h4 id="lists-and-dictionaries">Lists and dictionaries<a class="h-anchor" href="#lists-and-dictionaries" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> fruits = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">string</span>&gt; { <span class="hljs-string">&quot;mango&quot;</span>, <span class="hljs-string">&quot;apple&quot;</span> };
+fruits.Add(<span class="hljs-string">&quot;banana&quot;</span>);
+Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{fruits[<span class="hljs-number">0</span>]}</span> <span class="hljs-subst">{fruits[^<span class="hljs-number">1</span>]}</span> <span class="hljs-subst">{fruits.Count}</span>&quot;</span>);
+
+<span class="hljs-keyword">var</span> stock = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">int</span>&gt; { [<span class="hljs-string">&quot;mango&quot;</span>] = <span class="hljs-number">12</span> };
+stock[<span class="hljs-string">&quot;apple&quot;</span>] = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">if</span> (stock.TryGetValue(<span class="hljs-string">&quot;grape&quot;</span>, <span class="hljs-keyword">out</span> <span class="hljs-keyword">var</span> amount)) Console.WriteLine(amount);
+<span class="hljs-keyword">else</span> Console.WriteLine(<span class="hljs-string">&quot;no grapes&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">mango banana 3
+no grapes</code></pre></div>
+<p>Counting starts at 0, and <code>^1</code> means &quot;first from the end&quot;. <code>stock[&quot;grape&quot;]</code> would throw a <code>KeyNotFoundException</code>, so ask with <code>TryGetValue</code>.</p>
+<h4 id="nothing-and-the-question-mark">Nothing, and the question mark<a class="h-anchor" href="#nothing-and-the-question-mark" aria-label="Link to this section">#</a></h4>
+<p><code>null</code> means &quot;no value&quot;. With nullable checking on (the default in new projects), <code>string</code> promises there is text and <code>string?</code> admits there may be none. The compiler warns you if you forget to check.</p>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-built_in">string</span>? nickname = <span class="hljs-literal">null</span>;
+Console.WriteLine(nickname?.Length ?? <span class="hljs-number">0</span>);
+Console.WriteLine(nickname ?? <span class="hljs-string">&quot;no nickname&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">0
+no nickname</code></pre></div>
+<p><code>?.</code> stops if the left side is null, and <code>??</code> supplies something else.</p>
+<p><strong>Predict:</strong> what does <code>nickname.Length</code> do? <details class="answer"><summary>Show answer</summary><span>the compiler warns you, and if you run it anyway, you get a <code>NullReferenceException</code>.</span></details></p>
+<p><strong>You are ready for level 2 when</strong> you can write, without looking, a method that takes a list of numbers and returns the largest.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Classes, records and collections</li>
-<li>Query data with LINQ</li>
-<li>Use async and await</li>
-</ul>
+<h4 id="classes-and-records">Classes and records<a class="h-anchor" href="#classes-and-records" aria-label="Link to this section">#</a></h4>
+<p>A <strong>class</strong> joins data with the methods that guard it. A <strong>record</strong> is for plain data and compares by content.</p>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> a = <span class="hljs-keyword">new</span> Account(<span class="hljs-string">&quot;Asha&quot;</span>);
+a.Deposit(<span class="hljs-number">500</span>);
+Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{a.Owner}</span> <span class="hljs-subst">{a.Balance}</span>&quot;</span>);
+
+<span class="hljs-keyword">var</span> p = <span class="hljs-keyword">new</span> Point(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>);
+Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{p == <span class="hljs-keyword">new</span> Point(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>)}</span> <span class="hljs-subst">{p <span class="hljs-keyword">with</span> { Y = <span class="hljs-number">9</span> }</span>}&quot;</span>);
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">Account</span>(<span class="hljs-title">string</span> <span class="hljs-title">owner</span>)
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Owner { <span class="hljs-keyword">get</span>; } = owner;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">decimal</span> Balance { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; }
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Deposit</span>(<span class="hljs-params"><span class="hljs-built_in">decimal</span> amount</span>)</span>
+    {
+        <span class="hljs-keyword">if</span> (amount &lt;= <span class="hljs-number">0</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> ArgumentOutOfRangeException(<span class="hljs-keyword">nameof</span>(amount));
+        Balance += amount;
+    }
+}
+
+<span class="hljs-keyword">record</span> <span class="hljs-title">Point</span>(<span class="hljs-title">int</span> <span class="hljs-title">X</span>, <span class="hljs-title">int</span> <span class="hljs-title">Y</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Asha 500
+True Point { X = 1, Y = 9 }</code></pre></div>
+<p><code>Balance { get; private set; }</code> is a <strong>property</strong>: anyone may read it, only the class may change it. <code>with</code> makes a changed copy.</p>
+<h4 id="ask-questions-with-linq">Ask questions with LINQ<a class="h-anchor" href="#ask-questions-with-linq" aria-label="Link to this section">#</a></h4>
+<p><strong>LINQ</strong> is a set of methods that work on any collection, much like a database query.</p>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> sales = <span class="hljs-keyword">new</span>[] { (Item: <span class="hljs-string">&quot;pen&quot;</span>, Qty: <span class="hljs-number">3</span>, Price: <span class="hljs-number">10</span>), (Item: <span class="hljs-string">&quot;book&quot;</span>, Qty: <span class="hljs-number">1</span>, Price: <span class="hljs-number">250</span>), (Item: <span class="hljs-string">&quot;pen&quot;</span>, Qty: <span class="hljs-number">2</span>, Price: <span class="hljs-number">10</span>) };
+
+<span class="hljs-keyword">var</span> totals = sales
+    .GroupBy(s =&gt; s.Item)
+    .Select(g =&gt; <span class="hljs-keyword">new</span> { Item = g.Key, Total = g.Sum(s =&gt; s.Qty * s.Price) })
+    .OrderByDescending(x =&gt; x.Total);
+
+<span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> t <span class="hljs-keyword">in</span> totals) Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{t.Item}</span>: <span class="hljs-subst">{t.Total}</span>&quot;</span>);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">book: 250
+pen: 50</code></pre></div>
+<p><code>Where</code> keeps some, <code>Select</code> changes each, <code>GroupBy</code> makes piles. <code>s =&gt; s.Item</code> is a <strong>lambda</strong>, a small function without a name.</p>
+<p><strong>Predict:</strong> you build a query over a list, then add an item to the list, then loop over the query. Is the new item included? <details class="answer"><summary>Show answer</summary><span>yes. A query is only a description and runs when you loop. Add <code>.ToList()</code> to take a snapshot.</span></details></p>
+<h4 id="waiting-without-freezing">Waiting without freezing<a class="h-anchor" href="#waiting-without-freezing" aria-label="Link to this section">#</a></h4>
+<p><code>await</code> pauses one method until something slow is done, and gives the thread back in the meantime. That is how an app stays responsive while it downloads.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> You put a load in the washing machine and go cooking. You do not stand in front of it for an hour.</p>
+</blockquote>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-function"><span class="hljs-keyword">async</span> Task&lt;<span class="hljs-built_in">string</span>&gt; <span class="hljs-title">Cook</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> dish, <span class="hljs-built_in">int</span> ms</span>)</span>
+{
+    <span class="hljs-keyword">await</span> Task.Delay(ms);
+    <span class="hljs-keyword">return</span> <span class="hljs-string">$&quot;<span class="hljs-subst">{dish}</span> ready&quot;</span>;
+}
+
+<span class="hljs-keyword">var</span> tea = Cook(<span class="hljs-string">&quot;tea&quot;</span>, <span class="hljs-number">20</span>);
+<span class="hljs-keyword">var</span> rice = Cook(<span class="hljs-string">&quot;rice&quot;</span>, <span class="hljs-number">40</span>);
+<span class="hljs-built_in">string</span>[] done = <span class="hljs-keyword">await</span> Task.WhenAll(rice, tea);
+Console.WriteLine(<span class="hljs-built_in">string</span>.Join(<span class="hljs-string">&quot;, &quot;</span>, done));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">rice ready, tea ready</code></pre></div>
+<p>Both started before either was awaited, so the total is about 40 ms and not 60. <code>WhenAll</code> keeps the order you gave. Avoid <code>.Result</code> and <code>.Wait()</code>: they block the thread and can lock up an app with windows.</p>
+<h4 id="errors-files-and-tests">Errors, files and tests<a class="h-anchor" href="#errors-files-and-tests" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> path = Path.GetTempFileName();
+File.WriteAllLines(path, [<span class="hljs-string">&quot;72&quot;</span>, <span class="hljs-string">&quot;absent&quot;</span>, <span class="hljs-string">&quot;95&quot;</span>]);
+<span class="hljs-keyword">var</span> sum = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> line <span class="hljs-keyword">in</span> File.ReadLines(path))
+{
+    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">int</span>.TryParse(line, <span class="hljs-keyword">out</span> <span class="hljs-keyword">var</span> n)) sum += n;
+    <span class="hljs-keyword">else</span> Console.WriteLine(<span class="hljs-string">$&quot;Skipped: <span class="hljs-subst">{line}</span>&quot;</span>);
+}
+Console.WriteLine(sum);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Skipped: absent
+167</code></pre></div>
+<p>For bad input that you expect, use the <code>Try</code> methods. Use <code>try</code> and <code>catch</code> for what you cannot prevent, such as a full disk. Put <code>using</code> before things that must be closed: <code>using var file = File.OpenRead(path);</code> closes it at the end of the block. <code>dotnet new xunit</code> makes a test project, and <code>dotnet test</code> runs it.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
-<ul>
-<li>Memory and spans</li>
-<li>Source generators</li>
-<li>Profile a service</li>
-</ul>
+<h4 id="values-and-references">Values and references<a class="h-anchor" href="#values-and-references" aria-label="Link to this section">#</a></h4>
+<p>A <code>class</code> lives on the heap, and variables hold a reference to it. A <code>struct</code> is the value itself and is copied on each assignment.</p>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> c1 = <span class="hljs-keyword">new</span> C(); <span class="hljs-keyword">var</span> c2 = c1; c2.N = <span class="hljs-number">5</span>;
+<span class="hljs-keyword">var</span> s1 = <span class="hljs-keyword">new</span> S(); <span class="hljs-keyword">var</span> s2 = s1; s2.N = <span class="hljs-number">5</span>;
+Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{c1.N}</span> <span class="hljs-subst">{s1.N}</span>&quot;</span>);
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">C</span> { <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> N; }
+<span class="hljs-keyword">struct</span> S { <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> N; }</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">5 0</code></pre></div>
+<p>Small structs avoid work for the garbage collector. Large ones cost time to copy. Make them <code>readonly struct</code>, and a whole group of surprises disappears.</p>
+<h4 id="spans">Spans<a class="h-anchor" href="#spans" aria-label="Link to this section">#</a></h4>
+<p>A <code>Span&lt;T&gt;</code> is a window onto memory that already exists: part of an array, a string or the stack. Cutting text into spans creates no new strings.</p>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp">ReadOnlySpan&lt;<span class="hljs-built_in">char</span>&gt; line = <span class="hljs-string">&quot;2026-03-15&quot;</span>;
+<span class="hljs-built_in">int</span> year = <span class="hljs-built_in">int</span>.Parse(line[.<span class="hljs-number">.4</span>]);
+<span class="hljs-built_in">int</span> day = <span class="hljs-built_in">int</span>.Parse(line[^<span class="hljs-number">2.</span>.]);
+Console.WriteLine(year + day);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">2041</code></pre></div>
+<p>A span may only live on the stack, so it cannot be a field of a class or survive an <code>await</code>. The compiler enforces this: otherwise the window could outlive what it looks at.</p>
+<h4 id="threads-and-shared-data">Threads and shared data<a class="h-anchor" href="#threads-and-shared-data" aria-label="Link to this section">#</a></h4>
+<p><code>count++</code> is three steps, so two threads can lose an update. Protect shared data with <code>lock</code>, or use <code>Interlocked</code> for one number.</p>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-built_in">int</span> count = <span class="hljs-number">0</span>;
+Parallel.For(<span class="hljs-number">0</span>, <span class="hljs-number">100</span>_000, _ =&gt; Interlocked.Increment(<span class="hljs-keyword">ref</span> count));
+Console.WriteLine(count);</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">100000</code></pre></div>
+<p><code>async</code> is about waiting, <code>Parallel</code> is about calculating on several cores. Do not mix them up. You cannot <code>await</code> inside a <code>lock</code>: use <code>SemaphoreSlim</code> there.</p>
+<h4 id="measure">Measure<a class="h-anchor" href="#measure" aria-label="Link to this section">#</a></h4>
+<p>Use BenchmarkDotNet for small pieces and <code>dotnet-trace</code> or <code>dotnet-counters</code> for a running service. Always measure a Release build. Look at allocations first: less garbage is often the easiest win. Source generators, which write code while compiling, can replace slow reflection, for example in JSON.</p>
 <h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<p>Here you stop asking &quot;how do I use it?&quot; and ask &quot;why does it behave like this, and could it be different?&quot;</p>
+<h4 id="the-theory-behind-linq">The theory behind LINQ<a class="h-anchor" href="#the-theory-behind-linq" aria-label="Link to this section">#</a></h4>
+<p><code>Select</code>, <code>Where</code> and <code>SelectMany</code> are not a random set. They are the operations of a <strong>monad</strong>, a structure from category theory that Haskell uses for the same purpose. If a type has a well-behaved <code>SelectMany</code>, the <code>from ... select</code> syntax works on it, even if it is not a collection. The laws matter in practice: they are what allows a query to be rearranged without changing its answer.</p>
+<p>The second idea is the <strong>expression tree</strong>. If a lambda is assigned to <code>Expression&lt;Func&lt;...&gt;&gt;</code>, the compiler keeps it as data instead of compiling it:</p>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> System.Linq.Expressions;
+
+Expression&lt;Func&lt;<span class="hljs-built_in">int</span>, <span class="hljs-built_in">bool</span>&gt;&gt; big = n =&gt; n &gt; <span class="hljs-number">10</span>;
+<span class="hljs-keyword">var</span> body = (BinaryExpression)big.Body;
+Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{body.NodeType}</span> <span class="hljs-subst">{body.Right}</span>&quot;</span>);
+Console.WriteLine(big.Compile()(<span class="hljs-number">12</span>));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">GreaterThan 10
+True</code></pre></div>
+<p>A library can read that tree and write SQL from it. So one query text can run in memory or on a database server. The 2006 paper on the reading list presents this joining of worlds. Its weak spot is that not every C# expression has an SQL meaning, and you learn that only while running.</p>
+<h4 id="what-await-becomes">What await becomes<a class="h-anchor" href="#what-await-becomes" aria-label="Link to this section">#</a></h4>
+<p>The compiler turns an <code>async</code> method into a <strong>state machine</strong>: a struct with one numbered state per <code>await</code> and the local variables as fields. If the awaited work is already finished, it simply goes on, with no allocation. If not, the struct moves to the heap, and the rest is registered as a callback. This explains the costs, and why <code>ValueTask</code> exists. Other languages chose differently: Go and Java have cheap threads and need no <code>async</code> marks at all. Compare what each choice does to libraries, stack traces and beginners.</p>
+<h4 id="the-runtime">The runtime<a class="h-anchor" href="#the-runtime" aria-label="Link to this section">#</a></h4>
+<p>The JIT compiles each method quickly first and again, better, when it is hot. With <strong>dynamic PGO</strong> the first version collects a profile, for example which class usually stands behind an interface call, and the second version inlines a guess with a check. Generics are kept at run time, unlike in Java: <code>List&lt;int&gt;</code> has its own machine code and stores plain ints. All reference types share one version.</p>
+<h4 id="open-questions-to-work-on">Open questions to work on<a class="h-anchor" href="#open-questions-to-work-on" aria-label="Link to this section">#</a></h4>
 <ul>
-<li>Query theory behind LINQ</li>
-<li>Runtime internals</li>
-<li>Language design</li>
+<li>Which expressions in real programs cannot be translated to SQL, and could the compiler warn about them?</li>
+<li>What does marking code <code>async</code> cost a large project, in speed and in people&#39;s time?</li>
+<li>Could escape analysis make most hand-written structs and spans unnecessary?</li>
 </ul>
-<p><strong>A master&#39;s-size project:</strong> Write your own LINQ provider for a small data source and compare its queries with hand-written ones.</p>
+<p><strong>A master&#39;s-size project:</strong> Write your own LINQ provider for a small data source and compare its queries with hand-written ones. State which subset of queries you support, and prove or test that the result always equals LINQ in memory.</p>
+<h2 id="project-a-quiz-game-step-by-step">Project: a quiz game, step by step<a class="h-anchor" href="#project-a-quiz-game-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>You will build a quiz that mixes its questions, keeps score and explains mistakes. For each step, <strong>try it yourself for ten minutes</strong>, then open the solution.</p>
+<p><strong>Step 1: one question.</strong> It has a text, some choices, and the right one. How do you store which choice is right, so that mixing the choices later cannot break it?</p>
+<details class="answer"><summary>Show step 1</summary>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> q = <span class="hljs-keyword">new</span> Question(<span class="hljs-string">&quot;2 + 2?&quot;</span>, <span class="hljs-string">&quot;4&quot;</span>, [<span class="hljs-string">&quot;3&quot;</span>, <span class="hljs-string">&quot;5&quot;</span>]);
+Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{q.Text}</span> <span class="hljs-subst">{q.IsRight(<span class="hljs-string">&quot;4&quot;</span>)}</span> <span class="hljs-subst">{q.IsRight(<span class="hljs-string">&quot;5&quot;</span>)}</span>&quot;</span>);
+
+<span class="hljs-keyword">record</span> <span class="hljs-title">Question</span>(<span class="hljs-title">string</span> <span class="hljs-title">Text</span>, <span class="hljs-title">string</span> <span class="hljs-title">Answer</span>, <span class="hljs-title">string</span>[] <span class="hljs-title">Wrong</span>)
+{
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> <span class="hljs-title">IsRight</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> reply</span>)</span> =&gt; reply == Answer;
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">2 + 2? True False</code></pre></div>
+<p>Keep the answer itself, not its position.</p>
+</details>
+<p><strong>Step 2: mix the choices.</strong> Shuffle them, but in a way you can test. What makes a random order repeatable?</p>
+<details class="answer"><summary>Show step 2</summary>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-function"><span class="hljs-built_in">string</span>[] <span class="hljs-title">Shuffled</span>(<span class="hljs-params">Random random, <span class="hljs-keyword">params</span> <span class="hljs-built_in">string</span>[] items</span>)</span>
+{
+    <span class="hljs-keyword">var</span> copy = items.ToArray();
+    random.Shuffle(copy);
+    <span class="hljs-keyword">return</span> copy;
+}
+<span class="hljs-keyword">var</span> one = Shuffled(<span class="hljs-keyword">new</span> Random(<span class="hljs-number">7</span>), <span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>, <span class="hljs-string">&quot;c&quot;</span>, <span class="hljs-string">&quot;d&quot;</span>);
+<span class="hljs-keyword">var</span> two = Shuffled(<span class="hljs-keyword">new</span> Random(<span class="hljs-number">7</span>), <span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>, <span class="hljs-string">&quot;c&quot;</span>, <span class="hljs-string">&quot;d&quot;</span>);
+Console.WriteLine(one.SequenceEqual(two));</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">True</code></pre></div>
+<p>The same seed (7) gives the same order. Pass the <code>Random</code> in, and a test can choose the seed.</p>
+</details>
+<p><strong>Step 3: keep people out of the logic.</strong> If the game calls <code>Console.ReadLine</code> itself, a test would have to type. What can you pass in instead?</p>
+<details class="answer"><summary>Show the whole program</summary>
+<div class="code-block" data-lang="CSHARP"><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> questions = <span class="hljs-keyword">new</span> List&lt;Question&gt;
+{
+    <span class="hljs-keyword">new</span>(<span class="hljs-string">&quot;What does int hold?&quot;</span>, <span class="hljs-string">&quot;a whole number&quot;</span>, [<span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-string">&quot;yes or no&quot;</span>]),
+    <span class="hljs-keyword">new</span>(<span class="hljs-string">&quot;Where does counting start?&quot;</span>, <span class="hljs-string">&quot;at 0&quot;</span>, [<span class="hljs-string">&quot;at 1&quot;</span>, <span class="hljs-string">&quot;at -1&quot;</span>]),
+    <span class="hljs-keyword">new</span>(<span class="hljs-string">&quot;What does null mean?&quot;</span>, <span class="hljs-string">&quot;no value&quot;</span>, [<span class="hljs-string">&quot;zero&quot;</span>, <span class="hljs-string">&quot;an error&quot;</span>]),
+};
+
+<span class="hljs-comment">// A person at the keyboard, or a robot for the demo.</span>
+Func&lt;Question, <span class="hljs-built_in">string</span>[], <span class="hljs-built_in">string</span>&gt; ask = <span class="hljs-keyword">args</span>.Contains(<span class="hljs-string">&quot;play&quot;</span>) ? AskPerson
+    : (q, choices) =&gt; q.Text.StartsWith(<span class="hljs-string">&quot;Where&quot;</span>) ? <span class="hljs-string">&quot;at 1&quot;</span> : q.Answer;
+
+<span class="hljs-keyword">var</span> result = <span class="hljs-keyword">new</span> Game(questions, <span class="hljs-keyword">new</span> Random()).Play(ask);
+Console.WriteLine(<span class="hljs-string">$&quot;Score: <span class="hljs-subst">{result.Score}</span> of <span class="hljs-subst">{questions.Count}</span>&quot;</span>);
+<span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> (question, reply) <span class="hljs-keyword">in</span> result.Mistakes)
+    Console.WriteLine(<span class="hljs-string">$&quot;  <span class="hljs-subst">{question.Text}</span> You said <span class="hljs-subst">{reply}</span>. It is <span class="hljs-subst">{question.Answer}</span>.&quot;</span>);
+
+<span class="hljs-function"><span class="hljs-keyword">static</span> <span class="hljs-built_in">string</span> <span class="hljs-title">AskPerson</span>(<span class="hljs-params">Question q, <span class="hljs-built_in">string</span>[] choices</span>)</span>
+{
+    Console.WriteLine(q.Text);
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = <span class="hljs-number">0</span>; i &lt; choices.Length; i++) Console.WriteLine(<span class="hljs-string">$&quot;  <span class="hljs-subst">{i + <span class="hljs-number">1</span>}</span>. <span class="hljs-subst">{choices[i]}</span>&quot;</span>);
+    <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>)
+    {
+        Console.Write(<span class="hljs-string">&quot;Number: &quot;</span>);
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">int</span>.TryParse(Console.ReadLine(), <span class="hljs-keyword">out</span> <span class="hljs-keyword">var</span> n) &amp;&amp; n &gt;= <span class="hljs-number">1</span> &amp;&amp; n &lt;= choices.Length) <span class="hljs-keyword">return</span> choices[n - <span class="hljs-number">1</span>];
+        Console.WriteLine(<span class="hljs-string">$&quot;Please type a number from 1 to <span class="hljs-subst">{choices.Length}</span>.&quot;</span>);
+    }
+}
+
+<span class="hljs-keyword">record</span> <span class="hljs-title">Question</span>(<span class="hljs-title">string</span> <span class="hljs-title">Text</span>, <span class="hljs-title">string</span> <span class="hljs-title">Answer</span>, <span class="hljs-title">string</span>[] <span class="hljs-title">Wrong</span>);
+<span class="hljs-keyword">record</span> <span class="hljs-title">Result</span>(<span class="hljs-title">int</span> <span class="hljs-title">Score</span>, <span class="hljs-title">List</span>&lt;(<span class="hljs-title">Question</span> <span class="hljs-title">Question</span>, <span class="hljs-title">string</span> <span class="hljs-title">Reply</span>)&gt; <span class="hljs-title">Mistakes</span>);
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">Game</span>(<span class="hljs-title">IEnumerable</span>&lt;<span class="hljs-title">Question</span>&gt; <span class="hljs-title">questions</span>, <span class="hljs-title">Random</span> <span class="hljs-title">random</span>)
+{
+    <span class="hljs-function"><span class="hljs-keyword">public</span> Result <span class="hljs-title">Play</span>(<span class="hljs-params">Func&lt;Question, <span class="hljs-built_in">string</span>[], <span class="hljs-built_in">string</span>&gt; ask</span>)</span>
+    {
+        <span class="hljs-keyword">var</span> order = questions.ToArray();
+        random.Shuffle(order);
+        <span class="hljs-keyword">var</span> mistakes = <span class="hljs-keyword">new</span> List&lt;(Question, <span class="hljs-built_in">string</span>)&gt;();
+        <span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> q <span class="hljs-keyword">in</span> order)
+        {
+            <span class="hljs-built_in">string</span>[] choices = [q.Answer, .. q.Wrong];
+            random.Shuffle(choices);
+            <span class="hljs-keyword">var</span> reply = ask(q, choices);
+            <span class="hljs-keyword">if</span> (reply != q.Answer) mistakes.Add((q, reply));
+        }
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> Result(order.Length - mistakes.Count, mistakes);
+    }
+}</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Score: 2 of 3
+  Where does counting start? You said at 1. It is at 0.</code></pre></div>
+<p>Play it yourself with <code>dotnet run play</code>. The game receives a function that answers, so it does not know whether a person or a test is playing.</p>
+</details>
+<p><strong>Step 4: make it yours.</strong></p>
+<ol>
+<li>Beginner: write ten questions about something you like.</li>
+<li>Confident: load the questions from a JSON file with <code>System.Text.Json</code>.</li>
+<li>Advanced: add a time limit for each question, using <code>CancellationTokenSource</code>.</li>
+<li>Master&#39;s: ask weak questions more often. Compare two rules for choosing the next question on simulated learners.</li>
+</ol>
+<h2 id="test-yourself">Test yourself<a class="h-anchor" href="#test-yourself" aria-label="Link to this section">#</a></h2>
+<div class="tutor" data-tutor="L:csharp"><div class="tutor-plain"><h3>Values and types</h3><ol><li><p>What is <code>7 / 2</code> in C#?</p><details class="answer"><summary>Show answer</summary><span><code>3</code>. Whole number division drops the rest.</span></details></li><li><p>Which type should hold money?</p><details class="answer"><summary>Show answer</summary><span><code>decimal</code>. <code>decimal</code> stores decimal digits exactly. <code>double</code> does not.</span></details></li><li><p>What does this show?</p><pre><code>var n = 4;
+Console.WriteLine($&quot;{n * 2}!&quot;);</code></pre><details class="answer"><summary>Show answer</summary><span><code>8!</code>. The expression is worked out and placed in the text.</span></details></li></ol><h3>Collections and null</h3><ol><li><p><code>var f = new List&lt;int&gt; { 4, 5, 6 };</code> What is <code>f[^1]</code>?</p><details class="answer"><summary>Show answer</summary><span><code>6</code>. <code>^1</code> is the last item.</span></details></li><li><p><code>d</code> is a dictionary without the key &quot;x&quot;. What does <code>d[&quot;x&quot;]</code> do?</p><details class="answer"><summary>Show answer</summary><span>It throws a <code>KeyNotFoundException</code>. Reading a missing key with <code>[]</code> is an error.</span></details></li><li><p>What does <code>((string?)null)?.Length ?? -1</code> give?</p><details class="answer"><summary>Show answer</summary><span><code>-1</code>. <code>?.</code> gives null, and <code>??</code> replaces it.</span></details></li></ol><h3>Classes and records</h3><ol><li><p><code>record P(int X);</code> What is <code>new P(1) == new P(1)</code>?</p><details class="answer"><summary>Show answer</summary><span><code>True</code>. Records compare by content. For a normal class it would be False.</span></details></li><li><p>What does <code>{ get; private set; }</code> allow?</p><details class="answer"><summary>Show answer</summary><span>Everyone reads, only the class changes. Only setting is private.</span></details></li><li><p><code>S</code> is a struct. <code>var b = a; b.N = 5;</code> What happens to <code>a.N</code>?</p><details class="answer"><summary>Show answer</summary><span>Nothing. A struct is copied, so <code>b</code> is separate.</span></details></li></ol><h3>LINQ</h3><ol><li><p>Which method keeps only some of the items?</p><details class="answer"><summary>Show answer</summary><span><code>Where</code>. <code>Where</code> filters, <code>Select</code> changes each item.</span></details></li><li><p>When does <code>list.Where(x =&gt; x &gt; 1)</code> do its work?</p><details class="answer"><summary>Show answer</summary><span>When you go through the result. It waits until something asks for items. <code>ToList()</code> runs it at once.</span></details></li><li><p>What makes it possible to turn a lambda into SQL?</p><details class="answer"><summary>Show answer</summary><span>It is kept as an expression tree. <code>Expression&lt;...&gt;</code> keeps the code as data.</span></details></li></ol><h3>Waiting</h3><ol><li><p>What does <code>await</code> do to the thread while waiting?</p><details class="answer"><summary>Show answer</summary><span>It gives it back for other work. The method pauses, not the thread.</span></details></li><li><p><code>var a = F(); var b = F(); await a; await b;</code> Each takes 1 second. How many seconds in total?</p><details class="answer"><summary>Show answer</summary><span><code>1</code>. Both were already running when the first <code>await</code> came.</span></details></li><li><p>Why can <code>.Result</code> lock up an app with windows?</p><details class="answer"><summary>Show answer</summary><span>It blocks the thread that is needed to finish the task. The rest wants the window&#39;s thread, and that thread is stuck waiting for it.</span></details></li></ol><h3>Speed and threads</h3><ol><li><p>What does <code>line[..4]</code> create when <code>line</code> is a <code>ReadOnlySpan&lt;char&gt;</code>?</p><details class="answer"><summary>Show answer</summary><span>A window, with no copy. A span only points at existing memory.</span></details></li><li><p>Why may a span not be a field of a class?</p><details class="answer"><summary>Show answer</summary><span>It could outlive the memory it points at. The compiler keeps spans on the stack for safety.</span></details></li><li><p><code>count++</code> from many threads gives too small a number. What fixes it?</p><details class="answer"><summary>Show answer</summary><span><code>Interlocked.Increment(ref count)</code>. They become one step that cannot be interrupted.</span></details></li></ol></div><script type="application/json">{"topic":"C#","skills":[{"name":"Values and types","at":"values-and-names","qs":[{"id":"99b6fbfc51","q":"What is \u003ccode>7 / 2\u003c/code> in C#?","code":"","right":"","wrong":[],"typed":["3"],"hint":"Both sides are \u003ccode>int\u003c/code>. What type is the answer?","why":"Whole number division drops the rest."},{"id":"14d03e89ab","q":"Which type should hold money?","code":"","right":"","wrong":[],"typed":["decimal"],"hint":"One of the decimal types is exact for values like 0.1.","why":"\u003ccode>decimal\u003c/code> stores decimal digits exactly. \u003ccode>double\u003c/code> does not."},{"id":"6a5cec5cd2","q":"What does this show?","code":"var n = 4;\nConsole.WriteLine($\"{n * 2}!\");","right":"","wrong":[],"typed":["8!"],"hint":"What happens to the part in curly brackets after a \u003ccode>$\u003c/code>?","why":"The expression is worked out and placed in the text."}]},{"name":"Collections and null","at":"lists-and-dictionaries","qs":[{"id":"874a85b8e5","q":"\u003ccode>var f = new List&lt;int&gt; { 4, 5, 6 };\u003c/code> What is \u003ccode>f[^1]\u003c/code>?","code":"","right":"","wrong":[],"typed":["6"],"hint":"The mark \u003ccode>^\u003c/code> counts from the other end.","why":"\u003ccode>^1\u003c/code> is the last item."},{"id":"8ebc0234d8","q":"\u003ccode>d\u003c/code> is a dictionary without the key &quot;x&quot;. What does \u003ccode>d[&quot;x&quot;]\u003c/code> do?","code":"","right":"It throws a \u003ccode>KeyNotFoundException\u003c/code>","wrong":["It gives \u003ccode>null\u003c/code>","It adds &quot;x&quot;"],"typed":[],"hint":"Compare it with \u003ccode>TryGetValue\u003c/code>, which exists for a reason.","why":"Reading a missing key with \u003ccode>[]\u003c/code> is an error."},{"id":"f3de3b4e30","q":"What does \u003ccode>((string?)null)?.Length ?? -1\u003c/code> give?","code":"","right":"","wrong":[],"typed":["-1"],"hint":"What does \u003ccode>?.\u003c/code> give when the left side is null? What does \u003ccode>??\u003c/code> do then?","why":"\u003ccode>?.\u003c/code> gives null, and \u003ccode>??\u003c/code> replaces it."}]},{"name":"Classes and records","at":"classes-and-records","qs":[{"id":"43a1dfc5c5","q":"\u003ccode>record P(int X);\u003c/code> What is \u003ccode>new P(1) == new P(1)\u003c/code>?","code":"","right":"","wrong":[],"typed":["True"],"hint":"Do records compare by place in memory or by content?","why":"Records compare by content. For a normal class it would be False."},{"id":"80a7036e58","q":"What does \u003ccode>{ get; private set; }\u003c/code> allow?","code":"","right":"Everyone reads, only the class changes","wrong":["Only the class reads","Everyone changes"],"typed":[],"hint":"Which half carries the word \u003ccode>private\u003c/code>?","why":"Only setting is private."},{"id":"737c39fc89","q":"\u003ccode>S\u003c/code> is a struct. \u003ccode>var b = a; b.N = 5;\u003c/code> What happens to \u003ccode>a.N\u003c/code>?","code":"","right":"Nothing","wrong":["It becomes 5","An error"],"typed":[],"hint":"Does the assignment copy the value or a reference?","why":"A struct is copied, so \u003ccode>b\u003c/code> is separate."}]},{"name":"LINQ","at":"ask-questions-with-linq","qs":[{"id":"70f438eb87","q":"Which method keeps only some of the items?","code":"","right":"","wrong":[],"typed":["Where","where()"],"hint":"SQL uses the same word.","why":"\u003ccode>Where\u003c/code> filters, \u003ccode>Select\u003c/code> changes each item."},{"id":"79c5d41c6c","q":"When does \u003ccode>list.Where(x =&gt; x &gt; 1)\u003c/code> do its work?","code":"","right":"When you go through the result","wrong":["At once","When the program ends"],"typed":[],"hint":"Is a query a result or a description?","why":"It waits until something asks for items. \u003ccode>ToList()\u003c/code> runs it at once."},{"id":"68e6c25662","q":"What makes it possible to turn a lambda into SQL?","code":"","right":"It is kept as an expression tree","wrong":["It is compiled to machine code","It is a string"],"typed":[],"hint":"The library must be able to read the code. In which form?","why":"\u003ccode>Expression&lt;...&gt;\u003c/code> keeps the code as data."}]},{"name":"Waiting","at":"waiting-without-freezing","qs":[{"id":"d4ffe4fbff","q":"What does \u003ccode>await\u003c/code> do to the thread while waiting?","code":"","right":"It gives it back for other work","wrong":["It blocks it","It starts a second one"],"typed":[],"hint":"Think of the washing machine.","why":"The method pauses, not the thread."},{"id":"c9dad3381e","q":"\u003ccode>var a = F(); var b = F(); await a; await b;\u003c/code> Each takes 1 second. How many seconds in total?","code":"","right":"","wrong":[],"typed":["1","about 1","one"],"hint":"When did the second one start?","why":"Both were already running when the first \u003ccode>await\u003c/code> came."},{"id":"5c12805c7e","q":"Why can \u003ccode>.Result\u003c/code> lock up an app with windows?","code":"","right":"It blocks the thread that is needed to finish the task","wrong":["It deletes the result","It runs the task twice"],"typed":[],"hint":"Who has to run the rest of the async method?","why":"The rest wants the window&#39;s thread, and that thread is stuck waiting for it."}]},{"name":"Speed and threads","at":"spans","qs":[{"id":"0e1897e4fc","q":"What does \u003ccode>line[..4]\u003c/code> create when \u003ccode>line\u003c/code> is a \u003ccode>ReadOnlySpan&lt;char&gt;\u003c/code>?","code":"","right":"A window, with no copy","wrong":["A new string","An array"],"typed":[],"hint":"What was the reason for having spans?","why":"A span only points at existing memory."},{"id":"0b667b2885","q":"Why may a span not be a field of a class?","code":"","right":"It could outlive the memory it points at","wrong":["It is too large","Classes cannot have fields of that kind of number"],"typed":[],"hint":"How long can an object on the heap live, compared with something on the stack?","why":"The compiler keeps spans on the stack for safety."},{"id":"88bf205e2c","q":"\u003ccode>count++\u003c/code> from many threads gives too small a number. What fixes it?","code":"","right":"\u003ccode>Interlocked.Increment(ref count)\u003c/code>","wrong":["Making \u003ccode>count\u003c/code> a \u003ccode>long\u003c/code>","Adding \u003ccode>await\u003c/code>"],"typed":[],"hint":"What must happen to the three steps read, add and write?","why":"They become one step that cannot be interrupted."}]}]}</script></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
@@ -108,7 +390,7 @@
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/2000.html">2000</a></dd></div><div><dt>Made by</dt><dd>Anders Hejlsberg&#39;s team at Microsoft</dd></div><div><dt>Types</dt><dd>static, strong</dd></div><div><dt>How it runs</dt><dd>bytecode on .NET</dd></div><div><dt>Files</dt><dd><code>.cs</code></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#run-your-first-program">Run your first program</a></li><li class="toc-4"><a href="#values-and-names">Values and names</a></li><li class="toc-4"><a href="#choices-and-loops">Choices and loops</a></li><li class="toc-4"><a href="#methods">Methods</a></li><li class="toc-4"><a href="#lists-and-dictionaries">Lists and dictionaries</a></li><li class="toc-4"><a href="#nothing-and-the-question-mark">Nothing, and the question mark</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#classes-and-records">Classes and records</a></li><li class="toc-4"><a href="#ask-questions-with-linq">Ask questions with LINQ</a></li><li class="toc-4"><a href="#waiting-without-freezing">Waiting without freezing</a></li><li class="toc-4"><a href="#errors-files-and-tests">Errors, files and tests</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#values-and-references">Values and references</a></li><li class="toc-4"><a href="#spans">Spans</a></li><li class="toc-4"><a href="#threads-and-shared-data">Threads and shared data</a></li><li class="toc-4"><a href="#measure">Measure</a></li><li class="toc-3"><a href="#level-4-masters-level">Level 4: Master&#39;s level</a></li><li class="toc-4"><a href="#the-theory-behind-linq">The theory behind LINQ</a></li><li class="toc-4"><a href="#what-await-becomes">What await becomes</a></li><li class="toc-4"><a href="#the-runtime">The runtime</a></li><li class="toc-4"><a href="#open-questions-to-work-on">Open questions to work on</a></li><li class="toc-2"><a href="#project-a-quiz-game-step-by-step">Project: a quiz game, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/2000.html">2000</a></dd></div><div><dt>Made by</dt><dd>Anders Hejlsberg&#39;s team at Microsoft</dd></div><div><dt>Types</dt><dd>static, strong</dd></div><div><dt>How it runs</dt><dd>bytecode on .NET</dd></div><div><dt>Files</dt><dd><code>.cs</code></dd></div></dl>
 <h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/backend.html" data-book="F:backend" title="The hidden half of an app that stores data and enforces the rules."><span class="chip-title">Back-end development</span></a><a class="chip chip-topic" href="../fields/desktop.html" data-book="F:desktop" title="Programs installed on a computer, with windows and menus."><span class="chip-title">Desktop applications</span></a><a class="chip chip-topic" href="../fields/game-development.html" data-book="F:game-development" title="Rules, art and sound working together, sixty times a second."><span class="chip-title">Game development</span></a><a class="chip chip-topic" href="../fields/ar-vr.html" data-book="F:ar-vr" title="Digital things placed around you, or a whole world to step into."><span class="chip-title">AR, VR and spatial computing</span></a><a class="chip chip-topic" href="../fields/software-engineering.html" data-book="F:software-engineering" title="Building software with other people that still works years later."><span class="chip-title">Software engineering</span></a><a class="chip chip-topic" href="../fields/software-architecture.html" data-book="F:software-architecture" title="The big decisions that are hard to change later."><span class="chip-title">Software architecture and system design</span></a><a class="chip chip-topic" href="../fields/fintech.html" data-book="F:fintech" title="Software that moves, counts and protects money."><span class="chip-title">Finance and trading technology</span></a><a class="chip chip-topic" href="../fields/health-tech.html" data-book="F:health-tech" title="Software that helps people get well, and must never harm them."><span class="chip-title">Health technology</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/java.html" data-book="L:java" title="Write it once and run it on any machine that has a Java Virtual Machine."><span class="chip-title">Java</span></a><a class="chip chip-topic" href="../languages/go.html" data-book="L:go" title="A small, plain language for servers and cloud tools."><span class="chip-title">Go</span></a><a class="chip chip-topic" href="../languages/kotlin.html" data-book="L:kotlin" title="A shorter, safer Java, and Google&#39;s preferred language for Android."><span class="chip-title">Kotlin</span></a><a class="chip chip-topic" href="../languages/swift.html" data-book="L:swift" title="Apple&#39;s language for iPhone, iPad, Mac and Watch apps."><span class="chip-title">Swift</span></a><a class="chip chip-topic" href="../languages/dart.html" data-book="L:dart" title="The language of Flutter, which makes one app for many kinds of screen."><span class="chip-title">Dart</span></a><a class="chip chip-topic" href="../languages/scala.html" data-book="L:scala" title="Object-oriented and functional programming combined, on the Java platform."><span class="chip-title">Scala</span></a><a class="chip chip-topic" href="../languages/objective-c.html" data-book="L:objective-c" title="C plus Smalltalk-style messages: the language of early iPhone apps."><span class="chip-title">Objective-C</span></a><a class="chip chip-topic" href="../languages/visual-basic.html" data-book="L:visual-basic" title="Drag a button onto a window, then write what happens when it is clicked."><span class="chip-title">Visual Basic</span></a><a class="chip chip-topic" href="../languages/pascal.html" data-book="L:pascal" title="A tidy teaching language that grew into a serious tool for desktop apps."><span class="chip-title">Pascal and Delphi</span></a><a class="chip chip-topic" href="../languages/cobol.html" data-book="L:cobol" title="Business programs written in near-English, still handling a great deal of money."><span class="chip-title">COBOL</span></a><a class="chip chip-topic" href="../languages/crystal.html" data-book="L:crystal" title="The friendly look of Ruby with the speed of a compiled language."><span class="chip-title">Crystal</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-T" href="../books/T4.html" data-book="T4">
