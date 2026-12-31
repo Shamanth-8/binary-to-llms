@@ -23,16 +23,20 @@ That is 298 pages, plus any new concept pages the runs add along the way.
 Every morning, in this order. Steps 1 to 3 always come first: new concepts and history floors are added alongside the
 deepening of the current topics, never instead of it, until every current topic is complete.
 
-1. **2 field pages** from the queue, made **deep** (definition below).
-2. **2 language pages** from the queue, made **deep**.
-3. **1 full book** from the queue, **deepened** (definition below).
-4. **2 history floors** from the queue, made **complete** (definition below).
-5. **At most 1 missing concept** added as a new page (definition below), if the run found one.
-6. The usual small jobs: timeline and glossary, the daily news note, the changelog.
+1. **3 field pages** from the queue, made **deep** (definition below), including the extras.
+2. **3 language pages** from the queue, made **deep**, including the extras.
+3. **2 full books** from the queue, **deepened** (definition below).
+4. **3 history floors** from the queue, made **complete** (definition below).
+5. **1 earlier deep page brought up to the new size**: a page made deep before 31 December 2026 gets the extras below,
+   until none is left (programming basics, computer architecture, algorithms, discrete maths, SQL, JavaScript, Java).
+6. **At most 1 missing concept** added as a new page (definition below), if the run found one.
+7. The usual small jobs: timeline and glossary, the daily news note, the changelog.
 
-At this pace the fields and languages finish in about 38 days, the history floors in about 46 and the full books in about 56,
-so by late February 2027 every existing page is deep. New concept pages join the queues and are made deep after that. Quality beats speed: if a run cannot finish a page properly, it finishes fewer pages and leaves the rest for the
-next morning. Nothing is ticked until it meets the definition.
+Sham asked on 31 December 2026 for more content each day and deeper language pages, so these amounts went up from 2 fields,
+2 languages, 1 book and 2 floors. At this pace the fields and languages finish in about 25 days, the history floors in
+about 30 and the full books in about 27, so by early February 2027 every existing page is deep. New concept pages join the
+queues and are made deep after that. Quality beats speed: if a run cannot finish a page properly, it finishes fewer pages
+and leaves the rest for the next morning. Nothing is ticked until it meets the definition.
 
 ## The queue order
 
@@ -76,7 +80,16 @@ The older `## Learn it, level by level` and `## See it in code` sections are fol
 matching level's Theory, their code becomes the Level 1 or Level 2 Code, and the old headings are removed so nothing appears
 twice.
 
-Length guide: a deep page is usually 250 to 450 lines of Markdown. Short sentences, one idea each.
+**The extras** (added 31 December 2026, first done on Python and Rust). After the parts above, each level also gets:
+
+7. **More worked examples.** Two more real-life examples as `#####` headings under a `#### More worked examples` heading,
+   each with a short explanation, runnable code, its real output, and one "Try it yourself" with a folded answer. They cover
+   checklist items the first example did not.
+8. **Project for this level.** A `#### Project for this level: <name>` heading, one sentence on why, four numbered steps,
+   a "Done when" line and a "Stretch goal" line. Level 1's project is the page's "Build this first"; Level 4's is the
+   master's-size project.
+
+Length guide: a deep page with the extras is usually 650 to 950 lines of Markdown. Short sentences, one idea each.
 
 ## What a deepened full book contains
 

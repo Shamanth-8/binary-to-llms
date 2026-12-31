@@ -1,6 +1,6 @@
 # Daily deep-content queue
 
-Sham asked on 29 December 2026 for every concept, language, topic and field to grow into full content at four levels (beginner, confident, advanced, master's and PhD), with more theory, more examples and code. [DAILY-PLAN.md](../../docs/DAILY-PLAN.md) says what "deep" means and how much each run does: 2 fields, 2 languages, 1 full book and 2 history floors every morning, taken from the top of each list, plus at most one missing concept added as a new page.
+Sham asked on 29 December 2026 for every concept, language, topic and field to grow into full content at four levels (beginner, confident, advanced, master's and PhD), with more theory, more examples and code. [DAILY-PLAN.md](../../docs/DAILY-PLAN.md) says what "deep" means and how much each run does: 3 fields, 3 languages, 2 full books and 3 history floors every morning (raised from 2, 2, 1 and 2 on 31 December 2026 at Sham's request), taken from the top of each list, plus one earlier deep page given the extras and at most one missing concept added as a new page.
 
 Tick an item only when it meets the definition, and add the date, like `- [x] python (2027-01-02)`.
 
@@ -90,7 +90,7 @@ All 77 already have a short paragraph per level and one tested example (29 Decem
 
 Python, JavaScript, TypeScript, Java, C, C++, Rust, Go and SQL already have a short paragraph per level and one tested example (29 December 2026). Deep means the full set of parts under every level.
 
-- [x] python (2026-12-30)
+- [x] python (2026-12-30; extras 2026-12-31)
 - [x] sql (2026-12-30)
 - [x] javascript (2026-12-31)
 - [x] java (2026-12-31)
@@ -98,7 +98,7 @@ Python, JavaScript, TypeScript, Java, C, C++, Rust, Go and SQL already have a sh
 - [ ] cpp
 - [ ] typescript
 - [ ] go
-- [ ] rust
+- [x] rust (2026-12-31, with the extras)
 - [ ] bash
 - [ ] r
 - [ ] kotlin
@@ -321,6 +321,20 @@ Empty shelves first, then the rest in year order. Complete means what DAILY-PLAN
 - [ ] 2025
 - [ ] 2026
 - [ ] basement
+
+## Extras for pages made deep before 31 December
+
+Pages made deep before the extras existed get two more worked examples and a project at every level, one a day.
+
+- [x] python (2026-12-31)
+- [x] rust (2026-12-31, made deep with the extras)
+- [ ] programming-basics
+- [ ] computer-architecture
+- [ ] algorithms
+- [ ] discrete-maths
+- [ ] sql
+- [ ] javascript
+- [ ] java
 
 ## New concepts found and added
 

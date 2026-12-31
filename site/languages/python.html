@@ -124,6 +124,73 @@ average 79.5, best 91, sorted [64, 78, 85, 91]</code></pre></div>
 <li>Naming a file after a module you import, such as <code>random.py</code>, so Python imports your file instead of the real module.</li>
 <li>Forgetting that <code>input()</code> returns text: <code>int(input())</code> is needed before doing maths.</li>
 </ul>
+<h4 id="more-worked-examples">More worked examples<a class="h-anchor" href="#more-worked-examples" aria-label="Link to this section">#</a></h4>
+<h5 id="counting-words-in-a-review">Counting words in a review<a class="h-anchor" href="#counting-words-in-a-review" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A shop owner pastes customer reviews into a script to see which words come up most.</p>
+</blockquote>
+<p>Lower-case the text, strip punctuation, split it into words, skip common filler words, and count with a dictionary. <code>sorted</code> with <code>key=</code> puts the most frequent first.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python">review = <span class="hljs-string">&quot;&quot;&quot;Great dosa, great chutney! The dosa was crisp and the service was quick.
+Chutney was fresh. Will come back for the dosa.&quot;&quot;&quot;</span>
+
+skip = {<span class="hljs-string">&quot;the&quot;</span>, <span class="hljs-string">&quot;was&quot;</span>, <span class="hljs-string">&quot;and&quot;</span>, <span class="hljs-string">&quot;for&quot;</span>, <span class="hljs-string">&quot;will&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>}
+counts = {}
+<span class="hljs-keyword">for</span> word <span class="hljs-keyword">in</span> review.lower().replace(<span class="hljs-string">&quot;,&quot;</span>, <span class="hljs-string">&quot; &quot;</span>).replace(<span class="hljs-string">&quot;.&quot;</span>, <span class="hljs-string">&quot; &quot;</span>).replace(<span class="hljs-string">&quot;!&quot;</span>, <span class="hljs-string">&quot; &quot;</span>).split():
+    <span class="hljs-keyword">if</span> word <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> skip:
+        counts[word] = counts.get(word, <span class="hljs-number">0</span>) + <span class="hljs-number">1</span>
+
+top = <span class="hljs-built_in">sorted</span>(counts.items(), key=<span class="hljs-keyword">lambda</span> kv: kv[<span class="hljs-number">1</span>], reverse=<span class="hljs-literal">True</span>)[:<span class="hljs-number">4</span>]
+<span class="hljs-keyword">for</span> word, n <span class="hljs-keyword">in</span> top:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{word:<span class="hljs-number">8</span>}</span> <span class="hljs-subst">{<span class="hljs-string">&#x27;*&#x27;</span> * n}</span> <span class="hljs-subst">{n}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;different words:&quot;</span>, <span class="hljs-built_in">len</span>(counts))</code></pre></div>
+<p><strong>What you should see:</strong> A small bar chart of the four most common words, with dosa first, and the number of different words.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">dosa     *** 3
+great    ** 2
+chutney  ** 2
+crisp    * 1
+different words: 9</code></pre></div>
+<p><strong>Try it yourself.</strong> Make the count ignore words shorter than 4 letters. <details class="answer"><summary>Show answer</summary><span>add <code>and len(word) &gt;= 4</code> to the <code>if</code></span></details></p>
+<h5 id="a-budget-check-with-functions-and-validation">A budget check with functions and validation<a class="h-anchor" href="#a-budget-check-with-functions-and-validation" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A student tracks daily spending and wants a warning before the month&#39;s money runs out.</p>
+</blockquote>
+<p>Keep each idea in its own function, validate input instead of crashing, and return values rather than printing inside the function so the code is easy to test.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">parse_amount</span>(<span class="hljs-params">text</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Return a positive float, or None if the text is not a valid amount.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">try</span>:
+        value = <span class="hljs-built_in">float</span>(text)
+    <span class="hljs-keyword">except</span> ValueError:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+    <span class="hljs-keyword">return</span> value <span class="hljs-keyword">if</span> value &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">days_left</span>(<span class="hljs-params">budget, spent, per_day</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">int</span>((budget - spent) // per_day) <span class="hljs-keyword">if</span> per_day <span class="hljs-keyword">else</span> <span class="hljs-number">0</span>
+
+entries = [<span class="hljs-string">&quot;120&quot;</span>, <span class="hljs-string">&quot;85.5&quot;</span>, <span class="hljs-string">&quot;abc&quot;</span>, <span class="hljs-string">&quot;-40&quot;</span>, <span class="hljs-string">&quot;210&quot;</span>]      <span class="hljs-comment"># as if typed by the user</span>
+spent = <span class="hljs-number">0.0</span>
+<span class="hljs-keyword">for</span> raw <span class="hljs-keyword">in</span> entries:
+    amount = parse_amount(raw)
+    <span class="hljs-keyword">if</span> amount <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;skipped <span class="hljs-subst">{raw!r}</span>: not a positive number&quot;</span>)
+        <span class="hljs-keyword">continue</span>
+    spent += amount
+budget, average = <span class="hljs-number">6000</span>, spent / <span class="hljs-number">3</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;spent Rs <span class="hljs-subst">{spent:<span class="hljs-number">.2</span>f}</span> over 3 days, about Rs <span class="hljs-subst">{average:<span class="hljs-number">.0</span>f}</span> a day&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;at this rate the budget lasts <span class="hljs-subst">{days_left(budget, spent, average)}</span> more days&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> Two bad entries skipped with a reason, the total and daily average, and how many more days the budget lasts.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">skipped &#39;abc&#39;: not a positive number
+skipped &#39;-40&#39;: not a positive number
+spent Rs 415.50 over 3 days, about Rs 138 a day
+at this rate the budget lasts 40 more days</code></pre></div>
+<p><strong>Try it yourself.</strong> What does <code>parse_amount(&quot;0&quot;)</code> return, and why? <details class="answer"><summary>Show answer</summary><span><code>None</code>, because the function accepts only amounts above zero</span></details></p>
+<h4 id="project-for-this-level-a-downloads-folder-sorter">Project for this level: a Downloads folder sorter<a class="h-anchor" href="#project-for-this-level-a-downloads-folder-sorter" aria-label="Link to this section">#</a></h4>
+<p>This is the &quot;Build this first&quot; project above, made safe and real.</p>
+<ol>
+<li>Use <code>pathlib.Path.home() / &quot;Downloads&quot;</code> and list the files with <code>iterdir()</code>.</li>
+<li>Map extensions to folder names in a dictionary, such as pdf to Documents and jpg to Pictures.</li>
+<li>Add a dry-run mode that only prints what would move, and run it first.</li>
+<li>Move files with <code>Path.rename</code>, skipping any file whose name already exists in the target folder.</li>
+</ol>
+<p><strong>Done when:</strong> running it twice in a row moves nothing the second time.</p>
+<p><strong>Stretch goal:</strong> add a log file that records every move so it can be undone.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Lists, dictionaries and functions</li>
@@ -201,6 +268,86 @@ toppers = <span class="hljs-built_in">sorted</span>(report, key=report.get, reve
     C -- no --&gt; E[Record as skipped]
     D --&gt; F[Average per student]
     F --&gt; G[JSON report]</pre></figure>
+<h4 id="more-worked-examples-1">More worked examples<a class="h-anchor" href="#more-worked-examples-1" aria-label="Link to this section">#</a></h4>
+<h5 id="classes-for-a-bank-account">Classes for a bank account<a class="h-anchor" href="#classes-for-a-bank-account" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A fintech app models accounts as objects so every balance change goes through one checked method.</p>
+</blockquote>
+<p>A class bundles data with the methods that change it. A subclass reuses and extends a parent class, and a <code>dataclass</code> writes the boring methods for you.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> dataclasses <span class="hljs-keyword">import</span> dataclass, field
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Account</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, owner, balance=<span class="hljs-number">0</span></span>):
+        <span class="hljs-variable language_">self</span>.owner, <span class="hljs-variable language_">self</span>.balance = owner, balance
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">withdraw</span>(<span class="hljs-params">self, amount</span>):
+        <span class="hljs-keyword">if</span> amount &gt; <span class="hljs-variable language_">self</span>.balance:
+            <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">f&quot;<span class="hljs-subst">{self.owner}</span> has only Rs <span class="hljs-subst">{self.balance}</span>&quot;</span>)
+        <span class="hljs-variable language_">self</span>.balance -= amount
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__repr__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;<span class="hljs-subst">{<span class="hljs-built_in">type</span>(self).__name__}</span>(<span class="hljs-subst">{self.owner!r}</span>, Rs <span class="hljs-subst">{self.balance}</span>)&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Savings</span>(<span class="hljs-title class_ inherited__">Account</span>):
+    rate = <span class="hljs-number">0.04</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">add_interest</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.balance = <span class="hljs-built_in">round</span>(<span class="hljs-variable language_">self</span>.balance * (<span class="hljs-number">1</span> + <span class="hljs-variable language_">self</span>.rate))
+
+<span class="hljs-meta">@dataclass</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Transfer</span>:
+    source: <span class="hljs-built_in">str</span>
+    target: <span class="hljs-built_in">str</span>
+    amount: <span class="hljs-built_in">int</span>
+    tags: <span class="hljs-built_in">list</span> = field(default_factory=<span class="hljs-built_in">list</span>)
+
+a, s = Account(<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-number">5000</span>), Savings(<span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-number">10000</span>)
+a.withdraw(<span class="hljs-number">1200</span>); s.add_interest()
+<span class="hljs-built_in">print</span>(a, s)
+<span class="hljs-keyword">try</span>:
+    a.withdraw(<span class="hljs-number">9000</span>)
+<span class="hljs-keyword">except</span> ValueError <span class="hljs-keyword">as</span> e:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;refused:&quot;</span>, e)
+<span class="hljs-built_in">print</span>(Transfer(<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-number">500</span>, [<span class="hljs-string">&quot;rent&quot;</span>]))</code></pre></div>
+<p><strong>What you should see:</strong> Both accounts after a withdrawal and interest, a refused withdrawal with the reason, and a dataclass printed with all its fields without writing <code>__repr__</code>.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Account(&#39;Asha&#39;, Rs 3800) Savings(&#39;Ravi&#39;, Rs 10400)
+refused: Asha has only Rs 3800
+Transfer(source=&#39;Asha&#39;, target=&#39;Ravi&#39;, amount=500, tags=[&#39;rent&#39;])</code></pre></div>
+<p><strong>Try it yourself.</strong> Why use <code>field(default_factory=list)</code> instead of <code>tags: list = []</code>? <details class="answer"><summary>Show answer</summary><span>a plain <code>[]</code> default would be shared by every Transfer; <code>default_factory</code> makes a new list for each one</span></details></p>
+<h5 id="saving-and-loading-a-to-do-list-as-json">Saving and loading a to-do list as JSON<a class="h-anchor" href="#saving-and-loading-a-to-do-list-as-json" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A to-do app must remember tasks after it closes, so it saves them to a file.</p>
+</blockquote>
+<p><code>pathlib</code> builds file paths that work on every system, <code>json</code> turns lists and dictionaries into text and back, and a temporary folder keeps this example from touching your real files.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> json, tempfile
+<span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+
+folder = Path(tempfile.mkdtemp())
+store = folder / <span class="hljs-string">&quot;todo.json&quot;</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">load</span>():
+    <span class="hljs-keyword">return</span> json.loads(store.read_text()) <span class="hljs-keyword">if</span> store.exists() <span class="hljs-keyword">else</span> []
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">save</span>(<span class="hljs-params">tasks</span>):
+    store.write_text(json.dumps(tasks, indent=<span class="hljs-number">2</span>))
+
+tasks = load()
+tasks += [{<span class="hljs-string">&quot;task&quot;</span>: <span class="hljs-string">&quot;Submit lab record&quot;</span>, <span class="hljs-string">&quot;done&quot;</span>: <span class="hljs-literal">False</span>}, {<span class="hljs-string">&quot;task&quot;</span>: <span class="hljs-string">&quot;Pay hostel fee&quot;</span>, <span class="hljs-string">&quot;done&quot;</span>: <span class="hljs-literal">True</span>}]
+save(tasks)
+
+reloaded = load()
+pending = [t[<span class="hljs-string">&quot;task&quot;</span>] <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> reloaded <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> t[<span class="hljs-string">&quot;done&quot;</span>]]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;saved&quot;</span>, <span class="hljs-built_in">len</span>(reloaded), <span class="hljs-string">&quot;tasks; file is&quot;</span>, store.stat().st_size, <span class="hljs-string">&quot;bytes&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;still to do:&quot;</span>, pending)</code></pre></div>
+<p><strong>What you should see:</strong> Two tasks saved and read back from a JSON file, its size in bytes, and the one task still to do.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">saved 2 tasks; file is 118 bytes
+still to do: [&#39;Submit lab record&#39;]</code></pre></div>
+<p><strong>Try it yourself.</strong> What happens if the JSON file is half-written and broken? <details class="answer"><summary>Show answer</summary><span><code>json.loads</code> raises <code>json.JSONDecodeError</code>; catch it and fall back to an empty list or a backup copy</span></details></p>
+<h4 id="project-for-this-level-an-expense-tracker-for-the-command-line">Project for this level: an expense tracker for the command line<a class="h-anchor" href="#project-for-this-level-an-expense-tracker-for-the-command-line" aria-label="Link to this section">#</a></h4>
+<p>It combines files, classes, error handling and a little data analysis.</p>
+<ol>
+<li>Use <code>argparse</code> for commands such as <code>add 250 food</code> and <code>report</code>.</li>
+<li>Store each expense as a row in a CSV file with date, amount and category.</li>
+<li>Write a <code>report</code> command that totals spending by category for the current month.</li>
+<li>Put the logic in functions and test them with <code>pytest</code>, using a temporary file.</li>
+</ol>
+<p><strong>Done when:</strong> <code>report</code> prints correct totals for a file you check by hand.</p>
+<p><strong>Stretch goal:</strong> draw a bar chart of the month with matplotlib.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Generators, decorators and type hints</li>
@@ -280,6 +427,71 @@ fast_unique took 7 ms
 <li>Using mutable default arguments (<code>def f(items=[])</code>), which share one list across calls; use <code>None</code> and create it inside.</li>
 <li>Catching exceptions inside generators and silently dropping bad records, so data loss goes unnoticed.</li>
 </ul>
+<h4 id="more-worked-examples-2">More worked examples<a class="h-anchor" href="#more-worked-examples-2" aria-label="Link to this section">#</a></h4>
+<h5 id="waiting-on-many-network-calls-at-once-with-asyncio">Waiting on many network calls at once with asyncio<a class="h-anchor" href="#waiting-on-many-network-calls-at-once-with-asyncio" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A price-comparison site asks five shops for a price. Asking one after another is slow; asking all at once is fast.</p>
+</blockquote>
+<p>Each request here is simulated with <code>asyncio.sleep</code>, which stands for waiting on the network. <code>asyncio.gather</code> starts all of them together, so the total time is close to the slowest single request.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> asyncio, time
+
+shops = {<span class="hljs-string">&quot;ShopA&quot;</span>: <span class="hljs-number">0.30</span>, <span class="hljs-string">&quot;ShopB&quot;</span>: <span class="hljs-number">0.20</span>, <span class="hljs-string">&quot;ShopC&quot;</span>: <span class="hljs-number">0.25</span>, <span class="hljs-string">&quot;ShopD&quot;</span>: <span class="hljs-number">0.10</span>, <span class="hljs-string">&quot;ShopE&quot;</span>: <span class="hljs-number">0.15</span>}
+prices = {<span class="hljs-string">&quot;ShopA&quot;</span>: <span class="hljs-number">1299</span>, <span class="hljs-string">&quot;ShopB&quot;</span>: <span class="hljs-number">1249</span>, <span class="hljs-string">&quot;ShopC&quot;</span>: <span class="hljs-number">1310</span>, <span class="hljs-string">&quot;ShopD&quot;</span>: <span class="hljs-number">1275</span>, <span class="hljs-string">&quot;ShopE&quot;</span>: <span class="hljs-number">1260</span>}
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">get_price</span>(<span class="hljs-params">shop</span>):
+    <span class="hljs-keyword">await</span> asyncio.sleep(shops[shop])        <span class="hljs-comment"># stands for waiting on the network</span>
+    <span class="hljs-keyword">return</span> shop, prices[shop]
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">one_by_one</span>():
+    <span class="hljs-keyword">return</span> [<span class="hljs-keyword">await</span> get_price(s) <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> shops]
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">all_at_once</span>():
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> asyncio.gather(*(get_price(s) <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> shops))
+
+<span class="hljs-keyword">for</span> label, fn <span class="hljs-keyword">in</span> ((<span class="hljs-string">&quot;one by one&quot;</span>, one_by_one), (<span class="hljs-string">&quot;all at once&quot;</span>, all_at_once)):
+    start = time.perf_counter()
+    results = asyncio.run(fn())
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{label:<span class="hljs-number">12</span>}</span> <span class="hljs-subst">{time.perf_counter() - start:<span class="hljs-number">.2</span>f}</span> s, cheapest <span class="hljs-subst">{<span class="hljs-built_in">min</span>(results, key=<span class="hljs-keyword">lambda</span> r: r[<span class="hljs-number">1</span>])}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The same cheapest shop found both ways, but about 1.0 second one by one against about 0.3 seconds all at once.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">one by one   1.00 s, cheapest (&#39;ShopB&#39;, 1249)
+all at once  0.30 s, cheapest (&#39;ShopB&#39;, 1249)</code></pre></div>
+<p><strong>Try it yourself.</strong> Would <code>asyncio</code> speed up a loop that does heavy maths with no waiting? <details class="answer"><summary>Show answer</summary><span>no: async helps only while waiting on input or output; CPU-heavy work needs processes or vectorised code</span></details></p>
+<h5 id="tests-and-caching">Tests and caching<a class="h-anchor" href="#tests-and-caching" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A logistics team&#39;s fare calculator must never give a wrong price, and it is called thousands of times with the same inputs.</p>
+</blockquote>
+<p><code>unittest</code> (or the more popular <code>pytest</code>) checks behaviour automatically. <code>functools.lru_cache</code> remembers results, so repeated calls with the same arguments are instant.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> io, time, unittest
+<span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> lru_cache
+
+<span class="hljs-meta">@lru_cache(<span class="hljs-params">maxsize=<span class="hljs-literal">None</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">ways_to_climb</span>(<span class="hljs-params">steps</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Number of ways to climb stairs taking 1 or 2 steps at a time.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> <span class="hljs-keyword">if</span> steps &lt;= <span class="hljs-number">1</span> <span class="hljs-keyword">else</span> ways_to_climb(steps - <span class="hljs-number">1</span>) + ways_to_climb(steps - <span class="hljs-number">2</span>)
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TestClimb</span>(unittest.TestCase):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_small</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.assertEqual([ways_to_climb(n) <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">6</span>)], [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">8</span>])
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_large_is_fast</span>(<span class="hljs-params">self</span>):
+        start = time.perf_counter()
+        <span class="hljs-variable language_">self</span>.assertEqual(ways_to_climb(<span class="hljs-number">90</span>), <span class="hljs-number">4660046610375530309</span>)
+        <span class="hljs-variable language_">self</span>.assertLess(time.perf_counter() - start, <span class="hljs-number">0.1</span>)
+
+result = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.defaultTestLoader.loadTestsFromTestCase(TestClimb))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;tests run:&quot;</span>, result.testsRun, <span class="hljs-string">&quot;failures:&quot;</span>, <span class="hljs-built_in">len</span>(result.failures), <span class="hljs-string">&quot;errors:&quot;</span>, <span class="hljs-built_in">len</span>(result.errors))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;cache:&quot;</span>, ways_to_climb.cache_info())</code></pre></div>
+<p><strong>What you should see:</strong> Two tests run with no failures, and the cache statistics showing how many calls were answered from memory.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">tests run: 2 failures: 0 errors: 0
+cache: CacheInfo(hits=94, misses=91, maxsize=None, currsize=91)</code></pre></div>
+<p><strong>Try it yourself.</strong> What would happen to <code>ways_to_climb(90)</code> without <code>lru_cache</code>? <details class="answer"><summary>Show answer</summary><span>it would make billions of repeated calls and effectively never finish, because the plain recursion is exponential</span></details></p>
+<h4 id="project-for-this-level-a-small-library-you-can-install">Project for this level: a small library you can install<a class="h-anchor" href="#project-for-this-level-a-small-library-you-can-install" aria-label="Link to this section">#</a></h4>
+<p>Packaging and testing are what turn scripts into tools other people use.</p>
+<ol>
+<li>Make a folder with <code>pyproject.toml</code>, a <code>src/</code> package and a <code>tests/</code> folder.</li>
+<li>Add type hints and check them with mypy.</li>
+<li>Write pytest tests that cover normal input, edge cases and errors.</li>
+<li>Install it in a fresh virtual environment with <code>pip install -e .</code> and run it from another folder.</li>
+</ol>
+<p><strong>Done when:</strong> a friend can install it from your repository and the tests pass on their computer.</p>
+<p><strong>Stretch goal:</strong> add GitHub Actions so the tests run on every push.</p>
 <h3 id="level-4-masters-and-phd-level">Level 4: Master&#39;s and PhD level<a class="h-anchor" href="#level-4-masters-and-phd-level" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>How interpreters and just-in-time compilers work</li>
@@ -352,6 +564,87 @@ GIL enabled in this interpreter: True</code></pre></div>
 <li>When do just-in-time compilers for dynamic languages beat ahead-of-time compilation, and why?</li>
 <li>What practices actually make research code reproducible years later, measured on published papers?</li>
 </ul>
+<h4 id="more-worked-examples-3">More worked examples<a class="h-anchor" href="#more-worked-examples-3" aria-label="Link to this section">#</a></h4>
+<h5 id="vectorising-a-loop-with-numpy">Vectorising a loop with NumPy<a class="h-anchor" href="#vectorising-a-loop-with-numpy" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A climate researcher averages millions of temperature readings. A plain Python loop takes seconds; the same maths on a NumPy array takes milliseconds.</p>
+</blockquote>
+<p>NumPy stores numbers in one contiguous block and runs the loop in compiled C. The results match to floating-point precision, and <code>tracemalloc</code> shows how much memory each approach used. Exact times depend on your machine.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> time, tracemalloc
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+n = <span class="hljs-number">2_000_000</span>
+rng = np.random.default_rng(<span class="hljs-number">0</span>)
+temps = rng.normal(<span class="hljs-number">26.0</span>, <span class="hljs-number">4.0</span>, n)          <span class="hljs-comment"># NumPy array of readings</span>
+as_list = temps.tolist()                  <span class="hljs-comment"># the same numbers as a Python list</span>
+
+start = time.perf_counter()
+total = <span class="hljs-number">0.0</span>
+<span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> as_list:
+    total += (x - <span class="hljs-number">26.0</span>) ** <span class="hljs-number">2</span>
+loop_var = total / n
+loop_time = time.perf_counter() - start
+
+start = time.perf_counter()
+np_var = <span class="hljs-built_in">float</span>(((temps - <span class="hljs-number">26.0</span>) ** <span class="hljs-number">2</span>).mean())
+np_time = time.perf_counter() - start
+
+tracemalloc.start()
+_ = [x * <span class="hljs-number">2</span> <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> as_list[:<span class="hljs-number">200_000</span>]]
+list_peak = tracemalloc.get_traced_memory()[<span class="hljs-number">1</span>]
+tracemalloc.stop(); tracemalloc.start()
+_ = temps[:<span class="hljs-number">200_000</span>] * <span class="hljs-number">2</span>
+array_peak = tracemalloc.get_traced_memory()[<span class="hljs-number">1</span>]
+tracemalloc.stop()
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;same answer: <span class="hljs-subst">{<span class="hljs-built_in">abs</span>(loop_var - np_var) &lt; <span class="hljs-number">1e-6</span>}</span>, variance about <span class="hljs-subst">{np_var:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;NumPy was <span class="hljs-subst">{loop_time / np_time:<span class="hljs-number">.0</span>f}</span>x faster on this machine&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;memory for 200,000 doubled values: list <span class="hljs-subst">{list_peak // <span class="hljs-number">1024</span>}</span> KB, array <span class="hljs-subst">{array_peak // <span class="hljs-number">1024</span>}</span> KB&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The same variance (about 16) both ways, NumPy many times faster (the exact factor varies by machine), and the list using several times more memory than the array for the same numbers.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">same answer: True, variance about 15.99
+NumPy was 10x faster on this machine
+memory for 200,000 doubled values: list 7836 KB, array 1562 KB</code></pre></div>
+<p><strong>Try it yourself.</strong> Why does a Python list of floats use more memory than a NumPy array? <details class="answer"><summary>Show answer</summary><span>each list item is a full Python object with its own header plus a pointer to it, while the array stores raw 8-byte numbers side by side</span></details></p>
+<h5 id="a-tiny-stack-machine-like-cpythons-inside">A tiny stack machine, like CPython&#39;s inside<a class="h-anchor" href="#a-tiny-stack-machine-like-cpythons-inside" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Before trusting a faster Python, a compiler researcher writes a toy interpreter to see exactly where time goes.</p>
+</blockquote>
+<p>CPython compiles code to bytecode for a stack machine. This toy version has a handful of instructions, a stack and a loop, which is the same shape as the real interpreter&#39;s main loop.</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>(<span class="hljs-params">program, env</span>):
+    stack, pc, steps = [], <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> pc &lt; <span class="hljs-built_in">len</span>(program):
+        op, *arg = program[pc]
+        steps += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> op == <span class="hljs-string">&quot;LOAD&quot;</span>:   stack.append(env[arg[<span class="hljs-number">0</span>]])
+        <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;CONST&quot;</span>: stack.append(arg[<span class="hljs-number">0</span>])
+        <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;ADD&quot;</span>:  b, a = stack.pop(), stack.pop(); stack.append(a + b)
+        <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;MUL&quot;</span>:  b, a = stack.pop(), stack.pop(); stack.append(a * b)
+        <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;STORE&quot;</span>: env[arg[<span class="hljs-number">0</span>]] = stack.pop()
+        <span class="hljs-keyword">elif</span> op == <span class="hljs-string">&quot;JUMP_IF_LESS&quot;</span>:                      <span class="hljs-comment"># loop while counter &lt; limit</span>
+            <span class="hljs-keyword">if</span> env[arg[<span class="hljs-number">0</span>]] &lt; env[arg[<span class="hljs-number">1</span>]]: pc = arg[<span class="hljs-number">2</span>]; <span class="hljs-keyword">continue</span>
+        pc += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> env, steps
+
+<span class="hljs-comment"># total = 0; i = 0; while i &lt; 5: total = total + i * i; i = i + 1</span>
+program = [(<span class="hljs-string">&quot;CONST&quot;</span>, <span class="hljs-number">0</span>), (<span class="hljs-string">&quot;STORE&quot;</span>, <span class="hljs-string">&quot;total&quot;</span>), (<span class="hljs-string">&quot;CONST&quot;</span>, <span class="hljs-number">0</span>), (<span class="hljs-string">&quot;STORE&quot;</span>, <span class="hljs-string">&quot;i&quot;</span>),
+           (<span class="hljs-string">&quot;LOAD&quot;</span>, <span class="hljs-string">&quot;total&quot;</span>), (<span class="hljs-string">&quot;LOAD&quot;</span>, <span class="hljs-string">&quot;i&quot;</span>), (<span class="hljs-string">&quot;LOAD&quot;</span>, <span class="hljs-string">&quot;i&quot;</span>), (<span class="hljs-string">&quot;MUL&quot;</span>,), (<span class="hljs-string">&quot;ADD&quot;</span>,), (<span class="hljs-string">&quot;STORE&quot;</span>, <span class="hljs-string">&quot;total&quot;</span>),
+           (<span class="hljs-string">&quot;LOAD&quot;</span>, <span class="hljs-string">&quot;i&quot;</span>), (<span class="hljs-string">&quot;CONST&quot;</span>, <span class="hljs-number">1</span>), (<span class="hljs-string">&quot;ADD&quot;</span>,), (<span class="hljs-string">&quot;STORE&quot;</span>, <span class="hljs-string">&quot;i&quot;</span>),
+           (<span class="hljs-string">&quot;JUMP_IF_LESS&quot;</span>, <span class="hljs-string">&quot;i&quot;</span>, <span class="hljs-string">&quot;limit&quot;</span>, <span class="hljs-number">4</span>)]
+env, steps = run(program, {<span class="hljs-string">&quot;limit&quot;</span>: <span class="hljs-number">5</span>})
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;total =&quot;</span>, env[<span class="hljs-string">&quot;total&quot;</span>], <span class="hljs-string">&quot;after&quot;</span>, steps, <span class="hljs-string">&quot;instructions&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;instructions per loop pass:&quot;</span>, (steps - <span class="hljs-number">4</span>) // <span class="hljs-number">5</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The sum of squares 0 to 4 (30) computed by the toy machine, the number of instructions it ran, and 11 instructions for every pass of the loop, which is why interpreter overhead matters.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">total = 30 after 59 instructions
+instructions per loop pass: 11</code></pre></div>
+<p><strong>Try it yourself.</strong> How would a JIT compiler speed up this loop? <details class="answer"><summary>Show answer</summary><span>it would turn the 11 bytecode steps into a few machine instructions, removing the dispatch loop and the stack pushes and pops</span></details></p>
+<h4 id="project-for-this-level-reproduce-one-papers-numbers">Project for this level: reproduce one paper&#39;s numbers<a class="h-anchor" href="#project-for-this-level-reproduce-one-papers-numbers" aria-label="Link to this section">#</a></h4>
+<p>Reproducible research code is a master&#39;s and PhD-level skill in its own right.</p>
+<ol>
+<li>Pick a short paper with a public dataset and a reported table of results.</li>
+<li>Pin every package version in <code>requirements.txt</code> and fix all random seeds.</li>
+<li>Write the experiment as a script that rebuilds the table from raw data in one command.</li>
+<li>Report where your numbers differ from the paper&#39;s and why you think they do.</li>
+</ol>
+<p><strong>Done when:</strong> someone else can run one command and get your table.</p>
+<p><strong>Stretch goal:</strong> speed up the slowest step three ways (better algorithm, NumPy, compiled code) and explain each gain.</p>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
