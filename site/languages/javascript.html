@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="../assets/style.css?v=66dc10cdb4">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/typescript.html" data-prev="languages/python.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -43,7 +45,7 @@
 <div class="open-cover leather-9" aria-hidden="true"><span>JavaScript</span></div>
 <article class="topic-page">
 <header class="topic-head"><h1>JavaScript</h1><p class="lead">The language built into every web browser.</p></header>
-<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-and-phd-level">Master&#39;s and PhD</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
 <div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>Eich wrote the first version in ten days so that web pages could react to clicks. It is still the everyday language of every browser, and with Node.js it runs on servers too. Despite the name, it is not related to Java.</p>
@@ -76,11 +78,115 @@
 <li>Read three error messages slowly and fix what they point at</li>
 </ol>
 <p><strong>Build this first:</strong> A tip calculator on a web page.</p>
+<h4 id="theory">Theory<a class="h-anchor" href="#theory" aria-label="Link to this section">#</a></h4>
+<p>JavaScript is the language of the web: every browser runs it, so it is the only language that can change a web page directly. With Node.js it also runs on servers and in the terminal, which is how the examples here are run (<code>node file.js</code>).</p>
+<p>Make variables with <code>let</code> (can change) and <code>const</code> (cannot be reassigned); avoid the old <code>var</code>. The basic types are numbers (one type for whole and decimal numbers), strings, booleans, <code>null</code>, <code>undefined</code>, objects and arrays. <strong>Template literals</strong> with backticks put values inside text: <code>`Total: ${total}`</code>.</p>
+<p>Choices use <code>if</code>, <code>else if</code> and <code>else</code>; loops use <code>for</code>, <code>for...of</code> and <code>while</code>. Functions can be written <code>function tip(bill) { ... }</code> or as arrow functions <code>const tip = (bill) =&gt; bill * 0.1</code>. Curly braces mark blocks, and semicolons end statements.</p>
+<p>Use <code>===</code> (strict equality) rather than <code>==</code>, which converts types first and gives surprises such as <code>&quot;5&quot; == 5</code> being true. When something fails, the console shows the error type, the message and the file and line.</p>
+<h4 id="worked-example">Worked example<a class="h-anchor" href="#worked-example" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Friends at a restaurant want to split a bill with a tip. A tiny tip calculator is the classic first JavaScript program, and later it becomes a web page.</p>
+</blockquote>
+<ol>
+<li>Store the bill and the number of people in constants.</li>
+<li>Write a function that adds the tip and splits the total.</li>
+<li>Loop over three tip rates and print each person&#39;s share.</li>
+<li>Round to two decimals with <code>toFixed(2)</code> for display.</li>
+</ol>
+<h4 id="code">Code<a class="h-anchor" href="#code" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> bill = <span class="hljs-number">2450</span>;          <span class="hljs-comment">// rupees</span>
+<span class="hljs-keyword">const</span> people = <span class="hljs-number">4</span>;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">share</span>(<span class="hljs-params">amount, tipRate, count</span>) {
+  <span class="hljs-keyword">const</span> total = amount * (<span class="hljs-number">1</span> + tipRate);
+  <span class="hljs-keyword">return</span> total / count;
+}
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> rate <span class="hljs-keyword">of</span> [<span class="hljs-number">0.05</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.15</span>]) {
+  <span class="hljs-keyword">const</span> each = <span class="hljs-title function_">share</span>(bill, rate, people);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`tip <span class="hljs-subst">${rate * <span class="hljs-number">100</span>}</span>%: each pays Rs <span class="hljs-subst">${each.toFixed(<span class="hljs-number">2</span>)}</span>`</span>);
+}
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;5&quot;</span> == <span class="hljs-number">5</span>, <span class="hljs-string">&quot;5&quot;</span> === <span class="hljs-number">5</span>);   <span class="hljs-comment">// loose vs strict equality</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-keyword">typeof</span> bill, <span class="hljs-keyword">typeof</span> <span class="hljs-string">&quot;hi&quot;</span>, <span class="hljs-keyword">typeof</span> [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>], <span class="hljs-keyword">typeof</span> <span class="hljs-literal">undefined</span>);</code></pre></div>
+<p><strong>What you should see:</strong> Each person&#39;s share at a 5%, 10% and 15% tip, then <code>true false</code> showing why <code>===</code> is safer, then the types of a number, a string, an array (reported as &quot;object&quot;) and <code>undefined</code>.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">tip 5%: each pays Rs 643.13
+tip 10%: each pays Rs 673.75
+tip 15%: each pays Rs 704.38
+true false
+number string object undefined</code></pre></div>
+<h4 id="try-it-yourself">Try it yourself<a class="h-anchor" href="#try-it-yourself" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Change the code so it also prints the total tip for the table at 10%. <details class="answer"><summary>Show answer</summary><span><code>console.log(</code>tip total: Rs ${(bill * 0.1).toFixed(2)}<code>)</code> prints Rs 245.00</span></details></li>
+<li>Why does <code>typeof [1, 2]</code> print &quot;object&quot;? <details class="answer"><summary>Show answer</summary><span>arrays are a kind of object in JavaScript; use <code>Array.isArray(x)</code> to test for one</span></details></li>
+</ol>
+<h4 id="common-mistakes">Common mistakes<a class="h-anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Using <code>==</code> and getting surprising type conversions; use <code>===</code>.</li>
+<li>Declaring with <code>const</code> and then trying to reassign, which throws a TypeError.</li>
+<li>Forgetting that numbers are floating point, so 0.1 + 0.2 is not exactly 0.3.</li>
+</ul>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Functions, arrays and objects</li>
 <li>Promises and fetch</li>
 <li>Change a page with code</li>
+</ul>
+<h4 id="theory-1">Theory<a class="h-anchor" href="#theory-1" aria-label="Link to this section">#</a></h4>
+<p><strong>Objects</strong> group named values: <code>{ name: &quot;Asha&quot;, marks: 88 }</code>. <strong>Arrays</strong> hold ordered lists and come with powerful methods that take functions: <code>map</code> transforms each item, <code>filter</code> keeps some, <code>reduce</code> combines them into one value, and <code>find</code> returns the first match. Chaining them reads like a sentence.</p>
+<p><strong>Destructuring</strong> pulls values out (<code>const { name } = student</code>), and the <strong>spread</strong> operator copies (<code>[...list]</code>, <code>{...obj}</code>). <strong>Modules</strong> split code into files with <code>export</code> and <code>import</code>.</p>
+<p>Much of JavaScript waits on slow things: networks, files, timers. A <strong>promise</strong> stands for a value that will arrive later. <code>async</code> functions can <code>await</code> a promise, writing waiting code top to bottom. <code>fetch(url)</code> returns a promise for a web response. Handle failures with <code>try</code> and <code>catch</code>.</p>
+<p>In the browser, the <strong>DOM</strong> is the page as objects: <code>document.querySelector(&quot;#total&quot;).textContent = &quot;Rs 612&quot;</code> changes text, and <code>addEventListener(&quot;click&quot;, fn)</code> runs code when someone clicks.</p>
+<h4 id="worked-example-1">Worked example<a class="h-anchor" href="#worked-example-1" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A food delivery app shows restaurants near you. It fetches a list from its server, filters to open ones, sorts by rating and shows the top three.</p>
+</blockquote>
+<ol>
+<li>Pretend to fetch restaurants with a promise that resolves after a short delay (the real app would call <code>fetch</code>).</li>
+<li><code>await</code> the list inside an <code>async</code> function.</li>
+<li>Chain <code>filter</code>, <code>sort</code> and <code>map</code> to get the top three open restaurants.</li>
+<li>Use <code>reduce</code> for the average delivery time, and <code>try</code>/<code>catch</code> for a failed request.</li>
+</ol>
+<h4 id="code-1">Code<a class="h-anchor" href="#code-1" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">fakeFetch</span> = (<span class="hljs-params">ok = <span class="hljs-literal">true</span></span>) =&gt;
+  <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">resolve, reject</span>) =&gt;</span>
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> ok ? <span class="hljs-title function_">resolve</span>([
+      { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Dosa Point&quot;</span>, <span class="hljs-attr">rating</span>: <span class="hljs-number">4.5</span>, <span class="hljs-attr">open</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">mins</span>: <span class="hljs-number">25</span> },
+      { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Biryani House&quot;</span>, <span class="hljs-attr">rating</span>: <span class="hljs-number">4.7</span>, <span class="hljs-attr">open</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">mins</span>: <span class="hljs-number">40</span> },
+      { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Chai Corner&quot;</span>, <span class="hljs-attr">rating</span>: <span class="hljs-number">4.2</span>, <span class="hljs-attr">open</span>: <span class="hljs-literal">false</span>, <span class="hljs-attr">mins</span>: <span class="hljs-number">15</span> },
+      { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pizza Planet&quot;</span>, <span class="hljs-attr">rating</span>: <span class="hljs-number">4.1</span>, <span class="hljs-attr">open</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">mins</span>: <span class="hljs-number">30</span> },
+      { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Thali Tales&quot;</span>, <span class="hljs-attr">rating</span>: <span class="hljs-number">4.6</span>, <span class="hljs-attr">open</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">mins</span>: <span class="hljs-number">35</span> },
+    ]) : <span class="hljs-title function_">reject</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;network down&quot;</span>)), <span class="hljs-number">50</span>));
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">main</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> list = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fakeFetch</span>();
+  <span class="hljs-keyword">const</span> top = list
+    .<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">r</span>) =&gt;</span> r.<span class="hljs-property">open</span>)
+    .<span class="hljs-title function_">sort</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> b.<span class="hljs-property">rating</span> - a.<span class="hljs-property">rating</span>)
+    .<span class="hljs-title function_">slice</span>(<span class="hljs-number">0</span>, <span class="hljs-number">3</span>)
+    .<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">{ name, rating }</span>) =&gt;</span> <span class="hljs-string">`<span class="hljs-subst">${name}</span> (<span class="hljs-subst">${rating}</span>)`</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;top open:&quot;</span>, top.<span class="hljs-title function_">join</span>(<span class="hljs-string">&quot;, &quot;</span>));
+  <span class="hljs-keyword">const</span> avg = list.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, r</span>) =&gt;</span> sum + r.<span class="hljs-property">mins</span>, <span class="hljs-number">0</span>) / list.<span class="hljs-property">length</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`average delivery: <span class="hljs-subst">${avg}</span> minutes`</span>);
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">await</span> <span class="hljs-title function_">fakeFetch</span>(<span class="hljs-literal">false</span>);
+  } <span class="hljs-keyword">catch</span> (err) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;request failed:&quot;</span>, err.<span class="hljs-property">message</span>);
+  }
+}
+<span class="hljs-title function_">main</span>();</code></pre></div>
+<p><strong>What you should see:</strong> The three best-rated open restaurants in order, the average delivery time of 29 minutes, then a caught error message for the failed request.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">top open: Biryani House (4.7), Thali Tales (4.6), Dosa Point (4.5)
+average delivery: 29 minutes
+request failed: network down</code></pre></div>
+<h4 id="try-it-yourself-1">Try it yourself<a class="h-anchor" href="#try-it-yourself-1" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Change the chain to list restaurants that deliver within 30 minutes. <details class="answer"><summary>Show answer</summary><span>replace the filter with <code>.filter((r) =&gt; r.open &amp;&amp; r.mins &lt;= 30)</code>, which gives Pizza Planet and Dosa Point</span></details></li>
+<li>What happens if you forget <code>await</code> before <code>fakeFetch()</code>? <details class="answer"><summary>Show answer</summary><span><code>list</code> is a pending Promise, not an array, so <code>list.filter</code> throws a TypeError</span></details></li>
+</ol>
+<h4 id="common-mistakes-1">Common mistakes<a class="h-anchor" href="#common-mistakes-1" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Forgetting <code>await</code>, so code works on a Promise instead of the value.</li>
+<li>Using <code>sort()</code> without a compare function on numbers; it sorts them as text, so 10 comes before 9.</li>
+<li>Not catching rejected promises, which crashes Node with an unhandled rejection.</li>
 </ul>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
 <ul>
@@ -88,43 +194,139 @@
 <li>Memory leaks</li>
 <li>Build and test tools</li>
 </ul>
-<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<h4 id="theory-2">Theory<a class="h-anchor" href="#theory-2" aria-label="Link to this section">#</a></h4>
+<p>A <strong>closure</strong> is a function that remembers the variables from where it was created, even after that outer function has returned. Closures give private state (a counter only one function can change) and are behind callbacks, event handlers and many library designs.</p>
+<p>JavaScript runs your code on a single thread with an <strong>event loop</strong>. Synchronous code runs first. Finished timers and I/O put callbacks in the <strong>task queue</strong>; resolved promises put callbacks in the <strong>microtask queue</strong>, which is emptied completely before the next task. That is why a resolved promise&#39;s <code>then</code> runs before a <code>setTimeout</code> of zero.</p>
+<p>Long synchronous work blocks the loop, freezing the page or stalling the server; split it up or move it to a worker. <strong>Memory leaks</strong> happen when something keeps a reference you no longer need, such as an event listener never removed or a cache that only grows.</p>
+<p>Real projects use <strong>build and test tools</strong>: npm for packages, a bundler such as Vite or esbuild, a test runner such as Vitest or Node&#39;s built-in <code>node:test</code>, and a linter. TypeScript adds static types on top.</p>
+<h4 id="worked-example-2">Worked example<a class="h-anchor" href="#worked-example-2" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A ticket-booking page shows a countdown and updates seat counts from the server. Bugs appear because callbacks run in an order the developer did not expect.</p>
+</blockquote>
+<ol>
+<li>Log from plain code, a <code>setTimeout</code> of 0, a resolved promise and <code>queueMicrotask</code>.</li>
+<li>Predict the order before running.</li>
+<li>Use a closure to make a seat counter that nothing else can change.</li>
+</ol>
+<h4 id="code-2">Code<a class="h-anchor" href="#code-2" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;1 sync start&quot;</span>);
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;5 timeout (task queue)&quot;</span>), <span class="hljs-number">0</span>);
+<span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>().<span class="hljs-title function_">then</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;3 promise then (microtask)&quot;</span>));
+<span class="hljs-title function_">queueMicrotask</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;4 queueMicrotask (microtask)&quot;</span>));
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;2 sync end&quot;</span>);
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">makeSeatCounter</span>(<span class="hljs-params">total</span>) {
+  <span class="hljs-keyword">let</span> left = total;                        <span class="hljs-comment">// private: only the closure can see it</span>
+  <span class="hljs-keyword">return</span> {
+    <span class="hljs-title function_">book</span>(<span class="hljs-params">n</span>) {
+      <span class="hljs-keyword">if</span> (n &gt; left) <span class="hljs-keyword">return</span> <span class="hljs-string">`only <span class="hljs-subst">${left}</span> left`</span>;
+      left -= n;
+      <span class="hljs-keyword">return</span> <span class="hljs-string">`booked <span class="hljs-subst">${n}</span>, <span class="hljs-subst">${left}</span> left`</span>;
+    },
+  };
+}
+<span class="hljs-keyword">const</span> show = <span class="hljs-title function_">makeSeatCounter</span>(<span class="hljs-number">5</span>);
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(show.<span class="hljs-title function_">book</span>(<span class="hljs-number">3</span>));
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(show.<span class="hljs-title function_">book</span>(<span class="hljs-number">3</span>));
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;left visible from outside?&quot;</span>, <span class="hljs-keyword">typeof</span> left);
+}, <span class="hljs-number">10</span>);</code></pre></div>
+<p><strong>What you should see:</strong> The lines print in the order 1, 2, 3, 4, 5 even though the timeout was set second, then the seat counter books 3, refuses the next 3, and <code>left</code> is invisible outside the closure.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">1 sync start
+2 sync end
+3 promise then (microtask)
+4 queueMicrotask (microtask)
+5 timeout (task queue)
+booked 3, 2 left
+only 2 left
+left visible from outside? undefined</code></pre></div>
+<h4 id="try-it-yourself-2">Try it yourself<a class="h-anchor" href="#try-it-yourself-2" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Where would <code>await null</code> inside an async function run relative to a <code>setTimeout(..., 0)</code>? <details class="answer"><summary>Show answer</summary><span>before it: the code after <code>await</code> continues in a microtask</span></details></li>
+<li>How can you write a function that runs at most once? <details class="answer"><summary>Show answer</summary><span>use a closure: <code>const once = (fn) =&gt; { let done = false; return (...a) =&gt; done ? undefined : (done = true, fn(...a)); }</code></span></details></li>
+</ol>
+<h4 id="common-mistakes-2">Common mistakes<a class="h-anchor" href="#common-mistakes-2" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Assuming <code>setTimeout(fn, 0)</code> runs immediately; it waits for all synchronous code and microtasks.</li>
+<li>Creating closures in a loop with <code>var</code>, so every callback sees the last value; use <code>let</code>.</li>
+<li>Adding event listeners repeatedly without removing them, which leaks memory.</li>
+</ul>
+<h4 id="diagram">Diagram<a class="h-anchor" href="#diagram" aria-label="Link to this section">#</a></h4>
+<p>How the event loop picks what runs next:</p>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+    S[Run all synchronous code] --&gt; M{Microtasks waiting?}
+    M -- yes --&gt; R[Run every microtask: promise callbacks]
+    R --&gt; M
+    M -- no --&gt; T{Task waiting?}
+    T -- yes --&gt; K[Run one task: timer or I/O callback]
+    K --&gt; M
+    T -- no --&gt; W[Wait for new events]
+    W --&gt; T</pre></figure>
+<h3 id="level-4-masters-and-phd-level">Level 4: Master&#39;s and PhD level<a class="h-anchor" href="#level-4-masters-and-phd-level" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>How engines optimise</li>
 <li>Language history and standards</li>
 <li>Program analysis of dynamic code</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Write a small promise library that passes a public test suite, then explain the event loop with it.</p>
-<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
-<p><strong>1. Beginner.</strong> JavaScript runs in every web browser and, with Node.js, on servers. Learn variables (<code>let</code>, <code>const</code>), functions, <code>if</code> and loops, arrays and objects, then how to change a web page when a button is clicked.</p>
-<p><strong>2. Confident.</strong> Learn array methods (<code>map</code>, <code>filter</code>, <code>reduce</code>), arrow functions, modules, JSON, and fetching data from an API. Understand that JavaScript does slow work (network, timers) <strong>asynchronously</strong>, using promises and <code>async</code> and <code>await</code>.</p>
-<p><strong>3. Advanced.</strong> Advanced JavaScript: closures, the event loop, <code>this</code>, classes and prototypes, error handling in async code, a framework such as React, testing, and TypeScript for safety in big projects.</p>
-<p><strong>4. Master&#39;s level.</strong> Master&#39;s level: how engines like V8 compile and optimise code, memory and garbage collection, the language specification, and performance on the web.</p>
-<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
-<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-comment">// Pretend network calls that take time, handled with async/await.</span>
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">wait</span> = (<span class="hljs-params">ms, value</span>) =&gt; <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function"><span class="hljs-params">resolve</span> =&gt;</span> <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">resolve</span>(value), ms));
+<h4 id="theory-3">Theory<a class="h-anchor" href="#theory-3" aria-label="Link to this section">#</a></h4>
+<p>At master&#39;s and PhD level you study how engines run JavaScript fast. V8 (Chrome, Node), SpiderMonkey (Firefox) and JavaScriptCore (Safari) parse code to bytecode, run it in an interpreter, and <strong>just-in-time compile</strong> hot functions to machine code, using <strong>type feedback</strong> from earlier runs. If assumptions break, they <strong>deoptimise</strong> back to the interpreter.</p>
+<p>Engines speed up property access with <strong>hidden classes</strong> (shapes): objects created the same way share a shape, so a property&#39;s position can be cached. Code that sees one shape is <strong>monomorphic</strong> and fast; code that sees many shapes becomes megamorphic and slower. Garbage collectors are generational: most objects die young.</p>
+<p>Numbers are IEEE 754 doubles, so integers are exact only up to 2^53 - 1; <strong>BigInt</strong> gives exact big integers. <strong>Typed arrays</strong> give fixed-type, contiguous memory, used by WebGL, WebAssembly and audio code.</p>
+<p>The language evolves through <strong>TC39</strong>, the committee that writes the ECMAScript standard, with proposals passing stages 0 to 4. Research on dynamic languages covers static analysis of JavaScript, type inference, security of third-party scripts, and formal semantics of the standard.</p>
+<h4 id="worked-example-3">Worked example<a class="h-anchor" href="#worked-example-3" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A payment system adds money amounts in JavaScript. A tiny rounding error, repeated millions of times, becomes a real accounting difference, so engineers must know how numbers really work.</p>
+</blockquote>
+<ol>
+<li>Show that 0.1 + 0.2 is not exactly 0.3, and find the largest safe integer.</li>
+<li>Show integers going wrong past 2^53, then fix them with BigInt.</li>
+<li>Store amounts as whole paise in a typed array and total them exactly.</li>
+</ol>
+<h4 id="code-3">Code<a class="h-anchor" href="#code-3" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="JavaScript"><pre><code class="hljs language-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">0.1</span> + <span class="hljs-number">0.2</span>, <span class="hljs-number">0.1</span> + <span class="hljs-number">0.2</span> === <span class="hljs-number">0.3</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;largest safe integer:&quot;</span>, <span class="hljs-title class_">Number</span>.<span class="hljs-property">MAX_SAFE_INTEGER</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;2^53 + 1 as a number:&quot;</span>, <span class="hljs-number">2</span> ** <span class="hljs-number">53</span> + <span class="hljs-number">1</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;2^53 + 1 as a BigInt:&quot;</span>, (<span class="hljs-number">2n</span> ** <span class="hljs-number">53n</span> + <span class="hljs-number">1n</span>).<span class="hljs-title function_">toString</span>());
 
-<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getPrice</span>(<span class="hljs-params">city</span>) {
-  <span class="hljs-keyword">const</span> prices = { <span class="hljs-title class_">Bengaluru</span>: <span class="hljs-number">42</span>, <span class="hljs-title class_">Mumbai</span>: <span class="hljs-number">48</span>, <span class="hljs-title class_">Delhi</span>: <span class="hljs-number">45</span> };
-  <span class="hljs-keyword">return</span> <span class="hljs-title function_">wait</span>(<span class="hljs-number">50</span>, prices[city]);          <span class="hljs-comment">// like fetch() returning later</span>
-}
+<span class="hljs-keyword">const</span> paise = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Int32Array</span>([<span class="hljs-number">1050</span>, <span class="hljs-number">2099</span>, <span class="hljs-number">30001</span>]);   <span class="hljs-comment">// Rs 10.50, 20.99, 300.01</span>
+<span class="hljs-keyword">let</span> total = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> p <span class="hljs-keyword">of</span> paise) total += p;
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`total: Rs <span class="hljs-subst">${(total / <span class="hljs-number">100</span>).toFixed(<span class="hljs-number">2</span>)}</span> from exact integer paise <span class="hljs-subst">${total}</span>`</span>);
 
-<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">main</span>(<span class="hljs-params"></span>) {
-  <span class="hljs-keyword">const</span> cities = [<span class="hljs-string">&quot;Bengaluru&quot;</span>, <span class="hljs-string">&quot;Mumbai&quot;</span>, <span class="hljs-string">&quot;Delhi&quot;</span>];
-  <span class="hljs-keyword">const</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
-  <span class="hljs-keyword">const</span> prices = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">all</span>(cities.<span class="hljs-title function_">map</span>(getPrice));   <span class="hljs-comment">// all requests at once</span>
-  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(cities.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">c, i</span>) =&gt;</span> <span class="hljs-string">`<span class="hljs-subst">${c}</span>: Rs <span class="hljs-subst">${prices[i]}</span>`</span>).<span class="hljs-title function_">join</span>(<span class="hljs-string">&quot;, &quot;</span>));
-  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`three requests took about <span class="hljs-subst">${<span class="hljs-built_in">Math</span>.round((<span class="hljs-built_in">Date</span>.now() - start) / <span class="hljs-number">50</span>) * <span class="hljs-number">50</span>}</span> ms, not 150`</span>);
-
-  <span class="hljs-keyword">const</span> cheap = prices.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">p</span> =&gt;</span> p &lt; <span class="hljs-number">46</span>).<span class="hljs-property">length</span>;
-  <span class="hljs-keyword">const</span> avg = prices.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a + b, <span class="hljs-number">0</span>) / prices.<span class="hljs-property">length</span>;
-  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`cheaper than Rs 46: <span class="hljs-subst">${cheap}</span>, average Rs <span class="hljs-subst">${avg.toFixed(<span class="hljs-number">1</span>)}</span>`</span>);
-}
-<span class="hljs-title function_">main</span>();</code></pre></div>
-<p><strong>What you should see:</strong> Three slow lookups finish together in about the time of one, because <code>Promise.all</code> waits for them in parallel. Then <code>filter</code> and <code>reduce</code> summarise the results.</p>
-<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Bengaluru: Rs 42, Mumbai: Rs 48, Delhi: Rs 45
-three requests took about 50 ms, not 150
-cheaper than Rs 46: 2, average Rs 45.0</code></pre></div>
+<span class="hljs-keyword">let</span> floats = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">1_000_000</span>; i++) floats += <span class="hljs-number">0.1</span>;
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;adding 0.1 a million times gives&quot;</span>, floats);</code></pre></div>
+<p><strong>What you should see:</strong> 0.1 + 0.2 printing as 0.30000000000000004, the largest safe integer, 2^53 + 1 rounding down as a number but exact as a BigInt, an exact total from integer paise, and a million additions of 0.1 drifting slightly away from 100,000.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">0.30000000000000004 false
+largest safe integer: 9007199254740991
+2^53 + 1 as a number: 9007199254740992
+2^53 + 1 as a BigInt: 9007199254740993
+total: Rs 331.50 from exact integer paise 33150
+adding 0.1 a million times gives 100000.00000133288</code></pre></div>
+<h4 id="try-it-yourself-3">Try it yourself<a class="h-anchor" href="#try-it-yourself-3" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why do payment systems store money as integer paise or cents? <details class="answer"><summary>Show answer</summary><span>integers are exact in floating point up to 2^53, so totals never pick up rounding errors</span></details></li>
+<li>What makes a function megamorphic? <details class="answer"><summary>Show answer</summary><span>its property accesses see many different object shapes, so the engine&#39;s inline caches give up and use slower generic lookups</span></details></li>
+</ol>
+<h4 id="common-mistakes-3">Common mistakes<a class="h-anchor" href="#common-mistakes-3" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Storing money in floating-point numbers.</li>
+<li>Mixing BigInt and Number in one expression, which throws a TypeError.</li>
+<li>Micro-benchmarking without warm-up, so you measure the interpreter instead of optimised code.</li>
+</ul>
+<h4 id="diagram-1">Diagram<a class="h-anchor" href="#diagram-1" aria-label="Link to this section">#</a></h4>
+<p>How a modern JavaScript engine runs your code:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    S[source] --&gt; P[parser]
+    P --&gt; B[bytecode interpreter]
+    B -- hot function plus type feedback --&gt; J[optimising JIT: machine code]
+    J -- assumption broken --&gt; D[deoptimise]
+    D --&gt; B</pre></figure>
+<h4 id="research-questions">Research questions<a class="h-anchor" href="#research-questions" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>How precisely can static analysis find bugs and security flaws in dynamic JavaScript, including code that uses eval and reflection?</li>
+<li>Can engines predict object shapes earlier to reduce deoptimisations in large web apps?</li>
+<li>How should the security of third-party scripts on web pages be measured and enforced?</li>
+</ul>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>

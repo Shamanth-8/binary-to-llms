@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="../assets/style.css?v=66dc10cdb4">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-topic" data-up="library/foundations.html" data-down="index.html" data-next="fields/discrete-maths.html" data-prev="fields/computer-architecture.html" data-level="1">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -43,7 +45,7 @@
 <div class="open-cover leather-5" aria-hidden="true"><span>Algorithms and data structures</span></div>
 <article class="topic-page">
 <header class="topic-head"><h1>Algorithms and data structures</h1><p class="lead">Good ways to store things, and good ways to find them again.</p></header>
-<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-and-phd-level">Master&#39;s and PhD</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
 <div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>An algorithm is a recipe with exact steps. A data structure is a way of arranging information so the recipe is quick. Together they decide whether an app answers instantly or keeps people waiting as it grows.</p>
@@ -67,58 +69,278 @@
 <li>Solve maze and map problems</li>
 </ol>
 <p><strong>Build this first:</strong> A route finder that prints the shortest path between two cities on a small map.</p>
+<h4 id="theory">Theory<a class="h-anchor" href="#theory" aria-label="Link to this section">#</a></h4>
+<p>An <strong>algorithm</strong> is a precise list of steps that solves a problem, like a recipe that a computer can follow without guessing. The same problem can have fast and slow algorithms, and the difference grows enormous as the data grows.</p>
+<p><strong>Linear search</strong> checks items one by one until it finds the target, so a list of a million items can take a million checks. <strong>Binary search</strong> works only on sorted data: look at the middle, throw away the half that cannot hold the target, and repeat. A million items need at most about 20 checks, because 2 to the power 20 is just over a million.</p>
+<p>Algorithms work on <strong>data structures</strong>, ways of arranging data. A <strong>list</strong> keeps items in order, a <strong>stack</strong> adds and removes from one end (like a pile of plates), and a <strong>hash table</strong> (a Python <code>dict</code>) finds an item by its key almost instantly.</p>
+<p><strong>Sorting</strong> puts data in order, and it matters because so many fast algorithms, binary search included, need sorted input. Python&#39;s <code>sorted()</code> uses Timsort, a carefully tuned algorithm, so in real code you rarely write your own sort; you learn sorting to understand the ideas.</p>
+<h4 id="worked-example">Worked example<a class="h-anchor" href="#worked-example" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A phone contacts app holds a million names in alphabetical order. When you type a name, it should jump to it at once rather than read every contact.</p>
+</blockquote>
+<ol>
+<li>Make a sorted list of a million contact names.</li>
+<li>Search for one name with linear search and count the checks.</li>
+<li>Search for the same name with binary search and count the checks.</li>
+<li>Compare: the gap is what makes the app feel instant.</li>
+</ol>
+<h4 id="code">Code<a class="h-anchor" href="#code" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">linear_search</span>(<span class="hljs-params">items, target</span>):
+    checks = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i, item <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(items):
+        checks += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> item == target:
+            <span class="hljs-keyword">return</span> i, checks
+    <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>, checks
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">binary_search</span>(<span class="hljs-params">items, target</span>):
+    lo, hi, checks = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(items) - <span class="hljs-number">1</span>, <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> lo &lt;= hi:
+        checks += <span class="hljs-number">1</span>
+        mid = (lo + hi) // <span class="hljs-number">2</span>
+        <span class="hljs-keyword">if</span> items[mid] == target:
+            <span class="hljs-keyword">return</span> mid, checks
+        <span class="hljs-keyword">if</span> items[mid] &lt; target:
+            lo = mid + <span class="hljs-number">1</span>          <span class="hljs-comment"># target is in the right half</span>
+        <span class="hljs-keyword">else</span>:
+            hi = mid - <span class="hljs-number">1</span>          <span class="hljs-comment"># target is in the left half</span>
+    <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>, checks
+
+contacts = [<span class="hljs-string">f&quot;contact<span class="hljs-subst">{n:07d}</span>&quot;</span> <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1_000_000</span>)]   <span class="hljs-comment"># already sorted</span>
+target = <span class="hljs-string">&quot;contact0876543&quot;</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;linear search:&quot;</span>, linear_search(contacts, target))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;binary search:&quot;</span>, binary_search(contacts, target))</code></pre></div>
+<p><strong>What you should see:</strong> Both find the same position, but linear search needs 876,544 checks and binary search about 20.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">linear search: (876543, 876544)
+binary search: (876543, 20)</code></pre></div>
+<h4 id="try-it-yourself">Try it yourself<a class="h-anchor" href="#try-it-yourself" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>How many checks does binary search need at most for 1,000,000,000 sorted items? <details class="answer"><summary>Show answer</summary><span>about 30, because 2 to the power 30 is just over a billion</span></details></li>
+<li>Why can&#39;t you binary search an unsorted list? <details class="answer"><summary>Show answer</summary><span>throwing away half the list is only safe when every item on that side is known to be too small or too large, which needs sorted order</span></details></li>
+</ol>
+<h4 id="common-mistakes">Common mistakes<a class="h-anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Using binary search on data that is not sorted, which silently returns wrong answers.</li>
+<li>Getting the loop bounds wrong (<code>lo &lt; hi</code> instead of <code>lo &lt;= hi</code>), which misses the last item.</li>
+<li>Writing your own sort for real work instead of using the language&#39;s tested built-in.</li>
+</ul>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Write sorting, searching and hash tables from memory</li>
 <li>Work out Big O for your own code</li>
 <li>Use recursion comfortably</li>
 </ul>
+<h4 id="theory-1">Theory<a class="h-anchor" href="#theory-1" aria-label="Link to this section">#</a></h4>
+<p><strong>Big O notation</strong> describes how the work an algorithm does grows with the input size n, ignoring constant factors. O(1) is constant, O(log n) grows very slowly (binary search), O(n) grows in step with the data (linear search), O(n log n) is typical of good sorting, and O(n²) means doubling the data quadruples the work.</p>
+<p>To find the Big O of your own code, count the loops: one loop over n items is O(n), a loop inside a loop over the same items is O(n²), and halving the problem each step gives O(log n). Keep only the biggest term: O(n² + n) is O(n²).</p>
+<p><strong>Recursion</strong> means a function that calls itself on a smaller version of the problem, with a <strong>base case</strong> that stops it. Many elegant algorithms are recursive: <strong>merge sort</strong> splits a list in half, sorts each half recursively, and merges the two sorted halves in one pass, giving O(n log n).</p>
+<p>Big O is about growth, not speed on small inputs. An O(n²) algorithm can beat an O(n log n) one on ten items, which is why real sort routines switch to insertion sort for tiny pieces.</p>
+<h4 id="worked-example-1">Worked example<a class="h-anchor" href="#worked-example-1" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> An online shop sorts its products by price every time someone changes a filter. With 50 products any method works; with 50,000 a slow sort makes the page hang.</p>
+</blockquote>
+<ol>
+<li>Write insertion sort, which is O(n²), and merge sort, which is O(n log n).</li>
+<li>Count the comparisons each makes on the same random prices.</li>
+<li>Repeat with 4 times more products and see how each count grows.</li>
+</ol>
+<h4 id="code-1">Code<a class="h-anchor" href="#code-1" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> random
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">insertion_sort</span>(<span class="hljs-params">a</span>):
+    a, comps = a[:], <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(a)):
+        j = i
+        <span class="hljs-keyword">while</span> j &gt; <span class="hljs-number">0</span>:
+            comps += <span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> a[j - <span class="hljs-number">1</span>] &lt;= a[j]:
+                <span class="hljs-keyword">break</span>
+            a[j - <span class="hljs-number">1</span>], a[j] = a[j], a[j - <span class="hljs-number">1</span>]
+            j -= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> a, comps
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">merge_sort</span>(<span class="hljs-params">a</span>):
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(a) &lt;= <span class="hljs-number">1</span>:                     <span class="hljs-comment"># base case</span>
+        <span class="hljs-keyword">return</span> a, <span class="hljs-number">0</span>
+    mid = <span class="hljs-built_in">len</span>(a) // <span class="hljs-number">2</span>
+    left, cl = merge_sort(a[:mid])
+    right, cr = merge_sort(a[mid:])
+    merged, comps, i, j = [], cl + cr, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(left) <span class="hljs-keyword">and</span> j &lt; <span class="hljs-built_in">len</span>(right):
+        comps += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> left[i] &lt;= right[j]:
+            merged.append(left[i]); i += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">else</span>:
+            merged.append(right[j]); j += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> merged + left[i:] + right[j:], comps
+
+rng = random.Random(<span class="hljs-number">7</span>)
+<span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> (<span class="hljs-number">1000</span>, <span class="hljs-number">4000</span>):
+    prices = [rng.randint(<span class="hljs-number">100</span>, <span class="hljs-number">99999</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+    s1, c1 = insertion_sort(prices)
+    s2, c2 = merge_sort(prices)
+    <span class="hljs-keyword">assert</span> s1 == s2 == <span class="hljs-built_in">sorted</span>(prices)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;n=<span class="hljs-subst">{n:<span class="hljs-number">5</span>}</span>: insertion sort <span class="hljs-subst">{c1:&gt;<span class="hljs-number">9</span>,}</span> comparisons, merge sort <span class="hljs-subst">{c2:&gt;<span class="hljs-number">7</span>,}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> With 4 times more products, insertion sort&#39;s comparisons grow about 16 times (n squared), while merge sort&#39;s grow only about 5 times (n log n).</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">n= 1000: insertion sort   249,821 comparisons, merge sort   8,709
+n= 4000: insertion sort 3,949,030 comparisons, merge sort  42,893</code></pre></div>
+<h4 id="try-it-yourself-1">Try it yourself<a class="h-anchor" href="#try-it-yourself-1" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>What is the Big O of a function with two separate loops over n items, one after the other? <details class="answer"><summary>Show answer</summary><span>O(n): 2n steps, and constants are dropped</span></details></li>
+<li>What happens to merge sort without its base case? <details class="answer"><summary>Show answer</summary><span>it calls itself forever on lists of length 1 and 0, until Python stops it with a RecursionError</span></details></li>
+</ol>
+<h4 id="common-mistakes-1">Common mistakes<a class="h-anchor" href="#common-mistakes-1" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Forgetting the base case in a recursive function.</li>
+<li>Hiding an O(n) operation inside a loop, such as <code>if x in some_list</code>, which turns O(n) code into O(n²).</li>
+<li>Judging an algorithm by its speed on ten items instead of how it grows.</li>
+</ul>
+<h4 id="diagram">Diagram<a class="h-anchor" href="#diagram" aria-label="Link to this section">#</a></h4>
+<p>How merge sort splits a list, then merges sorted halves back together:</p>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+    A[8 3 5 1] --&gt; B[8 3]
+    A --&gt; C[5 1]
+    B --&gt; D[8] &amp; E[3]
+    C --&gt; F[5] &amp; G[1]
+    D &amp; E --&gt; H[3 8]
+    F &amp; G --&gt; I[1 5]
+    H &amp; I --&gt; J[1 3 5 8]</pre></figure>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Dynamic programming, greedy methods and graph algorithms</li>
 <li>Prove that an algorithm is correct</li>
 <li>Amortised analysis</li>
 </ul>
-<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<h4 id="theory-2">Theory<a class="h-anchor" href="#theory-2" aria-label="Link to this section">#</a></h4>
+<p><strong>Greedy algorithms</strong> make the best-looking choice at each step and never look back. They are fast and sometimes provably optimal, as in Dijkstra&#39;s shortest paths or Huffman coding, but for many problems they give a wrong answer.</p>
+<p><strong>Dynamic programming</strong> solves a problem by breaking it into overlapping smaller problems, solving each once, and storing the answers in a table. Shortest routes, the knapsack problem and DNA sequence alignment are classic examples. The trick is finding the right sub-problem.</p>
+<p><strong>Graph algorithms</strong> work on networks of nodes and edges: roads, social networks, web links. Breadth-first search finds the fewest hops, <strong>Dijkstra&#39;s algorithm</strong> finds the cheapest path when edges have non-negative weights by always expanding the closest unfinished node, and topological sort orders tasks that depend on each other.</p>
+<p>At this level you <strong>prove</strong> algorithms correct, usually with a <strong>loop invariant</strong> (something true before and after every pass) and termination, and use <strong>amortised analysis</strong> to show that an occasionally slow step, like a Python list doubling its storage, still averages out to O(1).</p>
+<h4 id="worked-example-2">Worked example<a class="h-anchor" href="#worked-example-2" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A delivery company in Bengaluru needs the fastest route from its warehouse to a customer, with travel times on each road in minutes.</p>
+</blockquote>
+<ol>
+<li>Store the road map as a graph: each place maps to its neighbours and travel times.</li>
+<li>Run Dijkstra&#39;s algorithm with a priority queue, always taking the closest unvisited place next.</li>
+<li>Record which place each best route came from, then walk back from the customer to rebuild the path.</li>
+</ol>
+<h4 id="code-2">Code<a class="h-anchor" href="#code-2" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> heapq
+
+roads = {
+    <span class="hljs-string">&quot;Warehouse&quot;</span>: {<span class="hljs-string">&quot;Hebbal&quot;</span>: <span class="hljs-number">12</span>, <span class="hljs-string">&quot;Yeshwanthpur&quot;</span>: <span class="hljs-number">8</span>},
+    <span class="hljs-string">&quot;Hebbal&quot;</span>: {<span class="hljs-string">&quot;Indiranagar&quot;</span>: <span class="hljs-number">25</span>, <span class="hljs-string">&quot;MG Road&quot;</span>: <span class="hljs-number">18</span>},
+    <span class="hljs-string">&quot;Yeshwanthpur&quot;</span>: {<span class="hljs-string">&quot;Malleshwaram&quot;</span>: <span class="hljs-number">6</span>, <span class="hljs-string">&quot;Hebbal&quot;</span>: <span class="hljs-number">10</span>},
+    <span class="hljs-string">&quot;Malleshwaram&quot;</span>: {<span class="hljs-string">&quot;MG Road&quot;</span>: <span class="hljs-number">14</span>},
+    <span class="hljs-string">&quot;MG Road&quot;</span>: {<span class="hljs-string">&quot;Indiranagar&quot;</span>: <span class="hljs-number">9</span>, <span class="hljs-string">&quot;Koramangala&quot;</span>: <span class="hljs-number">15</span>},
+    <span class="hljs-string">&quot;Indiranagar&quot;</span>: {<span class="hljs-string">&quot;Koramangala&quot;</span>: <span class="hljs-number">11</span>},
+    <span class="hljs-string">&quot;Koramangala&quot;</span>: {},
+}
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dijkstra</span>(<span class="hljs-params">graph, start</span>):
+    best, came_from, queue = {start: <span class="hljs-number">0</span>}, {}, [(<span class="hljs-number">0</span>, start)]
+    <span class="hljs-keyword">while</span> queue:
+        time, place = heapq.heappop(queue)
+        <span class="hljs-keyword">if</span> time &gt; best[place]:
+            <span class="hljs-keyword">continue</span>                                   <span class="hljs-comment"># a stale, slower entry</span>
+        <span class="hljs-keyword">for</span> nxt, minutes <span class="hljs-keyword">in</span> graph[place].items():
+            new = time + minutes
+            <span class="hljs-keyword">if</span> new &lt; best.get(nxt, <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)):
+                best[nxt], came_from[nxt] = new, place
+                heapq.heappush(queue, (new, nxt))
+    <span class="hljs-keyword">return</span> best, came_from
+
+best, came_from = dijkstra(roads, <span class="hljs-string">&quot;Warehouse&quot;</span>)
+path, node = [], <span class="hljs-string">&quot;Koramangala&quot;</span>
+<span class="hljs-keyword">while</span> node != <span class="hljs-string">&quot;Warehouse&quot;</span>:
+    path.append(node); node = came_from[node]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot; -&gt; &quot;</span>.join([<span class="hljs-string">&quot;Warehouse&quot;</span>] + path[::-<span class="hljs-number">1</span>]), <span class="hljs-string">f&quot;(<span class="hljs-subst">{best[<span class="hljs-string">&#x27;Koramangala&#x27;</span>]}</span> minutes)&quot;</span>)
+<span class="hljs-built_in">print</span>({k: best[k] <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(best, key=best.get)})</code></pre></div>
+<p><strong>What you should see:</strong> The fastest route goes through Yeshwanthpur, Malleshwaram and MG Road in 43 minutes, followed by the best time to every place, closest first.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Warehouse -&gt; Yeshwanthpur -&gt; Malleshwaram -&gt; MG Road -&gt; Koramangala (43 minutes)
+{&#39;Warehouse&#39;: 0, &#39;Yeshwanthpur&#39;: 8, &#39;Hebbal&#39;: 12, &#39;Malleshwaram&#39;: 14, &#39;MG Road&#39;: 28, &#39;Indiranagar&#39;: 37, &#39;Koramangala&#39;: 43}</code></pre></div>
+<h4 id="try-it-yourself-2">Try it yourself<a class="h-anchor" href="#try-it-yourself-2" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why does Dijkstra&#39;s algorithm fail if a road has a negative time? <details class="answer"><summary>Show answer</summary><span>it assumes a place is finished once popped; a negative edge found later could make that place cheaper, which needs Bellman-Ford instead</span></details></li>
+<li>What is a loop invariant for Dijkstra&#39;s algorithm? <details class="answer"><summary>Show answer</summary><span>every place already popped with a current time has its true shortest time</span></details></li>
+</ol>
+<h4 id="common-mistakes-2">Common mistakes<a class="h-anchor" href="#common-mistakes-2" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Using a greedy algorithm without checking it is actually optimal for your problem.</li>
+<li>In dynamic programming, recomputing the same sub-problem instead of storing it, which can turn polynomial time into exponential.</li>
+<li>Running Dijkstra&#39;s algorithm on graphs with negative weights.</li>
+</ul>
+<h3 id="level-4-masters-and-phd-level">Level 4: Master&#39;s and PhD level<a class="h-anchor" href="#level-4-masters-and-phd-level" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Randomised and approximation algorithms</li>
 <li>NP-completeness proofs</li>
 <li>Lower bounds, streaming and online algorithms</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Take one hard problem, such as delivery routes, and compare an exact, an approximate and a quick-guess solution on the same data.</p>
-<h2 id="learn-it-level-by-level">Learn it, level by level<a class="h-anchor" href="#learn-it-level-by-level" aria-label="Link to this section">#</a></h2>
-<p><strong>1. Beginner.</strong> An <strong>algorithm</strong> is a recipe that always finishes with the right answer. A <strong>data structure</strong> is a way of arranging data so that some jobs are fast: a list keeps order, a dictionary (hash table) finds things by name almost instantly.</p>
-<p><strong>2. Confident.</strong> <strong>Big-O</strong> describes how the work grows with the input. Looking through every item is O(n). Binary search on sorted data halves the search each step, O(log n): a million items take about 20 looks. Sorting well takes O(n log n).</p>
-<p><strong>3. Advanced.</strong> Families of techniques solve most problems: divide and conquer, greedy choices, dynamic programming (remember answers to sub-problems), and graph searches (BFS, DFS, Dijkstra). Picking the right structure, such as a heap or a trie, often matters more than clever code.</p>
-<p><strong>4. Master&#39;s level.</strong> Master&#39;s level means proofs of correctness and running time, amortised and randomised analysis, approximation algorithms for hard problems, and reading research on algorithms for massive data.</p>
-<h2 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h2>
-<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> bisect
+<h4 id="theory-3">Theory<a class="h-anchor" href="#theory-3" aria-label="Link to this section">#</a></h4>
+<p>At master&#39;s and PhD level you meet problems with no known fast exact algorithm. <strong>NP-complete</strong> problems, such as the travelling salesman decision problem or Boolean satisfiability, can have answers checked quickly but, as far as anyone knows, not found quickly. Proving a new problem NP-complete means showing a known NP-complete problem <strong>reduces</strong> to it. Whether P equals NP is one of the great open questions in mathematics.</p>
+<p>When exact answers are too slow, <strong>approximation algorithms</strong> give answers with a proven worst-case ratio to the best, and <strong>heuristics</strong> give good answers with no guarantee. For metric travelling salesman, Christofides&#39; algorithm stays within 1.5 times the optimum. <strong>Randomised algorithms</strong> use coin flips to be simpler or faster on average, like quicksort with a random pivot.</p>
+<p><strong>Lower bounds</strong> prove that no algorithm can do better: any comparison sort needs about n log n comparisons in the worst case. <strong>Streaming</strong> algorithms process data too big to store, keeping only a small summary, and <strong>online</strong> algorithms must decide without seeing the future; they are judged by their competitive ratio.</p>
+<p>Active research covers fine-grained complexity (why some polynomial problems resist speed-ups), algorithms with predictions from machine learning, and parameterised algorithms that are fast when some feature of the input is small.</p>
+<h4 id="worked-example-3">Worked example<a class="h-anchor" href="#worked-example-3" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A courier must visit 8 shops and return to base. Trying every order is exact but explodes as shops are added, so companies use quick heuristics and measure how far off they are.</p>
+</blockquote>
+<ol>
+<li>Place 8 shops at random points.</li>
+<li>Solve exactly by trying every order (7! = 5,040 routes).</li>
+<li>Run the nearest-neighbour heuristic: always go to the closest unvisited shop.</li>
+<li>Compare the two lengths and the number of routes each examined.</li>
+</ol>
+<h4 id="code-3">Code<a class="h-anchor" href="#code-3" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> itertools, math, random
 
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">linear_steps</span>(<span class="hljs-params">items, target</span>):
-    <span class="hljs-keyword">for</span> steps, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(items, <span class="hljs-number">1</span>):
-        <span class="hljs-keyword">if</span> x == target:
-            <span class="hljs-keyword">return</span> steps
-    <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(items)
+rng = random.Random(<span class="hljs-number">3</span>)
+pts = [(rng.uniform(<span class="hljs-number">0</span>, <span class="hljs-number">10</span>), rng.uniform(<span class="hljs-number">0</span>, <span class="hljs-number">10</span>)) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">8</span>)]
+dist = <span class="hljs-keyword">lambda</span> a, b: math.dist(pts[a], pts[b])
+tour_len = <span class="hljs-keyword">lambda</span> t: <span class="hljs-built_in">sum</span>(dist(t[i], t[(i + <span class="hljs-number">1</span>) % <span class="hljs-built_in">len</span>(t)]) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(t)))
 
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">binary_steps</span>(<span class="hljs-params">items, target</span>):
-    lo, hi, steps = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(items) - <span class="hljs-number">1</span>, <span class="hljs-number">0</span>
-    <span class="hljs-keyword">while</span> lo &lt;= hi:
-        steps += <span class="hljs-number">1</span>
-        mid = (lo + hi) // <span class="hljs-number">2</span>
-        <span class="hljs-keyword">if</span> items[mid] == target:
-            <span class="hljs-keyword">return</span> steps
-        lo, hi = (mid + <span class="hljs-number">1</span>, hi) <span class="hljs-keyword">if</span> items[mid] &lt; target <span class="hljs-keyword">else</span> (lo, mid - <span class="hljs-number">1</span>)
-    <span class="hljs-keyword">return</span> steps
+<span class="hljs-comment"># exact: every order of the 7 shops after the base (shop 0)</span>
+orders = <span class="hljs-built_in">list</span>(itertools.permutations(<span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">8</span>)))
+best = <span class="hljs-built_in">min</span>(orders, key=<span class="hljs-keyword">lambda</span> o: tour_len((<span class="hljs-number">0</span>,) + o))
+exact = tour_len((<span class="hljs-number">0</span>,) + best)
 
-phone_book = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-number">2_000_000</span>, <span class="hljs-number">2</span>))      <span class="hljs-comment"># one million sorted numbers</span>
-target = <span class="hljs-number">1_999_998</span>
-<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;linear search looks:&quot;</span>, linear_steps(phone_book, target))
-<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;binary search looks:&quot;</span>, binary_steps(phone_book, target))
-<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Python&#x27;s bisect finds index&quot;</span>, bisect.bisect_left(phone_book, target))</code></pre></div>
-<p><strong>What you should see:</strong> Linear search needs a million looks; binary search needs about 20. That gap is what Big-O measures.</p>
-<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">linear search looks: 1000000
-binary search looks: 20
-Python&#39;s bisect finds index 999999</code></pre></div>
+<span class="hljs-comment"># heuristic: nearest neighbour</span>
+tour, left = [<span class="hljs-number">0</span>], <span class="hljs-built_in">set</span>(<span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">8</span>))
+<span class="hljs-keyword">while</span> left:
+    nxt = <span class="hljs-built_in">min</span>(left, key=<span class="hljs-keyword">lambda</span> j: dist(tour[-<span class="hljs-number">1</span>], j))
+    tour.append(nxt); left.remove(nxt)
+greedy = tour_len(tour)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;exact: <span class="hljs-subst">{exact:<span class="hljs-number">.2</span>f}</span> after checking <span class="hljs-subst">{<span class="hljs-built_in">len</span>(orders):,}</span> routes&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;nearest neighbour: <span class="hljs-subst">{greedy:<span class="hljs-number">.2</span>f}</span> after building 1 route&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;heuristic is <span class="hljs-subst">{<span class="hljs-number">100</span> * (greedy / exact - <span class="hljs-number">1</span>):<span class="hljs-number">.1</span>f}</span>% longer than optimal&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;routes to check with 20 shops:&quot;</span>, <span class="hljs-string">f&quot;<span class="hljs-subst">{math.factorial(<span class="hljs-number">19</span>):,}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The exact answer after 5,040 routes, the nearest-neighbour route built in one pass and how much longer it is, then the number of routes exact search would need for 20 shops: over 121 quadrillion.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">exact: 27.18 after checking 5,040 routes
+nearest neighbour: 30.45 after building 1 route
+heuristic is 12.0% longer than optimal
+routes to check with 20 shops: 121,645,100,408,832,000</code></pre></div>
+<h4 id="try-it-yourself-3">Try it yourself<a class="h-anchor" href="#try-it-yourself-3" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why is checking a proposed route easy but finding the best one hard? <details class="answer"><summary>Show answer</summary><span>checking means adding n distances; finding means, with no better method known, comparing a number of routes that grows like n factorial</span></details></li>
+<li>What does a 1.5-approximation guarantee? <details class="answer"><summary>Show answer</summary><span>the route found is never more than 1.5 times the length of the best possible route, on every input</span></details></li>
+</ol>
+<h4 id="common-mistakes-3">Common mistakes<a class="h-anchor" href="#common-mistakes-3" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Calling a problem impossible because it is NP-hard; small or structured cases are often solved exactly in practice.</li>
+<li>Reporting a heuristic&#39;s result as optimal.</li>
+<li>Confusing NP (answers checkable quickly) with &#39;not polynomial&#39;.</li>
+</ul>
+<h4 id="diagram-1">Diagram<a class="h-anchor" href="#diagram-1" aria-label="Link to this section">#</a></h4>
+<p>How a reduction shows a new problem is hard:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    K[Known NP-complete problem, e.g. SAT] -- translate in polynomial time --&gt; N[New problem]
+    N -- a fast solver here --&gt; S[would solve SAT fast]
+    S --&gt; C[so the new problem is at least as hard]</pre></figure>
+<h4 id="research-questions">Research questions<a class="h-anchor" href="#research-questions" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Can fine-grained complexity explain why problems like edit distance resist faster-than-quadratic algorithms?</li>
+<li>How much do machine-learned predictions improve online and approximation algorithms, and how do they fail gracefully when predictions are wrong?</li>
+<li>Which real-world routing instances are easy, and what structure makes them so?</li>
+</ul>
 <h2 id="tools-you-will-meet">Tools you will meet<a class="h-anchor" href="#tools-you-will-meet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Python</li>

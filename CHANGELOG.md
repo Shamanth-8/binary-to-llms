@@ -2,6 +2,8 @@
 
 One line per change, newest first.
 
+- 2026-12-31: Daily update. Deep pages (four levels, each with theory, a worked real-life example, tested code with real output, exercises, common mistakes and diagrams): Algorithms, Discrete maths, JavaScript and Java. Lesson M1 deepened: level signposts, a real-life example in every section, worked examples and exercises, two's complement and floating point in code, a new section 8 on entropy and Hamming codes, plus Try this next and Go deeper. History floors 1940 and 1941 completed. Daily note on Linux 7.3 LTS, Git 2.98, Rust 1.101, the Anacron backdoor and a compressed reasoning model; timeline and glossary updated.
+
 - 2026-12-30: Daily update. Deep pages (four levels, each with theory, a worked real-life example, tested code with real output, exercises, common mistakes and diagrams): Programming basics, Computer architecture, Python and SQL. Lesson M0 deepened: level signposts, a real-life example in every section, a Git diagram, two new exercises and a new section 16 on what the shell does when you press Enter. History floors 1938 and 1939 completed with full stories, shelves, diagrams and runnable "Try this" programs. Daily note on Ruby 4.1, Space Grade Linux, the Velox Foundation and AAIF; timeline and glossary updated.
 
 - 2026-12-29: Diagrams: Mermaid flowcharts and sequence diagrams now draw on the website (first ones in T14 and T15). The daily plan now also completes 2 history floors a day, adds missing concepts as new pages (at most one a day), and puts diagrams on every deep page.

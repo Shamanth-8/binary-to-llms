@@ -10,8 +10,8 @@ All 77 already have a short paragraph per level and one tested example (29 Decem
 
 - [x] programming-basics (2026-12-30)
 - [x] computer-architecture (2026-12-30)
-- [ ] algorithms
-- [ ] discrete-maths
+- [x] algorithms (2026-12-31)
+- [x] discrete-maths (2026-12-31)
 - [ ] theory-of-computation
 - [ ] machine-learning
 - [ ] deep-learning
@@ -92,8 +92,8 @@ Python, JavaScript, TypeScript, Java, C, C++, Rust, Go and SQL already have a sh
 
 - [x] python (2026-12-30)
 - [x] sql (2026-12-30)
-- [ ] javascript
-- [ ] java
+- [x] javascript (2026-12-31)
+- [x] java (2026-12-31)
 - [ ] c
 - [ ] cpp
 - [ ] typescript
@@ -169,7 +169,7 @@ Python, JavaScript, TypeScript, Java, C, C++, Rust, Go and SQL already have a sh
 T14 and T15 were written to the new standard on 29 December 2026; check them last.
 
 - [x] main-path/00-setting-up-your-computer.md (2026-12-30)
-- [ ] main-path/01-binary-the-language-of-on-and-off.md
+- [x] main-path/01-binary-the-language-of-on-and-off.md (2026-12-31)
 - [ ] main-path/02-logic-gates-and-the-cpu.md
 - [ ] main-path/03-machine-code-and-assembly.md
 - [ ] main-path/04-hands-on-assembly.md
@@ -231,8 +231,8 @@ Empty shelves first, then the rest in year order. Complete means what DAILY-PLAN
 
 - [x] 1938 (2026-12-30)
 - [x] 1939 (2026-12-30)
-- [ ] 1940
-- [ ] 1941
+- [x] 1940 (2026-12-31)
+- [x] 1941 (2026-12-31)
 - [ ] 1942
 - [ ] 1944
 - [ ] 1946

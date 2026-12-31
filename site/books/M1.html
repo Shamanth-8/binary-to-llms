@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M1: Binary, the language of on and off · Binary to LLMs</title>
-<meta name="description" content="Binary, the language of on and off. Why computers use only two symbols, 0 and 1; How to count in binary and convert to normal numbers; What bits and bytes are; How letters, colours, sound and pictures all become numbers">
+<meta name="description" content="Binary, the language of on and off. Why computers use only two symbols, 0 and 1; How to count in binary and convert to normal numbers; What bits and bytes are; How letters, colours, sound and pictures all become numbers; How negative numbers and decimals are really stored, and why that causes bugs;…">
 <meta property="og:title" content="M1: Binary, the language of on and off · Binary to LLMs">
-<meta property="og:description" content="Binary, the language of on and off. Why computers use only two symbols, 0 and 1; How to count in binary and convert to normal numbers; What bits and bytes are; How letters, colours, sound and pictures all become numbers">
+<meta property="og:description" content="Binary, the language of on and off. Why computers use only two symbols, 0 and 1; How to count in binary and convert to normal numbers; What bits and bytes are; How letters, colours, sound and pictures all become numbers; How negative numbers and decimals are really stored, and why that causes bugs;…">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3e9d6" media="(prefers-color-scheme: light)">
@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="../assets/style.css?v=66dc10cdb4">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=03caed6bf5"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-book part-M" data-book="M1" data-floor="basement" data-pos="0" data-next="books/M2.html" data-prev="books/M0.html" data-up="floors/1936.html">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -39,25 +41,29 @@
 </header>
 <main id="main" class="main is-wide" tabindex="-1">
 <div class="book-layout">
-<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-start-with-a-light-switch">1. Start with a light switch</a></li><li class="toc-3"><a href="#why-two-states-and-not-ten">Why two states and not ten?</a></li><li class="toc-2"><a href="#2-a-short-history">2. A short history</a></li><li class="toc-2"><a href="#3-counting-in-binary">3. Counting in binary</a></li><li class="toc-3"><a href="#converting-decimal-to-binary">Converting decimal to binary</a></li><li class="toc-3"><a href="#try-it-in-python">Try it in Python</a></li><li class="toc-2"><a href="#4-bits-bytes-and-bigger-units">4. Bits, bytes and bigger units</a></li><li class="toc-2"><a href="#5-hexadecimal-binarys-shorthand">5. Hexadecimal: binary&#39;s shorthand</a></li><li class="toc-2"><a href="#6-everything-is-numbers">6. Everything is numbers</a></li><li class="toc-3"><a href="#text">Text</a></li><li class="toc-3"><a href="#numbers-with-signs-and-decimals">Numbers with signs and decimals</a></li><li class="toc-3"><a href="#images">Images</a></li><li class="toc-3"><a href="#sound">Sound</a></li><li class="toc-3"><a href="#programs">Programs</a></li><li class="toc-2"><a href="#7-why-this-matters-for-ai">7. Why this matters for AI</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-start-with-a-light-switch">1. Start with a light switch</a></li><li class="toc-3"><a href="#why-two-states-and-not-ten">Why two states and not ten?</a></li><li class="toc-2"><a href="#2-a-short-history">2. A short history</a></li><li class="toc-2"><a href="#3-counting-in-binary">3. Counting in binary</a></li><li class="toc-3"><a href="#converting-decimal-to-binary">Converting decimal to binary</a></li><li class="toc-3"><a href="#try-it-in-python">Try it in Python</a></li><li class="toc-3"><a href="#worked-example-adding-in-binary">Worked example: adding in binary</a></li><li class="toc-2"><a href="#4-bits-bytes-and-bigger-units">4. Bits, bytes and bigger units</a></li><li class="toc-2"><a href="#5-hexadecimal-binarys-shorthand">5. Hexadecimal: binary&#39;s shorthand</a></li><li class="toc-2"><a href="#6-everything-is-numbers">6. Everything is numbers</a></li><li class="toc-3"><a href="#text">Text</a></li><li class="toc-3"><a href="#numbers-with-signs-and-decimals">Numbers with signs and decimals</a></li><li class="toc-3"><a href="#images">Images</a></li><li class="toc-3"><a href="#sound">Sound</a></li><li class="toc-3"><a href="#programs">Programs</a></li><li class="toc-2"><a href="#7-why-this-matters-for-ai">7. Why this matters for AI</a></li><li class="toc-2"><a href="#8-measuring-information-and-correcting-errors">8. Measuring information and correcting errors</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
 <article class="book-page part-M" data-book-page="M1">
 <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Entrance</a></li><li><a href="../floors.html">History tower</a></li><li><a href="../floors/basement.html">Basement</a></li><li><span aria-current="page">M1: Binary, the language of on and off</span></li></ol></nav>
 <header class="book-head">
   <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
   <h1><span class="book-head-id">M1</span> Binary, the language of on and off</h1>
-  <p class="book-meta-line"><strong>Era:</strong> ideas from 1679 to 1948 · <strong>Time to read:</strong> about 20 minutes</p>
+  <p class="book-meta-line"><strong>Era:</strong> ideas from 1679 to 1950 · <strong>Time to read:</strong> about 40 minutes</p>
   <div class="book-actions">
     <button type="button" class="btn btn-accent mark-read" data-mark="M1" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
     <a class="btn" href="../floors/basement.html" data-floor="basement" data-pos="0" data-label="B"><span aria-hidden="true">▲▼</span> Back to Basement</a>
     <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/books/main-path/01-binary-the-language-of-on-and-off.md">View the Markdown on GitHub</a>
   </div>
 </header>
-<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Why computers use only two symbols, 0 and 1</li><li>How to count in binary and convert to normal numbers</li><li>What bits and bytes are</li><li>How letters, colours, sound and pictures all become numbers</li></ul></section>
-
-<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/basement.html"><span class="chip-id">B</span><span class="chip-title">Basement</span></a><a class="chip chip-floor" href="../floors/1937.html"><span class="chip-id">1937</span><span class="chip-title">Floor 1937</span></a><a class="chip chip-floor" href="../floors/1938.html"><span class="chip-id">1938</span><span class="chip-title">Floor 1938</span></a><a class="chip chip-floor" href="../floors/1948.html"><span class="chip-id">1948</span><span class="chip-title">Floor 1948</span></a></div></div></div>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>Why computers use only two symbols, 0 and 1</li><li>How to count in binary and convert to normal numbers</li><li>What bits and bytes are</li><li>How letters, colours, sound and pictures all become numbers</li><li>How negative numbers and decimals are really stored, and why that causes bugs</li><li>How information is measured, and how codes detect and fix errors</li></ul></section>
+<aside class="callout callout-example real-life" aria-labelledby="example-title"><p class="callout-title" id="example-title"><span aria-hidden="true">🌍</span> Real-life example: adding in binary</p><p>Binary addition follows the same carry rule as decimal: 0 + 0 = 0, 0 + 1 = 1, and 1 + 1 = 10 (write 0, carry 1).</p><p><a href="#worked-example-adding-in-binary">Read it in the book</a></p></aside>
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/basement.html"><span class="chip-id">B</span><span class="chip-title">Basement</span></a><a class="chip chip-floor" href="../floors/1937.html"><span class="chip-id">1937</span><span class="chip-title">Floor 1937</span></a><a class="chip chip-floor" href="../floors/1938.html"><span class="chip-id">1938</span><span class="chip-title">Floor 1938</span></a><a class="chip chip-floor" href="../floors/1941.html"><span class="chip-id">1941</span><span class="chip-title">Floor 1941</span></a><a class="chip chip-floor" href="../floors/1948.html"><span class="chip-id">1948</span><span class="chip-title">Floor 1948</span></a></div></div></div>
 <div class="prose">
+<blockquote class="callout callout-note"><p><strong>Level 1: Beginner.</strong> Sections 1 to 3. You know why computers use two states and can count and convert in binary.</p>
+</blockquote>
 <h2 id="1-start-with-a-light-switch">1. Start with a light switch<a class="h-anchor" href="#1-start-with-a-light-switch" aria-label="Link to this section">#</a></h2>
 <p>A light switch has two states: <strong>off</strong> or <strong>on</strong>. Nothing in between.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A QR code on a shop counter is nothing but a grid of dark and light squares, each one a bit. Your UPI app reads the pattern and turns it back into the shop&#39;s payment details.</p>
+</blockquote>
 <p>Now imagine eight switches in a row. Each one can be off or on, so together they can make 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = <strong>256</strong> different patterns. If we agree that each pattern means something (a number, a letter, a colour), those eight switches can store information.</p>
 <p>That is the whole secret of a computer. Inside the chip there are billions of tiny electronic switches called <strong>transistors</strong>. Each one is either letting electricity through or not. We write &quot;not&quot; as <strong>0</strong> and &quot;yes&quot; as <strong>1</strong>.</p>
 <h3 id="why-two-states-and-not-ten">Why two states and not ten?<a class="h-anchor" href="#why-two-states-and-not-ten" aria-label="Link to this section">#</a></h3>
@@ -90,9 +96,13 @@
 <td>&quot;A Mathematical Theory of Communication&quot;: defined information in <strong>bits</strong> and founded information theory</td>
 </tr>
 </tbody></table></div>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Every phone call, video stream and file download today is measured in bits per second, the unit Shannon defined in 1948.</p>
+</blockquote>
 <p>The word <strong>bit</strong> is short for &quot;binary digit&quot;. Shannon&#39;s 1948 paper credits his colleague John Tukey with the word.</p>
 <h2 id="3-counting-in-binary">3. Counting in binary<a class="h-anchor" href="#3-counting-in-binary" aria-label="Link to this section">#</a></h2>
 <p>In our normal <strong>decimal</strong> (base 10) system each position is worth ten times the one to its right:</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Network engineers work out which devices share a network by writing IP addresses in binary. The &quot;/24&quot; in 192.168.1.0/24 means the first 24 bits are the same for every device on that network.</p>
+</blockquote>
 <div class="code-block"><pre><code class="hljs">  3     4     7
  100s  10s   1s     → 3×100 + 4×10 + 7×1 = 347</code></pre></div>
 <p>In <strong>binary</strong> (base 2) each position is worth <strong>two</strong> times the one to its right:</p>
@@ -143,16 +153,39 @@ Read upward: 1101  → 13 in binary</code></pre></div>
 <h3 id="try-it-in-python">Try it in Python<a class="h-anchor" href="#try-it-in-python" aria-label="Link to this section">#</a></h3>
 <div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-built_in">bin</span>(<span class="hljs-number">13</span>)          <span class="hljs-comment"># &#x27;0b1101&#x27;</span>
 <span class="hljs-built_in">int</span>(<span class="hljs-string">&quot;1101&quot;</span>, <span class="hljs-number">2</span>)   <span class="hljs-comment"># 13</span></code></pre></div>
+<h3 id="worked-example-adding-in-binary">Worked example: adding in binary<a class="h-anchor" href="#worked-example-adding-in-binary" aria-label="Link to this section">#</a></h3>
+<p>Binary addition follows the same carry rule as decimal: 0 + 0 = 0, 0 + 1 = 1, and 1 + 1 = 10 (write 0, carry 1).</p>
+<div class="code-block"><pre><code class="hljs">   0110    (6)
+ + 0111    (7)
+ ------
+   1101    (13)</code></pre></div>
+<p>From the right: 0 + 1 = 1; 1 + 1 = 10, write 0 carry 1; 1 + 1 + 1 = 11, write 1 carry 1; 0 + 0 + 1 = 1. This is exactly what the adder circuit in Lesson 2 does with logic gates.</p>
+<p>The steps of the divide-by-two method as a flow:</p>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+    A[Start with the number n] --&gt; B[Divide n by 2]
+    B --&gt; C[Write down the remainder, 0 or 1]
+    C --&gt; D{Is the quotient 0?}
+    D -- no --&gt; E[n becomes the quotient] --&gt; B
+    D -- yes --&gt; F[Read the remainders from last to first]</pre></figure>
+<p><strong>Try it yourself.</strong> Convert 25 to binary, then add binary 1011 + 0101. <details class="answer"><summary>Show answer</summary><span>25 is 11001; 1011 + 0101 = 10000, which is 11 + 5 = 16.</span></details></p>
+<blockquote class="callout callout-note"><p><strong>Level 2: Confident.</strong> Sections 4 and 5. You can reason about sizes in bits and bytes and read hexadecimal.</p>
+</blockquote>
 <h2 id="4-bits-bytes-and-bigger-units">4. Bits, bytes and bigger units<a class="h-anchor" href="#4-bits-bytes-and-bigger-units" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Bit</strong>: one 0 or 1.</li>
 <li><strong>Byte</strong>: 8 bits. Can hold 256 values (0 to 255). The 8-bit byte became the standard with IBM&#39;s System/360 in 1964.</li>
 <li><strong>Kilobyte (KB)</strong>: about a thousand bytes. <strong>Megabyte (MB)</strong>: about a million. <strong>Gigabyte (GB)</strong>: about a billion. <strong>Terabyte (TB)</strong>: about a trillion.</li>
 </ul>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A phone advertised with &quot;128 GB&quot; storage shows about 119 in its settings, because the box counts in billions of bytes and many phones count in units of 1,024 × 1,024 × 1,024 bytes.</p>
+</blockquote>
 <p>(Strictly, 1 KB = 1000 bytes and 1 KiB, &quot;kibibyte&quot;, = 1024 bytes. Many programs still say KB when they mean 1024. Don&#39;t worry about this yet.)</p>
 <p>A useful rule: <strong>n bits can represent 2ⁿ different values.</strong> 8 bits → 256. 16 bits → 65,536. 32 bits → about 4.3 billion. 64 bits → about 18 quintillion.</p>
+<p><strong>Worked example.</strong> The old internet addresses (IPv4) are 32 bits, so there can be at most 2³² ≈ 4.3 billion of them, fewer than the number of people online today. That shortage is why IPv6 uses 128-bit addresses.</p>
+<p><strong>Try it yourself.</strong> How many bits do you need to give every one of 1,000 students a different ID number? <details class="answer"><summary>Show answer</summary><span>10, because 2⁹ = 512 is too few and 2¹⁰ = 1,024 is enough.</span></details></p>
 <h2 id="5-hexadecimal-binarys-shorthand">5. Hexadecimal: binary&#39;s shorthand<a class="h-anchor" href="#5-hexadecimal-binarys-shorthand" aria-label="Link to this section">#</a></h2>
 <p>Long strings of 0s and 1s are painful to read. Programmers group bits into fours and write each group as one <strong>hexadecimal</strong> (base 16) digit: 0–9 then A–F.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Web designers pick colours as hex codes. Swiggy-style orange might be written #FC8019: FC is the red byte (252), 80 the green (128) and 19 the blue (25).</p>
+</blockquote>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Binary</th>
 <th>Hex</th>
@@ -176,8 +209,14 @@ Read upward: 1101  → 13 in binary</code></pre></div>
 </tr>
 </tbody></table></div>
 <p>So the byte <code>1111 1111</code> is <code>FF</code> in hex (255). You&#39;ll see hex in colour codes (<code>#FF0000</code> is pure red), memory addresses and error messages.</p>
+<p><strong>Worked example.</strong> Turn the hex colour <code>#2E8B57</code> into red, green and blue values: <code>2E</code> is 2 × 16 + 14 = 46, <code>8B</code> is 8 × 16 + 11 = 139, and <code>57</code> is 5 × 16 + 7 = 87. So the colour is red 46, green 139, blue 87, a sea green.</p>
+<p><strong>Try it yourself.</strong> What is hex <code>1F</code> in decimal and in binary? <details class="answer"><summary>Show answer</summary><span>31, which is 0001 1111.</span></details></p>
+<blockquote class="callout callout-note"><p><strong>Level 3: Advanced.</strong> Sections 6 and 7. You know how text, signed numbers, decimals, pictures and sound are encoded, and why AI depends on it.</p>
+</blockquote>
 <h2 id="6-everything-is-numbers">6. Everything is numbers<a class="h-anchor" href="#6-everything-is-numbers" aria-label="Link to this section">#</a></h2>
 <p>A computer only stores bit patterns. Meaning comes from an agreed <strong>encoding</strong>.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> When an email shows strange symbols like &quot;Ã©&quot; instead of &quot;é&quot;, the bytes were written in UTF-8 but read with a different encoding. Same bits, wrong agreement.</p>
+</blockquote>
 <h3 id="text">Text<a class="h-anchor" href="#text" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>ASCII</strong> (1963) gave each English letter, digit and symbol a number from 0 to 127. Capital <code>A</code> is 65, which is <code>01000001</code>.</li>
@@ -191,6 +230,25 @@ Read upward: 1101  → 13 in binary</code></pre></div>
 <li>Negative whole numbers use a trick called <strong>two&#39;s complement</strong>, which lets the same adding circuit handle positives and negatives.</li>
 <li>Numbers with decimal points use <strong>floating point</strong> (standard IEEE 754, 1985). It stores a number like scientific notation: a sign, digits and an exponent. This is why <code>0.1 + 0.2</code> gives <code>0.30000000000000004</code> in Python: 0.1 can&#39;t be stored exactly in binary, just as 1/3 can&#39;t be written exactly in decimal.</li>
 </ul>
+<h4 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">twos_complement</span>(<span class="hljs-params">n, bits=<span class="hljs-number">8</span></span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">format</span>(n &amp; (<span class="hljs-number">2</span> ** bits - <span class="hljs-number">1</span>), <span class="hljs-string">f&quot;0<span class="hljs-subst">{bits}</span>b&quot;</span>)
+
+<span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> (<span class="hljs-number">5</span>, -<span class="hljs-number">5</span>, <span class="hljs-number">127</span>, -<span class="hljs-number">128</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{n:<span class="hljs-number">5</span>}</span> as 8 bits: <span class="hljs-subst">{twos_complement(n)}</span>&quot;</span>)
+
+<span class="hljs-keyword">import</span> struct
+bits = struct.unpack(<span class="hljs-string">&quot;&gt;I&quot;</span>, struct.pack(<span class="hljs-string">&quot;&gt;f&quot;</span>, <span class="hljs-number">0.1</span>))[<span class="hljs-number">0</span>]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;0.1 as a 32-bit float:&quot;</span>, <span class="hljs-built_in">format</span>(bits, <span class="hljs-string">&quot;032b&quot;</span>))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;what is actually stored:&quot;</span>, <span class="hljs-string">f&quot;<span class="hljs-subst">{struct.unpack(<span class="hljs-string">&#x27;&gt;f&#x27;</span>, struct.pack(<span class="hljs-string">&#x27;&gt;f&#x27;</span>, <span class="hljs-number">0.1</span>))[<span class="hljs-number">0</span>]:<span class="hljs-number">.12</span>f}</span>&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> -5 written as 11111011, starting with 1 as every negative number does in two&#39;s complement, the largest and smallest 8-bit values, and the bits of 0.1, which is stored as a value very slightly above 0.1.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">    5 as 8 bits: 00000101
+   -5 as 8 bits: 11111011
+  127 as 8 bits: 01111111
+ -128 as 8 bits: 10000000
+0.1 as a 32-bit float: 00111101110011001100110011001101
+what is actually stored: 0.100000001490</code></pre></div>
+<p><strong>Try it yourself.</strong> In 8-bit two&#39;s complement, what is <code>11111111</code>? <details class="answer"><summary>Show answer</summary><span>-1. Flip the bits to get 00000000, add 1 to get 1, so it is minus 1.</span></details></p>
 <h3 id="images">Images<a class="h-anchor" href="#images" aria-label="Link to this section">#</a></h3>
 <p>A picture is a grid of <strong>pixels</strong>. Each pixel is usually three numbers: how much <strong>R</strong>ed, <strong>G</strong>reen and <strong>B</strong>lue, each 0–255 (one byte each). A 1920×1080 photo is about 2 million pixels × 3 bytes ≈ 6 MB before compression. Formats like JPEG and PNG shrink this.</p>
 <h3 id="sound">Sound<a class="h-anchor" href="#sound" aria-label="Link to this section">#</a></h3>
@@ -199,6 +257,57 @@ Read upward: 1101  → 13 in binary</code></pre></div>
 <p>Even the instructions a computer follows are bit patterns. That idea, &quot;programs are just data stored in memory&quot;, is the subject of Lessons 2 and 3.</p>
 <h2 id="7-why-this-matters-for-ai">7. Why this matters for AI<a class="h-anchor" href="#7-why-this-matters-for-ai" aria-label="Link to this section">#</a></h2>
 <p>A large language model never sees &quot;words&quot;. It sees numbers: text is split into <strong>tokens</strong>, each token gets an ID, each ID becomes a list of floating-point numbers. Everything you&#39;ll learn about LLMs in Lesson 17 sits on top of the binary ideas in this lesson.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> AI models are often shrunk to run on phones by storing each number in 8 or even 4 bits instead of 32, which cuts memory by four to eight times at a small cost in accuracy.</p>
+</blockquote>
+<blockquote class="callout callout-note"><p><strong>Level 4: Master&#39;s and PhD level.</strong> Section 8. You can measure information in bits and see how extra bits detect and correct errors.</p>
+</blockquote>
+<h2 id="8-measuring-information-and-correcting-errors">8. Measuring information and correcting errors<a class="h-anchor" href="#8-measuring-information-and-correcting-errors" aria-label="Link to this section">#</a></h2>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A scratched CD still plays and a QR code with a sticker over one corner still scans, because both add carefully designed extra bits that let the reader rebuild what was lost.</p>
+</blockquote>
+<p>Shannon&#39;s 1948 paper did more than name the bit. It defined how much information a source produces. If an outcome has probability p, learning it gives log₂(1/p) bits of information, and the average over all outcomes is the <strong>entropy</strong>, H = Σ p log₂(1/p). A fair coin gives exactly 1 bit per toss; a coin that lands heads 99% of the time gives only about 0.08 bits, because it is so predictable. Entropy is the hard limit on how far data can be <strong>compressed</strong> without losing anything.</p>
+<p>Shannon also proved that every noisy channel has a <strong>capacity</strong>: below that rate, clever coding can make errors as rare as you like. In 1950 his Bell Labs colleague Richard Hamming published the first practical <strong>error-correcting codes</strong>. The Hamming(7,4) code stores 4 data bits in 7, adding 3 <strong>parity bits</strong>, each checking a different group of positions. If any single bit flips, the three checks together point to exactly which one, so it can be flipped back.</p>
+<p>How a Hamming(7,4) code finds and fixes a flipped bit:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    D[4 data bits] --&gt; E[Add 3 parity bits: 7 bits sent]
+    E --&gt; N[Noise flips one bit]
+    N --&gt; C[Receiver recomputes the 3 checks]
+    C --&gt; S{All checks pass?}
+    S -- yes --&gt; OK[Keep the data]
+    S -- no --&gt; F[The failed checks spell the position: flip it back]</pre></figure>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> math
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">entropy</span>(<span class="hljs-params">ps</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(p * math.log2(<span class="hljs-number">1</span> / p) <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> ps <span class="hljs-keyword">if</span> p &gt; <span class="hljs-number">0</span>)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;fair coin <span class="hljs-subst">{entropy([<span class="hljs-number">0.5</span>, <span class="hljs-number">0.5</span>]):<span class="hljs-number">.3</span>f}</span> bits, 99/1 coin <span class="hljs-subst">{entropy([<span class="hljs-number">0.99</span>, <span class="hljs-number">0.01</span>]):<span class="hljs-number">.3</span>f}</span> bits&quot;</span>)
+text = <span class="hljs-string">&quot;abracadabra&quot;</span>
+freq = [text.count(c) / <span class="hljs-built_in">len</span>(text) <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">set</span>(text)]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;&#x27;<span class="hljs-subst">{text}</span>&#x27;: <span class="hljs-subst">{entropy(freq):<span class="hljs-number">.3</span>f}</span> bits per letter, so at least <span class="hljs-subst">{math.ceil(entropy(freq) * <span class="hljs-built_in">len</span>(text))}</span> bits in total&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">encode</span>(<span class="hljs-params">d</span>):                       <span class="hljs-comment"># Hamming(7,4): positions 1..7, parity at 1, 2, 4</span>
+    c = [<span class="hljs-number">0</span>] * <span class="hljs-number">8</span>
+    c[<span class="hljs-number">3</span>], c[<span class="hljs-number">5</span>], c[<span class="hljs-number">6</span>], c[<span class="hljs-number">7</span>] = d
+    c[<span class="hljs-number">1</span>] = c[<span class="hljs-number">3</span>] ^ c[<span class="hljs-number">5</span>] ^ c[<span class="hljs-number">7</span>]
+    c[<span class="hljs-number">2</span>] = c[<span class="hljs-number">3</span>] ^ c[<span class="hljs-number">6</span>] ^ c[<span class="hljs-number">7</span>]
+    c[<span class="hljs-number">4</span>] = c[<span class="hljs-number">5</span>] ^ c[<span class="hljs-number">6</span>] ^ c[<span class="hljs-number">7</span>]
+    <span class="hljs-keyword">return</span> c[<span class="hljs-number">1</span>:]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fix</span>(<span class="hljs-params">r</span>):
+    c = [<span class="hljs-number">0</span>] + r
+    s = (c[<span class="hljs-number">1</span>] ^ c[<span class="hljs-number">3</span>] ^ c[<span class="hljs-number">5</span>] ^ c[<span class="hljs-number">7</span>]) + <span class="hljs-number">2</span> * (c[<span class="hljs-number">2</span>] ^ c[<span class="hljs-number">3</span>] ^ c[<span class="hljs-number">6</span>] ^ c[<span class="hljs-number">7</span>]) + <span class="hljs-number">4</span> * (c[<span class="hljs-number">4</span>] ^ c[<span class="hljs-number">5</span>] ^ c[<span class="hljs-number">6</span>] ^ c[<span class="hljs-number">7</span>])
+    <span class="hljs-keyword">if</span> s:
+        c[s] ^= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> s, [c[<span class="hljs-number">3</span>], c[<span class="hljs-number">5</span>], c[<span class="hljs-number">6</span>], c[<span class="hljs-number">7</span>]]
+
+sent = encode([<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>])
+got = sent[:]; got[<span class="hljs-number">4</span>] ^= <span class="hljs-number">1</span>             <span class="hljs-comment"># noise flips position 5</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;sent&quot;</span>, sent, <span class="hljs-string">&quot;received&quot;</span>, got, <span class="hljs-string">&quot;-&gt; error at position and data:&quot;</span>, fix(got))</code></pre></div>
+<p><strong>What you should see:</strong> 1 bit for a fair coin and about 0.08 for a very biased one, the entropy of &quot;abracadabra&quot; (about 2.04 bits per letter, so at least 23 bits for the word instead of 88 in ASCII), and the Hamming code finding the flipped bit at position 5 and returning the original data 1011.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">fair coin 1.000 bits, 99/1 coin 0.081 bits
+&#39;abracadabra&#39;: 2.040 bits per letter, so at least 23 bits in total
+sent [0, 1, 1, 0, 0, 1, 1] received [0, 1, 1, 0, 1, 1, 1] -&gt; error at position and data: (5, [1, 0, 1, 1])</code></pre></div>
+<p><strong>Try it yourself.</strong> Why can Hamming(7,4) fix one flipped bit but not two? <details class="answer"><summary>Show answer</summary><span>with two flips the three checks spell the position of a third bit, so the decoder &quot;fixes&quot; the wrong one. Codes that correct more errors need more parity bits, such as the Reed-Solomon codes in QR codes and CDs.</span></details></p>
+<p><strong>Research questions.</strong> How close do modern codes such as LDPC and polar codes, used in Wi-Fi and 5G, come to Shannon&#39;s capacity limit? How few bits per number can large AI models use before their accuracy breaks down, and why?</p>
 <hr>
 <h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -208,6 +317,9 @@ Read upward: 1101  → 13 in binary</code></pre></div>
 <li><strong>Hexadecimal</strong>: base-16 shorthand for binary</li>
 <li><strong>Encoding</strong>: an agreed rule for turning information into numbers (ASCII, UTF-8, RGB)</li>
 <li><strong>Floating point</strong>: the standard way computers store decimal numbers, with small rounding errors</li>
+<li><strong>Two&#39;s complement</strong>: the standard way to store negative whole numbers, so one adder handles both signs</li>
+<li><strong>Entropy</strong>: the average information in an outcome, in bits; the limit on lossless compression</li>
+<li><strong>Parity bit / error-correcting code</strong>: extra bits that let a reader detect, or fix, flipped bits</li>
 </ul>
 <h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
 <ol>
@@ -215,7 +327,21 @@ Read upward: 1101  → 13 in binary</code></pre></div>
 <li>How many different values can 10 bits store? <details class="answer"><summary>Show answer</summary><span>2¹⁰ = 1024</span></details></li>
 <li>Why does <code>0.1 + 0.2 != 0.3</code> in most languages?</li>
 <li>What problem did Unicode solve that ASCII couldn&#39;t?</li>
+<li>What is the hex colour <code>#00FF00</code>? <details class="answer"><summary>Show answer</summary><span>no red, full green, no blue: pure green.</span></details></li>
+<li>Why does a predictable message carry less information than a surprising one? <details class="answer"><summary>Show answer</summary><span>entropy counts log₂(1/p) bits per outcome, so likely outcomes, with p near 1, add almost nothing.</span></details></li>
 </ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Write a Python function that converts any whole number to binary using the divide-by-two method, without <code>bin()</code>, and test it against <code>bin()</code> for 0 to 1,000.</li>
+<li>Open any image in Python with the Pillow library and print the red, green and blue values of its top-left pixel.</li>
+<li>Save a text file containing Kannada or Hindi and one with only English letters, and compare their sizes in bytes.</li>
+</ul>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Claude Shannon, &quot;A Mathematical Theory of Communication&quot;, Bell System Technical Journal, 1948: <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x" class="ext" rel="noopener">https://doi.org/10.1002/j.1538-7305.1948.tb01338.x</a></li>
+<li>Richard Hamming, &quot;Error Detecting and Error Correcting Codes&quot;, Bell System Technical Journal, 1950: <a href="https://doi.org/10.1002/j.1538-7305.1950.tb00463.x" class="ext" rel="noopener">https://doi.org/10.1002/j.1538-7305.1950.tb00463.x</a></li>
+<li>David Goldberg, &quot;What Every Computer Scientist Should Know About Floating-Point Arithmetic&quot;, ACM Computing Surveys, 1991: <a href="https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html" class="ext" rel="noopener">https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html</a></li>
+</ul>
 <p><strong>Next:</strong> <a href="../books/M2.html">Lesson 2: From switches to a thinking machine</a></p>
 
 </div>
@@ -328,9 +454,9 @@ Read upward: 1101  → 13 in binary</code></pre></div>
  data-floor="1945" data-pos="11" data-label="1945" data-title="ENIAC and the stored program" data-books="M2 M3 C4" data-tip="1945: ENIAC and the stored program · M2, M3, C4" aria-label="1945: ENIAC and the stored program. Books: M2, M3, C4."><span class="fb-year">1945</span><span class="fb-title">ENIAC and the stored program</span><span class="fb-books">M2 · M3 · C4</span></a></li><li><a class="floor-btn era-1 is-empty" href="../floors/1944.html"
  data-floor="1944" data-pos="10" data-label="1944" data-title="The Harvard Mark I" data-books="" data-tip="1944: The Harvard Mark I · empty shelf" aria-label="1944: The Harvard Mark I. Books: no books yet."><span class="fb-year">1944</span><span class="fb-title">The Harvard Mark I</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-1" href="../floors/1943.html"
  data-floor="1943" data-pos="9" data-label="1943" data-title="Colossus and the first neuron" data-books="M15" data-tip="1943: Colossus and the first neuron · M15" aria-label="1943: Colossus and the first neuron. Books: M15."><span class="fb-year">1943</span><span class="fb-title">Colossus and the first neuron</span><span class="fb-books">M15</span></a></li><li><a class="floor-btn era-1 is-empty" href="../floors/1942.html"
- data-floor="1942" data-pos="8" data-label="1942" data-title="Machines at war" data-books="" data-tip="1942: Machines at war · empty shelf" aria-label="1942: Machines at war. Books: no books yet."><span class="fb-year">1942</span><span class="fb-title">Machines at war</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-1 is-empty" href="../floors/1941.html"
- data-floor="1941" data-pos="7" data-label="1941" data-title="Zuse&#39;s Z3 works" data-books="" data-tip="1941: Zuse&#39;s Z3 works · empty shelf" aria-label="1941: Zuse&#39;s Z3 works. Books: no books yet."><span class="fb-year">1941</span><span class="fb-title">Zuse&#39;s Z3 works</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-1 is-empty" href="../floors/1940.html"
- data-floor="1940" data-pos="6" data-label="1940" data-title="Calculating over a phone line" data-books="" data-tip="1940: Calculating over a phone line · empty shelf" aria-label="1940: Calculating over a phone line. Books: no books yet."><span class="fb-year">1940</span><span class="fb-title">Calculating over a phone line</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-1" href="../floors/1939.html"
+ data-floor="1942" data-pos="8" data-label="1942" data-title="Machines at war" data-books="" data-tip="1942: Machines at war · empty shelf" aria-label="1942: Machines at war. Books: no books yet."><span class="fb-year">1942</span><span class="fb-title">Machines at war</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-1" href="../floors/1941.html"
+ data-floor="1941" data-pos="7" data-label="1941" data-title="Zuse&#39;s Z3 works" data-books="M1 M2 C4 C10" data-tip="1941: Zuse&#39;s Z3 works · M1, M2, C4, C10" aria-label="1941: Zuse&#39;s Z3 works. Books: M1, M2, C4, C10."><span class="fb-year">1941</span><span class="fb-title">Zuse&#39;s Z3 works</span><span class="fb-books">M1 · M2 · C4 · C10</span></a></li><li><a class="floor-btn era-1" href="../floors/1940.html"
+ data-floor="1940" data-pos="6" data-label="1940" data-title="Calculating over a phone line" data-books="M2 C5 C10" data-tip="1940: Calculating over a phone line · M2, C5, C10" aria-label="1940: Calculating over a phone line. Books: M2, C5, C10."><span class="fb-year">1940</span><span class="fb-title">Calculating over a phone line</span><span class="fb-books">M2 · C5 · C10</span></a></li><li><a class="floor-btn era-1" href="../floors/1939.html"
  data-floor="1939" data-pos="5" data-label="1939" data-title="Garages and code-breakers" data-books="C10 M2 C4" data-tip="1939: Garages and code-breakers · C10, M2, C4" aria-label="1939: Garages and code-breakers. Books: C10, M2, C4."><span class="fb-year">1939</span><span class="fb-title">Garages and code-breakers</span><span class="fb-books">C10 · M2 · C4</span></a></li><li><a class="floor-btn era-1" href="../floors/1938.html"
  data-floor="1938" data-pos="4" data-label="1938" data-title="A computer in a living room, and logic in a switch" data-books="M1 M2 C4 C7" data-tip="1938: A computer in a living room, and logic in a switch · M1, M2, C4, C7" aria-label="1938: A computer in a living room, and logic in a switch. Books: M1, M2, C4, C7."><span class="fb-year">1938</span><span class="fb-title">A computer in a living room, and logic in a switch</span><span class="fb-books">M1 · M2 · C4 · C7</span></a></li><li><a class="floor-btn era-1" href="../floors/1937.html"
  data-floor="1937" data-pos="3" data-label="1937" data-title="Logic meets the light switch" data-books="M1 M2" data-tip="1937: Logic meets the light switch · M1, M2" aria-label="1937: Logic meets the light switch. Books: M1, M2."><span class="fb-year">1937</span><span class="fb-title">Logic meets the light switch</span><span class="fb-books">M1 · M2</span></a></li><li><a class="floor-btn era-1" href="../floors/1936.html"
