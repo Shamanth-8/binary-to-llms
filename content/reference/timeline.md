@@ -4,7 +4,7 @@ This timeline is the spine of the manual. Every lesson, CS core lesson, language
 
 **Key:** **M** = main-path lesson · **C** = CS core lesson · **G** = language guide · **T** = build-along track. A topic with no link yet is on the [topic list](topics.md) and will be written by the daily update.
 
-**Updated:** 31 December 2026. Each daily update adds new events and links new lessons here.
+**Updated:** 1 January 2027. Each daily update adds new events and links new lessons here.
 
 ---
 
@@ -21,8 +21,11 @@ This timeline is the spine of the manual. Every lesson, CS core lesson, language
 | 1939 | Hewlett-Packard founded; Pyry meeting shares Polish Enigma work with Britain and France; war begins and Turing joins Bletchley Park; Atanasoff-Berry prototype; Stibitz starts a relay calculator at Bell Labs | [C10](../books/cs-core/C10-cryptography.md), [M2](../books/main-path/02-logic-gates-and-the-cpu.md), [C4](../books/cs-core/C04-computer-architecture.md) |
 | 1940 | Stibitz runs the Complex Number Calculator over a telephone line; first British Bombe in service at Bletchley Park; Zuse's relay-based Z2 | [M2](../books/main-path/02-logic-gates-and-the-cpu.md), [C5](../books/cs-core/C05-computer-networks.md), [C10](../books/cs-core/C10-cryptography.md) |
 | 1941 | Zuse's Z3, the first working programmable, fully automatic digital computer; Mauchly visits Atanasoff; Bletchley's code-breakers write to Churchill | [M1](../books/main-path/01-binary-the-language-of-on-and-off.md), [C4](../books/cs-core/C04-computer-architecture.md), [C10](../books/cs-core/C10-cryptography.md) |
+| 1942 | Atanasoff-Berry Computer tested; Mauchly's memo on vacuum-tube calculating; Zuse's S1 and the first sketches of Plankalkül | [M2](../books/main-path/02-logic-gates-and-the-cpu.md), [C4](../books/cs-core/C04-computer-architecture.md) |
 | 1943 | McCulloch and Pitts describe a mathematical neuron | [M15](../books/main-path/15-deep-learning.md) |
+| 1944 | Harvard Mark I presented, with Grace Hopper among its first programmers; Colossus breaks the Lorenz cipher at Bletchley Park; von Neumann joins the ENIAC project; game theory founded | [M3](../books/main-path/03-machine-code-and-assembly.md), [C10](../books/cs-core/C10-cryptography.md), [T15](../books/tracks/T15-financial-engineering.md) |
 | 1945 | ENIAC; von Neumann's stored-program design | [M2](../books/main-path/02-logic-gates-and-the-cpu.md), [M3](../books/main-path/03-machine-code-and-assembly.md), [C4](../books/cs-core/C04-computer-architecture.md) |
+| 1946 | ENIAC shown to the public, programmed by six women; the Burks, Goldstine and von Neumann report on a stored-program computer; Moore School Lectures; Ulam and von Neumann's Monte Carlo method | [M3](../books/main-path/03-machine-code-and-assembly.md), [C4](../books/cs-core/C04-computer-architecture.md), [T15](../books/tracks/T15-financial-engineering.md) |
 
 ## 2. Hardware, machine code and the first languages (1947 to 1969)
 

@@ -98,7 +98,7 @@ Python, JavaScript, TypeScript, Java, C, C++, Rust, Go and SQL already have a sh
 - [ ] r
 - [ ] kotlin
 - [ ] swift
-- [ ] php
+- [x] php (2027-01-01, full course with deep parts and extras)
 - [ ] dart
 - [ ] scala
 - [ ] matlab
@@ -162,7 +162,7 @@ T14 and T15 were written to the new standard on 29 December 2026; check them las
 
 - [x] main-path/00-setting-up-your-computer.md (2026-12-30)
 - [x] main-path/01-binary-the-language-of-on-and-off.md (2026-12-31)
-- [ ] main-path/02-logic-gates-and-the-cpu.md
+- [x] main-path/02-logic-gates-and-the-cpu.md (2027-01-01)
 - [ ] main-path/03-machine-code-and-assembly.md
 - [ ] main-path/04-hands-on-assembly.md
 - [ ] main-path/05-c-from-scratch.md
@@ -225,9 +225,9 @@ Empty shelves first, then the rest in year order. Complete means what DAILY-PLAN
 - [x] 1939 (2026-12-30)
 - [x] 1940 (2026-12-31)
 - [x] 1941 (2026-12-31)
-- [ ] 1942
-- [ ] 1944
-- [ ] 1946
+- [x] 1942 (2027-01-01)
+- [x] 1944 (2027-01-01)
+- [x] 1946 (2027-01-01)
 - [ ] 1951
 - [ ] 1953
 - [ ] 1954

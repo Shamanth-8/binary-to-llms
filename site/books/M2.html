@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-book part-M" data-book="M2" data-floor="basement" data-pos="0" data-next="books/M3.html" data-prev="books/M1.html" data-up="floors/1936.html">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -39,25 +41,29 @@
 </header>
 <main id="main" class="main is-wide" tabindex="-1">
 <div class="book-layout">
-<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-logic-gates-switches-that-decide">1. Logic gates: switches that decide</a></li><li class="toc-2"><a href="#2-gates-that-add">2. Gates that add</a></li><li class="toc-2"><a href="#3-gates-that-remember">3. Gates that remember</a></li><li class="toc-2"><a href="#4-the-hardware-story">4. The hardware story</a></li><li class="toc-2"><a href="#5-the-parts-of-a-computer">5. The parts of a computer</a></li><li class="toc-3"><a href="#speed-differences-matter">Speed differences matter</a></li><li class="toc-2"><a href="#6-the-von-neumann-idea-and-the-fetch-decode-execute-loop">6. The von Neumann idea and the fetch-decode-execute loop</a></li><li class="toc-2"><a href="#7-cpu-vs-gpu-and-why-ai-needed-gpus">7. CPU vs GPU, and why AI needed GPUs</a></li><li class="toc-2"><a href="#8-the-end-of-free-speed">8. The end of &quot;free speed&quot;</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li></ol></nav></details></aside>
+<aside class="book-side"><details class="toc" open><summary class="toc-title">In this book</summary><nav aria-label="In this book"><ol><li class="toc-2"><a href="#1-logic-gates-switches-that-decide">1. Logic gates: switches that decide</a></li><li class="toc-2"><a href="#2-gates-that-add">2. Gates that add</a></li><li class="toc-2"><a href="#3-gates-that-remember">3. Gates that remember</a></li><li class="toc-2"><a href="#4-the-hardware-story">4. The hardware story</a></li><li class="toc-2"><a href="#5-the-parts-of-a-computer">5. The parts of a computer</a></li><li class="toc-3"><a href="#speed-differences-matter">Speed differences matter</a></li><li class="toc-2"><a href="#6-the-von-neumann-idea-and-the-fetch-decode-execute-loop">6. The von Neumann idea and the fetch-decode-execute loop</a></li><li class="toc-2"><a href="#7-cpu-vs-gpu-and-why-ai-needed-gpus">7. CPU vs GPU, and why AI needed GPUs</a></li><li class="toc-2"><a href="#8-the-end-of-free-speed">8. The end of &quot;free speed&quot;</a></li><li class="toc-2"><a href="#9-limits-and-surprises-at-the-research-frontier">9. Limits and surprises at the research frontier</a></li><li class="toc-2"><a href="#key-terms">Key terms</a></li><li class="toc-2"><a href="#check-yourself">Check yourself</a></li><li class="toc-2"><a href="#try-this-next">Try this next</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details></aside>
 <article class="book-page part-M" data-book-page="M2">
 <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html">Entrance</a></li><li><a href="../floors.html">History tower</a></li><li><a href="../floors/basement.html">Basement</a></li><li><span aria-current="page">M2: From switches to a thinking machine (logic gates and the CPU)</span></li></ol></nav>
 <header class="book-head">
   <p class="eyebrow"><span class="part-badge part-M">M</span> Main path · How computers work</p>
   <h1><span class="book-head-id">M2</span> From switches to a thinking machine (logic gates and the CPU)</h1>
-  <p class="book-meta-line"><strong>Era:</strong> 1936 to 1971 · <strong>Time to read:</strong> about 25 minutes</p>
+  <p class="book-meta-line"><strong>Era:</strong> 1936 to today · <strong>Time to read:</strong> about 50 minutes</p>
   <div class="book-actions">
     <button type="button" class="btn btn-accent mark-read" data-mark="M2" aria-pressed="false"><span class="mark-off">Mark as read</span><span class="mark-on">✓ Read</span></button>
     <a class="btn" href="../floors/basement.html" data-floor="basement" data-pos="0" data-label="B"><span aria-hidden="true">▲▼</span> Back to Basement</a>
     <a class="btn btn-quiet ext" rel="noopener" href="https://github.com/Shamanth-8/binary-to-llms/blob/main/content/books/main-path/02-logic-gates-and-the-cpu.md">View the Markdown on GitHub</a>
   </div>
 </header>
-<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>How simple switches can make decisions (logic gates)</li><li>How gates add numbers</li><li>What the CPU, memory and storage actually do</li><li>The &quot;fetch, decode, execute&quot; loop every computer runs</li><li>Why chips kept getting faster (Moore&#39;s law), and why that mattered for AI</li></ul></section>
-<aside class="callout callout-example real-life" aria-labelledby="example-title"><p class="callout-title" id="example-title"><span aria-hidden="true">🌍</span> Real-life example</p><p>Think of a kitchen. CPU (Central Processing Unit) is the cook. It does the actual work, one instruction at a time, very fast. ALU (Arithmetic Logic Unit): the part that adds, compares and does AND/OR. Built from the gates above; Control unit: reads each instruction and tells the ALU and memory what to do; Registers: the cook&#39;s hands.</p><p><a href="#real-life-example">Read it in the book</a></p></aside>
-<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/basement.html"><span class="chip-id">B</span><span class="chip-title">Basement</span></a><a class="chip chip-floor" href="../floors/1936.html"><span class="chip-id">1936</span><span class="chip-title">Floor 1936</span></a><a class="chip chip-floor" href="../floors/1937.html"><span class="chip-id">1937</span><span class="chip-title">Floor 1937</span></a><a class="chip chip-floor" href="../floors/1938.html"><span class="chip-id">1938</span><span class="chip-title">Floor 1938</span></a><a class="chip chip-floor" href="../floors/1939.html"><span class="chip-id">1939</span><span class="chip-title">Floor 1939</span></a><a class="chip chip-floor" href="../floors/1940.html"><span class="chip-id">1940</span><span class="chip-title">Floor 1940</span></a><a class="chip chip-floor" href="../floors/1945.html"><span class="chip-id">1945</span><span class="chip-title">Floor 1945</span></a><a class="chip chip-floor" href="../floors/1947.html"><span class="chip-id">1947</span><span class="chip-title">Floor 1947</span></a><a class="chip chip-floor" href="../floors/1958.html"><span class="chip-id">1958</span><span class="chip-title">Floor 1958</span></a><a class="chip chip-floor" href="../floors/1971.html"><span class="chip-id">1971</span><span class="chip-title">Floor 1971</span></a></div></div></div>
+<section class="plain-words" aria-labelledby="plain-title"><h2 id="plain-title"><span aria-hidden="true">💡</span> In plain words: what you&#39;ll learn</h2><ul><li>How simple switches can make decisions (logic gates)</li><li>How gates add numbers</li><li>What the CPU, memory and storage actually do</li><li>The &quot;fetch, decode, execute&quot; loop every computer runs</li><li>Why chips kept getting faster (Moore&#39;s law), and why that mattered for AI</li><li>How to simulate gates, an adder, a memory bit and a tiny CPU in Python</li><li>What limits chips today, and how speed tricks led to security bugs like Spectre</li></ul></section>
+<aside class="callout callout-example real-life" aria-labelledby="example-title"><p class="callout-title" id="example-title"><span aria-hidden="true">🌍</span> Real-life example</p><p>A lift door stays shut unless the lift is stopped AND someone pressed the button. A car&#39;s interior light comes on if the driver&#39;s door OR the passenger door is open. Both are logic gates you use every day.</p><p><a href="#real-life-example">Read it in the book</a></p></aside>
+<div class="book-facts"><div class="book-facts-row"><span class="facts-label">On these floors</span><div class="chips"><a class="chip chip-floor" href="../floors/basement.html"><span class="chip-id">B</span><span class="chip-title">Basement</span></a><a class="chip chip-floor" href="../floors/1936.html"><span class="chip-id">1936</span><span class="chip-title">Floor 1936</span></a><a class="chip chip-floor" href="../floors/1937.html"><span class="chip-id">1937</span><span class="chip-title">Floor 1937</span></a><a class="chip chip-floor" href="../floors/1938.html"><span class="chip-id">1938</span><span class="chip-title">Floor 1938</span></a><a class="chip chip-floor" href="../floors/1939.html"><span class="chip-id">1939</span><span class="chip-title">Floor 1939</span></a><a class="chip chip-floor" href="../floors/1940.html"><span class="chip-id">1940</span><span class="chip-title">Floor 1940</span></a><a class="chip chip-floor" href="../floors/1942.html"><span class="chip-id">1942</span><span class="chip-title">Floor 1942</span></a><a class="chip chip-floor" href="../floors/1945.html"><span class="chip-id">1945</span><span class="chip-title">Floor 1945</span></a><a class="chip chip-floor" href="../floors/1947.html"><span class="chip-id">1947</span><span class="chip-title">Floor 1947</span></a><a class="chip chip-floor" href="../floors/1958.html"><span class="chip-id">1958</span><span class="chip-title">Floor 1958</span></a><a class="chip chip-floor" href="../floors/1971.html"><span class="chip-id">1971</span><span class="chip-title">Floor 1971</span></a></div></div></div>
 <div class="prose">
+<blockquote class="callout callout-note"><p><strong>Level 1: Beginner.</strong> Sections 1 to 3. You know the basic gates and how gates can add and remember.</p>
+</blockquote>
 <h2 id="1-logic-gates-switches-that-decide">1. Logic gates: switches that decide<a class="h-anchor" href="#1-logic-gates-switches-that-decide" aria-label="Link to this section">#</a></h2>
 <p>A <strong>logic gate</strong> is a tiny circuit that takes one or two bits in and gives one bit out according to a fixed rule. Three gates are enough to build any computer.</p>
+<blockquote id="real-life-example" class="callout callout-example"><p><strong>Real-life example:</strong> A lift door stays shut unless the lift is stopped AND someone pressed the button. A car&#39;s interior light comes on if the driver&#39;s door OR the passenger door is open. Both are logic gates you use every day.</p>
+</blockquote>
 <p><strong>NOT</strong> flips the input.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>In</th>
@@ -122,8 +128,28 @@
 <li><strong>NAND</strong> (NOT AND): surprisingly, you can build <em>every</em> other gate from NAND gates alone. Real chips use this fact.</li>
 </ul>
 <p>These tables are George Boole&#39;s 1854 logic, and Claude Shannon showed in 1937 that relay and switch circuits could carry them out.</p>
+<h4 id="see-it-in-code">See it in code<a class="h-anchor" href="#see-it-in-code" aria-label="Link to this section">#</a></h4>
+<p>Here every gate is built from NAND alone, the way real chips use one kind of gate again and again:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">NAND</span>(<span class="hljs-params">a, b</span>): <span class="hljs-keyword">return</span> <span class="hljs-number">0</span> <span class="hljs-keyword">if</span> a <span class="hljs-keyword">and</span> b <span class="hljs-keyword">else</span> <span class="hljs-number">1</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">NOT</span>(<span class="hljs-params">a</span>):     <span class="hljs-keyword">return</span> NAND(a, a)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">AND</span>(<span class="hljs-params">a, b</span>):  <span class="hljs-keyword">return</span> NOT(NAND(a, b))
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">OR</span>(<span class="hljs-params">a, b</span>):   <span class="hljs-keyword">return</span> NAND(NOT(a), NOT(b))
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">XOR</span>(<span class="hljs-params">a, b</span>):  <span class="hljs-keyword">return</span> AND(OR(a, b), NAND(a, b))
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;A B | AND OR XOR NAND&quot;</span>)
+<span class="hljs-keyword">for</span> a <span class="hljs-keyword">in</span> (<span class="hljs-number">0</span>, <span class="hljs-number">1</span>):
+    <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> (<span class="hljs-number">0</span>, <span class="hljs-number">1</span>):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{a}</span> <span class="hljs-subst">{b}</span> |  <span class="hljs-subst">{AND(a, b)}</span>   <span class="hljs-subst">{OR(a, b)}</span>   <span class="hljs-subst">{XOR(a, b)}</span>   <span class="hljs-subst">{NAND(a, b)}</span>&quot;</span>)</code></pre></div>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">A B | AND OR XOR NAND
+0 0 |  0   0   0   1
+0 1 |  0   1   1   1
+1 0 |  0   1   1   1
+1 1 |  1   1   0   0</code></pre></div>
+<p><strong>Try it yourself.</strong> A security door opens if (a valid card is shown AND it is daytime) OR the guard presses override. Write the rule with gates. <details class="answer"><summary>Show answer</summary><span><code>OR(AND(card, daytime), override)</code>.</span></details></p>
 <h2 id="2-gates-that-add">2. Gates that add<a class="h-anchor" href="#2-gates-that-add" aria-label="Link to this section">#</a></h2>
 <p>Adding two single bits:</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Every UPI payment your phone checks, every balance your bank updates, goes through adder circuits like this one, billions of times a second.</p>
+</blockquote>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>A</th>
 <th>B</th>
@@ -153,9 +179,68 @@
 </tbody></table></div>
 <p>Look closely: <strong>Sum is exactly XOR</strong>, and <strong>Carry is exactly AND</strong>. So one XOR gate plus one AND gate makes a <strong>half adder</strong>. Chain these (with a small extension called a full adder) and you can add 8, 32 or 64-bit numbers.</p>
 <p>Subtraction uses addition plus two&#39;s complement. Multiplication is repeated shifting and adding. So arithmetic is really just patterns of gates.</p>
+<p>A <strong>full adder</strong> adds three bits: A, B and the carry coming in from the column to its right. It is two half adders and an OR gate:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    A[A] --&gt; H1[Half adder 1]
+    B[B] --&gt; H1
+    H1 -- sum --&gt; H2[Half adder 2]
+    Cin[Carry in] --&gt; H2
+    H2 -- sum --&gt; S[Sum out]
+    H1 -- carry --&gt; O[OR]
+    H2 -- carry --&gt; O
+    O --&gt; Cout[Carry out]</pre></figure>
+<p><strong>Worked example.</strong> Chain four full adders and you can add two 4-bit numbers. This code does exactly that with gates only, and checks the answer against Python&#39;s own <code>+</code>:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">XOR</span>(<span class="hljs-params">a, b</span>): <span class="hljs-keyword">return</span> a ^ b
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">AND</span>(<span class="hljs-params">a, b</span>): <span class="hljs-keyword">return</span> a &amp; b
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">OR</span>(<span class="hljs-params">a, b</span>):  <span class="hljs-keyword">return</span> a | b
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">full_adder</span>(<span class="hljs-params">a, b, carry_in</span>):
+    s1 = XOR(a, b)
+    total = XOR(s1, carry_in)
+    carry_out = OR(AND(a, b), AND(s1, carry_in))
+    <span class="hljs-keyword">return</span> total, carry_out
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">add4</span>(<span class="hljs-params">x, y</span>):
+    bits_x = [(x &gt;&gt; i) &amp; <span class="hljs-number">1</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>)]     <span class="hljs-comment"># lowest bit first</span>
+    bits_y = [(y &gt;&gt; i) &amp; <span class="hljs-number">1</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>)]
+    carry, result = <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>):
+        s, carry = full_adder(bits_x[i], bits_y[i], carry)
+        result |= s &lt;&lt; i
+    <span class="hljs-keyword">return</span> result, carry
+
+<span class="hljs-keyword">for</span> x, y <span class="hljs-keyword">in</span> [(<span class="hljs-number">6</span>, <span class="hljs-number">7</span>), (<span class="hljs-number">9</span>, <span class="hljs-number">3</span>), (<span class="hljs-number">15</span>, <span class="hljs-number">1</span>)]:
+    r, c = add4(x, y)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{x:04b}</span> + <span class="hljs-subst">{y:04b}</span> = <span class="hljs-subst">{c}</span><span class="hljs-subst">{r:04b}</span>  (<span class="hljs-subst">{x}</span> + <span class="hljs-subst">{y}</span> = <span class="hljs-subst">{r + <span class="hljs-number">16</span> * c}</span>, Python says <span class="hljs-subst">{x + y}</span>)&quot;</span>)</code></pre></div>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">0110 + 0111 = 01101  (6 + 7 = 13, Python says 13)
+1001 + 0011 = 01100  (9 + 3 = 12, Python says 12)
+1111 + 0001 = 10000  (15 + 1 = 16, Python says 16)</code></pre></div>
+<p><strong>Try it yourself.</strong> Why does 15 + 1 produce a carry out of the last adder? <details class="answer"><summary>Show answer</summary><span>1111 + 0001 = 10000, which needs 5 bits; the fifth bit is the final carry, and in a 4-bit machine it would be lost, which is called overflow.</span></details></p>
 <h2 id="3-gates-that-remember">3. Gates that remember<a class="h-anchor" href="#3-gates-that-remember" aria-label="Link to this section">#</a></h2>
 <p>If you wire two gates so the output feeds back into the input, the circuit &quot;holds&quot; its value even after the input changes. This is a <strong>latch</strong> or <strong>flip-flop</strong>: one bit of memory. Group flip-flops together and you get <strong>registers</strong>, tiny super-fast storage slots inside the processor.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> When you type a digit on a calculator, it stays on the screen after you lift your finger because a set of flip-flops is holding it.</p>
+</blockquote>
 <p>So from gates you get both <strong>calculation</strong> and <strong>memory</strong>. That&#39;s all a computer needs.</p>
+<p><strong>Worked example.</strong> An SR latch is two NOR gates, each feeding the other. Pulse Set and it stores 1; pulse Reset and it stores 0; with both inputs at 0 it simply remembers:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">NOR</span>(<span class="hljs-params">a, b</span>): <span class="hljs-keyword">return</span> <span class="hljs-number">0</span> <span class="hljs-keyword">if</span> (a <span class="hljs-keyword">or</span> b) <span class="hljs-keyword">else</span> <span class="hljs-number">1</span>
+
+q, q_bar = <span class="hljs-number">0</span>, <span class="hljs-number">1</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">latch</span>(<span class="hljs-params">s, r</span>):
+    <span class="hljs-keyword">global</span> q, q_bar
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>):                  <span class="hljs-comment"># let the feedback settle</span>
+        q, q_bar = NOR(r, q_bar), NOR(s, q)
+    <span class="hljs-keyword">return</span> q
+
+<span class="hljs-keyword">for</span> s, r, what <span class="hljs-keyword">in</span> [(<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-string">&quot;set&quot;</span>), (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-string">&quot;hold&quot;</span>), (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-string">&quot;hold&quot;</span>), (<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&quot;reset&quot;</span>), (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-string">&quot;hold&quot;</span>)]:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;S=<span class="hljs-subst">{s}</span> R=<span class="hljs-subst">{r}</span> (<span class="hljs-subst">{what:<span class="hljs-number">5</span>}</span>) -&gt; stored bit <span class="hljs-subst">{latch(s, r)}</span>&quot;</span>)</code></pre></div>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">S=1 R=0 (set  ) -&gt; stored bit 1
+S=0 R=0 (hold ) -&gt; stored bit 1
+S=0 R=0 (hold ) -&gt; stored bit 1
+S=0 R=1 (reset) -&gt; stored bit 0
+S=0 R=0 (hold ) -&gt; stored bit 0</code></pre></div>
+<p><strong>Try it yourself.</strong> What should never happen to an SR latch, and why? <details class="answer"><summary>Show answer</summary><span>S and R both 1 at once: both outputs go to 0, and when both return to 0 the stored value depends on which gate is faster, so it is unpredictable.</span></details></p>
+<blockquote class="callout callout-note"><p><strong>Level 2: Confident.</strong> Sections 4 and 5. You know how hardware grew from tubes to chips, and what each part of a computer does.</p>
+</blockquote>
 <h2 id="4-the-hardware-story">4. The hardware story<a class="h-anchor" href="#4-the-hardware-story" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Year</th>
@@ -183,9 +268,13 @@
 <td>Intel 4004, the first commercial <strong>microprocessor</strong>: a whole CPU on one chip with about 2,300 transistors</td>
 </tr>
 </tbody></table></div>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> ENIAC filled a room and used as much power as a small street; the chip in a cheap smartwatch today is millions of times faster and runs on a tiny battery.</p>
+</blockquote>
 <p>Today a phone chip has well over ten billion transistors. Each one is still just an on/off switch.</p>
 <h2 id="5-the-parts-of-a-computer">5. The parts of a computer<a class="h-anchor" href="#5-the-parts-of-a-computer" aria-label="Link to this section">#</a></h2>
-<p id="real-life-example">Think of a kitchen.</p>
+<p>Think of a kitchen.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> When your laptop slows down with 40 browser tabs open, RAM is full and the system is moving data back and forth to the much slower SSD.</p>
+</blockquote>
 <ul>
 <li><strong>CPU (Central Processing Unit)</strong> is the cook. It does the actual work, one instruction at a time, very fast.<ul>
 <li><strong>ALU</strong> (Arithmetic Logic Unit): the part that adds, compares and does AND/OR. Built from the gates above.</li>
@@ -220,9 +309,15 @@
 <td>~100+ milliseconds</td>
 </tr>
 </tbody></table></div>
+<p><strong>Worked example.</strong> Scale the times up so a register takes 1 second. Then cache is a few seconds, RAM is a few minutes, an SSD read is a few days, and a message across the world takes years. Seen this way, it is clear why a program that reads data in order, so the cache can help, can be many times faster than one that jumps around.</p>
+<p><strong>Try it yourself.</strong> If one RAM access costs 100 nanoseconds and a cache hit 1 nanosecond, how long do 1,000 accesses take with 90% cache hits? <details class="answer"><summary>Show answer</summary><span>900 hits x 1 ns + 100 misses x 100 ns = 10,900 ns, about 11 microseconds, of which the 10% misses take over 90%.</span></details></p>
 <p>That&#39;s why programmers care about memory: a lot of making software fast is about keeping data close to the CPU. The same idea returns in AI, where moving model weights in and out of GPU memory is often the real bottleneck.</p>
+<blockquote class="callout callout-note"><p><strong>Level 3: Advanced.</strong> Sections 6 to 8. You understand the stored-program loop, why GPUs suit AI and why chips went multi-core.</p>
+</blockquote>
 <h2 id="6-the-von-neumann-idea-and-the-fetch-decode-execute-loop">6. The von Neumann idea and the fetch-decode-execute loop<a class="h-anchor" href="#6-the-von-neumann-idea-and-the-fetch-decode-execute-loop" aria-label="Link to this section">#</a></h2>
 <p>Early machines like ENIAC were programmed by plugging cables. The stored-program idea said: <strong>instructions are just numbers, so store them in memory like any other data.</strong> To change the program, just load different numbers. Almost every computer since follows this design.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Installing an app from the Play Store is the stored-program idea at work: the same phone becomes a new machine just by loading different numbers into memory.</p>
+</blockquote>
 <p>The CPU then runs one loop, billions of times a second:</p>
 <ol>
 <li><strong>Fetch</strong> the next instruction from memory (its address is kept in a register called the <em>program counter</em>).</li>
@@ -231,12 +326,74 @@
 <li>Move the program counter to the next instruction and repeat.</li>
 </ol>
 <p>A <strong>clock</strong> ticks to keep everything in step. A 3 GHz CPU ticks 3 billion times a second.</p>
+<p>The loop as a picture:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    F[Fetch instruction at program counter] --&gt; D[Decode it]
+    D --&gt; E[Execute in the ALU or memory]
+    E --&gt; U[Update the program counter]
+    U --&gt; F</pre></figure>
+<p><strong>Worked example.</strong> A tiny CPU in Python. Memory holds both the program (as numbers) and the data, which is the stored-program idea. This program adds the numbers 1 to 5 using a loop made from a conditional jump:</p>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-comment"># instruction format: (opcode, operand)</span>
+LOAD, ADD, STORE, JUMP_IF_NOT_ZERO, DEC, HALT = <span class="hljs-built_in">range</span>(<span class="hljs-number">6</span>)
+memory = [
+    (LOAD, <span class="hljs-number">20</span>), (ADD, <span class="hljs-number">21</span>), (STORE, <span class="hljs-number">20</span>),    <span class="hljs-comment"># total = total + counter</span>
+    (LOAD, <span class="hljs-number">21</span>), (DEC, <span class="hljs-number">0</span>), (STORE, <span class="hljs-number">21</span>),     <span class="hljs-comment"># counter = counter - 1</span>
+    (JUMP_IF_NOT_ZERO, <span class="hljs-number">0</span>),                 <span class="hljs-comment"># loop while counter is not 0</span>
+    (HALT, <span class="hljs-number">0</span>),
+] + [<span class="hljs-literal">None</span>] * <span class="hljs-number">12</span> + [<span class="hljs-number">0</span>, <span class="hljs-number">5</span>]                   <span class="hljs-comment"># address 20: total, address 21: counter</span>
+
+pc, acc, steps = <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+<span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+    op, arg = memory[pc]                  <span class="hljs-comment"># fetch and decode</span>
+    pc += <span class="hljs-number">1</span>
+    steps += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">if</span> op == LOAD: acc = memory[arg]      <span class="hljs-comment"># execute</span>
+    <span class="hljs-keyword">elif</span> op == ADD: acc += memory[arg]
+    <span class="hljs-keyword">elif</span> op == STORE: memory[arg] = acc
+    <span class="hljs-keyword">elif</span> op == DEC: acc -= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">elif</span> op == JUMP_IF_NOT_ZERO <span class="hljs-keyword">and</span> acc != <span class="hljs-number">0</span>: pc = arg
+    <span class="hljs-keyword">elif</span> op == HALT: <span class="hljs-keyword">break</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;total = <span class="hljs-subst">{memory[<span class="hljs-number">20</span>]}</span> after <span class="hljs-subst">{steps}</span> instructions&quot;</span>)</code></pre></div>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">total = 15 after 36 instructions</code></pre></div>
+<p><strong>Try it yourself.</strong> Change the program to add 1 to 10. What must change, and how many instructions will run? <details class="answer"><summary>Show answer</summary><span>only the data at address 21, from 5 to 10; the loop body is 7 instructions, so 10 x 7 + 1 = 71 instructions.</span></details></p>
 <h2 id="7-cpu-vs-gpu-and-why-ai-needed-gpus">7. CPU vs GPU, and why AI needed GPUs<a class="h-anchor" href="#7-cpu-vs-gpu-and-why-ai-needed-gpus" aria-label="Link to this section">#</a></h2>
 <p>A <strong>CPU</strong> has a few powerful cores, each very good at doing one complicated thing after another (branching, decisions, varied tasks).</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> The AI models behind chatbots are trained on thousands of GPUs at once, because each GPU can do trillions of simple multiplications a second.</p>
+</blockquote>
 <p>A <strong>GPU (Graphics Processing Unit)</strong> was designed to colour millions of screen pixels at once. It has thousands of simpler cores that all do the same small maths operation on different data at the same time.</p>
 <p>It turned out that training neural networks is mostly one operation, <strong>multiplying big grids of numbers (matrices)</strong>, repeated enormously. That is exactly what GPUs are good at. NVIDIA&#39;s CUDA (2007) let programmers use GPUs for general maths, and in 2012 a neural network trained on two GPUs (AlexNet) changed AI. You&#39;ll see that story in Lesson 15.</p>
 <h2 id="8-the-end-of-free-speed">8. The end of &quot;free speed&quot;<a class="h-anchor" href="#8-the-end-of-free-speed" aria-label="Link to this section">#</a></h2>
 <p>For decades, chips got faster every year because transistors shrank and clock speeds rose. Around the mid-2000s clock speeds stopped climbing much because chips got too hot. Instead, makers added <strong>more cores</strong>. Software had to learn to do many things in parallel to keep getting faster. This shift is one reason languages like Go and tools for concurrency became popular (Lesson 12), and why parallel hardware like GPUs became so central.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Phone makers advertise 8-core chips rather than higher clock speeds, because adding cores, not raising the clock, is how chips get faster today.</p>
+</blockquote>
+<blockquote class="callout callout-note"><p><strong>Level 4: Master&#39;s and PhD level.</strong> Section 9. You know the physical limits that shape today&#39;s chips, and how speed tricks created a new kind of security bug.</p>
+</blockquote>
+<h2 id="9-limits-and-surprises-at-the-research-frontier">9. Limits and surprises at the research frontier<a class="h-anchor" href="#9-limits-and-surprises-at-the-research-frontier" aria-label="Link to this section">#</a></h2>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> In January 2018, almost every computer, phone and cloud server in the world needed urgent security updates, because researchers showed that a speed trick built into processors for decades could leak secrets between programs. The bugs were named Spectre and Meltdown.</p>
+</blockquote>
+<p><strong>Why clock speeds stopped.</strong> For decades, shrinking transistors let chips run faster without using more power per area, a pattern called <strong>Dennard scaling</strong> after a 1974 paper by Robert Dennard and colleagues at IBM. Around 2005 it broke down: tiny transistors leak current even when off, so faster clocks made chips too hot to cool. Moore&#39;s law (more transistors) continued for years, but the extra transistors went into more cores, bigger caches and special units, not higher clock speeds. Today a large share of a chip may have to stay switched off at any moment to keep within its power budget, a problem researchers call <strong>dark silicon</strong>.</p>
+<p><strong>Amdahl&#39;s law</strong> says what more cores can achieve. If a fraction p of a program can run in parallel on n cores, the best speed-up is 1 / ((1 - p) + p / n). Even with unlimited cores, the serial part sets a ceiling: a program that is 95% parallel can never run more than 20 times faster.</p>
+<p><strong>Speculation and its side effects.</strong> To avoid waiting, modern CPUs guess which way a branch will go and run instructions ahead before they know the guess is right (<strong>speculative execution</strong>). If the guess was wrong, the results are thrown away, but the cache may still hold traces of the data touched. <strong>Spectre</strong> (Kocher and others, 2018) showed that an attacker can train the branch predictor to make a victim program speculatively read a secret, then measure cache timing to recover it. It broke the assumption that work thrown away leaves no trace, and fixes still cost performance today.</p>
+<p><strong>Specialised chips.</strong> Because general-purpose cores stopped getting much faster, computer architects now build <strong>domain-specific accelerators</strong>: GPUs, Google&#39;s TPUs for neural networks, and chips for video, cryptography and networking. Researchers argue this is a new golden age for computer architecture, in which hardware and software are designed together.</p>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+    A[Attacker trains branch predictor] --&gt; B[Victim code guesses wrongly]
+    B --&gt; C[CPU speculatively reads a secret]
+    C --&gt; D[Secret-dependent line loaded into cache]
+    D --&gt; E[Results discarded, cache trace remains]
+    E --&gt; F[Attacker times memory reads to recover the secret]</pre></figure>
+<div class="code-block" data-lang="Python"><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">amdahl</span>(<span class="hljs-params">p, n</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> / ((<span class="hljs-number">1</span> - p) + p / n)
+
+<span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> (<span class="hljs-number">0.50</span>, <span class="hljs-number">0.90</span>, <span class="hljs-number">0.95</span>, <span class="hljs-number">0.99</span>):
+    row = <span class="hljs-string">&quot;  &quot;</span>.join(<span class="hljs-string">f&quot;<span class="hljs-subst">{amdahl(p, n):<span class="hljs-number">6.1</span>f}</span>x&quot;</span> <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> (<span class="hljs-number">4</span>, <span class="hljs-number">16</span>, <span class="hljs-number">64</span>, <span class="hljs-number">1024</span>))
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{<span class="hljs-built_in">int</span>(p * <span class="hljs-number">100</span>)}</span>% parallel: <span class="hljs-subst">{row}</span>   limit <span class="hljs-subst">{<span class="hljs-number">1</span> / (<span class="hljs-number">1</span> - p):<span class="hljs-number">.0</span>f}</span>x&quot;</span>)</code></pre></div>
+<p><strong>What you should see:</strong> The speed-up with 4, 16, 64 and 1,024 cores for programs that are 50% to 99% parallel, and the ceiling each can never pass, however many cores you add.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">50% parallel:    1.6x     1.9x     2.0x     2.0x   limit 2x
+90% parallel:    3.1x     6.4x     8.8x     9.9x   limit 10x
+95% parallel:    3.5x     9.1x    15.4x    19.6x   limit 20x
+99% parallel:    3.9x    13.9x    39.3x    91.2x   limit 100x</code></pre></div>
+<p><strong>Try it yourself.</strong> A training job is 98% parallel. Is it worth moving from 256 to 1,024 GPUs? <details class="answer"><summary>Show answer</summary><span>Amdahl gives about 41.9x on 256 and 47.7x on 1,024, so four times the GPUs buy only about 14% more speed; the 2% serial part, such as loading data, dominates. Real clusters fight exactly this.</span></details></p>
+<p><strong>Research questions.</strong> How can processors keep speculative execution&#39;s speed without leaking secrets, and can such designs be proved safe? Which workloads justify their own accelerator, and how should compilers target many different kinds of chip?</p>
 <hr>
 <h2 id="key-terms">Key terms<a class="h-anchor" href="#key-terms" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -247,6 +404,10 @@
 <li><strong>Stored-program (von Neumann) design</strong>: instructions live in memory as data</li>
 <li><strong>Fetch-decode-execute</strong>: the loop a CPU repeats forever</li>
 <li><strong>GPU</strong>: processor with thousands of simple cores doing the same maths in parallel</li>
+<li><strong>Full adder</strong>: a circuit that adds two bits and an incoming carry</li>
+<li><strong>Flip-flop / latch</strong>: gates wired with feedback to store one bit</li>
+<li><strong>Amdahl&#39;s law</strong>: the limit on speed-up set by the part of a program that cannot run in parallel</li>
+<li><strong>Speculative execution</strong>: running instructions ahead on a guess, which made Spectre possible</li>
 </ul>
 <h2 id="check-yourself">Check yourself<a class="h-anchor" href="#check-yourself" aria-label="Link to this section">#</a></h2>
 <ol>
@@ -254,7 +415,20 @@
 <li>Why was storing programs in memory such a big deal compared with ENIAC&#39;s cables?</li>
 <li>Put these in order from fastest to slowest: SSD, register, RAM, cache.</li>
 <li>In one sentence, why are GPUs good for training neural networks?</li>
+<li>Build OR from NAND gates only. <details class="answer"><summary>Show answer</summary><span>OR(a, b) = NAND(NAND(a, a), NAND(b, b)).</span></details></li>
+<li>Why did adding cores replace raising clock speeds around 2005? <details class="answer"><summary>Show answer</summary><span>Dennard scaling ended: tiny transistors leak current, so faster clocks made chips too hot.</span></details></li>
 </ol>
+<h2 id="try-this-next">Try this next<a class="h-anchor" href="#try-this-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Extend the 4-bit adder to 8 bits and add subtraction using two&#39;s complement from Lesson M1.</li>
+<li>Add a <code>JUMP</code> and a <code>MUL</code> instruction to the tiny CPU and write a program that computes 5 factorial.</li>
+<li>Play a free online logic-gate game such as Nandgame, which builds a whole computer from NAND gates.</li>
+</ul>
+<h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Paul Kocher and others, &quot;Spectre Attacks: Exploiting Speculative Execution&quot;, 2018: <a href="https://arxiv.org/abs/1801.01203" class="ext" rel="noopener">https://arxiv.org/abs/1801.01203</a></li>
+<li>John Hennessy and David Patterson, <em>Computer Architecture: A Quantitative Approach</em>, the standard graduate textbook; read the chapters on memory hierarchy and instruction-level parallelism.</li>
+</ul>
 <p><strong>Previous:</strong> <a href="../books/M1.html">Lesson 1</a> · <strong>Next:</strong> <a href="../books/M3.html">Lesson 3: Talking to the machine (machine code and assembly)</a></p>
 
 </div>
@@ -362,12 +536,12 @@
  data-floor="1950" data-pos="16" data-label="1950" data-title="Can machines think?" data-books="M14" data-tip="1950: Can machines think? · M14" aria-label="1950: Can machines think?. Books: M14."><span class="fb-year">1950</span><span class="fb-title">Can machines think?</span><span class="fb-books">M14</span></a></li><li><a class="floor-btn era-1" href="../floors/1949.html"
  data-floor="1949" data-pos="15" data-label="1949" data-title="EDSAC and the first assemblers" data-books="M3 M4" data-tip="1949: EDSAC and the first assemblers · M3, M4" aria-label="1949: EDSAC and the first assemblers. Books: M3, M4."><span class="fb-year">1949</span><span class="fb-title">EDSAC and the first assemblers</span><span class="fb-books">M3 · M4</span></a></li><li><a class="floor-btn era-1" href="../floors/1948.html"
  data-floor="1948" data-pos="14" data-label="1948" data-title="The bit and the Baby" data-books="M1 C11" data-tip="1948: The bit and the Baby · M1, C11" aria-label="1948: The bit and the Baby. Books: M1, C11."><span class="fb-year">1948</span><span class="fb-title">The bit and the Baby</span><span class="fb-books">M1 · C11</span></a></li><li><a class="floor-btn era-1" href="../floors/1947.html"
- data-floor="1947" data-pos="13" data-label="1947" data-title="The transistor" data-books="M2 M3 M4" data-tip="1947: The transistor · M2, M3, M4" aria-label="1947: The transistor. Books: M2, M3, M4."><span class="fb-year">1947</span><span class="fb-title">The transistor</span><span class="fb-books">M2 · M3 · M4</span></a></li><li><a class="floor-btn era-1 is-empty" href="../floors/1946.html"
- data-floor="1946" data-pos="12" data-label="1946" data-title="ENIAC meets the public" data-books="" data-tip="1946: ENIAC meets the public · empty shelf" aria-label="1946: ENIAC meets the public. Books: no books yet."><span class="fb-year">1946</span><span class="fb-title">ENIAC meets the public</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-1" href="../floors/1945.html"
- data-floor="1945" data-pos="11" data-label="1945" data-title="ENIAC and the stored program" data-books="M2 M3 C4" data-tip="1945: ENIAC and the stored program · M2, M3, C4" aria-label="1945: ENIAC and the stored program. Books: M2, M3, C4."><span class="fb-year">1945</span><span class="fb-title">ENIAC and the stored program</span><span class="fb-books">M2 · M3 · C4</span></a></li><li><a class="floor-btn era-1 is-empty" href="../floors/1944.html"
- data-floor="1944" data-pos="10" data-label="1944" data-title="The Harvard Mark I" data-books="" data-tip="1944: The Harvard Mark I · empty shelf" aria-label="1944: The Harvard Mark I. Books: no books yet."><span class="fb-year">1944</span><span class="fb-title">The Harvard Mark I</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-1" href="../floors/1943.html"
- data-floor="1943" data-pos="9" data-label="1943" data-title="Colossus and the first neuron" data-books="M15" data-tip="1943: Colossus and the first neuron · M15" aria-label="1943: Colossus and the first neuron. Books: M15."><span class="fb-year">1943</span><span class="fb-title">Colossus and the first neuron</span><span class="fb-books">M15</span></a></li><li><a class="floor-btn era-1 is-empty" href="../floors/1942.html"
- data-floor="1942" data-pos="8" data-label="1942" data-title="Machines at war" data-books="" data-tip="1942: Machines at war · empty shelf" aria-label="1942: Machines at war. Books: no books yet."><span class="fb-year">1942</span><span class="fb-title">Machines at war</span><span class="fb-books">empty shelf</span></a></li><li><a class="floor-btn era-1" href="../floors/1941.html"
+ data-floor="1947" data-pos="13" data-label="1947" data-title="The transistor" data-books="M2 M3 M4" data-tip="1947: The transistor · M2, M3, M4" aria-label="1947: The transistor. Books: M2, M3, M4."><span class="fb-year">1947</span><span class="fb-title">The transistor</span><span class="fb-books">M2 · M3 · M4</span></a></li><li><a class="floor-btn era-1" href="../floors/1946.html"
+ data-floor="1946" data-pos="12" data-label="1946" data-title="ENIAC meets the public" data-books="M2 M3 C4 T15" data-tip="1946: ENIAC meets the public · M2, M3, C4, T15" aria-label="1946: ENIAC meets the public. Books: M2, M3, C4, T15."><span class="fb-year">1946</span><span class="fb-title">ENIAC meets the public</span><span class="fb-books">M2 · M3 · C4 · T15</span></a></li><li><a class="floor-btn era-1" href="../floors/1945.html"
+ data-floor="1945" data-pos="11" data-label="1945" data-title="ENIAC and the stored program" data-books="M2 M3 C4" data-tip="1945: ENIAC and the stored program · M2, M3, C4" aria-label="1945: ENIAC and the stored program. Books: M2, M3, C4."><span class="fb-year">1945</span><span class="fb-title">ENIAC and the stored program</span><span class="fb-books">M2 · M3 · C4</span></a></li><li><a class="floor-btn era-1" href="../floors/1944.html"
+ data-floor="1944" data-pos="10" data-label="1944" data-title="The Harvard Mark I and Colossus" data-books="M2 M3 C10 T15" data-tip="1944: The Harvard Mark I and Colossus · M2, M3, C10, T15" aria-label="1944: The Harvard Mark I and Colossus. Books: M2, M3, C10, T15."><span class="fb-year">1944</span><span class="fb-title">The Harvard Mark I and Colossus</span><span class="fb-books">M2 · M3 · C10 · T15</span></a></li><li><a class="floor-btn era-1" href="../floors/1943.html"
+ data-floor="1943" data-pos="9" data-label="1943" data-title="Colossus and the first neuron" data-books="M15" data-tip="1943: Colossus and the first neuron · M15" aria-label="1943: Colossus and the first neuron. Books: M15."><span class="fb-year">1943</span><span class="fb-title">Colossus and the first neuron</span><span class="fb-books">M15</span></a></li><li><a class="floor-btn era-1" href="../floors/1942.html"
+ data-floor="1942" data-pos="8" data-label="1942" data-title="Machines at war" data-books="M2 C4" data-tip="1942: Machines at war · M2, C4" aria-label="1942: Machines at war. Books: M2, C4."><span class="fb-year">1942</span><span class="fb-title">Machines at war</span><span class="fb-books">M2 · C4</span></a></li><li><a class="floor-btn era-1" href="../floors/1941.html"
  data-floor="1941" data-pos="7" data-label="1941" data-title="Zuse&#39;s Z3 works" data-books="M1 M2 C4 C10" data-tip="1941: Zuse&#39;s Z3 works · M1, M2, C4, C10" aria-label="1941: Zuse&#39;s Z3 works. Books: M1, M2, C4, C10."><span class="fb-year">1941</span><span class="fb-title">Zuse&#39;s Z3 works</span><span class="fb-books">M1 · M2 · C4 · C10</span></a></li><li><a class="floor-btn era-1" href="../floors/1940.html"
  data-floor="1940" data-pos="6" data-label="1940" data-title="Calculating over a phone line" data-books="M2 C5 C10" data-tip="1940: Calculating over a phone line · M2, C5, C10" aria-label="1940: Calculating over a phone line. Books: M2, C5, C10."><span class="fb-year">1940</span><span class="fb-title">Calculating over a phone line</span><span class="fb-books">M2 · C5 · C10</span></a></li><li><a class="floor-btn era-1" href="../floors/1939.html"
  data-floor="1939" data-pos="5" data-label="1939" data-title="Garages and code-breakers" data-books="C10 M2 C4" data-tip="1939: Garages and code-breakers · C10, M2, C4" aria-label="1939: Garages and code-breakers. Books: C10, M2, C4."><span class="fb-year">1939</span><span class="fb-title">Garages and code-breakers</span><span class="fb-books">C10 · M2 · C4</span></a></li><li><a class="floor-btn era-1" href="../floors/1938.html"

@@ -71,6 +71,7 @@ const RUN = {
     save(d, "a.rsp", ["-nologo", "-nullable:enable", "-warn:0", "-out:a.dll", ...cs.refs.map((r) => `-r:"${r}"`), "a.cs", "usings.cs"].join("\n"));
     return chain(d, ["dotnet", "exec", cs.csc, "-noconfig", "@a.rsp"], ["dotnet", "exec", "a.dll"]);
   } },
+  php: { need: ["php"], go: (d, s) => (save(d, "a.php", /^\s*<\?php/.test(s) ? s : `<?php\n${s}`), run("php", ["a.php"], d)) },
   sql: { need: ["sqlite3"], shared: true },
 };
 const ALIAS = { py: "python", js: "javascript", ts: "typescript", cs: "csharp", sh: "bash", "c++": "cpp" };

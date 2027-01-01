@@ -388,8 +388,23 @@
    "story": "content/floors/1942.md",
    "short": "Machines at war",
    "file": "content/floors/1942.md",
-   "events": [],
-   "books": [],
+   "events": [
+    {
+     "label": "1942",
+     "year": 1942,
+     "text": "Atanasoff-Berry Computer tested; Mauchly's memo on vacuum-tube calculating; Zuse's S1 and the first sketches of Plankalkül",
+     "highlight": false,
+     "books": [
+      "M2",
+      "C4"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M2",
+    "C4"
+   ],
    "new_books": [],
    "landing": false
   },
@@ -426,14 +441,35 @@
    "key": "1944",
    "year": 1944,
    "label": "1944",
-   "title": "1944: The Harvard Mark I",
+   "title": "1944: The Harvard Mark I and Colossus",
    "era": 1,
    "story": "content/floors/1944.md",
-   "short": "The Harvard Mark I",
+   "short": "The Harvard Mark I and Colossus",
    "file": "content/floors/1944.md",
-   "events": [],
-   "books": [],
-   "new_books": [],
+   "events": [
+    {
+     "label": "1944",
+     "year": 1944,
+     "text": "Harvard Mark I presented, with Grace Hopper among its first programmers; Colossus breaks the Lorenz cipher at Bletchley Park; von Neumann joins the ENIAC project; game theory founded",
+     "highlight": false,
+     "books": [
+      "M3",
+      "C10",
+      "T15"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M2",
+    "M3",
+    "C10",
+    "T15"
+   ],
+   "new_books": [
+    "M3",
+    "T15"
+   ],
    "landing": false
   },
   {
@@ -464,9 +500,7 @@
     "M3",
     "C4"
    ],
-   "new_books": [
-    "M3"
-   ],
+   "new_books": [],
    "landing": false
   },
   {
@@ -478,8 +512,26 @@
    "story": "content/floors/1946.md",
    "short": "ENIAC meets the public",
    "file": "content/floors/1946.md",
-   "events": [],
-   "books": [],
+   "events": [
+    {
+     "label": "1946",
+     "year": 1946,
+     "text": "ENIAC shown to the public, programmed by six women; the Burks, Goldstine and von Neumann report on a stored-program computer; Moore School Lectures; Ulam and von Neumann's Monte Carlo method",
+     "highlight": false,
+     "books": [
+      "M3",
+      "C4",
+      "T15"
+     ],
+     "planned": []
+    }
+   ],
+   "books": [
+    "M2",
+    "M3",
+    "C4",
+    "T15"
+   ],
    "new_books": [],
    "landing": false
   },
@@ -646,8 +698,7 @@
    ],
    "new_books": [
     "M7",
-    "C6",
-    "T15"
+    "C6"
    ],
    "landing": false
   },
@@ -2809,23 +2860,25 @@
    "part": "M",
    "title": "From switches to a thinking machine (logic gates and the CPU)",
    "path": "content/books/main-path/02-logic-gates-and-the-cpu.md",
-   "era": "1936 to 1971",
-   "reading_time": "about 25 minutes",
-   "reading_short": "about 25 minutes",
-   "minutes": 5,
+   "era": "1936 to today",
+   "reading_time": "about 50 minutes",
+   "reading_short": "about 50 minutes",
+   "minutes": 15,
    "audience": "",
    "summary": [
     "How simple switches can make decisions (logic gates)",
     "How gates add numbers",
     "What the CPU, memory and storage actually do",
     "The \"fetch, decode, execute\" loop every computer runs",
-    "Why chips kept getting faster (Moore's law), and why that mattered for AI"
+    "Why chips kept getting faster (Moore's law), and why that mattered for AI",
+    "How to simulate gates, an adder, a memory bit and a tiny CPU in Python",
+    "What limits chips today, and how speed tricks led to security bugs like Spectre"
    ],
-   "sections": 11,
-   "code_examples": 0,
+   "sections": 14,
+   "code_examples": 13,
    "code_dirs": [],
    "has_check_yourself": true,
-   "words": 1266,
+   "words": 2769,
    "prereqs": [],
    "section": "How computers work",
    "timeline_years": [
@@ -2835,6 +2888,7 @@
     1938,
     1939,
     1940,
+    1942,
     1945,
     1947,
     1958,
@@ -2867,10 +2921,12 @@
    "prereqs": [],
    "section": "How computers work",
    "timeline_years": [
+    1944,
     1945,
+    1946,
     1947
    ],
-   "floor": "1945",
+   "floor": "1944",
    "placed_by": "timeline"
   },
   {
@@ -3721,7 +3777,9 @@
     1938,
     1939,
     1941,
+    1942,
     1945,
+    1946,
     1958,
     1965
    ],
@@ -3958,6 +4016,7 @@
     1939,
     1940,
     1941,
+    1944,
     1976,
     1994,
     2001,
@@ -4770,11 +4829,13 @@
    ],
    "section": "Build-along tracks by field",
    "timeline_years": [
+    1944,
+    1946,
     1952,
     1973,
     2008
    ],
-   "floor": "1952",
+   "floor": "1944",
    "placed_by": "timeline"
   }
  ],
@@ -4974,6 +5035,14 @@
    "group": "A to C"
   },
   {
+   "term": "Amdahl's law",
+   "definition": "the limit on speed-up set by the part of a program that cannot run in parallel.",
+   "books": [
+    "M2"
+   ],
+   "group": "A to C"
+  },
+  {
    "term": "API",
    "definition": "a defined way for one program to ask another for data or actions.",
    "books": [
@@ -5128,6 +5197,12 @@
    "group": "A to C"
   },
   {
+   "term": "Copy-on-write",
+   "definition": "sharing data until someone changes it, and only then making a copy. (PHP page)",
+   "books": [],
+   "group": "A to C"
+  },
+  {
    "term": "Correlation",
    "definition": "a number from -1 to +1 saying whether two things move together; it decides how much mixing assets lowers risk.",
    "books": [
@@ -5251,10 +5326,26 @@
    "group": "D to L"
   },
   {
+   "term": "Full adder",
+   "definition": "a circuit that adds two bits and an incoming carry.",
+   "books": [
+    "M2"
+   ],
+   "group": "D to L"
+  },
+  {
    "term": "Function calling / tool use",
    "definition": "a model asking your code to run a function and give it the result.",
    "books": [
     "M20"
+   ],
+   "group": "D to L"
+  },
+  {
+   "term": "Game theory",
+   "definition": "the mathematics of decisions whose results depend on what others choose.",
+   "books": [
+    "T15"
    ],
    "group": "D to L"
   },
@@ -5431,6 +5522,14 @@
    "group": "M to R"
   },
   {
+   "term": "Monte Carlo method",
+   "definition": "solving a problem by running many random trials and averaging the results.",
+   "books": [
+    "T15"
+   ],
+   "group": "M to R"
+  },
+  {
    "term": "Mosca's inequality",
    "definition": "if data lifetime plus migration time is longer than the time until a quantum computer, you are already at risk.",
    "books": [
@@ -5476,6 +5575,12 @@
    "books": [
     "M9"
    ],
+   "group": "M to R"
+  },
+  {
+   "term": "OPcache",
+   "definition": "PHP's cache that keeps compiled code in memory so files are not parsed on every request. (PHP page)",
+   "books": [],
    "group": "M to R"
   },
   {
@@ -5532,6 +5637,14 @@
    "definition": "public-key methods designed to resist attacks by quantum computers.",
    "books": [
     "T14"
+   ],
+   "group": "M to R"
+  },
+  {
+   "term": "Prepared statement",
+   "definition": "an SQL query with placeholders, sent separately from its values, which stops SQL injection.",
+   "books": [
+    "C8"
    ],
    "group": "M to R"
   },
@@ -5652,6 +5765,14 @@
    "group": "S to Z"
   },
   {
+   "term": "Session (web)",
+   "definition": "data a server keeps for one visitor between requests, found by an ID in a cookie.",
+   "books": [
+    "T2"
+   ],
+   "group": "S to Z"
+  },
+  {
    "term": "Sharpe ratio",
    "definition": "extra return over the risk-free rate, divided by volatility: return per unit of risk.",
    "books": [
@@ -5664,6 +5785,14 @@
    "definition": "a quantum algorithm that factors large numbers quickly, which would break RSA and elliptic curves.",
    "books": [
     "T14"
+   ],
+   "group": "S to Z"
+  },
+  {
+   "term": "Speculative execution",
+   "definition": "a CPU running instructions ahead on a guess, which made the Spectre attacks possible.",
+   "books": [
+    "M2"
    ],
    "group": "S to Z"
   },
@@ -5827,6 +5956,11 @@
  ],
  "updates": [
   {
+   "date": "2027-01-01",
+   "title": "1 January 2027: memory gets expensive, and PHP becomes a full course",
+   "path": "content/updates/2027-01-01.md"
+  },
+  {
    "date": "2026-12-31",
    "title": "31 December 2026: a long-term kernel, faster Git and a smaller model",
    "path": "content/updates/2026-12-31.md"
@@ -5888,8 +6022,8 @@
   "floors": 92,
   "landings": 0,
   "floors_with_story": 92,
-  "floors_with_books": 73,
-  "events": 80,
+  "floors_with_books": 76,
+  "events": 83,
   "books": 56,
   "books_by_part": {
    "M": 25,
@@ -5899,7 +6033,7 @@
   },
   "books_placed_by_era": 0,
   "books_in_reference_wing": 3,
-  "glossary_terms": 104
+  "glossary_terms": 113
  },
  "warnings": []
 }

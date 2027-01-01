@@ -2,6 +2,8 @@
 
 One line per change, newest first.
 
+- 2027-01-01: Daily update under the new full-course plan. PHP became a full course: 25 lessons across four levels, a link-shortener project in steps, a practice tutor, plus theory recaps, worked examples, diagrams, research questions, more worked examples and a project at every level, with every sample run and checked (PHP added to the sample checker). Lesson M2 deepened with level signposts, real-life examples, gate, adder, latch and tiny-CPU simulations and a new section on Amdahl's law and Spectre. History floors 1942, 1944 and 1946 completed. Daily note on memory prices; timeline and glossary updated.
+
 - 2026-12-31: The daily plan now makes every new language and field page a full course in the style of the first thirteen: lessons from zero, a project in steps and a tutor, then the deeper parts. Languages come first, starting with the ones that have no course yet. The site check fails if a finished page lacks any of these.
 
 - 2026-12-31: Thirteen language pages are now full courses on one page: Python, JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, SQL, HTML, CSS and Bash. Each has lessons from zero to master's level, "Predict" questions, a project with folded solutions, and a tutor (diagnostic, skill map from 0 to 5, hints, surprise reviews, final test) based on Jane Street's socratic-tutor skill. New: `npm run check:code` runs the samples and compares them with the page. Removed the AWS Amplify settings, because the site is hosted on Vercel.

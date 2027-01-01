@@ -170,6 +170,7 @@ if (fileSet.has("sitemap.xml")) {
 const queue = fs.readFileSync(path.join(ROOT, "content/reference/upgrade-progress.md"), "utf8").replace(/\r\n/g, "\n");
 const PARTS = /^(Theory|Worked example|Code$|Try it yourself|Common mistakes|Diagram|Research questions|More worked examples|Another program to read|Project for this level)/;
 for (const m of queue.matchAll(/^- \[x\] ([a-z0-9-]+) \((.*)\)$/gm)) {
+  if (/^\d+$/.test(m[1])) continue;   // a year is a history floor, not a language or field
   if (!(m[2].match(/\d{4}-\d\d-\d\d/g) || []).some((day) => day >= "2027-01-01")) continue;
   const file = ["languages", "fields"].map((d) => `content/${d}/${m[1]}.md`).find((f) => fs.existsSync(path.join(ROOT, f)));
   if (!file) { err(`upgrade-progress.md: no page for "${m[1]}"`); continue; }
