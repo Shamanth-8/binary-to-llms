@@ -4,7 +4,7 @@ This timeline is the spine of the manual. Every lesson, CS core lesson, language
 
 **Key:** **M** = main-path lesson · **C** = CS core lesson · **G** = language guide · **T** = build-along track. A topic with no link yet is on the [topic list](topics.md) and will be written by the daily update.
 
-**Updated:** 1 January 2027. Each daily update adds new events and links new lessons here.
+**Updated:** 2 January 2027. Each daily update adds new events and links new lessons here.
 
 ---
 
@@ -35,7 +35,10 @@ This timeline is the spine of the manual. Every lesson, CS core lesson, language
 | 1948 | Shannon's information theory: the "bit" | [M1](../books/main-path/01-binary-the-language-of-on-and-off.md), [C11](../books/cs-core/C11-mathematics-for-machine-learning.md) |
 | Late 1940s | First assemblers: human-readable names for machine instructions | [M3](../books/main-path/03-machine-code-and-assembly.md), [M4](../books/main-path/04-hands-on-assembly.md) |
 | 1950 | Turing's "Computing Machinery and Intelligence" | [M14](../books/main-path/14-classic-ai-and-machine-learning.md) |
+| 1951 | Computers go on sale: Ferranti Mark 1 and UNIVAC I; LEO I runs the first routine office job; Wilkes, Wheeler and Gill's programming textbook introduces subroutines | [M3](../books/main-path/03-machine-code-and-assembly.md), [M7](../books/main-path/07-high-level-languages-compilers-interpreters.md), [C4](../books/cs-core/C04-computer-architecture.md) |
 | 1952 | Grace Hopper's A-0, an early compiler; Markowitz's portfolio theory | [M7](../books/main-path/07-high-level-languages-compilers-interpreters.md), [C6](../books/cs-core/C06-compilers-and-interpreters.md), [T15](../books/tracks/T15-financial-engineering.md) |
+| 1953 | IBM 701 delivered; core memory in MIT's Whirlwind; India's first computer, an analogue machine, completed at the Indian Statistical Institute | [M2](../books/main-path/02-logic-gates-and-the-cpu.md), [C4](../books/cs-core/C04-computer-architecture.md) |
+| 1954 | FORTRAN's design begins at IBM; the Georgetown-IBM machine translation demo; the IBM 650 and the first transistor computers and radios | [M7](../books/main-path/07-high-level-languages-compilers-interpreters.md), [M16](../books/main-path/16-transformers-the-road-to-2022.md), [M2](../books/main-path/02-logic-gates-and-the-cpu.md) |
 | 1956 | The Dartmouth workshop names "artificial intelligence" | [M14](../books/main-path/14-classic-ai-and-machine-learning.md) |
 | 1957 | FORTRAN, the first widely used high-level language | [M7](../books/main-path/07-high-level-languages-compilers-interpreters.md) |
 | 1958 | Rosenblatt's perceptron; LISP | [M14](../books/main-path/14-classic-ai-and-machine-learning.md), [M15](../books/main-path/15-deep-learning.md) |

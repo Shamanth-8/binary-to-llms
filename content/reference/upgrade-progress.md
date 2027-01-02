@@ -107,7 +107,7 @@ Python, JavaScript, TypeScript, Java, C, C++, Rust, Go and SQL already have a sh
 - [ ] haskell
 - [ ] assembly
 - [ ] cuda
-- [ ] ruby
+- [x] ruby (2027-01-02, full course with deep parts and extras)
 - [ ] lua
 - [ ] elixir
 - [ ] zig
@@ -228,9 +228,9 @@ Empty shelves first, then the rest in year order. Complete means what DAILY-PLAN
 - [x] 1942 (2027-01-01)
 - [x] 1944 (2027-01-01)
 - [x] 1946 (2027-01-01)
-- [ ] 1951
-- [ ] 1953
-- [ ] 1954
+- [x] 1951 (2027-01-02)
+- [x] 1953 (2027-01-02)
+- [x] 1954 (2027-01-02)
 - [ ] 1955
 - [ ] 1960
 - [ ] 1961

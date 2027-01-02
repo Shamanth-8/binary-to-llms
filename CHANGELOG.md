@@ -2,6 +2,8 @@
 
 One line per change, newest first.
 
+- 2027-01-02: Daily update. Ruby became a full course: 25 lessons across four levels, a trip bill splitter project in steps, a practice tutor, plus theory recaps, worked examples, diagrams, research questions, more worked examples and a project at every level, with every sample run and checked (Ruby added to the sample checker). History floors 1951, 1953 and 1954 completed, including India's first computer at the Indian Statistical Institute. Daily note on post-quantum chat encryption and a three-system phone; timeline and glossary updated.
+
 - 2027-01-01: Daily update under the new full-course plan. PHP became a full course: 25 lessons across four levels, a link-shortener project in steps, a practice tutor, plus theory recaps, worked examples, diagrams, research questions, more worked examples and a project at every level, with every sample run and checked (PHP added to the sample checker). Lesson M2 deepened with level signposts, real-life examples, gate, adder, latch and tiny-CPU simulations and a new section on Amdahl's law and Spectre. History floors 1942, 1944 and 1946 completed. Daily note on memory prices; timeline and glossary updated.
 
 - 2026-12-31: The daily plan now makes every new language and field page a full course in the style of the first thirteen: lessons from zero, a project in steps and a tutor, then the deeper parts. Languages come first, starting with the ones that have no course yet. The site check fails if a finished page lacks any of these.

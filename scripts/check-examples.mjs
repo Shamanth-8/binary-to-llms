@@ -72,9 +72,10 @@ const RUN = {
     return chain(d, ["dotnet", "exec", cs.csc, "-noconfig", "@a.rsp"], ["dotnet", "exec", "a.dll"]);
   } },
   php: { need: ["php"], go: (d, s) => (save(d, "a.php", /^\s*<\?php/.test(s) ? s : `<?php\n${s}`), run("php", ["a.php"], d)) },
+  ruby: { need: ["ruby"], go: (d, s) => (save(d, "a.rb", s), run("ruby", ["a.rb"], d)) },
   sql: { need: ["sqlite3"], shared: true },
 };
-const ALIAS = { py: "python", js: "javascript", ts: "typescript", cs: "csharp", sh: "bash", "c++": "cpp" };
+const ALIAS = { rb: "ruby", py: "python", js: "javascript", ts: "typescript", cs: "csharp", sh: "bash", "c++": "cpp" };
 
 const tidy = (s) => s.replace(/\r/g, "").split("\n").map((l) => l.trimEnd()).join("\n").replace(/\n+$/, "");
 const wanted = process.argv.slice(2);

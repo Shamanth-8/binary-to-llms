@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="../assets/style.css?v=ea6f994793">
 <script>(function(){try{var t=localStorage.getItem("b2l:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("b2l:ride")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("arriving")}catch(e){}})();</script>
 <script defer src="../assets/app.js?v=2722b4e881"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "inherit" });</script>
 </head>
 <body class="page-topic" data-up="library/languages.html" data-down="index.html" data-next="languages/php.html" data-prev="languages/typescript.html" data-level="2">
 <a class="skip-link" href="#main">Skip to the content</a>
@@ -43,10 +45,10 @@
 <div class="open-cover leather-6" aria-hidden="true"><span>Ruby</span></div>
 <article class="topic-page">
 <header class="topic-head"><h1>Ruby</h1><p class="lead">A language designed to make programmers happy.</p></header>
-<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-level">Master&#39;s</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
-<p>This page is a short overview. For lessons from zero, take a full course: <a href="c.html">C</a>, <a href="cpp.html">C++</a>, <a href="rust.html">Rust</a>, <a href="java.html">Java</a>, <a href="csharp.html">C#</a>, <a href="go.html">Go</a>, <a href="python.html">Python</a>, <a href="javascript.html">JavaScript</a>, <a href="typescript.html">TypeScript</a>, <a href="php.html">PHP</a>, <a href="bash.html">Bash and shell</a>, <a href="sql.html">SQL</a>, <a href="html.html">HTML</a>, <a href="css.html">CSS</a>.</p>
+<nav class="climb" aria-label="Jump to your level"><ol role="list"><li style="--step:0"><a href="#level-1-beginner">Beginner</a></li><li style="--step:1"><a href="#level-2-confident">Confident</a></li><li style="--step:2"><a href="#level-3-advanced">Advanced</a></li><li style="--step:3"><a href="#level-4-masters-and-phd-level">Master&#39;s and PhD</a></li><li style="--step:4"><a href="#go-deeper-mtech--phd-level">Research</a></li></ol>
+<p class="climb-tutor"><a class="btn btn-accent" href="#test-yourself">Find my level</a> Already know some Ruby? Five questions tell you where to start.</p>
 <p>Never studied computers? Read <a href="../guides/start-from-zero.html">Start from zero</a> first. It takes 10 minutes.</p></nav>
-<div class="topic-cols"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<div class="topic-cols has-toc"><div class="prose"><h2 id="what-it-is">What it is<a class="h-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
 <p>Matsumoto wanted code that felt natural to people first. Everything is an object, so even a number can be asked to do something: 3.times. The Ruby on Rails framework let small teams build web apps very quickly.</p>
 <blockquote class="callout callout-example"><p><strong>Real-life example:</strong> GitHub and Shopify were built with Ruby on Rails.</p>
 </blockquote>
@@ -78,25 +80,1146 @@ puts</code></pre></div>
 <li>Read three error messages slowly and fix what they point at</li>
 </ol>
 <p><strong>Build this first:</strong> A blog in Rails with posts and comments.</p>
+<h4 id="from-a-file-to-a-running-program">From a file to a running program<a class="h-anchor" href="#from-a-file-to-a-running-program" aria-label="Link to this section">#</a></h4>
+<p>Ruby is a language built to be pleasant to read and write. Its creator, Yukihiro Matsumoto (&quot;Matz&quot;), said he wanted programmers to be happy. It runs line by line through an <strong>interpreter</strong>, so you write code and run it at once, with no separate build step.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A shop owner keeps a list of supplier payments in a text file. A ten-line Ruby script adds them up every evening and prints what is still owed.</p>
+</blockquote>
+<p><strong>Install it.</strong> On Ubuntu or Debian, <code>sudo apt install ruby-full</code>. On Fedora, <code>sudo dnf install ruby</code>. On a Mac, Ruby may already be there, but <code>brew install ruby</code> gives a newer one. On Windows, use WSL with Ubuntu or the RubyInstaller. Check with <code>ruby --version</code>.</p>
+<p><strong>Run it.</strong> Save this as <code>hello.rb</code> and type <code>ruby hello.rb</code>:</p>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">puts <span class="hljs-string">&quot;Namaskara, Ruby!&quot;</span>
+puts <span class="hljs-string">&quot;2 + 3 is <span class="hljs-subst">#{<span class="hljs-number">2</span> + <span class="hljs-number">3</span>}</span>&quot;</span>
+print <span class="hljs-string">&quot;no new line after this&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Namaskara, Ruby!
+2 + 3 is 5
+no new line after this</code></pre></div>
+<p><code>puts</code> prints and then moves to a new line; <code>print</code> does not. <code>#{...}</code> inside double quotes puts the value of any Ruby expression into the text. You can also type <code>irb</code> to get an interactive Ruby prompt and try one line at a time.</p>
+<p>When something is wrong, Ruby names the file, the line and the kind of error. Write <code>put</code> instead of <code>puts</code> and you get <code>undefined method &#39;put&#39; for main (NoMethodError)</code>, often followed by &quot;Did you mean? puts&quot;.</p>
+<p><strong>Predict:</strong> What does <code>puts &quot;5&quot; + &quot;3&quot;</code> print? <details class="answer"><summary>Show answer</summary><span><code>53</code>. With text, <code>+</code> joins. <code>puts &quot;5&quot; + 3</code> is an error, because Ruby will not quietly turn a number into text.</span></details></p>
+<h4 id="values-and-names">Values and names<a class="h-anchor" href="#values-and-names" aria-label="Link to this section">#</a></h4>
+<p>A <strong>variable</strong> is a name for a value: <code>price = 320</code>. Ruby works out the type from the value. The main kinds are whole numbers (<code>Integer</code>), decimals (<code>Float</code>), text (<code>String</code>), <code>true</code> and <code>false</code>, <code>nil</code> (no value), and <strong>symbols</strong> like <code>:rice</code>, fixed names often used as labels. In Ruby <strong>everything is an object</strong>, so even a number has methods: <code>7.even?</code>, <code>3.14.round</code>.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A kirana shop&#39;s bill keeps the item, price and quantity in named boxes, so the total always uses the latest values.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">item = <span class="hljs-string">&quot;Rice (5 kg)&quot;</span>
+price = <span class="hljs-number">320</span>
+qty = <span class="hljs-number">2</span>
+gst = <span class="hljs-number">0.05</span>
+total = price * qty * (<span class="hljs-number">1</span> + gst)
+puts <span class="hljs-string">&quot;<span class="hljs-subst">#{item}</span> x <span class="hljs-subst">#{qty}</span> = Rs <span class="hljs-subst">#{total}</span>&quot;</span>
+p price.<span class="hljs-keyword">class</span>, gst.<span class="hljs-keyword">class</span>, item.<span class="hljs-keyword">class</span>, <span class="hljs-symbol">:rice</span>.<span class="hljs-keyword">class</span>, <span class="hljs-literal">nil</span>.<span class="hljs-keyword">class</span>
+puts <span class="hljs-number">7</span> / <span class="hljs-number">2</span>, <span class="hljs-number">7</span> / <span class="hljs-number">2.0</span>, <span class="hljs-number">7</span> % <span class="hljs-number">2</span>, <span class="hljs-number">7</span>.fdiv(<span class="hljs-number">2</span>)
+puts <span class="hljs-number">10</span>.even?, -<span class="hljs-number">4</span>.abs, <span class="hljs-number">3.7</span>.round, item.upcase</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Rice (5 kg) x 2 = Rs 672.0
+Integer
+Float
+String
+Symbol
+NilClass
+3
+3.5
+1
+3.5
+true
+4
+4
+RICE (5 KG)</code></pre></div>
+<p><code>p</code> prints a value the way a programmer would write it, which is handy for checking what a variable holds. Dividing two integers with <code>/</code> drops the remainder; make one side a Float (or use <code>fdiv</code>) to keep it. Methods ending in <code>?</code>, like <code>even?</code>, answer yes or no by convention.</p>
+<p><strong>Predict:</strong> What does <code>puts 9 / 4</code> print? <details class="answer"><summary>Show answer</summary><span>2, because both are integers. <code>9 / 4.0</code> gives 2.25.</span></details></p>
+<h4 id="choices-and-loops">Choices and loops<a class="h-anchor" href="#choices-and-loops" aria-label="Link to this section">#</a></h4>
+<p>Choices use <code>if</code>, <code>elsif</code>, <code>else</code> and <code>end</code>. <code>unless</code> means &quot;if not&quot;. <code>case</code> with <code>when</code> picks from several options, and can match ranges. Loops in Ruby are usually written as methods: <code>5.times</code>, <code>1.upto(3)</code>, and <code>each</code> on a list. Every block of code ends with <code>end</code>.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> An electricity board charges a different rate for each slab of units. The program picks the slab with <code>case</code> and a range.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">units = <span class="hljs-number">260</span>
+bill = <span class="hljs-keyword">case</span> units
+       <span class="hljs-keyword">when</span> <span class="hljs-number">0</span>..<span class="hljs-number">100</span> <span class="hljs-keyword">then</span> units * <span class="hljs-number">3.5</span>
+       <span class="hljs-keyword">when</span> <span class="hljs-number">101</span>..<span class="hljs-number">200</span> <span class="hljs-keyword">then</span> <span class="hljs-number">100</span> * <span class="hljs-number">3.5</span> + (units - <span class="hljs-number">100</span>) * <span class="hljs-number">4.6</span>
+       <span class="hljs-keyword">else</span> <span class="hljs-number">100</span> * <span class="hljs-number">3.5</span> + <span class="hljs-number">100</span> * <span class="hljs-number">4.6</span> + (units - <span class="hljs-number">200</span>) * <span class="hljs-number">6.2</span>
+       <span class="hljs-keyword">end</span>
+puts <span class="hljs-string">&quot;Units <span class="hljs-subst">#{units}</span>: Rs <span class="hljs-subst">#{bill.round(<span class="hljs-number">2</span>)}</span>&quot;</span>
+
+day = <span class="hljs-string">&quot;Sun&quot;</span>
+puts <span class="hljs-string">&quot;Open late&quot;</span> <span class="hljs-keyword">unless</span> <span class="hljs-string">%w[Sat Sun]</span>.<span class="hljs-keyword">include</span>?(day)
+puts <span class="hljs-string">&quot;Weekend hours&quot;</span> <span class="hljs-keyword">if</span> <span class="hljs-string">%w[Sat Sun]</span>.<span class="hljs-keyword">include</span>?(day)
+
+<span class="hljs-number">3</span>.times { |<span class="hljs-params">i</span>| puts <span class="hljs-string">&quot;Reminder <span class="hljs-subst">#{i + <span class="hljs-number">1</span>}</span> sent&quot;</span> }
+countdown = <span class="hljs-number">3</span>
+<span class="hljs-keyword">while</span> countdown &gt; <span class="hljs-number">0</span>
+  print countdown, <span class="hljs-string">&quot; &quot;</span>
+  countdown -= <span class="hljs-number">1</span>
+<span class="hljs-keyword">end</span>
+puts <span class="hljs-string">&quot;go!&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Units 260: Rs 1182.0
+Weekend hours
+Reminder 1 sent
+Reminder 2 sent
+Reminder 3 sent
+3 2 1 go!</code></pre></div>
+<p><code>%w[Sat Sun]</code> is a short way to write a list of words. An <code>if</code> can go at the end of a line, which reads like English. The last expression of a <code>case</code> or <code>if</code> is its value, so <code>bill = case ...</code> works.</p>
+<p><strong>Predict:</strong> What does <code>puts &quot;big&quot; if 0</code> print? <details class="answer"><summary>Show answer</summary><span><code>big</code>. In Ruby only <code>false</code> and <code>nil</code> count as false; 0 and empty text are true.</span></details></p>
+<h4 id="methods">Methods<a class="h-anchor" href="#methods" aria-label="Link to this section">#</a></h4>
+<p>A <strong>method</strong> is a named recipe. Ruby methods return the value of their last line automatically, so <code>return</code> is only needed to leave early. Parameters can have <strong>default values</strong>, and <strong>keyword arguments</strong> (<code>km:</code>) make calls self-explaining.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A food delivery app charges a base fee plus a charge per kilometre, and nothing at all above a certain order value.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">def</span> <span class="hljs-title function_">delivery_fee</span>(<span class="hljs-params">km, order_value, <span class="hljs-symbol">free_above:</span> <span class="hljs-number">499</span></span>)
+  <span class="hljs-keyword">return</span> <span class="hljs-number">0</span> <span class="hljs-keyword">if</span> order_value &gt;= free_above
+  <span class="hljs-number">25</span> + <span class="hljs-number">8</span> * km
+<span class="hljs-keyword">end</span>
+
+puts delivery_fee(<span class="hljs-number">3.5</span>, <span class="hljs-number">250</span>)
+puts delivery_fee(<span class="hljs-number">3.5</span>, <span class="hljs-number">650</span>)
+puts delivery_fee(<span class="hljs-number">2</span>, <span class="hljs-number">400</span>, <span class="hljs-symbol">free_above:</span> <span class="hljs-number">599</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">initials</span>(<span class="hljs-params">full_name</span>) = full_name.split.map { |<span class="hljs-params">w</span>| w[<span class="hljs-number">0</span>] }.join.upcase
+puts initials(<span class="hljs-string">&quot;shamanth patel&quot;</span>)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">53.0
+0
+41
+SP</code></pre></div>
+<p>The last method is a one-line method definition (Ruby 3). Calling a method with the wrong number of arguments gives <code>ArgumentError (wrong number of arguments (given 1, expected 2))</code>.</p>
+<p><strong>Predict:</strong> What does <code>delivery_fee(3, 300, free_above: 200)</code> return? <details class="answer"><summary>Show answer</summary><span>0, because 300 is at least 200, so the early <code>return</code> runs.</span></details></p>
+<h4 id="arrays-and-hashes">Arrays and hashes<a class="h-anchor" href="#arrays-and-hashes" aria-label="Link to this section">#</a></h4>
+<p>An <strong>array</strong> is an ordered list, counted from 0. A <strong>hash</strong> maps keys to values, like a dictionary. Both come with dozens of methods that take a <strong>block</strong>, a chunk of code in <code>{ }</code> or <code>do ... end</code> that runs for each item.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A cricket scorecard keeps each batter&#39;s runs. Sorting it shows the top scorer, and <code>select</code> finds the fifties.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">scores = { <span class="hljs-string">&quot;Rohit&quot;</span> =&gt; <span class="hljs-number">45</span>, <span class="hljs-string">&quot;Virat&quot;</span> =&gt; <span class="hljs-number">82</span>, <span class="hljs-string">&quot;Gill&quot;</span> =&gt; <span class="hljs-number">12</span>, <span class="hljs-string">&quot;Pant&quot;</span> =&gt; <span class="hljs-number">61</span> }
+scores.sort_by { |<span class="hljs-params">_, runs</span>| -runs }.each <span class="hljs-keyword">do</span> |<span class="hljs-params">name, runs</span>|
+  puts name.ljust(<span class="hljs-number">6</span>) + runs.to_s
+<span class="hljs-keyword">end</span>
+puts <span class="hljs-string">&quot;Total: <span class="hljs-subst">#{scores.values.sum}</span>, batters: <span class="hljs-subst">#{scores.size}</span>&quot;</span>
+puts <span class="hljs-string">&quot;Fifties: <span class="hljs-subst">#{scores.select { |<span class="hljs-params">_, r</span>| r &gt;= <span class="hljs-number">50</span> }</span>.keys.join(&#x27;, &#x27;)}&quot;</span>
+
+overs = [<span class="hljs-number">4</span>, <span class="hljs-number">6</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>]
+overs &lt;&lt; <span class="hljs-number">2</span>
+puts <span class="hljs-string">&quot;Last ball: <span class="hljs-subst">#{overs.last}</span>, first: <span class="hljs-subst">#{overs.first}</span>, boundaries: <span class="hljs-subst">#{overs.count { |<span class="hljs-params">b</span>| b &gt;= <span class="hljs-number">4</span> }</span>}&quot;</span>
+puts overs.map { |<span class="hljs-params">b</span>| b * <span class="hljs-number">2</span> }.inspect
+p overs[<span class="hljs-number">10</span>]</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Virat 82
+Pant  61
+Rohit 45
+Gill  12
+Total: 200, batters: 4
+Fifties: Virat, Pant
+Last ball: 2, first: 4, boundaries: 2
+[8, 12, 0, 2, 4]
+nil</code></pre></div>
+<p><code>&lt;&lt;</code> adds to the end of an array. Asking for a position that does not exist gives <code>nil</code>, not an error. <code>sort_by</code>, <code>select</code>, <code>map</code> and <code>count</code> all take a block that says what to do with each item.</p>
+<p><strong>Predict:</strong> What does <code>[3, 1, 2].sort.reverse.first</code> give? <details class="answer"><summary>Show answer</summary><span>3. Sort gives [1, 2, 3], reverse gives [3, 2, 1], and first is 3.</span></details></p>
+<h4 id="theory-recap">Theory recap<a class="h-anchor" href="#theory-recap" aria-label="Link to this section">#</a></h4>
+<p>Ruby is <strong>dynamically typed</strong> (types belong to values, not variables) but <strong>strongly typed</strong> (it refuses to mix a number and text without being told). Everything is an object, so the same dot syntax works for numbers, text and lists: <code>7.even?</code>, <code>&quot;hi&quot;.upcase</code>, <code>[1, 2].sum</code>. Control structures are <strong>expressions</strong> with values, which is why <code>x = if ... end</code> and <code>bill = case ... end</code> work.</p>
+<p>Blocks are Ruby&#39;s signature idea. Instead of writing loops with counters, you hand a block to a method like <code>each</code>, <code>map</code> or <code>select</code>, and the method decides how to run it. This keeps the &quot;what&quot; (double each item) apart from the &quot;how&quot; (walk through the list).</p>
+<h4 id="worked-example">Worked example<a class="h-anchor" href="#worked-example" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A tuition centre needs a fee receipt: each subject&#39;s fee, a 10% discount for three or more subjects, and 18% GST.</p>
+</blockquote>
+<ol>
+<li>Keep the subjects and fees in a hash.</li>
+<li>Add them with <code>sum</code>, and apply the discount with a one-line <code>if</code>.</li>
+<li>Print each line lined up with <code>ljust</code> and <code>format</code>.</li>
+</ol>
+<h4 id="code">Code<a class="h-anchor" href="#code" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">fees = { <span class="hljs-string">&quot;Maths&quot;</span> =&gt; <span class="hljs-number">2500</span>, <span class="hljs-string">&quot;Physics&quot;</span> =&gt; <span class="hljs-number">2200</span>, <span class="hljs-string">&quot;Chemistry&quot;</span> =&gt; <span class="hljs-number">2200</span> }
+subtotal = fees.values.sum
+discount = fees.size &gt;= <span class="hljs-number">3</span> ? (subtotal * <span class="hljs-number">0.10</span>).round(<span class="hljs-number">2</span>) : <span class="hljs-number">0</span>
+taxable = subtotal - discount
+gst = (taxable * <span class="hljs-number">0.18</span>).round(<span class="hljs-number">2</span>)
+
+fees.each { |<span class="hljs-params">subject, fee</span>| puts subject.ljust(<span class="hljs-number">10</span>) + format(<span class="hljs-string">&quot;%8.2f&quot;</span>, fee) }
+[[<span class="hljs-string">&quot;Discount&quot;</span>, -discount], [<span class="hljs-string">&quot;GST 18%&quot;</span>, gst], [<span class="hljs-string">&quot;TOTAL&quot;</span>, taxable + gst]].each <span class="hljs-keyword">do</span> |<span class="hljs-params">label, amount</span>|
+  puts label.ljust(<span class="hljs-number">10</span>) + format(<span class="hljs-string">&quot;%8.2f&quot;</span>, amount)
+<span class="hljs-keyword">end</span></code></pre></div>
+<p><strong>What you should see:</strong> Each subject, then the discount, the GST and the total, all lined up in columns.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Maths      2500.00
+Physics    2200.00
+Chemistry  2200.00
+Discount   -690.00
+GST 18%    1117.80
+TOTAL      7327.80</code></pre></div>
+<h4 id="try-it-yourself">Try it yourself<a class="h-anchor" href="#try-it-yourself" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Give a 15% discount for four or more subjects. <details class="answer"><summary>Show answer</summary><span><code>rate = fees.size &gt;= 4 ? 0.15 : (fees.size &gt;= 3 ? 0.10 : 0)</code> and <code>discount = (subtotal * rate).round(2)</code>.</span></details></li>
+<li>What does <code>format(&quot;%8.2f&quot;, 5)</code> give? <details class="answer"><summary>Show answer</summary><span><code>&quot;    5.00&quot;</code>, the number with two decimals in a space 8 characters wide.</span></details></li>
+</ol>
+<h4 id="common-mistakes">Common mistakes<a class="h-anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Forgetting <code>end</code> after an <code>if</code>, a loop or a method; the error appears at the bottom of the file as &quot;unexpected end-of-input&quot;.</li>
+<li>Expecting <code>0</code> or <code>&quot;&quot;</code> to count as false; only <code>false</code> and <code>nil</code> do.</li>
+<li>Mixing text and numbers with <code>+</code>; use interpolation <code>&quot;#{n}&quot;</code> or <code>to_s</code>.</li>
+</ul>
+<h4 id="diagram">Diagram<a class="h-anchor" href="#diagram" aria-label="Link to this section">#</a></h4>
+<p>How Ruby runs a script, from your file to the screen:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    F[hello.rb] --&gt; P[Parser: syntax tree]
+    P --&gt; C[Compiler: YARV bytecode]
+    C --&gt; V[YARV virtual machine runs it]
+    V --&gt; J[JIT turns hot code into machine code]
+    V --&gt; O[Output on screen]</pre></figure>
+<h4 id="more-worked-examples">More worked examples<a class="h-anchor" href="#more-worked-examples" aria-label="Link to this section">#</a></h4>
+<h5 id="counting-words-in-a-review">Counting words in a review<a class="h-anchor" href="#counting-words-in-a-review" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A restaurant owner wants to know which words customers use most in reviews.</p>
+</blockquote>
+<p><code>scan</code> finds every match of a pattern, and <code>tally</code> counts how often each item appears: two Ruby methods that do in one line what takes a loop elsewhere.</p>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">review = <span class="hljs-string">&quot;Great dosa, great chutney! The dosa was crisp. Will come back for the dosa.&quot;</span>
+skip = <span class="hljs-string">%w[the was for will]</span>
+words = review.downcase.scan(<span class="hljs-regexp">/[a-z]+/</span>) - skip
+words.tally.sort_by { |<span class="hljs-params">w, n</span>| [-n, w] }.first(<span class="hljs-number">4</span>).each <span class="hljs-keyword">do</span> |<span class="hljs-params">word, n</span>|
+  puts <span class="hljs-string">&quot;<span class="hljs-subst">#{word.ljust(<span class="hljs-number">8</span>)}</span> <span class="hljs-subst">#{<span class="hljs-string">&#x27;*&#x27;</span> * n}</span> <span class="hljs-subst">#{n}</span>&quot;</span>
+<span class="hljs-keyword">end</span>
+puts <span class="hljs-string">&quot;different words: <span class="hljs-subst">#{words.uniq.size}</span>&quot;</span></code></pre></div>
+<p><strong>What you should see:</strong> The four most common words with a small bar chart, &quot;dosa&quot; first, and the number of different words.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">dosa     *** 3
+great    ** 2
+back     * 1
+chutney  * 1
+different words: 6</code></pre></div>
+<p><strong>Try it yourself.</strong> What does <code>words - skip</code> do? <details class="answer"><summary>Show answer</summary><span>it removes every word that appears in <code>skip</code>; subtracting arrays keeps only the items not in the second one.</span></details></p>
+<h5 id="checking-a-mobile-number">Checking a mobile number<a class="h-anchor" href="#checking-a-mobile-number" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A sign-up form must reject a phone number before saving it. Indian mobile numbers have 10 digits and start with 6, 7, 8 or 9.</p>
+</blockquote>
+<p>Ruby has regular expressions built in: <code>=~</code> and <code>match?</code> test text against a pattern.</p>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">def</span> <span class="hljs-title function_">mobile?</span>(<span class="hljs-params">n</span>)
+  digits = n.delete(<span class="hljs-string">&quot; -&quot;</span>).delete_prefix(<span class="hljs-string">&quot;+91&quot;</span>)
+  digits.match?(<span class="hljs-regexp">/\A[6-9]\d{9}\z/</span>)
+<span class="hljs-keyword">end</span>
+
+[<span class="hljs-string">&quot;98450 12345&quot;</span>, <span class="hljs-string">&quot;+91-7012345678&quot;</span>, <span class="hljs-string">&quot;5123456789&quot;</span>, <span class="hljs-string">&quot;98450&quot;</span>].each <span class="hljs-keyword">do</span> |<span class="hljs-params">n</span>|
+  puts n.ljust(<span class="hljs-number">16</span>) + (mobile?(n) ? <span class="hljs-string">&quot;ok&quot;</span> : <span class="hljs-string">&quot;rejected&quot;</span>)
+<span class="hljs-keyword">end</span></code></pre></div>
+<p><strong>What you should see:</strong> The first two numbers accepted, one rejected for starting with 5, and one rejected for being too short.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">98450 12345     ok
++91-7012345678  ok
+5123456789      rejected
+98450           rejected</code></pre></div>
+<p><strong>Try it yourself.</strong> Why use <code>\A</code> and <code>\z</code> instead of <code>^</code> and <code>$</code>? <details class="answer"><summary>Show answer</summary><span>in Ruby <code>^</code> and <code>$</code> match at the start and end of every line, so a value with a newline could sneak through; <code>\A</code> and <code>\z</code> mean the start and end of the whole text.</span></details></p>
+<h4 id="project-for-this-level-a-blog-with-rails">Project for this level: a blog with Rails<a class="h-anchor" href="#project-for-this-level-a-blog-with-rails" aria-label="Link to this section">#</a></h4>
+<p>This is the &quot;Build this first&quot; project above, and it shows why Rails made Ruby famous.</p>
+<ol>
+<li>Install Rails with <code>gem install rails</code>, then run <code>rails new blog</code> and <code>cd blog</code>.</li>
+<li>Generate posts with <code>rails generate scaffold Post title:string body:text</code> and run <code>rails db:migrate</code>.</li>
+<li>Start the server with <code>rails server</code>, open <code>localhost:3000/posts</code>, and add, edit and delete a few posts.</li>
+<li>Add comments with <code>rails generate model Comment post:references body:text</code> and show them on each post&#39;s page.</li>
+</ol>
+<p><strong>Done when:</strong> you can add a post and a comment in the browser, and both are still there after restarting the server.</p>
+<p><strong>Stretch goal:</strong> stop empty posts from being saved with <code>validates :title, presence: true</code>.</p>
 <h3 id="level-2-confident">Level 2: Confident<a class="h-anchor" href="#level-2-confident" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Blocks and iterators</li>
 <li>Classes and modules</li>
 <li>Write tests</li>
 </ul>
+<h4 id="blocks-and-iterators">Blocks and iterators<a class="h-anchor" href="#blocks-and-iterators" aria-label="Link to this section">#</a></h4>
+<p>A <strong>block</strong> is code you hand to a method. The method can run it once, many times or not at all, and can pass values into it. Inside your own method, <code>yield</code> runs the block you were given. The <strong>Enumerable</strong> methods, <code>map</code>, <code>select</code>, <code>reject</code>, <code>reduce</code>, <code>group_by</code>, <code>each_slice</code> and many more, all work this way.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A bank statement is a list of transactions. One chain of block methods finds the spending, groups it by category and totals each group.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">txns = [
+  { <span class="hljs-symbol">desc:</span> <span class="hljs-string">&quot;Swiggy&quot;</span>, <span class="hljs-symbol">amount:</span> -<span class="hljs-number">450</span>, <span class="hljs-symbol">cat:</span> <span class="hljs-symbol">:food</span> },
+  { <span class="hljs-symbol">desc:</span> <span class="hljs-string">&quot;Salary&quot;</span>, <span class="hljs-symbol">amount:</span> <span class="hljs-number">52000</span>, <span class="hljs-symbol">cat:</span> <span class="hljs-symbol">:income</span> },
+  { <span class="hljs-symbol">desc:</span> <span class="hljs-string">&quot;Metro card&quot;</span>, <span class="hljs-symbol">amount:</span> -<span class="hljs-number">500</span>, <span class="hljs-symbol">cat:</span> <span class="hljs-symbol">:travel</span> },
+  { <span class="hljs-symbol">desc:</span> <span class="hljs-string">&quot;Zomato&quot;</span>, <span class="hljs-symbol">amount:</span> -<span class="hljs-number">380</span>, <span class="hljs-symbol">cat:</span> <span class="hljs-symbol">:food</span> },
+  { <span class="hljs-symbol">desc:</span> <span class="hljs-string">&quot;Uber&quot;</span>, <span class="hljs-symbol">amount:</span> -<span class="hljs-number">260</span>, <span class="hljs-symbol">cat:</span> <span class="hljs-symbol">:travel</span> },
+]
+spending = txns.reject { |<span class="hljs-params">t</span>| t[<span class="hljs-symbol">:amount</span>] &gt; <span class="hljs-number">0</span> }
+spending.group_by { |<span class="hljs-params">t</span>| t[<span class="hljs-symbol">:cat</span>] }.each <span class="hljs-keyword">do</span> |<span class="hljs-params">cat, list</span>|
+  puts <span class="hljs-string">&quot;<span class="hljs-subst">#{cat.to_s.ljust(<span class="hljs-number">7</span>)}</span> Rs <span class="hljs-subst">#{-list.sum { |<span class="hljs-params">t</span>| t[<span class="hljs-symbol">:amount</span>] }</span>}&quot;</span>
+<span class="hljs-keyword">end</span>
+puts <span class="hljs-string">&quot;biggest: <span class="hljs-subst">#{spending.min_by { |<span class="hljs-params">t</span>| t[<span class="hljs-symbol">:amount</span>] }</span>[:desc]}&quot;</span>
+puts <span class="hljs-string">&quot;balance: <span class="hljs-subst">#{txns.reduce(<span class="hljs-number">0</span>) { |<span class="hljs-params">total, t</span>| total + t[<span class="hljs-symbol">:amount</span>] }</span>}&quot;</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">twice</span>
+  <span class="hljs-keyword">yield</span> <span class="hljs-string">&quot;first&quot;</span>
+  <span class="hljs-keyword">yield</span> <span class="hljs-string">&quot;second&quot;</span>
+<span class="hljs-keyword">end</span>
+twice { |<span class="hljs-params">label</span>| puts <span class="hljs-string">&quot;running the block, <span class="hljs-subst">#{label}</span> time&quot;</span> }</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">food    Rs 830
+travel  Rs 760
+biggest: Metro card
+balance: 50410
+running the block, first time
+running the block, second time</code></pre></div>
+<p><code>reduce(0) { |total, t| ... }</code> starts with 0 and combines each item into a running total. <code>twice</code> shows how a method calls the block it was given with <code>yield</code>.</p>
+<p><strong>Predict:</strong> What does <code>[1, 2, 3, 4].each_slice(2).map(&amp;:sum)</code> give? <details class="answer"><summary>Show answer</summary><span><code>[3, 7]</code>. It makes pairs [1, 2] and [3, 4] and sums each; <code>&amp;:sum</code> is short for <code>{ |x| x.sum }</code>.</span></details></p>
+<h4 id="classes-and-objects">Classes and objects<a class="h-anchor" href="#classes-and-objects" aria-label="Link to this section">#</a></h4>
+<p>A <strong>class</strong> describes a kind of object. <code>initialize</code> runs when you call <code>.new</code>, instance variables start with <code>@</code>, and <code>attr_reader</code> makes a getter for you. A class can <strong>inherit</strong> from another with <code>&lt;</code>, and <code>to_s</code> decides how the object prints.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A fintech app models accounts as objects, so every change to a balance goes through one checked method.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Account</span>
+  <span class="hljs-built_in">attr_reader</span> <span class="hljs-symbol">:owner</span>, <span class="hljs-symbol">:balance</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">owner, balance = <span class="hljs-number">0</span></span>)
+    <span class="hljs-variable">@owner</span>, <span class="hljs-variable">@balance</span> = owner, balance
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">withdraw</span>(<span class="hljs-params">amount</span>)
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;<span class="hljs-subst">#{owner}</span> has only Rs <span class="hljs-subst">#{balance}</span>&quot;</span> <span class="hljs-keyword">if</span> amount &gt; balance
+    <span class="hljs-variable">@balance</span> -= amount
+    <span class="hljs-variable language_">self</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_s</span> = <span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable language_">self</span>.<span class="hljs-keyword">class</span>.name}</span>(<span class="hljs-subst">#{owner}</span>, Rs <span class="hljs-subst">#{balance}</span>)&quot;</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Savings</span> &lt; <span class="hljs-title class_ inherited__">Account</span>
+  <span class="hljs-variable constant_">RATE</span> = <span class="hljs-number">0.04</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">add_interest</span> = tap { <span class="hljs-variable">@balance</span> = (balance * (<span class="hljs-number">1</span> + <span class="hljs-variable constant_">RATE</span>)).round }
+<span class="hljs-keyword">end</span>
+
+a = <span class="hljs-title class_">Account</span>.new(<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-number">5000</span>).withdraw(<span class="hljs-number">1200</span>)
+s = <span class="hljs-title class_">Savings</span>.new(<span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-number">10000</span>).add_interest
+puts a, s
+<span class="hljs-keyword">begin</span>
+  a.withdraw(<span class="hljs-number">9000</span>)
+<span class="hljs-keyword">rescue</span> <span class="hljs-title class_">ArgumentError</span> =&gt; e
+  puts <span class="hljs-string">&quot;refused: <span class="hljs-subst">#{e.message}</span>&quot;</span>
+<span class="hljs-keyword">end</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Account(Asha, Rs 3800)
+Savings(Ravi, Rs 10400)
+refused: Asha has only Rs 3800</code></pre></div>
+<p>Returning <code>self</code> from <code>withdraw</code> lets calls be chained. <code>tap</code> runs a block on the object and returns the object. Outside code can read <code>balance</code> but cannot set it, because there is only a reader.</p>
+<p><strong>Predict:</strong> What happens with <code>a.balance = 0</code>? <details class="answer"><summary>Show answer</summary><span><code>NoMethodError</code>, because <code>attr_reader</code> made only a reader; <code>attr_accessor</code> would add a writer too.</span></details></p>
+<h4 id="modules-and-mixins">Modules and mixins<a class="h-anchor" href="#modules-and-mixins" aria-label="Link to this section">#</a></h4>
+<p>A <strong>module</strong> groups methods that several classes can share. Including a module <strong>mixes</strong> its methods into a class. Ruby&#39;s own <code>Comparable</code> module gives you <code>&lt;</code>, <code>&gt;</code>, <code>between?</code> and <code>clamp</code> for free if you define one method, <code>&lt;=&gt;</code>, which says how two objects compare.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> An exam system compares students by marks, and in a tie by name. Defining one comparison gives sorting, the best student and range checks all at once.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">module</span> <span class="hljs-title class_">Describable</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">describe</span> = <span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable language_">self</span>.<span class="hljs-keyword">class</span>.name.downcase}</span>: <span class="hljs-subst">#{<span class="hljs-variable language_">self</span>}</span>&quot;</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Student</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">Comparable</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">Describable</span>
+  <span class="hljs-built_in">attr_reader</span> <span class="hljs-symbol">:name</span>, <span class="hljs-symbol">:marks</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">name, marks</span>) = (<span class="hljs-variable">@name</span>, <span class="hljs-variable">@marks</span> = name, marks)
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">&lt;=&gt;</span>(<span class="hljs-params">other</span>) = [other.marks, name] &lt;=&gt; [marks, other.name]   <span class="hljs-comment"># higher marks first, then A to Z</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_s</span> = <span class="hljs-string">&quot;<span class="hljs-subst">#{name}</span> (<span class="hljs-subst">#{marks}</span>)&quot;</span>
+<span class="hljs-keyword">end</span>
+
+class_list = [<span class="hljs-title class_">Student</span>.new(<span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-number">88</span>), <span class="hljs-title class_">Student</span>.new(<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-number">92</span>), <span class="hljs-title class_">Student</span>.new(<span class="hljs-string">&quot;Meera&quot;</span>, <span class="hljs-number">88</span>)]
+puts class_list.sort.join(<span class="hljs-string">&quot;, &quot;</span>)
+puts <span class="hljs-string">&quot;top: <span class="hljs-subst">#{class_list.min}</span>&quot;</span>
+puts class_list[<span class="hljs-number">0</span>].describe
+p <span class="hljs-title class_">Student</span>.ancestors.first(<span class="hljs-number">4</span>)</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Asha (92), Meera (88), Ravi (88)
+top: Asha (92)
+student: Ravi (88)
+[Student, Describable, Comparable, Object]</code></pre></div>
+<p><code>ancestors</code> shows where Ruby looks for a method: first the class, then its modules (newest first), then the parent class. Because &quot;better&quot; students sort first here, the top student is <code>min</code>.</p>
+<p><strong>Predict:</strong> Which is bigger, <code>Student.new(&quot;A&quot;, 90)</code> or <code>Student.new(&quot;B&quot;, 80)</code>, by this <code>&lt;=&gt;</code>? <details class="answer"><summary>Show answer</summary><span>the 80-mark student, because the comparison was written so that higher marks sort earlier, meaning &quot;smaller&quot;.</span></details></p>
+<h4 id="handling-errors">Handling errors<a class="h-anchor" href="#handling-errors" aria-label="Link to this section">#</a></h4>
+<p>When something goes wrong, Ruby <strong>raises</strong> an exception. <code>begin ... rescue ... ensure ... end</code> catches it: <code>rescue</code> handles the error, <code>ensure</code> always runs. Define your own error classes for problems in your domain, and rescue only the errors you expect.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A stationery shop&#39;s order system must say &quot;only 1 notebook left&quot; rather than crash, and always write a log line whatever happens.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">class</span> <span class="hljs-title class_">OutOfStock</span> &lt; <span class="hljs-title class_ inherited__">StandardError</span>; <span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">buy</span>(<span class="hljs-params">stock, item, qty</span>)
+  <span class="hljs-keyword">raise</span> <span class="hljs-title class_">KeyError</span>, <span class="hljs-string">&quot;no such item: <span class="hljs-subst">#{item}</span>&quot;</span> <span class="hljs-keyword">unless</span> stock.key?(item)
+  <span class="hljs-keyword">raise</span> <span class="hljs-title class_">OutOfStock</span>, <span class="hljs-string">&quot;only <span class="hljs-subst">#{stock[item]}</span> <span class="hljs-subst">#{item}</span> left&quot;</span> <span class="hljs-keyword">if</span> stock[item] &lt; qty
+  stock[item] -= qty
+  <span class="hljs-string">&quot;bought <span class="hljs-subst">#{qty}</span> <span class="hljs-subst">#{item}</span>&quot;</span>
+<span class="hljs-keyword">end</span>
+
+stock = { <span class="hljs-string">&quot;pen&quot;</span> =&gt; <span class="hljs-number">5</span>, <span class="hljs-string">&quot;notebook&quot;</span> =&gt; <span class="hljs-number">1</span> }
+[[<span class="hljs-string">&quot;pen&quot;</span>, <span class="hljs-number">2</span>], [<span class="hljs-string">&quot;notebook&quot;</span>, <span class="hljs-number">3</span>], [<span class="hljs-string">&quot;eraser&quot;</span>, <span class="hljs-number">1</span>]].each <span class="hljs-keyword">do</span> |<span class="hljs-params">item, qty</span>|
+  <span class="hljs-keyword">begin</span>
+    puts buy(stock, item, qty)
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">OutOfStock</span> =&gt; e
+    puts <span class="hljs-string">&quot;sorry: <span class="hljs-subst">#{e.message}</span>&quot;</span>
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">KeyError</span> =&gt; e
+    puts <span class="hljs-string">&quot;error: <span class="hljs-subst">#{e.message}</span>&quot;</span>
+  <span class="hljs-keyword">ensure</span>
+    puts <span class="hljs-string">&quot;  stock now <span class="hljs-subst">#{stock}</span>&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">bought 2 pen
+  stock now {&quot;pen&quot;=&gt;3, &quot;notebook&quot;=&gt;1}
+sorry: only 1 notebook left
+  stock now {&quot;pen&quot;=&gt;3, &quot;notebook&quot;=&gt;1}
+error: no such item: eraser
+  stock now {&quot;pen&quot;=&gt;3, &quot;notebook&quot;=&gt;1}</code></pre></div>
+<p>A <code>def</code> or a block can have <code>rescue</code> directly, without <code>begin</code>. Avoid <code>rescue Exception</code>, which also catches things like the user pressing Ctrl+C.</p>
+<p><strong>Predict:</strong> What happens if nothing rescues an error? <details class="answer"><summary>Show answer</summary><span>the program stops and Ruby prints the error class, the message and the list of lines that led to it, called a backtrace.</span></details></p>
+<h4 id="files-and-json">Files and JSON<a class="h-anchor" href="#files-and-json" aria-label="Link to this section">#</a></h4>
+<p><code>File.write</code> and <code>File.read</code> save and load text. <code>File.foreach</code> reads a big file one line at a time. The <code>json</code> library turns hashes and arrays into JSON text and back. <code>Dir.mktmpdir</code> gives a throwaway folder, so this example does not touch your own files.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A to-do app must remember tasks after it closes, so it saves them to a file in JSON.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">require</span> <span class="hljs-string">&quot;json&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;tmpdir&quot;</span>
+
+<span class="hljs-title class_">Dir</span>.mktmpdir <span class="hljs-keyword">do</span> |<span class="hljs-params">dir</span>|
+  path = <span class="hljs-title class_">File</span>.join(dir, <span class="hljs-string">&quot;todo.json&quot;</span>)
+  tasks = [{ <span class="hljs-string">&quot;task&quot;</span> =&gt; <span class="hljs-string">&quot;Submit lab record&quot;</span>, <span class="hljs-string">&quot;done&quot;</span> =&gt; <span class="hljs-literal">false</span> }, { <span class="hljs-string">&quot;task&quot;</span> =&gt; <span class="hljs-string">&quot;Pay hostel fee&quot;</span>, <span class="hljs-string">&quot;done&quot;</span> =&gt; <span class="hljs-literal">true</span> }]
+  <span class="hljs-title class_">File</span>.write(path, <span class="hljs-variable constant_">JSON</span>.pretty_generate(tasks))
+
+  loaded = <span class="hljs-variable constant_">JSON</span>.parse(<span class="hljs-title class_">File</span>.read(path))
+  pending = loaded.reject { |<span class="hljs-params">t</span>| t[<span class="hljs-string">&quot;done&quot;</span>] }.map { |<span class="hljs-params">t</span>| t[<span class="hljs-string">&quot;task&quot;</span>] }
+  puts <span class="hljs-string">&quot;saved <span class="hljs-subst">#{loaded.size}</span> tasks, <span class="hljs-subst">#{<span class="hljs-title class_">File</span>.size(path)}</span> bytes&quot;</span>
+  puts <span class="hljs-string">&quot;still to do: <span class="hljs-subst">#{pending.join(<span class="hljs-string">&#x27;, &#x27;</span>)}</span>&quot;</span>
+  puts <span class="hljs-string">&quot;lines in the file: <span class="hljs-subst">#{<span class="hljs-title class_">File</span>.foreach(path).count}</span>&quot;</span>
+<span class="hljs-keyword">end</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">saved 2 tasks, 118 bytes
+still to do: Submit lab record
+lines in the file: 10</code></pre></div>
+<p>The block form of <code>Dir.mktmpdir</code> deletes the folder when the block ends, just as <code>File.open</code> with a block closes the file for you.</p>
+<p><strong>Predict:</strong> What does <code>JSON.parse(&#39;{&quot;a&quot;: 1}&#39;)[&quot;a&quot;]</code> give, and what about <code>[:a]</code>? <details class="answer"><summary>Show answer</summary><span>1 for the string key <code>&quot;a&quot;</code>, and <code>nil</code> for the symbol <code>:a</code>, because JSON keys come back as strings unless you pass <code>symbolize_names: true</code>.</span></details></p>
+<h4 id="writing-tests">Writing tests<a class="h-anchor" href="#writing-tests" aria-label="Link to this section">#</a></h4>
+<p>Ruby&#39;s culture cares a lot about tests. <strong>Minitest</strong> comes with Ruby; <strong>RSpec</strong> is also popular. A test calls your code with known inputs and checks the outputs with assertions. Running the tests after every change tells you at once if something broke.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A lending startup must be sure its interest calculation never changes by accident. Its tests run on every change before the code reaches customers.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest&quot;</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">simple_interest</span>(<span class="hljs-params">principal, rate, years</span>)
+  <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;negative input&quot;</span> <span class="hljs-keyword">if</span> principal.negative? |<span class="hljs-params"></span>| years.negative?
+  (principal * rate * years / <span class="hljs-number">100.0</span>).round(<span class="hljs-number">2</span>)
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">InterestTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_one_year</span> = assert_equal(<span class="hljs-number">800.0</span>, simple_interest(<span class="hljs-number">10_000</span>, <span class="hljs-number">8</span>, <span class="hljs-number">1</span>))
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_half_year</span> = assert_equal(<span class="hljs-number">400.0</span>, simple_interest(<span class="hljs-number">10_000</span>, <span class="hljs-number">8</span>, <span class="hljs-number">0.5</span>))
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_zero_rate</span> = assert_equal(<span class="hljs-number">0.0</span>, simple_interest(<span class="hljs-number">5_000</span>, <span class="hljs-number">0</span>, <span class="hljs-number">3</span>))
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_rejects_negative</span>
+    assert_raises(<span class="hljs-title class_">ArgumentError</span>) { simple_interest(-<span class="hljs-number">1</span>, <span class="hljs-number">8</span>, <span class="hljs-number">1</span>) }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;stringio&quot;</span>
+captured = <span class="hljs-title class_">String</span>IO.new
+real_stdout, <span class="hljs-variable">$stdout</span> = <span class="hljs-variable">$stdout</span>, captured        <span class="hljs-comment"># hide the timing lines, which change every run</span>
+passed = <span class="hljs-title class_">Minitest</span>.run([<span class="hljs-string">&quot;--seed&quot;</span>, <span class="hljs-string">&quot;1&quot;</span>])
+<span class="hljs-variable">$stdout</span> = real_stdout
+puts captured.string[<span class="hljs-regexp">/\d+ runs, \d+ assertions, \d+ failures, \d+ errors, \d+ skips/</span>]
+puts <span class="hljs-string">&quot;all passed: <span class="hljs-subst">#{passed}</span>&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">4 runs, 4 assertions, 0 failures, 0 errors, 0 skips
+all passed: true</code></pre></div>
+<p>In a real project tests live in a <code>test/</code> folder and run with <code>ruby -Itest test/interest_test.rb</code> or <code>rake test</code>. Each method whose name starts with <code>test_</code> is one test.</p>
+<p><strong>Predict:</strong> You change <code>100.0</code> to <code>100</code> in the method. Do any tests fail? <details class="answer"><summary>Show answer</summary><span>no, yet <code>simple_interest(999, 8, 1)</code> now gives 79 instead of 79.92, because whole-number division drops the rest. Tests only catch what they check, so add one with an amount that does not divide evenly.</span></details></p>
+<h4 id="theory-recap-1">Theory recap<a class="h-anchor" href="#theory-recap-1" aria-label="Link to this section">#</a></h4>
+<p>This level is about Ruby&#39;s main design ideas. <strong>Blocks</strong> let methods take behaviour as input, which is how iteration, resource handling (<code>File.open</code> with a block) and tests are all written. <strong>Classes</strong> bundle data with the methods that protect it, and <strong>modules</strong> share behaviour across classes that are not related by inheritance, avoiding deep class trees. <strong>Duck typing</strong> means Ruby cares what an object can do (does it respond to <code>each</code>?), not what class it is.</p>
+<p>Exceptions keep the normal path clean and the error path explicit, and tests turn &quot;I think it works&quot; into a check you can rerun forever.</p>
+<h4 id="worked-example-1">Worked example<a class="h-anchor" href="#worked-example-1" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A library club keeps books as objects and wants a report: books per author, the oldest book, and titles containing a word.</p>
+</blockquote>
+<ol>
+<li>Use a <code>Struct</code>, a quick class with named fields, for each book.</li>
+<li>Group by author with <code>group_by</code>, find the oldest with <code>min_by</code>, and filter with <code>select</code>.</li>
+<li>Sort the report so it always prints in the same order.</li>
+</ol>
+<h4 id="code-1">Code<a class="h-anchor" href="#code-1" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-title class_">Book</span> = <span class="hljs-title class_">Struct</span>.new(<span class="hljs-symbol">:title</span>, <span class="hljs-symbol">:author</span>, <span class="hljs-symbol">:year</span>)
+books = [
+  <span class="hljs-title class_">Book</span>.new(<span class="hljs-string">&quot;Wings of Fire&quot;</span>, <span class="hljs-string">&quot;A. P. J. Abdul Kalam&quot;</span>, <span class="hljs-number">1999</span>),
+  <span class="hljs-title class_">Book</span>.new(<span class="hljs-string">&quot;The Guide&quot;</span>, <span class="hljs-string">&quot;R. K. Narayan&quot;</span>, <span class="hljs-number">1958</span>),
+  <span class="hljs-title class_">Book</span>.new(<span class="hljs-string">&quot;Malgudi Days&quot;</span>, <span class="hljs-string">&quot;R. K. Narayan&quot;</span>, <span class="hljs-number">1943</span>),
+  <span class="hljs-title class_">Book</span>.new(<span class="hljs-string">&quot;The White Tiger&quot;</span>, <span class="hljs-string">&quot;Aravind Adiga&quot;</span>, <span class="hljs-number">2008</span>),
+]
+books.group_by(&amp;<span class="hljs-symbol">:author</span>).sort.each { |<span class="hljs-params">author, list</span>| puts <span class="hljs-string">&quot;<span class="hljs-subst">#{author}</span>: <span class="hljs-subst">#{list.map(&amp;<span class="hljs-symbol">:title</span>).join(<span class="hljs-string">&#x27;, &#x27;</span>)}</span>&quot;</span> }
+oldest = books.min_by(&amp;<span class="hljs-symbol">:year</span>)
+puts <span class="hljs-string">&quot;oldest: <span class="hljs-subst">#{oldest.title}</span> (<span class="hljs-subst">#{oldest.year}</span>)&quot;</span>
+puts <span class="hljs-string">&quot;with &#x27;the&#x27;: <span class="hljs-subst">#{books.select { |<span class="hljs-params">b</span>| b.title.downcase.<span class="hljs-keyword">include</span>?(<span class="hljs-string">&#x27;the&#x27;</span>) }</span>.map(&amp;:title).join(&#x27;, &#x27;)}&quot;</span></code></pre></div>
+<p><strong>What you should see:</strong> Books grouped by author in alphabetical order, the oldest book, and the two titles containing &quot;the&quot;.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">A. P. J. Abdul Kalam: Wings of Fire
+Aravind Adiga: The White Tiger
+R. K. Narayan: The Guide, Malgudi Days
+oldest: Malgudi Days (1943)
+with &#39;the&#39;: The Guide, The White Tiger</code></pre></div>
+<h4 id="try-it-yourself-1">Try it yourself<a class="h-anchor" href="#try-it-yourself-1" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Print how many books each author has. <details class="answer"><summary>Show answer</summary><span><code>books.map(&amp;:author).tally</code> gives a hash such as <code>{&quot;R. K. Narayan&quot; =&gt; 2, ...}</code>.</span></details></li>
+<li>What does <code>&amp;:title</code> mean? <details class="answer"><summary>Show answer</summary><span>it turns the method name <code>:title</code> into a block, so <code>map(&amp;:title)</code> is short for <code>map { |b| b.title }</code>.</span></details></li>
+</ol>
+<h4 id="common-mistakes-1">Common mistakes<a class="h-anchor" href="#common-mistakes-1" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Using <code>each</code> when you meant <code>map</code>: <code>each</code> returns the original list, not the transformed one.</li>
+<li>Changing a hash or array while looping over it with <code>each</code>.</li>
+<li>Rescuing every error with a bare <code>rescue</code> and hiding real bugs.</li>
+</ul>
+<h4 id="diagram-1">Diagram<a class="h-anchor" href="#diagram-1" aria-label="Link to this section">#</a></h4>
+<p>Where Ruby looks for a method when you call it on an object:</p>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+    O[Object: a student] --&gt; S[Its singleton class]
+    S --&gt; C[Its class: Student]
+    C --&gt; M1[Modules included in Student, newest first]
+    M1 --&gt; P[Parent class: Object]
+    P --&gt; K[Kernel module]
+    K --&gt; B[BasicObject]
+    B --&gt; N[Not found: method_missing, then NoMethodError]</pre></figure>
+<h4 id="more-worked-examples-1">More worked examples<a class="h-anchor" href="#more-worked-examples-1" aria-label="Link to this section">#</a></h4>
+<h5 id="splitting-a-trip-bill-between-friends">Splitting a trip bill between friends<a class="h-anchor" href="#splitting-a-trip-bill-between-friends" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Four friends share a Goa trip. Some paid for the hotel, some for food. Who should pay whom so everyone has paid the same?</p>
+</blockquote>
+<p>Work out each person&#39;s balance (paid minus fair share), then repeatedly let the biggest debtor pay the biggest creditor. This settles everything in a few transfers.</p>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">paid = { <span class="hljs-string">&quot;Asha&quot;</span> =&gt; <span class="hljs-number">12000</span>, <span class="hljs-string">&quot;Ravi&quot;</span> =&gt; <span class="hljs-number">3000</span>, <span class="hljs-string">&quot;Meera&quot;</span> =&gt; <span class="hljs-number">4500</span>, <span class="hljs-string">&quot;Dev&quot;</span> =&gt; <span class="hljs-number">500</span> }
+share = paid.values.sum / paid.size.to_f
+balance = paid.transform_values { |<span class="hljs-params">p</span>| (p - share).round(<span class="hljs-number">2</span>) }
+puts <span class="hljs-string">&quot;each should pay Rs <span class="hljs-subst">#{share}</span>&quot;</span>
+
+debtors = balance.select { |<span class="hljs-params">_, b</span>| b &lt; <span class="hljs-number">0</span> }.sort_by { |<span class="hljs-params">_, b</span>| b }
+creditors = balance.select { |<span class="hljs-params">_, b</span>| b &gt; <span class="hljs-number">0</span> }.sort_by { |<span class="hljs-params">_, b</span>| -b }
+<span class="hljs-keyword">until</span> debtors.empty?
+  d_name, d_amt = debtors.first
+  c_name, c_amt = creditors.first
+  pay = [-d_amt, c_amt].min
+  puts <span class="hljs-string">&quot;<span class="hljs-subst">#{d_name}</span> pays <span class="hljs-subst">#{c_name}</span> Rs <span class="hljs-subst">#{pay}</span>&quot;</span>
+  debtors[<span class="hljs-number">0</span>] = [d_name, d_amt + pay]
+  creditors[<span class="hljs-number">0</span>] = [c_name, c_amt - pay]
+  debtors.shift <span class="hljs-keyword">if</span> debtors.first[<span class="hljs-number">1</span>].abs &lt; <span class="hljs-number">0.01</span>
+  creditors.shift <span class="hljs-keyword">if</span> creditors.first[<span class="hljs-number">1</span>].abs &lt; <span class="hljs-number">0.01</span>
+<span class="hljs-keyword">end</span></code></pre></div>
+<p><strong>What you should see:</strong> The fair share per person and three transfers that settle the whole trip.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">each should pay Rs 5000.0
+Dev pays Asha Rs 4500.0
+Ravi pays Asha Rs 2000.0
+Meera pays Asha Rs 500.0</code></pre></div>
+<p><strong>Try it yourself.</strong> Why does this settle in at most three payments for four people? <details class="answer"><summary>Show answer</summary><span>each payment clears at least one person&#39;s balance completely, and the last person is cleared automatically, so it takes at most n - 1 payments.</span></details></p>
+<h5 id="dates-and-due-books">Dates and due books<a class="h-anchor" href="#dates-and-due-books" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A library sends a reminder three days before a book is due and charges Rs 2 a day once it is late.</p>
+</blockquote>
+<p>The <code>date</code> library does date maths correctly across months and years. Subtracting two dates gives the number of days between them.</p>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">require</span> <span class="hljs-string">&quot;date&quot;</span>
+borrowed = <span class="hljs-title class_">Date</span>.new(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">20</span>)
+due = borrowed + <span class="hljs-number">14</span>
+reminder = due - <span class="hljs-number">3</span>
+returned = <span class="hljs-title class_">Date</span>.new(<span class="hljs-number">2027</span>, <span class="hljs-number">1</span>, <span class="hljs-number">7</span>)
+puts <span class="hljs-string">&quot;due: <span class="hljs-subst">#{due.strftime(<span class="hljs-string">&#x27;%A, %-d %B %Y&#x27;</span>)}</span>&quot;</span>
+puts <span class="hljs-string">&quot;reminder: <span class="hljs-subst">#{reminder.strftime(<span class="hljs-string">&#x27;%a %-d %b&#x27;</span>)}</span>&quot;</span>
+late = (returned - due).to_i
+puts late.positive? ? <span class="hljs-string">&quot;returned <span class="hljs-subst">#{late}</span> days late, fine Rs <span class="hljs-subst">#{<span class="hljs-number">2</span> * late}</span>&quot;</span> : <span class="hljs-string">&quot;returned on time&quot;</span></code></pre></div>
+<p><strong>What you should see:</strong> The due date two weeks after borrowing, the reminder three days before it, and the fine for four days late.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">due: Sunday, 3 January 2027
+reminder: Thu 31 Dec
+returned 4 days late, fine Rs 8</code></pre></div>
+<p><strong>Try it yourself.</strong> What does <code>Date.new(2028, 2, 28) + 1</code> give? <details class="answer"><summary>Show answer</summary><span>29 February 2028, because 2028 is a leap year; the library handles leap years for you.</span></details></p>
+<h4 id="project-for-this-level-a-command-line-expense-tracker-with-tests">Project for this level: a command-line expense tracker with tests<a class="h-anchor" href="#project-for-this-level-a-command-line-expense-tracker-with-tests" aria-label="Link to this section">#</a></h4>
+<p>It joins blocks, classes, files and tests into one small tool.</p>
+<ol>
+<li>Make an <code>Expense</code> class (date, amount, category) and an <code>ExpenseBook</code> class that loads and saves them as JSON.</li>
+<li>Support commands like <code>ruby expenses.rb add 250 food</code> and <code>ruby expenses.rb report</code>, reading <code>ARGV</code>.</li>
+<li>Write the report with <code>group_by</code> and <code>sum</code>, sorted by the biggest category.</li>
+<li>Write Minitest tests for adding, saving, loading and the report, using <code>Dir.mktmpdir</code> for the file.</li>
+</ol>
+<p><strong>Done when:</strong> the report matches totals you worked out by hand, and all tests pass.</p>
+<p><strong>Stretch goal:</strong> package it as a gem with a <code>bin/</code> script, so <code>gem install</code> puts the command on your path.</p>
 <h3 id="level-3-advanced">Level 3: Advanced<a class="h-anchor" href="#level-3-advanced" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Metaprogramming</li>
 <li>Rails in depth</li>
 <li>Profile a slow page</li>
 </ul>
-<h3 id="level-4-masters-level">Level 4: Master&#39;s level<a class="h-anchor" href="#level-4-masters-level" aria-label="Link to this section">#</a></h3>
+<h4 id="metaprogramming-code-that-writes-code">Metaprogramming: code that writes code<a class="h-anchor" href="#metaprogramming-code-that-writes-code" aria-label="Link to this section">#</a></h4>
+<p><strong>Metaprogramming</strong> means writing code that creates or changes code while the program runs. Ruby makes this easy: <code>define_method</code> creates methods from data, <code>send</code> calls a method by name, <code>respond_to?</code> asks whether an object has a method, and <code>method_missing</code> catches calls to methods that do not exist. Rails uses these tricks everywhere, which is why so little code does so much.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A settings screen has dozens of on/off options. Instead of writing <code>dark_mode?</code>, <code>sms_alerts?</code> and the rest by hand, one loop defines all of them from a list.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Settings</span>
+  <span class="hljs-variable constant_">OPTIONS</span> = %i[dark_mode sms_alerts auto_pay two_factor]
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">on</span>) = <span class="hljs-variable">@on</span> = on
+
+  <span class="hljs-variable constant_">OPTIONS</span>.each <span class="hljs-keyword">do</span> |<span class="hljs-params">name</span>|
+    <span class="hljs-built_in">define_method</span>(<span class="hljs-string">&quot;<span class="hljs-subst">#{name}</span>?&quot;</span>) { <span class="hljs-variable">@on</span>.<span class="hljs-keyword">include</span>?(name) }
+    <span class="hljs-built_in">define_method</span>(<span class="hljs-string">&quot;enable_<span class="hljs-subst">#{name}</span>&quot;</span>) { <span class="hljs-variable">@on</span> |= [name]; <span class="hljs-variable language_">self</span> }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">method_missing</span>(<span class="hljs-params">name, *args</span>)
+    name.end_with?(<span class="hljs-string">&quot;?&quot;</span>) ? <span class="hljs-keyword">raise</span>(<span class="hljs-title class_">NoMethodError</span>, <span class="hljs-string">&quot;no setting called <span class="hljs-subst">#{name.to_s.chomp(<span class="hljs-string">&#x27;?&#x27;</span>)}</span>&quot;</span>) : <span class="hljs-variable language_">super</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">respond_to_missing?</span>(<span class="hljs-params">name, include_private = <span class="hljs-literal">false</span></span>) = <span class="hljs-literal">false</span>
+<span class="hljs-keyword">end</span>
+
+s = <span class="hljs-title class_">Settings</span>.new([<span class="hljs-symbol">:dark_mode</span>])
+puts s.dark_mode?, s.sms_alerts?
+s.enable_sms_alerts
+puts s.sms_alerts?
+puts s.send(<span class="hljs-symbol">:two_factor?</span>)
+puts <span class="hljs-title class_">Settings</span>.instance_methods(<span class="hljs-literal">false</span>).sort.first(<span class="hljs-number">4</span>).inspect
+<span class="hljs-keyword">begin</span>
+  s.night_light?
+<span class="hljs-keyword">rescue</span> <span class="hljs-title class_">NoMethodError</span> =&gt; e
+  puts e.message
+<span class="hljs-keyword">end</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">true
+false
+true
+false
+[:auto_pay?, :dark_mode?, :enable_auto_pay, :enable_dark_mode]
+no setting called night_light</code></pre></div>
+<p>Metaprogramming is powerful but harder to read and search. Use it when it removes a lot of repetition, and always pair <code>method_missing</code> with <code>respond_to_missing?</code>.</p>
+<p><strong>Predict:</strong> Does <code>s.respond_to?(:auto_pay?)</code> return true? <details class="answer"><summary>Show answer</summary><span>yes, because <code>define_method</code> created a real method; only names handled by <code>method_missing</code> would need <code>respond_to_missing?</code>.</span></details></p>
+<h4 id="how-rails-is-built">How Rails is built<a class="h-anchor" href="#how-rails-is-built" aria-label="Link to this section">#</a></h4>
+<p><strong>Ruby on Rails</strong> (2004) is a web framework that follows <strong>convention over configuration</strong>: if you name things the expected way, Rails wires them together for you. A request goes to the <strong>router</strong>, then a <strong>controller</strong> action, which uses <strong>models</strong> (Active Record, one class per database table) and renders a <strong>view</strong>. Model classes read like sentences, <code>has_many :comments</code> or <code>validates :title, presence: true</code>, because those are ordinary methods called inside the class, a style called an internal <strong>DSL</strong> (domain-specific language).</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> GitHub and Shopify started as Rails apps; a small team could launch a product quickly because Rails supplies the database layer, routing, templates and security defaults.</p>
+</blockquote>
+<p>This tiny version of an Active Record-style model shows how <code>validates</code> and <code>has_many</code> can be plain methods:</p>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Model</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.validates(field, <span class="hljs-symbol">presence:</span>) = (<span class="hljs-variable">@rules</span> |<span class="hljs-params"></span>|= []) &lt;&lt; field
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.rules = <span class="hljs-variable">@rules</span> |<span class="hljs-params"></span>| []
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.has_many(name) = <span class="hljs-built_in">define_method</span>(name) { <span class="hljs-variable">@children</span> |<span class="hljs-params"></span>|= <span class="hljs-title class_">Hash</span>.new { |<span class="hljs-params">h, k</span>| h[k] = [] }; <span class="hljs-variable">@children</span>[name] }
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">**attrs</span>) = <span class="hljs-variable">@attrs</span> = attrs
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">valid?</span> = <span class="hljs-variable language_">self</span>.<span class="hljs-keyword">class</span>.rules.all? { |<span class="hljs-params">f</span>| !<span class="hljs-variable">@attrs</span>[f].to_s.strip.empty? }
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">errors</span> = <span class="hljs-variable language_">self</span>.<span class="hljs-keyword">class</span>.rules.reject { |<span class="hljs-params">f</span>| !<span class="hljs-variable">@attrs</span>[f].to_s.strip.empty? }.map { |<span class="hljs-params">f</span>| <span class="hljs-string">&quot;<span class="hljs-subst">#{f}</span> can&#x27;t be blank&quot;</span> }
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Post</span> &lt; <span class="hljs-title class_ inherited__">Model</span>
+  validates <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>
+  validates <span class="hljs-symbol">:body</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>
+  has_many <span class="hljs-symbol">:comments</span>
+<span class="hljs-keyword">end</span>
+
+good = <span class="hljs-title class_">Post</span>.new(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;Hello&quot;</span>, <span class="hljs-symbol">body:</span> <span class="hljs-string">&quot;First post&quot;</span>)
+bad = <span class="hljs-title class_">Post</span>.new(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;  &quot;</span>)
+puts good.valid?, bad.valid?
+puts bad.errors.join(<span class="hljs-string">&quot;, &quot;</span>)
+good.comments &lt;&lt; <span class="hljs-string">&quot;Nice!&quot;</span> &lt;&lt; <span class="hljs-string">&quot;Welcome&quot;</span>
+puts <span class="hljs-string">&quot;<span class="hljs-subst">#{good.comments.size}</span> comments&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">true
+false
+title can&#39;t be blank, body can&#39;t be blank
+2 comments</code></pre></div>
+<p><code>validates</code> and <code>has_many</code> are class methods called while the class body runs. Real Active Record adds database queries, migrations, associations in both directions and much more, but the idea is the same.</p>
+<p><strong>Predict:</strong> Inside <code>class Post</code>, what is <code>self</code> when <code>validates</code> runs? <details class="answer"><summary>Show answer</summary><span>the class <code>Post</code> itself, which is why <code>validates</code> must be a class method, defined with <code>def self.</code>.</span></details></p>
+<h4 id="lazy-enumerators">Lazy enumerators<a class="h-anchor" href="#lazy-enumerators" aria-label="Link to this section">#</a></h4>
+<p>Normally <code>map</code> and <code>select</code> build a whole new array at each step. A <strong>lazy</strong> enumerator does the work one item at a time, only as far as needed. This lets you work with huge or even endless sequences.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A log-monitoring tool reads a server log that never ends and stops at the first five errors, without reading the rest.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">log_lines = <span class="hljs-title class_">Enumerator</span>.new <span class="hljs-keyword">do</span> |<span class="hljs-params">y</span>|
+  n = <span class="hljs-number">0</span>
+  loop <span class="hljs-keyword">do</span>
+    n += <span class="hljs-number">1</span>
+    y &lt;&lt; (n % <span class="hljs-number">7</span> == <span class="hljs-number">0</span> ? <span class="hljs-string">&quot;ERROR disk slow at line <span class="hljs-subst">#{n}</span>&quot;</span> : <span class="hljs-string">&quot;INFO ok <span class="hljs-subst">#{n}</span>&quot;</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+first_errors = log_lines.lazy.select { |<span class="hljs-params">l</span>| l.start_with?(<span class="hljs-string">&quot;ERROR&quot;</span>) }.first(<span class="hljs-number">3</span>)
+puts first_errors
+
+primes = (<span class="hljs-number">2</span>..).lazy.select { |<span class="hljs-params">n</span>| (<span class="hljs-number">2</span>..<span class="hljs-title class_">Math</span>.sqrt(n)).none? { |<span class="hljs-params">d</span>| (n % d).zero? } }
+puts <span class="hljs-string">&quot;first 10 primes: <span class="hljs-subst">#{primes.first(<span class="hljs-number">10</span>).join(<span class="hljs-string">&#x27; &#x27;</span>)}</span>&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">ERROR disk slow at line 7
+ERROR disk slow at line 14
+ERROR disk slow at line 21
+first 10 primes: 2 3 5 7 11 13 17 19 23 29</code></pre></div>
+<p><code>(2..)</code> is an endless range. Without <code>.lazy</code>, <code>select</code> would try to check every number forever.</p>
+<p><strong>Predict:</strong> What happens if you remove <code>.lazy</code> from the log example? <details class="answer"><summary>Show answer</summary><span>it never finishes, because <code>select</code> tries to read every line of an endless log before <code>first</code> runs.</span></details></p>
+<h4 id="finding-what-is-slow">Finding what is slow<a class="h-anchor" href="#finding-what-is-slow" aria-label="Link to this section">#</a></h4>
+<p>Before making code faster, measure. Ruby&#39;s <code>Benchmark</code> module times code; tools such as <code>ruby-prof</code>, <code>stackprof</code> and <code>rack-mini-profiler</code> show where a Rails request spends its time. Most slow Rails pages are slow because of the database, especially the <strong>N+1 query problem</strong>: one query for a list, then one more query for each item in it.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A school portal&#39;s class page took 4 seconds to load. Profiling showed 300 database queries, one per student for their marks. Loading all marks in one query made it load in a fraction of a second.</p>
+</blockquote>
+<p>This example counts queries to a fake database, the same way a profiler would:</p>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Fake</span>DB
+  <span class="hljs-built_in">attr_reader</span> <span class="hljs-symbol">:queries</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span> = <span class="hljs-variable">@queries</span> = <span class="hljs-number">0</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">students</span> = (<span class="hljs-variable">@queries</span> += <span class="hljs-number">1</span>; (<span class="hljs-number">1</span>..<span class="hljs-number">30</span>).map { |<span class="hljs-params">i</span>| { <span class="hljs-symbol">id:</span> i, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;Student <span class="hljs-subst">#{i}</span>&quot;</span> } })
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">marks_for</span>(<span class="hljs-params">id</span>) = (<span class="hljs-variable">@queries</span> += <span class="hljs-number">1</span>; { id =&gt; <span class="hljs-number">60</span> + id % <span class="hljs-number">40</span> })
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">marks_for_all</span>(<span class="hljs-params">ids</span>) = (<span class="hljs-variable">@queries</span> += <span class="hljs-number">1</span>; ids.to_h { |<span class="hljs-params">id</span>| [id, <span class="hljs-number">60</span> + id % <span class="hljs-number">40</span>] })
+<span class="hljs-keyword">end</span>
+
+db = <span class="hljs-title class_">Fake</span>DB.new
+db.students.each { |<span class="hljs-params">s</span>| db.marks_for(s[<span class="hljs-symbol">:id</span>]) }
+puts <span class="hljs-string">&quot;one query per student: <span class="hljs-subst">#{db.queries}</span> queries&quot;</span>
+
+db = <span class="hljs-title class_">Fake</span>DB.new
+list = db.students
+marks = db.marks_for_all(list.map { |<span class="hljs-params">s</span>| s[<span class="hljs-symbol">:id</span>] })
+puts <span class="hljs-string">&quot;all marks at once: <span class="hljs-subst">#{db.queries}</span> queries, average <span class="hljs-subst">#{(marks.values.sum / marks.size.to_f).round(<span class="hljs-number">1</span>)}</span>&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">one query per student: 31 queries
+all marks at once: 2 queries, average 75.5</code></pre></div>
+<p>In Rails the fix is usually <code>Student.includes(:marks)</code>, which loads the related rows in one extra query instead of one per student.</p>
+<p><strong>Predict:</strong> A page shows 50 posts and each post&#39;s author. How many queries does the naive version run? <details class="answer"><summary>Show answer</summary><span>51: one for the posts and one for each post&#39;s author.</span></details></p>
+<h4 id="threads-and-the-global-lock">Threads and the global lock<a class="h-anchor" href="#threads-and-the-global-lock" aria-label="Link to this section">#</a></h4>
+<p>Ruby has <strong>threads</strong>, but the standard interpreter has a <strong>global VM lock</strong> (GVL): only one thread runs Ruby code at a time. Threads still help a lot when they wait on the network or disk, because a waiting thread lets others run. For CPU-heavy work, Ruby offers <strong>Ractors</strong> (separate actors that can run in parallel) or separate processes.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A price tracker checks ten shopping sites. Each request waits about a second for the network; with threads, all ten wait at the same time.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">sites = <span class="hljs-string">%w[shopA shopB shopC shopD shopE]</span>
+fetch = -&gt;(site) { sleep <span class="hljs-number">0.2</span>; <span class="hljs-string">&quot;<span class="hljs-subst">#{site}</span>: Rs <span class="hljs-subst">#{<span class="hljs-number">1000</span> + site.sum % <span class="hljs-number">300</span>}</span>&quot;</span> }   <span class="hljs-comment"># sleep stands for network waiting</span>
+
+start = <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span><span class="hljs-symbol">:</span><span class="hljs-symbol">:CLOCK_MONOTONIC</span>)
+results = sites.map { |<span class="hljs-params">s</span>| <span class="hljs-title class_">Thread</span>.new { fetch.(s) } }.map(&amp;<span class="hljs-symbol">:value</span>)
+elapsed = <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span><span class="hljs-symbol">:</span><span class="hljs-symbol">:CLOCK_MONOTONIC</span>) - start
+
+puts results
+puts <span class="hljs-string">&quot;five 0.2-second waits took under half a second: <span class="hljs-subst">#{elapsed &lt; <span class="hljs-number">0.5</span>}</span>&quot;</span>
+
+count = <span class="hljs-number">0</span>
+lock = <span class="hljs-title class_">Mutex</span>.new
+<span class="hljs-number">10</span>.times.map { <span class="hljs-title class_">Thread</span>.new { <span class="hljs-number">1000</span>.times { lock.synchronize { count += <span class="hljs-number">1</span> } } } }.each(&amp;<span class="hljs-symbol">:join</span>)
+puts <span class="hljs-string">&quot;safe counter: <span class="hljs-subst">#{count}</span>&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">shopA: Rs 1207
+shopB: Rs 1208
+shopC: Rs 1209
+shopD: Rs 1210
+shopE: Rs 1211
+five 0.2-second waits took under half a second: true
+safe counter: 10000</code></pre></div>
+<p><code>Thread#value</code> waits for the thread and returns its result. <code>Mutex#synchronize</code> lets only one thread at a time run the block, so the counter never loses an update.</p>
+<p><strong>Predict:</strong> Would threads make a loop that only does maths five times faster on five cores? <details class="answer"><summary>Show answer</summary><span>no, because the GVL lets only one thread run Ruby code at a time; use Ractors or processes for that.</span></details></p>
+<h4 id="theory-recap-2">Theory recap<a class="h-anchor" href="#theory-recap-2" aria-label="Link to this section">#</a></h4>
+<p>Ruby&#39;s flexibility comes from its <strong>open object model</strong>: classes are objects, class bodies are ordinary code, and methods can be added at run time. That is what makes metaprogramming and internal DSLs like Rails possible, at the cost of code that tools and people find harder to follow. Lazy enumerators separate <em>describing</em> a sequence from <em>computing</em> it. Performance work starts with measurement, and in web apps the usual culprit is the number of database queries, not Ruby itself. Concurrency in Ruby depends on the GVL: threads for waiting, Ractors or processes for computing.</p>
+<h4 id="worked-example-2">Worked example<a class="h-anchor" href="#worked-example-2" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> The master&#39;s-level project on this page is designing a small language inside Ruby. Here is a first step: a DSL for describing a restaurant menu that reads almost like English.</p>
+</blockquote>
+<ol>
+<li>Write a <code>menu</code> method that takes a block and runs it with <code>instance_eval</code>, so the block&#39;s method calls go to a menu builder.</li>
+<li>Give the builder methods <code>section</code> and <code>dish</code>, which record what they are given.</li>
+<li>Print the finished menu, sorted by section.</li>
+</ol>
+<h4 id="code-2">Code<a class="h-anchor" href="#code-2" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">class</span> <span class="hljs-title class_">MenuBuilder</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span> = <span class="hljs-variable">@sections</span> = <span class="hljs-title class_">Hash</span>.new { |<span class="hljs-params">h, k</span>| h[k] = [] }
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">section</span>(<span class="hljs-params">name, &amp;block</span>) = (<span class="hljs-variable">@current</span> = name; instance_eval(&amp;block))
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">dish</span>(<span class="hljs-params">name, <span class="hljs-symbol">price:</span>, <span class="hljs-symbol">veg:</span> <span class="hljs-literal">true</span></span>) = <span class="hljs-variable">@sections</span>[<span class="hljs-variable">@current</span>] &lt;&lt; [name, price, veg]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_s</span>
+    <span class="hljs-variable">@sections</span>.map <span class="hljs-keyword">do</span> |<span class="hljs-params">sec, dishes</span>|
+      [<span class="hljs-string">&quot;== <span class="hljs-subst">#{sec}</span> ==&quot;</span>, *dishes.map { |<span class="hljs-params">n, p, v</span>| <span class="hljs-string">&quot;<span class="hljs-subst">#{n.ljust(<span class="hljs-number">19</span>)}</span> Rs <span class="hljs-subst">#{p.to_s.rjust(<span class="hljs-number">3</span>)}</span> <span class="hljs-subst">#{v ? <span class="hljs-string">&#x27;(veg)&#x27;</span> : <span class="hljs-string">&#x27;&#x27;</span>}</span>&quot;</span>.rstrip }].join(<span class="hljs-string">&quot;\n&quot;</span>)
+    <span class="hljs-keyword">end</span>.join(<span class="hljs-string">&quot;\n&quot;</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">menu</span>(<span class="hljs-params">&amp;block</span>) = <span class="hljs-title class_">MenuBuilder</span>.new.tap { |<span class="hljs-params">m</span>| m.instance_eval(&amp;block) }
+
+lunch = menu <span class="hljs-keyword">do</span>
+  section <span class="hljs-string">&quot;Breakfast&quot;</span> <span class="hljs-keyword">do</span>
+    dish <span class="hljs-string">&quot;Masala dosa&quot;</span>, <span class="hljs-symbol">price:</span> <span class="hljs-number">90</span>
+    dish <span class="hljs-string">&quot;Idli vada&quot;</span>, <span class="hljs-symbol">price:</span> <span class="hljs-number">60</span>
+  <span class="hljs-keyword">end</span>
+  section <span class="hljs-string">&quot;Meals&quot;</span> <span class="hljs-keyword">do</span>
+    dish <span class="hljs-string">&quot;Chicken biryani&quot;</span>, <span class="hljs-symbol">price:</span> <span class="hljs-number">240</span>, <span class="hljs-symbol">veg:</span> <span class="hljs-literal">false</span>
+    dish <span class="hljs-string">&quot;South Indian thali&quot;</span>, <span class="hljs-symbol">price:</span> <span class="hljs-number">180</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+puts lunch</code></pre></div>
+<p><strong>What you should see:</strong> A neat menu with two sections, prices lined up and vegetarian dishes marked.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">== Breakfast ==
+Masala dosa         Rs  90 (veg)
+Idli vada           Rs  60 (veg)
+== Meals ==
+Chicken biryani     Rs 240
+South Indian thali  Rs 180 (veg)</code></pre></div>
+<h4 id="try-it-yourself-2">Try it yourself<a class="h-anchor" href="#try-it-yourself-2" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Add a <code>spicy: true</code> option that adds a chilli note after the dish. <details class="answer"><summary>Show answer</summary><span>add <code>spicy: false</code> to <code>dish</code>, store it, and append <code>&quot; (spicy)&quot;</code> in <code>to_s</code> when it is true.</span></details></li>
+<li>What does <code>instance_eval</code> change? <details class="answer"><summary>Show answer</summary><span>it runs the block with <code>self</code> set to the builder, so a bare <code>dish &quot;...&quot;</code> inside the block calls the builder&#39;s <code>dish</code> method.</span></details></li>
+</ol>
+<h4 id="common-mistakes-2">Common mistakes<a class="h-anchor" href="#common-mistakes-2" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Using <code>method_missing</code> without <code>respond_to_missing?</code>, so objects lie about what they can do.</li>
+<li>Optimising Ruby code before checking the number of database queries.</li>
+<li>Sharing data between threads without a <code>Mutex</code>.</li>
+</ul>
+<h4 id="diagram-2">Diagram<a class="h-anchor" href="#diagram-2" aria-label="Link to this section">#</a></h4>
+<p>How a Rails request is handled:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    R[Browser request] --&gt; RT[Router: config/routes.rb]
+    RT --&gt; C[Controller action]
+    C --&gt; M[Model: Active Record]
+    M --&gt; DB[(Database)]
+    C --&gt; V[View template]
+    V --&gt; H[HTML response]</pre></figure>
+<h4 id="more-worked-examples-2">More worked examples<a class="h-anchor" href="#more-worked-examples-2" aria-label="Link to this section">#</a></h4>
+<h5 id="memoising-a-slow-calculation">Memoising a slow calculation<a class="h-anchor" href="#memoising-a-slow-calculation" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A railway app works out fares between stations. The same pairs are asked for again and again, so remembering answers saves most of the work.</p>
+</blockquote>
+<p><code>||=</code> assigns only if the value is missing, which makes simple caching one line. A hash with a default block can even cache a recursive calculation.</p>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">calls = <span class="hljs-number">0</span>
+fib = <span class="hljs-title class_">Hash</span>.new <span class="hljs-keyword">do</span> |<span class="hljs-params">memo, n</span>|
+  calls += <span class="hljs-number">1</span>
+  memo[n] = n &lt; <span class="hljs-number">2</span> ? n : memo[n - <span class="hljs-number">1</span>] + memo[n - <span class="hljs-number">2</span>]
+<span class="hljs-keyword">end</span>
+puts <span class="hljs-string">&quot;fib(90) = <span class="hljs-subst">#{fib[<span class="hljs-number">90</span>]}</span> with <span class="hljs-subst">#{calls}</span> calculations&quot;</span>
+
+<span class="hljs-variable">@fares</span> = {}
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fare</span>(<span class="hljs-params">from, to</span>) = <span class="hljs-variable">@fares</span>[[from, to]] |<span class="hljs-params"></span>|= <span class="hljs-keyword">begin</span>
+  sleep <span class="hljs-number">0.01</span>                                   <span class="hljs-comment"># stands for a slow lookup</span>
+  ((from.sum - to.sum).abs % <span class="hljs-number">50</span>) * <span class="hljs-number">2</span> + <span class="hljs-number">10</span>
+<span class="hljs-keyword">end</span>
+t = <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span><span class="hljs-symbol">:</span><span class="hljs-symbol">:CLOCK_MONOTONIC</span>)
+<span class="hljs-number">30</span>.times { fare(<span class="hljs-string">&quot;Majestic&quot;</span>, <span class="hljs-string">&quot;Whitefield&quot;</span>) }
+puts <span class="hljs-string">&quot;30 fare lookups, 1 slow one, done in under 0.1 s: <span class="hljs-subst">#{<span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span><span class="hljs-symbol">:</span><span class="hljs-symbol">:CLOCK_MONOTONIC</span>) - t &lt; <span class="hljs-number">0.1</span>}</span>&quot;</span></code></pre></div>
+<p><strong>What you should see:</strong> The 90th Fibonacci number found with only 91 calculations, and 30 fare lookups where only the first is slow.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">fib(90) = 2880067194370816120 with 91 calculations
+30 fare lookups, 1 slow one, done in under 0.1 s: true</code></pre></div>
+<p><strong>Try it yourself.</strong> When can a cached fare be wrong? <details class="answer"><summary>Show answer</summary><span>when fares change; a real cache needs an expiry time or a way to clear entries.</span></details></p>
+<h5 id="refinements-changing-a-class-safely">Refinements: changing a class safely<a class="h-anchor" href="#refinements-changing-a-class-safely" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A finance team wants <code>1500.to_rupees</code> to print &quot;Rs 1,500.00&quot; in its reports, without changing Integer for every other library in the app.</p>
+</blockquote>
+<p><strong>Refinements</strong> add methods to a class only in files that ask for them with <code>using</code>, so a change cannot surprise code elsewhere. This is safer than &quot;monkey patching&quot;, which changes the class everywhere.</p>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">module</span> <span class="hljs-title class_">RupeeFormat</span>
+  refine <span class="hljs-title class_">Numeric</span> <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_rupees</span>
+      whole, frac = format(<span class="hljs-string">&quot;%.2f&quot;</span>, <span class="hljs-variable language_">self</span>).split(<span class="hljs-string">&quot;.&quot;</span>)
+      last3, rest = whole[-<span class="hljs-number">3</span>..] |<span class="hljs-params"></span>| whole, whole[<span class="hljs-number">0</span>...-<span class="hljs-number">3</span>] |<span class="hljs-params"></span>| <span class="hljs-string">&quot;&quot;</span>
+      grouped = rest.reverse.scan(<span class="hljs-regexp">/\d{1,2}/</span>).join(<span class="hljs-string">&quot;,&quot;</span>).reverse
+      <span class="hljs-string">&quot;Rs <span class="hljs-subst">#{grouped.empty? ? last3 : <span class="hljs-string">&quot;<span class="hljs-subst">#{grouped}</span>,<span class="hljs-subst">#{last3}</span>&quot;</span>}</span>.<span class="hljs-subst">#{frac}</span>&quot;</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+using <span class="hljs-title class_">RupeeFormat</span>
+puts <span class="hljs-number">1500</span>.to_rupees
+puts <span class="hljs-number">124999</span>.to_rupees
+puts <span class="hljs-number">12345678.9</span>.to_rupees</code></pre></div>
+<p><strong>What you should see:</strong> Amounts written the Indian way, with the last three digits grouped and then pairs: Rs 1,500.00, Rs 1,24,999.00 and Rs 1,23,45,678.90.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Rs 1,500.00
+Rs 1,24,999.00
+Rs 1,23,45,678.90</code></pre></div>
+<p><strong>Try it yourself.</strong> What happens if another file calls <code>1500.to_rupees</code> without <code>using RupeeFormat</code>? <details class="answer"><summary>Show answer</summary><span><code>NoMethodError</code>, because the refinement is active only where <code>using</code> appears.</span></details></p>
+<h4 id="project-for-this-level-profile-and-fix-a-slow-rails-page">Project for this level: profile and fix a slow Rails page<a class="h-anchor" href="#project-for-this-level-profile-and-fix-a-slow-rails-page" aria-label="Link to this section">#</a></h4>
+<p>This is the &quot;Profile a slow page&quot; goal above, in steps.</p>
+<ol>
+<li>Build a Rails page that lists 200 students with their latest marks, written the naive way.</li>
+<li>Add <code>rack-mini-profiler</code> and record how many queries and milliseconds the page takes.</li>
+<li>Fix the N+1 queries with <code>includes</code>, add a database index on the foreign key, and measure again.</li>
+<li>Cache the rendered list with Rails fragment caching and measure a third time.</li>
+</ol>
+<p><strong>Done when:</strong> you have a table of queries and load time before and after each change, with a sentence explaining each improvement.</p>
+<p><strong>Stretch goal:</strong> write a test that fails if the page ever runs more than five queries again.</p>
+<h3 id="level-4-masters-and-phd-level">Level 4: Master&#39;s and PhD level<a class="h-anchor" href="#level-4-masters-and-phd-level" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Just-in-time compilers for Ruby</li>
 <li>Types for dynamic languages</li>
 <li>Domain languages</li>
 </ul>
 <p><strong>A master&#39;s-size project:</strong> Design a small language inside Ruby, then test whether newcomers can read it.</p>
+<h4 id="how-ruby-runs-your-code">How Ruby runs your code<a class="h-anchor" href="#how-ruby-runs-your-code" aria-label="Link to this section">#</a></h4>
+<p>The standard Ruby is called <strong>CRuby</strong> or MRI. Since Ruby 1.9 (2007) it compiles your code to bytecode for <strong>YARV</strong> (Yet Another Ruby VM), a stack-based virtual machine, and runs that bytecode in a loop. You can see the bytecode yourself. Each instruction, such as <code>putobject</code> or <code>opt_plus</code>, is one small step; the <code>opt_</code> ones are fast paths for common cases like adding two integers.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Shopify, which runs one of the largest Ruby on Rails apps in the world, funded much of the work on Ruby&#39;s JIT compilers, because a few percent faster Ruby saves a large amount of server cost at its scale.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">iseq = <span class="hljs-title class_">Ruby</span>VM::<span class="hljs-title class_">InstructionSequence</span>.compile(<span class="hljs-string">&quot;total = price * 2 + 1&quot;</span>)
+iseq.disasm.lines.grep(<span class="hljs-regexp">/^\d{4}/</span>).each { |<span class="hljs-params">line</span>| puts line.split(<span class="hljs-string">&quot;(&quot;</span>).first.rstrip }
+puts <span class="hljs-string">&quot;Ruby <span class="hljs-subst">#{<span class="hljs-variable constant_">RUBY_VERSION</span>}</span>&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">0000 putself
+0001 opt_send_without_block                 &lt;calldata!mid:price, argc:0, FCALL|VCALL|ARGS_SIMPLE&gt;
+0003 putobject                              2
+0005 opt_mult                               &lt;calldata!mid:*, argc:1, ARGS_SIMPLE&gt;[CcCr]
+0007 putobject_INT2FIX_1_
+0008 opt_plus                               &lt;calldata!mid:+, argc:1, ARGS_SIMPLE&gt;[CcCr]
+0010 dup
+0011 setlocal_WC_0                          total@0
+0013 leave
+Ruby 3.3.6</code></pre></div>
+<p>On top of YARV, Ruby has had several <strong>just-in-time compilers</strong> that turn hot bytecode into machine code while the program runs. MJIT came in Ruby 2.6 (2018); <strong>YJIT</strong>, built at Shopify, arrived in Ruby 3.1 (2021) and compiles small pieces of code as they are first used, a method called lazy basic block versioning. Ruby 4.1, released in December 2026, made the newer <strong>ZJIT</strong> compiler ready for production, according to its release notes. You switch them on with flags such as <code>ruby --yjit</code>.</p>
+<p><strong>Predict:</strong> Why does <code>2 + 3</code> compile to <code>opt_plus</code> rather than a normal method call to <code>+</code>? <details class="answer"><summary>Show answer</summary><span>adding two integers is so common that the VM checks for it and adds directly, falling back to a full method call only if <code>+</code> has been redefined or the values are not plain numbers.</span></details></p>
+<h4 id="objects-shapes-and-memory">Objects, shapes and memory<a class="h-anchor" href="#objects-shapes-and-memory" aria-label="Link to this section">#</a></h4>
+<p>In CRuby every value is a <code>VALUE</code>, a machine word. Small integers, <code>nil</code>, <code>true</code>, <code>false</code> and symbols are stored directly inside it; everything else is a pointer to an object on the heap. Ruby 3.2 added <strong>object shapes</strong>: objects that get their instance variables in the same order share a shape, so the VM can find <code>@name</code> at a fixed position instead of searching for it, the same idea JavaScript engines use with hidden classes.</p>
+<p>Memory is freed by a <strong>garbage collector</strong> that is generational (most objects die young, so new ones are checked more often) and incremental (it works in small steps to avoid long pauses). <strong>Frozen</strong> objects cannot change, which lets Ruby share them safely; string literals can be frozen for a whole file with the comment <code># frozen_string_literal: true</code>.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A Rails app&#39;s memory kept growing. Counting live objects by class with <code>ObjectSpace</code> showed millions of copies of the same short strings; freezing them cut memory use sharply.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">puts <span class="hljs-number">42</span>.frozen?, <span class="hljs-symbol">:ok</span>.frozen?, <span class="hljs-literal">nil</span>.frozen?
+a = <span class="hljs-string">&quot;paid&quot;</span>
+b = <span class="hljs-string">&quot;paid&quot;</span>
+puts <span class="hljs-string">&quot;two literals, same object? <span class="hljs-subst">#{a.equal?(b)}</span>&quot;</span>
+c = <span class="hljs-string">&quot;paid&quot;</span>.freeze
+d = <span class="hljs-string">&quot;paid&quot;</span>.freeze
+puts <span class="hljs-string">&quot;two frozen literals, same object? <span class="hljs-subst">#{c.equal?(d)}</span>&quot;</span>
+<span class="hljs-keyword">begin</span>
+  c &lt;&lt; <span class="hljs-string">&quot;!&quot;</span>
+<span class="hljs-keyword">rescue</span> <span class="hljs-title class_">FrozenError</span> =&gt; e
+  puts e.<span class="hljs-keyword">class</span>
+<span class="hljs-keyword">end</span>
+
+before = <span class="hljs-variable constant_">GC</span>.stat(<span class="hljs-symbol">:total_allocated_objects</span>)
+<span class="hljs-number">100_000</span>.times { <span class="hljs-string">&quot;temp&quot;</span> + <span class="hljs-string">&quot;string&quot;</span> }
+puts <span class="hljs-string">&quot;objects made for 100,000 joins: at least <span class="hljs-subst">#{((<span class="hljs-variable constant_">GC</span>.stat(<span class="hljs-symbol">:total_allocated_objects</span>) - before) / <span class="hljs-number">1000</span>) * <span class="hljs-number">1000</span>}</span>&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">true
+true
+true
+two literals, same object? false
+two frozen literals, same object? true
+FrozenError
+objects made for 100,000 joins: at least 300000</code></pre></div>
+<p>Numbers and symbols are always frozen because they are stored in the <code>VALUE</code> itself. Frozen string literals with the same text share one object, which is why the second comparison is true.</p>
+<p><strong>Predict:</strong> Does <code>x = 5; y = 5; x.equal?(y)</code> return true? <details class="answer"><summary>Show answer</summary><span>yes, because small integers are stored directly inside the value, so there is only ever one 5.</span></details></p>
+<h4 id="types-for-a-dynamic-language">Types for a dynamic language<a class="h-anchor" href="#types-for-a-dynamic-language" aria-label="Link to this section">#</a></h4>
+<p>Ruby checks types only while running, which makes it quick to write but lets some mistakes reach users. Two systems add static types without changing the language. <strong>RBS</strong> (Ruby 3.0) describes types in separate <code>.rbs</code> files, such as <code>def withdraw: (Integer) -&gt; Account</code>, and the TypeProf tool can guess them from your code. <strong>Sorbet</strong>, built at Stripe, writes types inside Ruby files with <code>sig { params(amount: Integer).returns(Account) }</code> and checks them very quickly, both before running and while running.</p>
+<p>Research on <strong>gradual typing</strong> asks how to mix typed and untyped code soundly, what the checks at the boundary cost, and how to infer types for existing code. Ruby is a hard case because methods can be added at run time, and much code relies on duck typing.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Stripe moved millions of lines of Ruby to Sorbet types over several years, file by file, so its payment code catches mistakes before deploy while untyped files keep working.</p>
+</blockquote>
+<p>This toy &quot;type inferrer&quot; watches the values a method receives, the way tools like TypeProf propose types:</p>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Recorder</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.watch(klass, meth)
+    seen = <span class="hljs-title class_">Hash</span>.new { |<span class="hljs-params">h, k</span>| h[k] = [] }
+    original = klass.instance_method(meth)
+    klass.<span class="hljs-built_in">define_method</span>(meth) <span class="hljs-keyword">do</span> |<span class="hljs-params">*args</span>|
+      args.each_with_index { |<span class="hljs-params">a, i</span>| seen[i] &lt;&lt; a.<span class="hljs-keyword">class</span> }
+      original.bind_call(<span class="hljs-variable language_">self</span>, *args)
+    <span class="hljs-keyword">end</span>
+    seen
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Shop</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">price</span>(<span class="hljs-params">amount, discount</span>) = amount - amount * discount
+<span class="hljs-keyword">end</span>
+
+seen = <span class="hljs-title class_">Recorder</span>.watch(<span class="hljs-title class_">Shop</span>, <span class="hljs-symbol">:price</span>)
+shop = <span class="hljs-title class_">Shop</span>.new
+[shop.price(<span class="hljs-number">1000</span>, <span class="hljs-number">0.1</span>), shop.price(<span class="hljs-number">499.5</span>, <span class="hljs-number">0</span>), shop.price(<span class="hljs-number">2000</span>, <span class="hljs-number">0.25</span>)]
+sig = seen.sort.map { |<span class="hljs-params">i, types</span>| types.uniq.map(&amp;<span class="hljs-symbol">:name</span>).sort.join(<span class="hljs-string">&quot; | &quot;</span>) }
+puts <span class="hljs-string">&quot;def price: (<span class="hljs-subst">#{sig.join(<span class="hljs-string">&#x27;, &#x27;</span>)}</span>) -&gt; Numeric&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">def price: (Float | Integer, Float | Integer) -&gt; Numeric</code></pre></div>
+<p>The recorder wraps the real method, notes the class of every argument, then calls the original. Real tools combine watching with reading the code, because watching only sees the cases that happened to run.</p>
+<p><strong>Predict:</strong> The recorder proposes <code>Float | Integer</code> for the discount. Why might a human write <code>Float</code> instead? <details class="answer"><summary>Show answer</summary><span>a discount is a fraction, and Ruby arithmetic works with an Integer 0 as well, so one type is clearer; the human decides what the method means, not just what it saw.</span></details></p>
+<h4 id="internal-languages-and-their-limits">Internal languages and their limits<a class="h-anchor" href="#internal-languages-and-their-limits" aria-label="Link to this section">#</a></h4>
+<p>A <strong>domain-specific language</strong> (DSL) is a small language for one job. Ruby is famous for <strong>internal DSLs</strong>: ordinary Ruby that reads like a new language, as in RSpec (<code>expect(total).to eq(80)</code>), Rails routes (<code>resources :posts</code>) and the menu builder in Level 3. They work because Ruby allows calls without brackets, blocks, <code>instance_eval</code> and method names ending in <code>?</code> or <code>!</code>.</p>
+<p>The trade-off is a classic research question. Internal DSLs are cheap to build and reuse the host language&#39;s tools, but their error messages talk about Ruby, not the domain, and users can accidentally step outside the intended language. <strong>External DSLs</strong>, with their own parser, give full control and better errors at much higher cost. Studies of DSL usability ask whether domain experts who are not programmers can really read and change such code, which is exactly what the master&#39;s-size project tests.</p>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> Chef and Puppet-style tools let operations staff describe servers in a Ruby DSL (&quot;package &#39;nginx&#39;; service &#39;nginx&#39; do action :start end&quot;) instead of writing scripts step by step.</p>
+</blockquote>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Rules</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.define(&amp;block) = new.tap { |<span class="hljs-params">r</span>| r.instance_eval(&amp;block) }
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span> = <span class="hljs-variable">@rules</span> = []
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">rule</span>(<span class="hljs-params">name</span>) = (<span class="hljs-variable">@rules</span> &lt;&lt; [name, []]; <span class="hljs-variable language_">self</span>)
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">when_</span>(<span class="hljs-params">field, op, value</span>) = <span class="hljs-variable">@rules</span>.last[<span class="hljs-number">1</span>] &lt;&lt; [field, op, value]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">check</span>(<span class="hljs-params">order</span>)
+    <span class="hljs-variable">@rules</span>.select { |<span class="hljs-params">_, conds</span>| conds.all? { |<span class="hljs-params">f, op, v</span>| order[f].public_send(op, v) } }.map(&amp;<span class="hljs-symbol">:first</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+fraud = <span class="hljs-title class_">Rules</span>.define <span class="hljs-keyword">do</span>
+  rule(<span class="hljs-string">&quot;large new-account order&quot;</span>).when_(<span class="hljs-symbol">:amount</span>, <span class="hljs-symbol">:&gt;</span>, <span class="hljs-number">50_000</span>)
+  when_(<span class="hljs-symbol">:account_age_days</span>, <span class="hljs-symbol">:&lt;</span>, <span class="hljs-number">7</span>)
+  rule(<span class="hljs-string">&quot;many attempts&quot;</span>).when_(<span class="hljs-symbol">:attempts</span>, <span class="hljs-symbol">:&gt;=</span>, <span class="hljs-number">3</span>)
+<span class="hljs-keyword">end</span>
+
+orders = [{ <span class="hljs-symbol">amount:</span> <span class="hljs-number">80_000</span>, <span class="hljs-symbol">account_age_days:</span> <span class="hljs-number">2</span>, <span class="hljs-symbol">attempts:</span> <span class="hljs-number">1</span> }, { <span class="hljs-symbol">amount:</span> <span class="hljs-number">900</span>, <span class="hljs-symbol">account_age_days:</span> <span class="hljs-number">400</span>, <span class="hljs-symbol">attempts:</span> <span class="hljs-number">4</span> }, { <span class="hljs-symbol">amount:</span> <span class="hljs-number">300</span>, <span class="hljs-symbol">account_age_days:</span> <span class="hljs-number">30</span>, <span class="hljs-symbol">attempts:</span> <span class="hljs-number">1</span> }]
+orders.each_with_index { |<span class="hljs-params">o, i</span>| puts <span class="hljs-string">&quot;order <span class="hljs-subst">#{i + <span class="hljs-number">1</span>}</span>: <span class="hljs-subst">#{fraud.check(o).<span class="hljs-keyword">then</span> { |<span class="hljs-params">m</span>| m.empty? ? <span class="hljs-string">&#x27;ok&#x27;</span> : <span class="hljs-string">&quot;flagged (<span class="hljs-subst">#{m.join(<span class="hljs-string">&#x27;; &#x27;</span>)}</span>)&quot;</span> }</span>}&quot;</span> }</code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">order 1: flagged (large new-account order)
+order 2: flagged (many attempts)
+order 3: ok</code></pre></div>
+<p><code>public_send(op, v)</code> calls the comparison by name, so <code>:&gt;</code> becomes <code>order[:amount] &gt; 50_000</code>. The method is called <code>when_</code> because <code>when</code> is a reserved word in Ruby, a small example of the host language leaking into the DSL.</p>
+<p><strong>Predict:</strong> A compliance officer writes <code>rule(&quot;big&quot;).when_(:amount, :greater_than, 1000)</code>. What goes wrong? <details class="answer"><summary>Show answer</summary><span>Ruby raises <code>NoMethodError</code> for <code>greater_than</code> on an Integer, an error about Ruby rather than about rules, which is the usability cost of internal DSLs.</span></details></p>
+<h4 id="open-questions">Open questions<a class="h-anchor" href="#open-questions" aria-label="Link to this section">#</a></h4>
+<ul>
+<li><strong>Faster Ruby:</strong> how far can JIT compilers like YJIT and ZJIT close the gap with statically compiled languages on real Rails workloads, and what do they cost in memory?</li>
+<li><strong>Sound gradual types:</strong> can RBS- or Sorbet-style types become sound without losing Ruby&#39;s dynamic features, and how cheap can runtime checks be?</li>
+<li><strong>Usable DSLs:</strong> how should internal DSLs report errors in the domain&#39;s own words, and how do you measure whether non-programmers can really use them?</li>
+</ul>
+<h4 id="theory-recap-3">Theory recap<a class="h-anchor" href="#theory-recap-3" aria-label="Link to this section">#</a></h4>
+<p>At this level Ruby becomes a case study in language implementation. YARV bytecode and JIT compilers show how a dynamic language is made fast: specialise for the common case (<code>opt_plus</code>, object shapes), and fall back safely when assumptions break. Immediate values, frozen objects and a generational GC explain Ruby&#39;s memory behaviour. Gradual typing systems show how types can be added to a living codebase. Internal DSLs show the power and the limits of a flexible host language.</p>
+<h4 id="worked-example-3">Worked example<a class="h-anchor" href="#worked-example-3" aria-label="Link to this section">#</a></h4>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> The master&#39;s-size project above: design a small language and test whether newcomers can read it. Start by measuring something simple: how many words of a DSL rule are domain words versus Ruby words.</p>
+</blockquote>
+<ol>
+<li>Write the same three rules twice: once in plain Ruby <code>if</code> statements, once in a DSL.</li>
+<li>Count the tokens in each that a non-programmer would not understand (<code>def</code>, <code>end</code>, <code>&amp;&amp;</code>, <code>|o|</code> and similar).</li>
+<li>Compare the two counts as a first, rough readability measure.</li>
+</ol>
+<h4 id="code-3">Code<a class="h-anchor" href="#code-3" aria-label="Link to this section">#</a></h4>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby">plain = <span class="hljs-string">&lt;&lt;~RUBY
+  def flag?(o)
+    (o[:amount] &gt; 50000 &amp;&amp; o[:age] &lt; 7) || o[:attempts] &gt;= 3
+  end
+RUBY</span>
+dsl = <span class="hljs-string">&lt;&lt;~RUBY
+  rule &quot;large new-account order&quot; do amount above 50000; account younger than 7 days end
+  rule &quot;many attempts&quot; do attempts at least 3 end
+RUBY</span>
+
+ruby_words = [<span class="hljs-string">&quot;def&quot;</span>, <span class="hljs-string">&quot;end&quot;</span>, <span class="hljs-string">&quot;do&quot;</span>, <span class="hljs-string">&quot;&amp;&amp;&quot;</span>, <span class="hljs-string">&quot;||&quot;</span>, <span class="hljs-string">&quot;(&quot;</span>, <span class="hljs-string">&quot;)&quot;</span>, <span class="hljs-string">&quot;[&quot;</span>, <span class="hljs-string">&quot;]&quot;</span>, <span class="hljs-string">&quot;:&quot;</span>, <span class="hljs-string">&quot;?&quot;</span>, <span class="hljs-string">&quot;|&quot;</span>, <span class="hljs-string">&quot;;&quot;</span>]
+count = -&gt;(src) { src.scan(<span class="hljs-regexp">/\w+|&amp;&amp;|\|\||[()\[\]:;?|]/</span>).count { |<span class="hljs-params">t</span>| ruby_words.<span class="hljs-keyword">include</span>?(t) } }
+total = -&gt;(src) { src.scan(<span class="hljs-regexp">/\w+|&amp;&amp;|\|\||[()\[\]:;?|]/</span>).size }
+[[<span class="hljs-string">&quot;plain Ruby&quot;</span>, plain], [<span class="hljs-string">&quot;DSL&quot;</span>, dsl]].each <span class="hljs-keyword">do</span> |<span class="hljs-params">name, src</span>|
+  puts <span class="hljs-string">&quot;<span class="hljs-subst">#{name.ljust(<span class="hljs-number">10</span>)}</span> <span class="hljs-subst">#{count.(src)}</span> programming tokens out of <span class="hljs-subst">#{total.(src)}</span>&quot;</span>
+<span class="hljs-keyword">end</span></code></pre></div>
+<p><strong>What you should see:</strong> The plain Ruby version full of brackets, colons and operators, and the DSL version with far fewer programming tokens, a rough first sign that it may be easier for domain experts to read. A real study would ask real people.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">plain Ruby 18 programming tokens out of 29
+DSL        5 programming tokens out of 25</code></pre></div>
+<h4 id="try-it-yourself-3">Try it yourself<a class="h-anchor" href="#try-it-yourself-3" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Why is a token count only a rough measure of readability? <details class="answer"><summary>Show answer</summary><span>readers understand some symbols easily and some words badly; a real study times people reading and changing the code and counts their mistakes.</span></details></li>
+<li>Which Ruby features make the DSL version possible? <details class="answer"><summary>Show answer</summary><span>method calls without brackets, blocks with <code>do ... end</code>, and <code>instance_eval</code> to run the block inside a rule builder.</span></details></li>
+</ol>
+<h4 id="common-mistakes-3">Common mistakes<a class="h-anchor" href="#common-mistakes-3" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Benchmarking Ruby without naming the version and whether a JIT was on.</li>
+<li>Treating types inferred from a few runs as the true types of a method.</li>
+<li>Building a DSL whose errors speak Ruby to people who do not know Ruby.</li>
+</ul>
+<h4 id="diagram-3">Diagram<a class="h-anchor" href="#diagram-3" aria-label="Link to this section">#</a></h4>
+<p>How CRuby runs code, from text to machine code:</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    S[.rb file] --&gt; P[Prism parser: syntax tree]
+    P --&gt; C[Compiler: YARV bytecode]
+    C --&gt; V[YARV interpreter]
+    V -- hot method --&gt; J[YJIT or ZJIT: machine code]
+    J -- assumption broken --&gt; V</pre></figure>
+<h4 id="research-questions">Research questions<a class="h-anchor" href="#research-questions" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>How close can YJIT and ZJIT bring Ruby to compiled languages on real Rails apps, and what is the memory cost? (Start from the tracing JIT paper below, which shows the same problem in Python.)</li>
+<li>Can gradual type systems for Ruby be made sound while keeping duck typing and runtime metaprogramming?</li>
+<li>How can internal DSLs give error messages in the language of the domain, and how should their readability be measured with real users?</li>
+</ul>
+<h4 id="more-worked-examples-3">More worked examples<a class="h-anchor" href="#more-worked-examples-3" aria-label="Link to this section">#</a></h4>
+<h5 id="inspecting-the-object-model">Inspecting the object model<a class="h-anchor" href="#inspecting-the-object-model" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A developer debugging a Rails app cannot find where a method comes from. Ruby can answer: it knows which class or module defines every method.</p>
+</blockquote>
+<p>Every object has a class, classes are objects of class <code>Class</code>, and <code>method(:name).owner</code> shows which module or class supplied a method.</p>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">module</span> <span class="hljs-title class_">Greet</span>; <span class="hljs-keyword">def</span> <span class="hljs-title function_">hello</span> = <span class="hljs-string">&quot;hi from <span class="hljs-subst">#{<span class="hljs-variable language_">self</span>.<span class="hljs-keyword">class</span>}</span>&quot;</span>; <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Person</span>; <span class="hljs-keyword">include</span> <span class="hljs-title class_">Greet</span>; <span class="hljs-keyword">end</span>
+asha = <span class="hljs-title class_">Person</span>.new
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">asha</span>.nickname = <span class="hljs-string">&quot;Ash&quot;</span>                     <span class="hljs-comment"># a method on this one object only</span>
+
+puts asha.method(<span class="hljs-symbol">:hello</span>).owner
+puts asha.method(<span class="hljs-symbol">:nickname</span>).owner.inspect.start_with?(<span class="hljs-string">&quot;#&lt;Class:&quot;</span>)
+puts asha.singleton_methods.inspect
+puts <span class="hljs-title class_">Person</span>.<span class="hljs-keyword">class</span>, <span class="hljs-title class_">Class</span>.<span class="hljs-keyword">class</span>
+puts <span class="hljs-title class_">Person</span>.ancestors.take(<span class="hljs-number">3</span>).inspect
+puts <span class="hljs-number">5</span>.method(<span class="hljs-symbol">:+</span>).owner</code></pre></div>
+<p><strong>What you should see:</strong> <code>hello</code> owned by the Greet module, <code>nickname</code> owned by the object&#39;s own singleton class, classes being objects of class <code>Class</code>, and <code>+</code> on 5 coming from Integer.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">Greet
+true
+[:nickname]
+Class
+Class
+[Person, Greet, Object]
+Integer</code></pre></div>
+<p><strong>Try it yourself.</strong> Where does <code>def asha.nickname</code> put the method? <details class="answer"><summary>Show answer</summary><span>in asha&#39;s singleton class, a hidden class that belongs to that one object, so no other Person gets it.</span></details></p>
+<h5 id="ractors-real-parallel-work">Ractors: real parallel work<a class="h-anchor" href="#ractors-real-parallel-work" aria-label="Link to this section">#</a></h5>
+<blockquote class="callout callout-example"><p><strong>Real-life example:</strong> A data team needs to hash thousands of files. Threads share the global lock, so only one hashes at a time; Ractors can hash on several cores at once.</p>
+</blockquote>
+<p>A <strong>Ractor</strong> is an actor with its own memory that can run in parallel with others. Ractors share nothing mutable and talk by passing messages, which rules out data races by design. They are still marked experimental.</p>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-title class_">Warning</span>[<span class="hljs-symbol">:experimental</span>] = <span class="hljs-literal">false</span>
+work = -&gt;(n) { (<span class="hljs-number">1</span>..n).sum { |<span class="hljs-params">i</span>| i * i % <span class="hljs-number">7</span> } }
+ractors = <span class="hljs-number">4</span>.times.map { |<span class="hljs-params">k</span>| <span class="hljs-title class_">Ractor</span>.new(k) { |<span class="hljs-params">id</span>| [id, (<span class="hljs-number">1</span>..<span class="hljs-number">200_000</span>).sum { |<span class="hljs-params">i</span>| i * i % <span class="hljs-number">7</span> }] } }
+results = ractors.map(&amp;<span class="hljs-symbol">:take</span>).sort
+results.each { |<span class="hljs-params">id, sum</span>| puts <span class="hljs-string">&quot;ractor <span class="hljs-subst">#{id}</span>: <span class="hljs-subst">#{sum}</span>&quot;</span> }
+puts <span class="hljs-string">&quot;same as one thread: <span class="hljs-subst">#{results.all? { |<span class="hljs-params">_, s</span>| s == work.(<span class="hljs-number">200_000</span>) }</span>}&quot;</span></code></pre></div>
+<p><strong>What you should see:</strong> Four Ractors each computing the same sum in parallel, and a check that every result matches the single-threaded answer.</p>
+<div class="code-block" data-lang="Text"><pre><code class="hljs language-plaintext">ractor 0: 400001
+ractor 1: 400001
+ractor 2: 400001
+ractor 3: 400001
+same as one thread: true</code></pre></div>
+<p><strong>Try it yourself.</strong> Why can&#39;t a Ractor simply read a normal Ruby array from the outside? <details class="answer"><summary>Show answer</summary><span>sharing mutable objects would bring back data races; a Ractor may only receive copies, moved objects, or frozen, shareable ones.</span></details></p>
+<h4 id="project-for-this-level-design-a-small-language-and-test-it-with-people">Project for this level: design a small language and test it with people<a class="h-anchor" href="#project-for-this-level-design-a-small-language-and-test-it-with-people" aria-label="Link to this section">#</a></h4>
+<p>This is the master&#39;s-size project above, in steps.</p>
+<ol>
+<li>Pick a domain you know, such as exam timetables, restaurant menus or fraud rules, and write ten real examples of what people want to say.</li>
+<li>Build an internal Ruby DSL for it, with error messages written in the domain&#39;s words (catch Ruby errors and explain them).</li>
+<li>Write the same ten examples in plain Ruby, then ask five people who do not program to read and change both versions while you time them and note mistakes.</li>
+<li>Write up what the DSL made easier, where Ruby leaked through, and what an external DSL with its own parser would change.</li>
+</ol>
+<p><strong>Done when:</strong> you have timings and error counts for both versions from at least five readers, with a short analysis.</p>
+<p><strong>Stretch goal:</strong> write a parser for an external version of the same language and compare the error messages.</p>
+<h2 id="project-a-trip-bill-splitter-step-by-step">Project: a trip bill splitter, step by step<a class="h-anchor" href="#project-a-trip-bill-splitter-step-by-step" aria-label="Link to this section">#</a></h2>
+<p>You will build a command-line tool that records who paid for what on a group trip and works out the fewest payments to settle up, like the apps friends use. For each step, <strong>try it yourself for ten minutes</strong>, then open the solution.</p>
+<p><strong>Step 1: record expenses.</strong> Each expense has who paid, how much, and who shared it. Store them in a list and work out each person&#39;s net balance: what they paid minus their share of everything they were part of. What should the balances add up to?</p>
+<details class="answer"><summary>Show step 1</summary>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-title class_">Expense</span> = <span class="hljs-title class_">Struct</span>.new(<span class="hljs-symbol">:payer</span>, <span class="hljs-symbol">:amount</span>, <span class="hljs-symbol">:shared_by</span>)
+expenses = [
+  <span class="hljs-title class_">Expense</span>.new(<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-number">6000</span>, <span class="hljs-string">%w[Asha Ravi Meera Dev]</span>),
+  <span class="hljs-title class_">Expense</span>.new(<span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-number">1200</span>, <span class="hljs-string">%w[Asha Ravi Meera]</span>),
+  <span class="hljs-title class_">Expense</span>.new(<span class="hljs-string">&quot;Meera&quot;</span>, <span class="hljs-number">800</span>, <span class="hljs-string">%w[Meera Dev]</span>),
+]
+balance = <span class="hljs-title class_">Hash</span>.new(<span class="hljs-number">0</span>)
+expenses.each <span class="hljs-keyword">do</span> |<span class="hljs-params">e</span>|
+  balance[e.payer] += e.amount
+  e.shared_by.each { |<span class="hljs-params">person</span>| balance[person] -= e.amount / e.shared_by.size.to_f }
+<span class="hljs-keyword">end</span>
+balance.each { |<span class="hljs-params">name, b</span>| puts <span class="hljs-string">&quot;<span class="hljs-subst">#{name.ljust(<span class="hljs-number">6</span>)}</span> <span class="hljs-subst">#{format(<span class="hljs-string">&#x27;%+.2f&#x27;</span>, b)}</span>&quot;</span> }
+puts <span class="hljs-string">&quot;sum: <span class="hljs-subst">#{balance.values.sum.round(<span class="hljs-number">2</span>)}</span>&quot;</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Asha   +4100.00
+Ravi   -700.00
+Meera  -1500.00
+Dev    -1900.00
+sum: 0.0</code></pre></div>
+<p>The balances always add up to zero, because every rupee one person paid is owed by someone in the group. That makes a good test.</p>
+</details>
+<p><strong>Step 2: settle up.</strong> Turn the balances into payments. Match the person who owes the most with the person who is owed the most, pay the smaller of the two amounts, and repeat. Why does this need at most one fewer payment than there are people?</p>
+<details class="answer"><summary>Show step 2</summary>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">def</span> <span class="hljs-title function_">settle</span>(<span class="hljs-params">balance</span>)
+  owes = balance.select { |<span class="hljs-params">_, b</span>| b &lt; -<span class="hljs-number">0.005</span> }.map { |<span class="hljs-params">n, b</span>| [n, -b] }.sort_by { |<span class="hljs-params">_, b</span>| -b }
+  gets = balance.select { |<span class="hljs-params">_, b</span>| b &gt; <span class="hljs-number">0.005</span> }.sort_by { |<span class="hljs-params">_, b</span>| -b }
+  payments = []
+  <span class="hljs-keyword">until</span> owes.empty? |<span class="hljs-params"></span>| gets.empty?
+    (d, da), (c, ca) = owes.first, gets.first
+    pay = [da, ca].min.round(<span class="hljs-number">2</span>)
+    payments &lt;&lt; [d, c, pay]
+    owes[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] -= pay
+    gets[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] -= pay
+    owes.shift <span class="hljs-keyword">if</span> owes.first[<span class="hljs-number">1</span>] &lt; <span class="hljs-number">0.005</span>
+    gets.shift <span class="hljs-keyword">if</span> gets.first[<span class="hljs-number">1</span>] &lt; <span class="hljs-number">0.005</span>
+  <span class="hljs-keyword">end</span>
+  payments
+<span class="hljs-keyword">end</span>
+
+step1 = { <span class="hljs-string">&quot;Asha&quot;</span> =&gt; <span class="hljs-number">4100.0</span>, <span class="hljs-string">&quot;Ravi&quot;</span> =&gt; -<span class="hljs-number">700.0</span>, <span class="hljs-string">&quot;Meera&quot;</span> =&gt; -<span class="hljs-number">1500.0</span>, <span class="hljs-string">&quot;Dev&quot;</span> =&gt; -<span class="hljs-number">1900.0</span> }   <span class="hljs-comment"># the balances from step 1</span>
+settle(step1).each <span class="hljs-keyword">do</span> |<span class="hljs-params">from, to, amount</span>|
+  puts <span class="hljs-string">&quot;<span class="hljs-subst">#{from}</span> pays <span class="hljs-subst">#{to}</span> Rs <span class="hljs-subst">#{amount}</span>&quot;</span>
+<span class="hljs-keyword">end</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">Dev pays Asha Rs 1900.0
+Meera pays Asha Rs 1500.0
+Ravi pays Asha Rs 700.0</code></pre></div>
+<p>Each payment clears at least one person&#39;s balance, and when only one person is left their balance must be zero, so n people need at most n - 1 payments.</p>
+</details>
+<p><strong>Step 3: make it a tool.</strong> Save expenses to a JSON file, add commands with <code>ARGV</code> (<code>add Asha 6000 Asha,Ravi,Meera,Dev</code> and <code>settle</code>), and check every input: a negative amount or an unknown name must give a clear message. Which class should own the file and which should own the maths?</p>
+<details class="answer"><summary>Show the whole program</summary>
+<div class="code-block" data-lang="RUBY"><pre><code class="hljs language-ruby"><span class="hljs-keyword">require</span> <span class="hljs-string">&quot;json&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;tmpdir&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Trip</span>
+  <span class="hljs-title class_">Expense</span> = <span class="hljs-title class_">Struct</span>.new(<span class="hljs-symbol">:payer</span>, <span class="hljs-symbol">:amount</span>, <span class="hljs-symbol">:shared_by</span>)
+  <span class="hljs-built_in">attr_reader</span> <span class="hljs-symbol">:expenses</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">expenses = []</span>) = <span class="hljs-variable">@expenses</span> = expenses
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">payer, amount, shared_by</span>)
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;amount must be positive&quot;</span> <span class="hljs-keyword">unless</span> amount.positive?
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;<span class="hljs-subst">#{payer}</span> must share the expense too, or list who did&quot;</span> <span class="hljs-keyword">if</span> shared_by.empty?
+    <span class="hljs-variable">@expenses</span> &lt;&lt; <span class="hljs-title class_">Expense</span>.new(payer, amount, shared_by)
+    <span class="hljs-variable language_">self</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">balances</span>
+    <span class="hljs-variable">@expenses</span>.each_with_object(<span class="hljs-title class_">Hash</span>.new(<span class="hljs-number">0</span>)) <span class="hljs-keyword">do</span> |<span class="hljs-params">e, bal</span>|
+      bal[e.payer] += e.amount
+      e.shared_by.each { |<span class="hljs-params">p</span>| bal[p] -= e.amount / e.shared_by.size.to_f }
+    <span class="hljs-keyword">end</span>.transform_values { |<span class="hljs-params">v</span>| v.round(<span class="hljs-number">2</span>) }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">settle</span>
+    owes = balances.select { |<span class="hljs-params">_, b</span>| b &lt; -<span class="hljs-number">0.005</span> }.map { |<span class="hljs-params">n, b</span>| [n, -b] }.sort_by { |<span class="hljs-params">n, b</span>| [-b, n] }
+    gets = balances.select { |<span class="hljs-params">_, b</span>| b &gt; <span class="hljs-number">0.005</span> }.map { |<span class="hljs-params">n, b</span>| [n, b] }.sort_by { |<span class="hljs-params">n, b</span>| [-b, n] }
+    result = []
+    <span class="hljs-keyword">until</span> owes.empty? |<span class="hljs-params"></span>| gets.empty?
+      pay = [owes[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>], gets[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>]].min.round(<span class="hljs-number">2</span>)
+      result &lt;&lt; [owes[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>], gets[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>], pay]
+      owes[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] -= pay; gets[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] -= pay
+      owes.shift <span class="hljs-keyword">if</span> owes[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] &lt; <span class="hljs-number">0.005</span>
+      gets.shift <span class="hljs-keyword">if</span> gets[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] &lt; <span class="hljs-number">0.005</span>
+    <span class="hljs-keyword">end</span>
+    result
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TripFile</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">path</span>) = <span class="hljs-variable">@path</span> = path
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">load</span> = <span class="hljs-title class_">Trip</span>.new(<span class="hljs-title class_">File</span>.exist?(<span class="hljs-variable">@path</span>) ? <span class="hljs-variable constant_">JSON</span>.parse(<span class="hljs-title class_">File</span>.read(<span class="hljs-variable">@path</span>)).map { |<span class="hljs-params">h</span>| <span class="hljs-title class_">Trip::Expense</span>.new(*h.values_at(<span class="hljs-string">&quot;payer&quot;</span>, <span class="hljs-string">&quot;amount&quot;</span>, <span class="hljs-string">&quot;shared_by&quot;</span>)) } : [])
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">save</span>(<span class="hljs-params">trip</span>) = <span class="hljs-title class_">File</span>.write(<span class="hljs-variable">@path</span>, <span class="hljs-variable constant_">JSON</span>.generate(trip.expenses.map(&amp;<span class="hljs-symbol">:to_h</span>)))
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-title class_">Dir</span>.mktmpdir <span class="hljs-keyword">do</span> |<span class="hljs-params">dir</span>|
+  file = <span class="hljs-title class_">TripFile</span>.new(<span class="hljs-title class_">File</span>.join(dir, <span class="hljs-string">&quot;goa.json&quot;</span>))
+  [[<span class="hljs-string">&quot;Asha&quot;</span>, <span class="hljs-number">6000</span>, <span class="hljs-string">%w[Asha Ravi Meera Dev]</span>], [<span class="hljs-string">&quot;Ravi&quot;</span>, <span class="hljs-number">1200</span>, <span class="hljs-string">%w[Asha Ravi Meera]</span>], [<span class="hljs-string">&quot;Meera&quot;</span>, <span class="hljs-number">800</span>, <span class="hljs-string">%w[Meera Dev]</span>]].each <span class="hljs-keyword">do</span> |<span class="hljs-params">args</span>|
+    trip = file.load.add(*args)
+    file.save(trip)
+  <span class="hljs-keyword">end</span>
+  trip = file.load
+  puts <span class="hljs-string">&quot;<span class="hljs-subst">#{trip.expenses.size}</span> expenses saved and reloaded&quot;</span>
+  trip.settle.each { |<span class="hljs-params">from, to, amount</span>| puts <span class="hljs-string">&quot;<span class="hljs-subst">#{from}</span> pays <span class="hljs-subst">#{to}</span> Rs <span class="hljs-subst">#{amount}</span>&quot;</span> }
+  <span class="hljs-keyword">begin</span>
+    trip.add(<span class="hljs-string">&quot;Dev&quot;</span>, -<span class="hljs-number">50</span>, <span class="hljs-string">%w[Dev]</span>)
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">ArgumentError</span> =&gt; e
+    puts <span class="hljs-string">&quot;refused: <span class="hljs-subst">#{e.message}</span>&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span></code></pre></div>
+<div class="code-block" data-lang="Output"><pre><code class="hljs language-plaintext">3 expenses saved and reloaded
+Dev pays Asha Rs 1900.0
+Meera pays Asha Rs 1500.0
+Ravi pays Asha Rs 700.0
+refused: amount must be positive</code></pre></div>
+<p><code>Trip</code> owns the maths and knows nothing about files, and <code>TripFile</code> owns saving and loading. Keeping them apart means the maths can be tested without touching the disk.</p>
+</details>
+<p><strong>Step 4: test it.</strong> Write Minitest tests that check the balances always add up to zero, that the number of payments is at most the number of people minus one, and that a negative amount is refused.</p>
+<h2 id="test-yourself">Test yourself<a class="h-anchor" href="#test-yourself" aria-label="Link to this section">#</a></h2>
+<div class="tutor" data-tutor="L:ruby"><div class="tutor-plain"><h3>Running Ruby</h3><ol><li><p>What is the difference between <code>puts</code> and <code>print</code>?</p><details class="answer"><summary>Show answer</summary><span><code>puts</code> adds a new line after the text; <code>print</code> does not. <code>puts</code> ends with a new line, so the next output starts on a fresh line.</span></details></li><li><p>What does this print?</p><pre><code>n = 4
+puts &quot;n is #{n * 2}&quot;</code></pre><details class="answer"><summary>Show answer</summary><span><code>n is 8</code>. Ruby runs the code inside <code>#{}</code> and puts the result into the text.</span></details></li><li><p>Ruby says &quot;unexpected end-of-input&quot; at the last line of your file. What is the most likely mistake?</p><details class="answer"><summary>Show answer</summary><span>A missing <code>end</code> somewhere above. Every block opened with <code>if</code>, <code>def</code>, <code>do</code> or <code>class</code> needs an <code>end</code>; a missing one is only noticed at the end of the file.</span></details></li></ol><h3>Truth and choices</h3><ol><li><p>Which values count as false in Ruby?</p><details class="answer"><summary>Show answer</summary><span>Only <code>false</code> and <code>nil</code>. Everything except <code>false</code> and <code>nil</code> is true, including 0 and empty text.</span></details></li><li><p>What does this print?</p><pre><code>x = 15
+puts(case x when 1..9 then &quot;small&quot; when 10..99 then &quot;medium&quot; else &quot;big&quot; end)</code></pre><details class="answer"><summary>Show answer</summary><span><code>medium</code>. <code>case</code> with ranges checks each <code>when</code> in order; 15 is in 10..99.</span></details></li><li><p>What does <code>puts &quot;yes&quot; unless [].empty?</code> print?</p><details class="answer"><summary>Show answer</summary><span>Nothing. The list is empty, so the condition is true, and <code>unless</code> skips the line.</span></details></li></ol><h3>Arrays and hashes</h3><ol><li><p>What does <code>[5, 3, 8].max</code> give?</p><details class="answer"><summary>Show answer</summary><span><code>8</code>. <code>max</code> returns the biggest item.</span></details></li><li><p>What does <code>%w[a b c].map(&amp;:upcase)</code> give?</p><details class="answer"><summary>Show answer</summary><span><code>[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]</code>. <code>&amp;:upcase</code> is short for <code>{ |s| s.upcase }</code>, and <code>map</code> collects the results in a new array.</span></details></li><li><p><code>scores = {&quot;Rohit&quot; =&gt; 45}</code>. What does <code>scores[&quot;Virat&quot;]</code> give?</p><details class="answer"><summary>Show answer</summary><span>nil. A missing key gives <code>nil</code>, unless the hash was made with a default, like <code>Hash.new(0)</code>.</span></details></li></ol><h3>Blocks</h3><ol><li><p>Which method turns a list of numbers into a single total, starting from 0?</p><details class="answer"><summary>Show answer</summary><span><code>reduce(0) { |sum, x| sum + x }</code>. <code>reduce</code> carries a running value through the list; <code>map</code> and <code>select</code> return lists.</span></details></li><li><p>Inside a method, which keyword runs the block the method was given?</p><details class="answer"><summary>Show answer</summary><span><code>yield</code>. <code>yield</code> calls the block, passing it any values you list.</span></details></li><li><p>What does <code>[1, 2, 3, 4].each_slice(2).map(&amp;:sum)</code> give?</p><details class="answer"><summary>Show answer</summary><span><code>[3, 7]</code>. <code>each_slice(2)</code> gives [1, 2] and [3, 4], and their sums are 3 and 7.</span></details></li></ol><h3>Classes and modules</h3><ol><li><p>Which method must you define to get <code>&lt;</code>, <code>&gt;</code> and <code>between?</code> from <code>Comparable</code>?</p><details class="answer"><summary>Show answer</summary><span><code>&lt;=&gt;</code>. <code>Comparable</code> builds every comparison from <code>&lt;=&gt;</code>.</span></details></li><li><p>What does <code>attr_reader :balance</code> give you?</p><details class="answer"><summary>Show answer</summary><span>A method to read <code>@balance</code>, but not to change it. <code>attr_reader</code> makes a getter only; <code>attr_accessor</code> adds a setter.</span></details></li><li><p>Where does Ruby look first for a method on an object of class <code>Student</code> that includes <code>Comparable</code>?</p><details class="answer"><summary>Show answer</summary><span>In the object&#39;s singleton class, then in <code>Student</code>. Ruby searches the object&#39;s own singleton class, then its class, then included modules, then parent classes.</span></details></li></ol><h3>Metaprogramming</h3><ol><li><p>Which method creates a method from a name stored in a variable?</p><details class="answer"><summary>Show answer</summary><span><code>define_method</code>. <code>define_method(name) { ... }</code> makes a method with that name and block as its body.</span></details></li><li><p>What must you define alongside <code>method_missing</code> so that <code>respond_to?</code> tells the truth?</p><details class="answer"><summary>Show answer</summary><span><code>respond_to_missing?</code>. Without <code>respond_to_missing?</code>, the object handles a method it claims not to have.</span></details></li><li><p>In <code>class Post; validates :title, presence: true; end</code>, what kind of method is <code>validates</code>?</p><details class="answer"><summary>Show answer</summary><span>A class method, called while the class body runs. Inside <code>class Post</code>, <code>self</code> is the class, so <code>validates</code> is a class method defined with <code>def self.validates</code>.</span></details></li></ol><h3>Speed and concurrency</h3><ol><li><p>A page lists 40 posts and each post&#39;s author, loading each author separately. How many queries run?</p><details class="answer"><summary>Show answer</summary><span><code>41</code>. One query for the posts plus one per post: the N+1 problem.</span></details></li><li><p>Why do threads speed up five network requests but not five maths-only loops?</p><details class="answer"><summary>Show answer</summary><span>The global VM lock lets only one thread run Ruby code at a time, but waiting threads let others run. While a thread waits it releases the GVL, so others run; pure Ruby computing holds the lock.</span></details></li><li><p>What does <code>.lazy</code> change in <code>(1..).lazy.map { |x| x * 2 }.first(3)</code>?</p><details class="answer"><summary>Show answer</summary><span>Items are worked out one at a time, only as many as needed, so it finishes. Without <code>lazy</code>, <code>map</code> tries to process the endless range before <code>first</code> runs.</span></details></li></ol><h3>Inside CRuby</h3><ol><li><p>What does YARV run?</p><details class="answer"><summary>Show answer</summary><span>Bytecode compiled from your Ruby code. CRuby compiles code to YARV bytecode, and the VM runs that; a JIT can turn hot bytecode into machine code.</span></details></li><li><p>Why is <code>42.frozen?</code> true?</p><details class="answer"><summary>Show answer</summary><span>Small integers are stored directly in the value and can never change. Immediate values like small integers, symbols and <code>nil</code> live inside the <code>VALUE</code> and are always frozen.</span></details></li><li><p>What is the main job of object shapes, added in Ruby 3.2?</p><details class="answer"><summary>Show answer</summary><span>Letting the VM find instance variables at a fixed position for objects built the same way. Objects with the same instance variables in the same order share a shape, so lookups can be cached, as in JavaScript engines.</span></details></li></ol></div><script type="application/json">{"topic":"Ruby","skills":[{"name":"Running Ruby","at":"from-a-file-to-a-running-program","qs":[{"id":"bb3414b645","q":"What is the difference between \u003ccode>puts\u003c/code> and \u003ccode>print\u003c/code>?","code":"","right":"\u003ccode>puts\u003c/code> adds a new line after the text; \u003ccode>print\u003c/code> does not","wrong":["\u003ccode>print\u003c/code> adds a new line; \u003ccode>puts\u003c/code> does not","They are the same"],"typed":[],"hint":"Where does the cursor end up after each one?","why":"\u003ccode>puts\u003c/code> ends with a new line, so the next output starts on a fresh line."},{"id":"b02a80dbc9","q":"What does this print?","code":"n = 4\nputs \"n is #{n * 2}\"","right":"","wrong":[],"typed":["n is 8"],"hint":"What happens to the code inside \u003ccode>#{...}\u003c/code> in double quotes?","why":"Ruby runs the code inside \u003ccode>#{}\u003c/code> and puts the result into the text."},{"id":"65d26ff600","q":"Ruby says &quot;unexpected end-of-input&quot; at the last line of your file. What is the most likely mistake?","code":"","right":"A missing \u003ccode>end\u003c/code> somewhere above","wrong":["A missing semicolon","A spelling mistake on the last line"],"typed":[],"hint":"Which keyword closes every \u003ccode>if\u003c/code>, loop and method?","why":"Every block opened with \u003ccode>if\u003c/code>, \u003ccode>def\u003c/code>, \u003ccode>do\u003c/code> or \u003ccode>class\u003c/code> needs an \u003ccode>end\u003c/code>; a missing one is only noticed at the end of the file."}]},{"name":"Truth and choices","at":"choices-and-loops","qs":[{"id":"2316964447","q":"Which values count as false in Ruby?","code":"","right":"Only \u003ccode>false\u003c/code> and \u003ccode>nil\u003c/code>","wrong":["\u003ccode>false\u003c/code>, \u003ccode>nil\u003c/code>, \u003ccode>0\u003c/code> and \u003ccode>&quot;&quot;\u003c/code>","Only \u003ccode>false\u003c/code>"],"typed":[],"hint":"Is 0 true or false in Ruby?","why":"Everything except \u003ccode>false\u003c/code> and \u003ccode>nil\u003c/code> is true, including 0 and empty text."},{"id":"621d1fc30b","q":"What does this print?","code":"x = 15\nputs(case x when 1..9 then \"small\" when 10..99 then \"medium\" else \"big\" end)","right":"","wrong":[],"typed":["medium"],"hint":"Which range contains 15?","why":"\u003ccode>case\u003c/code> with ranges checks each \u003ccode>when\u003c/code> in order; 15 is in 10..99."},{"id":"c1084969b3","q":"What does \u003ccode>puts &quot;yes&quot; unless [].empty?\u003c/code> print?","code":"","right":"Nothing","wrong":["yes","An error"],"typed":[],"hint":"Is \u003ccode>[].empty?\u003c/code> true or false, and what does \u003ccode>unless\u003c/code> do with it?","why":"The list is empty, so the condition is true, and \u003ccode>unless\u003c/code> skips the line."}]},{"name":"Arrays and hashes","at":"arrays-and-hashes","qs":[{"id":"fa93db34cd","q":"What does \u003ccode>[5, 3, 8].max\u003c/code> give?","code":"","right":"","wrong":[],"typed":["8"],"hint":"Which of the three is largest?","why":"\u003ccode>max\u003c/code> returns the biggest item."},{"id":"440fc76819","q":"What does \u003ccode>%w[a b c].map(&amp;:upcase)\u003c/code> give?","code":"","right":"\u003ccode>[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]\u003c/code>","wrong":["\u003ccode>&quot;ABC&quot;\u003c/code>","\u003ccode>[:A, :B, :C]\u003c/code>"],"typed":[],"hint":"\u003ccode>map\u003c/code> returns a new list. What does \u003ccode>&amp;:upcase\u003c/code> do to each item?","why":"\u003ccode>&amp;:upcase\u003c/code> is short for \u003ccode>{ |s| s.upcase }\u003c/code>, and \u003ccode>map\u003c/code> collects the results in a new array."},{"id":"d2bf7fd6c8","q":"\u003ccode>scores = {&quot;Rohit&quot; =&gt; 45}\u003c/code>. What does \u003ccode>scores[&quot;Virat&quot;]\u003c/code> give?","code":"","right":"nil","wrong":["0","An error"],"typed":[],"hint":"What does a hash return for a key it does not have?","why":"A missing key gives \u003ccode>nil\u003c/code>, unless the hash was made with a default, like \u003ccode>Hash.new(0)\u003c/code>."}]},{"name":"Blocks","at":"blocks-and-iterators","qs":[{"id":"8d424c1dfa","q":"Which method turns a list of numbers into a single total, starting from 0?","code":"","right":"\u003ccode>reduce(0) { |sum, x| sum + x }\u003c/code>","wrong":["\u003ccode>map { |x| x + 0 }\u003c/code>","\u003ccode>select { |x| x &gt; 0 }\u003c/code>"],"typed":[],"hint":"Which one combines all items into one value?","why":"\u003ccode>reduce\u003c/code> carries a running value through the list; \u003ccode>map\u003c/code> and \u003ccode>select\u003c/code> return lists."},{"id":"811e6e9285","q":"Inside a method, which keyword runs the block the method was given?","code":"","right":"","wrong":[],"typed":["yield"],"hint":"What is the word for handing control back to the block?","why":"\u003ccode>yield\u003c/code> calls the block, passing it any values you list."},{"id":"e138fe6503","q":"What does \u003ccode>[1, 2, 3, 4].each_slice(2).map(&amp;:sum)\u003c/code> give?","code":"","right":"\u003ccode>[3, 7]\u003c/code>","wrong":["\u003ccode>[1, 2, 3, 4]\u003c/code>","\u003ccode>10\u003c/code>"],"typed":[],"hint":"What are the slices, and what is each slice&#39;s sum?","why":"\u003ccode>each_slice(2)\u003c/code> gives [1, 2] and [3, 4], and their sums are 3 and 7."}]},{"name":"Classes and modules","at":"modules-and-mixins","qs":[{"id":"7665220c47","q":"Which method must you define to get \u003ccode>&lt;\u003c/code>, \u003ccode>&gt;\u003c/code> and \u003ccode>between?\u003c/code> from \u003ccode>Comparable\u003c/code>?","code":"","right":"","wrong":[],"typed":["\u003c=>","spaceship","the spaceship operator"],"hint":"Which single method compares two objects and returns -1, 0 or 1?","why":"\u003ccode>Comparable\u003c/code> builds every comparison from \u003ccode>&lt;=&gt;\u003c/code>."},{"id":"0938a37603","q":"What does \u003ccode>attr_reader :balance\u003c/code> give you?","code":"","right":"A method to read \u003ccode>@balance\u003c/code>, but not to change it","wrong":["A method to read and change \u003ccode>@balance\u003c/code>","A public \u003ccode>@balance\u003c/code> variable"],"typed":[],"hint":"Reader or writer?","why":"\u003ccode>attr_reader\u003c/code> makes a getter only; \u003ccode>attr_accessor\u003c/code> adds a setter."},{"id":"c981f989da","q":"Where does Ruby look first for a method on an object of class \u003ccode>Student\u003c/code> that includes \u003ccode>Comparable\u003c/code>?","code":"","right":"In the object&#39;s singleton class, then in \u003ccode>Student\u003c/code>","wrong":["In \u003ccode>Comparable\u003c/code>","In \u003ccode>Object\u003c/code>"],"typed":[],"hint":"What does \u003ccode>Student.ancestors\u003c/code> list first?","why":"Ruby searches the object&#39;s own singleton class, then its class, then included modules, then parent classes."}]},{"name":"Metaprogramming","at":"metaprogramming-code-that-writes-code","qs":[{"id":"3f46e5fc88","q":"Which method creates a method from a name stored in a variable?","code":"","right":"","wrong":[],"typed":["define_method"],"hint":"Which method&#39;s name says it defines a method?","why":"\u003ccode>define_method(name) { ... }\u003c/code> makes a method with that name and block as its body."},{"id":"cf11402e4e","q":"What must you define alongside \u003ccode>method_missing\u003c/code> so that \u003ccode>respond_to?\u003c/code> tells the truth?","code":"","right":"\u003ccode>respond_to_missing?\u003c/code>","wrong":["\u003ccode>initialize\u003c/code>","\u003ccode>to_s\u003c/code>"],"typed":[],"hint":"Which method does \u003ccode>respond_to?\u003c/code> ask about names handled dynamically?","why":"Without \u003ccode>respond_to_missing?\u003c/code>, the object handles a method it claims not to have."},{"id":"7815af339b","q":"In \u003ccode>class Post; validates :title, presence: true; end\u003c/code>, what kind of method is \u003ccode>validates\u003c/code>?","code":"","right":"A class method, called while the class body runs","wrong":["A Ruby keyword","An instance method called when a post is saved"],"typed":[],"hint":"What is \u003ccode>self\u003c/code> inside the class body?","why":"Inside \u003ccode>class Post\u003c/code>, \u003ccode>self\u003c/code> is the class, so \u003ccode>validates\u003c/code> is a class method defined with \u003ccode>def self.validates\u003c/code>."}]},{"name":"Speed and concurrency","at":"threads-and-the-global-lock","qs":[{"id":"7a43d6aca7","q":"A page lists 40 posts and each post&#39;s author, loading each author separately. How many queries run?","code":"","right":"","wrong":[],"typed":["41"],"hint":"One for the list, plus how many more?","why":"One query for the posts plus one per post: the N+1 problem."},{"id":"9dd0177b03","q":"Why do threads speed up five network requests but not five maths-only loops?","code":"","right":"The global VM lock lets only one thread run Ruby code at a time, but waiting threads let others run","wrong":["Threads cannot do maths","Network requests use a different processor"],"typed":[],"hint":"What does a thread do while it waits for the network?","why":"While a thread waits it releases the GVL, so others run; pure Ruby computing holds the lock."},{"id":"66c18354d9","q":"What does \u003ccode>.lazy\u003c/code> change in \u003ccode>(1..).lazy.map { |x| x * 2 }.first(3)\u003c/code>?","code":"","right":"Items are worked out one at a time, only as many as needed, so it finishes","wrong":["It makes each item slower but uses more memory","Nothing, it is only a hint"],"typed":[],"hint":"Could \u003ccode>map\u003c/code> finish on an endless range without it?","why":"Without \u003ccode>lazy\u003c/code>, \u003ccode>map\u003c/code> tries to process the endless range before \u003ccode>first\u003c/code> runs."}]},{"name":"Inside CRuby","at":"how-ruby-runs-your-code","qs":[{"id":"00215ed804","q":"What does YARV run?","code":"","right":"Bytecode compiled from your Ruby code","wrong":["Your Ruby text directly, character by character","Machine code from a C compiler"],"typed":[],"hint":"What does Ruby turn your code into before running it?","why":"CRuby compiles code to YARV bytecode, and the VM runs that; a JIT can turn hot bytecode into machine code."},{"id":"af381f34fa","q":"Why is \u003ccode>42.frozen?\u003c/code> true?","code":"","right":"Small integers are stored directly in the value and can never change","wrong":["Ruby freezes every object after it is created","Numbers are constants"],"typed":[],"hint":"Where does CRuby keep a small integer: on the heap, or inside the value itself?","why":"Immediate values like small integers, symbols and \u003ccode>nil\u003c/code> live inside the \u003ccode>VALUE\u003c/code> and are always frozen."},{"id":"0b64d7dafb","q":"What is the main job of object shapes, added in Ruby 3.2?","code":"","right":"Letting the VM find instance variables at a fixed position for objects built the same way","wrong":["Drawing objects on screen","Freezing objects automatically"],"typed":[],"hint":"Which other language engines use hidden classes for the same purpose?","why":"Objects with the same instance variables in the same order share a shape, so lookups can be cached, as in JavaScript engines."}]}]}</script></div>
 <h2 id="go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)<a class="h-anchor" href="#go-deeper-mtech--phd-level" aria-label="Link to this section">#</a></h2>
 <p>Follow this list in order. For each paper, use the three passes in <a href="../guides/how-to-read-a-paper.html">How to read a research paper</a>.</p>
 <ol>
@@ -106,7 +1229,7 @@ puts</code></pre></div>
 </ol>
 <p>When you finish, start the master&#39;s-size project above. <a href="../guides/from-zero-to-masters.html">From zero to master&#39;s level</a> shows how to plan it, week by week.</p>
 </div>
-<aside class="topic-side" aria-label="At a glance"><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1995.html">1995</a></dd></div><div><dt>Made by</dt><dd>Yukihiro Matsumoto</dd></div><div><dt>Types</dt><dd>dynamic, strong</dd></div><div><dt>How it runs</dt><dd>interpreted</dd></div><div><dt>Files</dt><dd><code>.rb</code></dd></div></dl>
+<aside class="topic-side" aria-label="At a glance"><details class="toc" open><summary class="toc-title">On this page</summary><nav aria-label="On this page"><ol><li class="toc-2"><a href="#what-it-is">What it is</a></li><li class="toc-2"><a href="#a-first-taste">A first taste</a></li><li class="toc-2"><a href="#good-at">Good at</a></li><li class="toc-2"><a href="#watch-out-for">Watch out for</a></li><li class="toc-2"><a href="#your-path-from-zero-to-masters-level">Your path, from zero to master&#39;s level</a></li><li class="toc-3"><a href="#level-1-beginner">Level 1: Beginner</a></li><li class="toc-4"><a href="#from-a-file-to-a-running-program">From a file to a running program</a></li><li class="toc-4"><a href="#values-and-names">Values and names</a></li><li class="toc-4"><a href="#choices-and-loops">Choices and loops</a></li><li class="toc-4"><a href="#methods">Methods</a></li><li class="toc-4"><a href="#arrays-and-hashes">Arrays and hashes</a></li><li class="toc-4"><a href="#theory-recap">Theory recap</a></li><li class="toc-4"><a href="#worked-example">Worked example</a></li><li class="toc-4"><a href="#code">Code</a></li><li class="toc-4"><a href="#try-it-yourself">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-4"><a href="#diagram">Diagram</a></li><li class="toc-4"><a href="#more-worked-examples">More worked examples</a></li><li class="toc-4"><a href="#project-for-this-level-a-blog-with-rails">Project for this level: a blog with Rails</a></li><li class="toc-3"><a href="#level-2-confident">Level 2: Confident</a></li><li class="toc-4"><a href="#blocks-and-iterators">Blocks and iterators</a></li><li class="toc-4"><a href="#classes-and-objects">Classes and objects</a></li><li class="toc-4"><a href="#modules-and-mixins">Modules and mixins</a></li><li class="toc-4"><a href="#handling-errors">Handling errors</a></li><li class="toc-4"><a href="#files-and-json">Files and JSON</a></li><li class="toc-4"><a href="#writing-tests">Writing tests</a></li><li class="toc-4"><a href="#theory-recap-1">Theory recap</a></li><li class="toc-4"><a href="#worked-example-1">Worked example</a></li><li class="toc-4"><a href="#code-1">Code</a></li><li class="toc-4"><a href="#try-it-yourself-1">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-1">Common mistakes</a></li><li class="toc-4"><a href="#diagram-1">Diagram</a></li><li class="toc-4"><a href="#more-worked-examples-1">More worked examples</a></li><li class="toc-4"><a href="#project-for-this-level-a-command-line-expense-tracker-with-tests">Project for this level: a command-line expense tracker with tests</a></li><li class="toc-3"><a href="#level-3-advanced">Level 3: Advanced</a></li><li class="toc-4"><a href="#metaprogramming-code-that-writes-code">Metaprogramming: code that writes code</a></li><li class="toc-4"><a href="#how-rails-is-built">How Rails is built</a></li><li class="toc-4"><a href="#lazy-enumerators">Lazy enumerators</a></li><li class="toc-4"><a href="#finding-what-is-slow">Finding what is slow</a></li><li class="toc-4"><a href="#threads-and-the-global-lock">Threads and the global lock</a></li><li class="toc-4"><a href="#theory-recap-2">Theory recap</a></li><li class="toc-4"><a href="#worked-example-2">Worked example</a></li><li class="toc-4"><a href="#code-2">Code</a></li><li class="toc-4"><a href="#try-it-yourself-2">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-2">Common mistakes</a></li><li class="toc-4"><a href="#diagram-2">Diagram</a></li><li class="toc-4"><a href="#more-worked-examples-2">More worked examples</a></li><li class="toc-4"><a href="#project-for-this-level-profile-and-fix-a-slow-rails-page">Project for this level: profile and fix a slow Rails page</a></li><li class="toc-3"><a href="#level-4-masters-and-phd-level">Level 4: Master&#39;s and PhD level</a></li><li class="toc-4"><a href="#how-ruby-runs-your-code">How Ruby runs your code</a></li><li class="toc-4"><a href="#objects-shapes-and-memory">Objects, shapes and memory</a></li><li class="toc-4"><a href="#types-for-a-dynamic-language">Types for a dynamic language</a></li><li class="toc-4"><a href="#internal-languages-and-their-limits">Internal languages and their limits</a></li><li class="toc-4"><a href="#open-questions">Open questions</a></li><li class="toc-4"><a href="#theory-recap-3">Theory recap</a></li><li class="toc-4"><a href="#worked-example-3">Worked example</a></li><li class="toc-4"><a href="#code-3">Code</a></li><li class="toc-4"><a href="#try-it-yourself-3">Try it yourself</a></li><li class="toc-4"><a href="#common-mistakes-3">Common mistakes</a></li><li class="toc-4"><a href="#diagram-3">Diagram</a></li><li class="toc-4"><a href="#research-questions">Research questions</a></li><li class="toc-4"><a href="#more-worked-examples-3">More worked examples</a></li><li class="toc-4"><a href="#project-for-this-level-design-a-small-language-and-test-it-with-people">Project for this level: design a small language and test it with people</a></li><li class="toc-2"><a href="#project-a-trip-bill-splitter-step-by-step">Project: a trip bill splitter, step by step</a></li><li class="toc-2"><a href="#test-yourself">Test yourself</a></li><li class="toc-2"><a href="#go-deeper-mtech--phd-level">Go deeper (MTech / PhD level)</a></li></ol></nav></details><dl class="index-card"><div><dt>First appeared</dt><dd><a href="../floors/1995.html">1995</a></dd></div><div><dt>Made by</dt><dd>Yukihiro Matsumoto</dd></div><div><dt>Types</dt><dd>dynamic, strong</dd></div><div><dt>How it runs</dt><dd>interpreted</dd></div><div><dt>Files</dt><dd><code>.rb</code></dd></div></dl>
 <h2>Used in</h2><div class="chips"><a class="chip chip-topic" href="../fields/backend.html" data-book="F:backend" title="The hidden half of an app that stores data and enforces the rules."><span class="chip-title">Back-end development</span></a><a class="chip chip-topic" href="../fields/mobile-devops.html" data-book="F:mobile-devops" title="Building, signing and releasing phone apps without the stress."><span class="chip-title">Mobile DevOps</span></a><a class="chip chip-topic" href="../fields/ethical-hacking.html" data-book="F:ethical-hacking" title="Breaking in with permission, so the owner can fix it."><span class="chip-title">Ethical hacking and penetration testing</span></a></div>
 <h2>On the same shelf</h2><div class="chips"><a class="chip chip-topic" href="../languages/python.html" data-book="L:python" title="Reads almost like English, and is the first language of AI and data."><span class="chip-title">Python</span></a><a class="chip chip-topic" href="../languages/javascript.html" data-book="L:javascript" title="The language built into every web browser."><span class="chip-title">JavaScript</span></a><a class="chip chip-topic" href="../languages/typescript.html" data-book="L:typescript" title="JavaScript with labels that catch mistakes before the page loads."><span class="chip-title">TypeScript</span></a><a class="chip chip-topic" href="../languages/php.html" data-book="L:php" title="Mix a little code into a web page and the server fills in the rest."><span class="chip-title">PHP</span></a><a class="chip chip-topic" href="../languages/perl.html" data-book="L:perl" title="The text-processing workhorse of early web and Unix work."><span class="chip-title">Perl</span></a><a class="chip chip-topic" href="../languages/lua.html" data-book="L:lua" title="A tiny language that lives inside other programs."><span class="chip-title">Lua</span></a><a class="chip chip-topic" href="../languages/bash.html" data-book="L:bash" title="The language you type into a terminal, saved in a file."><span class="chip-title">Bash and shell</span></a><a class="chip chip-topic" href="../languages/powershell.html" data-book="L:powershell" title="A shell that passes real objects between commands instead of plain text."><span class="chip-title">PowerShell</span></a><a class="chip chip-topic" href="../languages/awk.html" data-book="L:awk" title="One-line programs for text arranged in columns."><span class="chip-title">AWK</span></a><a class="chip chip-topic" href="../languages/tcl.html" data-book="L:tcl" title="A simple command language for controlling other tools."><span class="chip-title">Tcl</span></a><a class="chip chip-topic" href="../languages/groovy.html" data-book="L:groovy" title="A relaxed, script-like cousin of Java."><span class="chip-title">Groovy</span></a></div></aside></div>
 <section class="topic-full" aria-labelledby="full-title"><h2 id="full-title">Read more in the full books</h2><ul class="shelf" role="list"><li class="shelf-item"><a class="book part-T" href="../books/T2.html" data-book="T2">
